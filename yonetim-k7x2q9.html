@@ -1734,6 +1734,7 @@ const XP_IDS=XPG.flatMap(g=>g.items.map(i=>i[0]));
 const XP_NAME=Object.fromEntries(XPG.flatMap(g=>g.items.map(i=>[i[0],i[1]])));
 /* Etkinlikler sayfaları: her biri için sitede aç/kapa anahtarı (content.json → pg; Yatay Bakış yb.on ile ortak) */
 const EVG=[
+  {g:'BM Çalıştayı',items:[['bm-calistayi','BM Çalıştayı','Ayrı sayfa (bm-calistayi.html). Varsayılan olarak kapalıdır; açıp yayınladığında ziyaretçiler sayfayı görür.']]},
   {g:'Girişimcilik',items:[['girisimcilik','Girişimcilik Atölyesi','Kanvas, hibe rehberi, hesap araçları ve Fikir Borsası. Kapatırsan ana sayfadaki kutu ve sayfa gizlenir. İçeriği “Girişimcilik” bölümünden düzenlersin.']]},
   {g:'Etkinlikler',items:[['etkinlik','Etkinlik listesi','Etkinlik kartları ve katılım. Kapatırsan kartlar gizlenir; aşağıdaki sayfaların kutuları kendi anahtarlarıyla görünmeye devam eder.'],['yatay','Yatay Bakış','Sayfanın içeriğini “Yatay Bakış” bölümünden düzenlersin. Açık/kapalı durumu burayla ortaktır.'],['konferanslar','Konferanslar','Yapılan konferansların listesi. İçeriği “Konferanslar” bölümünden düzenlersin.'],['projeler','Proje ve Araştırma Grupları','Birlikte araştırma yapan gruplar. İçeriği “Proje Araştırma Grupları” bölümünden düzenlersin.'],['arastirma','Ortak Araştırma Projeleri','Gazete ve Dergi ile Etkinlikler’de görünen ortak araştırma sayfası. Açık/kapalı durumu Gazete ve Dergi’deki anahtarla ve Eko-Plus anahtarıyla ortaktır.']]},
   {g:'Fikir Muharebesi',items:[['fikir','Fikir Muharebesi (ana sayfa)','Haftanın iddiası. Kapatırsan aşağıdaki alt sayfaların hepsi de kapanır.'],['fikir-canli','Canlı muharebe','Gerçek zamanlı muharebe sayfası. Oturumu açıp kapatmak ayrıdır: “Canlı muharebe” bölümünden yapılır.'],['fikir-etkinlik','Yapılan etkinlikler','Geçmiş muharebe etkinlikleri, fotoğrafları ve özetleri.'],['fikir-turler','Münazara çeşitleri','Karl Popper, Lincoln–Douglas, Kamu Forumu, Parlamenter ve diğer formatların tanıtımı.']]}
@@ -1747,7 +1748,7 @@ const YPG=[
   {g:'Gazete ve Dergi',items:[['gazete','Diyalog Gazetesi','Haberler ve üye yazıları. Kapatırsan Gazete ve Dergi sayfasındaki kutu kalkar. İçeriği “Haberler” bölümünden düzenlersin.'],['dergi','İktisadi Kalkınma Dergisi','Dergi yazıları. İçeriği “Dergi yazıları” bölümünden düzenlersin.'],['makale','Makale Yazımı','Ziyaretçilerin makale hazırlayıp gönderdiği sayfa. Kapatırsan yeni makale gönderilemez.'],['ceviri','Çeviri Köşesi','Çeviri sayfası. Açık/kapalı durumu Eko-Plus ve Etkinlikler’deki anahtarla ortaktır.'],['arastirma','Ortak Araştırma Projeleri','Ortak araştırma sayfası. Açık/kapalı durumu Etkinlikler’deki anahtarla ortaktır.'],['arsiv','Arşiv','Gazete sayıları ve PDF arşivi. İçeriği “Gazete arşivi” bölümünden düzenlersin.']]}
 ];
 YPG[0].items.push(['yazarlar','Yazarlar','Yazar profilleri, atıf sayıları ve yayınlar. Kapalıyken kutusu ve menü bağlantısı görünmez. İçeriği “Yazarlar” bölümünden düzenlersin.']);
-const PG_OFF=['yazarlar'];/* yeni sayfa: açıkça açılana kadar kapalı */
+const PG_OFF=['yazarlar','bm-calistayi'];/* yeni sayfa: açıkça açılana kadar kapalı */
 const YP_ALL=YPG.flatMap(g=>g.items.map(i=>i[0]));
 const YP_PG=YP_ALL.filter(k=>!XP_SHARED.includes(k));
 const YP_NAME=Object.fromEntries(YPG.flatMap(g=>g.items.map(i=>[i[0],i[1]])));
@@ -2155,7 +2156,7 @@ let NAV=[
   {g:'Ana sayfa',items:[['home','Genel bakış'],['kesfet','Keşfet sayfası'],['banner','Duyuru şeridi'],['poll','Anket']]},
   {g:'Gazete ve Dergi',items:[['n','Haberler'],['dg','Dergi yazıları'],['archive','Dijital arşiv'],['parsiv','Arşiv sayfası'],['yz','Yazarlar'],['sayilar','Sayı numaraları'],['gallery','Galeri'],['xc-ceviri','Çeviri Köşesi'],['xc-arastirma','Ortak Araştırma Projeleri'],['yayinsira','Kutu sırası'],['yayinpg','Sayfa anahtarları']]},
   {g:'Ek Yayınlar',items:[['klup','Yayın yönetimi'],['kanket','Kulüp anketleri'],...YY_KEYS.map((k,i)=>[k,'Yayın '+(i+1)])]},
-  {g:'Etkinlikler',items:[['e','Etkinlikler ve QR araçları'],['quota','Etkinlik kontenjanı'],['konf','Konferanslar'],['yb','Yatay Bakış'],['xc-arastirma2','Proje Araştırma Grupları'],['etkpg','Sayfa anahtarları']]},
+  {g:'Etkinlikler',items:[['e','Etkinlikler ve QR araçları'],['quota','Etkinlik kontenjanı'],['konf','Konferanslar'],['yb','Yatay Bakış'],['xc-arastirma2','Proje Araştırma Grupları'],['bmbasvuru','BM Çalıştayı başvuruları'],['etkpg','Sayfa anahtarları']]},
   {g:'Fikir Muharebesi',items:[['fm','Fikir Muharebesi'],['fme','Muharebe etkinlikleri'],['canli','Canlı muharebe'],['fmarg','Muharebe argümanları']]},
   {g:'Simülasyon ve Meslekler',items:[['sims','Simülasyon fotoğrafları'],['pmulakat','Mülakat sayfası'],['borsa','Borsa oyunu kayıtları'],['meslek','Meslek tanıtımı'],['pmeslek','Meslek sayfası'],['ex','Sınav takvimi']]},
   {g:'İktisadi Ansiklopedi',items:[['ansiklopedi','Ansiklopedi bölümleri'],['xc-tarih','Ekonomi Tarihi Çizelgesi'],['xc-sektor','Sektör Dosyaları']]},
@@ -2848,7 +2849,7 @@ function rulesText(email){
     apps:{'.read':A,'.write':A,'$id':{
       '.write':`${A} || (!data.exists() && newData.exists())`,
       '.validate':"newData.hasChildren(['g','n','d'])",
-      g:{'.validate':"newData.val() === 'mulakat' || newData.val() === 'makale'"},
+      g:{'.validate':"newData.val() === 'mulakat' || newData.val() === 'makale' || newData.val() === 'bm-calistayi'"},
       n:{'.validate':str(80)},b:{'.validate':opt(80)},s:{'.validate':opt(40)},c:{'.validate':opt(120)},t:{'.validate':opt(2000)},
       st:{'.validate':opt(30)},dt:{'.validate':opt(60)},no:{'.validate':opt(2000)},no2:{'.validate':opt(2000)},tx:{'.validate':opt(3000000)},f:{'.validate':opt(300)},fn:{'.validate':opt(120)},
       fz:{'.validate':'newData.isNumber()'},d:{'.validate':'newData.isNumber()'},u:{'.validate':'newData.isNumber()'},
@@ -3618,7 +3619,11 @@ const REC={
   makale:{title:'Makale kayıtları',
     desc:'Gönderilen makalelerin kaydı ve dosyaları. Bilgiler yalnızca yönetici hesabınla okunur, siteye yayınlanmaz. Kaydet dediğin anda saklanır; “Yayınla” gerekmez.',
     topicL:'Makale başlığı',topicPh:'Makalenin başlığı',dateL:'Gönderim tarihi',datePh:'Örn. 3 Kasım 2026',
-    stats:['Yeni','İnceleniyor','Düzeltme istendi','Yayınlandı','Red'],file:'Dosya (Word, PDF)',txL:'Makale metni',txPh:'Makaleyi buraya yaz ya da yapıştır…'}
+    stats:['Yeni','İnceleniyor','Düzeltme istendi','Yayınlandı','Red'],file:'Dosya (Word, PDF)',txL:'Makale metni',txPh:'Makaleyi buraya yaz ya da yapıştır…'},
+  'bm-calistayi':{title:'BM Çalıştayı başvuruları',
+    desc:'BM Çalıştayı sayfasındaki formdan gelen başvurular. Bölüm, sınıf, organ ve ülke tercihleri “Not” alanındadır. Bilgiler yalnızca yönetici hesabınla okunur, siteye yayınlanmaz. Kaydet dediğin anda saklanır; “Yayınla” gerekmez.',
+    topicL:'Başvuru / organ tercihi',topicPh:'Örn. BM Çalıştayı: Genel Kurul',dateL:'Başvuru tarihi',datePh:'Örn. 3 Aralık 2026',
+    stats:['Yeni','İnceleniyor','Kabul','Yedek','Red'],file:'Dosya (isteğe bağlı)',txL:'Neden katılmak istiyor?',txPh:'Başvuranın yanıtı…'}
 };
 const MAXF=2*1024*1024;
 const fileB64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=rej;r.readAsDataURL(f)});
@@ -3795,6 +3800,7 @@ function pageTabs(page,textsFn){
   wrap.append(t==='rec'?recView(page):textsFn());
   return wrap;
 }
+VIEWS.bmbasvuru=()=>recView('bm-calistayi');
 const _pm=VIEWS.pmulakat,_pk=VIEWS.pmakale;
 VIEWS.pmulakat=()=>pageTabs('mulakat',_pm);
 /* pmakale: aşağıda gelen kutusu olarak yeniden tanımlı */
@@ -5601,7 +5607,7 @@ function pgSwitchView(o){return()=>{
       boxes.set(k,{sw,st});
       sw.addEventListener('change',()=>{setOne(k,sw.checked);upd();touch()});
       p.append(h('div',{class:'xp-row'},
-        h('div',{class:'xp-txt'},h('b',{text:t}),h('small',{text:d}),h('code',{text:'#/'+k})),
+        h('div',{class:'xp-txt'},h('b',{text:t}),h('small',{text:d}),h('code',{text:k==='bm-calistayi'?'bm-calistayi.html':'#/'+k})),
         h('label',{class:'switch'},sw,h('span',{class:'tr'}),st)));
     }
     root.append(p);

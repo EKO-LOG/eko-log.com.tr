@@ -138,6 +138,10 @@ textarea{min-height:120px;resize:vertical}
 .geri{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;max-width:700px;margin:30px auto 70px}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,90px);background:var(--ink);color:var(--bg);padding:11px 22px;border-radius:999px;transition:transform .4s;z-index:40;font-weight:600}#toast.on{transform:translate(-50%,0)}
 
+.hz{max-width:820px;margin:0 auto}.hzb{height:10px;border-radius:99px;background:var(--soft);overflow:hidden;margin:0 0 6px}.hzb i{display:block;height:100%;width:0;background:linear-gradient(120deg,var(--g1),var(--g2));transition:width .4s}.hzt{color:var(--mut);font-size:14.5px;margin:0 0 16px;text-align:right}
+.hz label{display:flex;gap:14px;align-items:flex-start;background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-bottom:10px;cursor:pointer}.hz input{width:22px;height:22px;margin-top:2px;accent-color:var(--red);flex:none}.hz b{display:block;font:700 18px "Bricolage Grotesque",sans-serif}.hz span{color:var(--mut);font-size:15.5px}.hz input:checked+div b{text-decoration:line-through;opacity:.6}
+.uy{border-top:1px solid var(--line);padding-top:8px}.uy summary{cursor:pointer;font:600 14.5px "Instrument Sans",sans-serif;color:var(--red)}.uy dl{margin:10px 0 0;font-size:14.5px}.uy dt{font:700 13px "Instrument Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-top:10px}.uy dd{margin:2px 0 0}.uy ul{margin:2px 0 0;padding-left:18px}.uy li{margin:3px 0}.uy .bl{display:flex;flex-wrap:wrap;gap:5px}.uy .bl i{font-style:normal;font-size:12.5px;font-weight:600;border-radius:99px;padding:2px 9px;background:var(--soft)}
+.ug{align-items:start;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:6px}.uk{background:var(--surf);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:8px}.uk .bay{font-size:40px;line-height:1}.uk h3{font-size:21px}.uk .tg2{display:inline-block;align-self:flex-start;font:600 12.5px "Instrument Sans",sans-serif;border-radius:99px;padding:3px 10px;background:var(--soft);color:var(--mut)}.uk .tg2.dp{background:var(--serit);color:var(--red)}.uk .ist{display:flex;gap:14px;font-size:14.5px;color:var(--mut)}.uk .ist b{color:var(--ink)}.uk p{margin:0;font-size:15px;color:var(--mut);flex:1}.ulk-say{color:var(--mut);font-size:14.5px;margin:0 0 14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .chip{font:600 14.5px "Instrument Sans",sans-serif;border:0;border-radius:999px;padding:9px 18px;background:var(--surf);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;transition:background .25s}
 .chip.on{background:linear-gradient(120deg,var(--g1),var(--g2));color:#fff;box-shadow:none}
@@ -153,7 +157,6 @@ label.mf{display:flex;align-items:center;gap:10px;font-weight:600;margin-top:10p
 .oy button:active{transform:scale(.96)}.oy button small{display:block;font-size:12px;opacity:.85}.oy .p5{border-style:dashed}
 .oy .e{background:rgba(22,163,74,.16);border-color:#16a34a}.oy .h{background:rgba(220,38,38,.16);border-color:#dc2626}.oy .c{background:var(--soft)}
 .sn{border-radius:20px;padding:16px 20px;font-weight:600;border:1.5px solid var(--line);background:var(--surf)}.sn.k{border-color:#16a34a;background:rgba(22,163,74,.12)}.sn.r{border-color:#dc2626;background:rgba(220,38,38,.12)}.sn span{display:block;font-weight:400;color:var(--mut);font-size:15px;margin-top:2px}
-.ara{margin-bottom:14px}.sz div{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:12px 18px;margin-bottom:8px}.sz b{font:700 17px "Bricolage Grotesque",sans-serif}.sz span{display:block;color:var(--mut);font-size:15px}
 .dort{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .lg{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center}.lg a,.lg span{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:12px 22px;font:700 17px "Bricolage Grotesque",sans-serif}.lg img{height:40px;display:block}
 @media (max-width:760px){
@@ -165,10 +168,16 @@ label.mf{display:flex;align-items:center;gap:10px;font-weight:600;margin-top:10p
 .gorsel{min-height:240px}.davet{padding:48px 22px}.ikili{margin-top:60px}.form{padding:22px 18px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+/* yönetimdeki aç/kapa anahtarı */
+html:not(.bm-acik) #v-ana,html:not(.bm-acik) #v-basvuru,html:not(.bm-acik) #v-ulkeler,html:not(.bm-acik) body>footer{display:none!important}
+#bm-kapali{text-align:center;padding:96px 20px}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
+
+<div id="bm-kapali" hidden><p>BM Çalıştayı sayfası şu anda kapalı.</p><p><a class="btn" href="index.html">Eko-Log ana sayfa</a></p></div>
+<noscript><p style="text-align:center;padding:64px 20px">Bu sayfayı görmek için JavaScript gerekir.</p></noscript>
 
 <div id="v-ana">
   <header class="hero">
@@ -179,7 +188,7 @@ label.mf{display:flex;align-items:center;gap:10px;font-weight:600;margin-top:10p
     <div class="ic">
       <nav aria-label="Sayfa menüsü">
         <a class="marka" href="#/">BM Çalıştayı</a>
-        <div class="menu"><a href="#nedir">Nedir?</a><a href="#komite">Komiteler</a><a href="#program">Program</a><a href="#delege">Delege Kartı</a><a href="#sim">Simülasyon</a><a href="#rehber">Rehber</a><a href="#usul">Sözlük</a><a href="#sss">SSS</a><a href="#/basvuru">Başvuru</a><a href="index.html#/etkinlik">Topluluk</a></div>
+        <div class="menu"><a href="#nedir">Nedir?</a><a href="#komite">Komiteler</a><a href="#program">Program</a><a href="#delege">Delege Kartı</a><a href="#sim">Simülasyon</a><a href="#hazirlik">Hazırlık</a><a href="#rehber">Rehber</a><a href="#/ulkeler">Ülkeler</a><a href="#sss">SSS</a><a href="#/basvuru">Başvuru</a><a href="index.html#/etkinlik">Topluluk</a></div>
       </nav>
     </div>
     <div class="ic giris">
@@ -190,7 +199,7 @@ label.mf{display:flex;align-items:center;gap:10px;font-weight:600;margin-top:10p
       <div class="cd" id="cd" hidden><span class="lb" id="cd-l"></span><div class="b"><b id="cd-g">0</b><small>gün</small></div><div class="b"><b id="cd-s">0</b><small>saat</small></div><div class="b"><b id="cd-d">0</b><small>dk</small></div><div class="b"><b id="cd-n">0</b><small>sn</small></div></div>
     </div>
   </header>
-  <div class="serit" id="serit"><b>Tarih ve mekân</b> duyurulacak &nbsp;•&nbsp; <span id="mk">İnönü Üniversitesi, Malatya</span></div>
+  <div class="serit" id="serit"><b>Tarih ve mekân</b> duyurulacak<span id="mk"></span></div>
 
   <section class="ic blok" id="nedir">
     <div class="baslik rv"><span class="ey">Çalıştay</span><h2>BM Çalıştayı nedir?</h2><p>Katılımcıların Birleşmiş Milletler organlarında farklı ülkelerin temsilcisi olarak görev aldığı, müzakere ve karar yazımına dayanan bir simülasyondur.</p></div>
@@ -285,6 +294,12 @@ label.mf{display:flex;align-items:center;gap:10px;font-weight:600;margin-top:10p
     </div>
   </section>
 
+  <section class="ic blok" id="hazirlik">
+    <div class="baslik rv"><span class="ey">Yol haritası</span><h2>Delege hazırlık listesi</h2><p>Ülken belli olunca bu adımları sırayla işaretle. İlerlemen bu cihazda saklanır.</p></div>
+    <div class="hz rv"><div class="hzb"><i id="hz-b"></i></div><p class="hzt" id="hz-t"></p><div id="hz-l"></div>
+      <div class="dugmeler" style="margin-top:16px"><a class="btn hafif" href="#/ulkeler">Ülke bilgi kartlarına bak</a><button class="btn hafif" id="hz-s" type="button">Sıfırla</button></div></div>
+  </section>
+
   <section class="ic blok" id="rehber">
     <div class="baslik rv"><span class="ey">Hazırlık</span><h2>Delege rehberi</h2><p>Genel BM simülasyonu pratiğine dayanan özet. Kesin kurallar divan tarafından oturumun başında açıklanır.</p></div>
     <div class="rehber rv">
@@ -349,10 +364,6 @@ Birincisi, [sorunun ülkemize etkisini gösteren bir olgu veya rakam].
     </div>
   </section>
 
-  <section class="ic blok" id="usul">
-    <div class="baslik rv"><span class="ey">Sözlük</span><h2>Usul ve BM terimleri</h2><p>Oturumda en çok duyacağın kavramlar.</p></div>
-    <div class="rehber rv"><input class="ara" id="ara" type="search" placeholder="Terim ara: veto, önerge, çekimser…" aria-label="Terim ara"><div class="chips" id="szk"></div><div class="sz" id="sz"></div></div>
-  </section>
 
   <section class="ic blok" id="sss">
     <div class="baslik rv"><span class="ey">SSS</span><h2>Sık sorulan sorular</h2></div>
@@ -381,6 +392,25 @@ Birincisi, [sorunun ülkemize etkisini gösteren bir olgu veya rakam].
       <div class="dugmeler"><a class="btn" href="#/basvuru">Başvuru Formu</a><button class="btn hafif" id="paylas" type="button">Paylaş</button><button class="btn hafif" id="takvim" type="button" hidden>Takvime ekle</button><button class="btn hafif" id="hatirlat" type="button" hidden>Başvuru hatırlatıcısı</button></div>
     </div>
   </section>
+</div>
+
+<div id="v-ulkeler" hidden>
+  <header class="banner">
+    <i class="glow a"></i><i class="glow b"></i>
+    <div class="ic">
+      <nav aria-label="Sayfa menüsü"><a class="marka" href="#/">BM Çalıştayı</a><div class="menu"><a href="#/">Ana sayfa</a><a href="#/basvuru">Başvuru</a><a href="index.html#/etkinlik">Topluluk</a></div></nav>
+      <h2>Ülke bilgi kartları</h2>
+      <p>Temsil edebileceğin ülkeleri tanı. Veriler yaklaşık ve yuvarlaktır; araştırmaya başlangıç içindir.</p>
+    </div>
+  </header>
+  <svg class="wave" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V30C150 0 300 60 480 35S800 0 1000 30 1150 55 1200 40V70Z"/></svg>
+  <main class="ic">
+    <input class="ara" id="u-ara" type="search" placeholder="Ülke ara: Norveç, Kenya…" aria-label="Ülke ara" style="margin-bottom:14px">
+    <div class="chips" id="u-k"></div>
+    <p class="ulk-say" id="u-say"></p>
+    <div class="ug" id="u-g"></div>
+    <div class="geri" style="max-width:none"><a class="btn hafif" href="#/">← BM Çalıştayı</a><a class="btn" href="#/basvuru">Başvuru formuna git</a></div>
+  </main>
 </div>
 
 <div id="v-basvuru" hidden>
@@ -412,7 +442,7 @@ Birincisi, [sorunun ülkemize etkisini gösteren bir olgu veya rakam].
   </main>
 </div>
 
-<footer>© 2026 Eko-Log · İnönü Üniversitesi Ekonomi ve Diyalog Topluluğu &nbsp;•&nbsp; <a href="index.html">eko-log.github.io</a></footer>
+<footer>© 2026 Eko-Log · Ekonomi ve Diyalog Topluluğu &nbsp;•&nbsp; <a href="index.html">eko-log.github.io</a></footer>
 <div id="toast" role="status"></div>
 
 <script>
@@ -422,7 +452,7 @@ Birincisi, [sorunun ülkemize etkisini gösteren bir olgu veya rakam].
     tarih:"",        // örn "2027-03-14T10:00"  → geri sayım, şerit ve "Takvime ekle" açılır
     bitis:"",        // örn "2027-03-14T17:00"  (boşsa 6 saat sürer)
     sonBasvuru:"",   // örn "2027-03-01T23:59"  → geri sayım önce buna işler, süre dolunca form kapanır
-    mekan:"İnönü Üniversitesi, Malatya",
+    mekan:"",           // boşsa sayfada mekân adı görünmez
     kontenjan:0,     // örn 60
     kayitli:0,       // örn 24 (elle güncellenir)
     galeri:[],       // örn ["foto1.jpg","foto2.jpg"]
@@ -437,18 +467,18 @@ Birincisi, [sorunun ülkemize etkisini gösteren bir olgu veya rakam].
   var kapali=!!SB&&SB<new Date();
 
   function route(){
-    var h=location.hash,ap=h==="#/basvuru";
-    $("v-ana").hidden=ap;$("v-basvuru").hidden=!ap;
-    if(!ap&&h&&h.indexOf("#/")!==0){var e=document.getElementById(h.slice(1));if(e)setTimeout(function(){e.scrollIntoView()},30);}else window.scrollTo(0,0);
-    document.title=(ap?"Başvuru · ":"")+"BM Çalıştayı · Eko-Log";
+    var h=location.hash,ap=h==="#/basvuru",ul=h==="#/ulkeler",an=!ap&&!ul;
+    $("v-ana").hidden=!an;$("v-basvuru").hidden=!ap;$("v-ulkeler").hidden=!ul;
+    if(an&&h&&h.indexOf("#/")!==0){var e=document.getElementById(h.slice(1));if(e)setTimeout(function(){e.scrollIntoView()},30);}else window.scrollTo(0,0);
+    document.title=(ap?"Başvuru · ":ul?"Ülkeler · ":"")+"BM Çalıştayı · Eko-Log";
   }
   addEventListener("hashchange",route);route();
 
   /* şerit, geri sayım, takvim */
-  $("mk").textContent=BM.mekan;
+  $("mk").textContent=BM.mekan?" • "+BM.mekan:"";
   if(T){
     var d=T.toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"}),s=T.toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});
-    $("serit").innerHTML="<b>"+d+" · "+s+"</b> &nbsp;•&nbsp; "+BM.mekan;
+    $("serit").innerHTML="<b>"+d+" · "+s+"</b>"+(BM.mekan?" &nbsp;•&nbsp; "+BM.mekan:"");
     $("takvim").hidden=false;
   }
   function tick(){
@@ -558,8 +588,67 @@ Birincisi, [sorunun ülkemize etkisini gösteren bir olgu veya rakam].
    ["🇸🇬","Singapur","6 mn","≈0,53 tr $",G,"Serbest ticaret, liman ve finans merkezi; küçük devlet diplomasisi.",AS],
    ["🇳🇿","Yeni Zelanda","5,2 mn","≈0,25 tr $",G,"Silahsızlanma, iklim ve Pasifik adalarıyla ilişkiler.",OK],
    ["🇦🇿","Azerbaycan","10 mn","≈0,08 tr $",G,"Enerji ihracatı ve Kafkasya diplomasisi.",AS],
-   ["🇲🇻","Maldivler","0,5 mn","≈6 mr $",G,"Deniz seviyesi yükselmesi, iklim adaleti ve küçük ada devletleri.",AS]
+   ["🇲🇻","Maldivler","0,5 mn","≈6 mr $",G,"Deniz seviyesi yükselmesi, iklim adaleti ve küçük ada devletleri.",AS],
+   ["🇻🇪","Venezuela","28 mn","≈0,1 tr $",G,"Petrol rezervleri, yaptırımlar ve bölgesel siyaset.",AM],
+   ["🇵🇪","Peru","34 mn","≈0,27 tr $",G,"Maden ihracatı, And ülkeleri ve siyasi istikrar.",AM],
+   ["🇪🇨","Ekvador","18 mn","≈0,12 tr $",G,"Petrol, muz ihracatı ve güvenlik sorunları.",AM],
+   ["🇧🇴","Bolivya","12 mn","≈0,05 tr $",G,"Lityum rezervleri, yerli halk hakları ve doğal gaz.",AM],
+   ["🇺🇾","Uruguay","3,4 mn","≈0,08 tr $",G,"İstikrarlı demokrasi, tarım ihracatı ve çok taraflılık.",AM],
+   ["🇨🇺","Küba","11 mn","≈0,1 tr $",G,"ABD ambargosu, sağlık diplomasisi ve Karayipler.",AM],
+   ["🇵🇦","Panama","4,5 mn","≈0,08 tr $",G,"Panama Kanalı, lojistik ve finans merkezi.",AM],
+   ["🇨🇷","Kosta Rika","5,2 mn","≈0,09 tr $",G,"Silahsız ülke geleneği, yenilenebilir enerji ve ekoturizm.",AM],
+   ["🇯🇲","Jamaika","2,8 mn","≈0,02 tr $",G,"Küçük ada devleti, turizm ve iklim riskleri.",AM],
+   ["🇭🇹","Haiti","11,7 mn","≈0,02 tr $",G,"Güvenlik krizi, insani yardım ve istikrar çabaları.",AM],
+   ["🇦🇹","Avusturya","9 mn","≈0,5 tr $",G,"Tarafsızlık, BM Viyana merkezi ve silahsızlanma diplomasisi.",AV],
+   ["🇧🇪","Belçika","11,7 mn","≈0,63 tr $",G,"AB ve NATO merkezi, çok taraflılık ve ticaret.",AV],
+   ["🇩🇰","Danimarka","5,9 mn","≈0,41 tr $",G,"Yeşil enerji, Kuzey Kutbu ve kalkınma yardımı.",AV],
+   ["🇫🇮","Finlandiya","5,6 mn","≈0,28 tr $",G,"NATO üyeliği, arabuluculuk geleneği ve eğitim.",AV],
+   ["🇮🇪","İrlanda","5,3 mn","≈0,55 tr $",G,"Askerî tarafsızlık, barış gücü katkısı ve çok uluslu şirketler.",AV],
+   ["🇵🇹","Portekiz","10,4 mn","≈0,29 tr $",G,"Atlantik ilişkileri, okyanus politikası ve Portekizce konuşan ülkeler.",AV],
+   ["🇨🇿","Çekya","10,9 mn","≈0,34 tr $",G,"Sanayi ihracatı, AB ve NATO içinde Orta Avrupa sesi.",AV],
+   ["🇭🇺","Macaristan","9,6 mn","≈0,2 tr $",G,"AB içinde egemenlik vurgusu, enerji bağımlılığı ve göç politikası.",AV],
+   ["🇷🇴","Romanya","19 mn","≈0,35 tr $",G,"Karadeniz güvenliği, NATO doğu kanadı ve AB üyeliği.",AV],
+   ["🇧🇬","Bulgaristan","6,4 mn","≈0,11 tr $",G,"Karadeniz, enerji geçişi ve AB üyeliği.",AV],
+   ["🇷🇸","Sırbistan","6,6 mn","≈0,08 tr $",G,"Balkanlar istikrarı, Kosova meselesi ve AB adaylığı.",AV],
+   ["🇭🇷","Hırvatistan","3,9 mn","≈0,09 tr $",G,"Adriyatik turizmi, AB ve Balkan işbirliği.",AV],
+   ["🇱🇹","Litvanya","2,9 mn","≈0,08 tr $",G,"Baltık güvenliği, NATO ve enerji bağımsızlığı.",AV],
+   ["🇧🇾","Beyaz Rusya","9,2 mn","≈0,07 tr $",G,"Rusya ile yakın ilişkiler, yaptırımlar ve tarım-sanayi ihracatı.",AV],
+   ["🇬🇪","Gürcistan","3,7 mn","≈0,03 tr $",G,"Kafkasya, transit koridorları ve AB-NATO yönelimi.",AV],
+   ["🇦🇲","Ermenistan","3 mn","≈0,02 tr $",G,"Kafkasya barış süreci, bölgesel bağlantılar ve güvenlik.",AV],
+   ["🇮🇸","İzlanda","0,4 mn","≈0,03 tr $",G,"Jeotermal enerji, balıkçılık ve Kuzey Kutbu işbirliği.",AV],
+   ["🇳🇵","Nepal","30 mn","≈0,04 tr $",G,"Barış gücü katkısı, iklim ve dağlık ülke olarak karşılaşılan riskler.",AS],
+   ["🇱🇰","Sri Lanka","22 mn","≈0,09 tr $",G,"Borç yeniden yapılandırma, Hint Okyanusu ticaret yolları ve turizm.",AS],
+   ["🇦🇫","Afganistan","42 mn","≈0,02 tr $",G,"İnsani kriz, tanınma meselesi ve bölgesel güvenlik.",AS],
+   ["🇺🇿","Özbekistan","36 mn","≈0,12 tr $",G,"Orta Asya işbirliği, ekonomik reformlar ve pamuk ihracatı.",AS],
+   ["🇲🇳","Moğolistan","3,5 mn","≈0,02 tr $",G,"Maden ihracatı, Çin-Rusya arasında denge ve barış gücü katkısı.",AS],
+   ["🇰🇭","Kamboçya","17 mn","≈0,03 tr $",G,"ASEAN, hazır giyim ihracatı ve Çin ile ilişkiler.",AS],
+   ["🇲🇲","Myanmar","54 mn","≈0,06 tr $",G,"İç çatışma, insani durum ve ASEAN ilişkileri.",AS],
+   ["🇰🇵","Kuzey Kore","26 mn","—",G,"Nükleer program, yaptırımlar ve Kore Yarımadası güvenliği.",AS],
+   ["🇮🇶","Irak","46 mn","≈0,26 tr $",G,"Petrol geliri, yeniden inşa ve bölgesel istikrar.",OD2],
+   ["🇸🇾","Suriye","23 mn","≈0,01 tr $",G,"Yeniden inşa, mülteciler ve siyasi geçiş süreci.",OD2],
+   ["🇯🇴","Ürdün","11 mn","≈0,05 tr $",G,"Mülteci ev sahipliği, bölgesel arabuluculuk ve su kıtlığı.",OD2],
+   ["🇱🇧","Lübnan","5,5 mn","≈0,02 tr $",G,"Ekonomik kriz, siyasi istikrar ve BM barış gücü ev sahipliği.",OD2],
+   ["🇰🇼","Kuveyt","4,3 mn","≈0,16 tr $",G,"Petrol, egemen servet fonu ve Körfez diplomasisi.",OD2],
+   ["🇴🇲","Umman","4,7 mn","≈0,11 tr $",G,"Arabuluculuk ve tarafsız diplomasi, enerji ihracatı.",OD2],
+   ["🇮🇱","İsrail","9,9 mn","≈0,55 tr $",G,"Bölgesel güvenlik, teknoloji ihracatı ve ABD ile ilişkiler.",OD2],
+   ["🇹🇳","Tunus","12 mn","≈0,05 tr $",G,"Akdeniz göçü, demokratikleşme deneyimi ve borç.",AF],
+   ["🇱🇾","Libya","7 mn","≈0,05 tr $",G,"Petrol, siyasi birlik arayışı ve Akdeniz göç hattı.",AF],
+   ["🇸🇩","Sudan","49 mn","≈0,03 tr $",G,"Çatışma, insani kriz ve Nil havzası.",AF],
+   ["🇹🇿","Tanzanya","67 mn","≈0,08 tr $",G,"Doğu Afrika entegrasyonu, doğal park turizmi ve tarım.",AF],
+   ["🇺🇬","Uganda","49 mn","≈0,05 tr $",G,"Mülteci ev sahipliği, Doğu Afrika ve tarım.",AF],
+   ["🇦🇴","Angola","37 mn","≈0,1 tr $",G,"Petrol, borç ve ekonomik çeşitlendirme.",AF],
+   ["🇸🇳","Senegal","18 mn","≈0,03 tr $",G,"Batı Afrika arabuluculuğu, barış gücü katkısı ve yeni enerji gelirleri.",AF],
+   ["🇨🇮","Fildişi Sahili","29 mn","≈0,08 tr $",G,"Kakao ihracatı, Batı Afrika ekonomisi ve istikrar.",AF],
+   ["🇨🇲","Kamerun","29 mn","≈0,05 tr $",G,"Orta Afrika, iç güvenlik sorunları ve petrol-tarım ihracatı.",AF],
+   ["🇨🇩","Demokratik Kongo","105 mn","≈0,07 tr $",G,"Kobalt ve maden kaynakları, doğudaki çatışma ve BM misyonu.",AF],
+   ["🇷🇼","Ruanda","14 mn","≈0,014 tr $",G,"Barış gücü katkısı, kalkınma modeli ve Büyük Göller bölgesi.",AF],
+   ["🇿🇼","Zimbabve","16 mn","≈0,04 tr $",G,"Yaptırımlar, tarım ve borç yeniden yapılandırma.",AF],
+   ["🇧🇼","Botsvana","2,4 mn","≈0,02 tr $",G,"Elmas gelirleri, istikrarlı yönetim ve vahşi yaşam koruma.",AF],
+   ["🇫🇯","Fiji","0,9 mn","≈0,006 tr $",G,"Pasifik adaları, iklim adaleti ve barış gücü katkısı.",OK],
+   ["🇵🇬","Papua Yeni Gine","10 mn","≈0,03 tr $",G,"Doğal kaynaklar, Pasifik güvenliği ve iklim etkileri.",OK]
   ].map(function(r){return{b:r[0],a:r[1],n:r[2],g:r[3],s:r[4],o:r[5],r:r[6]}});
+  var UD={"ABD":["Washington",1945,"G7,NATO,G20"],"Çin":["Pekin",1945,"BRICS,ŞİÖ,G20"],"Rusya":["Moskova",1945,"BRICS,ŞİÖ,G20"],"Birleşik Krallık":["Londra",1945,"G7,NATO,G20"],"Fransa":["Paris",1945,"G7,NATO,AB,G20"],"Almanya":["Berlin",1973,"G7,NATO,AB,G20"],"Japonya":["Tokyo",1956,"G7,G20"],"Hindistan":["Yeni Delhi",1945,"BRICS,ŞİÖ,G20"],"Brezilya":["Brasília",1945,"BRICS,Mercosur,G20"],"Türkiye":["Ankara",1945,"NATO,İİT,G20"],"Güney Afrika":["Pretoria",1945,"BRICS,AU,G20"],"Nijerya":["Abuja",1960,"AU,İİT,OPEC"],"Suudi Arabistan":["Riyad",1945,"Arap Ligi,İİT,OPEC,KİK,G20"],"Endonezya":["Cakarta",1950,"BRICS,ASEAN,İİT,G20"],"Meksika":["Meksiko",1945,"G20"],"Güney Kore":["Seul",1991,"G20"],"Mısır":["Kahire",1945,"BRICS,AU,Arap Ligi,İİT"],"Pakistan":["İslamabad",1947,"ŞİÖ,İİT"],"İtalya":["Roma",1955,"G7,NATO,AB,G20"],"İspanya":["Madrid",1955,"NATO,AB"],"Kanada":["Ottawa",1945,"G7,NATO,G20"],"Avustralya":["Canberra",1945,"G20"],"Hollanda":["Amsterdam",1945,"NATO,AB"],"Polonya":["Varşova",1945,"NATO,AB"],"Ukrayna":["Kiev",1945,""],"İsveç":["Stockholm",1946,"NATO,AB"],"Norveç":["Oslo",1945,"NATO"],"İsviçre":["Bern",2002,""],"Yunanistan":["Atina",1945,"NATO,AB"],"Arjantin":["Buenos Aires",1945,"Mercosur,G20"],"Şili":["Santiago",1945,""],"Kolombiya":["Bogota",1945,""],"Etiyopya":["Addis Ababa",1945,"BRICS,AU"],"Kenya":["Nairobi",1963,"AU"],"Cezayir":["Cezayir",1962,"AU,Arap Ligi,İİT,OPEC"],"Fas":["Rabat",1956,"AU,Arap Ligi,İİT"],"Gana":["Akra",1957,"AU"],"Katar":["Doha",1971,"Arap Ligi,İİT,KİK"],"BAE":["Abu Dabi",1971,"BRICS,Arap Ligi,İİT,OPEC,KİK"],"İran":["Tahran",1945,"BRICS,ŞİÖ,İİT,OPEC"],"Kazakistan":["Astana",1992,"ŞİÖ,İİT"],"Vietnam":["Hanoi",1977,"ASEAN"],"Filipinler":["Manila",1945,"ASEAN"],"Tayland":["Bangkok",1946,"ASEAN"],"Bangladeş":["Dakka",1974,"İİT"],"Malezya":["Kuala Lumpur",1957,"ASEAN,İİT"],"Singapur":["Singapur",1965,"ASEAN,AOSIS"],"Yeni Zelanda":["Wellington",1945,""],"Azerbaycan":["Bakü",1992,"İİT"],"Maldivler":["Male",1965,"AOSIS"],"Venezuela":["Karakas",1945,"OPEC"],"Peru":["Lima",1945,""],"Ekvador":["Quito",1945,""],"Bolivya":["Sucre (hükümet merkezi La Paz)",1945,"Mercosur"],"Uruguay":["Montevideo",1945,"Mercosur"],"Küba":["Havana",1945,"AOSIS"],"Panama":["Panama",1945,""],"Kosta Rika":["San José",1945,""],"Jamaika":["Kingston",1962,"AOSIS"],"Haiti":["Port-au-Prince",1945,"AOSIS"],"Avusturya":["Viyana",1955,"AB"],"Belçika":["Brüksel",1945,"NATO,AB"],"Danimarka":["Kopenhag",1945,"NATO,AB"],"Finlandiya":["Helsinki",1955,"NATO,AB"],"İrlanda":["Dublin",1955,"AB"],"Portekiz":["Lizbon",1955,"NATO,AB"],"Çekya":["Prag",1993,"NATO,AB"],"Macaristan":["Budapeşte",1955,"NATO,AB"],"Romanya":["Bükreş",1955,"NATO,AB"],"Bulgaristan":["Sofya",1955,"NATO,AB"],"Sırbistan":["Belgrad",2000,""],"Hırvatistan":["Zagreb",1992,"NATO,AB"],"Litvanya":["Vilnius",1991,"NATO,AB"],"Beyaz Rusya":["Minsk",1945,"ŞİÖ"],"Gürcistan":["Tiflis",1992,""],"Ermenistan":["Erivan",1992,""],"İzlanda":["Reykjavik",1946,"NATO"],"Nepal":["Katmandu",1955,""],"Sri Lanka":["Colombo (idari merkez Kotte)",1955,""],"Afganistan":["Kabil",1946,"İİT"],"Özbekistan":["Taşkent",1992,"ŞİÖ,İİT"],"Moğolistan":["Ulan Batur",1961,""],"Kamboçya":["Phnom Penh",1955,"ASEAN"],"Myanmar":["Naypyidaw",1948,"ASEAN"],"Kuzey Kore":["Pyongyang",1991,""],"Irak":["Bağdat",1945,"Arap Ligi,İİT,OPEC"],"Suriye":["Şam",1945,"Arap Ligi,İİT"],"Ürdün":["Amman",1955,"Arap Ligi,İİT"],"Lübnan":["Beyrut",1945,"Arap Ligi,İİT"],"Kuveyt":["Kuveyt",1963,"Arap Ligi,İİT,OPEC,KİK"],"Umman":["Maskat",1971,"Arap Ligi,İİT,KİK"],"İsrail":["Kudüs (uluslararası statüsü tartışmalı)",1949,""],"Tunus":["Tunus",1956,"AU,Arap Ligi,İİT"],"Libya":["Trablus",1955,"AU,Arap Ligi,İİT,OPEC"],"Sudan":["Hartum",1956,"AU,Arap Ligi,İİT"],"Tanzanya":["Dodoma",1961,"AU"],"Uganda":["Kampala",1962,"AU,İİT"],"Angola":["Luanda",1976,"AU"],"Senegal":["Dakar",1960,"AU,İİT"],"Fildişi Sahili":["Yamusukro",1960,"AU,İİT"],"Kamerun":["Yaoundé",1960,"AU,İİT"],"Demokratik Kongo":["Kinşasa",1960,"AU"],"Ruanda":["Kigali",1962,"AU"],"Zimbabve":["Harare",1980,"AU"],"Botsvana":["Gaborone",1966,"AU"],"Fiji":["Suva",1970,"AOSIS"],"Papua Yeni Gine":["Port Moresby",1975,"AOSIS"]};
+  UL.forEach(function(u){var d=UD[u.a];u.k=d[0];u.y=d[1];u.bl=d[2]?d[2].split(","):[]});
   var TM=[["Eko-Log","#8a1229","#e0243a","#ff8a3d"],["Gece","#1a0b1f","#4c1d95","#ec4899"],["Okyanus","#0b1d4d","#1d4ed8","#12b5c4"],["Zümrüt","#0b3d2e","#15803d","#65a30d"]];
   var dn=$("d-n"),db=$("d-b"),dO=$("d-o"),dU=$("d-u"),dR=$("d-r"),dT=$("d-t"),cv=$("d-c"),cx=cv.getContext("2d");
   function opt(sel,v,t){var o=document.createElement("option");o.value=v;o.textContent=t;sel.appendChild(o)}
@@ -585,7 +674,7 @@ Birincisi, [sorunun ülkemize etkisini gösteren bir olgu veya rakam].
     cx.fillStyle="rgba(255,255,255,.4)";cx.fillRect(440,880,200,3);
     cx.fillStyle="#fff";var nm=(dn.value.trim()||"Delege Adı");fit(nm,820,84,700);cx.fillText(nm,540,1010);
     var bl=db.value.trim();if(bl){cx.font='500 36px "Instrument Sans",sans-serif';cx.globalAlpha=.9;cx.fillText(bl,540,1075);cx.globalAlpha=1}
-    cx.font='500 30px "Instrument Sans",sans-serif';cx.globalAlpha=.85;cx.fillText("Eko-Log · İnönü Üniversitesi Ekonomi ve Diyalog Topluluğu",540,1210);cx.globalAlpha=1;
+    cx.font='500 30px "Instrument Sans",sans-serif';cx.globalAlpha=.85;cx.fillText("Eko-Log · Ekonomi ve Diyalog Topluluğu",540,1210);cx.globalAlpha=1;
   }
   function bilgi(){var u=UL[+dU.value],b=$("d-bilgi");b.textContent="";var h=document.createElement("h4");h.textContent=u.b+" "+u.a+" · "+u.r;var k=document.createElement("div");k.className="uk";[[u.n,"nüfus"],[u.g,"GSYH"],[u.s,"statü"]].forEach(function(r){var d=document.createElement("div"),x=document.createElement("b"),y=document.createElement("span");x.textContent=r[0];y.textContent=r[1];d.append(x,y);k.appendChild(d)});var p=document.createElement("p");p.textContent="Öne çıkan başlıklar: "+u.o;b.append(h,k,p)}
   dn.oninput=draw;db.oninput=draw;dO.onchange=draw;dT.onchange=draw;
@@ -627,48 +716,61 @@ Birincisi, [sorunun ülkemize etkisini gösteren bir olgu veya rakam].
   $("oy-s").onclick=function(){if(mod==="gk"){OY.forEach(function(m){m.v="e"});oyCiz()}else{$("ga-e").value=110;$("ga-h").value=40;gaC("e")}};
   ciz();
 
-  /* usul sözlüğü (kategorili) */
-  var SZ=[
-   ["Veto","Güvenlik Konseyi’nin beş daimi üyesinin esaslı bir karara hayır diyerek onu engelleme hakkı.","Oylama"],
-   ["Çekimser","Ne evet ne hayır denen oy; Güvenlik Konseyi’nde kararı engellemez.","Oylama"],
-   ["Basit çoğunluk","Oy kullananların yarısından fazlası.","Oylama"],
-   ["Nitelikli çoğunluk","Önemli sorularda aranan, oy kullananların üçte ikisi.","Oylama"],
-   ["Önemli soru","Genel Kurul’da barış ve güvenlik gibi konularda üçte iki çoğunluk gerektiren oylama türü.","Oylama"],
-   ["Bağlayıcı karar","Güvenlik Konseyi kararları üye devletler için bağlayıcıdır; Genel Kurul kararları çoğunlukla tavsiye niteliğindedir.","Oylama"],
-   ["Yeter sayı","Oturumun açılabilmesi ve oylama yapılabilmesi için gereken en az delege sayısı.","Oylama"],
-   ["Divan","Oturumu yöneten, söz sırasını veren ve usulü uygulatan başkanlık ekibi.","Usul"],
-   ["Delege","Bir ülkeyi temsil eden katılımcı.","Usul"],
-   ["Gündem","Organın o oturumda görüşeceği konu başlığı.","Usul"],
-   ["Önerge","Müzakerenin biçimini veya akışını değiştirmek için divana sunulan istek.","Usul"],
-   ["Yönetilen müzakere","Divanın söz sırası verdiği, konu ve sürenin belirlendiği tartışma.","Usul"],
-   ["Serbest müzakere","Delegelerin salonda serbestçe konuşup ittifak kurduğu görüşme molası.","Usul"],
-   ["Konuşmacı listesi","Söz isteyen delegelerin sırayla yazıldığı liste.","Usul"],
-   ["Söz hakkı devri","Konuşmacının kalan süresini başka bir delegeye ya da divana bırakması.","Usul"],
-   ["Usul noktası","Kuralın yanlış uygulandığını divana bildirme.","Usul"],
-   ["Bilgi edinme noktası","Konuşmacıya soru yöneltme.","Usul"],
-   ["Kişisel ayrıcalık noktası","Ses veya ısı gibi bir rahatsızlığı divana bildirme.","Usul"],
-   ["Tutum belgesi","Delegenin ülkesinin gündem hakkındaki görüşünü ve önerilerini önceden yazdığı kısa metin.","Karar metni"],
-   ["Karar taslağı","Delegelerin birlikte yazdığı, oylamaya sunulacak karar metni.","Karar metni"],
-   ["Giriş maddesi","Karar taslağında durumu ve gerekçeyi anlatan açılış bölümleri.","Karar metni"],
-   ["İşlevsel madde","Karar taslağında somut eylem isteyen, numaralı maddeler.","Karar metni"],
-   ["Tadil önergesi","Sunulmuş bir karar taslağında değişiklik önerisi.","Karar metni"],
-   ["Ortak sunucu","Karar taslağını yazan ve ilk imzayı atan ülkelerden her biri.","Karar metni"],
-   ["Genel Kurul","193 üye devletin birer oyla temsil edildiği, en geniş katılımlı BM organı.","Organlar"],
-   ["Güvenlik Konseyi","Barış ve güvenlikten sorumlu 15 üyeli organ.","Organlar"],
-   ["Ekonomik ve Sosyal Konsey","54 üyeli, ekonomik ve sosyal konuları ele alan BM organı.","Organlar"],
-   ["Daimi üye","ABD, Çin, Rusya, Birleşik Krallık ve Fransa; Konsey’de veto hakkı olan beş devlet.","Organlar"],
-   ["Geçici üye","Güvenlik Konseyi’nde iki yıl görev yapan ve veto hakkı olmayan on üye.","Organlar"],
-   ["Gözlemci","Oy hakkı olmadan oturumlara katılan devlet veya kuruluş.","Organlar"],
-   ["Egemen eşitlik","Her devletin büyüklüğünden bağımsız olarak hukuken eşit sayılması.","Organlar"],
-   ["Yaptırım","Bir devletin davranışını değiştirmek için uygulanan ekonomik veya diplomatik önlemler.","Organlar"],
-   ["Barış gücü","Çatışma sonrası ateşkesi izlemek için BM’nin görevlendirdiği çok uluslu birlikler.","Organlar"]
-  ],kat="";
-  var KT=["Tümü","Oylama","Usul","Karar metni","Organlar"];
-  function szCiz(){var b=$("sz"),q=$("ara").value.trim().toLocaleLowerCase("tr");b.textContent="";var n=0;
-    SZ.forEach(function(r){if(kat&&r[2]!==kat)return;if(q&&(r[0]+" "+r[1]).toLocaleLowerCase("tr").indexOf(q)<0)return;n++;var d=document.createElement("div"),x=document.createElement("b"),y=document.createElement("span");x.textContent=r[0];y.textContent=r[1];d.append(x,y);b.appendChild(d)});
-    if(!n){var e=document.createElement("div");e.textContent="Sonuç yok.";b.appendChild(e)}}
-  KT.forEach(function(k){var c=document.createElement("button");c.type="button";c.className="chip"+(k==="Tümü"?" on":"");c.textContent=k;c.onclick=function(){kat=k==="Tümü"?"":k;[].forEach.call($("szk").children,function(x){x.classList.toggle("on",x===c)});szCiz()};$("szk").appendChild(c)});
-  $("ara").oninput=szCiz;szCiz();
+
+  /* ülke bilgi kartları */
+  var uBol="",uDp=false;
+  function uCiz(){
+    var g=$("u-g"),q=$("u-ara").value.trim().toLocaleLowerCase("tr"),n=0;g.textContent="";
+    UL.slice().sort(function(a,b){return a.a.localeCompare(b.a,"tr")}).forEach(function(u){
+      if(uBol&&u.r!==uBol)return;if(uDp&&u.s!==DP)return;
+      if(q&&(u.a+" "+u.r+" "+u.o).toLocaleLowerCase("tr").indexOf(q)<0)return;n++;
+      var c=document.createElement("article");c.className="uk";
+      var f=document.createElement("span");f.className="bay";f.textContent=u.b;
+      var h=document.createElement("h3");h.textContent=u.a;
+      var t=document.createElement("span");t.className="tg2"+(u.s===DP?" dp":"");t.textContent=u.r+" · "+u.s;
+      var i=document.createElement("div");i.className="ist";
+      [["Nüfus",u.n],["GSYH",u.g]].forEach(function(x){var e=document.createElement("span"),b=document.createElement("b");b.textContent=x[1];e.append(x[0]+": ",b);i.appendChild(e)});
+      var p=document.createElement("p");p.textContent=u.o;
+      var det=document.createElement("details");det.className="uy";var sm=document.createElement("summary");sm.textContent="Ayrıntılar";var dl=document.createElement("dl");
+      function row(k,v){var dt=document.createElement("dt");dt.textContent=k;var dd=document.createElement("dd");if(typeof v==="string")dd.textContent=v;else dd.appendChild(v);dl.append(dt,dd)}
+      row("Başkent",u.k);row("BM üyeliği",u.y+" yılından beri");
+      row("BM’deki rolü",u.s===DP?"Güvenlik Konseyi daimi üyesi: veto hakkı vardır, esaslı bir kararı tek başına engelleyebilir.":"Genel Kurul üyesi: bir oyu vardır. Güvenlik Konseyi’nde ancak seçilirse iki yıllık geçici üye olabilir.");
+      if(u.bl.length){var bw=document.createElement("div");bw.className="bl";u.bl.forEach(function(x){var e=document.createElement("i");e.textContent=x;bw.appendChild(e)});row("Üyesi olduğu gruplar",bw)}
+      var ad=UL.filter(function(z){return z!==u}).map(function(z){var k=z.bl.filter(function(x){return u.bl.indexOf(x)>-1&&x!=="G20"&&x!=="AU"}).length;return{z:z,k:k+(z.r===u.r?.5:0)}}).filter(function(x){return x.k>=1}).sort(function(a,b){return b.k-a.k||a.z.a.localeCompare(b.z.a,"tr")}).slice(0,5);
+      if(ad.length)row("Doğal ittifak adayları",ad.map(function(x){return x.z.b+" "+x.z.a}).join(", ")+" (ortak gruplara göre; gündeme göre değişir)");
+      var RS={AF:"Borç, iklim finansmanı ve barış gücü konularında Afrika’nın ortak sesi gündemi nasıl etkiliyor?",AM:"Komşuların ve bölgesel örgütlerin gündemdeki pozisyonunu nasıl şekillendiriyor?",AS:"Bölgesel güvenlik ve ticaret ortaklıkların gündemdeki tutumunu nasıl etkiliyor?",AV:"Avrupa güvenliği, enerji ve ittifaklar gündemdeki tutumunu nasıl belirliyor?",OD2:"Bölgesel istikrar ve enerji çıkarların gündemdeki tutumunu nasıl belirliyor?",OK:"Deniz seviyesi, Pasifik güvenliği ve iklim finansmanı konusundaki önceliklerin neler?"};
+      var q=[RS[{Afrika:"AF",Amerika:"AM",Asya:"AS",Avrupa:"AV","Orta Doğu":"OD2",Okyanusya:"OK"}[u.r]],u.s===DP?"Vetoyu hangi koşullarda kullanırsın, kullanmamak için hangi tavizleri verirsin?":"Küçük veya orta ölçekli bir güç olarak masada nasıl ağırlık kazanırsın?",u.bl.length?u.bl[0]+" içindeki ülkelerle ortak bir karar taslağı yazabilir misin?":"Hangi ülkelerle ortak karar taslağı yazarsın, hangileriyle pazarlık edersin?","Ülken son yıllarda benzer kararlarda nasıl oy verdi? (BM Dijital Kütüphanesi’nde oylama kayıtlarına bak.)","Kırmızı çizgilerin neler, hangi konularda esneyebilirsin?"].filter(Boolean);
+      var ul=document.createElement("ul");q.forEach(function(x){var li=document.createElement("li");li.textContent=x;ul.appendChild(li)});row("Hazırlık soruları",ul);
+      det.append(sm,dl);
+      var d=document.createElement("button");d.type="button";d.className="btn kucuk hafif";d.textContent="Başvuruda tercih et";
+      d.onclick=function(){var a=$("f-u1"),b=$("f-u2");if(a.value===u.a||b.value===u.a){toast(u.a+" zaten tercihlerinde");return}
+        if(a.value==="Farketmez")a.value=u.a;else b.value=u.a;toast(u.a+" tercihlerine eklendi")};
+      c.append(f,h,t,i,p,det,d);g.appendChild(c)});
+    $("u-say").textContent=n+" ülke gösteriliyor";
+    if(!n){var e=document.createElement("p");e.textContent="Sonuç yok.";g.appendChild(e)}}
+  var uk=$("u-k");
+  [["Tümü","",0],["Daimi üye","",1]].concat([].concat(AF,AM,AS,AV,OD2,OK).sort(function(a,b){return a.localeCompare(b,"tr")}).map(function(r){return[r,r,0]})).forEach(function(k,ix){
+    var c=document.createElement("button");c.type="button";c.className="chip"+(ix===0?" on":"");c.textContent=k[0];
+    c.onclick=function(){uBol=k[1];uDp=!!k[2];[].forEach.call(uk.children,function(x){x.classList.toggle("on",x===c)});uCiz()};uk.appendChild(c)});
+  $("u-ara").oninput=uCiz;uCiz();
+
+  /* hazırlık listesi */
+  var HZ=[["Ülkeni ve organını öğren","Ülkenin konumu, yönetim biçimi, ittifakları ve komitedeki rolü (örn. daimi üye mi, değil mi). Ülke bilgi kartları iyi bir başlangıçtır."],
+   ["Temel verileri topla","Nüfus, ekonomi, ticaret ortakları, ana ihracat kalemleri. Dünya Bankası ve BM istatistik sayfaları güvenilir kaynaklardır."],
+   ["BM geçmişini araştır","Ülkenin benzer konularda nasıl oy verdiği, hangi belgeleri imzaladığı. BM Dijital Kütüphanesi’nde oylama kayıtlarına bakılabilir."],
+   ["Gündemi çok yönlü oku","Konunun nedenlerini, bugünkü durumu ve farklı ülkelerin görüşlerini oku; ülkenin dışişleri bakanlığı açıklamalarını bul."],
+   ["Tutum belgesini yaz","Rehber bölümündeki iskeleti kullan: konu özeti, geçmiş tutum, çıkarlar ve kırmızı çizgiler."],
+   ["Açılış konuşmanı hazırla","60 saniyelik, üç nokta ve bir çağrıdan oluşan konuşmanı sesli prova et."],
+   ["İttifakları ve kırmızı çizgileri belirle","Hangi ülkelerle yakın, hangileriyle karşıtsın? Nelerden asla taviz vermezsin? Kısa bir liste yap."],
+   ["Usulü prova et","Söz isteme, önerge ve oylama adımlarını Simülasyon bölümünde ve rehberde gözden geçir."]],hzK="bm-hz",hzD=[];
+  try{hzD=JSON.parse(localStorage.getItem(hzK)||"[]")}catch(e){}
+  function hzK2(){try{localStorage.setItem(hzK,JSON.stringify(hzD))}catch(e){}}
+  function hzCiz(){var l=$("hz-l");l.textContent="";
+    HZ.forEach(function(x,i){var lb=document.createElement("label"),ch=document.createElement("input"),d=document.createElement("div"),b=document.createElement("b"),sp=document.createElement("span");
+      ch.type="checkbox";ch.checked=hzD.indexOf(i)>-1;b.textContent=x[0];sp.textContent=x[1];d.append(b,sp);lb.append(ch,d);
+      ch.onchange=function(){hzD=hzD.filter(function(k){return k!==i});if(ch.checked)hzD.push(i);hzK2();hzSay()};l.appendChild(lb)});hzSay()}
+  function hzSay(){$("hz-b").style.width=Math.round(hzD.length/HZ.length*100)+"%";$("hz-t").textContent=hzD.length+" / "+HZ.length+" adım tamamlandı";$("hz-l").querySelectorAll("input").forEach(function(c,i){c.checked=hzD.indexOf(i)>-1})}
+  $("hz-s").onclick=function(){hzD=[];hzK2();hzSay()};hzCiz();
 
   /* kopyala düğmeleri */
   function kopya(el){var t=el.textContent;function ok(){toast("Kopyalandı")}
@@ -679,6 +781,23 @@ Birincisi, [sorunun ülkemize etkisini gösteren bir olgu veya rakam].
   var R=document.querySelectorAll(".rv");
   if("IntersectionObserver"in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});R.forEach(function(e){io.observe(e)})}else R.forEach(function(e){e.classList.add("in")});
   document.querySelectorAll(".kart").forEach(function(k){k.addEventListener("pointermove",function(e){var r=k.getBoundingClientRect();k.style.setProperty("--mx",(e.clientX-r.left)+"px");k.style.setProperty("--my",(e.clientY-r.top)+"px")})});
+})();
+</script>
+<script>
+/* Yönetimdeki aç/kapa anahtarı: content.json → pg["bm-calistayi"]. content.json okunursa yalnızca true ise sayfa görünür.
+   Okunamazsa: canlı sitede (github.io) kapalı kalır; bilgisayarda ve önizlemede görünür. */
+(function(){
+  function goster(acik){
+    document.documentElement.classList.toggle("bm-acik",acik);
+    document.getElementById("bm-kapali").hidden=acik;
+    var h=location.hash,e=acik&&h&&h.indexOf("#/")!==0&&document.getElementById(h.slice(1));
+    if(e)e.scrollIntoView();
+  }
+  if(location.protocol==="file:"){goster(true);return} /* bilgisayarda önizleme */
+  fetch("content.json",{cache:"no-store"})
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+    .then(function(d){goster(!!(d&&d.pg&&d.pg["bm-calistayi"]===true))})
+    .catch(function(){goster(!/\.github\.io$/i.test(location.hostname))});
 })();
 </script>
 </body>
