@@ -442,7 +442,7 @@ Birincisi, [sorunun ülkemize etkisini gösteren bir olgu veya rakam].
   </main>
 </div>
 
-<footer>© 2026 Eko-Log · Ekonomi ve Diyalog Topluluğu &nbsp;•&nbsp; <a href="index.html">eko-log.github.io</a></footer>
+<footer>© 2026 Eko-Log · Ekonomi ve Diyalog Topluluğu &nbsp;•&nbsp; <a href="index.html">eko-log.com.tr</a></footer>
 <div id="toast" role="status"></div>
 
 <script>
@@ -785,7 +785,7 @@ Birincisi, [sorunun ülkemize etkisini gösteren bir olgu veya rakam].
 </script>
 <script>
 /* Yönetimdeki aç/kapa anahtarı: content.json → pg["bm-calistayi"]. content.json okunursa yalnızca true ise sayfa görünür.
-   Okunamazsa: canlı sitede (github.io) kapalı kalır; bilgisayarda ve önizlemede görünür. */
+   Okunamazsa: canlı sitede (eko-log.com.tr) kapalı kalır; bilgisayarda ve önizlemede görünür. */
 (function(){
   function goster(acik){
     document.documentElement.classList.toggle("bm-acik",acik);
@@ -797,7 +797,7 @@ Birincisi, [sorunun ülkemize etkisini gösteren bir olgu veya rakam].
   fetch("content.json",{cache:"no-store"})
     .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
     .then(function(d){goster(!!(d&&d.pg&&d.pg["bm-calistayi"]===true))})
-    .catch(function(){goster(!/\.github\.io$/i.test(location.hostname))});
+    .catch(function(){goster(!/(^|\.)eko-log\.com\.tr$|\.github\.io$/i.test(location.hostname))});
 })();
 </script>
 </body>
