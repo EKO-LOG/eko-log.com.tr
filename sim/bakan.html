@@ -134,7 +134,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-sm font-semibold text-slate-300 mb-2">Devlet Adamı / Bürokrat Adı:</label>
-                            <input type="text" id="player-name" value="Berat Çelikel" class="w-full bg-navy-900 border border-slate-700 rounded-xl p-3 text-slate-100 focus:ring-2 focus:ring-gold-500 focus:outline-none">
+                            <input type="text" id="player-name" value="" placeholder="Adınızı yazın" maxlength="40" autocomplete="off" class="w-full bg-navy-900 border border-slate-700 rounded-xl p-3 text-slate-100 focus:ring-2 focus:ring-gold-500 focus:outline-none">
                         </div>
                         <div>
                             <label class="block text-sm font-semibold text-slate-300 mb-2">Simülasyon Zorluğu:</label>
@@ -181,7 +181,7 @@
                     <div class="p-4 border-b border-slate-800/60 bg-slate-900/40">
                         <div class="text-[11px] text-slate-400">Aktif Görev Yetkisi:</div>
                         <div id="sidebar-role-name" class="text-xs font-bold text-slate-100 truncate mt-0.5">SAM Direktörü</div>
-                        <div id="sidebar-player-name" class="text-xs text-gold-400 mt-1 font-semibold">Berat Çelikel</div>
+                        <div id="sidebar-player-name" class="text-xs text-gold-400 mt-1 font-semibold"></div>
                     </div>
 
                     <nav class="p-3 space-y-1">
@@ -7732,6 +7732,875 @@
   ]
 };
 
+
+        /* ===== EK SENARYOLAR (her kadroya +6 karar) ===== */
+        (function(){
+            const KEYS=['b','a','i','r','c'];
+            const EF=['budget','approval','influence','reputation','crisis'];
+            function X(role, list){
+                if(!SCENARIOS[role]) SCENARIOS[role]=[];
+                list.forEach(function(sc){
+                    SCENARIOS[role].push({
+                        title: sc[0],
+                        description: sc[1],
+                        options: sc[2].map(function(o){
+                            const effects={};
+                            EF.forEach(function(k,n){ effects[k]=o[n+1]; });
+                            return { text:o[0], effects:effects, headline:o[6] };
+                        })
+                    });
+                });
+            }
+X('sam_dir',[
+['Arktik ve Kutup Stratejisi: Bilimsel Varlık mı, Jeopolitik Pay mı?','Kutup bölgelerinde buzulların çekilmesiyle yeni deniz yolları açılıyor. SAM, Türkiye’nin kutup politikası için seçenekleri Cumhurbaşkanlığına sunacak.',[
+['Kalıcı Kutup Araştırma İstasyonu Kur ve Bilim Diplomasisini Öne Çıkar.',-9,5,8,12,-3,'SAM: Türkiye Kutup Bilim İstasyonu İçin Hazırlık Başladı.'],
+['Arktik Konseyi’ne Gözlemci Üyelik Başvurusunu Güçlendir.',-3,2,7,9,-2,'Türkiye’den Arktik Konseyi Gözlemciliği İçin Yeni Adım.'],
+['Kuzey Deniz Yolu İçin Lojistik Ortaklıkları Araştır.',-6,4,9,6,2,'SAM Raporu: Kuzey Deniz Yolu Türk Lojistiği İçin Fırsat Olabilir.'],
+['Önce Üniversitelerle Ortak Bir Kutup Araştırmaları Merkezi Kur.',-4,3,5,10,-2,'Üniversitelerden Ortak Kutup Araştırmaları Merkezi.'],
+['Konuyu Ertele; Öncelik Yakın Havza Güvenliğinde Kalsın.',0,-2,-3,-4,1,'SAM Kutup Dosyasını Rafa Kaldırdı.']]],
+['Siber Diplomasi: Dezenformasyon Kampanyalarına Karşı Strateji','Yabancı kaynaklı sahte hesap ağları Türkiye aleyhine koordineli içerik yayıyor. SAM karşı strateji önerecek.',[
+['Dezenformasyonla Mücadele Merkezi Kurup Hızlı Doğrulama Hattı Aç.',-8,6,9,8,-6,'Dezenformasyonla Mücadele İçin Hızlı Doğrulama Hattı Devrede.'],
+['Platform Şirketleriyle Ortak İçerik Moderasyon Protokolü İmzala.',-4,3,7,7,-4,'Platformlarla Dezenformasyon Protokolü Hazırlanıyor.'],
+['Uluslararası Siber Normlar İçin BM Girişimi Başlat.',-3,2,6,11,-3,'Türkiye’den BM’de Siber Norm Girişimi.'],
+['Medya Okuryazarlığı Kampanyası Düzenle.',-5,7,4,6,-5,'Ülke Genelinde Medya Okuryazarlığı Seferberliği.'],
+['Kampanyalara Yanıt Verme; Kendi Anlatımızı Güçlendir.',-2,1,2,-2,3,'SAM: Yanıt Yerine Kendi Anlatımıza Odaklanılacak.']]],
+['Karadeniz Güvenlik Mimarisi: Ortak Deniz Tatbikatları ve Mayın Tehdidi','Karadeniz’deki seyir güvenliği riskleri ticaret gemilerini tehdit ediyor. SAM kıyıdaş iş birliği modelini değerlendiriyor.',[
+['Kıyıdaş Ülkelerle Ortak Mayın Tarama Görev Gücünü Genişlet.',-10,5,10,10,-6,'Karadeniz’de Ortak Mayın Tarama Görev Gücü Genişliyor.'],
+['Montrö Boğazlar Rejiminin Korunmasını Vurgulayan Hukuki Mütalaa Yayımla.',-1,3,6,7,-3,'SAM’dan Montrö Rejimine Vurgu Yapan Hukuki Mütalaa.'],
+['Sigorta ve Seyir Güvenliği İçin Uluslararası Garanti Mekanizması Öner.',-6,4,7,9,-4,'Karadeniz Seyir Güvenliği İçin Garanti Mekanizması Önerisi.'],
+['NATO Dışı Çok Taraflı Bir Karadeniz Güven Platformu Kur.',-5,3,8,8,-5,'Karadeniz Güven Platformu Fikri Masada.'],
+['Sadece Ulusal Deniz Devriyelerini Artır.',-7,5,4,-2,4,'Karadeniz’de Ulusal Devriyeler Artırıldı.']]],
+['Uzay ve Uydu Diplomasisi: Veri Paylaşımı ve Yörünge Yönetimi','Uydu iletişimi ve yörünge yönetimi yeni bir diplomasi alanı oluşturuyor. SAM, Türkiye’nin uzay stratejisi için öneri hazırlıyor.',[
+['Gelişmekte Olan Ülkelerle Uydu Veri Paylaşım Platformu Kur.',-8,4,8,13,-3,'Türkiye’den Uydu Veri Paylaşım Platformu Girişimi.'],
+['Yerli Haberleşme Uydularına Öncelik Veren Ulusal Uzay Doktrini Hazırla.',-12,6,12,5,2,'Ulusal Uzay Doktrini Taslağı Cumhurbaşkanlığına Sunuldu.'],
+['Uzay Çöpü Yönetimi İçin Uluslararası Standart Teklifi Sun.',-3,2,5,10,-2,'Türkiye’den Uzay Çöpü Standardı Önerisi.'],
+['Özel Sektör Uydu Girişimlerine Dış Pazar Desteği Ver.',-7,5,6,7,-2,'Uydu Girişimcilerine İhracat Desteği.'],
+['Dış İş Birliğine Gitme; Önce Ulusal Kapasiteyi Tamamla.',-4,2,3,-3,1,'Uzay Politikasında Önce Ulusal Kapasite Vurgusu.']]],
+['Düşünce Kuruluşları Ağı: Bağımsız Analizlerin Dış Politikadaki Rolü','Yurt içi ve yurt dışı düşünce kuruluşlarıyla ilişkiler SAM’in kamuoyundaki etkisini belirliyor.',[
+['Ortak Yayın Programı ve Yıllık Uluslararası Konferans Düzenle.',-7,4,8,11,-2,'SAM Uluslararası Politika Konferansı Hazırlığında.'],
+['Genç Araştırmacılar İçin Uluslararası Staj ve Değişim Programı Aç.',-5,5,5,9,-2,'SAM’dan Genç Araştırmacılara Değişim Programı.'],
+['Açık Veri Politikasıyla Raporların Tamamını Kamuya Aç.',-2,6,4,8,-3,'SAM Raporları Kamuoyuna Açılıyor.'],
+['Özel Danışma Grubu Kurup Raporları Kapalı Tut.',-2,-1,7,-3,2,'SAM Kapalı Danışma Grubuyla Çalışacak.'],
+['Yalnızca Üst Düzey Yöneticilere Brifing Hazırla.',0,-2,3,-4,1,'SAM Analizleri Sınırlı Dolaşımda Kalacak.']]],
+['Orta Koridor ve Bağlantısallık: Avrasya Ulaştırma Hatları','Orta Koridor üzerindeki demiryolu ve liman yatırımları, Türkiye’nin Avrasya’daki konumunu yeniden tanımlıyor.',[
+['Transit Ülkelerle Çok Taraflı Gümrük ve Tarife Uyumu Anlaşması Teklif Et.',-8,5,10,10,-4,'Orta Koridor İçin Tarife Uyumu Girişimi.'],
+['Demiryolu ve Liman Yatırımları İçin Ortak Fon Kurulmasını Öner.',-14,5,11,8,-3,'Orta Koridor Ortak Yatırım Fonu Önerisi.'],
+['Dijital Taşıma Belgesi ve E-Gümrük Standardı Geliştir.',-6,4,8,9,-5,'Orta Koridor’da Dijital Taşıma Belgesi Dönemi.'],
+['Kuzey ve Güney Alternatif Güzergâhlarla Rekabeti Analiz Et.',-3,2,6,4,0,'SAM: Koridor Rekabeti İçin Analiz Hazırlandı.'],
+['Yalnızca İkili Anlaşmalarla İlerle.',-3,2,3,-2,1,'Orta Koridor’da İkili Anlaşmalar Öne Çıktı.']]]
+]);
+X('presidency',[
+['Ulusal Güvenlik Konseyi: Bölgesel Gerilim ve Çok Katmanlı Karar','Komşu coğrafyadaki gerilim tırmanıyor; Konsey diplomasi, caydırıcılık ve sivil koruma arasında bir tavır belirleyecek.',[
+['Önce Diplomatik Kanalları Güçlendir ve Arabulucu Rolü Üstlen.',-6,5,9,13,-8,'Cumhurbaşkanlığı: Bölgesel Gerilimde Arabuluculuk Açıklaması.'],
+['Caydırıcılığı Artıran Sınırlı Askeri Hazırlık Başlat.',-14,6,12,-4,10,'Güvenlik Konseyi Sonrası Sınırlı Hazırlık Kararı.'],
+['Sivil Koruma ve Tahliye Planlarını Güncelle.',-8,7,6,5,-6,'Sivil Koruma Planları Gözden Geçiriliyor.'],
+['Müttefiklerle Ortak Açıklama Yap ve Ortak Tatbikat Planla.',-5,4,8,8,-2,'Müttefiklerle Ortak Güvenlik Duruşu Mesajı.'],
+['Kamuoyuna Sakin Kalma Çağrısı Yapıp Gelişmeleri İzle.',0,2,2,2,1,'Cumhurbaşkanlığı: Gelişmeler Yakından İzleniyor.']]],
+['Kamu Personel Rejimi: Verimlilik, Liyakat ve Maaş Dengesi','Kamu personelinin maaş ve kariyer düzenine ilişkin reform talepleri yoğunlaşıyor.',[
+['Liyakat ve Performans Esaslı Kariyer Sistemine Geçiş Yap.',-8,4,10,8,-4,'Kamuda Liyakat ve Performans Esaslı Kariyer Sistemi.'],
+['Düşük Maaşlı Kadrolara Toplu İyileştirme Yap.',-22,12,4,3,-6,'Kamu Çalışanlarına Toplu Maaş İyileştirmesi.'],
+['Yeni Alımları Sınırlandırıp Dijital Dönüşümle Verimlilik Sağla.',8,-4,6,2,3,'Kamuda Dijital Verimlilik Programı Başladı.'],
+['Hizmet İçi Eğitim ve Uzmanlık Akademisi Kur.',-6,3,6,9,-3,'Kamu Yönetimi Uzmanlık Akademisi Kuruluyor.'],
+['Mevcut Düzeni Koru.',0,-3,0,-2,3,'Kamu Personel Rejiminde Değişiklik Yapılmadı.']]],
+['Yerli Teknoloji Atılımı: Otomotiv, Yarı İletken ve Batarya','Stratejik teknoloji yatırımlarında devlet ne kadar rol alacak? Kabine bir sanayi politikası modeli seçecek.',[
+['Yarı İletken ve Batarya İçin Büyük Ölçekli Devlet Yatırım Fonu Kur.',-20,7,13,12,-3,'Stratejik Teknoloji Yatırım Fonu Kuruluyor.'],
+['Özel Sektörle Ortak Yatırım Modeli ve Vergi Teşviki Sun.',-12,6,9,8,-2,'Yerli Teknoloji İçin Ortak Yatırım Modeli.'],
+['Ar-Ge Merkezlerine Vergi Bağışıklığı Tanı.',-9,5,7,9,-1,'Ar-Ge Merkezlerine Yeni Vergi Avantajı.'],
+['Yurt Dışı Üreticilere Yerli Üretim Şartlı Teşvik Aç.',-7,4,8,6,0,'Yabancı Yatırımcıya Yerli Üretim Şartlı Teşvik.'],
+['Piyasa Koşullarına Bırak; Devlet Müdahale Etmesin.',6,-3,-2,-4,2,'Teknoloji Politikasında Piyasa Yaklaşımı Öne Çıktı.']]],
+['Su ve Kuraklık Seferberliği: Barajlar, Tarım ve Şehirler','Kuraklık nedeniyle baraj doluluk oranları kritik seviyeye düşüyor; Kabine bir su yönetimi paketi açıklayacak.',[
+['Ulusal Su Yönetimi Kanunu ve Havza Bazlı Tahsis Sistemi Çıkar.',-9,5,12,9,-6,'Ulusal Su Yönetimi Kanunu Teklifi Hazırlandı.'],
+['Damla Sulama ve Tarımsal Su Verimliliği Desteği Ver.',-12,8,7,8,-5,'Çiftçiye Damla Sulama Desteği.'],
+['Kentlerde Şebeke Kayıplarını Azaltacak Yenileme Programı Başlat.',-15,7,6,6,-7,'Şebeke Kayıplarına Karşı Ulusal Program.'],
+['Deniz Suyu Arıtma Tesislerine Yatırım Yap.',-18,5,8,7,-4,'Deniz Suyu Arıtma Yatırımı Açıklandı.'],
+['Geçici Kısıtlamalarla Kriz Dönemini Yönet.',0,-5,2,-2,4,'Su Kısıtlamaları Gündemde.']]],
+['Dijital Devlet ve Veri Egemenliği: Bulut, Yapay Zekâ ve Güvenlik','Kamu verilerinin nerede ve nasıl saklanacağı ulusal güvenlik başlığı haline geldi.',[
+['Ulusal Kamu Bulutu ve Yerli Veri Merkezleri Kur.',-18,5,12,8,-5,'Ulusal Kamu Bulutu Projesi Duyuruldu.'],
+['Veri Koruma Kanununu Uluslararası Standartlarla Uyumlu Güncelle.',-4,5,6,11,-3,'Kişisel Verilerin Korunmasında Yeni Düzenleme.'],
+['E-Devlet’i Tek Kimlikli Süper Uygulamaya Dönüştür.',-10,8,8,7,-2,'E-Devlet Tek Uygulamada Birleşiyor.'],
+['Kritik Altyapılar İçin Siber Dayanıklılık Zorunluluğu Getir.',-8,3,9,6,-8,'Kritik Altyapılara Siber Dayanıklılık Şartı.'],
+['Mevcut Sistemleri Kademeli Olarak İyileştir.',-3,1,2,0,1,'Dijital Devlette Kademeli İyileştirme.']]],
+['Enflasyonla Mücadele Eylem Planı: Fiyat İstikrarı ve Sosyal Denge','Fiyat artışları hane halkını zorluyor; Kabine bir istikrar paketi belirlemek zorunda.',[
+['Sıkı Para ve Maliye Politikasıyla Katı Disiplin Programı Uygula.',14,-6,10,10,-3,'Katı Disiplin Programı Açıklandı.'],
+['Hedefli Gelir Desteğiyle Dar Gelirliyi Koru.',-14,10,6,4,-4,'Dar Gelirliye Hedefli Destek Paketi.'],
+['Gıda Tedarik Zincirinde Verimlilik ve Rekabet Düzenlemeleri Yap.',-6,6,8,7,-3,'Gıda Tedarik Zincirinde Rekabet Reformu.'],
+['Temel Mallarda Geçici Fiyat Tavanı Uygula.',-7,8,3,-5,5,'Temel Mallarda Fiyat Tavanı Uygulaması.'],
+['Beklenti Yönetimi İçin Şeffaf Yol Haritası ve Sosyal Diyalog Başlat.',-2,4,7,8,-4,'Enflasyonla Mücadelede Sosyal Diyalog Platformu.']]]
+]);
+X('min_foreign',[
+['AB İlişkileri: Gümrük Birliği Güncellemesi ve Vize Serbestisi','AB ile Gümrük Birliği’nin güncellenmesi ve vize kolaylaştırması masada. Bakanlık müzakere stratejisini belirleyecek.',[
+['Teknik Müzakere Heyetini Güçlendirip Paket Anlaşma Hedefle.',-6,6,9,10,-4,'Dışişleri: AB ile Paket Müzakere Hedefi.'],
+['Vize Serbestisi Kriterlerini Tek Tek Tamamlayacak Eylem Planı Aç.',-5,7,7,8,-3,'Vize Serbestisi İçin Eylem Planı.'],
+['Gümrük Birliği Güncellemesini Ayrı Bir Başlık Olarak Öne Çıkar.',-3,5,8,7,-2,'Gümrük Birliği Güncelleme Müzakereleri.'],
+['Kamuoyunda Beklenti Yönetimi İçin Sakin Dil Kullan.',0,2,4,3,-1,'Dışişleri AB Sürecinde Sakin Dil Seçti.'],
+['AB Dışı Pazarlara Yönelip Süreci Askıya Al.',0,-3,-2,-5,3,'AB Süreci Askıda; Alternatif Pazarlar Öne Çıktı.']]],
+['Sınır Anlaşmazlığı: Komşu Ülkeyle Gerilimli Kıyı Hattı','Komşu ülkeyle sınır hattında tırmanan söylem, balıkçı ve ticaret trafiğini etkiliyor.',[
+['Ortak Sınır Komisyonunu Yeniden Toplayıp Gerilimi Düşür.',-3,4,8,10,-7,'Ortak Sınır Komisyonu Yeniden Toplanıyor.'],
+['Uluslararası Hukuka Dayalı Bir Tahkim Önerisi Sun.',-4,3,6,11,-4,'Dışişleri’nden Tahkim Önerisi.'],
+['Balıkçı ve Ticaret İçin Geçici Güvenli Geçiş Protokolü İmzala.',-2,6,5,7,-5,'Sınırda Geçici Güvenli Geçiş Protokolü.'],
+['Sert Bir Nota Verip Kararlılığını Göster.',0,5,5,-6,8,'Dışişleri’nden Sert Nota.'],
+['Üçüncü Ülke Arabuluculuğu İçin Temas Kur.',-2,3,7,8,-4,'Arabuluculuk İçin Temaslar Başladı.']]],
+['Afrika Açılımı: Büyükelçilik Ağı ve Kalkınma Ortaklığı','Afrika’da yeni diplomatik temsilcilikler ve kalkınma projeleri için bütçe kararı gerekiyor.',[
+['Yeni Büyükelçilikler Açıp Kalkınma Ortaklığı Programını Genişlet.',-16,5,12,14,-3,'Afrika’da Yeni Temsilcilikler Açılıyor.'],
+['Sağlık ve Eğitim Odaklı İnsani Kalkınma Projeleri Başlat.',-12,7,7,12,-4,'Afrika’ya Sağlık ve Eğitim Odaklı Destek.'],
+['Burs ve Mesleki Eğitim Programlarını Artır.',-8,6,6,10,-2,'Afrikalı Öğrencilere Yeni Burs Kontenjanları.'],
+['Yatırımcı İş Heyetleriyle Ticaret Odaklı Diplomasiye Ağırlık Ver.',-6,4,9,8,-1,'Afrika’ya İş Heyeti Seferberliği.'],
+['Mevcut Temsilcilik Ağıyla Yetin.',0,-1,-2,-3,1,'Afrika Politikasında Mevcut Yapı Korundu.']]],
+['BM Güvenlik Konseyi: Kritik Oylama ve İttifak Hesapları','Konseyde bir insani yardım koridoru kararı oylanacak; ittifaklar farklı tavırlar bekliyor.',[
+['Karar Taslağına Destek Verip Ortak Önerge Hazırla.',-2,5,8,12,-3,'Türkiye BM’de İnsani Koridor Kararına Destek Verdi.'],
+['Çekimser Kalıp Taraflar Arasında Denge Politikası Sürdür.',0,1,3,0,0,'Türkiye BM Oylamasında Çekimser Kaldı.'],
+['Taslağın Değiştirilmesi İçin Kulis Diplomasisi Yürüt.',-3,3,8,6,-2,'BM’de Karar Taslağı İçin Yoğun Kulis.'],
+['Karara Karşı Çıkıp Egemenlik Vurgusu Yap.',0,3,3,-8,6,'Türkiye BM’de Karara Karşı Çıktı.'],
+['Genel Kurul’a Taşıyarak Daha Geniş Mutabakat Ara.',-3,2,6,9,-3,'Konu BM Genel Kurulu’na Taşındı.']]],
+['Büyükelçilik Güvenliği Krizi: Diplomatik Misyona Yönelik Tehdit','Yurt dışındaki bir büyükelçiliğe yönelik tehdit raporları geldi; Bakanlık misyon güvenliği için karar verecek.',[
+['Misyonu Geçici Olarak Küçültüp Personelin Tahliyesini Başlat.',-5,3,4,-2,-5,'Dışişleri Misyon Personelini Güvenliğe Aldı.'],
+['Ev Sahibi Ülke Güvenlik Birimleriyle Ortak Koruma Planı Yap.',-4,4,7,8,-6,'Ortak Büyükelçilik Koruma Planı.'],
+['Sert Diplomatik Demarş Yapıp Güvenlik Garantisi Talep Et.',-1,4,6,3,-3,'Dışişleri’nden Güvenlik Garantisi Talebi.'],
+['Teknolojik Güvenlik Altyapısını Tüm Misyonlarda Yenile.',-12,3,6,6,-8,'Tüm Misyonlarda Güvenlik Altyapısı Yenileniyor.'],
+['Mevcut Önlemlerin Yeterli Olduğunu Açıkla.',0,-2,-2,-6,6,'Dışişleri: Mevcut Önlemler Yeterli.']]],
+['Türk Devletleri Teşkilatı: Ekonomik ve Kültürel Entegrasyon','Teşkilat üyeleriyle ortak yatırım fonu ve kültürel iş birliği talepleri artıyor.',[
+['Ortak Yatırım Fonu ve Ticaret Kolaylaştırma Paketi Öner.',-12,5,11,10,-3,'Teşkilat İçin Ortak Yatırım Fonu Önerisi.'],
+['Ortak Eğitim ve Kültür Programları Başlat.',-6,6,6,11,-2,'Ortak Eğitim ve Kültür Programları.'],
+['Ulaştırma Hatlarında Entegre Gümrük Sistemi Kur.',-8,4,9,8,-4,'Entegre Gümrük Sistemi Çalışması.'],
+['Savunma ve Güvenlik İş Birliği Çerçevesi Geliştir.',-9,4,10,5,3,'Savunma İş Birliği Çerçevesi Görüşülüyor.'],
+['Her Üyeyle İkili İlişkilere Odaklan.',-2,2,3,-1,0,'Üyelerle İkili İlişkiler Öne Çıktı.']]]
+]);
+X('min_interior',[
+['Okul Çevresi Güvenliği: Çocuklar İçin Güvenli Alan Programı','Okul çevrelerinde güvenlik ve trafik riskleri velileri endişelendiriyor.',[
+['Okul Polisi ve Bölgesel Koruma Ekiplerini Artır.',-10,10,7,5,-6,'Okul Çevrelerinde Koruma Ekipleri Artırıldı.'],
+['Okul Önü Trafik Düzenlemeleri ve Yaya Geçişleri Yenile.',-8,8,5,4,-5,'Okul Önleri İçin Yeni Trafik Düzeni.'],
+['Veli ve Öğretmen İşbirliğiyle Mahalle Güvenlik Gönüllüleri Kur.',-4,7,4,5,-4,'Mahalle Güvenlik Gönüllüleri Programı.'],
+['Kameralı Akıllı İzleme Sistemi Kur.',-12,5,8,2,-6,'Okul Çevrelerinde Akıllı İzleme Sistemi.'],
+['Okul İdarelerinin Mevcut Önlemlerini Yeterli Say.',0,-3,-1,-3,3,'Okul Güvenliğinde Mevcut Düzen Sürüyor.']]],
+['Orman Yangınları Sonrası: Tahliye ve Yeniden Yapılanma','Yangın bölgelerinde yüzlerce hane tahliye edildi; Bakanlık yönetim modelini seçecek.',[
+['Valiliklerle Ortak Afet Koordinasyon Merkezi Kur.',-9,9,7,8,-8,'Yangın Bölgelerinde Ortak Koordinasyon Merkezi.'],
+['Zarar Gören Hanelere Hızlı Nakdi Destek Ver.',-14,12,4,4,-5,'Yangından Etkilenenlere Hızlı Destek.'],
+['Erken Uyarı ve Tahliye Mesajı Sistemini Yenile.',-8,6,6,7,-7,'Yeni Erken Uyarı Sistemi Devrede.'],
+['Orman Kenarı Yerleşimlerde Yapılaşma Denetimini Sıkılaştır.',-3,2,8,5,-4,'Orman Kenarı Yapılaşmaya Sıkı Denetim.'],
+['Yeniden Yapılanmayı Yerel Yönetimlere Bırak.',4,-4,-2,-4,4,'Yeniden Yapılanma Yerel Yönetimlere Devredildi.']]],
+['Siber Dolandırıcılık: Telefon ve İnternet Üzerinden Mağduriyet','Telefon ve internet üzerinden dolandırıcılık vakaları hızla artıyor.',[
+['Siber Suçlarla Mücadele Birimlerini Genişlet.',-8,8,8,6,-6,'Siber Suç Birimleri Genişletiliyor.'],
+['Operatör ve Bankalarla Ortak Dolandırıcılık Uyarı Sistemi Kur.',-6,8,7,7,-6,'Operatör ve Bankalarla Ortak Uyarı Sistemi.'],
+['Vatandaşa Yönelik Ulusal Farkındalık Kampanyası Başlat.',-4,7,4,5,-4,'Dolandırıcılığa Karşı Farkındalık Kampanyası.'],
+['Şüpheli Hatları Hızlıca Kapatma Yetkisini Genişlet.',-3,5,6,-1,-3,'Şüpheli Hatlara Hızlı Kapatma Yetkisi.'],
+['Bireysel Önlem Çağrısı Yapmakla Yetin.',0,-4,-1,-3,4,'İçişleri Vatandaşlara Dikkatli Olma Çağrısı Yaptı.']]],
+['Emniyet Teşkilatı Modernizasyonu: Eğitim, Teknoloji ve Çalışma Şartları','Emniyet mensuplarının çalışma şartları ve ekipman ihtiyaçları gündemde.',[
+['Mesleki Eğitim ve Psikolojik Destek Programını Genişlet.',-8,5,7,7,-5,'Emniyette Eğitim ve Destek Programı.'],
+['Teknolojik Ekipman ve Araç Filosunu Yenile.',-16,6,8,5,-5,'Emniyet Araç ve Ekipmanları Yenileniyor.'],
+['Vardiya ve Çalışma Saatlerini İyileştir.',-7,5,6,6,-4,'Emniyet Mensuplarına Yeni Vardiya Düzeni.'],
+['Toplum Destekli Polislik Modelini Yaygınlaştır.',-6,7,5,8,-6,'Toplum Destekli Polislik Yaygınlaşıyor.'],
+['Kadro ve Bütçe Sınırlarında Mevcut Yapıyı Koru.',2,-3,-1,-2,3,'Emniyet Teşkilatında Mevcut Yapı Korundu.']]],
+['Kaçak Göç Ağları: İnsan Kaçakçılığıyla Mücadele','Düzensiz göç rotalarında insan kaçakçılığı ağları güçleniyor.',[
+['Uluslararası Polis İş Birliğiyle Ağ Operasyonlarını Hızlandır.',-8,6,9,8,-6,'İnsan Kaçakçılığı Ağlarına Uluslararası Operasyon.'],
+['Kaçakçılara Karşı Mali Takip ve El Koyma Mekanizmasını Güçlendir.',-5,5,7,6,-4,'Kaçakçılık Gelirlerine Mali Takip.'],
+['Sınır Ötesi Menşe Ülkelerle Önleyici Diplomasi Geliştir.',-6,3,7,9,-4,'Menşe Ülkelerle Önleyici Göç Diplomasisi.'],
+['İnsani Koruma ve Mağdur Destek Merkezleri Aç.',-9,5,5,10,-5,'Kaçakçılık Mağdurlarına Destek Merkezleri.'],
+['Sadece Sınır Kontrolünü Artır.',-6,4,3,-2,3,'Sınır Kontrolleri Artırıldı.']]],
+['Kadına Yönelik Şiddetle Mücadele: Önleme ve Koruma Mekanizması','Şiddet vakalarında hızlı koruma ve önleme mekanizmalarını güçlendirmek için karar bekleniyor.',[
+['Acil Çağrı ve Hızlı Koruma Kararı Sistemini Güçlendir.',-9,10,7,9,-7,'Şiddete Karşı Hızlı Koruma Sistemi.'],
+['Sığınma Evi Kapasitesini Artır.',-12,9,5,9,-5,'Sığınma Evi Kapasitesi Artırılıyor.'],
+['Toplumsal Eşitlik Eğitimlerini Okullara ve Kamuya Yay.',-6,7,5,8,-5,'Toplumsal Eşitlik Eğitimleri Yaygınlaşıyor.'],
+['Elektronik İzleme ve Risk Analizi Sistemi Kur.',-10,8,8,6,-6,'Risk Analizli Elektronik İzleme Sistemi.'],
+['Mevcut Mekanizmanın Yeterli Olduğunu Belirt.',0,-6,-2,-5,5,'İçişleri: Mevcut Mekanizma Yeterli.']]]
+]);
+X('min_env',[
+['Deprem Riskli Alanlar: Yerinde Dönüşüm mü, Yeni Yerleşim mi?','Riskli yapı stokunun dönüşümünde yerinde yenileme ile yeni yerleşim alanları arasında tercih yapılacak.',[
+['Mahalle Bazlı Yerinde Dönüşüm ve Kira Yardımı Modeli Uygula.',-16,9,8,6,-6,'Mahalle Bazlı Dönüşüm ve Kira Yardımı Modeli.'],
+['Şehir Dışında Yeni Güvenli Yerleşim Alanları Oluştur.',-20,5,9,5,-5,'Yeni Güvenli Yerleşim Alanları Planlanıyor.'],
+['Zemin Etüdü Zorunluluğunu ve Mikro Bölgelemeyi Güçlendir.',-6,3,9,8,-7,'Zemin Etüdü ve Mikro Bölgeleme Zorunlu.'],
+['Yapı Denetim Sistemini Dijital Takip ve Cezalarla Sıkılaştır.',-5,5,8,7,-6,'Yapı Denetimde Dijital Takip Dönemi.'],
+['Gönüllü Dönüşüm Teşvikini Yalnızca Vergi Avantajıyla Sınırla.',-3,2,3,0,3,'Dönüşüme Yalnızca Vergi Teşviki.']]],
+['Atık Yönetimi: Sıfır Atık ve Depozito Sistemi','Ambalaj ve evsel atıkta geri kazanım oranları hedefin altında kalıyor.',[
+['Ülke Genelinde Depozito Yönetim Sistemini Zorunlu Kıl.',-9,5,8,11,-5,'Depozito Yönetim Sistemi Zorunlu Oluyor.'],
+['Belediyelerde Ayrı Toplama Altyapısını Destekle.',-12,7,6,8,-5,'Belediyelere Ayrı Toplama Desteği.'],
+['Üretici Sorumluluğu ve Geri Kazanım Katkı Payını Artır.',4,-2,7,6,-3,'Üretici Sorumluluğu Katkı Payı Artırıldı.'],
+['Okullarda ve Mahallelerde Sıfır Atık Kampanyası Yürüt.',-4,6,4,6,-3,'Sıfır Atık Kampanyası Genişliyor.'],
+['Gönüllülüğe Dayalı Mevcut Sistemi Sürdür.',0,-3,0,-3,4,'Atıkta Gönüllü Sistem Sürüyor.']]],
+['Meralar ve Biyolojik Çeşitlilik: Koruma Alanları Kararı','Koruma alanlarının genişletilmesi tarım ve turizm yatırım talepleriyle çatışıyor.',[
+['Yeni Koruma Alanları İlan Edip Ekoturizme Yönlendir.',-8,4,7,12,-4,'Yeni Koruma Alanları ve Ekoturizm Planı.'],
+['Yerel Halkla Ortak Yönetim Modelini Başlat.',-6,7,6,9,-4,'Koruma Alanlarında Ortak Yönetim Modeli.'],
+['Uydu ve Drone ile Habitat İzleme Ağı Kur.',-9,3,7,6,-3,'Habitat İzleme Ağı Kuruluyor.'],
+['Sınırlı Yatırımlara Koşullu İzin Ver.',5,-3,4,-4,2,'Koruma Alanlarında Koşullu Yatırım İzni.'],
+['Mevcut Sınırları Koru; Yeni Alan Açma.',0,0,1,-2,1,'Koruma Alanı Sınırları Aynı Kaldı.']]],
+['Kentsel Planlama: Yeşil Koridorlar ve Mahalle Yaşam Alanları','Büyük şehirlerde yoğun yapılaşma yeşil alanları azaltıyor.',[
+['Kent İçi Yeşil Koridorlar Oluşturan Ulusal Programı Başlat.',-13,8,7,10,-4,'Yeşil Koridor Ulusal Programı Başlıyor.'],
+['İmar Planlarına Kişi Başı Yeşil Alan Şartı Getir.',-3,6,8,8,-3,'İmar Planlarında Yeşil Alan Şartı.'],
+['Metruk Alanları Mahalle Parklarına Dönüştür.',-8,9,5,7,-4,'Metruk Alanlar Mahalle Parkına Dönüşüyor.'],
+['Çatı ve Cephe Yeşillendirme Teşviki Ver.',-6,5,5,8,-3,'Çatı ve Cephe Yeşillendirme Teşviki.'],
+['Yapılaşma Önceliğini Koru; Yeşil Alan Belediyelere Kalsın.',6,-4,2,-5,2,'Yeşil Alan Kararı Belediyelere Bırakıldı.']]],
+['Enerji Verimli Binalar: Isı Yalıtımı ve Sürdürülebilir Yapı Standardı','Bina sektörü enerji tüketiminin büyük payını oluşturuyor.',[
+['Isı Yalıtımı Programıyla Mevcut Binalara Hibe Ver.',-14,9,6,8,-4,'Isı Yalıtımı İçin Bina Hibe Programı.'],
+['Yeni Binalarda Sıfıra Yakın Enerji Standardı Zorunlu Kıl.',-6,3,9,10,-4,'Sıfıra Yakın Enerji Standardı Geliyor.'],
+['Bina Enerji Kimlik Belgesini Denetimli ve Görünür Hale Getir.',-3,5,6,6,-3,'Enerji Kimlik Belgesi Denetimli Olacak.'],
+['Çatı Güneş Enerjisi Kurulumlarını Teşvik Et.',-9,7,7,8,-3,'Çatılara Güneş Enerjisi Teşviki.'],
+['Standartları Gönüllü Bırak.',0,-1,0,-3,2,'Bina Standartları Gönüllü Kaldı.']]],
+['İklim Uyum Planı: Sel, Sıcak Hava Dalgası ve Kıyı Riskleri','İklim kaynaklı riskler şehir planlamasında yeni önlemler gerektiriyor.',[
+['Ulusal İklim Uyum Eylem Planını Güncelle.',-8,4,10,10,-6,'Ulusal İklim Uyum Eylem Planı Güncellendi.'],
+['Sel Riski Yüksek Bölgelerde Dere Yatakları Islahını Hızlandır.',-15,8,6,6,-7,'Dere Yatakları Islah Programı Hızlanıyor.'],
+['Sıcak Hava Dalgası İçin Kentsel Serinleme Planı Hazırla.',-7,7,5,6,-4,'Kentler İçin Serinleme Planı.'],
+['Kıyı Bölgelerinde Yükselen Deniz Seviyesi Haritalaması Yap.',-6,2,7,7,-4,'Kıyı Risk Haritalaması Başladı.'],
+['Riskleri Belediyelerin Takdirine Bırak.',0,-3,-1,-4,4,'İklim Riskleri Belediyelere Bırakıldı.']]]
+]);
+X('min_labor',[
+['Sendikal Haklar ve Toplu Sözleşme Süreçleri','Toplu sözleşme dönemi öncesinde işçi ve işveren tarafları farklı beklentiler dile getiriyor.',[
+['Üçlü Danışma Kurulunu Toplayıp Sosyal Diyaloğu Güçlendir.',-3,6,8,9,-5,'Sosyal Diyalog İçin Üçlü Danışma Kurulu Toplanıyor.'],
+['Toplu Sözleşme Kapsamını Genişleten Yasal Düzenleme Öner.',-6,8,6,6,-3,'Toplu Sözleşme Kapsamı Genişliyor.'],
+['İşverenlere Yük Getirmeyen Kademeli Bir Model Uygula.',-2,3,4,3,-2,'Toplu Sözleşmede Kademeli Model.'],
+['Arabuluculuk Mekanizmasını Hızlandır ve Uyuşmazlıkları Azalt.',-4,5,7,7,-5,'Toplu İş Uyuşmazlıklarında Hızlı Arabuluculuk.'],
+['Taraflar Arasındaki Müzakereye Müdahale Etme.',0,-2,-1,-1,2,'Bakanlık Toplu Sözleşmeye Müdahale Etmedi.']]],
+['Emeklilik Sistemi: Yaş Dengesi ve Sosyal Güvenlik Sürdürülebilirliği','Nüfusun yaşlanması sosyal güvenlik kurumlarının finansmanını zorluyor.',[
+['Kademeli Emeklilik Yaşı ve Esnek Çalışma Modeli Öner.',10,-6,8,6,-2,'Esnek Emeklilik Modeli Tartışılıyor.'],
+['Prim Tabanını Genişleten Kayıt Dışı Mücadelesi Başlat.',-6,3,9,8,-4,'Prim Tabanını Genişletme Programı.'],
+['Bireysel Emeklilik Sistemine Devlet Katkısı Artır.',-10,6,6,7,-2,'BES Devlet Katkısı Artırılıyor.'],
+['Yaşlı Bakım ve Gelir Desteği Programı Kur.',-14,8,5,8,-4,'Yaşlı Bakım ve Gelir Desteği Programı.'],
+['Mevcut Sistemi Ertele.',0,-3,0,-3,4,'Emeklilik Reformu Ertelendi.']]],
+['Mesleki Eğitim ve Beceri Dönüşümü: Sanayiye Nitelikli İşgücü','Sanayi sektörü nitelikli ara eleman bulmakta zorlanıyor.',[
+['Sanayi ile Ortak Çıraklık ve Staj Modelini Genişlet.',-8,6,8,8,-3,'Çıraklık ve Staj Modeli Genişliyor.'],
+['Dijital Beceri Kuponu ve Yeniden Eğitim Programı Başlat.',-10,7,7,7,-3,'Dijital Beceri Kuponu Programı.'],
+['Mesleki Yeterlilik Belgelerini Zorunlu Hale Getir.',-3,3,8,6,-2,'Mesleki Yeterlilik Belgesi Zorunlu.'],
+['Yerel Sanayi Odalarıyla İstihdam Garantili Kurslar Aç.',-7,8,6,6,-3,'İstihdam Garantili Meslek Kursları.'],
+['Eğitim Sorumluluğunu İşverenlere Bırak.',0,-2,0,-2,2,'Beceri Eğitimi İşverenlere Bırakıldı.']]],
+['Bakım Emeği ve Esnek Çalışma: Ebeveynler İçin Yeni Düzen','Ebeveynlerin çalışma hayatındaki dengesini kolaylaştıracak düzenlemeler gündemde.',[
+['Esnek ve Yarı Zamanlı Çalışma Hakkını Güçlendir.',-4,8,7,8,-3,'Ebeveynlere Esnek Çalışma Hakkı.'],
+['Kreş Desteği ve Gündüz Bakım Merkezlerini Yaygınlaştır.',-12,10,6,8,-4,'İşyeri Kreş Desteği Yaygınlaşıyor.'],
+['Doğum ve Babalık İzinlerini Uzat.',-9,9,5,7,-3,'Doğum ve Babalık İzinleri Uzatılıyor.'],
+['İşverenlere Aile Dostu İşyeri Sertifikası ve Vergi İndirimi Ver.',-6,6,6,7,-2,'Aile Dostu İşyeri Sertifikası.'],
+['Düzenlemeyi İşverenlerin Takdirine Bırak.',0,-4,-1,-3,3,'Aile Dostu Çalışma İşverene Bırakıldı.']]],
+['Göçmen İşgücü ve Kayıt Dışı İstihdam: Çalışma İzni Düzeni','Yabancı işgücünün çalışma izinleri ve kayıt dışı çalışma konusu denetim istiyor.',[
+['Sektörel Kotalı Çalışma İzni Sistemi Kur.',-5,3,9,6,-4,'Sektörel Kotalı Çalışma İzni Sistemi.'],
+['Kayıt Dışı İşverenlere Yönelik Denetimleri Artır.',-7,6,7,5,-5,'Kayıt Dışı İstihdam Denetimleri Artıyor.'],
+['Dil ve Mesleki Eğitimle Entegrasyonu Destekle.',-9,4,6,9,-5,'Dil ve Meslek Eğitimiyle Entegrasyon.'],
+['Dijital Tek Başvuru ve Takip Sistemi Aç.',-6,5,7,6,-3,'Çalışma İzninde Tek Başvuru Sistemi.'],
+['Yalnızca Mevcut Denetim Kapasitesini Kullan.',0,-2,0,-3,3,'Çalışma İzni Denetiminde Değişiklik Yok.']]],
+['İşsizlik Sigortası ve Aktif İşgücü Programları','İşsizlik sigortasının yeniden istihdama bağlanması için yeni model tartışılıyor.',[
+['İşsizlik Ödeneğini Eğitim ve İş Arama Şartıyla Güçlendir.',-9,6,8,7,-4,'İşsizlik Ödeneğinde Eğitim ve İş Arama Şartı.'],
+['Yeniden İstihdam Primi Ver.',-8,7,6,6,-3,'Yeniden İstihdam Primi Geliyor.'],
+['Kısa Çalışma Ödeneğini Krizlerde Otomatik Yap.',-12,8,5,6,-5,'Kısa Çalışma Ödeneğinde Otomatik Tetik.'],
+['Bölgesel İstihdam Ofislerini Güçlendir.',-6,5,6,6,-3,'Bölgesel İstihdam Ofisleri Güçleniyor.'],
+['Sistemi Değiştirmeden Mevcut Ödeneği Koru.',0,-1,0,-2,2,'İşsizlik Sigortası Mevcut Haliyle Sürüyor.']]]
+]);
+X('min_energy',[
+['Enerji Depolama ve Şebeke Esnekliği','Yenilenebilir enerji payının artması şebeke esnekliği ve depolama ihtiyacını büyütüyor.',[
+['Batarya Depolama Santralleri İçin Büyük Ölçekli İhale Aç.',-15,4,10,9,-6,'Batarya Depolama İhalesi Açılıyor.'],
+['Pompajlı Hidroelektrik Projelerini Hızlandır.',-12,3,9,7,-5,'Pompajlı Depolama Projeleri Hızlanıyor.'],
+['Akıllı Şebeke ve Talep Yönetimi Sistemlerini Yaygınlaştır.',-9,4,8,8,-5,'Akıllı Şebeke Dönüşümü.'],
+['Bölgeler Arası İletim Hatlarını Güçlendir.',-13,3,9,5,-6,'İletim Hatlarında Güçlendirme Planı.'],
+['Mevcut Şebeke Yapısıyla Devam Et.',0,-1,0,-2,4,'Şebeke Altyapısında Değişiklik Yok.']]],
+['Doğal Gaz Depolama ve Arz Güvenliği','Kış aylarında doğal gaz arz güvenliği için stratejik karar alınacak.',[
+['Yeni Depolama Kapasitesi İçin Yatırım Başlat.',-14,5,9,7,-8,'Doğal Gaz Depolama Kapasitesi Artıyor.'],
+['Tedarikçi Çeşitliliğini Artıran Uzun Vadeli Anlaşmalar Yap.',-7,4,10,8,-6,'Doğal Gaz Tedarikinde Çeşitlendirme.'],
+['Merkez Konumu Güçlendirecek Gaz Ticaret Merkezi Kur.',-8,3,11,9,-3,'Gaz Ticaret Merkezi Çalışması.'],
+['Sanayiye Esnek Tüketim Sözleşmeleri Getir.',3,-2,6,3,-4,'Sanayiye Esnek Gaz Tüketim Sözleşmeleri.'],
+['Mevcut Stok ve Anlaşmalarla Yetin.',0,-2,-1,-3,5,'Gaz Arzında Mevcut Stoklar Yeterli Denildi.']]],
+['Petrol Aramaları ve Sondaj Yatırımları','Yeni sondaj sahalarında kamu ve özel sektör rolü tartışılıyor.',[
+['Yerli Sondaj Filosuna Yeni Gemiler Ekle.',-18,6,11,8,-3,'Sondaj Filosuna Yeni Gemiler.'],
+['Özel Sektörle Risk Paylaşımlı Arama Modeli Kur.',-9,4,9,7,-3,'Risk Paylaşımlı Arama Modeli.'],
+['Uluslararası Şirketlerle Ortak Girişim Yap.',-6,3,8,7,-2,'Sondajda Uluslararası Ortak Girişim.'],
+['Saha Verisini Açıp Yatırım Çağrısı Yap.',-3,3,6,7,-2,'Saha Verileri Yatırımcıya Açıldı.'],
+['Arama Yatırımlarını Askıya Al.',6,-4,-3,-5,2,'Sondaj Yatırımları Askıya Alındı.']]],
+['Güneş ve Rüzgâr Lisans Süreçleri','Yenilenebilir projelerde lisans ve bağlantı süreçleri uzun sürüyor.',[
+['Tek Duraklı Lisans ve Bağlantı Başvuru Sistemi Kur.',-5,5,9,8,-3,'Tek Duraklı Lisans Sistemi.'],
+['Yenilenebilir Enerji Alanlarında Önceden İmar Planı Hazırla.',-6,3,8,7,-3,'Yenilenebilir Alanlar İçin Önceden Planlama.'],
+['Dağıtık Çatı Güneşi İçin Basit Başvuru Aç.',-4,8,6,7,-3,'Çatı Güneşi İçin Basit Başvuru.'],
+['Yerli Ekipman Şartıyla Yüksek Teşvik Ver.',-10,5,8,6,-2,'Yerli Ekipman Şartlı Yenilenebilir Teşvik.'],
+['Lisans Süreçlerinde Değişiklik Yapma.',0,-2,0,-3,2,'Yenilenebilir Lisans Süreçleri Aynı Kaldı.']]],
+['Elektrik Piyasası: Tarife Yapısı ve Hane Halkı Desteği','Elektrik fiyatlarının hane halkı bütçesine etkisi tartışma konusu.',[
+['Kademeli Tarifeyle Düşük Tüketimde Destek Ver.',-10,10,6,6,-5,'Kademeli Elektrik Tarifesi.'],
+['Zaman Bazlı Tarife ve Akıllı Sayaçları Yaygınlaştır.',-8,5,8,7,-4,'Zaman Bazlı Elektrik Tarifesi.'],
+['Dar Gelirli Haneler İçin Doğrudan Enerji Desteği Aç.',-12,9,5,6,-4,'Dar Gelirliye Enerji Desteği.'],
+['Piyasa Fiyatını Serbest Bırak, Vergileri Azalt.',-5,3,6,2,-2,'Elektrikte Vergi İndirimi Paketi.'],
+['Mevcut Fiyatlandırmayı Koru.',0,-2,0,-2,3,'Elektrik Tarifesinde Değişiklik Yok.']]],
+['Madenlerde Çevre ve İş Güvenliği: Rehabilitasyon Zorunluluğu','Maden sahalarında çevre ve iş güvenliği standartları sıkılaştırılıyor.',[
+['Rehabilitasyon Teminatını Artır ve Denetimleri Sıklaştır.',-4,6,8,9,-6,'Maden Sahalarında Teminat Artırıldı.'],
+['Madenlerde Dijital İş Güvenliği ve Gaz İzleme Sistemi Zorunlu Kıl.',-8,7,7,8,-8,'Madenlerde Dijital Güvenlik Zorunlu.'],
+['Yerel Halk İçin Maden Gelirinden Pay Fonu Kur.',-6,8,5,7,-4,'Maden Gelirinden Yerel Pay Fonu.'],
+['Çevre İzin Süreçlerini Bağımsız Kurullara Devret.',-3,4,7,6,-3,'Çevre İzin Süreçlerinde Bağımsız Kurul.'],
+['Mevcut Denetim Düzenini Koru.',0,-3,0,-4,4,'Maden Denetiminde Değişiklik Yapılmadı.']]]
+]);
+X('min_finance',[
+['Bütçe Disiplini: Harcama İncelemesi ve Kamu Verimliliği','Kamu harcamalarında verimlilik kazanımı sağlamak için kapsamlı bir harcama incelemesi yapılıyor.',[
+['Tüm Bakanlıklarda Sıfır Tabanlı Bütçe Uygula.',10,-4,9,8,-3,'Sıfır Tabanlı Bütçe Uygulaması.'],
+['Verimsiz Programları Sonlandırıp Tasarruf Fonu Kur.',14,-5,8,6,-2,'Verimsiz Programlar Sonlandırılıyor.'],
+['Kamu Alımlarında Merkezi Satın Alma Sistemini Güçlendir.',8,-1,7,6,-3,'Merkezi Satın Almada Yeni Dönem.'],
+['Harcama İncelemesini Sonuç Odaklı Raporlarla Kamuoyuna Aç.',0,3,6,7,-2,'Harcama İncelemesi Raporları Açık.'],
+['Mevcut Harcama Düzenini Koru.',0,0,0,-2,2,'Kamu Harcamalarında Değişiklik Yok.']]],
+['Yatırım Teşvik Sistemi: Bölgesel Dengeler ve Katma Değer','Yatırım teşviklerinin bölgesel dengesizlikleri azaltması ve katma değer üretmesi bekleniyor.',[
+['Gelişmişlik Farkı Yüksek İllerde Üst Düzey Teşvik Ver.',-12,6,8,8,-3,'Az Gelişmiş İllerde Yüksek Teşvik.'],
+['Katma Değerli Üretim ve Ar-Ge Odaklı Teşvik Modeli Kur.',-10,4,10,8,-2,'Katma Değere Odaklı Teşvik Modeli.'],
+['Yeşil Dönüşüm Yatırımlarına Vergi Avantajı Sun.',-8,4,7,9,-3,'Yeşil Yatırımlara Vergi Avantajı.'],
+['Teşvik Sürecini Dijital ve Hızlı Hale Getir.',-3,5,6,7,-2,'Teşvik Başvurusu Dijitalleşti.'],
+['Teşvik Sistemini Değiştirme.',0,-1,0,-2,1,'Teşvik Sisteminde Değişiklik Yok.']]],
+['Bankacılık Düzenlemesi: Kredi Büyümesi ve Finansal İstikrar','Kredi büyümesi ve mevduat dengesi finansal istikrar açısından izleniyor.',[
+['Makroihtiyati Tedbirlerle Kredi Büyümesini Dengele.',3,-3,9,8,-6,'Kredi Büyümesine Makroihtiyati Denge.'],
+['KOBİ ve İhracatçıya Hedefli Kredi Desteği Sağla.',-9,7,7,6,-3,'KOBİ ve İhracatçıya Hedefli Kredi.'],
+['Sermaye Yeterliliği Standartlarını Güçlendir.',-3,2,8,10,-6,'Sermaye Yeterliliğinde Yeni Standart.'],
+['Dijital Bankacılık Denetimini Artır.',-4,4,6,7,-4,'Dijital Bankacılıkta Güçlü Denetim.'],
+['Piyasa Dinamiklerine Müdahale Etme.',0,-1,-1,-3,3,'Bankacılıkta Müdahale Edilmedi.']]],
+['Katma Değer Vergisi ve Dolaylı Vergi Yapısı','Dolaylı vergilerin gelir dağılımı üzerindeki etkisi tartışılıyor.',[
+['Temel Gıdada KDV İndirimi Uygula.',-14,10,5,5,-3,'Temel Gıdada KDV İndirimi.'],
+['KDV Oranlarını Sadeleştirip İadeleri Hızlandır.',-5,4,8,8,-3,'KDV Sadeleştirme ve Hızlı İade.'],
+['Lüks Tüketimde Dolaylı Vergi Artır.',12,-4,6,3,-2,'Lüks Tüketimde Vergi Artışı.'],
+['Elektronik Fatura İle KDV Kayıp Takibi Güçlendir.',6,2,7,6,-3,'KDV Kaybına Dijital Takip.'],
+['Vergi Yapısına Dokunma.',0,0,0,-2,2,'Dolaylı Vergi Yapısı Aynı.']]],
+['Sosyal Yardım ve Mali Sürdürülebilirlik Dengesi','Sosyal harcamalar ile mali sürdürülebilirlik arasında bir denge kurulması gerekiyor.',[
+['Hedefli ve Şartlı Nakit Yardımı Programını Genişlet.',-13,9,6,7,-4,'Şartlı Nakit Yardımı Genişliyor.'],
+['Yardım Sistemini Dijital Gelir Verileriyle Doğrula.',2,3,7,6,-3,'Yardımlarda Dijital Doğrulama.'],
+['Yerel Yönetimlerle Yardım Koordinasyonu Sağla.',-6,6,6,6,-4,'Yardımlarda Yerel Koordinasyon.'],
+['Yardımları Üretime Katılım Programlarıyla Birleştir.',-9,6,7,8,-3,'Yardım ve Üretim Programı Birleşiyor.'],
+['Yardım Bütçesini Dondur.',8,-7,2,-4,3,'Sosyal Yardım Bütçesi Dondu.']]],
+['Dış Borç Yönetimi ve Uluslararası Tahvil İhracı','Hazine uluslararası piyasalarda tahvil ihracı için strateji belirliyor.',[
+['Uzun Vadeli ve Sabit Faizli Tahvil İhraç Et.',10,2,8,8,-3,'Uzun Vadeli Tahvil İhracı.'],
+['Sürdürülebilirlik Bağlantılı Tahvil Çıkar.',8,3,8,10,-2,'Sürdürülebilirlik Bağlantılı Tahvil.'],
+['Yerli Yatırımcıya Dövize Dayalı Tahvil Aç.',6,3,6,4,-2,'Yerli Yatırımcıya Tahvil.'],
+['İç Borçlanmaya Ağırlık Verip Dış Piyasadan Uzak Dur.',-4,0,4,-2,1,'Hazine İç Borçlanmaya Yöneldi.'],
+['Borçlanmayı Geçici Olarak Durdur.',-6,-1,0,-1,2,'Hazine Borçlanmaya Ara Verdi.']]]
+]);
+X('min_trade',[
+['Haksız Rekabet ve Damping: Ticaret Savunma Araçları','Ucuz ithal ürünler yerli üreticiyi zorluyor; Bakanlık ticaret savunma araçları arasında seçim yapacak.',[
+['Damping Soruşturmalarını Hızlandırıp Ek Gümrük Vergisi Uygula.',6,4,8,-2,-3,'Damping Soruşturmalarında Hızlı Süreç.'],
+['Yerli Üreticiye Teknoloji ve Verimlilik Desteği Ver.',-10,6,7,7,-3,'Yerli Üreticiye Verimlilik Desteği.'],
+['Hedef Ülkelerle İkili Görüşmeye Giderek Gönüllü Kısıtlama Ara.',-2,3,7,8,-3,'Haksız Rekabette İkili Müzakere.'],
+['İthalat Gözetim Sistemini Dijitalleştir.',-5,4,7,6,-4,'İthalat Gözetimi Dijitalleşiyor.'],
+['Serbest Piyasaya Müdahale Etme.',0,-3,-1,-2,3,'Ticaret Savunmasında Müdahale Edilmedi.']]],
+['Perakende ve Zincir Marketler: Fiyat Etiketi ve Tüketici Koruma','Perakende fiyatlarındaki şeffaflık eksikliği tüketici şikâyetlerini artırıyor.',[
+['Birim Fiyat ve Dijital Fiyat Karşılaştırma Platformunu Zorunlu Kıl.',-4,9,6,7,-4,'Dijital Fiyat Karşılaştırma Platformu Zorunlu.'],
+['Haksız Fiyat Artışı Cezalarını Yükselt.',3,8,5,0,-3,'Haksız Fiyat Artışına Ağır Ceza.'],
+['Hal ve Market Arasındaki Tedarik Zincirini Kısalt.',-6,7,7,6,-3,'Tedarik Zinciri Kısaltılıyor.'],
+['Tüketici Hakem Heyetlerini Güçlendir.',-5,6,5,7,-3,'Tüketici Hakem Heyetleri Güçleniyor.'],
+['Sektörün Kendi Kendini Denetlemesine Bırak.',0,-3,-1,-3,2,'Perakendede Öz Denetim Kaldı.']]],
+['Lojistik ve Liman Verimliliği: Terminal Kapasitesi','Liman yoğunluğu ve lojistik maliyetleri ihracatçıyı etkiliyor.',[
+['Liman Kapasitesini Artıracak Yatırım Paketi Hazırla.',-16,4,9,8,-4,'Liman Yatırım Paketi.'],
+['Demiryolu Bağlantılı Lojistik Merkez Ağını Genişlet.',-13,5,9,7,-3,'Lojistik Merkez Ağı Genişliyor.'],
+['Dijital Liman Rezervasyon ve Bekleme Süresi Sistemi Kur.',-6,5,7,7,-5,'Liman Randevu Sistemi.'],
+['Özel Sektör İmtiyaz Modelini Geliştir.',3,2,7,5,-2,'Liman İmtiyaz Modeli.'],
+['Mevcut Kapasiteyle Devam Et.',0,-2,-1,-3,3,'Liman Kapasitesinde Değişiklik Yok.']]],
+['Kadın ve Genç Girişimci Destekleri: Ticarete Katılım','Kadın ve genç girişimcilerin ticarete katılımını artıracak destekler değerlendiriliyor.',[
+['Kadın Girişimciler İçin Düşük Faizli Kredi ve Mentorluk Aç.',-9,9,6,9,-3,'Kadın Girişimcilere Faiz Desteği.'],
+['Genç Girişimcilere İlk Üç Yıl Vergi Muafiyeti Tanı.',-7,8,6,7,-2,'Genç Girişimciye Vergi Muafiyeti.'],
+['E-İhracat Eğitimleri ve Pazar Yeri Erişimi Sağla.',-6,6,7,8,-2,'Girişimciye E-İhracat Eğitimi.'],
+['Yerel Kalkınma Ajanslarıyla Kuluçka Merkezleri Kur.',-8,6,7,7,-3,'Kuluçka Merkezleri Yaygınlaşıyor.'],
+['Mevcut Destek Programlarını Koru.',0,-1,0,-1,1,'Girişimci Destekleri Aynı Kaldı.']]],
+['Teknik Engeller ve Standartlar: Yerli Ürünlerin Uluslararası Uyumu','İhracat pazarlarındaki teknik standartlar yerli üreticileri zorluyor.',[
+['Akredite Test ve Belgelendirme Laboratuvarlarını Artır.',-10,4,8,8,-3,'Yeni Test ve Belgelendirme Laboratuvarları.'],
+['Standart Danışmanlık Desteğini KOBİ’lere Aç.',-6,6,6,7,-3,'KOBİ’lere Standart Danışmanlığı.'],
+['Karşılıklı Tanıma Anlaşmaları İçin Müzakere Başlat.',-3,3,9,9,-2,'Karşılıklı Tanıma Müzakereleri.'],
+['Yerli Standartları Uluslararası Normlarla Eşleştir.',-4,3,7,8,-3,'Standartlar Uluslararası Normlara Uyduruluyor.'],
+['Standart Uyumunu Firmalara Bırak.',0,-2,-1,-2,2,'Standart Uyumu Firmalara Bırakıldı.']]],
+['Ticari Anlaşmazlıklar: Dış Pazarlarda Hukuki Destek','İhracatçılar yabancı pazarlarda ticari anlaşmazlıklarda hukuki destek talep ediyor.',[
+['İhracatçılara Uluslararası Hukuki Danışmanlık Hattı Aç.',-5,6,6,8,-3,'İhracatçıya Hukuki Danışmanlık Hattı.'],
+['Ticaret Müşavirlikleri Üzerinden Hızlı Uzlaşma Mekanizması Kur.',-4,5,8,8,-3,'Ticaret Müşavirliklerinde Uzlaşma Masası.'],
+['Tahkim ve Arabuluculuk Merkezleriyle Anlaşma Yap.',-3,4,7,7,-2,'Tahkim Merkezleriyle İş Birliği.'],
+['Alacak Sigortası Destek Programı Başlat.',-9,6,6,6,-2,'İhracat Alacak Sigortası Desteği.'],
+['Firmaların Kendi Hukuki Çözümlerine Güvenmesini Öner.',0,-2,0,-2,2,'Ticari Anlaşmazlıklarda Firma Sorumluluğu.']]]
+]);
+X('afad_pres',[
+['Deprem Erken Uyarı Sistemi: Sensör Ağı ve Halk Bilgilendirme','Ülke genelinde deprem erken uyarı sensör ağının genişletilmesi ve halkın bilgilendirilmesi gündemde.',[
+['Sensör Ağını Ülke Geneline Yay ve Cep Telefonu Uyarı Sistemi Kur.',-16,8,9,10,-9,'Cep Telefonu Deprem Uyarı Sistemi Kuruluyor.'],
+['Kritik Altyapılara Otomatik Kesme Sistemi Entegre Et.',-12,4,9,8,-8,'Altyapılarda Otomatik Kesme Sistemi.'],
+['Okul ve Hastanelerde Öncelikli Uyarı Panelleri Kur.',-8,7,6,7,-6,'Okul ve Hastanelerde Uyarı Panelleri.'],
+['Halk İçin Deprem Hazırlık Uygulaması Geliştir.',-5,7,5,6,-5,'Deprem Hazırlık Uygulaması.'],
+['Mevcut Sensör Ağıyla Yetin.',0,-3,-1,-3,5,'Deprem Uyarı Altyapısında Değişiklik Yok.']]],
+['Arama Kurtarma Ekipleri: Gönüllü ve Profesyonel Kadro Dengesi','Arama kurtarma kadrosunun hangi modelle büyütüleceği belirlenecek.',[
+['Profesyonel Arama Kurtarma Birliklerini Artır.',-14,6,8,7,-8,'Profesyonel Arama Kurtarma Kadrosu Artıyor.'],
+['Gönüllü Eğitim ve Sertifika Sistemini Yaygınlaştır.',-7,8,6,7,-6,'Gönüllü Sertifika Sistemi.'],
+['Belediye ve Üniversite Ekipleriyle Ortak Tatbikat Takvimi Kur.',-6,5,7,7,-6,'Ortak Tatbikat Takvimi.'],
+['Uluslararası Arama Kurtarma Standardı Akreditasyonu Al.',-5,3,8,10,-5,'AFAD Uluslararası Akreditasyon Aldı.'],
+['Mevcut Ekip Yapısını Koru.',0,-2,-1,-2,4,'Arama Kurtarma Kadrosu Aynı Kaldı.']]],
+['Afet Lojistiği: Stok, Depo ve Dağıtım Zinciri','Afet anında temel ihtiyaç malzemelerinin hızlı dağıtımı için lojistik ağın güçlendirilmesi gerekiyor.',[
+['Bölgesel Mobil Depo ve Stok Yönetim Sistemini Kur.',-13,5,8,7,-8,'Mobil Afet Depoları.'],
+['Dijital Takipli Lojistik ve Barkod Sistemi Uygula.',-8,4,7,7,-6,'Afet Lojistiğinde Dijital Takip.'],
+['Özel Sektör Lojistik Firmalarıyla Çerçeve Anlaşma Yap.',-5,4,8,6,-5,'Lojistik Firmalarla Çerçeve Anlaşma.'],
+['Gıda ve Su Stokunu Artır.',-11,6,6,5,-6,'Afet Gıda ve Su Stoku Artırıldı.'],
+['Stok Yönetimini Yerel Birimlere Bırak.',3,-3,-2,-3,4,'Afet Stoku Yerel Birimlere Bırakıldı.']]],
+['Afet Sigortası ve Hasar Tespit: Hızlı Tazminat Düzeni','Afet sonrası hasar tespit ve sigorta süreçlerinin hızlandırılması bekleniyor.',[
+['Drone ve Yapay Zekâ Destekli Hızlı Hasar Tespit Sistemi Kur.',-10,6,8,7,-6,'Yapay Zekâ Destekli Hasar Tespit.'],
+['Zorunlu Deprem Sigortası Kapsamını Genişlet.',-6,3,8,7,-5,'Zorunlu Deprem Sigortası Kapsamı Genişliyor.'],
+['Hasar Tespitinde Tek Başvuru Kapısı Oluştur.',-4,7,6,6,-5,'Hasar Tespitinde Tek Kapı.'],
+['Mağdurlara Avans Ödeme Mekanizması Kur.',-12,9,4,6,-4,'Afetzedelere Avans Ödeme.'],
+['Süreci Mevcut Haliyle Koru.',0,-3,-1,-3,3,'Hasar Tespit Süreci Aynı.']]],
+['Toplumsal Dayanıklılık: Mahalle Afet Gönüllüleri ve Muhtarlıklar','Mahalle düzeyinde afet hazırlığı için muhtarlıkların rolü artırılıyor.',[
+['Mahalle Afet Gönüllüleri Programı Başlat.',-6,8,6,7,-6,'Mahalle Afet Gönüllüleri.'],
+['Muhtarlıklara Afet Hazırlık Eğitimi Ver.',-4,6,5,6,-5,'Muhtarlara Afet Hazırlık Eğitimi.'],
+['Toplanma Alanlarını Güncelle ve Afet Haritaları Dağıt.',-7,7,5,5,-5,'Toplanma Alanı Haritaları.'],
+['Apartman Bazlı Afet Çantası Kampanyası Düzenle.',-5,8,4,5,-4,'Afet Çantası Kampanyası.'],
+['Hazırlığı Bireysel Sorumluluk Olarak Bırak.',0,-3,-1,-3,4,'Mahalle Hazırlığı Bireylere Bırakıldı.']]],
+['Sel ve Taşkın Yönetimi: Barajlar ve Dere Yatakları','Taşkın riski yüksek bölgelerde erken uyarı ve altyapı yatırımı yapılacak.',[
+['Taşkın Haritalarını Güncelleyip Dere Yataklarında Islah Programı Başlat.',-14,7,7,6,-8,'Taşkın Haritaları Güncelleniyor.'],
+['Barajlar için Erken Boşaltma ve Koordinasyon Protokolü Hazırla.',-6,4,8,7,-7,'Barajlar İçin Koordinasyon Protokolü.'],
+['Sel Erken Uyarı İstasyonlarını Artır.',-8,6,7,7,-7,'Sel Uyarı İstasyonları Artıyor.'],
+['Riskli Bölgelerde Gönüllü Tahliye ve Taşınma Programı Başlat.',-12,4,5,5,-5,'Riskli Bölgeler İçin Taşınma Programı.'],
+['Mevcut Önlemleri Koru.',0,-2,-1,-3,4,'Taşkın Önlemlerinde Değişiklik Yok.']]]
+]);
+X('toki_pres',[
+['Genç ve Yeni Evli Aileler İçin Konut Programı','Genç ailelerin konut erişimi için yeni bir destek modeli planlanıyor.',[
+['Düşük Faizli ve Uzun Vadeli Genç Aile Konut Kredisi Başlat.',-14,10,6,6,-3,'Genç Ailelere Uzun Vadeli Konut Kredisi.'],
+['Kira-Satın Alma Modeline Dayalı Konut Programı Aç.',-10,8,7,7,-3,'Kira-Satın Alma Konut Modeli.'],
+['İlk Konut Vergi Avantajı ve Tapu Harcı İndirimi Sun.',-7,8,5,5,-2,'İlk Konut Vergi Avantajı.'],
+['Üniversite ve Sanayi Bölgelerinde Genç Konut Projeleri Yap.',-12,8,6,7,-3,'Genç Konut Projeleri.'],
+['Programı Ertele.',0,-4,-1,-3,2,'Genç Aile Konutu Ertelendi.']]],
+['Konut Fiyatları ve Spekülasyon: Arsa ve Tapu Düzenlemesi','Konut fiyatlarındaki hızlı artış ve spekülatif satışlar kamuoyunu endişelendiriyor.',[
+['Kısa Süreli Alım-Satımlarda Tapu Harcı ve Vergiyi Artır.',6,4,7,3,-3,'Spekülatif Konut Satışlarına Vergi.'],
+['Kamu Arsalarını Konut Üretimine Hızlı Aç.',-8,7,8,6,-3,'Kamu Arsaları Konuta Açılıyor.'],
+['Boş Konutlara Yönelik Vergi Düzenlemesi Getir.',4,3,7,4,-2,'Boş Konut Vergisi.'],
+['Yeni Konut Kooperatif Modeli Başlat.',-6,7,6,6,-2,'Konut Kooperatifleri.'],
+['Piyasa Dinamiklerine Müdahale Etme.',0,-3,-1,-3,2,'Konut Piyasasına Müdahale Edilmedi.']]],
+['Deprem Bölgesi Yeniden İnşa: Köy ve Kasaba Konutları','Deprem bölgelerinde kırsal konut ve köy yerleşimleri için yeniden yapılanma programı gerekiyor.',[
+['Köy Evleri İçin Yerinde Yeniden Yapım Programı Başlat.',-14,10,6,7,-5,'Köy Evleri Yerinde Yeniden Yapılıyor.'],
+['Hazır Yapı Teknolojileriyle Hızlı Konut Üret.',-11,8,7,6,-4,'Hızlı Hazır Yapı Konutları.'],
+['Tarım ve Hayvancılık Destekleriyle Birleşik Yerleşim Kur.',-12,8,6,8,-4,'Tarım Destekli Köy Yerleşimleri.'],
+['Yerel Ustaların İstihdam Edildiği Katılımcı Model Uygula.',-8,9,5,7,-3,'Yerel Ustalarla Katılımcı İnşa.'],
+['İnşayı Tamamen Özel Sektöre Devret.',6,-3,-1,-4,3,'Yeniden İnşa Özel Sektöre Devredildi.']]],
+['Mimari Kimlik ve Kentsel Tasarım: Yeni Mahalle Standardı','Yeni TOKİ mahallelerinin mimari kimlik ve yaşam kalitesi standartları belirlenecek.',[
+['Mimari Yarışma ve Yerel Mimari Dil Şartı Getir.',-6,5,6,8,-2,'Mimari Yarışma Şartı.'],
+['Yaya Öncelikli Mahalle ve Ortak Alan Standardı Uygula.',-9,6,6,8,-3,'Yaya Öncelikli Mahalle Standardı.'],
+['Mahalle Başına Kütüphane, Park ve Spor Alanı Zorunlu Kıl.',-10,8,5,7,-3,'Mahallelerde Sosyal Donatı Şartı.'],
+['Dijital Kent Planlama Atölyeleriyle Sakinleri Sürece Kat.',-4,6,5,7,-2,'Sakinlerle Kent Planlama Atölyeleri.'],
+['Standart Tek Tip Projelerle Devam Et.',5,-2,1,-3,1,'Tek Tip Projelerle Devam.']]],
+['Kira ve Kiracı Koruması: Sosyal Kiralık Konut Fonu','Kira artışları dar gelirli ailelerin hayat standardını etkiliyor.',[
+['Sosyal Kiralık Konut Fonu Kur.',-15,9,6,7,-4,'Sosyal Kiralık Konut Fonu.'],
+['Kamu Kiralık Konut Stokunu Artır.',-12,8,7,6,-3,'Kamu Kiralık Konut Stoku Artıyor.'],
+['Kira Yardımını Hedefli Hale Getir.',-8,8,5,5,-2,'Hedefli Kira Yardımı.'],
+['Kiralık Konut Yapımına Vergi Teşviki Ver.',-6,5,6,5,-2,'Kiralık Konut Yapımına Teşvik.'],
+['Kira Düzenlemesini Piyasaya Bırak.',0,-4,-1,-3,2,'Kira Piyasasına Müdahale Yok.']]],
+['Çevreci ve Akıllı Konut Teknolojileri: Enerji ve Su Verimliliği','Yeni konutların enerji ve su verimliliği için akıllı teknolojiler değerlendiriliyor.',[
+['Tüm Yeni Projelerde Güneş Enerjisi ve Yağmur Suyu Sistemi Zorunlu Kıl.',-12,6,7,9,-3,'Yeni Projelerde Güneş ve Yağmur Suyu Sistemi.'],
+['Akıllı Sayaç ve Ev Otomasyonu Pilotu Başlat.',-8,5,7,7,-3,'Akıllı Konut Pilotu.'],
+['Isı Pompası ve Merkezi Isıtma Standardı Getir.',-9,5,6,8,-3,'Isı Pompası Standardı.'],
+['Yerli Yeşil Yapı Malzemelerine Öncelik Ver.',-5,4,7,7,-2,'Yerli Yeşil Yapı Malzemesi.'],
+['Standart Teknolojiyle Devam Et.',3,-1,0,-3,1,'Standart Konut Teknolojileri.']]]
+]);
+X('gib_pres',[
+['Vergi Uyum Sistemi: Risk Analizi ve Denetim Dengesi','Denetimlerin risk analiziyle hedeflenmesi ve mükellef güveni arasında denge kurulacak.',[
+['Yapay Zekâ Destekli Risk Analizini Genişlet.',-8,3,9,6,-3,'Risk Analizi Genişliyor.'],
+['Gönüllü Uyum Programı ve Ön Bilgilendirme Mektupları Başlat.',-3,6,7,8,-2,'Gönüllü Uyum Programı.'],
+['Denetim Sayısını Artırıp Cezaları Sıkılaştır.',-6,-3,8,-2,-1,'Denetimler ve Cezalar Artıyor.'],
+['Mükellef Onur Listesi ve Hızlı İade Ayrıcalığı Tanı.',-4,5,6,8,-2,'Uyumlu Mükellefe Hızlı İade.'],
+['Mevcut Denetim Düzenini Koru.',0,-1,0,-2,2,'Denetim Düzeni Aynı.']]],
+['E-Ticaret ve Platform Gelirleri: Vergilendirme Altyapısı','E-ticaret ve platform gelirlerinin vergilendirilmesinde bilgi paylaşımı yetersiz kalıyor.',[
+['Platformlarla Otomatik Veri Paylaşımı Zorunlu Kıl.',-6,3,10,6,-3,'Platformlarla Otomatik Veri Paylaşımı.'],
+['Bireysel Satıcılar İçin Basit Vergi Usulü Getir.',-4,6,6,7,-3,'Bireysel Satıcıya Basit Vergi.'],
+['Yurt Dışı Platformlara Vergi Temsilcisi Zorunluluğu Getir.',-3,3,9,6,-2,'Yabancı Platformlara Vergi Temsilcisi.'],
+['Dijital Ödeme Kayıtlarıyla Çapraz Kontrol Başlat.',-7,2,8,5,-3,'Ödeme Kayıtlarıyla Çapraz Kontrol.'],
+['Sektöre Geçiş Süresi Tanı.',0,2,0,-1,1,'E-Ticarette Geçiş Süresi.']]],
+['Gümrük ve Dış Ticaret Vergileri: Kayıp ve Kaçak Önleme','Dış ticarette vergi kayıp ve kaçaklarını azaltmak için yeni kontrol araçları gerekiyor.',[
+['Gümrük Verileriyle Vergi Verilerini Entegre Et.',-7,3,9,7,-3,'Gümrük ve Vergi Verisi Entegre.'],
+['Riskli İhracat İadelerinde Ön Kontrol Başlat.',-4,3,8,6,-3,'İhracat İadesinde Ön Kontrol.'],
+['Hızlı Gümrük İçin Yetkilendirilmiş Yükümlü Statüsünü Yay.',-5,4,7,8,-2,'Yetkilendirilmiş Yükümlü Yaygınlaşıyor.'],
+['Hedefli Denetim Ekipleri Kur.',-8,2,8,5,-2,'Hedefli Gümrük Denetim Ekipleri.'],
+['Mevcut Kontrolleri Yeterli Say.',0,-1,0,-2,2,'Gümrükte Kontroller Aynı.']]],
+['Mükellef Eğitimi ve Vergi Bilinci: Okullardan Esnafa','Vergi bilincini artırmak için eğitim ve iletişim programları değerlendiriliyor.',[
+['Okullarda Vergi Bilinci Dersi ve Simülasyon Programı Başlat.',-5,6,5,8,-2,'Okullarda Vergi Bilinci.'],
+['Esnaf Odalarıyla Muhasebe Eğitimi ve Danışmanlık Ver.',-5,7,6,7,-2,'Esnafa Muhasebe Danışmanlığı.'],
+['Vergi Mobil Uygulamasını Geliştirip Hatırlatma Sistemi Kur.',-6,6,6,6,-2,'Vergi Mobil Uygulaması.'],
+['Kamuoyunda Vergi Şeffaflık Raporu Yayımla.',-2,5,5,8,-2,'Vergi Şeffaflık Raporu.'],
+['Eğitim Faaliyetlerini Sınırlı Tut.',2,-2,0,-2,1,'Vergi Eğitimi Sınırlı Kaldı.']]],
+['Vergi Uyuşmazlıkları: Uzlaşma ve Hızlı Çözüm','Vergi uyuşmazlıklarında mahkemeye gitmeden uzlaşma kültürü geliştirilmek isteniyor.',[
+['Etkin Pişmanlık ve Uzlaşma Komisyonlarını Güçlendir.',-3,6,7,8,-2,'Uzlaşma Komisyonları Güçleniyor.'],
+['Çevrim İçi Uzlaşma Başvuru Sistemi Kur.',-4,6,6,7,-2,'Çevrim İçi Uzlaşma.'],
+['Uyuşmazlıklarda Hızlı Çözüm İçin Ön İnceleme Birimi Aç.',-5,5,7,6,-2,'Ön İnceleme Birimi.'],
+['Küçük Tutarlı Uyuşmazlıklarda Basit Çözüm Prosedürü Getir.',-2,5,5,6,-1,'Küçük Uyuşmazlıklarda Basit Prosedür.'],
+['Mahkeme Süreçlerini Aynen Koru.',0,-1,0,-2,2,'Uyuşmazlık Süreçleri Aynı.']]],
+['Vergi Gelirlerinin Kamuoyuna Raporlanması: Şeffaf Bütçe Panosu','Vergi gelirlerinin nereye harcandığına dair şeffaflık talebi artıyor.',[
+['Vatandaşlar İçin Açık Vergi Gelir-Harcama Panosu Yayınla.',-5,7,6,9,-2,'Açık Vergi Panosu.'],
+['Her Mükellefe Kişisel Vergi Karnesi Gönder.',-6,7,5,7,-2,'Mükellefe Kişisel Vergi Karnesi.'],
+['Bölgesel Vergi Gelir Dağılım Raporu Hazırla.',-3,4,6,7,-2,'Bölgesel Vergi Dağılım Raporu.'],
+['Yıllık Bağımsız Denetim Raporu Yayımla.',-4,5,7,9,-2,'Bağımsız Denetim Raporu.'],
+['Raporlamayı İç Kullanımda Tut.',0,-3,0,-3,2,'Vergi Raporlaması İç Kullanımda.']]]
+]);
+
+X('sam_dir',[
+['Küresel Güney ve Yeni Ortaklıklar: Çok Merkezli Dünya Stratejisi','Gelişmekte olan ülkeler yeni ittifak ve ticaret blokları arıyor. SAM, Türkiye’nin “Küresel Güney” açılımını şekillendirecek.',[
+['Küresel Güney Ülkeleriyle Ortak Kalkınma ve Ticaret Platformu Öner.',-12,5,11,12,-3,'SAM: Küresel Güney Ortaklık Platformu Önerisi.'],
+['Yerel Para ile Ticareti Teşvik Eden İkili Takas Mekanizmaları Araştır.',-4,3,9,6,-2,'Yerel Para ile Ticaret Seçenekleri İnceleniyor.'],
+['Üniversite ve Burs Diplomasisini Güneye Kaydır.',-7,4,6,10,-3,'Küresel Güney’e Burs Diplomasisi.'],
+['Mevcut İttifaklardan Uzaklaşmadan Sınırlı Açılım Yap.',-2,2,4,3,0,'SAM: Sınırlı ve Dengeli Küresel Güney Açılımı.'],
+['Blok Siyasetinden Uzak Durup İkili İlişkilere Dön.',0,-1,-2,-3,1,'SAM Blok Siyasetinden Uzak Durmayı Önerdi.']]],
+['Su Diplomasisi: Sınıraşan Nehirler ve Paylaşım Anlaşmaları','Sınıraşan nehirlerde kuraklık, kıyıdaşlar arasında gerilim yaratıyor. SAM bir su diplomasisi çerçevesi hazırlıyor.',[
+['Havza Düzeyinde Ortak Su Yönetim Komisyonları Öner.',-6,3,9,12,-6,'Havza Bazlı Ortak Su Komisyonları Önerisi.'],
+['Veri Paylaşımı ve Ortak İzleme İstasyonları Kur.',-8,3,8,9,-5,'Ortak Su İzleme İstasyonları.'],
+['Su Karşılığı Enerji ve Ticaret Paketleri Teklif Et.',-5,3,10,6,-3,'Su-Enerji Takasına Dayalı Paket Önerisi.'],
+['Uluslararası Hukuk Çerçevesinde Resmi Hukuki Görüş Yayımla.',-2,2,6,7,-2,'SAM’dan Sınıraşan Sular Hukuki Mütalaası.'],
+['Konuyu Teknik Düzeyde Bırak.',0,-1,-2,-2,3,'Su Konusu Teknik Düzeyde Kaldı.']]],
+['Balkanlar ve Güneydoğu Avrupa: İstikrar ve Ekonomik Entegrasyon','Balkan ülkelerinde etnik ve siyasi gerilimler ekonomik entegrasyonu yavaşlatıyor.',[
+['Ortak Altyapı ve Enerji Projeleriyle Ekonomik Bağları Güçlendir.',-13,4,10,10,-4,'Balkanlar’da Ortak Altyapı Girişimi.'],
+['Kültürel ve Dini Mirası Koruma Programı Başlat.',-6,5,6,10,-2,'Balkanlar’da Ortak Miras Koruma Programı.'],
+['Güvenlik İş Birliği ve Ortak Tatbikatları Artır.',-9,3,9,4,2,'Balkanlar’da Güvenlik İş Birliği Artıyor.'],
+['Arabuluculuk Girişimi Başlatıp Tarafları Masaya Çağır.',-4,3,8,12,-6,'Türkiye Balkanlar’da Arabuluculuk Önerdi.'],
+['Gerilimlere Karışmadan Sadece Ticareti Geliştir.',-2,1,3,-2,1,'Balkanlar’da Ticaret Odaklı Pasif Politika.']]],
+['Yapay Zekâ ve Askeri Etik: Otonom Sistemler İçin Normlar','Otonom silah sistemleri uluslararası normlar tartışmasını alevlendiriyor.',[
+['BM Çerçevesinde Bağlayıcı Olmayan Etik İlkeler Girişimi Başlat.',-5,2,8,12,-3,'Türkiye’den Otonom Sistemler İçin Etik İlkeler Girişimi.'],
+['Yerli Savunma Sanayisi İçin Ulusal Yapay Zekâ Etik Kodu Hazırla.',-6,3,9,7,-2,'Savunma Yapay Zekâsında Ulusal Etik Kod.'],
+['Üçüncü Ülkelerle Ortak Test ve Doğrulama Standardı Geliştir.',-9,2,8,8,-3,'Ortak Test ve Doğrulama Standardı.'],
+['Düzenlemeye Direnip Teknoloji Üstünlüğünü Öne Çıkar.',-3,3,8,-7,5,'Türkiye Otonom Sistemlerde Düzenlemeye Mesafeli.'],
+['Gelişmeleri İzle; Pozisyon Alma.',0,-1,-1,-2,1,'Türkiye Yapay Zekâ Normlarında Bekle-Gör Politikasında.']]],
+['Tahıl ve Gıda Güvenliği Diplomasisi: Koridorlar ve Stok Yönetimi','Küresel gıda arzındaki dalgalanmalar yoksul ülkeleri etkiliyor. SAM, Türkiye’nin rolünü değerlendirecek.',[
+['Tahıl Koridoru Garantörlüğünü Yenileyen Diplomatik Girişim Yap.',-7,7,10,13,-7,'Türkiye’den Tahıl Koridoru Girişimi.'],
+['Gıda İhtiyacı Olan Ülkelere Hibe ve Düşük Maliyetli Satış Programı Aç.',-14,7,7,12,-4,'Gıda Yardımı ve Düşük Maliyetli Satış Programı.'],
+['Bölgesel Stok ve Depolama Merkezi Kur.',-12,4,10,8,-4,'Bölgesel Gıda Stok Merkezi.'],
+['Tarım Teknolojisi Transferiyle Kalıcı Çözüm Sun.',-8,4,7,10,-3,'Tarım Teknolojisi Transferi.'],
+['Yalnızca Ulusal Gıda Güvenliğini Önceliklendir.',3,2,2,-4,2,'Ulusal Gıda Güvenliği Öncelikli.']]]
+]);
+X('presidency',[
+['Yatırım Ortamı ve Yabancı Sermaye Paketi: Kuralların Öngörülebilirliği','Yabancı yatırımcılar hukuki öngörülebilirlik ve vergi istikrarı talep ediyor.',[
+['Yatırımcı Güvence Paketi ve Uluslararası Tahkim Çerçevesi Duyur.',-8,3,10,12,-4,'Yatırımcı Güvence Paketi Açıklandı.'],
+['Vergi İstikrarı İlkesi Getirip Beş Yıllık Teşvik Taahhüdü Ver.',-12,3,9,9,-2,'Beş Yıllık Vergi İstikrar Taahhüdü.'],
+['Tek Duraklı Yatırım Ofisi ve Hızlı İzin Sistemi Kur.',-6,5,8,8,-3,'Tek Duraklı Yatırım Ofisi.'],
+['Yerli Yatırımcıyı Önceleyen Teşvik Dengesi Kur.',-7,6,6,-2,-1,'Yerli Yatırımcıya Öncelik.'],
+['Mevcut Çerçeveyi Koru; Yeni Taahhüt Verme.',0,-1,0,-3,2,'Yatırım Ortamında Değişiklik Yok.']]],
+['Orta Gelir Tuzağından Çıkış: Büyüme Modeli Seçimi','Ekonomi, ihracat odaklı üretim ile iç talep büyümesi arasında bir model arıyor.',[
+['Yüksek Katma Değerli İhracat Odaklı Sanayi Stratejisi Uygula.',-14,4,12,9,-3,'Yüksek Katma Değerli İhracat Stratejisi.'],
+['Teknoloji ve Eğitime Dayalı Kalkınma Fonu Kur.',-16,5,10,8,-3,'Teknoloji ve Eğitim Kalkınma Fonu.'],
+['İç Talebi Destekleyen Gelir Politikası Uygula.',-18,10,5,3,-2,'İç Talebi Destekleyen Gelir Politikası.'],
+['Karma Model: Kademeli Dönüşüm ve Sosyal Koruma Birlikte.',-10,6,8,7,-3,'Karma Büyüme Modeli Duyuruldu.'],
+['Mevcut Modelle Devam Et.',0,-1,0,-2,2,'Büyüme Modelinde Değişiklik Yok.']]],
+['Savunma Bütçesi ve Sivil Harcama Dengesi','Güvenlik ihtiyaçları ve sosyal harcama talepleri bütçede rekabet ediyor.',[
+['Savunma Bütçesini Korurken Sosyal Harcamaları Kademeli Artır.',-12,5,8,5,-2,'Savunma ve Sosyal Harcamada Denge Paketi.'],
+['Savunma Sanayisi İhracat Gelirlerini Sosyal Fona Yönlendir.',-5,6,9,6,-1,'Savunma İhracatı Sosyal Fona Bağlandı.'],
+['Savunma Harcamasında Verimlilik İncelemesi Başlat.',6,3,6,5,-1,'Savunma Harcamasında Verimlilik İncelemesi.'],
+['Savunma Harcamasını Artırıp Sivil Alanda Tasarruf Yap.',-8,-4,10,2,3,'Savunma Artarken Sivil Harcama Kısıldı.'],
+['Mevcut Dağılımı Koru.',0,0,0,-1,1,'Bütçe Dağılımı Aynı Kaldı.']]],
+['Yerel Yönetimlerle Yetki Paylaşımı: Hizmet Standartları','Büyükşehir ve il özel idareleriyle yetki ve kaynak paylaşımı yeniden tartışılıyor.',[
+['Hizmet Standartlarını Belirleyip Performans Esaslı Transfer Modeli Kur.',-9,5,9,7,-3,'Performans Esaslı Yerel Transfer Modeli.'],
+['Yerel Yönetimlere Afet ve Altyapıda Daha Fazla Yetki Ver.',-7,6,7,5,-4,'Yerel Yönetimlere Ek Yetki.'],
+['Merkezi Koordinasyon Kurulu Oluştur.',-4,3,10,4,-3,'Merkezi Yerel Koordinasyon Kurulu.'],
+['Kaynak Paylaşımını Nüfus ve İhtiyaca Göre Güncelle.',-10,6,6,6,-2,'Kaynak Paylaşımı Güncelleniyor.'],
+['Mevcut Yetki Dağılımını Koru.',0,0,0,-1,1,'Yetki Dağılımı Aynı.']]],
+['Genç Nüfus ve Beyin Göçü Stratejisi','Nitelikli gençlerin yurt dışına göçü kamuoyunda büyük endişe yaratıyor.',[
+['Genç Araştırmacılara Rekabetçi Ar-Ge Maaşı ve Konut Desteği Ver.',-15,8,8,9,-2,'Genç Araştırmacılara Maaş ve Konut Desteği.'],
+['Yurt Dışındaki Gençlerle Diaspora Bağlantı ve Geri Dönüş Programı Başlat.',-9,6,6,10,-2,'Diaspora Geri Dönüş Programı.'],
+['Üniversite-Sanayi Ortak Kariyer Merkezleri Aç.',-8,7,7,7,-2,'Üniversite-Sanayi Kariyer Merkezleri.'],
+['Yurt Dışı Eğitimi Sonrası Zorunlu Hizmet Şartı Getir.',2,-5,5,-4,1,'Zorunlu Hizmet Şartı Tartışması.'],
+['Göçü Doğal Bir Süreç Olarak Kabul Et.',0,-4,-1,-3,2,'Beyin Göçüne Müdahale Edilmedi.']]]
+]);
+X('min_foreign',[
+['Ada Sorunu: Müzakere Zemini ve Güven Artırıcı Önlemler','Ada sorununda yeniden müzakere zemini oluşturulması gündemde.',[
+['Güven Artırıcı Önlemlerle Kademeli Müzakere Başlat.',-5,4,9,11,-6,'Ada’da Güven Artırıcı Önlemler.'],
+['Ekonomik İş Birliği Projeleriyle Zemin Hazırla.',-9,4,8,8,-4,'Ada’da Ekonomik İş Birliği Zemini.'],
+['BM Arabuluculuğuna Daha Aktif Destek Ver.',-3,3,7,9,-3,'BM Arabuluculuğuna Aktif Destek.'],
+['Mevcut Pozisyonu Netleştiren Sert Bir Açıklama Yap.',0,5,5,-6,6,'Dışişleri’nden Pozisyon Vurgulu Açıklama.'],
+['Süreci Beklemeye Al.',0,-1,-1,-2,2,'Müzakere Süreci Beklemede.']]],
+['Körfez Ülkeleriyle Yatırım Ortaklığı: Fon ve Altyapı Projeleri','Körfez sermayesinin Türkiye’ye yönlendirilmesi için diplomatik zemin hazırlanıyor.',[
+['Stratejik Yatırım Ortaklığı Anlaşması Teklif Et.',-4,5,11,10,-3,'Körfez İle Stratejik Yatırım Ortaklığı.'],
+['Ortak Enerji ve Lojistik Fonu Kur.',-10,4,10,8,-3,'Ortak Enerji ve Lojistik Fonu.'],
+['Turizm ve Gayrimenkul Yatırımlarını Kolaylaştır.',-3,5,7,6,-2,'Turizm ve Gayrimenkul Kolaylaştırması.'],
+['Bölgesel Ayrışmalar Nedeniyle Tarafsız Kal.',0,1,1,1,-1,'Körfez’de Tarafsız Politika.'],
+['İlişkileri Sadece Ticaret Düzeyinde Tut.',0,0,-1,-2,1,'Körfez İlişkileri Ticaret Düzeyinde.']]],
+['Uzak Doğu Ticaret Diplomasisi: Asya-Pasifik Pazar Erişimi','Asya-Pasifik’te tarife ve pazar erişimi anlaşmalarıyla ihracat çeşitlendirilebilir.',[
+['Ticaret Anlaşmaları Heyetini Çok Ülkeli Müzakereye Gönder.',-9,5,10,10,-3,'Asya-Pasifik Ticaret Heyeti.'],
+['Pazar Erişim Fonu ve Konsolosluk Ağı Genişlet.',-13,4,9,8,-3,'Asya-Pasifik Konsolosluk Ağı Genişliyor.'],
+['Tarife İndirimi İçin İkili Görüşmelere Odaklan.',-4,4,8,6,-2,'İkili Tarife Müzakereleri.'],
+['Dijital Ticaret ve E-İhracat Koridoru Kur.',-8,6,8,8,-3,'Asya’ya Dijital İhracat Koridoru.'],
+['Mevcut Pazarlarla Yetin.',0,-1,-1,-2,1,'Mevcut Pazarlar Korundu.']]],
+['Konsolosluk Hizmetleri: Dijital Dönüşüm ve Vatandaşa Erişim','Yurt dışındaki vatandaşlar konsolosluk hizmetlerinde uzun bekleme yaşıyor.',[
+['Tüm İşlemleri Dijital Platformda Topla ve Randevu Sistemini Yenile.',-9,9,6,8,-3,'Konsolosluk Hizmetleri Dijital Platformda.'],
+['Mobil Konsolosluk Ekipleri Kur.',-8,8,5,7,-3,'Mobil Konsolosluk Ekipleri.'],
+['Konsolosluk Personelini Artır.',-12,7,5,6,-3,'Konsolosluk Personeli Artırılıyor.'],
+['Acil Durum Hattı ve Vatandaş İletişim Merkezi Kur.',-6,8,5,7,-5,'7/24 Acil Durum Hattı.'],
+['Mevcut Sistemi İyileştirmeden Sürdür.',0,-3,0,-2,2,'Konsolosluk Sistemi Aynı.']]],
+['Yurt Dışı Vatandaş Koruma ve Tahliye Planı','Bir bölgedeki çatışma riski nedeniyle yurt dışındaki vatandaşların güvenliği için plan yapılıyor.',[
+['Önleyici Tahliye Planı ve Kriz Merkezi Kur.',-10,8,7,8,-8,'Önleyici Tahliye Planı Hazır.'],
+['Ev Sahibi Ülkelerle Ortak Güvenli Koridor Anlaşması Yap.',-6,5,9,9,-6,'Güvenli Koridor Anlaşması.'],
+['Vatandaşlara Erken Uyarı ve Bilgilendirme Mesajı Gönder.',-3,6,4,5,-4,'Vatandaşlara Erken Uyarı.'],
+['Özel Havayolu ve Deniz Taşımacılığı İle Sözleşme Yap.',-9,6,6,5,-4,'Tahliye İçin Taşımacılık Sözleşmesi.'],
+['Gelişmeleri İzleyip Tahliye Kararını Ertele.',0,-3,-1,-3,5,'Tahliye Kararı Ertelendi.']]]
+]);
+X('min_interior',[
+['Afet Bölgesi Güvenliği ve Yağma Önleme','Afet sonrası bölgede güvenlik boşlukları ve yağma riskleri yaşanıyor.',[
+['Afet Bölgesi İçin Ortak Güvenlik ve Koruma Ekibi Kur.',-10,8,7,6,-7,'Afet Bölgesi Ortak Güvenlik Ekibi.'],
+['Geçici Barınma Alanlarında Kameralı Güvenlik Sistemi Kur.',-8,6,6,4,-5,'Barınma Alanlarında Kameralı Güvenlik.'],
+['Mahalle Gönüllü Nöbet Sistemi Oluştur.',-3,7,4,5,-4,'Mahalle Gönüllü Nöbet Sistemi.'],
+['Sokağa Çıkma Kısıtlaması ve Sıkı Kontrol Uygula.',-4,-3,7,-3,4,'Afet Bölgesinde Kısıtlama Uygulaması.'],
+['Yerel Birimlere Bırak.',0,-4,-1,-3,4,'Güvenlik Yerel Birimlere Bırakıldı.']]],
+['Çocuk Koruma ve Sokakta Yaşayan Çocuklar','Sokakta yaşayan ve çalıştırılan çocuklar için koruma programı gerekiyor.',[
+['Sokak Çocukları İçin Koruma ve Barınma Merkezleri Aç.',-13,9,6,9,-5,'Sokak Çocukları İçin Koruma Merkezleri.'],
+['Aile Destek ve Sosyal Hizmet Ekiplerini Mahallelere Yay.',-9,8,5,8,-5,'Mahallelerde Aile Destek Ekipleri.'],
+['Çocuk Çalıştırmaya Karşı Denetimleri Artır.',-5,6,7,6,-4,'Çocuk Çalıştırmaya Sıkı Denetim.'],
+['Eğitime Dönüş Teşvik Programı Başlat.',-8,8,5,7,-3,'Eğitime Dönüş Teşvik Programı.'],
+['Mevcut Hizmetleri Yeterli Say.',0,-4,-1,-3,3,'Çocuk Koruma Hizmetlerinde Değişiklik Yok.']]],
+['Büyükşehirlerde Gece Ekonomisi ve Kamu Düzeni','Gece ekonomisi canlanırken gürültü, güvenlik ve sakin yaşam talepleri çatışıyor.',[
+['Bölgesel Gece Ekonomisi Planı ve Çalışma Saatleri Düzenle.',-4,5,8,6,-3,'Gece Ekonomisi Planı.'],
+['Gece Güvenlik Devriyelerini ve Aydınlatmayı Artır.',-8,7,6,5,-5,'Gece Devriyeleri Artırıldı.'],
+['İşletmelerle Ortak Sorumluluk Protokolü İmzala.',-3,5,6,7,-3,'İşletmelerle Sorumluluk Protokolü.'],
+['Gürültü ve Saat Kısıtlamalarını Sıkılaştır.',2,-3,6,-2,2,'Gece Ekonomisinde Kısıtlamalar.'],
+['Yerel Yönetimlerin Takdirine Bırak.',0,-2,0,-2,2,'Gece Ekonomisi Yerel Takdirde.']]],
+['Nüfus ve Vatandaşlık Hizmetlerinde Dijitalleşme','Nüfus işlemlerinde dijital dönüşüm ve veri güvenliği dengesi aranıyor.',[
+['Tüm Nüfus İşlemlerini E-Devlet Üzerinden Tamamla.',-8,8,7,7,-3,'Nüfus İşlemleri Tamamen Dijital.'],
+['Biyometrik Kimlik ve Güvenlik Altyapısını Yenile.',-12,4,9,6,-4,'Biyometrik Kimlik Yenileniyor.'],
+['Vatandaşlık Başvuru Süreçlerini Hızlandırıp Şeffaflaştır.',-5,6,6,8,-3,'Vatandaşlık Başvurularında Şeffaflık.'],
+['Veri Paylaşımına Sıkı Sınırlar Getir.',-3,3,8,7,-5,'Nüfus Verisine Sıkı Koruma.'],
+['Mevcut Sistemi Koru.',0,-2,0,-2,1,'Nüfus Hizmetleri Aynı.']]],
+['Hava ve Deniz Kazaları: Arama Kurtarma Koordinasyonu','Hava ve deniz kazalarına müdahalede kurumlar arası koordinasyon eksikliği tartışılıyor.',[
+['Ulusal Arama Kurtarma Koordinasyon Merkezi Kur.',-12,7,8,8,-8,'Ulusal Arama Kurtarma Merkezi.'],
+['Helikopter ve Deniz Kurtarma Filosunu Yenile.',-18,5,9,6,-7,'Kurtarma Filosu Yenileniyor.'],
+['Ortak Tatbikat ve Eğitim Programı Başlat.',-6,5,7,7,-6,'Ortak Arama Kurtarma Tatbikatı.'],
+['Komşu Ülkelerle Bölgesel İş Birliği Protokolü İmzala.',-4,3,8,9,-5,'Bölgesel Arama Kurtarma Protokolü.'],
+['Mevcut Yetki Dağılımını Koru.',0,-2,0,-2,3,'Arama Kurtarma Yapısı Aynı.']]]
+]);
+X('min_env',[
+['Su Havzaları ve Nehir Kirliliği: Sanayi Atıksuyu Denetimi','Nehir havzalarındaki sanayi kaynaklı kirlilik içme suyu güvenliğini tehdit ediyor.',[
+['Havza Bazlı Sıfır Deşarj Hedefi ve Online İzleme Sistemi Kur.',-12,6,9,9,-6,'Nehirlerde Online Deşarj İzleme.'],
+['Atıksu Arıtma Tesisi Yatırımlarını OSB’lere Zorunlu Kıl.',-9,3,8,7,-5,'OSB’lerde Arıtma Zorunluluğu.'],
+['Kirleten Öder İlkesiyle Ağır Cezalar Getir.',5,6,7,5,-3,'Kirletenden Ağır Ceza.'],
+['Yerel Halkla Ortak Nehir İzleme Gönüllü Ağı Kur.',-3,6,4,6,-3,'Gönüllü Nehir İzleme Ağı.'],
+['Mevcut Denetim Düzenini Sürdür.',0,-3,0,-3,4,'Havza Denetimlerinde Değişiklik Yok.']]],
+['Gürültü ve Kentsel Yaşam Kalitesi: Sessiz Şehir Programı','Büyük şehirlerde gürültü kirliliği sağlık ve yaşam kalitesini etkiliyor.',[
+['Gürültü Haritaları ve Sessiz Bölge İlanı Programı Başlat.',-6,6,6,7,-3,'Sessiz Bölge Programı.'],
+['Yol ve Demiryolunda Gürültü Bariyerleri Yatırımı Yap.',-13,5,6,5,-3,'Gürültü Bariyerleri Yatırımı.'],
+['Şantiye ve Eğlence Mekânlarına Saat Sınırı Getir.',2,3,5,2,-2,'Şantiye ve Mekânlara Saat Sınırı.'],
+['Elektrikli Toplu Taşımayı Hızlandır.',-11,6,7,8,-3,'Elektrikli Toplu Taşıma Hızlanıyor.'],
+['Konuyu Belediyelere Bırak.',0,-2,0,-2,1,'Gürültü Yönetimi Belediyelere Bırakıldı.']]],
+['Kıyı Dolgusu ve Turizm Yatırımları','Kıyı bölgelerinde turizm yatırımı talepleri çevresel risklerle çatışıyor.',[
+['Kıyı Koruma Zonlarını Genişletip Yatırım Kriterlerini Sıkılaştır.',-3,3,7,10,-5,'Kıyı Koruma Zonları Genişliyor.'],
+['Sürdürülebilir Turizm Sertifikası Zorunlu Kıl.',-5,4,7,9,-3,'Sürdürülebilir Turizm Sertifikası.'],
+['Dolgu ve Yapılaşmaya Sınırlı İzin Ver.',7,3,6,-5,5,'Kıyıda Sınırlı Dolgu İzni.'],
+['Yerel Halka Ortaklık Payı Veren Yatırımları Öne Çıkar.',-4,7,5,6,-3,'Yerel Halk Ortaklıklı Turizm.'],
+['Mevcut İmar Planlarını Koru.',0,0,0,-1,1,'Kıyı İmar Planları Aynı.']]],
+['Tarihi Doku ve Yeni Yapılaşma Dengesi','Tarihi şehir merkezlerinde yenileme baskısı miras değerlerini tehdit ediyor.',[
+['Tarihi Dokuyu Koruyan Özel İmar Planı ve Restorasyon Fonu Kur.',-11,5,6,10,-3,'Tarihi Doku İçin Restorasyon Fonu.'],
+['Mal Sahiplerine Restorasyon Vergi Avantajı Ver.',-6,5,5,8,-2,'Restorasyona Vergi Avantajı.'],
+['Kontrollü Yeni Yapılaşma ve Mimari Uyum Şartı Getir.',-3,3,7,6,-2,'Tarihi Çevrede Mimari Uyum Şartı.'],
+['Yenileme Projelerini Hızlandırıp Yatırımcıya Alan Aç.',8,2,6,-6,3,'Tarihi Merkezde Hızlı Yenileme.'],
+['Mevcut Uygulamayı Sürdür.',0,-1,0,-2,2,'Tarihi Doku Politikası Aynı.']]],
+['Karbon Piyasası ve Emisyon Ticaret Sistemi','Ulusal emisyon ticaret sistemi için pilot dönem planlanıyor.',[
+['Pilot Emisyon Ticaret Sistemini Büyük Sanayiyle Başlat.',-5,2,10,11,-4,'Pilot Emisyon Ticaret Sistemi.'],
+['Karbon Gelirlerini Yeşil Dönüşüm Fonuna Aktar.',3,3,8,9,-4,'Karbon Gelirleri Yeşil Fonda.'],
+['AB Sınırda Karbon Düzenlemesine Uyumlu Ulusal Fiyatlama Getir.',-4,2,9,10,-3,'AB Uyumlu Karbon Fiyatlaması.'],
+['Sanayiye Geçiş Süresi ve Ücretsiz Tahsis Ver.',-2,5,5,2,0,'Sanayiye Ücretsiz Tahsis Dönemi.'],
+['Gönüllü Karbon Piyasasıyla Yetin.',0,-1,-1,-4,2,'Gönüllü Karbon Piyasası.']]]
+]);
+X('min_labor',[
+['Gençler İçin İlk İş Garantisi: Staj ve İstihdam Teşviki','Genç işsizliğini azaltmak için ilk iş garantisi programı gündemde.',[
+['İlk İşini Bulan Gençlere Sigorta Primi Desteği Ver.',-12,9,7,7,-3,'İlk İş İçin Prim Desteği.'],
+['Kamu ve Özel Sektör Ortak Staj Havuzu Kur.',-8,8,7,6,-3,'Ortak Staj Havuzu.'],
+['Gençlere Mesleki Rehberlik ve Mentorluk Sağla.',-5,6,5,7,-2,'Genç Mentorluk Programı.'],
+['Girişimci Gençler İçin Sıfır Faizli Kredi Aç.',-14,8,5,6,-2,'Genç Girişimcilere Sıfır Faiz.'],
+['Mevcut İstihdam Programlarına Devam Et.',0,-2,0,-2,2,'Genç İstihdam Programları Aynı.']]],
+['Net Ücret ve Vergi Dilimi Dengesi: Asgari Ücret İstisnası','Asgari ücretin vergi ve prim yükü nedeniyle net eriyor.',[
+['Asgari Ücret Gelir Vergisi İstisnasını Genişlet.',-12,10,6,5,-3,'Asgari Ücrette Vergi İstisnası Genişliyor.'],
+['İşveren Prim Yükünü Kademeli Azalt.',-10,6,7,6,-3,'İşveren Prim Yükü Azaltılıyor.'],
+['Hane Bazlı Ücret Desteği Mekanizması Kur.',-14,8,6,6,-3,'Hane Bazlı Ücret Desteği.'],
+['Ücret Artışını Verimlilik Endeksine Bağla.',3,-4,8,5,-1,'Ücret Verimlilik Endeksine Bağlanıyor.'],
+['Mevcut Vergi Dilimlerini Koru.',0,-3,0,-2,3,'Vergi Dilimleri Aynı.']]],
+['Yaşlı İstihdamı ve Emeklilikte Çalışma','Emekli olduktan sonra çalışmak isteyenler için düzenleme isteniyor.',[
+['Emekli Çalışan İçin Esnek Prim ve Part-Time Düzenlemesi Yap.',-6,6,6,6,-3,'Emekli Çalışanlara Esnek Düzenleme.'],
+['Yaşlı Çalışanlara Yeniden Beceri Eğitimi Ver.',-7,5,5,7,-3,'Yaşlı Çalışanlar İçin Yeniden Beceri.'],
+['Kuşaklar Arası Mentorluk Programı Kur.',-4,6,5,7,-2,'Kuşaklar Arası Mentorluk.'],
+['Emekli Çalışmasına Vergi Teşviki Ver.',-8,5,6,5,-2,'Emekli Çalışmasına Vergi Teşviki.'],
+['Mevcut Sistemi Koru.',0,-1,0,-2,1,'Emeklilik-Çalışma Düzeni Aynı.']]],
+['İşyerinde Dijital İzleme ve Çalışan Gizliliği','Uzaktan ve ofiste dijital izleme araçları çalışan gizliliği tartışması yaratıyor.',[
+['İzlemede Şeffaflık ve Rıza Zorunluluğu Getiren Düzenleme Çıkar.',-3,7,6,9,-3,'Dijital İzlemede Rıza Zorunluluğu.'],
+['Çalışan Verisi İçin Bağımsız Denetim Mekanizması Kur.',-5,5,6,8,-3,'Çalışan Verisine Bağımsız Denetim.'],
+['İşverenlere Etik İzleme Rehberi Yayımla.',-2,4,5,6,-2,'Etik İzleme Rehberi.'],
+['İzleme Araçlarını Verimlilik Gerekçesiyle Serbest Bırak.',3,-4,3,-3,2,'Dijital İzleme Serbest Kaldı.'],
+['Konuyu İşyeri Politikalarına Bırak.',0,-2,0,-2,2,'Dijital İzleme İşyerlerine Bırakıldı.']]],
+['Taşeron İşçilik ve Kadro Düzenlemesi','Kamu ve özel sektörde taşeron çalışanların hakları tartışılıyor.',[
+['Taşeron Çalışanlara Kademeli Kadro Geçişi Sağla.',-16,10,6,6,-4,'Taşeron Çalışanlara Kadro Geçişi.'],
+['Taşeron Firmalara Asgari İş Güvencesi Şartı Getir.',-4,6,7,6,-3,'Taşeronlarda İş Güvencesi Şartı.'],
+['Denetimleri Artırıp Kayıt Dışı İşçiliği Önle.',-6,5,7,5,-4,'Taşeronda Denetim Artıyor.'],
+['İşveren ve Sendikalarla Üçlü Uzlaşma Masası Kur.',-3,5,8,7,-4,'Taşeron İçin Üçlü Uzlaşma Masası.'],
+['Mevcut Esnek Modeli Koru.',3,-4,0,-3,3,'Taşeron Modeli Aynı.']]]
+]);
+X('min_energy',[
+['Nükleer Atık ve Güvenlik Yönetimi','Nükleer santral projesi ilerledikçe atık ve güvenlik denetimi kritik hale geliyor.',[
+['Bağımsız Nükleer Düzenleme Kurumunu Güçlendir.',-9,4,8,10,-6,'Nükleer Düzenleme Kurumu Güçleniyor.'],
+['Uzun Vadeli Atık Depolama Planı ve Fonu Kur.',-12,3,8,8,-5,'Nükleer Atık Fonu.'],
+['Halk Bilgilendirme ve Yerel Denetim Heyeti Kur.',-4,7,5,6,-5,'Yerel Nükleer Denetim Heyeti.'],
+['Uluslararası Denetim ve UAEA İş Birliğini Artır.',-5,3,8,11,-4,'UAEA İş Birliği Artıyor.'],
+['Güvenlik Konusunu İşletmeciye Bırak.',4,-4,2,-6,6,'Nükleer Güvenlik İşletmeciye Bırakıldı.']]],
+['Deniz Üstü Rüzgâr Enerjisi Yatırımları','Deniz üstü rüzgâr potansiyeli için yatırım ve liman altyapısı gerekiyor.',[
+['Deniz Üstü Rüzgâr İçin Alan Planı ve İhale Başlat.',-15,4,10,9,-3,'Deniz Üstü Rüzgâr İhalesi.'],
+['Yerli Türbin Üretim Şartlı Teşvik Ver.',-12,5,9,7,-2,'Yerli Türbin Şartlı Teşvik.'],
+['Balıkçılık ve Çevre Etki Çalışmalarını Önceliklendir.',-5,5,6,8,-4,'Rüzgâr İçin Çevre Etki Çalışması.'],
+['Liman ve Şebeke Bağlantısına Kamu Yatırımı Yap.',-14,4,8,6,-4,'Rüzgâr İçin Liman ve Şebeke Yatırımı.'],
+['Kara Üstü Rüzgârla Devam Et.',0,-1,0,-1,1,'Rüzgârda Kara Üstü Yatırımlar Sürüyor.']]],
+['Kömür Santralleri ve Adil Geçiş','Kömüre bağımlı bölgelerde işçi ve yerel ekonomi için geçiş planı gerekiyor.',[
+['Adil Geçiş Fonu ve Yeniden Eğitim Programı Kur.',-15,8,8,9,-4,'Adil Geçiş Fonu.'],
+['Santrallerin Kademeli Kapanış Takvimini Açıkla.',-6,-3,9,10,-3,'Kömür Santral Kapanış Takvimi.'],
+['Bölgeye Alternatif Sanayi ve Yeşil İstihdam Yatırımı Yap.',-13,8,8,8,-3,'Bölgeye Yeşil İstihdam Yatırımı.'],
+['Santrallerde Verimlilik ve Filtre Yatırımı Yap.',-9,3,6,6,-4,'Santrallerde Filtre Yatırımı.'],
+['Kapanışı Ertele.',4,3,0,-5,3,'Kömürde Kapanış Ertelendi.']]],
+['Enerji Sübvansiyonları ve Fiyat Reformu','Enerji sübvansiyonlarının bütçe yükü ve etkin kullanımı tartışılıyor.',[
+['Sübvansiyonları Hedefli Gelir Desteğine Çevir.',5,3,9,8,-3,'Enerji Desteği Hedefli Hale Geliyor.'],
+['Fiyat Serbestisine Kademeli Geçiş Takvimi Aç.',10,-5,8,6,-3,'Enerjide Kademeli Fiyat Serbestisi.'],
+['Düşük Tüketimli Haneler İçin Ücretsiz Kota Tanı.',-10,9,5,5,-3,'Düşük Tüketime Ücretsiz Kota.'],
+['Sanayi Sübvansiyonunu Verimlilik Şartına Bağla.',2,-1,8,7,-3,'Sanayi Desteği Verimliliğe Bağlandı.'],
+['Mevcut Sübvansiyonu Aynen Koru.',-8,3,0,-3,2,'Enerji Sübvansiyonları Aynı.']]],
+['Hidroelektrik ve Kuraklık Riski','Kuraklık hidroelektrik üretimini düşürüyor; arz güvenliği riskleri artıyor.',[
+['Yedek Termik ve Depolama Kapasitesini Artır.',-13,4,8,6,-6,'Hidroelektrik İçin Yedek Kapasite.'],
+['Rezervuar Yönetimini Çok Amaçlı Su Planına Bağla.',-6,4,8,8,-5,'Rezervuarlar Çok Amaçlı Yönetilecek.'],
+['Güneş ve Rüzgâr Çeşitlendirmesini Hızlandır.',-11,5,8,8,-4,'Yenilenebilir Çeşitlendirme Hızlanıyor.'],
+['Sanayiye Esnek Kesinti Sözleşmeleri Getir.',3,-4,5,2,-2,'Sanayiye Esnek Kesinti.'],
+['Yağışları Bekleyip Mevcut Planla Devam Et.',0,-2,-1,-3,5,'Hidroelektrik Planı Aynı.']]],
+['Enerji Verisi ve Siber Güvenlik','Enerji altyapısına yönelik siber saldırı riskleri artıyor.',[
+['Enerji Siber Güvenlik Operasyon Merkezi Kur.',-10,3,9,8,-8,'Enerji Siber Güvenlik Merkezi.'],
+['Kritik Tesislerde Zorunlu Siber Denetim Getir.',-6,3,8,7,-7,'Kritik Tesislerde Siber Denetim.'],
+['Yerli Güvenli İletişim ve SCADA Çözümleri Geliştir.',-12,3,9,6,-6,'Yerli SCADA Çözümleri.'],
+['Uluslararası Siber Tatbikatlara Katıl.',-3,2,6,8,-4,'Uluslararası Siber Tatbikat.'],
+['Güvenliği İşletmecilerin Sorumluluğuna Bırak.',2,-3,1,-5,6,'Enerji Siber Güvenliği İşletmecide.']]]
+]);
+X('min_finance',[
+['Kripto Varlık ve Dijital Para Düzenlemesi','Kripto varlıklar ve dijital merkez bankası parası için düzenleme çerçevesi gerekiyor.',[
+['Lisanslı Kripto Platformları ve Sermaye Şartı Getir.',-3,4,8,8,-5,'Lisanslı Kripto Platformları.'],
+['Dijital Merkez Bankası Parasını Pilot Uygulamaya Al.',-8,3,9,8,-3,'Dijital Para Pilotu.'],
+['Kripto Gelirini Vergilendirmek İçin Beyan Sistemi Kur.',6,2,7,5,-3,'Kripto Gelirine Vergi.'],
+['Yatırımcı Koruma ve Sahtekârlık Denetimini Artır.',-4,6,6,7,-5,'Kripto Yatırımcı Koruma.'],
+['Düzenleme Yapmadan Gelişmeleri İzle.',0,-2,-1,-4,4,'Kriptoda Düzenleme Beklemede.']]],
+['Kamu Bankalarının Yeniden Yapılanması','Kamu bankalarının sermaye ve kredi politikaları gözden geçiriliyor.',[
+['Sermaye Güçlendirmesi ve Risk Yönetimi Reformu Yap.',-14,4,9,8,-5,'Kamu Bankalarında Sermaye Güçlendirmesi.'],
+['Kredi Dağıtımında Bağımsız Kurul ve Şeffaf Kriter Getir.',-3,5,8,9,-4,'Kamu Bankalarında Şeffaf Kredi Kurulu.'],
+['Bankaların Bir Kısmını Kademeli Özelleştir.',12,-3,7,6,-2,'Kamu Bankası Özelleştirme Planı.'],
+['Kamu Bankalarını Kalkınma Finansmanına Yönlendir.',-9,5,6,4,-1,'Kamu Bankaları Kalkınma Finansmanında.'],
+['Mevcut Yapıyı Koru.',0,0,0,-2,2,'Kamu Banka Yapısı Aynı.']]],
+['Sermaye Piyasası Derinleştirme: Halka Arz ve Bireysel Yatırımcı','Borsada derinlik ve bireysel yatırımcı güveni için reform bekleniyor.',[
+['Halka Arz Süreçlerini Hızlandırıp Denetimi Güçlendir.',-3,5,8,8,-3,'Halka Arzlarda Hızlı ve Güvenli Süreç.'],
+['Bireysel Yatırımcı Eğitimi ve Koruma Fonu Kur.',-6,7,6,8,-3,'Yatırımcı Koruma Fonu.'],
+['Uzun Vadeli Tasarruf Teşvikleri Sun.',-9,6,6,6,-2,'Uzun Vadeli Tasarruf Teşviki.'],
+['Kurumsal Yatırımcı Tabanını Genişlet.',-4,3,8,7,-2,'Kurumsal Yatırımcı Tabanı.'],
+['Piyasa İşleyişine Müdahale Etme.',0,0,0,-2,1,'Sermaye Piyasasında Değişiklik Yok.']]],
+['Bütçede Afet ve Beklenmedik Gider Tamponu','Beklenmedik giderler için bütçede tampon fon oluşturulması gündemde.',[
+['Afet ve Kriz Tampon Fonu Kur.',-12,4,8,7,-6,'Afet ve Kriz Tampon Fonu.'],
+['Her Yıl Bütçenin Yüzde Bir Payını Tampon Olarak Ayır.',-8,3,7,6,-5,'Bütçede Tampon Payı.'],
+['Sigorta ve Risk Transferi Mekanizmalarını Genişlet.',-5,3,8,7,-5,'Risk Transferi Mekanizmaları.'],
+['Tamponu Ek Bütçe Yetkisiyle Esnek Yönet.',-3,0,7,2,-2,'Tampon Esnek Yönetilecek.'],
+['Tampon Oluşturma; Gerektiğinde Borçlan.',4,-3,2,-3,4,'Tampon Yok; Borçlanma Seçeneği.']]],
+['Yerel Yönetim Gelirleri ve Mali Merkeziyet','Belediyelerin gelir yapısı ve merkezi bütçe transferleri yeniden düzenlenebilir.',[
+['Yerel Yönetimlere Daha Fazla Vergi Payı Ver.',-10,6,5,4,-3,'Belediyelere Daha Fazla Vergi Payı.'],
+['Performans Odaklı Transfer ve Mali Disiplin Kuralları Getir.',2,3,8,6,-3,'Belediyelerde Mali Disiplin.'],
+['Yerel Vergi ve Harç Yetkilerini Genişlet.',4,-2,6,3,-2,'Yerel Vergi Yetkisi Genişliyor.'],
+['Ortak Kalkınma Fonu Kur.',-8,5,7,7,-2,'Ortak Yerel Kalkınma Fonu.'],
+['Mevcut Mali Yapıyı Koru.',0,0,0,-2,1,'Yerel Mali Yapı Aynı.']]]
+]);
+X('min_trade',[
+['Sınır Ticareti ve Kapıkule Yoğunluğu','Sınır kapılarında tır kuyrukları ihracatçıya gün kaybettiriyor.',[
+['Sınır Kapılarında Ortak Gümrük ve Tek Durak Kontrol Sistemi Kur.',-11,5,9,9,-4,'Sınırda Tek Durak Kontrol Sistemi.'],
+['Tır Ön Kayıt ve Randevu Sistemini Zorunlu Kıl.',-5,5,7,6,-4,'Tırlar İçin Ön Kayıt Sistemi.'],
+['Komşu Ülkelerle Eş Zamanlı Mesai ve Ortak Denetim Anlaşması Yap.',-4,4,9,8,-3,'Komşularla Ortak Denetim Anlaşması.'],
+['Kapı Kapasitesini Artıran Altyapı Yatırımı Yap.',-15,5,8,6,-3,'Kapı Kapasitesi Artırılıyor.'],
+['Mevcut Düzeni Sürdür.',0,-3,-1,-3,3,'Sınır Kapılarında Değişiklik Yok.']]],
+['Gıda Güvenliği ve İthalat Denetimi','İthal gıdalarda denetim açıkları tüketici güvenini zedeliyor.',[
+['Risk Esaslı Laboratuvar Denetimini Genişlet.',-8,7,7,7,-5,'İthal Gıdada Laboratuvar Denetimi.'],
+['İzlenebilirlik İçin Dijital Barkod Sistemi Zorunlu Kıl.',-7,6,7,7,-4,'Gıdada Dijital İzlenebilirlik.'],
+['Sertifikalı Tedarikçi Listesi Oluştur.',-3,4,6,6,-3,'Sertifikalı Gıda Tedarikçileri.'],
+['Denetimleri Ağır Cezalarla Güçlendir.',4,6,5,2,-3,'Gıda Güvenliğinde Ağır Cezalar.'],
+['Mevcut Denetim Kapasitesini Yeterli Say.',0,-4,0,-3,3,'Gıda Denetimi Aynı Kaldı.']]],
+['Tekstil Sektörü Rekabeti: Ucuz İthalat ve Yeşil Dönüşüm','Tekstil sektörü hem ucuz ithalatla hem sürdürülebilirlik şartlarıyla karşı karşıya.',[
+['Sektöre Yeşil Dönüşüm ve Dijitalleşme Hibesi Ver.',-12,6,8,9,-3,'Tekstile Yeşil Dönüşüm Hibesi.'],
+['Marka ve Tasarım Odaklı İhracat Modeline Destek Ver.',-9,5,8,8,-2,'Tekstilde Marka ve Tasarım Desteği.'],
+['Ucuz İthalata Karşı Korunma Önlemleri Uygula.',4,5,6,-2,-1,'Tekstilde Korunma Önlemleri.'],
+['Geri Dönüşüm ve Döngüsel Üretim Standardı Getir.',-6,3,7,9,-3,'Tekstilde Döngüsel Üretim Standardı.'],
+['Piyasa Koşullarına Bırak.',0,-4,-1,-2,2,'Tekstil Piyasaya Bırakıldı.']]],
+['Marka Şehir ve Coğrafi İşaret Stratejisi','Coğrafi işaretli ürünlerin ihracatı ve markalaşması için strateji aranıyor.',[
+['Coğrafi İşaretli Ürünlere Ortak İhracat Markası Oluştur.',-8,6,8,10,-2,'Coğrafi İşaret Ortak Markası.'],
+['Üretici Kooperatiflerine Belgelendirme ve Pazarlama Desteği Ver.',-6,7,6,8,-2,'Kooperatiflere Belgelendirme Desteği.'],
+['Uluslararası Coğrafi İşaret Tescil Başvurularını Artır.',-4,3,7,9,-2,'Uluslararası Tescil Başvuruları.'],
+['Turizm ve Gastronomi Rotalarıyla Birleştir.',-5,7,6,8,-2,'Gastronomi Rotaları.'],
+['Mevcut Tescil Sistemini Sürdür.',0,-1,0,-1,1,'Coğrafi İşaret Sistemi Aynı.']]],
+['Dijital Ticaret Platformları: Rekabet ve Küçük Satıcı Koruması','Büyük platformların pazar gücü küçük satıcıları baskı altında bırakıyor.',[
+['Platform Komisyonlarına Üst Sınır ve Şeffaflık Şartı Getir.',-3,8,6,5,-3,'Platform Komisyonlarına Üst Sınır.'],
+['Küçük Satıcılara Yerli Pazaryeri ve Lojistik Desteği Kur.',-10,7,6,7,-3,'Küçük Satıcılara Yerli Pazaryeri.'],
+['Rekabet Kurumuyla Ortak Platform Denetimi Başlat.',-4,5,8,7,-3,'Platform Denetimi.'],
+['Platform Bağımsız Satış Kanallarına Vergi Avantajı Ver.',-6,5,6,5,-2,'Bağımsız Satış Kanallarına Avantaj.'],
+['Piyasa Dinamiklerine Müdahale Etme.',0,-3,-1,-2,2,'Platform Piyasasına Müdahale Yok.']]]
+]);
+X('afad_pres',[
+['Geçici Barınmadan Kalıcı Konuta Geçiş Planı','Geçici barınma alanlarındaki yaşam uzadıkça kalıcı konut geçişi öncelik kazanıyor.',[
+['Kalıcı Konut Teslim Takvimini Açıkla ve Öncelik Sıralaması Yap.',-10,9,6,7,-6,'Kalıcı Konut Teslim Takvimi.'],
+['Geçici Barınma Standardını İyileştir.',-12,7,4,5,-7,'Geçici Barınma Standardı İyileştiriliyor.'],
+['Yerinde Dönüşüm İçin Hızlı Hibe ve Kredi Mekanizması Kur.',-14,8,6,6,-5,'Yerinde Dönüşüm Hibesi.'],
+['Afetzedelerle Konut Seçim Komisyonları Kur.',-5,8,5,6,-4,'Konut Seçim Komisyonları.'],
+['Süreci Yerel Yönetimlere Bırak.',3,-4,-2,-3,4,'Geçişi Yerel Yönetimler Yürütecek.']]],
+['Okul ve Hastanelerde Afet Dayanıklılığı','Kritik kamu binalarının afet dayanıklılığı için güçlendirme programı gerekiyor.',[
+['Okul ve Hastanelerde Öncelikli Güçlendirme Programı Başlat.',-18,8,8,7,-8,'Okul ve Hastane Güçlendirme Programı.'],
+['Dayanıklılık Puanlama Sistemi ve Kamuya Açık Rapor Kur.',-5,6,7,8,-5,'Dayanıklılık Puanlama Sistemi.'],
+['Tahliye Planları ve Düzenli Tatbikat Zorunlu Kıl.',-4,6,5,6,-6,'Tahliye ve Tatbikat Zorunluluğu.'],
+['Acil Durum Jeneratör ve Su Depolama Altyapısı Kur.',-10,5,6,5,-6,'Acil Durum Altyapısı.'],
+['Mevcut Denetim Sıklığını Koru.',0,-3,-1,-3,5,'Kamu Binası Denetimleri Aynı.']]],
+['Gönüllü Kuruluşlarla Koordinasyon Platformu','Afet anında çok sayıda sivil toplum kuruluşunun eşgüdümü kritik önem taşıyor.',[
+['Tek Merkezli Dijital Koordinasyon Platformu Kur.',-8,6,8,8,-7,'Sivil Toplum Koordinasyon Platformu.'],
+['STK’larla Önceden Görev Paylaşımı ve Sertifika Sistemi Yap.',-4,6,7,7,-6,'STK Görev Paylaşımı.'],
+['Bağış ve Yardım Dağıtımını Ortak Lojistik Hatla Yönet.',-6,6,6,6,-5,'Ortak Lojistik Hat.'],
+['Resmi Gönüllü Kayıt Sistemi Zorunlu Kıl.',-3,2,7,4,-4,'Resmi Gönüllü Kaydı.'],
+['STK’ların Kendi Başına Hareket Etmesine İzin Ver.',0,-3,-1,-3,5,'STK’lar Bağımsız Çalışacak.']]],
+['Afet Sonrası Ekonomik Toparlanma: Esnaf ve Çiftçi Desteği','Afetten etkilenen esnaf ve çiftçilerin üretime dönüşü için destek paketi gerekiyor.',[
+['Faizsiz Kredi ve Vergi Ertelemesi Paketi Aç.',-14,10,6,6,-4,'Afet Bölgesinde Faizsiz Kredi.'],
+['Geçici Çarşı ve Üretim Alanları Kur.',-12,9,5,6,-4,'Geçici Çarşı Alanları.'],
+['Çiftçiye Tohum, Yem ve Ekipman Desteği Ver.',-10,8,5,6,-4,'Çiftçiye Tohum ve Yem Desteği.'],
+['Kooperatif ve Yerel Üretim Ağlarını Destekle.',-8,7,6,7,-3,'Yerel Üretim Ağlarına Destek.'],
+['Piyasanın Kendiliğinden Toparlanmasını Bekle.',3,-5,-1,-3,4,'Toparlanma Piyasaya Bırakıldı.']]],
+['Afet Bilgisi İletişim Ağı ve Dezenformasyon','Afet anlarında yanlış bilgi hızla yayılıp müdahaleyi zorlaştırıyor.',[
+['Resmi Tek Kaynak Afet Bilgi Platformu ve Hızlı Doğrulama Hattı Kur.',-7,7,7,8,-8,'Resmi Afet Bilgi Platformu.'],
+['Medya ve Sosyal Platformlarla Afet İletişim Protokolü İmzala.',-4,6,8,8,-6,'Afet İletişim Protokolü.'],
+['Yerel Radyo ve SMS Altyapısını Güçlendir.',-6,6,5,6,-6,'Yerel Radyo ve SMS Altyapısı.'],
+['Dezenformasyon Yayanlara Hukuki Yaptırım Uygula.',-2,3,7,-3,-3,'Afet Dezenformasyonuna Yaptırım.'],
+['İletişimi Mevcut Kanallardan Sürdür.',0,-2,-1,-3,4,'Afet İletişimi Aynı.']]]
+]);
+X('toki_pres',[
+['Şehir Merkezlerinde Yüksek Katlı Konut Politikası','Şehir merkezlerinde konut talebi yüksek katlı yapılaşmayı gündeme getiriyor.',[
+['Yüksek Katlı Konutta Sıkı Deprem ve Yangın Standardı Getir.',-6,3,8,8,-6,'Yüksek Katlıda Sıkı Standart.'],
+['Merkezi Alanlarda Karma Kullanımlı Dönüşüm Projeleri Yap.',-12,6,8,7,-3,'Karma Kullanımlı Dönüşüm.'],
+['Yüksek Katlı Yapılaşmayı Sınırlayıp Orta Yoğunluk Modeline Geç.',-5,5,6,8,-3,'Orta Yoğunluk Konut Modeli.'],
+['Kamu Arsalarında Örnek Yüksek Katlı Proje Pilotu Yap.',-14,5,7,6,-3,'Yüksek Katlı Konut Pilotu.'],
+['Yerel Yönetimlerin Takdirine Bırak.',0,-2,-1,-2,2,'Yüksek Katlı Yapılaşma Yerel Takdirde.']]],
+['Konut Yapımında Maliyet ve Malzeme Fiyat Dalgalanması','İnşaat malzeme fiyatları projelerin maliyetini ve teslim sürelerini etkiliyor.',[
+['Çimento ve Demir Alımında Toplu Sözleşme ve Fiyat Sabitleme Yap.',-6,5,8,6,-4,'Toplu Malzeme Alımı.'],
+['Yerli Malzeme Üretimini Teşvik Et.',-9,5,7,7,-3,'Yerli Malzeme Teşviki.'],
+['Fiyat Farkı Mekanizmasını Esnek Hale Getir.',-8,4,6,5,-2,'Esnek Fiyat Farkı.'],
+['Prefabrik ve Hızlı Yapı Teknolojilerine Yönel.',-10,6,7,6,-3,'Hızlı Yapı Teknolojileri.'],
+['Projeleri Fiyat Düşünceye Kadar Ertele.',6,-5,0,-3,3,'Projeler Ertelendi.']]],
+['Öğrenci Yurtları ve Kampüs Konutu','Üniversite öğrencileri için yurt ve barınma kapasitesi yetersiz kalıyor.',[
+['Kampüs Çevresinde Yeni Yurt ve Konut Kompleksleri İnşa Et.',-15,9,6,7,-3,'Yeni Öğrenci Yurtları.'],
+['Özel Sektörle Ortak Yurt Modeli Kur.',-8,7,7,6,-2,'Ortak Yurt Modeli.'],
+['Öğrenci Kira Yardımı ve Konut Kuponu Başlat.',-11,8,5,5,-3,'Öğrenci Konut Kuponu.'],
+['Boş Kamu Binalarını Yurda Dönüştür.',-7,7,6,7,-3,'Kamu Binaları Yurda Dönüşüyor.'],
+['Mevcut Kapasiteyle Devam Et.',0,-4,-1,-2,2,'Yurt Kapasitesi Aynı.']]],
+['Sosyal Donatı ve Kentsel Hizmet Entegrasyonu','Yeni konut alanlarında okul, sağlık ve ulaşım gibi donatılar geride kalıyor.',[
+['Konut Projelerinde Sosyal Donatıyı İlk Aşamada Zorunlu Kıl.',-12,7,7,8,-3,'Sosyal Donatı İlk Aşamada.'],
+['Ulaşım Bağlantılarını Konut Projeleriyle Eş Zamanlı Planla.',-10,6,7,6,-3,'Eş Zamanlı Ulaşım Planı.'],
+['Sağlık ve Eğitim Kurumlarıyla Ortak Planlama Yap.',-8,6,6,7,-3,'Ortak Planlama.'],
+['Yerel Hizmet Merkezlerini Mahalle Düzeyinde Kur.',-9,7,5,6,-3,'Mahalle Hizmet Merkezleri.'],
+['Donatıları Konut Teslimi Sonrasına Bırak.',4,-4,0,-3,2,'Donatılar Ertelendi.']]],
+['Konut Finansmanı ve Tasarruf Sistemi','Konut edinimi için uzun vadeli tasarruf ve finansman modeli aranıyor.',[
+['Konut Tasarruf Sistemi ve Devlet Katkısı Başlat.',-12,8,7,6,-3,'Konut Tasarruf Sistemi.'],
+['Uzun Vadeli Düşük Faizli Konut Kredisi Fonu Kur.',-14,9,6,6,-3,'Düşük Faizli Konut Kredisi Fonu.'],
+['Kooperatif Finansmanı ve Katılım Modeli Destekle.',-7,6,7,6,-2,'Kooperatif Finansmanı.'],
+['Vergi ve Harç İndirimiyle Konut Edinmeyi Kolaylaştır.',-8,7,5,4,-2,'Konut Edinimine Vergi İndirimi.'],
+['Finansmanı Piyasaya Bırak.',0,-3,-1,-2,2,'Konut Finansmanı Piyasada.']]]
+]);
+X('gib_pres',[
+['Kira Gelirleri ve Emlak Vergisi Uyumu','Kira gelirlerinin kayıt altına alınması vergi tabanı için önem taşıyor.',[
+['Kira Ödemelerinde Elektronik Bildirim Zorunluluğu Getir.',-5,3,8,6,-3,'Kira Ödemelerinde Elektronik Bildirim.'],
+['Dürüst Beyan Edenlere Vergi İndirimi Sun.',-7,6,6,7,-2,'Dürüst Beyana İndirim.'],
+['Kira Sözleşmelerini Tapu ve Belediye Verileriyle Eşleştir.',-6,2,9,6,-3,'Kira Verisi Eşleştirmesi.'],
+['Küçük Mal Sahipleri İçin Basit Beyan Yöntemi Getir.',-3,6,5,6,-2,'Küçük Kira Gelirinde Basit Beyan.'],
+['Mevcut Uygulamayı Koru.',0,-1,0,-2,1,'Kira Vergisi Uygulaması Aynı.']]],
+['Dijital Hizmet Vergisi ve Uluslararası Uyum','Küresel şirketlerin dijital gelirlerinin vergilendirilmesi uluslararası düzeyde tartışılıyor.',[
+['Küresel Asgari Vergi Anlaşmasıyla Uyumlu Düzenleme Yap.',-3,2,9,10,-3,'Küresel Asgari Vergiyle Uyum.'],
+['Ulusal Dijital Hizmet Vergisini Yürürlükte Tut.',5,3,8,-4,3,'Dijital Hizmet Vergisi Sürüyor.'],
+['Yatırımcı Güvencesiyle Geçiş Dönemi Tanı.',-2,2,6,7,-1,'Dijital Vergide Geçiş Dönemi.'],
+['Ticaret Ortaklarıyla İkili Vergi Anlaşmaları Güncelle.',-3,2,8,9,-2,'İkili Vergi Anlaşmaları Güncelleniyor.'],
+['Düzenleme Yapmadan Uluslararası Gelişmeleri Bekle.',0,-1,-1,-3,2,'Dijital Vergide Bekle-Gör.']]],
+['Kayıt Dışı Nakit Ekonomisi ve POS Entegrasyonu','Nakit ağırlıklı işlemlerde kayıt dışılık sürüyor; POS ve kasa entegrasyonu gündemde.',[
+['Yeni Nesil Yazar Kasa ve POS Entegrasyonunu Zorunlu Kıl.',-8,3,9,6,-3,'POS ve Yazar Kasa Entegrasyonu.'],
+['Fiş ve Fatura Çekilişiyle Tüketiciyi Teşvik Et.',-4,7,5,6,-2,'Fiş Çekilişi.'],
+['Nakit İşlem Sınırı Getir.',-3,-2,8,4,-2,'Nakit İşlem Sınırı.'],
+['Küçük İşletmelere Cihaz ve Eğitim Desteği Ver.',-7,6,6,6,-2,'Küçük İşletmeye Cihaz Desteği.'],
+['Mevcut Sistemi Koru.',0,-1,0,-2,2,'Nakit Ekonomi Politikası Aynı.']]],
+['Vergi Mahremiyeti ve Veri Güvenliği','Vergi verilerinin korunması ve yetkisiz erişim riskleri güven sorununa dönüşüyor.',[
+['Erişim Kayıtları ve Bağımsız Veri Denetimi Sistemi Kur.',-6,5,7,9,-6,'Vergi Verisinde Bağımsız Denetim.'],
+['Çalışan Erişimini Rol Bazlı ve İzlenebilir Hale Getir.',-5,4,8,7,-5,'Rol Bazlı Veri Erişimi.'],
+['Veri İhlali Bildirimi ve Tazminat Mekanizması Getir.',-4,6,6,8,-4,'Veri İhlali Bildirimi.'],
+['Siber Güvenlik Altyapısını Yenile.',-10,3,8,6,-6,'Vergi Sistemi Siber Güvenliği.'],
+['Mevcut Güvenlik Düzenini Yeterli Say.',0,-3,-1,-4,4,'Veri Güvenliği Aynı.']]],
+['Çok Uluslu Şirketlerde Transfer Fiyatlandırması','Şirket içi ticaretle vergi tabanının aşınması riski için denetim güçlendirilebilir.',[
+['Transfer Fiyatlandırması Denetim Birimini Genişlet.',-7,2,9,7,-3,'Transfer Fiyatlandırması Denetimi.'],
+['Ön Fiyatlandırma Anlaşması Programını Yaygınlaştır.',-3,2,8,8,-2,'Ön Fiyatlandırma Anlaşmaları.'],
+['Ülke Bazlı Raporlama Zorunluluğu Getir.',-2,3,7,8,-2,'Ülke Bazlı Raporlama.'],
+['Yatırımcıyı Koruyan Uzlaşma Odaklı Yaklaşım Benimse.',-1,2,6,6,-1,'Uzlaşma Odaklı Yaklaşım.'],
+['Mevcut Denetim Düzeniyle Devam Et.',0,-1,0,-2,1,'Transfer Fiyatlandırmasında Değişiklik Yok.']]]
+]);
+        })();
+
+
         /* ===== BAKANLIK YÖNETİMİ VERİSİ =====
            Karar: [metin, bütçe, onay, nüfuz, itibar, kriz, birim performansı, manşet] */
         const U = (name, icon, desc, head, staff, dec) => ({ name, icon, desc, head, staff, dec });
@@ -8095,7 +8964,7 @@
         class GameEngine {
             constructor() {
                 this.roleKey = 'sam_dir';
-                this.playerName = 'Berat Çelikel';
+                this.playerName = 'İsimsiz Yetkili';
                 this.stats = { budget: 120, approval: 60, influence: 100, reputation: 65, crisis: 15 };
                 this.headlines = [{ date: 'Ocak 2027', text: 'T.C. Devlet Yönetimi Simülasyonu Başlatıldı.' }];
                 this.month = 1;
@@ -8123,7 +8992,7 @@
 
             startGame() {
                 this.roleKey = document.getElementById('role-select').value; this.usedEvents = [];
-                this.playerName = document.getElementById('player-name').value || 'Berat Çelikel';
+                this.playerName = (document.getElementById('player-name').value || '').trim() || 'İsimsiz Yetkili';
 
                 document.getElementById('setup-screen').classList.add('hidden');
                 document.getElementById('game-dashboard').classList.remove('hidden');
@@ -8647,6 +9516,490 @@
                 if (this.pendingCrisis) { const c = this.pendingCrisis; this.pendingCrisis = null; setTimeout(() => this.startCrisis(c), 350); }
             }
         }
+
+
+        /* ===== KOMPLİKE KARAR + DANIŞMAN + TAKİBAT MOTORU ===== */
+        (function(){
+            const KEYS = ['budget','approval','influence','reputation','crisis'];
+            const STAT_TR = { budget:'Bütçe', approval:'Onay', influence:'Nüfus', reputation:'İtibar', crisis:'Kriz' };
+            STAT_TR.influence = 'Nüfuz';
+            const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+            const absM = g => g.year * 12 + g.month;
+            const fmt = n => (n > 0 ? '+' : '') + n;
+            const effText = e => KEYS.filter(k => e[k]).map(k => STAT_TR[k] + ' ' + fmt(e[k])).join(' · ') || 'Belirgin etki yok';
+            const monthLabel = d => { const m = ((d - 1) % 12) + 1, y = Math.floor((d - 1) / 12); return m + '. Ay / ' + y; };
+
+            const WILD = [
+                { name:'Basın sızıntısı', stat:'approval', delta:-3, text:'Karar taslağı basına sızdı; kamuoyunda tartışma büyüdü.' },
+                { name:'Muhalefet ve meslek örgütleri tepkisi', stat:'approval', delta:-2, text:'Muhalefet ve meslek örgütleri ortak açıklamayla itiraz ediyor.' },
+                { name:'Uluslararası baskı', stat:'reputation', delta:-3, text:'Dış aktörler konuyu uluslararası gündeme taşıyor.' },
+                { name:'Yargı itirazı', stat:'influence', delta:-3, text:'İdari yargıda iptal davası açılma ihtimali var.' },
+                { name:'Yerel direnç', stat:'crisis', delta:3, text:'Sahadaki yerel aktörler uygulamaya direniyor.' },
+                { name:'İhale ve tedarik gecikmesi', stat:'budget', delta:-4, text:'Tedarik zincirinde gecikme maliyetleri artırıyor.' },
+                { name:'Beklenmedik doğa olayı', stat:'crisis', delta:3, text:'Mevsimsel bir doğa olayı uygulamayı zorlaştırıyor.' },
+                { name:'Olumlu kamuoyu rüzgârı', stat:'approval', delta:3, text:'Konu medyada olumlu karşılık buluyor; destek artıyor.' }
+            ];
+
+            const FU = {
+                ok: [
+                    ['Başarıyı kamuoyuyla paylaşıp güven kazan.', { approval:4, reputation:2 }, 'Başarı hikâyesi basında olumlu karşılandı.'],
+                    ['Kazanımı kalıcılaştırmak için ek kaynak ayır.', { budget:-6, reputation:3, crisis:-3, influence:2 }, 'Ek kaynakla kazanım kurumsal hale getirildi.'],
+                    ['Uygulayan ekibi ödüllendirip yetkisini genişlet.', { budget:-2, influence:5, approval:1 }, 'Ekip motive oldu; kurum içi nüfuzunuz arttı.'],
+                    ['Dosyayı kapat; dikkati yeni işlere ver.', { budget:2, influence:1 }, 'Dosya kapatıldı, kaynaklar yeni işlere kaydı.']
+                ],
+                partial: [
+                    ['Ek kaynak ayırıp takvimi hızlandır.', { budget:-8, approval:3, crisis:-3 }, 'Takvim toparlandı; uygulama hedefe yaklaştı.'],
+                    ['Uygulayıcı birime denetim yapıp hesap sor.', { influence:4, approval:-1, crisis:-2 }, 'Denetim sorunları gün yüzüne çıkardı; birimler disipline edildi.'],
+                    ['Hedefi revize edip kademeli uygulamaya geç.', { budget:3, approval:-2, reputation:-1, crisis:-1 }, 'Hedef küçültüldü; maliyet düştü ama beklenti tam karşılanmadı.'],
+                    ['Müdahale etme; süreci kendi seyrine bırak.', { approval:-1, crisis:2 }, 'Süreç yavaşladı; sorunlar birikmeye devam ediyor.', 0.45]
+                ],
+                bad: [
+                    ['Kriz masası kurup süreci doğrudan yönet.', { budget:-10, influence:-3, crisis:-7, approval:2 }, 'Kriz masası sorunu kontrol altına aldı, ancak maliyeti yüksek oldu.'],
+                    ['Sorumluları değiştirip yeni kadro görevlendir.', { influence:-5, approval:3, crisis:-3, reputation:-1 }, 'Yeni kadro göreve başladı; kurum içi huzursuzluk sürüyor.'],
+                    ['Kamuoyundan özür dileyip programı askıya al.', { budget:5, approval:-4, reputation:3, crisis:-5 }, 'Program askıya alındı; açık sözlülük itibarı korudu.'],
+                    ['Sorunu küçümseyip mevcut seyirde sürdür.', { approval:-2, crisis:6, influence:2 }, 'Sorun gizlenemedi; kamuoyu tepkisi büyüyor.', 0.8]
+                ]
+            };
+            const NARR = {
+                ok: ['Talimat büyük ölçüde plana uygun ilerledi; hedeflenen göstergeler yakalanıyor.', 'Birimler koordinasyon içinde çalıştı; ilk sonuçlar olumlu.'],
+                partial: ['Uygulama gecikmeli ilerliyor; bazı birimler kaynak ve yetki sorunu bildirdi.', 'İlk sonuçlar karışık: bazı bölgelerde hedefe yaklaşıldı, bazılarında takvim kaydı.'],
+                bad: ['Uygulamada ciddi aksama var; iç direnç ve kaynak yetersizliği raporlandı, şikâyetler artıyor.', 'Talimat sahada karşılık bulmadı; basın konuyu gündeme taşıdı.']
+            };
+            const TIER_TR = { ok:'PLANA UYGUN', partial:'KISMİ SAPMA', bad:'CİDDİ AKSAMA' };
+            const TIER_CLS = { ok:'text-emerald-300 border-emerald-700/50 bg-emerald-900/20', partial:'text-amber-300 border-amber-700/50 bg-amber-900/20', bad:'text-red-300 border-red-700/50 bg-red-900/20' };
+
+            const P = GameEngine.prototype;
+            const origStart = P.startGame, origFinish = P.finishTerm;
+
+            P.startGame = function(){
+                this.followUps = []; this.track = { ok:0, partial:0, bad:0 }; this.decCount = 0; this.fuSeq = 0;
+                origStart.call(this);
+            };
+
+            P.buildCtx = function(event){
+                const s = this.stats, flags = {}, chips = [];
+                if (s.budget < 45) { flags.budgetTight = 1; chips.push({ bad:1, t:'Bütçe sıkışıklığı', d:'Kasa daralmış; pahalı kararlar ek finansman maliyeti doğurur.' }); }
+                if (s.crisis >= 60) { flags.highCrisis = 1; chips.push({ bad:1, t:'Yüksek kriz riski', d:'Gergin ortamda riskli kararların sonuçları büyür.' }); }
+                if (s.approval < 40) { flags.lowApproval = 1; chips.push({ bad:1, t:'Güven kaybı', d:'Kamuoyu düşük onay nedeniyle sert kararlara daha tepkili.' }); }
+                if (s.reputation < 40) { flags.lowRep = 1; chips.push({ bad:1, t:'Zayıf itibar', d:'Dış itibar düşük olduğundan diplomatik kazanımlar zayıf yankı bulur.' }); }
+                if (s.influence >= 140) { flags.highInfluence = 1; chips.push({ bad:0, t:'Güçlü nüfuz', d:'Yüksek nüfuz kararların uygulanmasını kolaylaştırır.' }); }
+                let wild = null;
+                if (Math.random() < 0.65) { wild = WILD[Math.floor(Math.random() * WILD.length)]; chips.push({ bad: (wild.stat === 'crisis' ? wild.delta > 0 : wild.delta < 0) ? 1 : 0, t: wild.name, d: wild.text }); }
+                // danışmanlar
+                const ops = event.options.map(o => o.effects);
+                const arg = f => ops.reduce((b, e, i) => f(e) > f(ops[b]) ? i : b, 0);
+                const adv = { fin: arg(e => e.budget), pub: arg(e => e.approval), sec: arg(e => e.reputation - e.crisis) };
+                return { flags, chips, wild, adv };
+            };
+
+            P.adjustEffects = function(base, ctx){
+                const e = Object.assign({ budget:0, approval:0, influence:0, reputation:0, crisis:0 }, base), notes = [], f = (ctx && ctx.flags) || {};
+                if (f.budgetTight && e.budget <= -10) { e.crisis += 3; e.approval -= 3; notes.push('Bütçe sıkışıklığı: ek finansman maliyeti doğdu (Onay −3, Kriz +3).'); }
+                if (f.highCrisis && e.crisis > 0) { const add = Math.ceil(e.crisis * 0.5); e.crisis += add; notes.push('Yüksek kriz ortamı riski büyüttü (Kriz +' + add + ').'); }
+                if (f.lowApproval && e.approval < 0) { const n = Math.floor(e.approval * 1.5); notes.push('Güven kaybı tepkiyi büyüttü (Onay ' + (n - e.approval) + ').'); e.approval = n; }
+                if (f.lowRep && e.reputation > 0) { const n = Math.floor(e.reputation * 0.7); notes.push('Zayıf itibar kazanımı küçülttü (İtibar ' + (n - e.reputation) + ').'); e.reputation = n; }
+                if (f.highInfluence && e.influence > 0) { e.influence += 2; notes.push('Güçlü nüfuz uygulamayı kolaylaştırdı (Nüfuz +2).'); }
+                const w = ctx && ctx.wild;
+                if (w) {
+                    const bad = (w.stat === 'crisis') ? w.delta > 0 : w.delta < 0;
+                    const prepared = (w.stat === 'crisis') ? e.crisis <= 0 : e[w.stat] > 0;
+                    const d = (bad && prepared) ? Math.round(w.delta / 2) : w.delta;
+                    if (d) { e[w.stat] += d; notes.push(w.name + ': ' + (bad && prepared ? 'kararınız etkiyi yumuşattı' : 'sonuçları etkiledi') + ' (' + STAT_TR[w.stat] + ' ' + fmt(d) + ').'); }
+                }
+                return { e, notes };
+            };
+
+            P.followListHTML = function(){
+                const l = (this.followUps || []);
+                if (!l.length) return '';
+                return '<div class="rounded-xl border border-slate-800 bg-slate-900/40 p-3 space-y-1">' +
+                    '<div class="text-[10px] font-bold text-sky-300 uppercase tracking-wider"><i class="fa-solid fa-list-check mr-1"></i> Takipteki Talimatlar (' + l.length + ')</div>' +
+                    l.map(f => '<div class="text-[11px] text-slate-400">• ' + f.title.split(':')[0] + ' <span class="text-slate-500">— rapor: ' + monthLabel(f.due) + (f.stage > 1 ? ' (tırmanan sorun)' : '') + '</span></div>').join('') + '</div>';
+            };
+
+            P.loadEvent = function(){
+                this.followUps = this.followUps || []; this.track = this.track || { ok:0, partial:0, bad:0 };
+                const now = absM(this);
+                const due = this.followUps.filter(f => f.due <= now).sort((a, b) => a.due - b.due)[0];
+                if (due) return this.renderFollowUp(due);
+
+                const pool = SCENARIOS[this.roleKey] || SCENARIOS['sam_dir'];
+                this.usedEvents = this.usedEvents || [];
+                let avail = pool.map((_, i) => i).filter(i => !this.usedEvents.includes(i));
+                if (!avail.length) { this.usedEvents = []; avail = pool.map((_, i) => i); }
+                const pickIdx = avail[Math.floor(Math.random() * avail.length)];
+                this.usedEvents.push(pickIdx);
+                const event = pool[pickIdx];
+                this.currentEvent = event;
+                const ctx = this.currentCtx = this.buildCtx(event);
+
+                const costTag = e => e.budget <= -12 ? 'Maliyet: yüksek' : (e.budget <= -6 ? 'Maliyet: orta' : (e.budget > 0 ? 'Gelir sağlar' : 'Maliyet: düşük'));
+                const riskTag = e => e.crisis >= 4 ? 'Kriz riski ↑' : (e.crisis <= -5 ? 'Krizi azaltır' : '');
+                const optionsHTML = event.options.map((opt, idx) => {
+                    const e = opt.effects, rt = riskTag(e);
+                    return '<button onclick="game.makeChoice(' + idx + ')" class="w-full text-left p-4 rounded-xl bg-navy-900 hover:bg-slate-800 border border-slate-700 hover:border-gold-500/50 transition-all space-y-2">' +
+                        '<div class="flex items-center justify-between text-slate-200 font-bold text-xs md:text-sm"><span>' + (idx + 1) + '. ' + opt.text + '</span><i class="fa-solid fa-chevron-right text-slate-500"></i></div>' +
+                        '<div class="flex flex-wrap gap-1 text-[10px] font-semibold"><span class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">' + costTag(e) + '</span>' + (rt ? '<span class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">' + rt + '</span>' : '') + '</div></button>';
+                }).join('');
+
+                const chipsHTML = ctx.chips.length ? '<div class="space-y-2"><div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Dosyayı Karmaşıklaştıran Etkenler</div>' +
+                    ctx.chips.map(c => '<div class="flex gap-2 text-[11px] rounded-lg border p-2 ' + (c.bad ? 'border-red-700/40 bg-red-900/10 text-red-200' : 'border-emerald-700/40 bg-emerald-900/10 text-emerald-200') + '"><i class="fa-solid ' + (c.bad ? 'fa-triangle-exclamation' : 'fa-circle-up') + ' mt-0.5"></i><div><b>' + c.t + ':</b> ' + c.d + '</div></div>').join('') + '</div>' : '';
+
+                const a = ctx.adv, split = new Set([a.fin, a.pub, a.sec]).size;
+                const advHTML = '<div class="rounded-xl border border-slate-800 bg-slate-900/50 p-3 space-y-1 text-[11px] text-slate-300">' +
+                    '<div class="text-[10px] font-bold text-sky-300 uppercase tracking-wider"><i class="fa-solid fa-user-tie mr-1"></i> Danışman Görüşleri' + (split === 3 ? ' · tamamen bölündüler' : (split === 1 ? ' · oybirliği' : ' · kısmen ayrışıyorlar')) + '</div>' +
+                    '<div><b class="text-slate-200">Maliye Müşaviri:</b> “' + (a.fin + 1) + '. seçenek bütçeye en az yük bindiriyor.”</div>' +
+                    '<div><b class="text-slate-200">Kamuoyu Danışmanı:</b> “' + (a.pub + 1) + '. seçenek toplumda en iyi karşılık bulur.”</div>' +
+                    '<div><b class="text-slate-200">Güvenlik ve Diplomasi Danışmanı:</b> “' + (a.sec + 1) + '. seçenek itibarı korur, krizi büyütmez.”</div></div>';
+
+                document.getElementById('active-event-card').innerHTML =
+                    '<div class="space-y-3"><div class="text-xs font-bold text-gold-500 uppercase tracking-wider"><i class="fa-solid fa-folder-open mr-1"></i> MAKAM DOSYASI</div>' +
+                    '<h3 class="text-lg md:text-xl font-bold text-white font-serif">' + event.title + '</h3>' +
+                    '<p class="text-slate-300 text-xs md:text-sm leading-relaxed bg-slate-900/60 p-4 rounded-xl border border-slate-800">' + event.description + '</p></div>' +
+                    chipsHTML + advHTML +
+                    '<div class="space-y-3 pt-2"><label class="block text-xs font-bold text-slate-400 uppercase">Talimatınızı Belirleyin:</label>' + optionsHTML + '</div>' +
+                    this.followListHTML();
+            };
+
+            P.makeChoice = function(idx){
+                const opt = this.currentEvent.options[idx], ctx = this.currentCtx || {};
+                const r = this.adjustEffects(opt.effects, ctx);
+                this.applyEffects(r.e);
+                this.decCount = (this.decCount || 0) + 1;
+                const gap = Math.random() < 0.5 ? 1 : 2;
+                this.fuSeq = (this.fuSeq || 0) + 1;
+                this.followUps = this.followUps || [];
+                this.followUps.push({ id:this.fuSeq, title:this.currentEvent.title, optText:opt.text, eff:opt.effects, due:absM(this) + gap, stage:1, forcedTier:null, tier:null });
+                this.headlines.unshift({ date: this.month + '. Ay / ' + this.year, text: opt.headline });
+                this.updateUI();
+                let msg = opt.headline + '\n\nEtki: ' + effText(r.e);
+                if (r.notes.length) msg += '\n\nKomplikasyonlar:\n• ' + r.notes.join('\n• ');
+                msg += '\n\nTalimat ilgili birime iletildi. Uygulama raporu en geç ' + gap + ' ay içinde masanıza gelecek; sonuca göre müdahale etmeniz gerekecek.';
+                this.showModal('Talimat Verildi', msg);
+                this.loadEvent();
+            };
+
+            P.renderFollowUp = function(f){
+                const s = this.stats;
+                if (!f.tier) {
+                    const sum = KEYS.reduce((t, k) => t + Math.abs((f.eff && f.eff[k]) || 0), 0);
+                    f.passive = sum <= 8;
+                    let sc = 44 + clamp((s.influence - 110) / 5, -12, 12) - (s.crisis - 35) / 2.5 + (s.budget < 30 ? -10 : 0) + (Math.random() * 40 - 20);
+                    const avg = (this.units && this.units.length) ? this.avgScore() : NaN;
+                    if (Number.isFinite(avg)) sc += (avg - 50) / 5;
+                    if (f.passive) sc -= 12;
+                    if (f.forcedTier === 'bad') sc = Math.min(sc, 35);
+                    f.tier = sc >= 60 ? 'ok' : (sc >= 38 ? 'partial' : 'bad');
+                    const m = clamp(1 + (-((f.eff && f.eff.budget) || 0)) / 25, 0.8, 1.6);
+                    f.opts = FU[f.tier].map(o => {
+                        const e = {};
+                        Object.keys(o[1]).forEach(k => { e[k] = (k === 'approval' || k === 'reputation') ? o[1][k] : Math.round(o[1][k] * m); });
+                        return { t:o[0], e:e, res:o[2], esc:o[3] || 0 };
+                    });
+                    f.text = NARR[f.tier][Math.floor(Math.random() * 2)];
+                }
+                const dept = (ROLES_DATA[this.roleKey] || {}).dept || 'Bakanlık';
+                const lead = f.passive ? 'Mevcut düzeni koruma tercihiniz sorunları çözmedi; dosya geri döndü. ' : '';
+                const optsHTML = f.opts.map((o, i) =>
+                    '<button onclick="game.resolveFollowUp(' + f.id + ',' + i + ')" class="w-full text-left p-4 rounded-xl bg-navy-900 hover:bg-slate-800 border border-slate-700 hover:border-gold-500/50 transition-all">' +
+                    '<div class="flex items-center justify-between text-slate-200 font-bold text-xs md:text-sm"><span>' + (i + 1) + '. ' + o.t + '</span><i class="fa-solid fa-chevron-right text-slate-500"></i></div></button>').join('');
+                document.getElementById('active-event-card').innerHTML =
+                    '<div class="space-y-3"><div class="text-xs font-bold text-sky-300 uppercase tracking-wider"><i class="fa-solid fa-clipboard-check mr-1"></i> TAKİBAT RAPORU' + (f.stage > 1 ? ' · TIRMANAN SORUN' : '') + '</div>' +
+                    '<h3 class="text-lg md:text-xl font-bold text-white font-serif">' + f.title + '</h3>' +
+                    '<div class="text-[11px] text-slate-400 bg-slate-900/60 p-3 rounded-xl border border-slate-800"><b class="text-slate-300">Verdiğiniz talimat:</b> ' + f.optText + '</div>' +
+                    '<div class="inline-block text-[10px] font-bold px-2 py-1 rounded-full border ' + TIER_CLS[f.tier] + '">UYGULAMA DURUMU: ' + TIER_TR[f.tier] + '</div>' +
+                    '<p class="text-slate-300 text-xs md:text-sm leading-relaxed bg-slate-900/60 p-4 rounded-xl border border-slate-800">' + lead + dept + ' raporu: ' + f.text + '</p></div>' +
+                    '<div class="space-y-3 pt-2"><label class="block text-xs font-bold text-slate-400 uppercase">Müdahale Kararınızı Verin:</label>' + optsHTML + '</div>' +
+                    this.followListHTML();
+            };
+
+            P.resolveFollowUp = function(id, i){
+                const f = (this.followUps || []).find(x => x.id === id);
+                if (!f || !f.opts) return;
+                const o = f.opts[i];
+                this.applyEffects(o.e);
+                this.followUps = this.followUps.filter(x => x.id !== id);
+                this.track[f.tier]++;
+                let escalated = false;
+                if (o.esc && f.stage < 2 && Math.random() < o.esc) {
+                    escalated = true; this.fuSeq++;
+                    this.followUps.push({ id:this.fuSeq, title:'Tırmanan Sorun: ' + f.title, optText:f.optText, eff:f.eff, due:absM(this) + 1, stage:2, forcedTier:'bad', tier:null });
+                }
+                this.headlines.unshift({ date: this.month + '. Ay / ' + this.year, text: 'Takibat: ' + f.title.split(':')[0] + ' — ' + o.res });
+                this.updateUI();
+                let msg = o.res + '\n\nEtki: ' + effText(o.e);
+                if (escalated) msg += '\n\nUyarı: Sorun çözülmedi; 1 ay içinde daha ağır bir rapor masanıza gelecek.';
+                this.showModal('Takibat Sonucu', msg);
+                this.loadEvent();
+            };
+
+            P.finishTerm = function(){
+                origFinish.call(this);
+                const t = this.track || { ok:0, partial:0, bad:0 };
+                const el = document.getElementById('modal-body');
+                if (el) el.innerText += '\n\n📋 TAKİBAT KARNESİ\n• Verilen talimat: ' + (this.decCount || 0) + '\n• Plana uygun sonuçlanan: ' + t.ok + '\n• Kısmi sapma: ' + t.partial + '\n• Ciddi aksama: ' + t.bad + '\n• Bekleyen takip: ' + ((this.followUps || []).length);
+            };
+        })();
+
+
+        /* ===== İŞ YÜKÜ: AYLIK EVRAK, BAKANLAR KURULU TOPLANTISI, YANKI DOSYALARI, DÖNEM HEDEFLERİ ===== */
+        (function(){
+            const KEYS = ['budget','approval','influence','reputation','crisis'];
+            const STAT_TR = { budget:'Bütçe', approval:'Onay', influence:'Nüfuz', reputation:'İtibar', crisis:'Kriz' };
+            const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+            const absM = g => g.year * 12 + g.month;
+            const fmt = n => (n > 0 ? '+' : '') + n;
+            const effText = e => KEYS.filter(k => e[k]).map(k => STAT_TR[k] + ' ' + fmt(e[k])).join(' · ') || 'Belirgin etki yok';
+            const monthLabel = d => (((d - 1) % 12) + 1) + '. Ay / ' + Math.floor((d - 1) / 12);
+            const rnd = () => Math.random();
+
+            /* ---------- Yankı dosyaları (gecikmeli sonuçlar) ---------- */
+            const ECHO = {
+                fiscal: { name:'Mali Yansıma', text:'Maliye ve denetim birimleri «{o}» talimatının harcama kalemlerini inceledi; gerekçe ve ek kaynak soruyor.', opts:[
+                    ['Ayrıntılı harcama raporu sunup şeffaflık sağla.', { reputation:2, approval:2, influence:-1 }, 'Rapor denetçileri ikna etti; şeffaflık itibar kazandırdı.'],
+                    ['Ek ödenek talep edip projeyi güvene al.', { budget:-6, crisis:-3, influence:1 }, 'Ek ödenekle proje güvenceye alındı.'],
+                    ['Kalemleri kısıp tasarruf planına geç.', { budget:5, approval:-3, crisis:1 }, 'Tasarruf sağlandı; bazı hedefler küçüldü.'],
+                    ['Eleştirileri savuşturup harcamayı sürdür.', { approval:-2, influence:-2, crisis:2 }, 'Denetim baskısı sürüyor; güven zedelendi.']] },
+                crisis: { name:'Kriz Yankısı', text:'«{o}» kararının yan etkileri sahada yeni gerilimler üretti; yerel aktörler ve basın hesap soruyor.', opts:[
+                    ['Kriz iletişim ekibi kurup düzenli bilgilendirme yap.', { approval:3, crisis:-4, budget:-3 }, 'Şeffaf bilgilendirme gerilimi düşürdü.'],
+                    ['Etkilenen kesimlerle yüz yüze uzlaşma masası aç.', { approval:4, crisis:-3, influence:-1, budget:-2 }, 'Uzlaşma masası tarafları yumuşattı.'],
+                    ['Uygulamayı kısmen durdurup gözden geçir.', { approval:-1, crisis:-5, reputation:-1 }, 'Kısmi durdurma krizi azalttı ama kararlılık tartışıldı.'],
+                    ['Tepkileri küçümseyip beklemeye al.', { approval:-3, crisis:4 }, 'Gerilim büyüdü; tepki yeni alanlara yayıldı.']] },
+                intl: { name:'Uluslararası Tepki', text:'«{o}» kararı uluslararası kamuoyunda yankı buldu; muhataplar yeni bir adım bekliyor.', opts:[
+                    ['Heyet diplomasisiyle ivmeyi sürdür.', { reputation:4, budget:-5, influence:2 }, 'Heyet ziyaretleri kazanımı pekiştirdi.'],
+                    ['Resmi açıklamayla tutumu netleştir.', { reputation:2, crisis:-1 }, 'Net açıklama belirsizliği giderdi.'],
+                    ['Çok taraflı platformda destek topla.', { reputation:3, influence:3, budget:-3 }, 'Çok taraflı destek nüfuzu artırdı.'],
+                    ['Sessiz kalıp yankının sönmesini bekle.', { reputation:-2, approval:-1 }, 'Sessizlik fırsat penceresini kapattı.']] },
+                public: { name:'Beklenti Yönetimi', text:'«{o}» kararı toplumda yüksek beklenti yarattı; kalıcı sonuç görmek isteyenler sabırsızlanıyor.', opts:[
+                    ['Takvimli ve ölçülebilir hedeflerle halkı bilgilendir.', { approval:3, influence:1 }, 'Net takvim beklentileri yönetilebilir kıldı.'],
+                    ['Hızlı kazanım veren pilot uygulamayı genişlet.', { approval:4, budget:-6, crisis:-1 }, 'Pilot uygulama somut sonuç gösterdi.'],
+                    ['Beklentileri düşüren dürüst bir açıklama yap.', { approval:-2, reputation:2, crisis:-2 }, 'Dürüst açıklama kısa vadede soğuk, uzun vadede güven verici karşılandı.'],
+                    ['Vaatleri sürdürüp ayrıntıya girme.', { approval:2, crisis:3, influence:-1 }, 'Vaatler büyüdü; hesap sorma riski arttı.']] }
+            };
+
+            /* ---------- Bakanlar Kurulu koordinasyon toplantısı ---------- */
+            const TOPICS = [
+                ['Ek Bütçe Ödeneği Önergesi', { budget:10, approval:-1 }, { budget:-2, influence:-2 }],
+                ['Kurumlar Arası Veri Paylaşımı Protokolü', { influence:4, crisis:-3 }, { crisis:2 }],
+                ['Ulusal Kriz Yönetimi Tatbikat Takvimi', { crisis:-6, approval:1 }, { crisis:3 }],
+                ['Kamu Alımlarında Şeffaflık Paketi', { approval:4, reputation:3, budget:-2 }, { approval:-2 }],
+                ['Dijital Dönüşüm Ortak Fonu', { influence:3, reputation:2, budget:-5 }, { influence:-2 }],
+                ['Bölgesel Kalkınma Dengesi Planı', { approval:5, budget:-4 }, { approval:-3 }],
+                ['Dış Temsil ve Tanıtım Stratejisi', { reputation:5, budget:-3 }, { reputation:-2 }],
+                ['Kamu Verimlilik ve Tasarruf Genelgesi', { budget:8, approval:-2 }, { budget:-1, influence:-2 }]
+            ];
+
+            /* ---------- Dönem hedefleri ---------- */
+            function makeGoals(){
+                return [
+                    { t:'Kamuoyu onayını art arda 4 ay %90 üzerinde tut', chk:g => g.streak.a >= 4, prog:g => g.streak.a + '/4 ay', rw:{ influence:8, budget:10 } },
+                    { t:'Kriz riskini art arda 4 ay %5 altında tut', chk:g => g.streak.c >= 4, prog:g => g.streak.c + '/4 ay', rw:{ influence:8, budget:8 } },
+                    { t:'15 talimatı plana uygun sonuçlandır', chk:g => g.track.ok >= 15, prog:g => g.track.ok + '/15', rw:{ influence:10 } },
+                    { t:'Kurul toplantılarında toplam 9 gündem geçir', chk:g => (g.meetingPassTotal || 0) >= 9, prog:g => (g.meetingPassTotal || 0) + '/9', rw:{ budget:12, influence:4 } },
+                    { t:'Uluslararası itibarı art arda 4 ay %92 üzerinde tut', chk:g => g.streak.r >= 4, prog:g => g.streak.r + '/4 ay', rw:{ influence:6, budget:6 } }
+                ];
+            }
+
+            const P = GameEngine.prototype;
+            const origStart = P.startGame, origLoad = P.loadEvent, origMake = P.makeChoice, origNext = P.nextTurn,
+                  origRender = P.renderFollowUp, origResolve = P.resolveFollowUp, origFinish = P.finishTerm;
+
+            P.startGame = function(){
+                this.monthDone = 0; this.monthQuota = 3; this.meetingMonth = null; this.meeting = null; this.meetingPassTotal = 0;
+                this.flash = []; this.goals = makeGoals(); this.goalsDone = 0; this.streak = { a:0, c:0, r:0 };
+                origStart.call(this);
+            };
+
+            /* ---- hedef kontrolü ---- */
+            P.checkGoals = function(){
+                (this.goals || []).forEach(gl => {
+                    if (!gl.done && gl.chk(this)) {
+                        gl.done = true; this.goalsDone++;
+                        this.applyEffects(gl.rw);
+                        this.flash.push('🎯 Dönem hedefi tamamlandı: ' + gl.t + ' — Ödül: ' + effText(gl.rw));
+                        this.headlines.unshift({ date: this.month + '. Ay / ' + this.year, text: 'Hedef tamamlandı: ' + gl.t });
+                    }
+                });
+                this.updateUI();
+            };
+
+            P.goalsHTML = function(){
+                if (!this.goals) return '';
+                return '<div class="rounded-xl border border-slate-800 bg-slate-900/40 p-3 space-y-1"><div class="text-[10px] font-bold text-amber-300 uppercase tracking-wider"><i class="fa-solid fa-bullseye mr-1"></i> Dönem Hedefleri (' + this.goalsDone + '/' + this.goals.length + ')</div>' +
+                    this.goals.map(gl => '<div class="text-[11px] ' + (gl.done ? 'text-emerald-300' : 'text-slate-400') + '">' + (gl.done ? '✔ ' : '○ ') + gl.t + (gl.done ? '' : ' <span class="text-slate-500">(' + gl.prog(this) + ')</span>') + '</div>').join('') + '</div>';
+            };
+
+            P.headerHTML = function(){
+                const now = absM(this), late = (this.followUps || []).filter(f => f.due <= now).length;
+                const meet = (this.month % 3 === 0 && this.meetingMonth !== now) ? ' · <span class="text-amber-300">Bu ay Kurul toplantısı var</span>' : '';
+                return '<div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-bold text-slate-300 rounded-xl border border-slate-800 bg-slate-900/60 px-3 py-2"><span><i class="fa-solid fa-inbox mr-1 text-sky-300"></i> Aylık evrak: ' + this.monthDone + '/' + this.monthQuota + '</span><span>Bekleyen rapor: ' + late + '</span><span class="text-slate-500">' + this.month + '. Ay / ' + this.year + '</span>' + meet + '</div>';
+            };
+
+            /* ---- ana yükleyici ---- */
+            P.loadEvent = function(){
+                this.followUps = this.followUps || [];
+                const now = absM(this);
+                const due = this.followUps.some(f => f.due <= now);
+                if (!due) {
+                    if (this.monthDone >= this.monthQuota) this.renderMonthDone();
+                    else if (this.month % 3 === 0 && this.meetingMonth !== now && this.monthDone === this.monthQuota - 1) this.renderMeeting();
+                    else origLoad.call(this);
+                } else origLoad.call(this);
+                this.checkGoals();
+                const card = document.getElementById('active-event-card');
+                const flash = this.flash.length ? '<div class="rounded-xl border border-emerald-700/50 bg-emerald-900/20 p-3 text-[11px] text-emerald-200 space-y-1">' + this.flash.map(x => '<div>' + x + '</div>').join('') + '</div>' : '';
+                this.flash = [];
+                card.innerHTML = this.headerHTML() + flash + card.innerHTML + this.goalsHTML();
+            };
+
+            /* ---- karar + yankı planlama ---- */
+            P.makeChoice = function(idx){
+                const opt = this.currentEvent.options[idx], e = opt.effects;
+                let kind = null;
+                if (e.budget <= -10) kind = 'fiscal'; else if (e.crisis >= 4) kind = 'crisis'; else if (e.reputation >= 8) kind = 'intl'; else if (e.approval >= 8) kind = 'public';
+                this.followUps = this.followUps || [];
+                if (kind && rnd() < 0.5 && this.followUps.filter(f => f.echo).length < 3) {
+                    this.fuSeq = (this.fuSeq || 0) + 1;
+                    this.followUps.push({ id:this.fuSeq, echo:kind, title: ECHO[kind].name + ': ' + this.currentEvent.title, optText:opt.text, due: absM(this) + 2 + Math.floor(rnd() * 2), stage:1 });
+                }
+                this.monthDone++;
+                origMake.call(this, idx);
+            };
+
+            P.renderFollowUp = function(f){
+                if (!f.echo) return origRender.call(this, f);
+                const E = ECHO[f.echo];
+                const optsHTML = E.opts.map((o, i) => '<button onclick="game.resolveFollowUp(' + f.id + ',' + i + ')" class="w-full text-left p-4 rounded-xl bg-navy-900 hover:bg-slate-800 border border-slate-700 hover:border-gold-500/50 transition-all"><div class="flex items-center justify-between text-slate-200 font-bold text-xs md:text-sm"><span>' + (i + 1) + '. ' + o[0] + '</span><i class="fa-solid fa-chevron-right text-slate-500"></i></div></button>').join('');
+                document.getElementById('active-event-card').innerHTML =
+                    '<div class="space-y-3"><div class="text-xs font-bold text-purple-300 uppercase tracking-wider"><i class="fa-solid fa-wave-square mr-1"></i> YANKI DOSYASI · GECİKMELİ SONUÇ</div>' +
+                    '<h3 class="text-lg md:text-xl font-bold text-white font-serif">' + f.title + '</h3>' +
+                    '<p class="text-slate-300 text-xs md:text-sm leading-relaxed bg-slate-900/60 p-4 rounded-xl border border-slate-800">' + E.text.replace('{o}', f.optText) + '</p></div>' +
+                    '<div class="space-y-3 pt-2"><label class="block text-xs font-bold text-slate-400 uppercase">Yanıtınızı Belirleyin:</label>' + optsHTML + '</div>' + this.followListHTML();
+            };
+
+            P.resolveFollowUp = function(id, i){
+                const f = (this.followUps || []).find(x => x.id === id);
+                if (!f || !f.echo) return origResolve.call(this, id, i);
+                const o = ECHO[f.echo].opts[i];
+                this.applyEffects(o[1]);
+                this.followUps = this.followUps.filter(x => x.id !== id);
+                this.headlines.unshift({ date: this.month + '. Ay / ' + this.year, text: ECHO[f.echo].name + ': ' + o[2] });
+                this.updateUI();
+                this.showModal(ECHO[f.echo].name + ' Sonucu', o[2] + '\n\nEtki: ' + effText(o[1]));
+                this.loadEvent();
+            };
+
+            /* ---- ay tamam kartı ---- */
+            P.renderMonthDone = function(){
+                const t = this.track || { ok:0, partial:0, bad:0 }, pend = (this.followUps || []).length;
+                document.getElementById('active-event-card').innerHTML =
+                    '<div class="space-y-3"><div class="text-xs font-bold text-emerald-300 uppercase tracking-wider"><i class="fa-solid fa-circle-check mr-1"></i> AYLIK EVRAK TAMAMLANDI</div>' +
+                    '<h3 class="text-lg md:text-xl font-bold text-white font-serif">Bu ayın dosyaları sonuçlandırıldı</h3>' +
+                    '<p class="text-slate-300 text-xs md:text-sm leading-relaxed bg-slate-900/60 p-4 rounded-xl border border-slate-800">Bu ay ' + this.monthDone + ' dosya işlendi. Takipte ' + pend + ' talimat var; raporlar zamanı gelince masanıza düşecek. Başka işiniz varsa Bakanlık, Yönetim ve Basın sekmelerini kullanın; hazır olunca yeni aya geçin.</p>' +
+                    '<div class="text-[11px] text-slate-400">Takibat sicili: ' + t.ok + ' uygun · ' + t.partial + ' kısmi · ' + t.bad + ' aksama</div>' +
+                    '<button onclick="game.nextTurn()" class="w-full py-3 bg-gradient-to-r from-emerald-700 to-teal-800 hover:from-emerald-600 hover:to-teal-700 text-white font-bold text-sm rounded-xl">Yeni Aya Geç</button></div>' + this.followListHTML();
+            };
+
+            /* ---- aya geçiş: bekleyen iş cezası / ay sonu bonusu ---- */
+            P.nextTurn = function(){
+                this.followUps = this.followUps || [];
+                const left = Math.max(0, this.monthQuota - this.monthDone), late = this.followUps.filter(f => f.due <= absM(this)).length;
+                let pen;
+                if (left > 0 || late > 0) {
+                    const a = 2 * left + late, c = left + late;
+                    this.applyEffects({ approval:-a, crisis:c });
+                    pen = '\n\nBekleyen işler: ' + left + ' dosya ve ' + late + ' rapor işlemsiz kaldı (Onay −' + a + ', Kriz +' + c + ').';
+                } else {
+                    this.applyEffects({ influence:3 });
+                    pen = '\n\nAy sonu: Tüm evrak zamanında sonuçlandı (Nüfuz +3).';
+                }
+                const st = this.stats; this.streak = this.streak || { a:0, c:0, r:0 };
+                this.streak.a = st.approval >= 90 ? this.streak.a + 1 : 0; this.streak.c = st.crisis <= 5 ? this.streak.c + 1 : 0; this.streak.r = st.reputation >= 92 ? this.streak.r + 1 : 0;
+                this.monthDone = 0; this.meeting = null;
+                this.monthQuota = 3 + (this.year > 1 || this.month > 6 ? 1 : 0);
+                origNext.call(this);
+                const el = document.getElementById('modal-body');
+                if (el) el.innerText += pen;
+            };
+
+            /* ---- Bakanlar Kurulu toplantısı ---- */
+            P.newRound = function(){
+                const m = this.meeting, s = this.stats;
+                const others = Object.keys(ROLES_DATA).filter(k => k !== this.roleKey).sort(() => rnd() - 0.5).slice(0, 4);
+                const pS = clamp(0.32 + (s.reputation - 50) / 250 + (s.influence - 100) / 800, 0.15, 0.6), pA = clamp(0.30 - (s.approval - 50) / 300, 0.1, 0.5);
+                m.att = others.map(k => { const r = rnd(); return { name:(ROLES_DATA[k].dept || ROLES_DATA[k].title), st: r < pS ? 1 : (r < pS + pA ? -1 : 0) }; });
+                m.stage = 'choose'; m.last = null;
+            };
+
+            P.renderMeeting = function(){
+                if (!this.meeting) {
+                    this.meeting = { round:0, pass:0, topics: TOPICS.slice().sort(() => rnd() - 0.5).slice(0, 3) };
+                    this.newRound();
+                }
+                const m = this.meeting, tp = m.topics[m.round];
+                const stTxt = { 1:['Destekliyor', 'text-emerald-300 border-emerald-700/50 bg-emerald-900/20'], 0:['Kararsız', 'text-amber-300 border-amber-700/50 bg-amber-900/20'], '-1':['Karşı', 'text-red-300 border-red-700/50 bg-red-900/20'] };
+                const yes = m.att.filter(a => a.st === 1).length + 1;
+                const attHTML = m.att.map(a => '<div class="flex items-center justify-between text-[11px] rounded-lg border px-3 py-2 ' + stTxt[a.st][1] + '"><span class="font-semibold">' + a.name + '</span><span>' + stTxt[a.st][0] + '</span></div>').join('');
+                let body;
+                if (m.stage === 'choose') {
+                    const btn = (k, t, d) => '<button onclick="game.meetingAct(\'' + k + '\')" class="w-full text-left p-4 rounded-xl bg-navy-900 hover:bg-slate-800 border border-slate-700 hover:border-gold-500/50 transition-all"><div class="text-slate-200 font-bold text-xs md:text-sm">' + t + '</div><div class="text-[11px] text-slate-500 mt-1">' + d + '</div></button>';
+                    body = '<div class="text-[11px] text-slate-400">Önergenin geçmesi için 5 oyun en az 3’ü gerekir (sizin oyunuz dahil). Şu an: <b class="text-slate-200">' + yes + '/5</b> destek.</div>' +
+                        '<div class="space-y-2 pt-1"><label class="block text-xs font-bold text-slate-400 uppercase">Yaklaşımınızı Seçin:</label>' +
+                        btn('talk', 'Ön görüşmelerle tek tek ikna et', 'Maliyet: 3 Nüfuz. Kararsızları kazanma, karşıları yumuşatma şansı yüksek.') +
+                        btn('fund', 'Bütçe taahhüdü vererek destek topla', 'Maliyet: ₺5B. Kararsızların çoğunu kazanır; karşıları az etkiler.') +
+                        btn('vote', 'Doğrudan oylamaya git', 'Maliyet yok; mevcut dengeyle oylanır.') +
+                        btn('defer', 'Gündemi ertele', 'Önerge düşer; küçük bir nüfuz kaybı yaşanır.') + '</div>';
+                } else {
+                    const L = m.last;
+                    body = '<div class="rounded-xl border p-3 text-xs ' + (L.pass ? 'border-emerald-700/50 bg-emerald-900/20 text-emerald-200' : 'border-red-700/50 bg-red-900/20 text-red-200') + '"><b>' + L.title + '</b><br>' + L.text + '<br><span class="text-[11px] opacity-80">Etki: ' + effText(L.eff) + '</span></div>' +
+                        '<button onclick="game.meetingNext()" class="w-full py-3 bg-gradient-to-r from-emerald-700 to-teal-800 text-white font-bold text-sm rounded-xl">' + (m.round < 2 ? 'Sonraki Gündem Maddesi' : 'Toplantıyı Bitir') + '</button>';
+                }
+                document.getElementById('active-event-card').innerHTML =
+                    '<div class="space-y-3"><div class="text-xs font-bold text-gold-500 uppercase tracking-wider"><i class="fa-solid fa-landmark mr-1"></i> BAKANLAR KURULU KOORDİNASYON TOPLANTISI · Gündem ' + (m.round + 1) + '/3</div>' +
+                    '<h3 class="text-lg md:text-xl font-bold text-white font-serif">' + tp[0] + '</h3>' +
+                    '<div class="space-y-2">' + attHTML + '</div>' + body + '</div>' + this.followListHTML();
+            };
+
+            P.meetingAct = function(kind){
+                const m = this.meeting; if (!m || m.stage !== 'choose') return;
+                const s = this.stats, tp = m.topics[m.round];
+                const shift = (p1, p2) => m.att.forEach(a => { if (a.st === 0 && rnd() < p1) a.st = 1; else if (a.st === -1 && rnd() < p2) a.st = 0; });
+                let note = '';
+                if (kind === 'talk') { if (s.influence < 3) return this.showModal('Yetersiz Nüfuz', 'Ön görüşmeler için 3 Nüfuz gerekir.'); s.influence -= 3; shift(0.7, 0.5); note = 'Ön görüşmeler yapıldı (Nüfuz −3). '; }
+                else if (kind === 'fund') { if (s.budget < 5) return this.showModal('Yetersiz Bütçe', 'Bütçe taahhüdü için ₺5B gerekir.'); s.budget -= 5; shift(0.6, 0.3); note = 'Bütçe taahhüdü verildi (₺5B). '; }
+                let pass, eff, title, text;
+                if (kind === 'defer') { pass = false; eff = { influence:-1 }; title = 'Gündem ertelendi'; text = 'Önerge oylanmadan düştü.'; }
+                else {
+                    const yes = m.att.filter(a => a.st === 1).length + 1;
+                    pass = yes >= 3; eff = pass ? tp[1] : tp[2];
+                    title = pass ? 'Önerge kabul edildi (' + yes + '/5)' : 'Önerge reddedildi (' + yes + '/5)';
+                    text = note + (pass ? 'Kurul önergeyi onayladı.' : 'Yeterli destek sağlanamadı.');
+                }
+                this.applyEffects(eff);
+                if (pass) { m.pass++; this.meetingPassTotal = (this.meetingPassTotal || 0) + 1; }
+                m.stage = 'result'; m.last = { pass, eff, title: tp[0] + ' — ' + title, text };
+                this.updateUI();
+                this.loadEvent();
+            };
+
+            P.meetingNext = function(){
+                const m = this.meeting; if (!m || m.stage !== 'result') return;
+                if (m.round < 2) { m.round++; this.newRound(); this.loadEvent(); return; }
+                this.monthDone++; this.meetingMonth = absM(this);
+                let msg = 'Kurul toplantısında ' + m.pass + '/3 gündem maddesi kabul edildi.';
+                if (m.pass >= 2) { this.applyEffects({ influence:3 }); msg += ' Başarılı yönetim: Nüfuz +3.'; }
+                this.headlines.unshift({ date: this.month + '. Ay / ' + this.year, text: 'Bakanlar Kurulu toplantısı: ' + m.pass + '/3 gündem geçti.' });
+                this.meeting = null; this.updateUI();
+                this.showModal('Toplantı Sonucu', msg);
+                this.loadEvent();
+            };
+
+            P.finishTerm = function(){
+                origFinish.call(this);
+                const el = document.getElementById('modal-body');
+                if (el) el.innerText += '\n• Tamamlanan dönem hedefi: ' + (this.goalsDone || 0) + '/' + ((this.goals || []).length) + '\n• Kurulda geçen gündem: ' + (this.meetingPassTotal || 0);
+            };
+        })();
 
         const game = new GameEngine();
         window.onload = () => { game.init(); };
