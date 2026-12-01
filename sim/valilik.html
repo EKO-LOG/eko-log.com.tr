@@ -316,7 +316,10 @@
                         <i class="fa-solid fa-diagram-project text-amber-400 mr-1"></i> Mega İhaleler
                     </button>
                     <button onclick="switchHubTab('muhtarlar')" id="htab-muhtarlar" class="hub-tab-btn px-3 py-1.5 rounded-lg font-bold text-slate-400 hover:bg-slate-800/50 shrink-0">
-                        <i class="fa-solid fa-comments text-emerald-400 mr-1"></i> Muhtar Kabul Günü
+                        <i class="fa-solid fa-comments text-emerald-400 mr-1"></i> Halk Kabul Günü
+                    </button>
+                    <button onclick="switchHubTab('ajanda')" id="htab-ajanda" class="hub-tab-btn px-3 py-1.5 rounded-lg font-bold text-slate-400 hover:bg-slate-800/50 shrink-0">
+                        <i class="fa-solid fa-handshake text-sky-400 mr-1"></i> Ajanda & Rozetler
                     </button>
                 </div>
 
@@ -366,22 +369,23 @@
                     </div>
                 </div>
 
-                <!-- Tab 4: Muhtar & STK Kabul Günü -->
+                <!-- Tab 4: Halk Kabul Günü (her ay farklı ziyaretçi) -->
                 <div id="hpanel-muhtarlar" class="hub-panel hidden space-y-2 text-xs">
                     <div class="bg-navy-950/90 p-3 rounded-xl border border-slate-800 space-y-2">
-                        <div class="flex justify-between items-center border-b border-slate-800 pb-2">
-                            <span class="font-bold text-slate-200" id="muhtar-title">Kuzey Köyleri Muhtarlar Heyeti</span>
-                            <span class="text-gold-400 font-mono font-bold">Talep Bütçesi: ₺120,000</span>
+                        <div class="flex justify-between items-center border-b border-slate-800 pb-2 gap-2">
+                            <span class="font-bold text-slate-200" id="petition-title">Ziyaretçi</span>
+                            <span class="text-gold-400 font-mono font-bold text-right" id="petition-cost">Talep Bütçesi</span>
                         </div>
-                        <p class="text-slate-300 leading-relaxed text-[11px]" id="muhtar-desc">
-                            "Sayın Mülki Amirim, köy yollarımız aşırı yağıştan tıkandı ve su borularımız eski. Acil destek bekliyoruz."
-                        </p>
-                        <div class="flex gap-2 pt-1">
-                            <button onclick="resolveMuhtarRequest(true)" class="flex-1 py-1.5 bg-emerald-700 hover:bg-emerald-600 text-white font-bold rounded-lg">Ödeneği Onayla (-₺120,000)</button>
-                            <button onclick="resolveMuhtarRequest(false)" class="flex-1 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-lg">Gelecek Yıla Ertele</button>
+                        <p class="text-slate-300 leading-relaxed text-[11px]" id="petition-desc"></p>
+                        <div id="petition-actions" class="flex gap-2 pt-1">
+                            <button id="petition-approve-btn" onclick="resolvePetition(true)" class="flex-1 py-1.5 bg-emerald-700 hover:bg-emerald-600 text-white font-bold rounded-lg">Talebi Onayla</button>
+                            <button onclick="resolvePetition(false)" class="flex-1 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-lg">Reddet / Ertele</button>
                         </div>
+                        <p id="petition-done" class="hidden text-center text-slate-400 text-[11px] pt-1">Bu ayki kabul günü tamamlandı. Yeni ziyaretçiler gelecek ay gelecek.</p>
                     </div>
                 </div>
+
+                <div id="hpanel-ajanda" class="hub-panel hidden space-y-2 text-xs"><div id="agenda-body" class="space-y-2"></div></div>
 
             </div>
 
@@ -626,31 +630,932 @@
         /* ==========================================================================
            3. EVENT DATABASE
            ========================================================================== */
+        const O = (text, cost, effects, press, follow) => ({ text, cost, effects, press, follow });
+        const E = (id, minRank, maxRank, urgency, source, tag, title, desc, options) =>
+            ({ id, minRank, maxRank, urgency, source, tag, title, desc, options });
+
+        // Rank: 0 Yüksekova, 1 Merzifon, 2 Kadıköy, 3 Malatya, 4 İstanbul
+        // "F_" ile başlayan olaylar sadece başka bir olayın devamı olarak (zincir) gelir.
         const eventDatabase = [
-            {
-                id: "EVT_01",
-                minRank: 0, maxRank: 2,
-                urgency: "Yüksek", source: "İlçe Jandarma Komutanlığı", tag: "Asayiş / Sınır",
-                title: "Sınır Köyünde Şüpheli Konvoy İhbarı",
-                desc: "Sınır hattındaki bir köyde kaçak mal taşıdığı iddia edilen araç grubu tespit edildi. Muhtar esnek olunmasını istiyor.",
-                options: [
-                    { text: "Kolluk kuvvetlerine operasyon emri ver (₺40,000)", cost: 40000, effects: { asayis: +12, devlet: +8, halk: -10, kriz: -5 }, press: "Sınırda kaçakçılık operasyonu yapıldı." },
-                    { text: "Arama noktalarını artır fakat diyalogla ilerle", cost: 15000, effects: { asayis: +3, halk: +6, kriz: +2 }, press: "Kaymakamlığın esnek tutumu gerginliği önledi." },
-                    { text: "Evrağı Göç İdaresine sevk et", cost: 0, effects: { devlet: -6, kriz: +6 }, press: "Yetki karmaşası yaşandı." }
-                ]
-            },
-            {
-                id: "EVT_02",
-                minRank: 0, maxRank: 4,
-                urgency: "KRİTİK", source: "SYDV Teftiş", tag: "Mali / Sayıştay",
-                title: "Kömür Yardım İhalesinde Usulsüzlük İddiası",
-                desc: "Yerel bir gazete ihalede akrabalık bağı olan bir firmanın korunduğunu iddia eden haber bastı.",
-                options: [
-                    { text: "Soruşturma aç, vakıf müdürünü açığa al (₺10,000)", cost: 10000, effects: { devlet: +12, sayistay: -12, siyaset: -8 }, press: "İhale iddiasına şeffaf soruşturma kararı." },
-                    { text: "Haberı yalanla ve görmezden gel", cost: 0, effects: { devlet: -8, sayistay: +15, medya: -12 }, press: "Basın özgürlüğü tartışması büyüyor." }
-                ]
-            }
+
+            /* ---------- HALK ZİYARETLERİ & ŞİKAYETLER (her kesimden vatandaş) ---------- */
+            E("V_ESNAF", 0, 4, "Orta", "Esnaf Heyeti Ziyareti", "Halk Ziyareti / Esnaf",
+              "Çarşı Esnafı Makam Kapısında",
+              "Yeni açılan zincir market yüzünden mahalle bakkalları ve çarşı esnafı ciro kaybından yakınıyor. Heyet destek ve düzenleme istiyor.",
+              [O("Esnaf odasıyla toplantı yap, destek paketi hazırlat", 35000, { halk: +8, ekonomi: +5, siyaset: +3 }, "Esnafa destek paketi sözü verildi."),
+               O("Yasal sınırlar içinde olduğunu anlat, nazikçe uğurla", 0, { halk: -7, ekonomi: +2, devlet: +2 }, "Esnaf heyeti eli boş döndü.", "F_ESNAF_EYLEM"),
+               O("Zincir marketle görüşüp yerel ürün raflarını şart koştur", 10000, { halk: +5, ekonomi: +3, medya: +3 }, "Yerel ürünlere raf kotası getirildi.")]),
+
+            E("V_CIFTCI", 0, 3, "Yüksek", "Çiftçi Odası", "Halk Ziyareti / Tarım",
+              "Traktörlerle Hükümet Konağı Önünde Eylem",
+              "Mazot ve gübre fiyatlarından bunalan çiftçiler traktörlerle konağın önüne geldi. Yol kapanmış, gerginlik artıyor.",
+              [O("Heyetle bizzat görüş, Tarım Müdürlüğüne destek talimatı ver", 30000, { halk: +9, kriz: -4, ekonomi: +3 }, "Çiftçilerle masaya oturuldu, eylem sona erdi."),
+               O("Kolluğa yolu açtır", 15000, { asayis: +4, halk: -12, medya: -6, kriz: +5 }, "Traktör eylemine müdahale tartışma yarattı.", "F_BASIN_SKANDAL"),
+               O("Ziraat Odası başkanını arayıp üst makama iletileceğini söyle", 0, { halk: -3, kriz: +3, devlet: +2 }, "Çiftçilere 'iletiyoruz' yanıtı verildi.")]),
+
+            E("V_EMEKLI", 0, 4, "Düşük", "Vatandaş Kabul Günü", "Halk Ziyareti / Emekli",
+              "Emekli Teyzenin Hastane Sırası Şikayeti",
+              "70 yaşındaki bir vatandaş, hastanede MR için 4 ay sonraya randevu verildiğini ve kimsenin ilgilenmediğini anlatıyor. Arkasında benzer şikayetleri olan bir grup var.",
+              [O("Sağlık Müdürünü arat, randevu sistemini incelet", 8000, { halk: +6, personel: -2, devlet: +2 }, "Hastane randevu sistemi inceleme altında."),
+               O("Vatandaşı şahsen hastaneye yönlendir, kayırma yap", 0, { halk: +4, sayistay: +3, medya: -3 }, "Kayırma iddiası dedikodusu çıktı."),
+               O("Dilekçe alıp Sağlık Müdürlüğüne gönder", 0, { halk: -4, personel: +1 }, "Şikayet dilekçesi sıraya alındı.")]),
+
+            E("V_TAKSI", 0, 4, "Orta", "Taksiciler Odası", "Halk Ziyareti / Esnaf",
+              "Taksiciler ve Dolmuşçular Korsan Taşımacılığı Şikayet Ediyor",
+              "Plakasız araçların yolcu taşıdığını, kontrollerin yapılmadığını söyleyen şoförler kontak kapatmakla tehdit ediyor.",
+              [O("Ortak denetim ekibi kurdur", 25000, { asayis: +6, halk: +3, ekonomi: +3 }, "Korsan taşımacılığa karşı ortak denetim başladı."),
+               O("Toplu taşımayı güçlendirmek gerektiğini söyle", 5000, { halk: -4, ekonomi: +3 }, "Kaymakam taksicilere toplu taşıma planını anlattı."),
+               O("Eylemi önlemek için esnaf liderleriyle çay sohbeti yap", 3000, { halk: +2, kriz: -2 }, "Taksicilerle çay sohbeti gerginliği yatıştırdı.")]),
+
+            E("V_VELI", 0, 4, "Orta", "Okul Aile Birliği", "Halk Ziyareti / Eğitim",
+              "Veliler Kalabalık Sınıflardan ve Servis Sorunundan Yakınıyor",
+              "Bir grup veli, 40 kişilik sınıflar, bozuk soba ve uzak mesafeden gelen öğrenci servisi için çözüm bekliyor.",
+              [O("Milli Eğitim Müdürüyle acil toplantı, ek derslik planla", 60000, { halk: +9, personel: +3, kriz: -3 }, "Okullara ek derslik sözü verildi."),
+               O("Servis desteği için hayırseverlerle görüş", 15000, { halk: +5, medya: +4 }, "Hayırseverler okul servisine destek oldu."),
+               O("Okul müdürüne havale et", 0, { halk: -6, personel: -2 }, "Veliler sonuç alamadan dağıldı.")]),
+
+            E("V_ENGELLI", 0, 4, "Orta", "Engelliler Derneği", "Halk Ziyareti / Sosyal",
+              "Engelli Dernek Başkanı: 'Kaldırımlarımız Bize Kapalı'",
+              "Tekerlekli sandalye kullanan dernek başkanı, kamu binalarında rampa ve asansör olmadığını, kaldırımların kullanılamaz olduğunu anlatıyor.",
+              [O("Belediyeyle ortak erişilebilirlik planı yap", 45000, { halk: +8, medya: +5, devlet: +3 }, "Kamu binalarında erişilebilirlik çalışması başlıyor."),
+               O("Hükümet konağında kendin tekerlekli sandalyeyle bir tur at", 2000, { halk: +5, medya: +6, personel: +2 }, "Kaymakam erişilebilirlik turu attı, sosyal medyada paylaşıldı."),
+               O("'Bütçe yok' diyerek ertele", 0, { halk: -8, medya: -6 }, "Engelli derneği kamuoyuna tepki gösterdi.")]),
+
+            E("V_BALIKCI", 1, 4, "Orta", "Su Ürünleri Kooperatifi", "Halk Ziyareti / Esnaf",
+              "Balıkçılar Av Yasağı ve Liman Kirliliğini Şikayet Ediyor",
+              "Kooperatif başkanı, liman girişindeki kirlilik ve av yasağı dönemi geçim sorunu yüzünden destek istiyor.",
+              [O("Çevre ve Tarım Müdürlüğüne denetim talimatı ver", 30000, { halk: +6, ekonomi: +3, kriz: -3 }, "Liman kirliliğine karşı denetim başlatıldı."),
+               O("Av yasağı dönemi için destek ödemesi çıkar", 70000, { halk: +10, ekonomi: +4 }, "Balıkçılara yasak dönemi destek ödemesi yapıldı."),
+               O("Konu kanunlarla belirli, yetkimiz yok de", 0, { halk: -7, devlet: +2 }, "Balıkçılar 'bizi dinlemediler' dedi.")]),
+
+            E("V_COBAN", 0, 2, "Yüksek", "Köy Muhtarı ve Çobanlar", "Halk Ziyareti / Köy",
+              "Mera Kavgası: İki Köy Birbirine Girdi",
+              "Hayvan yetiştiricileri iki köy arasındaki mera sınırı yüzünden kavga etti, bir çoban yaralandı. İki köy de seni arıyor.",
+              [O("İki köyün ihtiyar heyetini toplayıp arabuluculuk yap", 12000, { halk: +7, asayis: +6, kriz: -5 }, "Mera kavgası arabuluculukla çözüldü."),
+               O("Jandarmayı bölgeye konuşlandır", 25000, { asayis: +9, halk: -4, kriz: -2 }, "Mera bölgesine jandarma yerleştirildi."),
+               O("Mahkemeye gitmelerini söyle", 0, { asayis: -6, kriz: +7, halk: -3 }, "Mera davası mahkemelik oldu, gerginlik sürüyor.")]),
+
+            E("V_GURULTU", 1, 4, "Orta", "Mahalle Sakinleri", "Halk Ziyareti / Mahalle",
+              "Mahalleli Gece Gürültüsünden Uyuyamıyor",
+              "Eğlence mekanlarının sabaha kadar açık olması nedeniyle mahalle sakinleri imza kampanyasıyla makama geldi.",
+              [O("Mekanlara denetim ve çalışma saati düzenlemesi getir", 20000, { halk: +7, asayis: +4, ekonomi: -4 }, "Gürültü şikayetleri üzerine denetim artırıldı."),
+               O("Mekan sahipleriyle uzlaşı toplantısı yap", 5000, { halk: +3, ekonomi: +1 }, "Mekanlar ses yalıtımı sözü verdi."),
+               O("Sadece zabıtaya haber ver", 0, { halk: -5 }, "Mahalleli şikayetini sosyal medyada duyurdu.")]),
+
+            E("V_HASTAYAKINI", 0, 4, "Yüksek", "Hasta Yakınları", "Halk Ziyareti / Sağlık",
+              "Acil Serviste Bekleyen Hasta Yakınları Makamda",
+              "Bir hasta yakını acilde saatlerce beklediklerini anlatıyor. Arkasında kameraya çeken bir grup var.",
+              [O("Hastane başhekimini çağırıp acil servis düzenlemesi iste", 25000, { halk: +8, personel: -2, devlet: +3 }, "Acil servis düzenlemesi için talimat verildi."),
+               O("Kamera önünde özür dile, sorumluları belirleyeceğini söyle", 0, { halk: +4, medya: +4, personel: -4 }, "Kaymakam hasta yakınlarından özür diledi."),
+               O("Olayı küçümse, 'rutin' de", 0, { halk: -9, medya: -8 }, "Acil servis görüntüleri sosyal medyada yayıldı.", "F_BASIN_SKANDAL")]),
+
+            E("V_KADINKOOP", 0, 4, "Düşük", "Kadın Kooperatifi", "Halk Ziyareti / Üretim",
+              "Kadın Kooperatifi Satış Alanı İstiyor",
+              "Reçel, el sanatı ve peynir üreten kadınlar, ürünlerini satacak sabit bir yer ve pazar standı talep ediyor.",
+              [O("Hükümet konağı önünde haftalık pazar yeri tahsis et", 18000, { halk: +7, ekonomi: +4, medya: +4 }, "Kadın kooperatifine haftalık pazar yeri verildi."),
+               O("KOSGEB ve belediyeyle eğitim-destek programı düzenle", 40000, { halk: +6, ekonomi: +7, devlet: +2 }, "Kooperatif için destek programı hazırlandı."),
+               O("Başvuru yapmalarını öner", 0, { halk: -3 }, "Kooperatife yeniden başvuru yönlendirmesi yapıldı.")]),
+
+            E("V_SANAYICI", 1, 4, "Yüksek", "Sanayici Derneği", "Halk Ziyareti / Sanayi",
+              "Sanayiciler Elektrik Kesintilerinden Şikayetçi",
+              "Küçük sanayi sitesi sahipleri, aylık defalarca elektrik kesintisinden dolayı üretimlerinin durduğunu söylüyor.",
+              [O("Elektrik dağıtım şirketini makama çağır", 10000, { ekonomi: +6, halk: +3, devlet: +2 }, "Elektrik dağıtım şirketi hesap verdi."),
+               O("Sanayi sitesine jeneratör desteği için kaynak ayır", 60000, { ekonomi: +9, halk: +4 }, "Sanayi sitesine jeneratör desteği sağlandı."),
+               O("Konuyu İl Müdürlüğüne yaz", 0, { ekonomi: -4, halk: -3 }, "Sanayiciler talebin cevapsız kaldığını söyledi.")]),
+
+            E("V_GENCLER", 0, 4, "Düşük", "Gençlik Platformu", "Halk Ziyareti / Gençlik",
+              "Gençler: 'Bize Kütüphane ve Spor Salonu Lazım'",
+              "Üniversite öğrencileri ve liseliler, ders çalışacak kütüphane ve ucuz bir spor tesisi için imza topladı.",
+              [O("Boş kamu binasını 7/24 kütüphaneye çevir", 45000, { halk: +8, medya: +5, personel: +2 }, "Gençler için 7/24 kütüphane açılıyor."),
+               O("Okul spor salonlarını akşamları halka aç", 10000, { halk: +6, personel: -2 }, "Okul spor salonları akşamları halka açıldı."),
+               O("Belediyeye yönlendir", 0, { halk: -4, siyaset: -2 }, "Gençlerin talebi belediyeye iletildi.")]),
+
+            E("V_KIRACI", 2, 4, "Orta", "Kiracılar Platformu", "Halk Ziyareti / Konut",
+              "Kiracılar Tahliye ve Kira Artışlarına İsyan Ediyor",
+              "Yüksek kira artışlarından bunalan aileler makam önünde toplandı. Bir kısmı tahliye tehdidi alıyor.",
+              [O("Ev sahipleri ve kiracılarla arabuluculuk masası kur", 20000, { halk: +7, ekonomi: -2, kriz: -2 }, "Kira uyuşmazlıkları için arabuluculuk masası kuruldu."),
+               O("Sosyal konut ve kira yardımı programı öner", 80000, { halk: +11, medya: +4, siyaset: +3 }, "Kira yardımı ve sosyal konut programı açıklandı."),
+               O("'Piyasa şartları' diyerek geç", 0, { halk: -9, medya: -4 }, "Kiracılar 'bizi dinlemeyen kaymakam' manşetiyle çıktı.")]),
+
+            E("V_PAZARCI", 0, 4, "Orta", "Pazarcılar Esnaf Odası", "Halk Ziyareti / Esnaf",
+              "Pazarcılar Yeni Pazar Yerinin Taşınmasına Karşı",
+              "Mahalle pazarının eski yerinden taşınması planı pazarcıları ve alışverişe gelenleri sinirlendirdi.",
+              [O("Eski yerde kalmalarına izin ver, güvenlik düzenlemesi yaptır", 15000, { halk: +7, asayis: +2, ekonomi: +3 }, "Pazar yeri taşınma planı iptal edildi."),
+               O("Taşınma planını sürdür, geçiş desteği ver", 25000, { halk: -4, devlet: +3, ekonomi: +2 }, "Pazar yerinin taşınması sürüyor."),
+               O("Pazarcıları ve belediyeyi aynı masaya oturt", 6000, { halk: +4, siyaset: +2 }, "Pazar yeri konusunda uzlaşı sağlandı.")]),
+
+            E("V_AFETZEDE", 0, 4, "KRİTİK", "Afetzede Aileler", "Halk Ziyareti / Afet",
+              "Konteyner Kentte Yaşayan Aileler Kış Önlemi İstiyor",
+              "Konteyner kentte kalan aileler, soğuktan ve sıcak su sorunundan şikayetçi. Çocuklu aileler kapıya dayandı.",
+              [O("Isıtma, sıcak su ve battaniye için ek kaynak ayır", 90000, { halk: +11, kriz: -6, medya: +4 }, "Konteyner kentte kış önlemleri alındı."),
+               O("AFAD ve yardım kuruluşlarıyla acil koordinasyon", 30000, { halk: +6, kriz: -3, devlet: +3 }, "Konteyner kent için acil koordinasyon sağlandı."),
+               O("Vali/Kaymakam ofisinden açıklama yapıp çözümü bekle", 0, { halk: -8, kriz: +6, medya: -6 }, "Afetzedelerin sesi sosyal medyada yankılandı.")]),
+
+            E("V_OGRETMEN", 0, 4, "Orta", "Eğitim Sendikası", "Halk Ziyareti / Kamu Personeli",
+              "Öğretmen Sendikası Lojman ve Mobbing Şikayetiyle Geldi",
+              "Sendika temsilcileri, öğretmen lojmanlarının kötü durumunu ve bir okul müdürünün mobbing yaptığını bildiriyor.",
+              [O("Müfettiş görevlendir, lojmanlara bakım ayır", 35000, { personel: +8, halk: +3, siyaset: -2 }, "Öğretmen lojmanları ve mobbing iddiaları inceleniyor."),
+               O("Okul müdürünü uyar, sendikayla toplantı planla", 5000, { personel: +4, halk: +2 }, "Sendikayla toplantı takvimi belirlendi."),
+               O("Sendikayı siyasi bularak yok say", 0, { personel: -9, medya: -4, siyaset: +2 }, "Sendika kaymakamlıktan şikayetçi oldu.")]),
+
+            E("V_SAGLIKCI", 0, 4, "Yüksek", "Sağlık Çalışanları Heyeti", "Halk Ziyareti / Kamu Personeli",
+              "Sağlık Çalışanlarından Şiddet Şikayeti",
+              "Hemşire ve doktorlar, hasta yakınlarından gördüğü şiddet ve güvenlik eksikliği nedeniyle iş bırakma sinyali veriyor.",
+              [O("Hastanelere kolluk noktası ve kamera sistemi kur", 55000, { personel: +8, asayis: +5, halk: +2 }, "Hastanelerde güvenlik güçlendirildi."),
+               O("Şiddete karşı kamu spotu ve cezai takip başlat", 15000, { personel: +5, halk: +1, medya: +4 }, "Sağlıkta şiddete karşı farkındalık kampanyası başladı."),
+               O("Sadece tek tek vakaların takibini söyle", 0, { personel: -7, kriz: +3 }, "Sağlık çalışanlarında tepki arttı.")]),
+
+            E("V_YABANCI", 1, 4, "Orta", "Mahalle Muhtarı ve Sakinler", "Halk Ziyareti / Mahalle",
+              "Mahallede Çöp ve Park Yeri Kavgası Büyüyor",
+              "Mahalle sakinleri ve yeni taşınan aileler arasında çöp, park yeri ve gürültü gerginliği yaşanıyor. İki taraf da şikayetçi.",
+              [O("Tarafları mahalle toplantısında bir araya getir", 8000, { halk: +7, asayis: +3, kriz: -3 }, "Mahallede uzlaşı toplantısı yapıldı."),
+               O("Zabıta ve belediyeye denetim talimatı ver", 15000, { asayis: +4, halk: +3 }, "Mahallede çöp ve park denetimi arttı."),
+               O("'Kendi aranızda çözün' de", 0, { asayis: -5, halk: -5, kriz: +4 }, "Mahalledeki gerginlik tırmandı.")]),
+
+            E("V_YOLCALISMA", 1, 4, "Orta", "Çarşı Esnafı", "Halk Ziyareti / Esnaf",
+              "Uzayan Yol Çalışması Esnafı Bitirdi",
+              "Aylardır süren yol çalışması yüzünden dükkanlar boş kalıyor, esnaf 'çalışma bitmezse kepenk kapatırız' diyor.",
+              [O("Müteahhidi sıkıştır, çalışmayı gece vardiyasına çevir", 40000, { halk: +7, ekonomi: +4, devlet: +2 }, "Yol çalışması hızlandırıldı."),
+               O("Esnafa vergi ertelemesi için üst makama yaz", 5000, { halk: +5, ekonomi: +3, siyaset: +2 }, "Esnaf için vergi ertelemesi talep edildi."),
+               O("Çalışmanın yararlarını anlat", 0, { halk: -6, ekonomi: -3 }, "Esnaf toplantıdan memnun ayrılmadı.")]),
+
+            E("V_DOLU", 0, 3, "Yüksek", "Çiftçiler ve Muhtarlar", "Halk Ziyareti / Tarım",
+              "Dolu Afeti: Bağ ve Bahçeler Yok Oldu",
+              "Gece yağan dolu yüzlerce dönüm bağ ve bahçeyi mahvetti. Çiftçiler hasar tespiti ve destek istiyor.",
+              [O("Hasar tespit ekibi kur, acil destek ödemesi talep et", 50000, { halk: +9, ekonomi: +4, kriz: -3 }, "Dolu afetinde hasar tespiti başlatıldı."),
+               O("Tarım sigortası ve kredi erteleme için bankalarla görüş", 10000, { halk: +5, ekonomi: +3 }, "Çiftçiler için kredi erteleme talep edildi."),
+               O("Ziraat Odasından rapor gelsin de bakarız", 0, { halk: -7, kriz: +3 }, "Çiftçiler yardım gecikmesinden şikayetçi.")]),
+
+            E("V_KOPEK", 0, 4, "Orta", "Duyarlı Vatandaşlar", "Halk Ziyareti / Çevre",
+              "Sokak Köpekleri: Bir Taraf Korkuyor, Diğer Taraf Sahipleniyor",
+              "Bir grup mahalleli başıboş köpeklerden şikayetçi, hayvanseverler ise ellerinin dokunulmamasını istiyor. İki taraf da kapına geldi.",
+              [O("Belediye ve veteriner ekiplerle kısırlaştırma-barınak planı yap", 35000, { halk: +6, medya: +4, kriz: -2 }, "Sokak hayvanları için kısırlaştırma ve barınak planı hazırlandı."),
+               O("İki tarafı aynı masada dinle", 3000, { halk: +3, medya: +2 }, "Sokak köpekleri için ortak toplantı yapıldı."),
+               O("Konuyu belediyeye havale et", 0, { halk: -5, medya: -2 }, "Sokak köpekleri sorunu belediyeye havale edildi.")]),
+
+            E("V_MUHTAR_YOL", 0, 2, "Orta", "Köy Muhtarları Heyeti", "Halk Ziyareti / Köy",
+              "Muhtarlar Köy Yolu ve İçme Suyu İstiyor",
+              "Birkaç köyün muhtarı, bozuk yollar ve eski su boruları için acil destek talep ediyor.",
+              [O("Özel İdare kaynağıyla yol ve boru yenileme başlat", 70000, { halk: +9, siyaset: +4, kriz: -3 }, "Köy yolları ve içme suyu yenileniyor."),
+               O("Öncelik sırası belirleyip aşamalı destek ver", 25000, { halk: +5, siyaset: +2 }, "Köy yatırımları aşamalı olarak başlıyor."),
+               O("Gelecek yıl bütçesine alınacağını söyle", 0, { halk: -5, siyaset: -3 }, "Muhtarlara bütçe sözü verildi.")]),
+
+            E("V_KAMULOJ", 0, 3, "Düşük", "Kamu Görevlileri Heyeti", "Halk Ziyareti / Kamu Personeli",
+              "Kamu Görevlileri Lojman ve Servis İstiyor",
+              "İlçeye atanan memurlar, kira çok yüksek olduğu için barınma ve servis desteği istiyor.",
+              [O("Boş binayı lojman olarak yenile", 55000, { personel: +9, halk: +2 }, "Kamu görevlileri için yeni lojman yenileniyor."),
+               O("Kamu personeline servis aracı ayarla", 15000, { personel: +5 }, "Memurlar için servis hattı açıldı."),
+               O("Şartları anlat, geçici çözüm öner", 0, { personel: -6, halk: -1 }, "Kamu görevlileri destek bulamadı.")]),
+
+            E("V_MEVSIMLIK", 0, 3, "Yüksek", "Mevsimlik Tarım İşçileri", "Halk Ziyareti / Emek",
+              "Mevsimlik İşçiler Barınma ve Güvenlik Sorunu Yaşıyor",
+              "Tarım işçileri, çadır alanında su ve tuvalet eksikliğinden, çocukların ise çalışmaktan okula gidememesinden yakınıyor.",
+              [O("Çadır alanına su, tuvalet ve gündüz bakım hizmeti kur", 60000, { halk: +9, medya: +5, kriz: -4 }, "Mevsimlik işçi alanı iyileştirildi."),
+               O("İş Teftiş ve aracılarla denetim yap", 20000, { halk: +6, ekonomi: -3, asayis: +2 }, "Mevsimlik işçi aracılarına denetim yapıldı."),
+               O("Sorunlar bilinen şeyler diyerek geç", 0, { halk: -8, medya: -7, kriz: +4 }, "Mevsimlik işçi alanı fotoğrafları gündem oldu.")]),
+
+            E("V_DOLANDIRICI", 0, 4, "Yüksek", "Emniyet / Yaşlı Dernekleri", "Asayiş / Vatandaş",
+              "Yaşlıları Hedef Alan Telefon Dolandırıcılığı",
+              "Bir çete, emeklileri banka görevlisi gibi arayıp birikimlerini alıyor. Yakınları makam kapısına dayandı.",
+              [O("Emniyetle ortak soruşturma ve bilgilendirme kampanyası", 30000, { asayis: +8, halk: +6, devlet: +3 }, "Telefon dolandırıcılığına karşı kampanya ve operasyon başlatıldı."),
+               O("Bankalarla görüşüp uyarı sistemi kurdur", 15000, { halk: +5, ekonomi: +2, asayis: +3 }, "Bankalarla dolandırıcılığa karşı uyarı sistemi kuruldu."),
+               O("Vatandaşları dikkatli olmaya çağıran basın notu yayınla", 0, { halk: -3, asayis: +1 }, "Vatandaşlar dolandırıcılık konusunda uyarıldı.")]),
+
+            E("V_GAZETECI", 0, 4, "Yüksek", "Yerel Gazeteciler Cemiyeti", "Halk Ziyareti / Medya",
+              "Gazeteci Tehdit Edildi: Cemiyet Başkanı Makamda",
+              "Yerel bir gazeteci, belediye ihalesi haberi yüzünden tehdit edildi. Gazeteciler cemiyeti güvenlik ve açıklama istiyor.",
+              [O("Gazeteciye koruma ve soruşturma talimatı ver", 15000, { medya: +9, halk: +3, devlet: +2 }, "Tehdit edilen gazeteciye koruma verildi."),
+               O("Cemiyeti kabul et, iddiayı dinle", 0, { medya: +4 }, "Gazeteciler cemiyeti kaymakamlıkta ağırlandı."),
+               O("Olayı özel bir anlaşmazlık olarak tanımla", 0, { medya: -10, devlet: +1, siyaset: +2 }, "Gazeteci tehdidi kaymakamlıkça küçümsendi.")]),
+
+            E("V_YURT", 1, 4, "Orta", "Üniversite Öğrencileri", "Halk Ziyareti / Gençlik",
+              "Öğrenciler Yurt ve Burs Taleplerini Taşıdı",
+              "Üniversite öğrencileri, yurt kapasitesi yetersizliği ve ev kiralarının yüksekliği için makamı ziyaret etti.",
+              [O("Boş kamu binasını geçici yurda çevir", 75000, { halk: +9, siyaset: +3, medya: +3 }, "Öğrenciler için geçici yurt açılıyor."),
+               O("Yerel iş insanlarıyla burs fonu oluştur", 20000, { halk: +6, ekonomi: +3, medya: +3 }, "Hayırsever iş insanları öğrenci burs fonu kurdu."),
+               O("Öğrencilerin yurtkur başvurusunu bekle de", 0, { halk: -6, medya: -2 }, "Öğrenciler başvuru süreci hakkında tepki gösterdi.")]),
+
+            E("V_ESNAFSELIN", 1, 4, "Yüksek", "Çarşı Esnaf Heyeti", "Halk Ziyareti / Afet",
+              "Dükkanını Su Basan Esnaf Tazminat İstiyor",
+              "Şiddetli yağmurda alt kat dükkanlar su altında kaldı. Esnaf, altyapı yetersizliğini suçlayarak tazminat istiyor.",
+              [O("Hasar tespit ve acil esnaf desteği başlat", 65000, { halk: +9, ekonomi: +4, kriz: -3 }, "Selden etkilenen esnafa acil destek sağlandı."),
+               O("Belediye altyapı sorumluluğunu hatırlat, ortak çözüm iste", 8000, { halk: +2, siyaset: -2, devlet: +2 }, "Altyapı için belediye ile ortak çalışma kararı alındı."),
+               O("Sigorta şirketlerine yönlendir", 0, { halk: -7, ekonomi: -2 }, "Esnaf sigorta süreçlerinden şikayetçi.")]),
+
+            /* ---------- ASAYİŞ & GÜVENLİK ---------- */
+            E("EVT_01", 0, 2, "Yüksek", "İlçe Jandarma Komutanlığı", "Asayiş / Sınır",
+              "Sınır Köyünde Şüpheli Konvoy İhbarı",
+              "Sınır hattındaki bir köyde kaçak mal taşıdığı iddia edilen araç grubu tespit edildi. Muhtar esnek olunmasını istiyor.",
+              [O("Kolluk kuvvetlerine operasyon emri ver", 40000, { asayis: +12, devlet: +8, halk: -10, kriz: -5 }, "Sınırda kaçakçılık operasyonu yapıldı."),
+               O("Arama noktalarını artır fakat diyalogla ilerle", 15000, { asayis: +3, halk: +6, kriz: +2 }, "Kaymakamlığın esnek tutumu gerginliği önledi."),
+               O("Evrağı Göç İdaresine sevk et", 0, { devlet: -6, kriz: +6 }, "Yetki karmaşası yaşandı.")]),
+
+            E("A_KANDAVA", 0, 2, "KRİTİK", "Jandarma / Aile Meclisi", "Asayiş / Aile Husumeti",
+              "İki Aile Arasında Husumet Kanlı Hal Alıyor",
+              "Arazi anlaşmazlığı yüzünden iki aile birbirine silah çekti. Yaşlılar uzlaşma için senden yardım istiyor.",
+              [O("Uzlaştırma kurulu kur, jandarmayı bölgeye yerleştir", 20000, { asayis: +10, halk: +6, kriz: -6 }, "Aile husumeti uzlaştırmayla yatıştırıldı."),
+               O("Sadece kolluk önlemi al", 15000, { asayis: +5, halk: -2, kriz: +2 }, "Husumetli ailelerin köyüne kolluk yerleştirildi."),
+               O("Müdahale etmeyip yargıya bırak", 0, { asayis: -10, kriz: +10 }, "Aile husumeti kanlı olayla sonuçlandı.", "F_KRIZ_ASAYIS")]),
+
+            E("A_DERBI", 2, 4, "Yüksek", "Emniyet Müdürlüğü", "Asayiş / Spor",
+              "Derbi Maçı Güvenlik Planı",
+              "Hafta sonu oynanacak derbi öncesi iki taraftar grubu arasında gerginlik var. Emniyet ek önlem talep ediyor.",
+              [O("Tam kapasite güvenlik, ayrı giriş-çıkış planı", 65000, { asayis: +9, halk: +2, devlet: +3, kriz: -4 }, "Derbi için geniş güvenlik önlemleri alındı."),
+               O("Kulüplerle güvenlik protokolü yap", 20000, { asayis: +4, halk: +3 }, "Kulüplerle güvenlik protokolü imzalandı."),
+               O("Standart önlemlerle yetin", 0, { asayis: -7, kriz: +6, medya: -4 }, "Derbi sonrası olaylar yaşandı.")]),
+
+            E("A_MITING", 2, 4, "Yüksek", "Emniyet İstihbarat", "Asayiş / Gösteri",
+              "Büyük Bir Sendika Mitingi İzin Talebi",
+              "Bir sendikal konfederasyon şehir meydanında miting yapmak için başvurdu. Aynı gün başka bir grubun da etkinliği var.",
+              [O("İzin ver, rota ve güvenlik planlaması yap", 35000, { halk: +5, asayis: +3, siyaset: -3, kriz: -2 }, "Sendika mitingine izin verildi."),
+               O("Alternatif alan ve saat teklif et", 10000, { halk: -2, asayis: +4, devlet: +2 }, "Miting için alternatif alan önerildi."),
+               O("İzin verme", 0, { halk: -8, asayis: +6, medya: -8, kriz: +5 }, "Miting yasağı tartışma yarattı.", "F_BASIN_SKANDAL")]),
+
+            E("A_ARABULUCU", 1, 4, "Orta", "İlçe Emniyeti", "Asayiş / Hırsızlık",
+              "Mahallede Artan Hırsızlık Olayları",
+              "Son iki ayda artan konut ve iş yeri hırsızlıkları mahalleliyi tedirgin etti.",
+              [O("Ek devriye ve kamera ağını genişlet", 55000, { asayis: +9, halk: +6, kriz: -3 }, "Hırsızlığa karşı mahallelerde devriye ve kamera artırıldı."),
+               O("Mahalle muhtarlarıyla güvenlik toplantısı yap", 6000, { asayis: +4, halk: +4 }, "Muhtarlarla güvenlik toplantısı yapıldı."),
+               O("Emniyetin çalıştığını açıkla", 0, { asayis: -3, halk: -3 }, "Hırsızlık şikayetleri sürdü.")]),
+
+            /* ---------- DOĞAL AFET / ALTYAPI ---------- */
+            E("D_YANGIN", 0, 4, "KRİTİK", "Orman İşletme / AFAD", "Afet / Yangın",
+              "Orman Yangını Köylere Doğru İlerliyor",
+              "Rüzgarın etkisiyle büyüyen yangın iki köye yaklaşıyor. Tahliye kararını sen vermelisin.",
+              [O("Köyleri hemen tahliye et, tüm birimleri sevk et", 60000, { halk: +6, kriz: -8, devlet: +4 }, "Orman yangını için köyler tahliye edildi."),
+               O("Kontrolü orman ekiplerine bırak, bekleme noktaları kur", 25000, { kriz: +2, halk: -2, devlet: +1 }, "Yangında tahliye hazırlığı yapıldı."),
+               O("Yangının kendiliğinden sönmesini bekle", 0, { kriz: +14, halk: -12, medya: -8 }, "Orman yangınına geç müdahale tepki çekti.", "F_KRIZ_ASAYIS")]),
+
+            E("D_SEL", 0, 4, "KRİTİK", "AFAD / İtfaiye", "Afet / Sel",
+              "Sağanak Yağış: Dere Taştı, Alt Geçitler Su Altında",
+              "Aşırı yağış sonucu dereler taştı, bazı mahalleler su altında. Mahsur kalanlar var.",
+              [O("Tüm ekipleri seferber et, okulları tatil et", 70000, { halk: +7, kriz: -9, devlet: +3, medya: +3 }, "Sel için tüm ekipler seferber edildi."),
+               O("Sadece riskli bölgeleri tahliye et", 30000, { halk: +2, kriz: -3 }, "Sel riskli bölgelerinde tahliye yapıldı."),
+               O("Önlemleri belediyenin görevi say", 0, { halk: -10, kriz: +10, medya: -8 }, "Selde koordinasyon eksikliği eleştirildi.", "F_BASIN_SKANDAL")]),
+
+            E("D_KAR", 0, 3, "Yüksek", "Karayolları / İl Özel İdaresi", "Afet / Kış",
+              "Kar Yağışı Köy Yollarını Kapattı",
+              "Yoğun kar yağışı onlarca köyün yolunu kapattı. Bir hasta ambulansla ulaşılmayı bekliyor.",
+              [O("İş makinelerini yola çıkar, helikopter talep et", 55000, { halk: +8, kriz: -7, devlet: +3 }, "Kapalı köy yolları için ekipler seferber edildi."),
+               O("Ekipleri öncelik sırasına göre dağıt", 20000, { halk: +3, kriz: -3 }, "Kar küreme çalışması öncelikli yollarda başladı."),
+               O("Hava düzelmesini bekle", 0, { halk: -9, kriz: +8, medya: -5 }, "Kapalı yollar nedeniyle köylüler mağdur oldu.")]),
+
+            E("D_KURAK", 1, 4, "Yüksek", "DSİ / Belediye Su İdaresi", "Altyapı / Su",
+              "Kuraklık Yüzünden Mahallelerde Su Kesintisi",
+              "Barajlar çekildi, bazı mahallelerde günlük 8 saat su kesintisi uygulanıyor. Vatandaşlar sosyal medyada tepkili.",
+              [O("Tankerle su desteği ve tasarruf kampanyası başlat", 45000, { halk: +5, kriz: -4, medya: +3 }, "Su kesintisi için tanker desteği sağlandı."),
+               O("Kaçak su kullanımına karşı denetim yap", 15000, { halk: +2, ekonomi: -2, kriz: -2 }, "Kaçak su kullanımına karşı denetim başlatıldı."),
+               O("Vatandaşa 'sabır' çağrısı yap", 0, { halk: -8, kriz: +6 }, "Su kesintisi öfkesi arttı.")]),
+
+            E("D_SAP", 0, 2, "Yüksek", "İlçe Tarım Müdürlüğü", "Afet / Hayvan Sağlığı",
+              "Köylerde Şap Salgını Şüphesi",
+              "Birkaç köyde hayvanlarda şap belirtileri görüldü. Karantina kararı üreticileri zora sokabilir.",
+              [O("Karantina uygula, tazminat sözü ver", 60000, { halk: +2, ekonomi: -3, kriz: -6, devlet: +4 }, "Şap salgınına karşı karantina başladı."),
+               O("Aşılama ve denetimi artır", 25000, { halk: +4, ekonomi: +1, kriz: -3 }, "Şap için aşılama kampanyası başlatıldı."),
+               O("Hayvan pazarını açık bırak", 0, { ekonomi: +3, kriz: +10, halk: -5 }, "Şap salgını yayılma riskiyle karşı karşıya.")]),
+
+            E("D_GIDAZEHIR", 0, 4, "KRİTİK", "Sağlık Müdürlüğü", "Sağlık / Okul",
+              "Okul Yemekhanesinde Toplu Gıda Zehirlenmesi",
+              "Bir okulda onlarca öğrenci zehirlenme şikayetiyle hastaneye kaldırıldı. Veliler okulun önüne toplandı.",
+              [O("Yemekhaneyi kapat, firmayı soruşturt, velileri bilgilendir", 35000, { halk: +6, medya: +3, personel: -2, kriz: -4 }, "Okul yemekhanesi kapatıldı, soruşturma açıldı."),
+               O("Hastanelere tam destek ver, sonra inceleme başlat", 20000, { halk: +4, kriz: -3 }, "Zehirlenme vakalarında hastanelere destek verildi."),
+               O("Yemek firmasını koru, olayı küçümse", 0, { halk: -10, medya: -9, sayistay: +8, kriz: +6 }, "Zehirlenme olayında firma korunduğu iddiası çıktı.", "F_BASIN_SKANDAL")]),
+
+            E("D_MADEN", 1, 4, "KRİTİK", "Çevre ve İş Güvenliği", "Afet / Sanayi",
+              "Sanayi Sitesinde İş Kazası",
+              "Bir fabrikada patlama oldu, yaralılar var. Çalışanların yakınları kapıda bekliyor.",
+              [O("Olay yerine git, kurtarma ve soruşturmayı yönet", 50000, { halk: +6, kriz: -7, devlet: +4, medya: +3 }, "Fabrika kazasında kurtarma ve soruşturma başlatıldı."),
+               O("Ekipleri sevk et, sonradan açıklama yap", 25000, { kriz: -3, halk: +1 }, "Fabrika kazasında ekipler sevk edildi."),
+               O("Olayı şirketin iç meselesi say", 0, { halk: -12, medya: -9, kriz: +9 }, "Fabrika kazası yanıt eksikliği nedeniyle tartışma yarattı.", "F_BASIN_SKANDAL")]),
+
+            E("D_JENERATOR", 0, 2, "Orta", "Hükümet Konağı Teknik Birim", "Altyapı / Kamu Binası",
+              "Hükümet Konağında Jeneratör ve Isıtma Arızası",
+              "Kış ortasında konak ısıtma sistemi arızalandı, personel ve vatandaşlar üşüyor.",
+              [O("Acil bakım ekibi çağır", 35000, { personel: +6, halk: +3 }, "Hükümet konağı ısıtma sistemi onarıldı."),
+               O("Geçici soba ve elektrikli ısıtıcı al", 12000, { personel: +2 }, "Konağa geçici ısıtıcılar alındı."),
+               O("Kazan arızasını bekle", 0, { personel: -8, halk: -3 }, "Konakta personel soğukta çalıştı.")]),
+
+            /* ---------- MALİ / SİYASET / İDARİ ---------- */
+            E("EVT_02", 0, 4, "KRİTİK", "SYDV Teftiş", "Mali / Sayıştay",
+              "Kömür Yardım İhalesinde Usulsüzlük İddiası",
+              "Yerel bir gazete ihalede akrabalık bağı olan bir firmanın korunduğunu iddia eden haber bastı.",
+              [O("Soruşturma aç, vakıf müdürünü açığa al", 10000, { devlet: +12, sayistay: -12, siyaset: -8 }, "İhale iddiasına şeffaf soruşturma kararı."),
+               O("Haberi yalanla ve görmezden gel", 0, { devlet: -8, sayistay: +15, medya: -12 }, "Basın özgürlüğü tartışması büyüyor.", "F_BASIN_SKANDAL")]),
+
+            E("M_OKULIHALE", 0, 4, "Yüksek", "İl Özel İdare / Müteahhit", "Mali / İhale",
+              "Okul İnşaatı İhalesinde Anormal Düşük Teklif",
+              "Bir müteahhit ihaleyi piyasanın çok altında teklifle aldı. Kalite ve süre endişeleri var.",
+              [O("Teklifi detaylı incelet, riskli bulursa iptal et", 15000, { sayistay: -6, devlet: +5, siyaset: -3 }, "Okul ihalesi detaylı incelemeye alındı."),
+               O("Sıkı denetim şartıyla onayla", 0, { halk: +3, sayistay: +6, ekonomi: +2 }, "Okul ihalesi sıkı denetim şartıyla verildi."),
+               O("Hemen onayla, işin başlamasını sağla", 0, { halk: +5, sayistay: +12, siyaset: +4 }, "Okul ihalesi hızlı onaylandı, denetim soruları geldi.")]),
+
+            E("S_MILLETVEKILI", 0, 4, "Orta", "Siyasi Parti İl Başkanlığı", "Siyaset / Referans",
+              "Milletvekili Kendi Seçmeninin İşini Takip Ediyor",
+              "Bölge milletvekili, bir seçmeni için kamu kadrosu ve ruhsat konusunda 'ilgilenmeni' rica ediyor.",
+              [O("Mevzuata uygun olanı yaparım, ayrıcalık yok de", 0, { siyaset: -7, devlet: +5, sayistay: -3 }, "Kaymakam siyasi baskıya boyun eğmedi."),
+               O("Ulaşabildiğin kadar yardımcı ol", 0, { siyaset: +8, sayistay: +8, halk: -3 }, "Kaymakamın referans işleri sorgulandı."),
+               O("Nazikçe oyalama taktiği izle", 0, { siyaset: +1, devlet: +1 }, "Referans talebi uzatıldı.")]),
+
+            E("S_ARAMA", 2, 4, "Yüksek", "Bakanlık İletişim", "Siyaset / Üst Makam",
+              "Üst Makamdan Gelen Telefon: Akrabaya Kadro Talebi",
+              "Üst bir yetkili, bir yakınının ilçedeki kurumda kadroya alınmasını 'istiyor'.",
+              [O("Kibarca reddet, kurallara uyduğunu belirt", 0, { siyaset: -9, devlet: +6, sayistay: -5 }, "Kaymakam üst makama rağmen kadro talebini reddetti."),
+               O("Kadroyu mevzuat dahilinde değerlendir", 0, { siyaset: +4, sayistay: +5 }, "Üst makam kadro talebi değerlendirmeye alındı."),
+               O("Hemen talebi yerine getir", 0, { siyaset: +10, sayistay: +15, personel: -8 }, "Kadro atamasında kayırma iddiaları yükseldi.")]),
+
+            E("S_BELEDIYE", 1, 4, "Orta", "Belediye Başkanlığı", "Siyaset / Yetki",
+              "Belediye Başkanı ile Yetki Uyuşmazlığı",
+              "Belediye başkanı, bir imar kararı ve kapalı alan kullanımı konusunda kaymakamlıkla ters düştü. Basına açıklama yaptı.",
+              [O("Başkanla yüz yüze görüş, ortak çözüm bul", 5000, { siyaset: +5, halk: +3, medya: +3 }, "Belediye başkanı ile kaymakam uzlaştı."),
+               O("Hukuki yoldan görüşünü savun", 10000, { devlet: +6, siyaset: -6, halk: -2 }, "Kaymakam hukuki görüşünü açıkladı."),
+               O("Basın üzerinden cevap ver", 0, { medya: +4, siyaset: -9, halk: -3 }, "Kaymakam ile belediye başkanı arasında basın polemiği yaşandı.")]),
+
+            E("S_BAKANZIYARET", 2, 4, "Yüksek", "Valilik Protokol", "Siyaset / Protokol",
+              "Bakan Ziyareti Hazırlığı",
+              "Önümüzdeki hafta bir bakan ilçeyi ziyaret edecek. Programın aksamaması ve vatandaşlarla temas sağlanması bekleniyor.",
+              [O("Tam hazırlık, vatandaş buluşmaları dahil et", 55000, { siyaset: +8, devlet: +6, halk: +4, medya: +4 }, "Bakan ziyareti başarıyla geçti."),
+               O("Sadece resmi program yap", 20000, { devlet: +4, siyaset: +2, halk: -2 }, "Bakan ziyareti resmi programla sınırlı kaldı."),
+               O("Esnafa ve yola dokunma, hızlı geçilsin", 0, { devlet: -4, siyaset: -4, halk: -4 }, "Bakan ziyareti sönük geçti.")]),
+
+            E("M_IMARAFFI", 0, 3, "Orta", "Tapu / Belediye İmar", "Mali / İmar",
+              "Kaçak Yapılaşma ve Yıkım Kararı",
+              "Bir mahallede onlarca kaçak yapı için yıkım kararı çıktı. Aileler 'nereye gideceğiz' diye gözyaşı döküyor.",
+              [O("Yıkımı ertele, imar planı revizyonu için yazı gönder", 15000, { halk: +7, sayistay: +5, devlet: -3 }, "Kaçak yapılar için yıkım ertelendi."),
+               O("Yıkımı sürdür, aileler için geçici barınma sağla", 60000, { halk: -3, devlet: +6, kriz: +2 }, "Kaçak yapı yıkımına geçici barınma desteği eklendi."),
+               O("Kararı olduğu gibi uygula", 0, { halk: -12, devlet: +6, medya: -5, kriz: +6 }, "Yıkım kararı mahallede protestoya yol açtı.")]),
+
+            E("M_TRAFIK", 3, 4, "Orta", "Büyükşehir / Emniyet Trafik", "Altyapı / Trafik",
+              "Şehirde Trafik ve Toplu Taşıma Krizi",
+              "Metro arızası ve yol çalışmaları yüzünden şehir kilitlendi. Vatandaşlar sosyal medyada tepkili.",
+              [O("Alternatif toplu taşıma hatları ve esnek mesai talebi", 60000, { halk: +7, ekonomi: +3, kriz: -4 }, "Trafik krizi için alternatif hatlar devreye girdi."),
+               O("Çalışmaları gece vardiyasına aldır", 30000, { halk: +4, ekonomi: +2 }, "Şehirde yol çalışmaları geceye alındı."),
+               O("Açıklama yap, bekle", 0, { halk: -8, medya: -4 }, "Trafik krizi çözümsüz kaldı.")]),
+
+            E("M_CEVRE", 3, 4, "Yüksek", "Çevre Müdürlüğü / Sanayi Odası", "Çevre / Sanayi",
+              "Fabrika Bacası Hava Kirliliği İddiası",
+              "Mahalle sakinleri bir fabrikanın zehirli duman çıkardığını iddia ediyor. Fabrika ise yüzlerce kişiyi istihdam ediyor.",
+              [O("Ölçüm yap, ihlal varsa ceza ve filtre şartı getir", 30000, { halk: +7, ekonomi: -3, devlet: +4, medya: +3 }, "Fabrika için hava kirliliği ölçümü başlatıldı."),
+               O("Fabrikayla uzlaşıp filtre yatırımı için süre ver", 10000, { ekonomi: +3, halk: -3, sayistay: +2 }, "Fabrikaya filtre yatırımı için süre tanındı."),
+               O("Fabrikayı koru, iddiayı reddet", 0, { ekonomi: +4, halk: -10, medya: -8, sayistay: +6 }, "Fabrika hava kirliliği iddiaları gündemde.", "F_BASIN_SKANDAL")]),
+
+            E("P_VIRAL", 0, 4, "Orta", "Sosyal Medya İzleme", "Medya / İtibar",
+              "Kamu Çalışanının Vatandaşa Kaba Davranışı Viral Oldu",
+              "Bir memurun yaşlı bir vatandaşa bağırdığı video sosyal medyada milyonlarca izlendi.",
+              [O("Hemen soruşturma aç, vatandaşa özür ziyareti yap", 8000, { halk: +6, medya: +6, personel: -4 }, "Kamu çalışanı hakkında soruşturma açıldı."),
+               O("İncelemenin sürdüğünü açıkla", 0, { medya: -2, halk: -2 }, "Viral videoya inceleme açıklaması yapıldı."),
+               O("Memuru savun, video 'manipülasyon' de", 0, { personel: +4, halk: -9, medya: -9 }, "Viral video tartışmaları büyüdü.", "F_BASIN_SKANDAL")]),
+
+            E("P_GOCMEN", 0, 3, "Orta", "Göç İdaresi / Muhtarlar", "Halk Ziyareti / Mahalle",
+              "Mülteci Aileler İçin Yardım Dağıtımında Tartışma",
+              "Yardım paketlerinin dağıtımı sırasında yerel yoksul aileler 'bizi unuttunuz' diyerek tepki gösterdi.",
+              [O("Hem yerel hem yabancı ailelere ortak destek programı yap", 55000, { halk: +7, kriz: -4, medya: +3 }, "Yardım dağıtımı tüm yoksul ailelere genişletildi."),
+               O("Dağıtımı şeffaf listelerle yeniden planla", 12000, { halk: +4, sayistay: -2, devlet: +2 }, "Yardım dağıtımı şeffaf listelerle yeniden planlandı."),
+               O("Olayı kınayıp dağıtımı devam ettir", 0, { halk: -7, kriz: +4 }, "Yardım dağıtımındaki tartışma sürdü.")]),
+
+            /* ---------- ZİNCİRLEME (sadece başka olayların devamı olarak çıkar) ---------- */
+            E("F_BASIN_SKANDAL", 0, 4, "Yüksek", "Basın Danışmanlığı", "Medya / Zincir",
+              "Gelişmeler Ulusal Basında Manşet Oldu",
+              "Yaşanan olay ulusal bir haber kanalında 'kamu yönetimi skandalı' başlığıyla duyuruldu. Üst makam açıklama bekliyor.",
+              [O("Açık özür ve düzeltici adımlar duyur", 15000, { medya: +7, halk: +3, devlet: -2 }, "Kaymakamlıktan şeffaf açıklama geldi."),
+               O("Gazeteciler ve STK'larla yuvarlak masa yap", 25000, { medya: +6, halk: +5, siyaset: +2 }, "Medya ve STK'larla yuvarlak masa yapıldı."),
+               O("Haberi 'asılsız' ilan et", 0, { devlet: +3, medya: -10, halk: -5 }, "Haberler 'asılsız' denilerek geçiştirildi.")]),
+
+            E("F_ESNAF_EYLEM", 0, 4, "Yüksek", "Esnaf Odası", "Halk / Zincir",
+              "Esnaf Kepenk Kapatma Eylemine Başladı",
+              "Önceki başvuruya yanıt alamayan esnaflar çarşıda kepenk kapattı. Gazeteler sahada.",
+              [O("Hemen esnafla görüşüp çözüm paketi aç", 45000, { halk: +8, ekonomi: +3, medya: +3 }, "Kepenk kapatan esnafla görüşme yapıldı."),
+               O("Eylemi yasal sınırlar içinde izle", 5000, { halk: -3, asayis: +2 }, "Esnaf eylemi izlendi."),
+               O("Zabıtayı gönderip kepenk açtırmaya çalış", 10000, { halk: -10, medya: -7, asayis: -3 }, "Esnaf eylemine sert müdahale tartışma yarattı.")]),
+
+            E("F_KRIZ_ASAYIS", 0, 4, "KRİTİK", "Valilik Koordinasyon", "Kriz / Zincir",
+              "Kriz Büyüyor: Bölgede Gerginlik Tırmanıyor",
+              "Önceki olayın etkileri bölgede kamu düzenini zorlamaya başladı. Valilik kriz toplantısı istiyor.",
+              [O("Kriz masası kur, tüm kurumları topla", 40000, { kriz: -9, devlet: +5, halk: +3 }, "Kriz masası kuruldu."),
+               O("Bölgeye ek güvenlik ve yardım gönder", 30000, { kriz: -5, asayis: +5 }, "Bölgeye ek destek gönderildi."),
+               O("Durumu sakin bekle", 0, { kriz: +10, halk: -6, devlet: -5 }, "Bölgedeki kriz derinleşti.")])
         ];
+
+
+        /* ==========================================================================
+           3B. RASTGELE İÇERİK HAVUZLARI (Kabul Günü, Gece Krizi, Harita)
+           ========================================================================== */
+        const PETITIONS = [
+            { who: "Kuzey Köyleri Muhtarlar Heyeti", quote: "Sayın Mülki Amirim, köy yollarımız aşırı yağıştan tıkandı ve su borularımız eski. Acil destek bekliyoruz.", cost: 120000, yes: { halk: +10, siyaset: +8 }, no: { halk: -5 }, newsYes: "Muhtarlar heyetinin altyapı talebi onaylandı.", newsNo: "Muhtar talebi bütçe yetersizliğinden ertelendi." },
+            { who: "Çarşı Esnafı Temsilcisi", quote: "Çarşıdaki kaldırımlar çöktü, müşteri gelmiyor. Bir an önce yenilenmesini istiyoruz.", cost: 60000, yes: { halk: +7, ekonomi: +6 }, no: { halk: -5, ekonomi: -3 }, newsYes: "Çarşı kaldırımları yenileniyor.", newsNo: "Esnafın kaldırım talebi ertelendi." },
+            { who: "Emekli Öğretmenler Derneği", quote: "Yaşlılarımız için gündüz bakım evi ve bir sohbet salonu talep ediyoruz. Yalnızız, bir yere ihtiyacımız var.", cost: 45000, yes: { halk: +8, medya: +3 }, no: { halk: -4 }, newsYes: "Emekliler için gündüz bakım evi açılacak.", newsNo: "Emekliler derneği talebi sonuçsuz kaldı." },
+            { who: "Çiftçi Kooperatifi Başkanı", quote: "Sulama kanalımız çatladı, bu yıl ekim yapamayız. Depolama için de bir soğuk hava deposu şart.", cost: 150000, yes: { halk: +9, ekonomi: +9 }, no: { halk: -6, ekonomi: -4 }, newsYes: "Çiftçilere sulama kanalı ve soğuk hava deposu desteği verildi.", newsNo: "Çiftçi kooperatifinin talebi ertelendi." },
+            { who: "Engelli Aileleri Platformu", quote: "Çocuklarımız için özel eğitim sınıfı ve servis lazım. Şimdiye kadar hep 'sonra' dediniz.", cost: 90000, yes: { halk: +10, medya: +4, personel: +2 }, no: { halk: -7, medya: -3 }, newsYes: "Özel eğitim sınıfı ve servis desteği için karar alındı.", newsNo: "Engelli aileleri tepki gösterdi." },
+            { who: "Taksi Durağı Başkanı", quote: "Durağımız yıkılacak halde. Bir de ticari plaka düzenlemesi için ruhsat talebimiz var.", cost: 30000, yes: { halk: +5, ekonomi: +3 }, no: { halk: -3 }, newsYes: "Taksi durağı yenileme talebi onaylandı.", newsNo: "Taksi durağı talebi beklemeye alındı." },
+            { who: "Köy Kadınları Kooperatifi", quote: "Reçel ve el emeği ürünlerimizi satacak bir tezgah bekliyoruz. Bir de eğitim kursuna ihtiyacımız var.", cost: 35000, yes: { halk: +7, ekonomi: +4, medya: +3 }, no: { halk: -3 }, newsYes: "Kadın kooperatifine tezgah ve eğitim desteği verildi.", newsNo: "Kadın kooperatifi talebi ertelendi." },
+            { who: "Mahalle Sakinleri (İmza Heyeti)", quote: "Sokağımızdaki çukur 3 aydır duruyor, geçen hafta bir bisikletli düştü. Bakar mısınız?", cost: 25000, yes: { halk: +6, kriz: -2 }, no: { halk: -5, medya: -2 }, newsYes: "Mahalle yolundaki çukur kapatıldı.", newsNo: "Mahalle yoluyla ilgili şikayet geri çevrildi." },
+            { who: "Lise Öğrencileri Meclisi", quote: "Okul bahçesine basketbol potası, laboratuvar için ödenek ve ücretsiz internet istiyoruz.", cost: 40000, yes: { halk: +6, personel: +3, medya: +3 }, no: { halk: -3 }, newsYes: "Öğrencilerin okul talepleri karşılandı.", newsNo: "Öğrenci meclisi talebi sonuçsuz kaldı." },
+            { who: "Pazarcılar Esnaf Odası", quote: "Pazarın üstü açık, yağmurda satış yapamıyoruz. Üstünü örtmek için destek bekliyoruz.", cost: 55000, yes: { halk: +7, ekonomi: +5 }, no: { halk: -4, ekonomi: -2 }, newsYes: "Pazar yeri kapalı hale getirilecek.", newsNo: "Pazarcıların çatı talebi ertelendi." },
+            { who: "Sağlık Çalışanları Temsilcisi", quote: "Acil servisimizde cihaz ve personel eksik. En azından dinlenme odası ve güvenlik görevlisi istiyoruz.", cost: 80000, yes: { personel: +8, halk: +4 }, no: { personel: -6, halk: -3 }, newsYes: "Hastane personeli için dinlenme odası ve güvenlik takviyesi yapıldı.", newsNo: "Sağlık personelinin talebi ertelendi." },
+            { who: "Balıkçı Kooperatifi", quote: "Barınağımızın halatları yıpranmış, soğuk hava deposu bozuk. Av sezonu öncesi yardım lazım.", cost: 70000, yes: { halk: +7, ekonomi: +6 }, no: { halk: -5, ekonomi: -3 }, newsYes: "Balıkçı barınağı ve soğuk hava deposu onarılıyor.", newsNo: "Balıkçı kooperatifi talebi ertelendi." },
+            { who: "Hayvan Yetiştiricileri Birliği", quote: "Sürüleri yaylaya götürmek için yol açılması, hayvan sağlık taraması için de ekip gönderilmesi gerekiyor.", cost: 65000, yes: { halk: +7, ekonomi: +5, kriz: -2 }, no: { halk: -4, kriz: +2 }, newsYes: "Yayla yolu ve hayvan sağlık taraması için destek verildi.", newsNo: "Hayvan yetiştiricileri talebi ertelendi." },
+            { who: "Hayvanseverler Derneği", quote: "Barınak kapasitesi dolu. Mama ve veteriner gideri için yardım istiyoruz.", cost: 30000, yes: { halk: +5, medya: +5 }, no: { halk: -3, medya: -3 }, newsYes: "Hayvan barınağına mama ve veteriner desteği sağlandı.", newsNo: "Hayvanseverler derneği talebi sonuçsuz kaldı." },
+            { who: "Konut Kiracıları Platformu", quote: "Mahallemizde kiralar bir yılda ikiye katlandı. Sosyal konut için başvuru alanı açılmasını rica ediyoruz.", cost: 100000, yes: { halk: +10, siyaset: +4, ekonomi: -2 }, no: { halk: -8, medya: -3 }, newsYes: "Sosyal konut başvuruları için çalışma başlatıldı.", newsNo: "Kiracılar platformu talebi geri çevrildi.", minRank: 1 },
+            { who: "Sanayi Sitesi Yönetimi", quote: "Sitemizin yol ve aydınlatma altyapısı eski. Güvenlik kameraları için de ödenek istiyoruz.", cost: 85000, yes: { ekonomi: +8, asayis: +4, halk: +2 }, no: { ekonomi: -4 }, newsYes: "Sanayi sitesi altyapı ve güvenlik yatırımı onaylandı.", newsNo: "Sanayi sitesi talebi ertelendi.", minRank: 1 },
+            { who: "Üniversite Öğrenci Kulüpleri", quote: "Şehirde ücretsiz bir çalışma alanı ve kültür merkezi talep ediyoruz. Gençlerin gideceği yer yok.", cost: 70000, yes: { halk: +8, medya: +4, siyaset: +2 }, no: { halk: -4 }, newsYes: "Gençlik kültür merkezi için bina tahsis edildi.", newsNo: "Öğrenci kulüpleri talebi sonuçsuz kaldı.", minRank: 1 },
+            { who: "Yerel Sanatçılar ve Esnaf Heyeti", quote: "Şehirde festival yapılmasını ve ilçede kültür-sanat etkinliklerine alan açılmasını istiyoruz.", cost: 110000, yes: { halk: +9, medya: +6, ekonomi: +5 }, no: { halk: -4 }, newsYes: "Kültür-sanat festivali için bütçe ayrıldı.", newsNo: "Festival talebi ertelendi." },
+            { who: "Sosyal Medya Fenomenleri ve Gençler", quote: "Hükümet konağı önüne kameralı bir buluşma etkinliği düzenleyip şehri tanıtmak istiyoruz!", cost: 20000, yes: { medya: +8, halk: +4 }, no: { medya: -4 }, newsYes: "Konak önünde tanıtım etkinliği yapıldı.", newsNo: "Fenomenlerin etkinlik talebi reddedildi." },
+            { who: "Cami Cemaati ve Mahalle İmamı", quote: "Camimizin ısıtma ve tuvalet sorunu var. Yaşlılar hastalanıyor, lütfen ilgilenin.", cost: 40000, yes: { halk: +7, siyaset: +3 }, no: { halk: -4 }, newsYes: "Cami onarımı için destek sağlandı.", newsNo: "Cami onarım talebi ertelendi." },
+            { who: "Apartman Yöneticileri Grubu", quote: "Mahallemizdeki çöp konteynerleri yetersiz, kötü koku var. Çevre denetimi bekliyoruz.", cost: 28000, yes: { halk: +5, kriz: -2 }, no: { halk: -4 }, newsYes: "Mahallede çöp toplama ve denetim artırıldı.", newsNo: "Apartman yöneticilerinin talebi ertelendi." },
+            { who: "Şoförler Esnaf Odası", quote: "Servis ve minibüs güzergahlarında yol çalışması nedeniyle çok zarar gördük. Telafi edilmesini istiyoruz.", cost: 50000, yes: { halk: +6, ekonomi: +4 }, no: { halk: -4, ekonomi: -3 }, newsYes: "Servis ve minibüs şoförlerine zarar telafisi sağlandı.", newsNo: "Şoförler odasının telafi talebi geri çevrildi." },
+            { who: "Çevre Gönüllüleri Derneği", quote: "Derenin kenarı çöp dolu, kıyıda kirlilik var. Temizlik ve ağaçlandırma kampanyasını destekler misiniz?", cost: 38000, yes: { halk: +5, medya: +5, kriz: -3 }, no: { halk: -2, medya: -3 }, newsYes: "Dere kenarı temizliği ve ağaçlandırma yapılıyor.", newsNo: "Çevre gönüllülerinin talebi sonuçsuz kaldı." },
+            { who: "Yaşlı Bir Vatandaş (Tek Başına)", quote: "Evim yıkılacak gibi, çatım akıyor. Kimsem yok, bana bir yardım edin evladım.", cost: 15000, yes: { halk: +6, medya: +3 }, no: { halk: -5, medya: -3 }, newsYes: "Yaşlı vatandaşın ev onarımı yapıldı.", newsNo: "Yaşlı vatandaşın talebi sonuçsuz kaldı." },
+            { who: "Çocuk Parkı İsteyen Anneler", quote: "Mahallede çocukların oynayacağı güvenli bir park yok. Sokakta oynuyorlar, çok tehlikeli.", cost: 45000, yes: { halk: +8, medya: +3 }, no: { halk: -4 }, newsYes: "Mahalleye çocuk parkı yapılıyor.", newsNo: "Anneler platformunun park talebi ertelendi." }
+        ];
+
+        const NIGHT_INCIDENTS = [
+            { title: "Sanayi Bölgesinde Yangın", desc: "Saat 03:14. İtfaiye müdürü arıyor: Sanayi sitesinde büyük bir fabrika yangını çıktı, yan binalara sıçrama riski var.", good: { text: "AFAD ve İtfaiyeyi bizzat arayıp olay yerine git (₺30,000)", cost: 30000, effects: { halk: +8, kriz: -5 } }, bad: { text: "Nöbetçi müdüre talimat ver, sabah rapor iste", effects: { kriz: +8 } }, news: "Sanayi bölgesindeki yangına müdahale edildi." },
+            { title: "Hastanede Elektrik Kesintisi", desc: "Saat 02:40. Devlet hastanesinde şebeke arızası. Yoğun bakımdaki hastalar jeneratöre bağlı ve jeneratörün yakıtı azalıyor.", good: { text: "Hastaneye git, ek jeneratör ve yakıt sağla (₺25,000)", cost: 25000, effects: { halk: +7, kriz: -6, personel: +2 } }, bad: { text: "Elektrik şirketiyle telefonla görüş, sabaha bırak", effects: { kriz: +9, halk: -3 } }, news: "Hastane elektrik kesintisinde acil müdahale edildi." },
+            { title: "Köyde Heyelan Alarmı", desc: "Saat 04:05. Şiddetli yağış sonrası bir köyde heyelan oldu, birkaç evin tahliyesi gerekiyor.", good: { text: "AFAD ve jandarmayla köyü tahliye et (₺35,000)", cost: 35000, effects: { halk: +8, kriz: -7, devlet: +3 } }, bad: { text: "Muhtara talimat ver, sabahı bekle", effects: { kriz: +10, halk: -5 } }, news: "Heyelan bölgesinde köy tahliye edildi." },
+            { title: "Gece Yarısı Silahlı Kavga", desc: "Saat 01:50. İlçe merkezinde iki grup arasında silahlı kavga çıktı, yaralılar var. Emniyet destek istiyor.", good: { text: "Karakola git, tüm ekipleri bölgeye topla (₺20,000)", cost: 20000, effects: { asayis: +8, halk: +4, kriz: -4 } }, bad: { text: "Emniyet müdürüne telefonla yetki ver", effects: { asayis: -4, kriz: +5 } }, news: "Gece yaşanan silahlı kavga kontrol altına alındı." },
+            { title: "Doğalgaz Sızıntısı ve Patlama Riski", desc: "Saat 03:30. Bir mahallede yoğun gaz kokusu bildirimi. Birçok bina tehlike altında.", good: { text: "Mahalleyi tahliye ettir, boru hattını kestir (₺28,000)", cost: 28000, effects: { halk: +7, kriz: -6 } }, bad: { text: "Gaz idaresine bırak, bekle", effects: { kriz: +8, halk: -4 } }, news: "Doğalgaz sızıntısı bölgesi güvenlik altına alındı." },
+            { title: "Çay Evinde Patlama", desc: "Saat 02:15. Şehir merkezinde bir kafede tüp patlaması oldu. Yaralılar hastaneye taşınıyor.", good: { text: "Olay yerine git, hastane ve emniyetle koordine ol (₺22,000)", cost: 22000, effects: { halk: +7, kriz: -5, medya: +3 } }, bad: { text: "Sabah basın açıklaması yap", effects: { halk: -3, kriz: +5, medya: -3 } }, news: "Kafedeki tüp patlamasında yaralılara müdahale edildi." },
+            { title: "Köy Yolunda Otobüs Kazası", desc: "Saat 04:20. Yolcu otobüsü köy yolunda şarampole yuvarlandı. Çok sayıda yaralı var.", good: { text: "AFAD, 112 ve jandarma ekipleriyle olay yerine git (₺32,000)", cost: 32000, effects: { halk: +8, kriz: -6, devlet: +3 } }, bad: { text: "Nöbetçi müdürden bilgi al, sabaha rapor iste", effects: { kriz: +7, halk: -4 } }, news: "Otobüs kazasında kurtarma çalışması yürütüldü." },
+            { title: "Su Borusu Patladı: Mahalle Susuz", desc: "Saat 03:00. Ana su borusu patladı, yüzlerce haneyi sular altında bıraktı ve mahalleye su kesildi.", good: { text: "Su idaresini uyandır, tankerle su desteği sağla (₺18,000)", cost: 18000, effects: { halk: +6, kriz: -4 } }, bad: { text: "Sabah ilk iş olarak ilgilen", effects: { halk: -4, kriz: +5 } }, news: "Patlayan su borusu gece onarıldı." },
+            { title: "Cezaevi Nakil Aracında Arıza ve Kaçma Girişimi", desc: "Saat 01:20. Mahkum nakil aracı arızalandı, tutuklulardan biri kaçmaya çalıştı. Jandarma destek istiyor.", good: { text: "Jandarmaya tam yetki ve ek birlik gönder (₺25,000)", cost: 25000, effects: { asayis: +9, devlet: +4, kriz: -4 } }, bad: { text: "Jandarmanın yöntemine bırak", effects: { asayis: -5, kriz: +6 } }, news: "Nakil aracı olayında kaçma girişimi engellendi." },
+            { title: "Yaylada Mahsur Kalan Dağcılar", desc: "Saat 05:00. Yüksek rakımda fırtınaya yakalanan bir grup dağcı mahsur kaldı.", good: { text: "AFAD ve arama kurtarma ekiplerini sevk et (₺30,000)", cost: 30000, effects: { halk: +7, kriz: -5, medya: +4 } }, bad: { text: "Hava düzelince bakılsın de", effects: { kriz: +8, halk: -6, medya: -5 } }, news: "Yaylada mahsur kalan dağcılar için kurtarma yapıldı." }
+        ];
+
+        const MAP_INCIDENTS = ['Fabrika Yangını', 'Heyelan', 'Trafik Kazası', 'Kayıp Çocuk Araması', 'Su Baskını', 'Gaz Sızıntısı', 'Gösteri / Yol Kapatma', 'Köy Kavgası', 'Hayvan Kaçışı', 'Elektrik Kesintisi', 'Orman Yangını', 'Okul Tahliyesi'];
+
+        let eventBag = [];
+        let lastEventId = null;
+        let currentNight = null;
+        let currentPetition = null;
+        let petitionHandled = false;
+
+        function shuffle(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function pickNextEvent() {
+            const g0 = gameState, rk0 = g0.rankLevel, sk = g0.year * 100 + g0.month;
+            if (g0.slot === 0 && g0.lastSched !== sk) {
+                const pool = g0.month % 3 === 0 ? KURULS : ([2, 8].includes(g0.month) ? BRIFINGS : null);
+                if (pool) { g0.lastSched = sk; const ev = pool[Math.floor(Math.random() * pool.length)]; lastEventId = ev.id; return rk0 < 3 ? { ...ev, source: ev.source.replace(/^İl /, 'İlçe ') } : ev; }
+            }
+            const gi = gameState.promises.findIndex(p => p.due <= totalMonths());
+            if (gi >= 0) { const p = gameState.promises.splice(gi, 1)[0]; const ge = grudgeEvent(p.t); lastEventId = ge.id; return ge; }
+            const sr = gameState.rankLevel;
+            const se = SEASONAL.filter(x => x[0].includes(gameState.month) && x[1].minRank <= sr && x[1].maxRank >= sr && x[1].id !== lastEventId);
+            if (se.length && Math.random() < 0.35) { const ev = se[Math.floor(Math.random() * se.length)][1]; lastEventId = ev.id; return ev; }
+            // Zincir olayları öncelikli
+            while (gameState.chainedEventsQueue.length) {
+                const id = gameState.chainedEventsQueue.shift();
+                const ev = eventDatabase.find(e => e.id === id);
+                if (ev && ev.id !== lastEventId) { lastEventId = ev.id; return ev; }
+            }
+            const eligible = e => e.minRank <= gameState.rankLevel && e.maxRank >= gameState.rankLevel && !/^[FTGKB]_/.test(e.id);
+            for (let attempt = 0; attempt < 2; attempt++) {
+                while (eventBag.length) {
+                    const id = eventBag.pop();
+                    const ev = eventDatabase.find(e => e.id === id);
+                    if (ev && eligible(ev) && ev.id !== lastEventId) { lastEventId = ev.id; return ev; }
+                }
+                eventBag = shuffle(eventDatabase.filter(eligible).map(e => e.id));
+            }
+            return eventDatabase.find(eligible);
+        }
+
+        function scaleCost(base) {
+            return Math.round(base * (1 + gameState.rankLevel * 0.5) / 5000) * 5000;
+        }
+
+        function newPetition() {
+            const pool = PETITIONS.filter(p => (p.minRank || 0) <= gameState.rankLevel);
+            let p;
+            do { p = pool[Math.floor(Math.random() * pool.length)]; } while (pool.length > 1 && currentPetition && p.who === currentPetition.who);
+            currentPetition = { ...p, cost: scaleCost(p.cost) };
+            petitionHandled = false;
+            renderPetition();
+        }
+
+        function renderPetition() {
+            if (!currentPetition) return;
+            document.getElementById('petition-title').innerText = currentPetition.who;
+            document.getElementById('petition-cost').innerText = 'Talep Bütçesi: ₺' + currentPetition.cost.toLocaleString('tr-TR');
+            document.getElementById('petition-desc').innerText = `"${currentPetition.quote}"`;
+            document.getElementById('petition-approve-btn').innerText = `Talebi Onayla (-₺${currentPetition.cost.toLocaleString('tr-TR')})`;
+            document.getElementById('petition-actions').classList.toggle('hidden', petitionHandled);
+            document.getElementById('petition-done').classList.toggle('hidden', !petitionHandled);
+        }
+
+        function rollMapIncident() {
+            const canvas = document.getElementById('dispatchMapCanvas');
+            if (!canvas || gameState.activeMapIncident.active || Math.random() > 0.45) return;
+            const w = canvas.width || canvas.parentElement.clientWidth || 300;
+            const h = canvas.height || canvas.parentElement.clientHeight || 160;
+            gameState.activeMapIncident = {
+                x: 30 + Math.random() * Math.max(20, w - 140),
+                y: 25 + Math.random() * Math.max(20, h - 50),
+                type: MAP_INCIDENTS[Math.floor(Math.random() * MAP_INCIDENTS.length)],
+                active: true
+            };
+            const label = document.getElementById('map-active-incident');
+            if (label) label.innerText = gameState.activeMapIncident.type;
+            initDispatchMap();
+        }
+
+
+        /* ==========================================================================
+           3C. YENİ SİSTEMLER: hafıza, takvim, ilişkiler, ziyaret, rozet, zorluk, kayıt
+           ========================================================================== */
+        const MONTHS = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+        Object.assign(gameState, { slot: 0, promises: [], rel: { belediye: 50, mv: 50, emniyet: 60 }, stats: { decisions: 0, scandals: 0 }, badges: [], miniUsed: false, diff: 'normal', ended: false });
+        const DIFFS = { kolay: { budget: 2500000, inc: 1.3, kriz: 0 }, normal: { budget: 1500000, inc: 1, kriz: 0 }, zor: { budget: 800000, inc: 0.8, kriz: 2 } };
+        const SAVE_KEY = 'valilik_save_v1';
+        let currentEvent = null;
+        const totalMonths = () => (gameState.year - 1) * 12 + gameState.month;
+
+        // İlişki etkileri mevcut olaylara eklenir
+        [['S_BELEDIYE', [{rel_belediye:10},{rel_belediye:-8},{rel_belediye:-14}]], ['S_MILLETVEKILI', [{rel_mv:-12},{rel_mv:12},{}]],
+         ['S_ARAMA', [{rel_mv:-8},{rel_mv:4},{rel_mv:10}]], ['A_MITING', [{rel_emniyet:-3},{rel_emniyet:4},{rel_emniyet:6}]],
+         ['EVT_01', [{rel_emniyet:6},{rel_emniyet:2},{rel_emniyet:-4}]], ['A_ARABULUCU', [{rel_emniyet:6},{rel_emniyet:3},{rel_emniyet:-5}]],
+         ['M_IMARAFFI', [{rel_belediye:5},{rel_belediye:-3},{rel_belediye:-6}]], ['V_PAZARCI', [{rel_belediye:-2},{rel_belediye:2},{rel_belediye:4}]],
+         ['V_GURULTU', [{rel_belediye:3},{},{rel_belediye:-3}]]
+        ].forEach(([id, arr]) => { const ev = eventDatabase.find(e => e.id === id); if (ev) arr.forEach((r, i) => Object.assign(ev.options[i].effects, r)); });
+
+        // Mevsim / takvim olayları (ay numarası = takvim ayı)
+        const SEASONAL = [
+            [[3], E("T_RAMAZAN",0,4,"Orta","Müftülük / Belediye","Takvim / Ramazan","Ramazan: İftar Çadırı ve Güvenlik","Şehir merkezine kurulacak iftar çadırı için yer, güvenlik ve yoksul aileler için gıda kolisi talepleri var.",
+              [O("Büyük iftar çadırı ve gıda kolisi dağıtımı",50000,{halk:8,medya:3,siyaset:2},"Ramazanda iftar çadırı kuruldu."),O("Sadece güvenlik ve trafik düzenlemesi yap",15000,{halk:2,asayis:3},"Ramazan trafik düzenlemesi yapıldı."),O("Hayırseverlere bırak",0,{halk:-5,medya:-2},"Ramazan organizasyonu kaymakamlığa kalmadı.")])],
+            [[4], E("T_23NISAN",0,4,"Düşük","İlçe Milli Eğitim","Takvim / Tören","23 Nisan Çocuk Bayramı Töreni","Tören alanı, kostüm masrafı ve çocuk şenliği için bütçe isteniyor.",
+              [O("Büyük şenlik düzenle",40000,{halk:7,medya:4,personel:2},"23 Nisan coşkuyla kutlandı."),O("Standart tören yap",10000,{halk:2},"23 Nisan töreni yapıldı."),O("Sadeleştir",0,{halk:-4,medya:-3},"23 Nisan töreni sönük geçti.")])],
+            [[5,11], E("T_SECIM",0,4,"Yüksek","İlçe Seçim Kurulu","Takvim / Seçim","Seçim Dönemi: Sandık Güvenliği","Seçim öncesi gerginlik var. Kurul sandık güvenliği ve tarafsızlık için senden destek istiyor.",
+              [O("Ek kolluk ve gözlemci düzenlemesi",40000,{asayis:6,devlet:6,siyaset:-2},"Seçim güvenliği güçlendirildi."),O("Kurulla koordinasyon toplantısı yap",8000,{devlet:3,asayis:2},"Seçim kuruluyla koordinasyon sağlandı."),O("Taraflardan birine yakın dur",0,{siyaset:8,devlet:-8,sayistay:6,medya:-6},"Tarafsızlık tartışması çıktı.")])],
+            [[6], E("T_SINAV",0,4,"Orta","Sınav Koordinasyon","Takvim / Sınav","Üniversite Sınavı: Ulaşım ve Güvenlik","Binlerce aday sınava girecek. Servis, sınav salonu ve kopya önlemleri gündemde.",
+              [O("Ücretsiz servis ve ek önlem",35000,{halk:7,devlet:3},"Sınav günü ücretsiz servis sağlandı."),O("Standart güvenlik",10000,{devlet:2,halk:1},"Sınav sorunsuz geçti."),O("Hiçbir ek önlem alma",0,{halk:-6,kriz:4},"Sınav günü ulaşım sorunu yaşandı.")])],
+            [[6,7,8], E("T_YANGINSEZON",0,4,"Yüksek","Orman Bölge Müdürlüğü","Takvim / Yangın Sezonu","Yangın Sezonu Hazırlığı","Sıcaklıklar arttı. Orman ve tarım arazileri için gözetleme kulesi ve ek ekip talebi var.",
+              [O("Ek ekip ve gözetleme noktaları kur",45000,{kriz:-6,halk:4,devlet:3},"Yangın sezonu önlemleri alındı."),O("Sadece uyarı yayınla",5000,{kriz:-1,halk:1},"Yangın uyarısı yayınlandı."),O("Önlem alma",0,{kriz:7,halk:-3},"Yangın sezonu hazırlıksız karşılandı.")])],
+            [[7], E("T_KURBAN",0,3,"Orta","Belediye / Veteriner","Takvim / Bayram","Kurban Bayramı: Kesim Yerleri ve Hayvan Pazarı","Kesim yerleri, hayvan pazarı hijyeni ve atık sorunu için denetim isteniyor.",
+              [O("Denetim, geçici kesim yeri ve temizlik ekibi",30000,{halk:6,kriz:-3,devlet:2},"Kurban Bayramı için denetim yapıldı."),O("Sadece hijyen duyurusu yap",3000,{halk:1},"Kurban Bayramı duyurusu yapıldı."),O("Belediyeye bırak",0,{halk:-5,kriz:3},"Bayramda atık ve kesim sorunu yaşandı.")])],
+            [[9], E("T_OKULACILIS",0,4,"Orta","İlçe Milli Eğitim","Takvim / Okul","Okul Açılışı: Kırtasiye ve Servis Sorunu","Okullar açılıyor. Ailelerin kırtasiye ve servis masrafı için destek istekleri artıyor.",
+              [O("Kırtasiye yardımı ve servis denetimi",45000,{halk:8,personel:2,medya:3},"Öğrencilere kırtasiye yardımı yapıldı."),O("Sadece servis denetimi",12000,{halk:3,asayis:1},"Okul servisleri denetlendi."),O("Yardım yapma",0,{halk:-6},"Aileler okul açılışında masraf şikayet etti.")])],
+            [[10], E("T_29EKIM",0,4,"Orta","Protokol","Takvim / Tören","29 Ekim Cumhuriyet Bayramı Töreni","Tören, fener alayı ve kutlama programları için bütçe ve güvenlik planı istiyor.",
+              [O("Fener alayı ve konserli büyük kutlama",50000,{halk:8,medya:4,devlet:3},"29 Ekim büyük törenle kutlandı."),O("Standart resmi tören",12000,{devlet:3,halk:1},"29 Ekim töreni yapıldı."),O("Sadece çelenk koy",0,{halk:-4,devlet:-2},"29 Ekim töreni sönük geçti.")])],
+            [[12,1,2], E("T_KIS",0,4,"Yüksek","SYDV","Takvim / Kış","Kış Tedbirleri: Yoksul Ailelere Yakacak","Kış sertleşti. Yakacak ve ısınma yardımı bekleyen yüzlerce hane var.",
+              [O("Geniş kapsamlı yakacak ve battaniye yardımı",65000,{halk:9,kriz:-4,medya:3},"Yoksul ailelere yakacak yardımı yapıldı."),O("Sadece en yoksul haneleri destekle",25000,{halk:4,kriz:-1},"Yakacak yardımı sınırlı yapıldı."),O("Hayırseverleri bekle",0,{halk:-8,kriz:5,medya:-3},"Kışın yardım gecikmesi tepki çekti.")])]
+        ];
+
+
+        /* ==========================================================================
+           3D. İL KURULLARI, BAKANLIK BRİFİNGLERİ, MAÇ OLAYLARI, EK OLAYLAR
+           ========================================================================== */
+        // Her 3 ayda bir kurul toplantısı (K_), yılda 2 kez İçişleri brifingi (B_) otomatik gelir.
+        const KURULS = [
+            E("K_GUV1",0,4,"Yüksek","İl Güvenlik Kurulu","Kurul / Güvenlik","Güvenlik Kurulu: Aylık Asayiş Değerlendirmesi","Emniyet, jandarma ve istihbarat raporunu sundu: hırsızlık ve gösteri sayıları artmış, kurul tedbir bekliyor.",
+              [O("Ek tedbir paketi kabul ettir",40000,{asayis:8,devlet:3,rel_emniyet:4},"Güvenlik Kurulu ek asayiş tedbirleri aldı."),O("Mevcut tedbirler yeterli de",0,{asayis:-3,devlet:1},"Güvenlik Kurulu mevcut tedbirleri yeterli buldu."),O("Kurumlardan görev dağılımı iste",10000,{asayis:4,personel:-2,devlet:3},"Güvenlik Kurulu kurumlara görev dağıttı.")]),
+            E("K_GUV2",0,4,"Yüksek","İl Güvenlik Kurulu","Kurul / Güvenlik","Güvenlik Kurulu: Gösteri ve Etkinlik Takvimi","Önümüzdeki ay 4 miting ve 2 konser başvurusu var. Kurul senden görüş istiyor.",
+              [O("Hepsine güvenlik planıyla izin ver",30000,{halk:4,asayis:2,kriz:3},"Kurul etkinliklerin tamamına izin verdi."),O("Riskli olanları ertele",5000,{asayis:5,halk:-3},"Kurul riskli etkinlikleri erteledi."),O("Hepsini yasakla",0,{asayis:6,halk:-9,medya:-7,kriz:5},"Kurul toplu yasak kararı aldı.")]),
+            E("K_SIHHAT1",0,4,"Yüksek","İl Umumi Hıfzıssıhha Kurulu","Kurul / Sağlık","Hıfzıssıhha Kurulu: Okullarda Grip Salgını","Okullarda yoğun grip vakaları var. Kurul bir haftalık tatili görüşüyor.",
+              [O("Bir hafta tatil kararı al",20000,{halk:3,kriz:-5,ekonomi:-2},"Okullar bir hafta tatil edildi."),O("Aşı ve maske kampanyası başlat",35000,{halk:5,kriz:-4},"Okullarda aşı ve maske kampanyası başladı."),O("Müdahale etme",0,{kriz:8,halk:-6},"Grip salgını okullarda yayıldı.")]),
+            E("K_SIHHAT2",0,4,"KRİTİK","İl Umumi Hıfzıssıhha Kurulu","Kurul / Sağlık","Hıfzıssıhha Kurulu: Şebeke Suyunda Bakteri","Numune sonuçları bir mahallede şebeke suyunda bakteri gösteriyor.",
+              [O("Uyarı yap, tankerle su dağıt",30000,{halk:4,kriz:-6,medya:2},"Mahalleye tankerle su verildi."),O("Sadece klor miktarını artır",8000,{kriz:-2,halk:-2},"Şebeke suyuna klor takviyesi yapıldı."),O("Sonucu açıklama",0,{kriz:9,halk:-10,medya:-9,sayistay:4},"Su analizi sonuçları gizlendi iddiası çıktı.","F_BASIN_SKANDAL")]),
+            E("K_AFAD",0,4,"Yüksek","İl Afet ve Acil Durum Kurulu","Kurul / Afet","Afet Kurulu: Deprem Tatbikatı ve Toplanma Alanları","Kurul toplanma alanlarının eksik olduğunu ve tatbikat yapılmadığını raporladı.",
+              [O("Tam kapsamlı tatbikat yap",45000,{kriz:-8,halk:3,devlet:4},"Deprem tatbikatı yapıldı."),O("Sadece masa başı tatbikat",5000,{kriz:-2},"Masa başı afet tatbikatı yapıldı."),O("Ertele",0,{kriz:6,devlet:-2},"Afet tatbikatı ertelendi.")]),
+            E("K_IDARE",0,4,"Orta","İl İdare Kurulu","Kurul / İhale","İdare Kurulu: İhale ve Yatırım Onayları","Kurul önünde 3 yatırım ihalesi var; birinde yeterlilik belgeleri eksik.",
+              [O("Eksik belgeli ihaleyi geri çevir",5000,{sayistay:-6,devlet:4,siyaset:-3},"Eksik belgeli ihale iptal edildi."),O("Hepsini onayla",0,{ekonomi:4,sayistay:10,siyaset:3},"Kurul tüm ihaleleri onayladı."),O("İnceleme komisyonu kur",15000,{sayistay:-2,devlet:3},"İhaleler için inceleme komisyonu kuruldu.")]),
+            E("K_TRAFIK",0,4,"Orta","İl Trafik Komisyonu","Kurul / Trafik","Trafik Komisyonu: Kaza Noktaları","Aynı kavşakta bu yıl 9 ölümlü kaza oldu. Komisyon çözüm istiyor.",
+              [O("Radar ve ışıklandırma yatırımı yap",40000,{halk:4,asayis:4,kriz:-3},"Kaza noktalarına radar ve aydınlatma kuruldu."),O("Sadece uyarı levhası koy",8000,{halk:1},"Kaza noktalarına uyarı levhası kondu."),O("Belediyeye bırak",0,{halk:-3,kriz:3},"Kaza noktaları belediyeye havale edildi.")]),
+            E("K_SPOR",1,4,"Yüksek","İl Spor Güvenlik Kurulu","Kurul / Spor","Spor Güvenlik Kurulu: Sezon Fikstürü ve Riskli Maçlar","Kurul, sezon boyunca riskli maç listesini onaylayacak. Kulüpler seyirci kısıtlamasına karşı.",
+              [O("Riskli maçlara ek güvenlik koy",35000,{asayis:6,kriz:-3,rel_emniyet:3},"Riskli maçlar için ek güvenlik planlandı."),O("Kulüplerle protokol imzala",12000,{asayis:3,halk:2},"Kulüplerle güvenlik protokolü imzalandı."),O("Seyirci kısıtlaması getir",0,{asayis:7,halk:-6,medya:-4,ekonomi:-3},"Riskli maçlara seyirci kısıtlaması geldi.")]),
+            E("K_KOORD",0,4,"Orta","İl Koordinasyon Kurulu","Kurul / Koordinasyon","Koordinasyon Kurulu: Geciken Yatırımlar","Geciken 5 yatırım için kurumlar birbirini suçluyor.",
+              [O("Takvim ver, haftalık izle",10000,{devlet:5,personel:-2,halk:2},"Geciken yatırımlar için haftalık takip başladı."),O("Müteahhitleri çağırıp ceza uygula",5000,{devlet:3,ekonomi:-1,sayistay:-2},"Geciken müteahhitlere ceza uygulandı."),O("Rapor yaz, geç",0,{devlet:-3},"Yatırım gecikmeleri raporlandı.")])
+        ];
+
+        const BRIFINGS = [
+            E("B_ASAYIS",0,4,"Yüksek","İçişleri Bakanlığı","Brifing / Bakanlık","Bakanlık Asayiş Brifingi: Rakamlar Gündemde","Bakan yardımcısı suç istatistiklerini karşılaştırıyor. Bölgen ortalamanın üstünde.",
+              [O("Somut eylem planı sun",30000,{devlet:6,asayis:5,rel_bakanlik:8},"Bakanlığa asayiş eylem planı sunuldu."),O("Mazeretleri anlat",0,{devlet:-4,rel_bakanlik:-6},"Bakanlık brifingi gergin geçti."),O("Rakamlara itiraz et",0,{devlet:-2,siyaset:2,rel_bakanlik:-3},"İstatistik yöntemine itiraz edildi.")]),
+            E("B_GOC",0,4,"Orta","İçişleri Bakanlığı","Brifing / Bakanlık","Bakanlık Göç Yönetimi Brifingi","Bakanlık, bölgedeki göç ve kayıt dışılık sorunları için yol haritası istiyor.",
+              [O("Koordinasyon birimi kur",35000,{devlet:5,kriz:-4,rel_bakanlik:6},"Göç koordinasyon birimi kuruldu."),O("Mevcut kadroyla sürdür",0,{kriz:3,rel_bakanlik:-2},"Göç yönetimi mevcut kadroyla sürüyor."),O("Ek personel talep et",5000,{personel:4,rel_bakanlik:2},"Göç için ek personel talep edildi.")]),
+            E("B_DEPREM",0,4,"Yüksek","İçişleri Bakanlığı","Brifing / Bakanlık","Bakanlık Afet Hazırlık Brifingi","Bakanlık, ilçenin deprem ve sel risk haritasını sunmanı istiyor.",
+              [O("Detaylı risk haritası sun",20000,{kriz:-5,devlet:4,rel_bakanlik:6},"Bakanlığa afet risk haritası sunuldu."),O("Genel bilgi ver",0,{rel_bakanlik:-3},"Bakanlığa genel bilgi verildi."),O("Ek ödenek talep et",3000,{kriz:-3,rel_bakanlik:2,sayistay:2},"Afet için ek ödenek talep edildi.")]),
+            E("B_TASARRUF",0,4,"Orta","İçişleri Bakanlığı","Brifing / Bakanlık","Tasarruf Genelgesi Brifingi","Bakanlık harcamalarda kısıntıya gidilmesini istiyor.",
+              [O("Genelgeye tam uy",0,{sayistay:-5,halk:-3,devlet:4,rel_bakanlik:5},"Tasarruf genelgesine tam uyuldu."),O("Genelgeyi görmezden gel",0,{sayistay:6,rel_bakanlik:-6},"Tasarruf genelgesi uygulanmadı."),O("Kısmi uyum sağla",5000,{sayistay:-2,devlet:2,rel_bakanlik:1},"Tasarruf genelgesine kısmen uyuldu.")]),
+            E("B_DENETIM",0,4,"KRİTİK","İçişleri Bakanlığı","Brifing / Denetim","Bakanlık Denetim Heyeti Geliyor","Mülki idare müfettişleri haftaya ilçeye gelecek. Dosyalar hazır mı?",
+              [O("Tüm dosyaları hazırla",20000,{sayistay:-8,devlet:5,rel_bakanlik:5,personel:-3},"Denetim heyeti için dosyalar hazırlandı."),O("Sadece rutin hazırlık yap",0,{sayistay:3,rel_bakanlik:-1},"Denetim heyeti rutin hazırlıkla karşılandı."),O("Denetimi geciktir",0,{sayistay:10,rel_bakanlik:-8,siyaset:-3},"Denetim heyeti geciktirmeye çalışıldı.")]),
+            E("B_HEDEF",0,4,"Orta","İçişleri Bakanlığı","Brifing / Bakanlık","Kaymakamlar Toplantısı: Yıllık Hedefler","Bakanlık toplantısında yıllık hedefler açıklanıyor; senden taahhüt isteniyor.",
+              [O("Hedefleri taahhüt et",15000,{devlet:6,rel_bakanlik:6,kriz:2},"Bakanlığa yıllık hedefler için taahhüt verildi."),O("Gerçekçi hedefler öner",0,{devlet:2,rel_bakanlik:1,halk:2},"Bakanlığa gerçekçi hedefler sunuldu."),O("Yerel sorunları öne çıkar",0,{halk:4,rel_bakanlik:-4},"Toplantıda yerel sorunlar gündem edildi.")])
+        ];
+
+        // Maç / spor olayları ve ek rastgele olaylar rastgele havuza girer
+        eventDatabase.push(
+            E("X_YURUYUS",1,4,"Yüksek","Emniyet Spor Şubesi","Maç / Taraftar","Derbi Öncesi Taraftar Yürüyüşü","Binlerce taraftar stada yürümek istiyor. Karşı tarafın yürüyüş güzergahı da çakışıyor.",
+              [O("Güzergahları ayır, ek polis koy",40000,{asayis:7,halk:2,kriz:-3},"Taraftar yürüyüşleri ayrı güzergahta yapıldı."),O("Yürüyüşü yasakla",0,{asayis:5,halk:-7,medya:-5,kriz:3},"Taraftar yürüyüşüne izin verilmedi."),O("Taraftar liderleriyle görüş",5000,{asayis:3,halk:3},"Taraftar liderleriyle görüşme yapıldı.")]),
+            E("X_DEPLASMAN",1,4,"Orta","İl Spor Güvenlik Kurulu","Maç / Taraftar","Deplasman Taraftarı Yasağı Tartışması","Kulüp, deplasman taraftarının alınmasını istiyor; güvenlik birimleri riskli buluyor.",
+              [O("Sınırlı sayıda taraftara izin ver",25000,{halk:4,asayis:2,kriz:2},"Deplasman taraftarına sınırlı izin verildi."),O("Deplasman taraftarını yasakla",0,{asayis:5,halk:-5,medya:-3},"Deplasman taraftarı alınmadı."),O("Kararı kulüplere bırak",0,{asayis:-4,kriz:5},"Deplasman kararı kulüplere bırakıldı.")]),
+            E("X_SAHAYA",1,4,"Yüksek","Emniyet / Stat Güvenliği","Maç / Olay","Maçta Sahaya Atlayan Taraftarlar","Maçın son dakikalarında yüzlerce taraftar sahaya girdi. Futbolcular tünele kaçtı.",
+              [O("Sahayı boşalt, yargı süreci başlat",20000,{asayis:6,medya:2,halk:-2},"Sahaya giren taraftarlar hakkında işlem başlatıldı."),O("Önce sakinleştirme ekipleri gönder",15000,{asayis:3,kriz:-3,halk:2},"Sahadaki gerginlik sakinleştirildi."),O("Kulübü sorumlu tut, ceza kes",0,{asayis:2,medya:-2,ekonomi:-2},"Kulübe idari para cezası kesildi.")]),
+            E("X_IRKCI",1,4,"Yüksek","Emniyet / Basın","Maç / Medya","Tribünde Ayrımcı Slogan ve Pankart","Maçta ayrımcı tezahürat atıldı, görüntüler sosyal medyada yayıldı.",
+              [O("Kamera kayıtlarını incelet, tespit edilenleri yargıya sevk et",15000,{asayis:4,medya:5,halk:3},"Ayrımcı slogan atanlar hakkında işlem yapıldı."),O("Kulüp yönetimine sorumluluk yükle",5000,{medya:2,halk:1},"Kulüp yönetimi sorumlu tutuldu."),O("Olayı küçümse",0,{medya:-9,halk:-5},"Tribündeki ayrımcı sloganlar tepki çekti.","F_BASIN_SKANDAL")]),
+            E("X_BASKAN",1,4,"Orta","Kulüp / Basın","Maç / Medya","Kulüp Başkanı Hakemleri Hedef Aldı","Kulüp başkanı maç sonrası hakemleri açıkça suçladı, taraftarlar gerildi.",
+              [O("Başkanı makama çağırıp uyar",3000,{asayis:3,medya:2,siyaset:-1},"Kulüp başkanı kaymakamlığa çağrıldı."),O("Futbol Federasyonuna iletmekle yetin",0,{asayis:-1},"Konu federasyona iletildi."),O("Maç sonrası güvenlik ek önlemi al",18000,{asayis:5,kriz:-2},"Maç sonrası ek güvenlik önlemi alındı.")]),
+            E("X_MACSONU",1,4,"Yüksek","Emniyet","Maç / Olay","Maç Sonrası Taraftar Kavgası","Maç sonrası iki taraftar grubu karşılaştı; taş ve şişe atıldı, yaralılar var.",
+              [O("Hızlı müdahale, ayrıştırma ve gözaltı",35000,{asayis:8,kriz:-5,halk:-2},"Maç sonrası kavgaya müdahale edildi."),O("Önce hastaneye sevk, sonra soruşturma",20000,{halk:4,asayis:3,kriz:-2},"Yaralılar hastaneye sevk edildi."),O("Gelişmeleri izle",0,{asayis:-6,kriz:7,halk:-5},"Maç sonrası kavga büyüdü.","F_KRIZ_ASAYIS")]),
+            E("X_BILET",2,4,"Orta","Spor Müdürlüğü","Maç / Skandal","Kara Bilet ve Stat Kapasite İddiası","Stat kapasitesinden fazla bilet satıldığı ve kara borsa olduğu iddia ediliyor.",
+              [O("Denetim yap, fazla satışı soruştur",20000,{sayistay:-3,asayis:3,medya:3},"Bilet satışı denetlendi."),O("Kulübe yazılı uyarı yap",0,{medya:-1,asayis:1},"Kulübe yazılı uyarı gönderildi."),O("İddiayı reddet",0,{asayis:-5,medya:-6,kriz:4},"Bilet kapasitesi iddiası gündemde kaldı.")]),
+            E("X_MESALE",1,4,"Yüksek","Stat Güvenliği","Maç / Olay","Tribünde Meşale ve Yaralılar","Yasak olmasına rağmen tribüne meşale sokuldu, çok sayıda yaralı var.",
+              [O("Aramaları sıkılaştır, kulübe ceza ver",25000,{asayis:6,halk:-1,medya:2},"Stat girişlerinde arama sıkılaştırıldı."),O("Taraftar derneğiyle ortak bildiri çıkar",5000,{asayis:3,halk:3},"Taraftar derneğiyle meşale uyarısı yapıldı."),O("Önemsiz görüp geç",0,{asayis:-6,kriz:6,medya:-5},"Tribündeki meşale olayı kontrolden çıktı.")]),
+            E("X_AMATOR",0,2,"Orta","Jandarma","Maç / Olay","Amatör Küme Maçında Kavga","Köy takımları arasındaki maçta hakem darp edildi, iki köy arasında gerginlik var.",
+              [O("İki köy muhtarıyla uzlaşma toplantısı yap",8000,{halk:5,asayis:4,kriz:-3},"Köyler arasında uzlaşma sağlandı."),O("Jandarma ile sahayı kontrol altına al",15000,{asayis:6,halk:-2},"Amatör maç sahasına jandarma yerleştirildi."),O("Federasyona bildir, geç",0,{asayis:-3,kriz:3},"Amatör maç kavgası federasyona bildirildi.")]),
+            E("X_ESNAF",1,4,"Düşük","Esnaf Heyeti","Maç / Halk","Stat Çevresi Esnafı Mağdur","Maç günleri kapatılan yollar yüzünden stat çevresi esnafı ciro kaybı yaşıyor.",
+              [O("Esnaf için maç günü alternatif plan hazırla",20000,{halk:5,ekonomi:3},"Stat çevresi esnafı için plan hazırlandı."),O("Maç günleri kısıtlı kapama yap",5000,{halk:3,asayis:-1},"Maç günleri yol kapamaları azaltıldı."),O("Güvenlik gereği değişmeyecek de",0,{halk:-5,ekonomi:-2},"Stat çevresi esnafı tepki gösterdi.")]),
+            E("X_HAKEM",1,4,"KRİTİK","Emniyet / Federasyon","Maç / Olay","Hakem Maç Sonrası Darp Edildi","Maç sonrası hakem tribünden gelen kalabalık tarafından saldırıya uğradı.",
+              [O("Saldıranları hızlıca yakala, hakeme koruma ver",25000,{asayis:7,medya:4,halk:1},"Hakeme saldıranlar yakalandı."),O("Kulübe cezai işlem uygula",10000,{asayis:3,medya:2},"Kulübe ceza işlemi uygulandı."),O("Olayı küçük bir kavga say",0,{asayis:-6,medya:-8,kriz:5},"Hakem saldırısı kamuoyunda tartışıldı.","F_BASIN_SKANDAL")]),
+            E("X_TRANSFER",1,4,"Orta","Emniyet","Maç / Etkinlik","Yıldız Futbolcu Karşılama Töreni Kalabalığı","Yeni transfer için havalimanında on binlerce taraftar toplanacak. Güvenlik planı bekleniyor.",
+              [O("Havalimanı ve yollarda ek polis koy",30000,{asayis:5,halk:3,medya:3},"Futbolcu karşılaması güvenle geçti."),O("Kulübe ayrı alan planlatın",8000,{asayis:3,halk:2},"Karşılama için ayrı alan hazırlandı."),O("Standart güvenlik yeterli",0,{asayis:-5,kriz:4,halk:-2},"Futbolcu karşılamasında izdiham yaşandı.")]),
+
+            E("N_TURIZM",1,4,"Orta","Otelciler Birliği","Halk Ziyareti / Turizm","Otelciler Sezon Öncesi Yol ve Güvenlik İstiyor","Turizm sezonu yaklaşırken otelciler yol bakımı, tabela ve turist polisi talep ediyor.",
+              [O("Yol bakımı ve turist polisi kur",50000,{ekonomi:8,halk:3,asayis:3},"Turizm sezonu öncesi yatırım yapıldı."),O("Sadece tabela ve tanıtım yap",12000,{ekonomi:3,medya:3},"Turizm tanıtımı yapıldı."),O("Belediyeye yönlendir",0,{ekonomi:-3,halk:-2},"Otelciler talebi belediyeye yönlendirildi.")]),
+            E("N_FESTIVAL",1,4,"Yüksek","Belediye / Emniyet","Etkinlik / Güvenlik","Festivalde Aşırı Kalabalık","Konser alanına beklenenin iki katı kişi geldi. Çıkışlar tıkandı.",
+              [O("Etkinliği sakince boşalt, ek ekip çağır",30000,{kriz:-5,halk:3,asayis:3},"Festival alanı güvenle boşaltıldı."),O("Sahneyi kapatıp dağılmayı bekle",10000,{kriz:-2,halk:-3},"Festival yarıda kesildi."),O("Etkinliği sürdür",0,{kriz:8,halk:-6,medya:-5},"Festivalde izdiham riski doğdu.")]),
+            E("N_SIBER",2,4,"KRİTİK","Bilgi İşlem","Siber Güvenlik","Kamu Kurumlarına Siber Saldırı","Bazı kurumların sistemleri fidye saldırısıyla kilitlendi. Vatandaş işlemleri durdu.",
+              [O("Siber ekip çağır, yedekten geri dön",60000,{devlet:5,halk:3,kriz:-5},"Siber saldırıya karşı sistemler yedekten ayağa kaldırıldı."),O("Dosyaları elle yürüt, saldırıyı raporla",15000,{personel:-3,devlet:2},"Kurumlar elle çalışmaya geçti."),O("Fidyeyi gizlice öde",0,{sayistay:12,devlet:-4,medya:-5},"Fidye ödendiği iddiası çıktı.","F_BASIN_SKANDAL")]),
+            E("N_YATIRIM",2,4,"Yüksek","Emniyet Siber Suç","Asayiş / Dolandırıcılık","Sahte Yatırım Vaadiyle Mağdur Olanlar","Yüzlerce kişi sosyal medyada sahte yatırım vaadiyle paralarını kaptırdı.",
+              [O("Soruşturma ve bilgilendirme kampanyası başlat",30000,{asayis:6,halk:5,medya:3},"Sahte yatırım dolandırıcılığına karşı kampanya başladı."),O("Mağdurlar için hukuki destek masası kur",15000,{halk:6,medya:2},"Mağdurlara hukuki destek masası kuruldu."),O("Bireysel şikayet yoluna yönlendir",0,{halk:-6,asayis:-2},"Mağdurlar bireysel şikayete yönlendirildi.")]),
+            E("N_ARICI",0,2,"Orta","Ziraat Odası","Halk Ziyareti / Tarım","Arıcılar ve Meyve Üreticileri Kuraklıktan Zarar Gördü","Erken don ve kuraklık nedeniyle verim düştü. Üreticiler destek bekliyor.",
+              [O("Hasar tespiti ve destek ödemesi planla",45000,{halk:7,ekonomi:4},"Üreticilere hasar desteği planlandı."),O("Kredi erteleme için bankalarla görüş",8000,{halk:4,ekonomi:2},"Üreticilerin kredileri ertelendi."),O("Beklemeye al",0,{halk:-6,ekonomi:-3},"Üreticiler desteksiz kaldı.")]),
+            E("N_FUAR",0,3,"Düşük","Ticaret Odası","Etkinlik / Tarım","Tarım Fuarı Açılışı","Bölgenin yıllık tarım fuarı açılıyor. Üreticiler stant ve ziyaretçi bekliyor.",
+              [O("Büyük bir açılış yap, bakanlık yetkilisi davet et",35000,{ekonomi:6,medya:4,halk:3},"Tarım fuarı büyük törenle açıldı."),O("Sade açılış yap",8000,{ekonomi:2,halk:1},"Tarım fuarı sade törenle açıldı."),O("Katılma",0,{halk:-3,siyaset:-2},"Tarım fuarına kaymakam katılmadı.")]),
+            E("N_DERE",0,3,"Yüksek","DSİ / Belediye","Altyapı / Taşkın","Dere Islahı ve Taşkın Riski","Dere yatağındaki kaçak yapılar taşkın riskini artırıyor; sakinler yıkıma karşı çıkıyor.",
+              [O("Islah projesi ve alternatif konut planla",60000,{kriz:-6,halk:2,devlet:4},"Dere ıslahı projesi başlatıldı."),O("Sadece acil uyarı sistemi kur",15000,{kriz:-2,halk:2},"Taşkın uyarı sistemi kuruldu."),O("Gündemden çıkar",0,{kriz:7,halk:-3},"Dere taşkın riski çözümsüz kaldı.")]),
+            E("N_TERMAL",1,3,"Orta","Yatırım Ofisi","Ekonomi / İzin","Termal Tesis Yatırımcısı Ruhsat Bekliyor","Büyük bir yatırımcı termal tesis kurmak istiyor ama çevre izni gecikiyor.",
+              [O("İzin sürecini hızlandır, çevre koşullarını koru",10000,{ekonomi:7,medya:2,sayistay:2},"Termal tesis yatırımı ilerliyor."),O("Çevre kuruluşlarıyla görüş",5000,{halk:3,ekonomi:2},"Çevre kuruluşlarıyla toplantı yapıldı."),O("Yatırımı reddet",0,{ekonomi:-5,halk:-2,siyaset:-2},"Termal yatırım reddedildi.")]),
+            E("N_KADIN",0,4,"KRİTİK","Aile Sosyal Hizmetler","Sosyal / Güvenlik","Kadına Şiddet Vakası Sonrası Toplumsal Tepki","Yaşanan bir vaka sonrası kadın dernekleri koruma ve sığınak kapasitesinde yetersizlik olduğunu söylüyor.",
+              [O("Sığınak ve koruma birimi güçlendir",60000,{halk:9,medya:5,asayis:3},"Kadın koruma birimi güçlendirildi."),O("Derneklerle ortak koordinasyon kur",15000,{halk:6,medya:3},"Kadın dernekleriyle ortak koordinasyon kuruldu."),O("Vakayı münferit açıkla",0,{halk:-11,medya:-8},"Vakaya tepki büyüdü.","F_BASIN_SKANDAL")]),
+            E("N_BELGESEL",1,4,"Düşük","Basın Danışmanlığı","Medya / Tanıtım","Yabancı Belgesel Ekibi Çekim İzni İstiyor","Uluslararası bir ekip bölgeyi çekmek istiyor; bazı mahalleler çekimden rahatsız.",
+              [O("İzin ver, rehberli program hazırla",12000,{medya:7,ekonomi:3,halk:1},"Belgesel çekimine izin verildi."),O("Sadece belirli alanlarda izin ver",3000,{medya:3,halk:2},"Belgesel çekimi sınırlı izinle yapıldı."),O("İzin verme",0,{medya:-4,ekonomi:-1},"Belgesel çekimi engellendi.")]),
+            E("N_RESTORASYON",1,4,"Orta","Kültür Müdürlüğü","Kültür / Esnaf","Tarihi Çarşı Restorasyonu: Esnaf Karşı","Restorasyon yüzünden dükkanlar aylarca kapanacak. Esnaf hem destek hem alternatif istiyor.",
+              [O("Aşamalı restorasyon ve kira desteği ver",55000,{halk:6,medya:4,ekonomi:2},"Çarşı restorasyonu aşamalı başlıyor."),O("Projeyi sürdür, geçici alan göster",20000,{halk:-2,medya:3,devlet:3},"Çarşı esnafına geçici alan gösterildi."),O("Esnaf istemiyor, projeyi iptal et",0,{halk:3,medya:-4,siyaset:-2},"Çarşı restorasyonu iptal edildi.")]),
+            E("N_KENTSEL",2,4,"Yüksek","Çevre ve Şehircilik","Altyapı / Deprem","Riskli Yapı Tespiti ve Kentsel Dönüşüm","Riskli bulunan bir mahallede aileler yıkım ve taşınma sürecinden endişeli.",
+              [O("Adil tazminat ve geçici konut planı hazırla",75000,{halk:6,kriz:-6,devlet:4},"Kentsel dönüşümde geçici konut planı hazırlandı."),O("Riskli binaları öncelikli yık",30000,{kriz:-5,halk:-5,devlet:4},"Riskli binaların yıkımı başladı."),O("Süreci beklet",0,{kriz:8,halk:-3},"Riskli yapı dönüşümü ertelendi.")]),
+            E("N_ISCI",1,4,"Yüksek","İş Müfettişliği / Sendika","Emek / Ekonomi","Fabrikada Toplu İşten Çıkarma","Büyük bir fabrika 300 işçiyi çıkaracağını açıkladı. İşçiler makamı ziyaret etti.",
+              [O("Fabrika ve sendikayı masaya oturt",15000,{halk:6,ekonomi:2,siyaset:2},"Fabrika ve sendika görüşmeye oturdu."),O("İşçiler için meslek kursu ve iş yönlendirme",40000,{halk:5,ekonomi:3},"İşçilere yönlendirme desteği verildi."),O("Konu özel sektörün meselesi de",0,{halk:-8,ekonomi:-3,medya:-4},"İşçi çıkarmaya kayıtsız kalındığı eleştirildi.")])
+        );
+
+
+        /* ==========================================================================
+           3E. EK KARARLAR, ANLIK OLAYLAR, ÇEKMECE ARAYÜZÜ
+           ========================================================================== */
+        const Q = (id, r0, r1, tag, title, desc, A, B, C) =>
+            E(id, r0, r1, "Orta", "Kaymakamlık", tag, title, desc, [A, B, C].map(x => O(x[0], x[1], x[2], `${title}: ${x[0]}.`)));
+        eventDatabase.push(
+            Q("Q_ASI",0,4,"Sağlık / Toplum","Aşı Karşıtı Grup Okul Önünde Toplandı","Bir grup veli okul aşı kampanyasına karşı toplandı; öğretmenler ve sağlıkçılar tedirgin.",["Veli bilgilendirme toplantısı yap",8000,{halk:4,kriz:-3,personel:2}],["Gönüllülük esasıyla ilerle",0,{halk:2,kriz:3}],["Grubu uyar, kampanyayı sürdür",5000,{halk:-7,medya:-4,kriz:-1}]),
+            Q("Q_DOKTOR",0,2,"Sağlık / Köy","Köy Sağlık Ocağında Doktor Yok","Üç köyün bağlı olduğu sağlık ocağı iki aydır doktorsuz; muhtarlar şikayetçi.",["Gezici sağlık ekibi görevlendir",25000,{halk:6,kriz:-2}],["Bakanlıktan acil kadro iste",3000,{halk:3,devlet:2}],["Beklemeye al",0,{halk:-7}]),
+            Q("Q_ORMANKES",0,3,"Çevre / Orman","Kaçak Ağaç Kesimi Tespit Edildi","Orman ekipleri köye yakın bölgede kaçak kesim buldu; sorumlular köylü.",["Tutanak tut, yasal işlem başlat",8000,{devlet:4,halk:-4,kriz:-2}],["Köylülerle uzlaş, alternatif yakacak sağla",20000,{halk:5,devlet:-1}],["Gör ve geç",0,{kriz:4,devlet:-4}]),
+            Q("Q_HES",0,3,"Çevre / Yatırım","Santral Projesi Köylü Direnişine Yol Açtı","Dere kenarındaki santral projesine köylüler karşı; iş makineleri yolu kapattı.",["Köylü-yatırımcı toplantısı ve ÇED incelemesi",12000,{halk:5,ekonomi:2,devlet:1}],["İş makinelerine kolluk koruması ver",20000,{ekonomi:4,halk:-9,medya:-6,kriz:4}],["Yatırımı durdurt",0,{halk:5,ekonomi:-6,siyaset:-3}]),
+            Q("Q_COP",1,4,"Çevre / Altyapı","Çöp Depolama Alanına Mahalle Tepkisi","Planlanan çöp depolama alanına yakın mahalleler yol kapatma eylemi yaptı.",["Alternatif alan ve filtre şartı getir",40000,{halk:6,kriz:-3,devlet:2}],["Projeyi sürdür, bilgilendir",8000,{halk:-4,devlet:3,kriz:2}],["Eylemcilere sert müdahale et",10000,{asayis:3,halk:-10,medya:-7}]),
+            Q("Q_MINIBUS",0,2,"Ulaşım / Köy","Köy Minibüs Seferleri Kaldırıldı","Yolcu azlığı nedeniyle köy hattı kaldırıldı; yaşlılar ve öğrenciler mağdur.",["Sefer için destek sağla",30000,{halk:6,ekonomi:2}],["Okul servisini yaşlılara da aç",10000,{halk:4,personel:-1}],["Ticari karar de",0,{halk:-6}]),
+            Q("Q_YARDIM",0,4,"Sosyal / SYDV","Sosyal Yardım Listesinde Kayırma İddiası","Başvuru sahipleri, yardım listelerinde tanıdıklara öncelik verildiğini söylüyor.",["Listeleri yeniden denetle, kriteri yayınla",12000,{halk:5,sayistay:-5,devlet:3}],["İddiaları soruşturma dışında tut",0,{sayistay:6,halk:-5}],["Müdürü açığa al",5000,{personel:-4,halk:3,sayistay:-3}]),
+            Q("Q_FAHIS",0,4,"Ticaret / Denetim","Bayram Öncesi Fahiş Fiyat Şikayetleri","Et, sebze ve giysi fiyatları bir haftada çok arttı; vatandaşlar şikayetçi.",["Zabıta ve ticaret denetimi başlat",15000,{halk:6,ekonomi:-2,devlet:2}],["Esnaf odasıyla fiyat uzlaşısı kur",5000,{halk:3,ekonomi:2}],["Serbest piyasa de",0,{halk:-7,ekonomi:2}]),
+            Q("Q_ISGUV",1,4,"İş Güvenliği","Şantiyede İş Güvenliği İhlalleri","Büyük bir şantiyede baret ve iskele ihlalleri tespit edildi.",["Çalışmayı durdur, ceza kes",10000,{halk:3,ekonomi:-3,kriz:-3}],["Süre ver, ek denetim yap",5000,{ekonomi:1,kriz:-1}],["Müteahhide dokunma",0,{kriz:5,sayistay:5,halk:-3}]),
+            Q("Q_MAHALLE",0,2,"Yönetim / Köy","Köy Mahalle Statüsü Tartışması","Bir köy mahalle olmak istiyor; komşu köyler 'hizmet azalır' diyor.",["Halk anketi yap",8000,{halk:4,siyaset:1}],["Bakanlığa görüş yaz",0,{devlet:2,halk:-2}],["Talebi reddet",0,{halk:-5,siyaset:2}]),
+            Q("Q_BOGAZ",4,4,"Ulaşım / Güvenlik","Boğazda Sis ve Gemi Trafiği Alarmı","Yoğun sis yüzünden gemi trafiği riskli; vapur seferleri aksıyor.",["Geçişleri durdur, ek vapur koy",40000,{kriz:-5,halk:3,ekonomi:-2}],["Sahil Güvenlikle koordine ol",15000,{kriz:-3,devlet:3}],["Rutine devam et",0,{kriz:8,halk:-3}]),
+            Q("Q_TURISTKAZA",3,4,"Turizm / Kaza","Turist Otobüsü Kazası","Yabancı turistleri taşıyan otobüs kaza yaptı; konsolosluklar arıyor.",["Hastane ve konsolosluk koordinasyonu kur",35000,{halk:4,medya:4,kriz:-5,devlet:3}],["Açıklamayı sözcüye bırak",5000,{medya:-2,kriz:-1}],["Önemsiz say",0,{medya:-8,devlet:-5,kriz:5}]),
+            Q("Q_HAVALIMANI",3,4,"Ulaşım / Havalimanı","Havalimanında Uçuş İptalleri","Kar nedeniyle yüzlerce uçuş iptal oldu; yolcular terminalde bekliyor.",["Otel, yemek ve servis organize et",50000,{halk:6,medya:3,ekonomi:-2}],["Havayollarını sorumluluğa çağır",8000,{halk:3,devlet:2}],["Yolcular beklesin",0,{halk:-8,medya:-6}]),
+            Q("Q_HEYET",2,4,"Protokol / Uluslararası","Yabancı Heyet Ziyareti","Bir ülkenin büyükelçisi bölgeyi ziyaret edecek; program ve güvenlik planı gerekiyor.",["Tam protokol ve yerel ürün tanıtımı",40000,{devlet:5,medya:4,ekonomi:4}],["Sade program yap",10000,{devlet:2}],["Sorumluluğu başkasına ver",0,{devlet:-4}]),
+            Q("Q_KREDI",0,4,"Ekonomi / Esnaf","Esnaf Kredi Borçlarının Yapılandırılmasını İstiyor","Küçük esnaf ağır kredi borcu altında; banka şubelerine yığıldı.",["Bankalarla yapılandırma toplantısı yap",8000,{halk:5,ekonomi:4}],["Kefalet fonu için kaynak ayır",40000,{halk:7,ekonomi:6}],["Bireysel başvuruya yönlendir",0,{halk:-5,ekonomi:-2}]),
+            Q("Q_ATIK",1,4,"Çevre / Denetim","Kaçak Atık Dökümü","Gece derenin kenarına kimyasal atık döküldüğü ihbar edildi.",["Numune al, sorumluyu bul, ceza kes",25000,{kriz:-4,halk:4,devlet:3}],["Temizlik ekibi gönder",15000,{kriz:-2,halk:2}],["İhbarı kayda al",0,{kriz:6,halk:-4,medya:-3}]),
+            Q("Q_FENOMEN",0,4,"Medya / İtibar","Sosyal Medya Fenomeni İlçeyi Eleştirdi","Ünlü bir hesap ilçenin yollarını alay ederek paylaştı, video yayılıyor.",["Fenomeni davet et, sorunları göster",5000,{medya:5,halk:3}],["Yollara hızlı yatırım yap",40000,{halk:6,medya:3}],["Videoyu yalanla",0,{medya:-7,halk:-3}]),
+            Q("Q_ATOLYE",1,4,"Emek / Denetim","Kayıt Dışı Çalıştırılan Atölyeler","Bir tekstil atölyesinde sigortasız ve çocuk işçi çalıştırıldığı bildirildi.",["Ortak denetim yap, işçileri koru",20000,{halk:5,devlet:3,ekonomi:-2}],["Uyar, süre tanı",3000,{halk:1,sayistay:1}],["Göz yum",0,{halk:-4,medya:-4,sayistay:4}]),
+            Q("Q_SERVIS",1,4,"Emek / Ulaşım","Servis Şoförleri Maaş Eylemi","Maaşını alamayan servis şoförleri eylem yaptı; okullar sabah aksadı.",["Şirketleri uyar, ödemeyi güvenceye al",12000,{halk:5,personel:2}],["Acil geçici servis ayarla",25000,{halk:4,kriz:-2}],["Özel hukuk meselesi de",0,{halk:-7,kriz:3}]),
+            Q("Q_HUZUREVI",1,4,"Sosyal / Denetim","Huzurevi Denetiminde Eksiklikler","Bir özel huzurevinde bakım ve hijyen şikayeti var.",["Denetim, ceza, geçici nakil",20000,{halk:5,devlet:3,medya:2}],["Yazılı uyarı ve takip",3000,{halk:2}],["Şikayeti geçiştir",0,{halk:-6,medya:-5,sayistay:2}]),
+            Q("Q_OKULKAVGA",0,4,"Eğitim / Asayiş","Okul Çevresinde Gençler Arası Kavgalar","Okul çıkışında artan kavgalar velileri korkutuyor.",["Okul polisi ve rehberlik seferberliği",30000,{asayis:5,halk:5,personel:2}],["Veli ve gençlik merkeziyle program yap",12000,{halk:4,asayis:2}],["Okul yönetimine bırak",0,{asayis:-4,halk:-4}]),
+            Q("Q_KOPRU",0,3,"Altyapı / Köprü","Eski Köprüde Çökme Riski","Mühendis raporuna göre köyleri bağlayan köprü ağır araç geçişine uygun değil.",["Köprüyü kapat, geçici yol aç",35000,{kriz:-5,halk:-1,devlet:3}],["Ağır araç yasağı ve takviye yap",15000,{kriz:-2,halk:1}],["Rapor yeniden incelensin",0,{kriz:8,halk:-3}]),
+            Q("Q_TOPLU",1,4,"Ulaşım / Belediye","Toplu Taşıma Zammı Tartışması","Belediye toplu taşıma ücretine zam yaptı; öğrenciler ve emekliler tepkili.",["Belediyeyle indirimli kart için görüş",8000,{halk:5,siyaset:2,rel_belediye:3}],["Belediyenin yetkisi de",0,{halk:-4,siyaset:-1}],["Zammı kamuoyunda eleştir",0,{halk:4,siyaset:-5,rel_belediye:-8}]),
+            Q("Q_YANGINEV",0,4,"Sosyal / Afet","Evi Yanan Aile Barınma İstiyor","Yangında evi yanan altı kişilik aile geçici barınma ve eşya bekliyor.",["Geçici konut ve eşya desteği ver",20000,{halk:6,medya:3}],["Yardım derneklerine yönlendir",0,{halk:1}],["Dilekçe versinler",0,{halk:-6,medya:-3}])
+        );
+
+        // Anlık olaylar: kararlar arasında kısa, hızlı seçimlerle çıkar
+        const I = (t, d, a, ea, ca, b, eb, cb) => ({ t, d, a, ea, ca, b, eb, cb: cb || 0 });
+        const INSTANTS = [
+            I("Muhtar Arıyor","Köy yolu çığ ve çamur yüzünden kapanmış.","Ekip gönder",{halk:3,kriz:-1},8000,"Yarın bakarız",{halk:-2}),
+            I("Kapıda Gazeteci","Yerel bir muhabir kısa bir demeç istiyor.","Kısa açıklama yap",{medya:3},0,"Meşgulüm de",{medya:-3}),
+            I("Bal ve Peynir Hediyesi","Bir vatandaş teşekkür için hediye getirdi.","Nazikçe kabul et",{halk:2,sayistay:2},0,"Teşekkürle iade et",{halk:1,sayistay:-1}),
+            I("Çiftçi Traktörle Geldi","Çiftçi konağın önüne traktörle gelip sorununu anlatmak istiyor.","Dinle, not al",{halk:3},0,"Randevu ver",{halk:-1}),
+            I("Milletvekili Danışmanı Aradı","Bir referans talebi iletiyor.","Mevzuata uygun bakılır de",{siyaset:-2,devlet:2,rel_mv:-3},0,"İlgilenirim de",{siyaset:3,sayistay:3,rel_mv:3}),
+            I("Sürpriz Müfettiş Uğrağı","Bir müfettiş sorulmadan konağı gezmek istiyor.","Her yeri göster",{sayistay:-3,devlet:2},0,"Yoğunum, sonra",{sayistay:3}),
+            I("Cenaze Haberi","Bir köyde sevilen bir vatandaş vefat etti.","Cenazeye katıl",{halk:3,siyaset:1},0,"Müdür gönder",{halk:-1}),
+            I("Yolda Araç Yangını","Konak önünde bir araç yanıyor.","İtfaiyeyi bizzat yönlendir",{halk:2,kriz:-1},0,"Zabıtaya bırak",{kriz:1}),
+            I("Okul Kantini Fiyatları","Veliler kantin fiyatlarından şikayetçi.","Denetim emri ver",{halk:3},3000,"Okula bırak",{halk:-2}),
+            I("Belediye Başkanı Uğradı","Sürpriz bir çay ziyareti.","Birlikte yatırım gez",{halk:2,rel_belediye:4},2000,"Kısa kes",{rel_belediye:-3}),
+            I("Konağa Kedi Girdi","Bir kedi toplantı odasında dolaşıyor, sosyal medya çekiyor.","Sahip çık, bakım yap",{medya:3,halk:2},500,"Dışarı çıkart",{medya:-1}),
+            I("Jandarma Komutanı Çaya Geldi","Bölge hakkında gayriresmî bilgi veriyor.","Dikkatle dinle",{asayis:3,devlet:1,rel_emniyet:2},0,"Resmî kanaldan yürüt",{devlet:1}),
+            I("Esnaf Bayram Tebriği","Heyet tebrik edip ufak talepler sıralıyor.","Talepleri kaydet",{halk:3,ekonomi:1},0,"Sadece tebrik et",{halk:1}),
+            I("Rektör Ziyareti","Üniversite şehir projesi için işbirliği öneriyor.","Ortak proje başlat",{ekonomi:3,medya:2},5000,"Nazikçe ertele",{}),
+            I("Yaylada Fırtına Uyarısı","Meteoroloji yayladaki çobanlar için uyarı gönderdi.","Çobanları uyar, ekip gönder",{halk:3,kriz:-3},6000,"Standart duyuru",{kriz:2}),
+            I("Konak Araç Arızası","Resmî araç yolda kaldı.","Yedek araç kirala",{personel:2},3000,"Yürüyerek git",{medya:1,halk:1}),
+            I("Genç Mühendis Proje Sundu","Su arıtma için küçük bir model.","Pilot uygulamaya al",{ekonomi:3,halk:2},10000,"Belediyeye yönlendir",{rel_belediye:1}),
+            I("Silahlı Düğün Kutlaması İhbarı","Bir düğünde havaya ateş açıldığı bildirildi.","Jandarma gönder",{asayis:3,halk:-1},0,"Uyarı ver",{asayis:1}),
+            I("Sokak Müzisyeni İzni","Bir müzisyen meydanda çalmak istiyor.","İzin ver",{halk:2,medya:1},0,"Reddet",{halk:-1}),
+            I("Dilekçe Kuyruğu Uzadı","Girişte kalabalık, bekleyenler homurdanıyor.","İkinci gişe aç",{halk:3,personel:-1},2000,"Bekleyin de",{halk:-3}),
+            I("Selfie İstiyorlar","Gençler seninle fotoğraf çekmek istiyor.","Gülümseyip çek",{medya:3,halk:1},0,"Kibarca geç",{}),
+            I("Şehit Ailesi Ziyareti","Aileyi ziyaret edecek kimse yok.","Bizzat ziyaret et",{halk:4,devlet:1},1000,"Temsilci gönder",{halk:-1}),
+            I("Dezenformasyon Yayıldı","Sosyal medyada su kesintisi hakkında yanlış bilgi yayıldı.","Hızlı düzeltme yap",{medya:3,halk:2},1500,"Zamanla geçer",{medya:-2,kriz:1}),
+            I("Konakta Elektrik Kesildi","Bilgisayarlar kapandı, vatandaşlar bekliyor.","Jeneratörü çalıştır",{halk:1,personel:1},2000,"Bekle",{halk:-2}),
+            I("Fuar Organizasyon Başvurusu","Bir şirket küçük bir fuar kurmak istiyor.","Onayla",{ekonomi:3,halk:2},3000,"Ertele",{ekonomi:-1}),
+            I("Çocuklar Konağı Gezdi","Bir okul gezisi konağa geldi.","Sohbet et, ikram yap",{halk:3,medya:1},800,"Rehbere bırak",{}),
+            I("Anonim İhbar Mektubu","Bir kurum müdürü hakkında isimsiz mektup geldi.","Ön inceleme başlat",{sayistay:-2,personel:-1},0,"Yok say",{sayistay:2}),
+            I("Yaşlı Vatandaş Yolu Soruyor","Bir amca hastaneye nasıl gideceğini bilmiyor.","Aracınla bırak",{halk:3,medya:2},0,"Yönlendir",{halk:1}),
+            I("Sanayici Telefonda","Bir sanayici yeni vardiya için izin ve yol talep ediyor.","Hızlı bak",{ekonomi:3},2000,"Yazılı başvuru de",{ekonomi:-1}),
+            I("Futbol Kulübü Başkanı Aradı","Maç öncesi ek polis istiyor.","Desteklenir",{asayis:2,halk:1},4000,"Kurulda konuşuruz",{asayis:-1})
+        ];
+        let currentInstant = null;
+        function showInstant() {
+            if (gameState.isGameOver || [...document.querySelectorAll('.fixed.inset-0')].some(e => !e.classList.contains('hidden'))) return;
+            currentInstant = INSTANTS[Math.floor(Math.random() * INSTANTS.length)];
+            const ev = currentInstant;
+            const ov = document.createElement('div');
+            ov.id = 'instant-overlay';
+            ov.className = 'fixed inset-0 z-50 bg-black/70 flex items-end sm:items-center justify-center p-4 pb-24';
+            const cost = c => c ? ` <span class="text-gold-400 font-mono">₺${c.toLocaleString('tr-TR')}</span>` : '';
+            ov.innerHTML = `<div class="glass-panel-gold max-w-md w-full rounded-2xl p-4 space-y-2.5 text-xs">
+                <div class="text-[10px] font-mono font-bold text-gold-400 uppercase tracking-widest"><i class="fa-solid fa-bolt mr-1"></i> Anlık Olay</div>
+                <div class="text-sm font-black text-slate-100 font-serif">${ev.t}</div>
+                <p class="text-slate-300 leading-relaxed">${ev.d}</p>
+                <button onclick="resolveInstant(0)" class="w-full text-left p-2.5 rounded-lg bg-navy-950 hover:bg-slate-800 border border-slate-700 font-bold">${ev.a}${cost(ev.ca)}</button>
+                <button onclick="resolveInstant(1)" class="w-full text-left p-2.5 rounded-lg bg-navy-950 hover:bg-slate-800 border border-slate-700 font-bold">${ev.b}${cost(ev.cb)}</button></div>`;
+            document.body.appendChild(ov);
+            playSound('click');
+        }
+        function resolveInstant(i) {
+            const ev = currentInstant, g = gameState;
+            const c = i === 0 ? ev.ca : ev.cb, e = i === 0 ? ev.ea : ev.eb;
+            if (c > g.butce) { alert('Yetersiz Bütçe!'); return; }
+            g.butce -= c;
+            Object.keys(e).forEach(k => { if (k.startsWith('rel_')) { const r = k.slice(4); if (g.rel[r] !== undefined) g.rel[r] = Math.max(0, Math.min(100, g.rel[r] + e[k])); } else if (g[k] !== undefined) g[k] += e[k]; });
+            addNews(`[ANLIK] ${ev.t}: ${i === 0 ? ev.a : ev.b}`);
+            document.getElementById('instant-overlay').remove();
+            playSound('stamp_approved');
+            updateUI();
+        }
+
+        // Sade arayüz: ana ekranda sadece karar kartı; metrikler, harita ve yönetim alt çekmecede
+        function buildLayout() {
+            const $ = id => document.getElementById(id);
+            const header = document.querySelector('header');
+            header.className = 'px-4 py-3 border-b border-slate-800/80';
+            const emblem = header.querySelector('.relative.group'); if (emblem) emblem.remove();
+            const phone = header.querySelector('[title="Gece Nöbet Telefonu"]'); if (phone) phone.remove();
+            const nf = $('header-net-flow'); if (nf) nf.remove();
+            const main = document.querySelector('main');
+            const right = main.children[1];
+            const decision = right.children[0], hub = right.children[1], ticker = right.children[2];
+            const metrics = $('m-halk-bar').closest('.glass-panel');
+            const map = $('dispatchMapCanvas').closest('.glass-panel');
+            const tabBar = hub.querySelector('.flex.border-b');
+            const tb = (id, icon, label) => `<button onclick="switchHubTab('${id}')" id="htab-${id}" class="hub-tab-btn px-3 py-1.5 rounded-lg font-bold text-slate-400 hover:bg-slate-800/50 shrink-0"><i class="fa-solid ${icon} mr-1"></i> ${label}</button>`;
+            tabBar.insertAdjacentHTML('afterbegin', tb('metrikler', 'fa-chart-line text-gold-400', 'Metrikler') + tb('harita', 'fa-map text-emerald-400', 'Harita'));
+            tabBar.insertAdjacentHTML('beforeend', tb('eko', 'fa-newspaper text-cyan-400', 'Eko Log'));
+            const mkPanel = (id, node) => { const d = document.createElement('div'); d.id = 'hpanel-' + id; d.className = 'hub-panel hidden text-xs'; d.appendChild(node); hub.appendChild(d); };
+            mkPanel('metrikler', metrics); mkPanel('harita', map);
+            $('news-ticker').className = $('news-ticker').className.replace('h-14', 'h-56');
+            mkPanel('eko', ticker);
+            hub.className = 'p-3 space-y-3';
+            main.className = 'max-w-2xl w-full mx-auto p-3 pb-28 flex-1 flex flex-col';
+            main.innerHTML = ''; main.appendChild(decision);
+            const footer = document.querySelector('footer'); if (footer) footer.remove();
+            const dock = document.createElement('div');
+            dock.id = 'bottom-dock'; dock.className = 'fixed bottom-0 inset-x-0 z-40';
+            dock.innerHTML = `<div id="drawer" class="hidden max-h-[65vh] overflow-y-auto bg-navy-950 border-t-2 border-gold-500/50 shadow-2xl"></div>
+                <div class="flex items-center gap-2 bg-navy-950 border-t border-slate-800 px-3 py-2">
+                    <button onclick="toggleDrawer()" class="shrink-0 px-3 py-1.5 rounded-lg bg-gold-600 text-slate-950 font-extrabold text-xs"><i class="fa-solid fa-bars mr-1"></i> Menü</button>
+                    <div onclick="toggleDrawer('eko')" class="min-w-0 flex-1 text-[11px] font-mono text-slate-300 truncate cursor-pointer"><span class="text-gold-400 font-bold">Eko Log:</span> <span id="eko-line">Sistem hazır.</span></div></div>`;
+            document.body.appendChild(dock);
+            $('drawer').appendChild(hub);
+            const sv = soundEnabled; soundEnabled = false; switchHubTab('metrikler'); soundEnabled = sv;
+        }
+        function toggleDrawer(tab) {
+            const d = document.getElementById('drawer');
+            if (tab) { d.classList.remove('hidden'); switchHubTab(tab); }
+            else d.classList.toggle('hidden');
+        }
+
+        function grudgeEvent(t) {
+            return E("G_" + Date.now(), 0, 4, "Yüksek", "Geçmişin Hesabı", "Halk / Geri Dönüş", `Geri Döndüler: ${t}`,
+                `Aylar önce karşılık bulamayan "${t}" konusu yeniden gündemde. Aynı heyet bu kez daha kalabalık geldi ve basını da yanında getirdi.`,
+                [O("Sorunu şahsen ele al, kalıcı çözüm üret", 55000, { halk: 9, medya: 4, devlet: 3 }, `"${t}" meselesine kalıcı çözüm bulundu.`),
+                 O("Açık özür dile, takvim ver", 10000, { halk: 3, medya: 2 }, `"${t}" için takvim açıklandı.`),
+                 O("Yine görmezden gel", 0, { halk: -11, medya: -8, kriz: 6 }, `"${t}" meselesi ikinci kez yanıtsız kaldı.`, "F_BASIN_SKANDAL")]);
+        }
+
+        const MINIS = [
+            { n: 'Köy Ziyareti', c: 8000, e: { halk: 5, siyaset: 2, kriz: -1 }, t: 'Köy ziyareti yapıldı, köylüler memnun.' },
+            { n: 'Okul Ziyareti', c: 5000, e: { halk: 4, medya: 3, personel: 2 }, t: 'Okul ziyaretinde öğrencilerle buluşuldu.' },
+            { n: 'Hasta Ziyareti', c: 4000, e: { halk: 5, medya: 2 }, t: 'Hastane ziyareti yapıldı.' },
+            { n: 'Taziye Ziyareti', c: 2000, e: { halk: 4, siyaset: 1 }, t: 'Taziye ziyaretiyle aileye başsağlığı dilendi.' },
+            { n: 'Esnaf Gezisi', c: 3000, e: { halk: 3, ekonomi: 3 }, t: 'Çarşı esnafı ziyaret edildi.' }
+        ];
+        function doMini(i) {
+            const g = gameState, m = MINIS[i];
+            if (g.miniUsed || g.isGameOver) return;
+            if (g.butce < m.c) { alert('Yetersiz Bütçe!'); return; }
+            g.butce -= m.c; g.miniUsed = true;
+            Object.keys(m.e).forEach(k => g[k] += m.e[k]);
+            addNews(`[ZİYARET] ${m.t}`);
+            if (Math.random() < 0.25) { g.halk += 2; addNews('[ZİYARET] Ziyaret sırasında vatandaşlar yeni şikayetlerini iletti.'); }
+            playSound('click'); updateUI(); renderAgenda();
+        }
+
+        const BADGES = [
+            { id: 'terfi', n: 'İlk Terfi', d: 'İlk kez terfi et', f: g => g.rankLevel >= 1 },
+            { id: 'temiz', n: 'Temiz Eller', d: '2 yıl sonra Sayıştay riski %15 altında', f: g => totalMonths() >= 24 && g.sayistay <= 15 },
+            { id: 'halk', n: 'Halkın Kaymakamı', d: 'Halk memnuniyeti %85+', f: g => g.halk >= 85 },
+            { id: 'kriz', n: 'Kriz Ustası', d: '2 yıl sonra kriz %10 altında', f: g => totalMonths() >= 24 && g.kriz <= 10 },
+            { id: 'basin', n: 'Basın Dostu', d: 'Medya %85+', f: g => g.medya >= 85 },
+            { id: 'zengin', n: 'Dolu Hazine', d: 'Bütçe 5 milyon ₺', f: g => g.butce >= 5000000 },
+            { id: 'barisik', n: 'Herkesle Barışık', d: 'Tüm ilişkiler %70+', f: g => Object.values(g.rel).every(v => v >= 70) },
+            { id: 'karar', n: '100 Karar', d: '100 karar ver', f: g => g.stats.decisions >= 100 },
+            { id: 'ist', n: 'Büyükşehir Valisi', d: 'İstanbul’a ulaş', f: g => g.rankLevel >= 4 }
+        ];
+        BADGES.push({ id: 'bakan', n: 'Bakanlık Gözdesi', d: 'İçişleri ilişkisi %80+', f: g => g.rel.bakanlik >= 80 });
+        function checkBadges() {
+            BADGES.forEach(b => { if (!gameState.badges.includes(b.id) && b.f(gameState)) { gameState.badges.push(b.id); addNews(`[ROZET] "${b.n}" rozetini kazandın!`); playSound('promote'); } });
+        }
+
+        function summaryText() {
+            const g = gameState, r = CAREER_KADEMELER[g.rankLevel];
+            return `Hizmet süresi: ${g.year - 1} yıl ${g.month} ay\nSon rütbe: ${r.rankTitle}\nVerilen karar: ${g.stats.decisions}\nBasın skandalı: ${g.stats.scandals}\nRozet: ${g.badges.length}/${BADGES.length}`;
+        }
+
+        function monthlyExtras() {
+            const g = gameState;
+            g.kriz += DIFFS[g.diff].kriz;
+            if (g.rel.belediye < 20) { g.butce -= 30000; addNews('[SİYASET] Belediye başkanı ortak projelere kaynak ayırmadı (-₺30.000).'); }
+            if (g.rel.belediye > 75) { g.butce += 25000; addNews('[SİYASET] Belediye başkanı ortak projeye katkı yaptı (+₺25.000).'); }
+            if (g.rel.mv < 20) { g.siyaset -= 4; addNews('[SİYASET] Milletvekili Ankara’da aleyhinde konuştu.'); }
+            if (g.rel.mv > 75) g.siyaset += 3;
+            if (g.rel.bakanlik < 20) { g.devlet -= 4; addNews('[BAKANLIK] Bakanlık performansından memnun değil, baskı artıyor.'); }
+            if (g.rel.bakanlik > 75) { g.butce += 30000; addNews('[BAKANLIK] Bakanlık ek ödenek tahsis etti (+₺30.000).'); }
+            if (g.rel.emniyet < 20) { g.asayis -= 4; addNews('[ASAYİŞ] Emniyetle koordinasyon zayıfladı.'); }
+            if (g.medya < 30 && Math.random() < 0.3) { g.stats.scandals++; g.chainedEventsQueue.push('F_BASIN_SKANDAL'); addNews('[SOSYAL MEDYA] #KaymakamaTepki gündemde, baskı artıyor.'); }
+            g.miniUsed = false;
+            checkBadges();
+            if (g.rankLevel >= 4 && totalMonths() >= 84 && !g.ended) { g.ended = true; g.isGameOver = true; localStorage.removeItem(SAVE_KEY); showModal('BAŞARILI KARİYER: EMEKLİLİK', 'Büyükşehir Valisi olarak 7 yılı tamamladın.\n\n' + summaryText()); }
+            renderAgenda();
+        }
+
+        function afterDecision(option) {
+            const g = gameState;
+            g.stats.decisions++;
+            if (option.effects && option.effects.halk <= -5 && currentEvent && !currentEvent.id.startsWith('G_') && g.promises.length < 5)
+                g.promises.push({ t: currentEvent.title, due: totalMonths() + 3 + Math.floor(Math.random() * 4) });
+            g.slot = (g.slot + 1) % 3;
+            if (g.slot === 0) processMonthlyTick();
+            saveGame();
+        }
+
+        function renderAgenda() {
+            const el = document.getElementById('agenda-body');
+            if (!el) return;
+            const g = gameState;
+            const row = (n, v) => `<div><div class="flex justify-between text-[10px] text-slate-400"><span>${n}</span><span>%${Math.round(v)}</span></div><div class="h-1.5 bg-slate-800 rounded"><div class="h-1.5 rounded bg-sky-500" style="width:${v}%"></div></div></div>`;
+            el.innerHTML = `
+                <div class="bg-navy-950/90 p-3 rounded-xl border border-slate-800 space-y-1.5"><div class="font-bold text-slate-200">İlişkiler</div>${row('Belediye Başkanı', g.rel.belediye)}${row('Milletvekili', g.rel.mv)}${row('Emniyet Müdürü', g.rel.emniyet)}${row('İçişleri Bakanlığı', g.rel.bakanlik)}</div>
+                <div class="bg-navy-950/90 p-3 rounded-xl border border-slate-800 space-y-1.5"><div class="font-bold text-slate-200">Ziyaretler ${g.miniUsed ? '(bu ay yapıldı)' : '(ayda 1)'}</div><div class="grid grid-cols-2 gap-1.5">${MINIS.map((m, i) => `<button onclick="doMini(${i})" ${g.miniUsed ? 'disabled' : ''} class="py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold disabled:opacity-40">${m.n} (₺${m.c.toLocaleString('tr-TR')})</button>`).join('')}</div></div>
+                <div class="bg-navy-950/90 p-3 rounded-xl border border-slate-800"><div class="font-bold text-slate-200 mb-1">Rozetler (${g.badges.length}/${BADGES.length})</div><div class="flex flex-wrap gap-1">${BADGES.map(b => `<span class="px-2 py-0.5 rounded text-[10px] ${g.badges.includes(b.id) ? 'bg-gold-600 text-slate-950 font-bold' : 'bg-slate-800 text-slate-500'}" title="${b.d}">${b.n}</span>`).join('')}</div></div>`;
+        }
+
+        function saveGame() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(gameState)); } catch (e) {} }
+        function loadSave() { try { const x = localStorage.getItem(SAVE_KEY); return x ? JSON.parse(x) : null; } catch (e) { return null; } }
+        function syncPolicyButtons() {
+            Object.keys(gameState.policies).forEach(k => {
+                const b = document.getElementById(`pol-${k}-btn`); if (!b) return;
+                const on = gameState.policies[k];
+                b.innerText = on ? 'AKTİF' : 'PASİF';
+                b.className = on ? 'px-2.5 py-1 bg-emerald-600 text-white font-bold rounded border border-emerald-400' : 'px-2.5 py-1 bg-slate-800 text-slate-300 font-bold rounded border border-slate-700';
+            });
+        }
+
+        function showStart() {
+            const saved = loadSave();
+            const ov = document.createElement('div');
+            ov.id = 'start-overlay';
+            ov.className = 'fixed inset-0 z-[60] bg-black/95 flex items-center justify-center p-4';
+            const btn = 'w-full text-left p-3 rounded-xl bg-navy-950 hover:bg-slate-800 border border-slate-700 font-bold text-slate-200 text-sm';
+            ov.innerHTML = `<div class="max-w-sm w-full space-y-2.5">
+                <h2 class="text-xl font-black text-slate-100 font-serif text-center mb-2">Mülki İdare Amiri: Zorluk Seç</h2>
+                ${saved && !saved.isGameOver ? `<button class="${btn} border-gold-500" onclick="startGame('load')">▶ Devam Et (${saved.year}. Yıl, ${MONTHS[saved.month - 1]})</button>` : ''}
+                <button class="${btn}" onclick="startGame('kolay')">Kolay: bol bütçe, düşük baskı</button>
+                <button class="${btn}" onclick="startGame('normal')">Normal: dengeli görev</button>
+                <button class="${btn}" onclick="startGame('zor')">Doğu Görevi: kıt bütçe, sürekli kriz baskısı</button></div>`;
+            document.body.appendChild(ov);
+        }
+        function startGame(mode) {
+            if (mode === 'load') { const sv = loadSave(); if (sv) Object.assign(gameState, sv); }
+            else { gameState.diff = mode; gameState.butce = DIFFS[mode].budget; try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
+            if (gameState.rel.bakanlik === undefined) gameState.rel.bakanlik = 50;
+            document.getElementById('start-overlay').remove();
+            initGame();
+        }
 
         /* ==========================================================================
            4. GAME CORE LOGIC
@@ -661,11 +1566,14 @@
             initDispatchMap();
             renderDepartmentHeads();
             renderMegaProjects();
+            newPetition();
+            renderAgenda();
+            syncPolicyButtons();
         }
 
         function calculateMonthlyNetBudget() {
             const rank = CAREER_KADEMELER[gameState.rankLevel];
-            let income = rank.baseIncome;
+            let income = rank.baseIncome * DIFFS[gameState.diff].inc;
             let expense = 0;
 
             if (gameState.policies.devriye) expense += 30000;
@@ -697,6 +1605,11 @@
                 gameState.year++;
                 addNews(`[MALİ YIL BAŞI] ${gameState.year}. Hizmet Yılına girildi.`);
             }
+
+            rollMapIncident();
+            newPetition();
+            monthlyExtras();
+            if (Math.random() < 0.18 && !gameState.isGameOver) setTimeout(() => triggerNightAlarm(), 900);
 
             checkCareerStatus();
         }
@@ -734,7 +1647,7 @@
             const netFlow = calculateMonthlyNetBudget();
             document.getElementById('header-net-flow').innerText = (netFlow >= 0 ? '+' : '') + '₺' + netFlow.toLocaleString('tr-TR') + ' /ay';
 
-            document.getElementById('time-display').innerText = `${gameState.year}. Yıl - ${gameState.month}. Ay`;
+            document.getElementById('time-display').innerText = `${gameState.year}. Yıl - ${MONTHS[gameState.month - 1]}`;
 
             const totalMonths = (gameState.year - 1) * 12 + gameState.month;
             const remaining = Math.max(0, currentRank.reqMonths - totalMonths);
@@ -743,11 +1656,11 @@
 
         function loadNextEvent() {
             if (gameState.isGameOver) return;
-            const available = eventDatabase.filter(e => e.minRank <= gameState.rankLevel && e.maxRank >= gameState.rankLevel);
-            const selectedEvent = available[Math.floor(Math.random() * available.length)];
+            const selectedEvent = pickNextEvent();
             if (!selectedEvent) return;
+            currentEvent = selectedEvent;
 
-            document.getElementById('event-tag').innerHTML = `<i class="fa-solid fa-file-signature mr-1"></i> ${selectedEvent.tag}`;
+            document.getElementById('event-tag').innerHTML = `<i class="fa-solid fa-file-signature mr-1"></i> ${['Sabah', 'Öğle', 'Akşam'][gameState.slot]} · ${selectedEvent.tag}`;
             document.getElementById('event-urgency').innerText = `Aciliyet: ${selectedEvent.urgency}`;
             document.getElementById('event-source').innerText = `Makam: ${selectedEvent.source}`;
             document.getElementById('event-title').innerText = selectedEvent.title;
@@ -784,7 +1697,8 @@
             gameState.butce -= option.cost;
             if (option.effects) {
                 Object.keys(option.effects).forEach(key => {
-                    if (gameState[key] !== undefined) gameState[key] += option.effects[key];
+                    if (key.startsWith('rel_')) { const r = key.slice(4); gameState.rel[r] = Math.max(0, Math.min(100, gameState.rel[r] + option.effects[key])); }
+                    else if (gameState[key] !== undefined) gameState[key] += option.effects[key];
                 });
             }
 
@@ -794,11 +1708,12 @@
             playSound('stamp_approved');
 
             if (option.press) addNews(option.press);
+            if (option.follow && Math.random() < 0.6) gameState.chainedEventsQueue.push(option.follow);
 
-            processMonthlyTick();
+            afterDecision(option);
             updateUI();
 
-            setTimeout(() => { loadNextEvent(); }, 600);
+            setTimeout(() => { loadNextEvent(); if (Math.random() < 0.45) setTimeout(showInstant, 500); }, 600);
         }
 
         /* ==========================================================================
@@ -885,18 +1800,24 @@
         // NIGHT ALARM
         function triggerNightAlarm() {
             playSound('siren');
+            currentNight = NIGHT_INCIDENTS[Math.floor(Math.random() * NIGHT_INCIDENTS.length)];
+            document.getElementById('night-title').innerText = currentNight.title;
+            document.getElementById('night-desc').innerText = currentNight.desc;
             const options = document.getElementById('night-options');
+            const costTag = c => c.cost ? ` <span class="text-gold-400 font-mono">₺${c.cost.toLocaleString('tr-TR')}</span>` : '';
             options.innerHTML = `
-                <button onclick="resolveNight('afad')" class="w-full text-left p-2.5 rounded-lg bg-navy-950 hover:bg-slate-800 border border-slate-700 font-bold">AFAD ve İtfaiyeyi Bizzat Arayıp Olay Yerine Git (Maliyet: ₺30,000, Halk +8%)</button>
-                <button onclick="resolveNight('sleep')" class="w-full text-left p-2.5 rounded-lg bg-navy-950 hover:bg-slate-800 border border-slate-700 font-bold">Nöbetçi Müdüriyete Talimat Verip Sabah Rapor İstet (Kriz +8%)</button>
+                <button onclick="resolveNight('good')" class="w-full text-left p-2.5 rounded-lg bg-navy-950 hover:bg-slate-800 border border-slate-700 font-bold">${currentNight.good.text}</button>
+                <button onclick="resolveNight('bad')" class="w-full text-left p-2.5 rounded-lg bg-navy-950 hover:bg-slate-800 border border-slate-700 font-bold">${currentNight.bad.text}</button>
             `;
             document.getElementById('night-modal').classList.remove('hidden');
         }
         function resolveNight(choice) {
             document.getElementById('night-modal').classList.add('hidden');
-            if (choice === 'afad') { gameState.butce -= 30000; gameState.halk += 8; gameState.kriz -= 5; }
-            else { gameState.kriz += 8; }
-            addNews("[GECE KRİZİ] Saat 03:14 acil kriz müdahalesi tamamlandı.");
+            const inc = currentNight || NIGHT_INCIDENTS[0];
+            const opt = choice === 'good' ? inc.good : inc.bad;
+            if (opt.cost) gameState.butce -= Math.min(opt.cost, gameState.butce);
+            Object.keys(opt.effects).forEach(k => { if (gameState[k] !== undefined) gameState[k] += opt.effects[k]; });
+            addNews(`[GECE KRİZİ] ${inc.news}`);
             updateUI();
         }
 
@@ -992,24 +1913,30 @@
             updateUI();
         }
 
-        // MUHTAR RECEPTION DAY
-        function resolveMuhtarRequest(approved) {
+        // HALK KABUL GÜNÜ (her kesimden vatandaş)
+        function resolvePetition(approved) {
+            if (!currentPetition || petitionHandled) return;
+            const p = currentPetition;
             if (approved) {
-                if (gameState.butce < 120000) { alert("Yetersiz Bütçe!"); return; }
-                gameState.butce -= 120000;
-                gameState.halk += 10;
-                gameState.siyaset += 8;
-                addNews("[KABUL GÜNÜ] Muhtarlar heyetinin altyapı talebi onaylandı.");
+                if (gameState.butce < p.cost) { alert("Yetersiz Bütçe!"); return; }
+                gameState.butce -= p.cost;
+                Object.keys(p.yes).forEach(k => gameState[k] += p.yes[k]);
+                addNews(`[KABUL GÜNÜ] ${p.who}: ${p.newsYes}`);
+                playSound('stamp_approved');
             } else {
-                gameState.halk -= 5;
-                addNews("[KABUL GÜNÜ] Muhtar talebi bütçe yetersizliğinden ertelendi.");
+                Object.keys(p.no).forEach(k => gameState[k] += p.no[k]);
+                addNews(`[KABUL GÜNÜ] ${p.who}: ${p.newsNo}`);
+                playSound('stamp_rejected');
             }
+            petitionHandled = true;
+            renderPetition();
             updateUI();
         }
 
         // UI TAB SWITCHER
         function switchHubTab(tabName) {
             playSound('click');
+            if (tabName === 'harita') setTimeout(initDispatchMap, 0);
             document.querySelectorAll('.hub-tab-btn').forEach(b => b.className = "hub-tab-btn px-3 py-1.5 rounded-lg font-bold text-slate-400 hover:bg-slate-800/50 shrink-0");
             document.querySelectorAll('.hub-panel').forEach(p => p.classList.add('hidden'));
 
@@ -1061,12 +1988,14 @@
         function triggerGameOver(title, reason) {
             gameState.isGameOver = true;
             playSound('siren');
-            showModal(`GÖREVDEN ALINMA: ${title}`, reason);
+            try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+            showModal(`GÖREVDEN ALINMA: ${title}`, reason + '\n\n' + summaryText());
         }
 
         function addNews(text) {
             const newsTicker = document.getElementById('news-ticker');
             const timeStamp = `[${gameState.year}. Yıl / ${gameState.month}. Ay]`;
+            const ek = document.getElementById('eko-line'); if (ek) ek.innerText = text;
             newsTicker.innerHTML = `<div class="mb-1"><span class="text-gold-400 font-bold">${timeStamp}</span> ${text}</div>` + newsTicker.innerHTML;
         }
 
@@ -1082,7 +2011,7 @@
             if (gameState.isGameOver) location.reload();
         }
 
-        window.onload = function() { initGame(); };
+        window.onload = () => { buildLayout(); showStart(); };
     </script>
 </body>
 </html>
