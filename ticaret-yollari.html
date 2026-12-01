@@ -648,13 +648,13 @@ main{max-width:1440px;margin:0 auto;padding:0 18px}
 @media (max-width:760px){
 .bm-ic{padding:0 18px}main{padding:0 12px}.bm-blok{padding-top:56px}
 .bm-uclu,.bm-ikili{grid-template-columns:1fr}
-.bm-hero{min-height:540px}.bm-cd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.bm-cd b{font-size:26px}
+.bm-hero{min-height:540px}.bm-rota{display:none}.bm-cd{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.bm-cd b{font-size:26px}
 .kart{padding:24px 22px 22px;border-radius:24px}.kart .n{font-size:60px}.kart .ik{margin-bottom:14px}.kart h3{font-size:21px}.kart p{margin-bottom:16px}
 .bm-gorsel{min-height:240px}.bm-davet{padding:48px 22px}.bm-ikili{margin-top:60px}
 #jx-more.card{padding:18px 14px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}.bm-btn,.kart{transition:none}}
-@media (max-width:760px){#jx #jx-modes{flex-wrap:wrap;overflow:visible;justify-content:center;width:100%}#jx-modes .st{padding:8px 14px;font-size:14px}.bm-giris{padding-top:34px}}
+@media (max-width:760px){#jx #jx-modes{flex-wrap:wrap;overflow:visible;justify-content:center;width:100%}#jx-modes .st{padding:8px 14px;font-size:14px}.bm-giris{padding-top:34px}.bm-ic.bm-giris{padding-top:34px;padding-bottom:56px}.bm-cd{margin-top:26px;gap:12px}.bm-cd div{background:rgba(42,11,34,.78);backdrop-filter:none;-webkit-backdrop-filter:none}}
 
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.17/d3.min.js"></script>
@@ -664,8 +664,8 @@ main{max-width:1440px;margin:0 auto;padding:0 18px}
 <div class="bm-hero">
 <svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <rect width="1200" height="560" fill="#2a0b22"/><path d="M0 400 220 250 340 330 560 170 780 340 940 240 1200 380V560H0Z" fill="#4a1230"/><path d="M380 560 790 120 880 210 930 180 1200 440V560Z" fill="#35102a"/><path d="M790 120 722 193 766 183 790 215 818 180 858 188Z" fill="#ffd9c7"/><path d="M0 470 260 370 470 450 700 400 940 490 1200 430V560H0Z" fill="#1a0b1f"/><rect width="1200" height="560" fill="#000" opacity=".12"/>
-<g fill="none" stroke="#ffb59a" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round" opacity=".75"><path d="M40 505C230 425 330 520 520 470S820 430 960 505s180-5 215-40"/><path d="M600 150Q820 -10 1090 130"/></g>
-<g fill="#ffd9c7"><circle cx="40" cy="505" r="5"/><circle cx="520" cy="470" r="5"/><circle cx="960" cy="505" r="5"/><circle cx="600" cy="150" r="4"/><circle cx="1090" cy="130" r="4"/></g>
+<g class="bm-rota" fill="none" stroke="#ffb59a" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round" opacity=".75"><path d="M40 505C230 425 330 520 520 470S820 430 960 505s180-5 215-40"/><path d="M600 150Q820 -10 1090 130"/></g>
+<g class="bm-rota" fill="#ffd9c7"><circle cx="40" cy="505" r="5"/><circle cx="520" cy="470" r="5"/><circle cx="960" cy="505" r="5"/><circle cx="600" cy="150" r="4"/><circle cx="1090" cy="130" r="4"/></g>
 </svg>
 <i class="bm-glow a"></i><i class="bm-glow b"></i>
 <div class="bm-ic">
