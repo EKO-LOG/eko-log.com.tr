@@ -63,7 +63,7 @@
 
         <!-- HEADER / NAVIGATION -->
         <header class="bg-navy-900/90 backdrop-blur border-b border-slate-800/80 sticky top-0 z-30 px-4 py-3">
-            <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
                 <div class="flex items-center gap-3">
                     <button id="btn-back-to-list" onclick="app.goToView(1)" class="hidden w-9 h-9 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 hover:text-white hover:bg-slate-700 flex items-center justify-center transition-all" title="İhale Listesine Dön">
                         <i class="fa-solid fa-arrow-left"></i>
@@ -81,7 +81,7 @@
                 </div>
 
                 <!-- HUD / STATS -->
-                <div class="hidden lg:flex items-center gap-6 bg-slate-900/80 border border-slate-800 rounded-xl px-4 py-1.5">
+                <div class="flex items-center gap-3 sm:gap-6 w-full lg:w-auto justify-between overflow-x-auto bg-slate-900/80 border border-slate-800 rounded-xl px-4 py-1.5">
                     <div class="text-center">
                         <div class="text-[10px] text-slate-400">Şirket Kasası</div>
                         <div id="stat-budget" class="text-sm font-bold text-emerald-400 font-mono">₺245.000.000</div>
@@ -107,7 +107,7 @@
 
         <!-- VIEW 1: İHALE SEÇİM EKRANI -->
         <main id="view-1" class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 flex flex-col gap-6">
-            <div class="glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col md:flex-row items-md-center justify-between gap-4">
+            <div class="glass-panel p-6 rounded-2xl border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <h2 class="text-xl font-bold text-white font-heading">Aktif Kamu İhaleleri Havuzu</h2>
                     <p class="text-xs text-slate-400 mt-1">Simüle etmek istediğiniz kamu ihalesini seçerek süreci başlatın.</p>
@@ -269,19 +269,19 @@
 
                     <!-- 4-STEP INDICATOR -->
                     <div class="grid grid-cols-1 md:grid-cols-4 gap-3 mb-6" id="sim-steps-bar">
-                        <div onclick="app.setSimStep(1)" id="step-btn-1" class="step-active cursor-pointer p-3 rounded-xl border border-slate-700 transition-all text-center">
+                        <div onclick="app.tabStep(1)" id="step-btn-1" class="step-active cursor-pointer p-3 rounded-xl border border-slate-700 transition-all text-center">
                             <div class="text-[10px] text-slate-400 font-semibold uppercase">1. Adım</div>
                             <div class="text-xs font-bold text-white mt-0.5">Şartname İnceleme</div>
                         </div>
-                        <div onclick="app.setSimStep(2)" id="step-btn-2" class="cursor-pointer p-3 rounded-xl border border-slate-800 hover:border-slate-700 transition-all text-center">
+                        <div onclick="app.tabStep(2)" id="step-btn-2" class="cursor-pointer p-3 rounded-xl border border-slate-800 hover:border-slate-700 transition-all text-center">
                             <div class="text-[10px] text-slate-400 font-semibold uppercase">2. Adım</div>
                             <div class="text-xs font-bold text-white mt-0.5">Teklif & Zarf İnceleme</div>
                         </div>
-                        <div onclick="app.setSimStep(3)" id="step-btn-3" class="cursor-pointer p-3 rounded-xl border border-slate-800 hover:border-slate-700 transition-all text-center">
+                        <div onclick="app.tabStep(3)" id="step-btn-3" class="cursor-pointer p-3 rounded-xl border border-slate-800 hover:border-slate-700 transition-all text-center">
                             <div class="text-[10px] text-slate-400 font-semibold uppercase">3. Adım</div>
                             <div class="text-xs font-bold text-white mt-0.5">Zarf Açma & Eleme</div>
                         </div>
-                        <div onclick="app.setSimStep(4)" id="step-btn-4" class="cursor-pointer p-3 rounded-xl border border-slate-800 hover:border-slate-700 transition-all text-center">
+                        <div onclick="app.tabStep(4)" id="step-btn-4" class="cursor-pointer p-3 rounded-xl border border-slate-800 hover:border-slate-700 transition-all text-center">
                             <div class="text-[10px] text-slate-400 font-semibold uppercase">4. Adım</div>
                             <div class="text-xs font-bold text-white mt-0.5">Karar & KİK İtirazı</div>
                         </div>
@@ -1150,5 +1150,269 @@
             app.init();
         };
     </script>
+<script>
+/* === v2 EKLENTİLERİ: dinamik sonuç, roller, karne, kalıcılık, olaylar === */
+(function(){
+const A=app, fmt=n=>'₺'+Math.round(n).toLocaleString('tr-TR'), clamp=v=>Math.max(0,Math.min(100,v));
+const RESTR=['2026/84920','2026/10293','2026/44109'];
+const LAW={1:'Belirli marka/patent/aşırı kapasite öngören şartlar 4734 md.5 (rekabet ilkesi) ile bağdaşmaz. Yol: idareye şikayet, ardından KİK\'e itirazen şikayet (md.54-55).',2:'Belge/teminat eksiği olan teklif değerlendirme dışı kalır. Teklif yaklaşık maliyeti aşamaz; sınır değerin altındaki tekliften yazılı açıklama istenir (md.38).',3:'Aşırı düşük teklif açıklaması yetersizse teklif reddedilir (md.38); geçerli teklifler arasından en avantajlısı seçilir (md.37).',4:'Karar bildirilir, itirazen şikayet süresi işler (md.54-55). Madde numaralarını güncel mevzuattan doğrulayın.'};
+const GLOS={'Yaklaşık maliyet':'İdarenin ihale öncesi hesapladığı tahmini bedel.','Sınır değer':'Altındaki tekliflerden açıklama istenen eşik (burada sadeleştirilmiş formül).','Zeyilname':'İhale dokümanında yapılan resmi düzeltme.','Geçici teminat':'Teklifin ciddiyetini güvenceye alan mektup.','İtirazen şikayet':'İdare kararına karşı KİK\'e başvuru.'};
+const EVENTS=[{q:'Döviz kuru %6 yükseldi. Ne yaparsınız?',o:[{l:'Maliyeti üstlen',cost:.03,m:'Kur farkını karşıladınız.'},{l:'Taşerondan fiyat farkı iste',cost:.01,rep:-2,m:'Taşeron tepki gösterdi, itibar düştü.'}]},{q:'Bir rakip, teklifinize itiraz dilekçesi verdi.',o:[{l:'Belgeleri şeffafça paylaş',eth:2,m:'Şeffaflık puanı arttı.'},{l:'Yanıt verme',eth:-5,rep:-3,m:'Sessizlik olumsuz değerlendirildi.'}]},{q:'Teminat mektubunun süresi dolmak üzere.',o:[{l:'Süreyi uzattır (ücretli)',cost:.005,m:'Mektup yenilendi.'},{l:'Riske gir',eth:-3,rep:-4,m:'Gecikme uyarısı aldınız.'}]}];
+const lim=t=>{const v=t.competitors.filter(c=>c.status==='Geçerli'&&!/Siz/.test(c.name));const avg=v.length?v.reduce((a,c)=>a+c.bid,0)/v.length:t.estimatedCost;return Math.round(.85*(t.estimatedCost+avg)/2);};
+const law=n=>`<div class="mt-4 p-3 rounded-xl bg-slate-950 border border-slate-800 text-[11px] text-slate-400"><b class="text-amber-400">Mevzuat Notu:</b> ${LAW[n]}</div>`;
+const ROLES={'yüklenici':'Yüklenici','ihale_komisyonu':'Komisyon','kik_müfettişi':'Müfettiş'};
+
+Object.assign(A,{
+ history:[],
+ init(){this.orig=this.tenders.map(t=>t.userBid);try{const s=JSON.parse(localStorage.getItem('ihaleSim'));if(s&&s.stats){this.stats=s.stats;this.history=s.history||[];}}catch(e){}this.renderStats();this.renderTenderList();},
+ save(){try{localStorage.setItem('ihaleSim',JSON.stringify({stats:this.stats,history:this.history}));}catch(e){}},
+ resetAll(){try{localStorage.removeItem('ihaleSim');}catch(e){}location.reload();},
+ renderStats(){const s=this.stats,w=s.total?Math.round(s.wins/s.total*100):0;document.getElementById('stat-budget').textContent=fmt(s.budget);document.getElementById('stat-winrate').textContent='%'+w;document.getElementById('stat-reputation').textContent=s.reputation+'/100';document.getElementById('stat-ethics').textContent=s.ethics+'/100';},
+ startSimulation(){const t=this.selectedTender,i=this.tenders.indexOf(t);t.userBid=this.orig[i];t.subcontractorCost=t.estimatedCost*.65;this.maxStep=1;this.sim={log:[],dE:0,dR:0,dB:0,sub:'normal',elim:new Set(),restr:RESTR.includes(t.id),res:null,evt:EVENTS[Math.floor(Math.random()*EVENTS.length)],evtDone:false,done:{},final:false,applied:false};this.goToView(3);},
+ rec(ok,text,law,e,r){const s=this.sim;s.log.push({ok,text,law});s.dE+=e||0;s.dR+=r||0;},
+ once(n){const d=this.sim.done;if(d[n])return false;d[n]=1;return true;},
+ tabStep(n){if(n>this.maxStep)return this.showModal('Adım Kilitli','Önce mevcut adımı tamamlayın.');this.setSimStep(n);},
+ actionStep1(type){const s=this.sim,r=s.restr,act=['complain','revise','duzelt','iptal'].includes(type),ok=act===r;
+  if(this.once(1)){this.rec(ok,act?(r?'Kısıtlayıcı şartı doğru tespit edip müdahale ettiniz.':'Rekabeti kısıtlamayan şarta gereksiz müdahale ettiniz.'):(r?'Kısıtlayıcı şartı gözden kaçırdınız; iptal/itiraz riski doğdu.':'Teknik gereği olan şartı doğru şekilde kabul ettiniz.'),LAW[1],ok?3:-4,ok?2:-3);if(r&&act)s.fixed=true;if(r&&!act)s.cancelRisk=true;}
+  this.showModal(ok?'Doğru Karar':'Hatalı Karar',ok?'Kararınız mevzuata uygun.':'Bu karar sonuçlarını 4. adımdaki karnede göreceksiniz.');this.setSimStep(2);},
+ commitEnvelopes(){const t=this.selectedTender,s=this.sim;s.elim=new Set([...document.querySelectorAll('.env-chk:checked')].map(e=>+e.value));if(this.once(2)){let w=0;t.competitors.forEach((c,i)=>{const truth=c.status==='Elendi'&&!/Reddedildi/.test(c.note);if(truth!==s.elim.has(i))w++;});s.envWrong=w;this.rec(!w,w?w+' zarf kararı hatalı (usulsüz teklif geçti veya geçerli teklif elendi).':'Tüm zarf kontrolleri doğru.',LAW[2],w?-4*w:3,w?-2*w:2);}s.res=null;this.setSimStep(3);},
+ updateCalculations(){const t=this.selectedTender,i=document.getElementById('input-bid-price');if(!i||!t)return;const b=parseFloat(i.value)||0;t.userBid=b;const p=b-t.subcontractorCost,L=lim(t);const pe=document.getElementById('calc-profit');pe.textContent=fmt(p);pe.className='font-bold font-mono mt-1 '+(p<0?'text-red-400':'text-emerald-400');document.getElementById('calc-discount').textContent='%'+(((t.estimatedCost-b)/t.estimatedCost)*100).toFixed(1);const te=document.getElementById('calc-threshold');te.textContent=fmt(L);te.className='font-bold font-mono mt-1 '+(b<L?'text-red-400':'text-slate-300');},
+ submitBid(){const t=this.selectedTender,s=this.sim;if(!(t.userBid>0)||t.userBid>t.estimatedCost)return this.showModal('Geçersiz Teklif','Teklif sıfırdan büyük olmalı ve yaklaşık maliyeti aşmamalıdır.');
+  if(this.once(2)){if(s.sub==='cheap')this.rec(false,'Ucuz tedarikçi seçtiniz: gecikme ve denetim riski yüksek.','Aşırı düşük açıklamada maliyetin gerçekçiliği aranır (md.38).',-3,-2);else this.rec(true,'Gerçekçi bir maliyet planı kurdunuz.',LAW[2],1,1);if(t.userBid<t.subcontractorCost)this.rec(false,'Maliyetin altında teklif verdiniz.',LAW[2],-1,0);}
+  s.res=null;this.showModal('E-Teklif Gönderildi',fmt(t.userBid)+' tutarındaki teklifiniz EKAP\'a iletildi.');this.setSimStep(3);},
+ evaluate(){const t=this.selectedTender,s=this.sim,role=this.selectedRole,L=lim(t);
+  const rows=t.competitors.filter(c=>!(role==='yüklenici'&&/Siz/.test(c.name))).map((c,i)=>{const doc=c.status==='Elendi'&&!/Reddedildi/.test(c.note);const out=role==='ihale_komisyonu'?s.elim.has(i):doc;return{name:c.name,note:c.note,bid:doc?c.bid:Math.round(c.bid*(.97+Math.random()*.06)),st:out?'Elendi':'Geçerli',docFault:doc&&!out,fail:/Reddedildi/.test(c.note)};});
+  if(role==='yüklenici')rows.push({name:'Firmamız (Siz)',note:'Teklifiniz',bid:t.userBid,st:'Geçerli',you:true});
+  const ch={high:.95,normal:.8,cheap:.45}[s.sub];
+  rows.forEach(r=>{if(r.st==='Geçerli'&&r.bid<L){const pass=r.you?(Math.random()<ch&&r.bid>=t.subcontractorCost):(!r.fail&&Math.random()<.5);if(!pass){r.st='Elendi';r.note='Aşırı düşük açıklaması reddedildi';}else r.note+=' · açıklama kabul';}});
+  const val=rows.filter(r=>r.st==='Geçerli').sort((a,b)=>a.bid-b.bid),w=val[0]||null;
+  s.res={rows,L,w,cancel:!w||(!!s.cancelRisk&&Math.random()<.65)};},
+ resolveEvent(i){const s=this.sim,o=s.evt.o[i];s.evtDone=true;s.evtCost=(o.cost||0)*this.selectedTender.userBid;this.rec(!(o.eth<0),o.m,LAW[3],o.eth,o.rep);this.renderStepContent();},
+ toStep4(){if(this.selectedRole==='yüklenici'&&!this.sim.evtDone)return this.showModal('Olay Bekliyor','Önce sürpriz olayı yanıtlayın.');this.setSimStep(4);},
+ step3(){const s=this.sim,t=this.selectedTender;if(!s.res)this.evaluate();const R=s.res,mx=Math.max(...R.rows.map(r=>r.bid),t.estimatedCost);
+  const ev=(this.selectedRole==='yüklenici'&&!s.evtDone)?`<div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/40 space-y-2"><div class="text-xs font-bold text-amber-400"><i class="fa-solid fa-bolt mr-1.5"></i>Sürpriz Olay</div><p class="text-xs text-slate-200">${s.evt.q}</p><div class="flex flex-wrap gap-2">${s.evt.o.map((o,i)=>`<button onclick="app.resolveEvent(${i})" class="text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-2 rounded-xl">${o.l}</button>`).join('')}</div></div>`:'';
+  return `<div class="space-y-4"><div class="flex flex-wrap items-center justify-between gap-2"><h4 class="text-sm font-bold text-amber-400 uppercase tracking-wider"><i class="fa-solid fa-box-open mr-2"></i>3. Adım: Zarf Açılışı ve Eleme</h4><span class="text-xs text-amber-400 font-mono">Sınır Değer: ${fmt(R.L)}</span></div>${ev}<div class="space-y-2">${R.rows.map(r=>`<div class="p-3 rounded-xl bg-slate-950 border ${r.you?'border-amber-500/50':'border-slate-800'} text-xs space-y-1.5"><div class="flex items-center justify-between gap-2"><span class="font-bold text-white">${r.name}</span><span class="font-mono font-bold text-amber-400">${fmt(r.bid)}</span></div><div class="h-1.5 rounded bg-slate-800"><div class="h-1.5 rounded ${r.st==='Geçerli'?'bg-emerald-500':'bg-red-500'}" style="width:${Math.round(r.bid/mx*100)}%"></div></div><div class="flex items-center justify-between gap-2 text-[10px]"><span class="text-slate-400">${r.note}</span><span class="font-bold ${r.st==='Geçerli'?'text-emerald-400':'text-red-400'}">${r.st}</span></div></div>`).join('')}</div>${law(3)}<button onclick="app.toStep4()" class="w-full text-xs font-bold bg-amber-500 hover:bg-amber-600 text-black py-3 rounded-xl"><i class="fa-solid fa-award mr-1.5"></i>Karar Aşamasına İlerle</button></div>`;},
+ step4(){const s=this.sim,t=this.selectedTender,R=s.res||(this.evaluate(),s.res),role=this.selectedRole,w=R.w,you=role==='yüklenici';
+  if(!s.final){s.final=true;if(R.cancel&&s.cancelRisk)this.rec(false,'İhale, kısıtlayıcı şart nedeniyle iptal edildi (kamu zararı).',LAW[1],-3,-2);
+   if(role==='ihale_komisyonu'&&w&&w.docFault)this.rec(false,'Usulsüz belgeli teklif kazanan ilan edildi: hukuka aykırı karar.',LAW[2],-10,-6);
+   s.won=you?(!!w&&w.you&&!R.cancel):(!R.cancel&&s.log.every(l=>l.ok));
+   s.dB=you&&s.won?t.userBid-t.subcontractorCost-(s.evtCost||0):0;
+   const ok=s.log.filter(l=>l.ok).length;s.score=s.log.length?Math.round(ok/s.log.length*100):0;
+   s.risk=clamp(10+(s.sub==='cheap'&&you?20:0)+(s.restr&&!s.fixed?25:0)+15*(s.envWrong||0));
+   s.badges=[];if(s.restr&&s.log[0]&&s.log[0].ok)s.badges.push('🔍 Keskin Göz');if(s.score===100)s.badges.push('⚖️ Mevzuat Hâkimi');if(you&&s.won&&s.dB/t.userBid>=.15)s.badges.push('💰 Kârlı Teklif');}
+  const head=R.cancel?['İhale İptal Edildi','amber']:(s.won?['Başarıyla Sonuçlandı','emerald']:['Hedefe Ulaşılamadı','red']);
+  const cell=(a,b,c)=>`<div><span class="text-[10px] text-slate-400 block">${a}</span><span class="font-bold ${c} mt-0.5 block">${b}</span></div>`;
+  return `<div class="space-y-4"><h4 class="text-sm font-bold text-amber-400 uppercase tracking-wider"><i class="fa-solid fa-trophy mr-2"></i>4. Adım: Karar ve Karne</h4><div class="p-4 rounded-xl bg-${head[1]}-950/40 border border-${head[1]}-500/30 text-xs text-slate-300"><b class="text-${head[1]}-400 uppercase">${head[0]}</b><p class="mt-1">${R.cancel?'İhale iptal edildi; kamu kaynağı zamanında kullanılamadı.':'Kazanan: <b>'+w.name+'</b> ('+fmt(w.bid)+')'}</p></div><div class="bg-slate-950 p-4 rounded-xl border border-slate-800 grid grid-cols-2 md:grid-cols-4 gap-3 text-center text-xs">${cell('Sonucunuz',you?fmt(s.dB):(s.won?'Doğru karar':'Hatalı karar'),s.dB>0||s.won?'text-emerald-400':'text-red-400')}${cell('Karne Puanı','%'+s.score,'text-amber-400')}${cell('KİK İtiraz Riski','%'+s.risk,s.risk>35?'text-red-400':'text-sky-400')}${cell('Etik / İtibar',(s.dE>=0?'+':'')+s.dE+' / '+(s.dR>=0?'+':'')+s.dR,'text-indigo-400')}</div><div class="space-y-2">${s.log.map(l=>`<div class="p-3 rounded-xl bg-slate-950 border ${l.ok?'border-emerald-500/30':'border-red-500/30'} text-xs"><i class="fa-solid ${l.ok?'fa-circle-check text-emerald-400':'fa-circle-xmark text-red-400'} mr-1.5"></i>${l.text}<div class="text-[10px] text-slate-500 mt-1">${l.law}</div></div>`).join('')}</div>${s.badges.length?`<div class="text-xs text-amber-300 font-semibold">Rozetler: ${s.badges.join(' · ')}</div>`:''}<div class="flex gap-3 pt-2"><button onclick="app.completeSimulation()" class="flex-1 text-xs font-bold bg-amber-500 hover:bg-amber-600 text-black py-3 rounded-xl"><i class="fa-solid fa-check-double mr-1.5"></i>Kaydet ve Bitir</button><button onclick="app.goToView(1)" class="flex-1 text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 py-3 rounded-xl border border-slate-700">Kaydetmeden Çık</button></div></div>`;},
+ envHTML(){const t=this.selectedTender;return `<div class="space-y-4"><h4 class="text-sm font-bold text-emerald-400 uppercase tracking-wider"><i class="fa-solid fa-envelope-open-text mr-2"></i>2. Adım: Zarf ve Belge Kontrolü</h4><p class="text-xs text-slate-300">Belge/teminat eksiği olan zarfları işaretleyin (aşırı düşük teklifler 3. adımda ayrıca değerlendirilir).</p><div class="space-y-2">${t.competitors.map((c,i)=>`<label class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs cursor-pointer"><span class="flex items-center gap-2"><input type="checkbox" class="env-chk accent-amber-500" value="${i}"><b class="text-white">${c.name}</b></span><span class="font-mono text-amber-400">${fmt(c.bid)}</span><span class="text-[10px] text-slate-400">Evrak notu: ${c.note}</span></label>`).join('')}</div><button onclick="app.commitEnvelopes()" class="w-full text-xs font-bold bg-amber-500 hover:bg-amber-600 text-black py-3 rounded-xl"><i class="fa-solid fa-gavel mr-1.5"></i>Kararı Onayla ve Zarfları Aç</button></div>`;},
+ completeSimulation(){const s=this.sim,t=this.selectedTender,st=this.stats;if(!s.applied){s.applied=true;st.budget+=Math.round(s.dB);st.total++;if(s.won)st.wins++;st.ethics=clamp(st.ethics+s.dE);st.reputation=clamp(st.reputation+s.dR);this.history.unshift({title:t.title,role:ROLES[this.selectedRole],won:s.won,score:s.score,profit:Math.round(s.dB),date:new Date().toLocaleDateString('tr-TR')});this.history=this.history.slice(0,20);this.save();this.renderStats();}this.showModal('Kayıt Edildi','Sonuç bilançonuza ve geçmişe işlendi.');this.goToView(1);}
+});
+
+const wrap=(n,f)=>{const o=A[n];A[n]=function(...a){return f.call(this,o,...a);};};
+wrap('setSimStep',function(o,n){this.maxStep=Math.max(this.maxStep||1,n);o.call(this,n);});
+wrap('updateSubcontractor',function(o,x){this.sim.sub=x;o.call(this,x);});
+wrap('renderStepContent',function(o){const c=document.getElementById('sim-step-content'),n=this.simStep,role=this.selectedRole;
+ if(n===3){c.innerHTML=this.step3();return;}if(n===4){c.innerHTML=this.step4();return;}
+ if(n===2&&role==='ihale_komisyonu'){c.innerHTML=this.envHTML()+law(2);return;}
+ o.call(this);
+ if(n===1&&role==='kik_müfettişi'){c.querySelector('button').outerHTML=`<div class="flex flex-wrap gap-2"><button onclick="app.actionStep1('iptal')" class="text-xs font-bold bg-red-600 hover:bg-red-500 text-white px-4 py-2.5 rounded-xl">İhaleyi İptal Et</button><button onclick="app.actionStep1('duzelt')" class="text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2.5 rounded-xl">Düzeltme Kararı</button><button onclick="app.actionStep1('ret')" class="text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 px-4 py-2.5 rounded-xl">Şikayeti Reddet</button></div>`;}
+ c.insertAdjacentHTML('beforeend',law(n));});
+wrap('renderView3',function(o){o.call(this);if(!document.getElementById('gloss'))document.getElementById('panel-risk-matrix').parentElement.insertAdjacentHTML('afterend',`<details id="gloss" class="glass-panel rounded-2xl p-4 border border-slate-800 text-xs text-slate-300"><summary class="cursor-pointer font-bold text-white">Mini Sözlük</summary><dl class="mt-3 space-y-2">${Object.entries(GLOS).map(([k,v])=>`<div><dt class="font-semibold text-amber-400">${k}</dt><dd class="text-slate-400">${v}</dd></div>`).join('')}</dl></details>`);});
+wrap('renderTenderList',function(o){o.call(this);const g=document.getElementById('tenders-grid');let h=document.getElementById('hist');if(!h){h=document.createElement('div');h.id='hist';g.after(h);}
+ h.innerHTML=`<div class="glass-panel rounded-2xl p-5 border border-slate-800"><div class="flex items-center justify-between mb-3"><h3 class="text-sm font-bold text-white font-heading">Geçmiş İhaleler</h3><button onclick="if(confirm('Tüm ilerleme sıfırlansın mı?'))app.resetAll()" class="text-[11px] text-slate-400 hover:text-red-400">Verileri Sıfırla</button></div>${this.history.length?this.history.map(x=>`<div class="flex items-center justify-between gap-2 py-2 border-t border-slate-800 text-xs"><span class="text-slate-300 line-clamp-1">${x.title}</span><span class="text-slate-500 whitespace-nowrap">${x.role} · %${x.score} · <b class="${x.won?'text-emerald-400':'text-red-400'}">${x.won?'Başarılı':'Başarısız'}</b> · ${x.date}</span></div>`).join(''):'<p class="text-xs text-slate-500">Henüz tamamlanan ihale yok.</p>'}</div>`;});
+})();
+</script>
+
+<script>
+/* === v3 EKLENTİLERİ: zorluk, süre, usuller, EAT, teminat/iflas, itiraz, quiz, PDF, ses, erişilebilirlik, sınıf kodu === */
+(function(){
+const A=app,R0=Math.random,fmt=n=>'₺'+Math.round(n).toLocaleString('tr-TR'),clamp=v=>Math.max(0,Math.min(100,v));
+const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+const hash=s=>[...s].reduce((h,c)=>Math.imul(h^c.charCodeAt(0),16777619),2166136261)>>>0;
+const wrap=(n,f)=>{const o=A[n];A[n]=function(...a){return f.call(this,o,...a);};};
+const QZ=[{q:'Aşırı düşük teklif için idare ne ister?',o:['Yazılı açıklama','Ek teminat','İhale iptali']},{q:'Rekabeti kısıtlayan şart için ilk başvuru yolu nedir?',o:['İdareye şikayet','Doğrudan mahkeme','KİK kararı']},{q:'Geçici teminat neyi güvenceye alır?',o:['Teklifin ciddiyetini','İşin kalitesini','Personel maaşını']}];
+Object.assign(A,{diff:'baslangic',seed:'',mute:false,
+ tone(f,d){if(this.mute)return;try{const c=this.ac||(this.ac=new(window.AudioContext||window.webkitAudioContext)()),o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d);}catch(e){}},
+ tick(){const e=document.getElementById('tm-val');if(this.currentView!==3||this.simStep>=3){clearInterval(this.tm);if(e)e.textContent='—';return;}if(this.left<=0){this.expire();return;}if(e)e.textContent=String(Math.floor(this.left/60)).padStart(2,'0')+':'+String(this.left%60).padStart(2,'0');this.left--;},
+ expire(){const s=this.sim;clearInterval(this.tm);if(s.expired||this.simStep>=3)return;s.expired=true;const L=['Şartname kararı verilmedi.','Zarflar incelenmeden açıldı.'];
+  if(this.selectedRole==='yüklenici'){s.timeout=true;this.rec(false,'Süre doldu: teklif zamanında sunulamadı.','Süresinden sonra gelen teklifler değerlendirmeye alınmaz.',-3,-3);}
+  else{[1,2].forEach(n=>{if(!s.done[n]){s.done[n]=1;this.rec(false,'Süre doldu: '+L[n-1],'İhale takvimine uyulması zorunludur.',-2,-1);}});}
+  this.showModal('Süre Doldu','Son teklif saati geçti; zarf açılışına geçiliyor.');this.setSimStep(3);},
+ negotiate(v){const s=this.sim;s.neg=v;s.negDone=true;s.res=null;this.renderStepContent();},
+ appeal(i){const s=this.sim;if(s.appealed)return;s.appealed=true;const ok=i===1&&s.restr&&!s.fixed;this.rec(ok,ok?'İtirazen şikayet kabul edildi: kısıtlayıcı şart gerekçesi haklı bulundu.':'İtirazen şikayet reddedildi: gerekçe hukuken yetersiz.','İtirazen şikayet gerekçeli ve süresinde yapılmalıdır (md.54-55).',ok?3:-3,ok?2:-2);s.score=Math.round(s.log.filter(l=>l.ok).length/s.log.length*100);this.renderStepContent();},
+ quiz(i,j){const z=this.qz=this.qz||{c:0};if(i===0&&j===undefined)z.c=0;const box=document.getElementById('qz');if(!box)return;
+  if(j!==undefined&&QZ[i-1].o[j]===QZ[i-1].o[0])z.c++;
+  if(i>=QZ.length){const s=this.sim;if(z.c===QZ.length&&!s.badges.includes('📘 Bilgi Ustası'))s.badges.push('📘 Bilgi Ustası');box.innerHTML=`<p class="text-xs font-bold text-amber-400">Quiz: ${z.c}/${QZ.length} doğru${z.c===QZ.length?' · 📘 Bilgi Ustası rozeti!':''}</p>`;return;}
+  const q=QZ[i],opts=q.o.map((t,k)=>[t,k]);opts.sort(()=>R0()-.5);
+  box.innerHTML=`<p class="text-xs text-slate-200 mb-2">${i+1}/${QZ.length} · ${q.q}</p><div class="flex flex-wrap gap-2">${opts.map(([t,k])=>`<button onclick="app.quiz(${i+1},${k})" class="text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-2 rounded-xl">${t}</button>`).join('')}</div>`;}
+});
+wrap('init',function(o){this.origC=this.tenders.map(t=>t.competitors.map(c=>({...c})));this.tenders.forEach(t=>{if(t.type==='Hizmet Alımı')t.eat=true;if(t.id==='2026/33912')t.method='Pazarlık Usulü';if(t.id==='2026/66712')t.method='Belli İstekliler Arasında İhale';});
+ o.call(this);
+ document.getElementById('tenders-grid').insertAdjacentHTML('beforebegin',`<div class="glass-panel rounded-2xl p-4 border border-slate-800 flex flex-wrap items-center gap-4 text-xs text-slate-300"><label>Zorluk <select id="sel-diff" onchange="app.diff=this.value" class="bg-navy-950 border border-slate-700 rounded-lg px-2 py-1"><option value="baslangic">Başlangıç (ipuçlu, 150 sn)</option><option value="uzman">Uzman (ipuçsuz, 75 sn, x1.5 puan)</option></select></label><label>Sınıf kodu <input oninput="app.seed=this.value.trim()" placeholder="öğretmenin kodu" class="bg-navy-950 border border-slate-700 rounded-lg px-2 py-1 w-36"></label><label><input type="checkbox" onchange="app.mute=this.checked" class="accent-amber-500"> Sessiz</label><span class="text-slate-500">Aynı kodu giren herkes aynı rakip ve olayları görür.</span></div>`);
+ document.head.insertAdjacentHTML('beforeend','<style>@media print{body *{visibility:hidden}#sim-step-content,#sim-step-content *{visibility:visible}#sim-step-content{position:absolute;inset:0;background:#fff!important;filter:invert(1) hue-rotate(180deg)}}</style>');
+ document.querySelectorAll('[id^=role-card-],[id^=step-btn-]').forEach(e=>{e.tabIndex=0;e.setAttribute('role','button');e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();e.click();}});});
+ const m=document.getElementById('modal-dialog');m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');document.addEventListener('keydown',ev=>{if(ev.key==='Escape')this.closeModal();});});
+wrap('showModal',function(o,a,b){o.call(this,a,b);const bt=document.querySelector('#modal-dialog button');if(bt)bt.focus();});
+wrap('startSimulation',function(o){const t=this.selectedTender,i=this.tenders.indexOf(t),g=Math.round(t.estimatedCost*t.guaranteeRate/100);
+ if(this.selectedRole==='yüklenici'&&this.stats.budget<g)return this.showModal('Yetersiz Teminat','Geçici teminat için '+fmt(g)+' gerekli; kasanız yetersiz.');
+ Math.random=this.seed?mul(hash(this.seed+t.id)):R0;
+ const f=this.diff==='uzman'?.97:1;t.competitors=this.origC[i].map(c=>{const doc=c.status==='Elendi'&&!/Reddedildi/.test(c.note);return{...c,bid:doc?c.bid:Math.round(c.bid*[.96,1,1.03][hash(c.name)%3]*f)};});
+ if(/Belli/.test(t.method))t.competitors=t.competitors.filter(c=>!(c.status==='Elendi'&&!/Reddedildi/.test(c.note)));
+ o.call(this);
+ clearInterval(this.tm);this.left=this.diff==='uzman'?75:150;this.tick();this.tm=setInterval(()=>this.tick(),1000);});
+wrap('renderView3',function(o){o.call(this);const t=this.selectedTender;if(!document.getElementById('sim-timer'))document.getElementById('sim-steps-bar').insertAdjacentHTML('beforebegin','<div id="sim-timer" class="mb-4 p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs flex justify-between gap-2"><span id="tm-label" class="text-slate-400"></span><b id="tm-val" class="font-mono text-amber-400"></b></div>');document.getElementById('tm-label').textContent='Usul: '+t.method+' · Son teklif saatine kalan:';});
+wrap('evaluate',function(o){const t=this.selectedTender,s=this.sim;o.call(this);const R=s.res;if(s.timeout)R.rows=R.rows.filter(r=>!r.you);
+ if(/Pazarlık/.test(t.method))R.rows.forEach(r=>{r.bid=Math.round(r.bid*(r.you?(s.neg?.97:1):.97));});
+ const val=R.rows.filter(r=>r.st==='Geçerli');
+ if(t.eat&&val.length){const mn=Math.min(...val.map(r=>r.bid));val.forEach(r=>{r.tech=r.you?clamp(t.techScoreBar+({high:8,normal:0,cheap:-10}[s.sub])):Math.round(60+Math.random()*30);r.score=Math.round(.6*100*mn/r.bid+.4*r.tech);r.note+=' · EAT puanı '+r.score;});R.w=[...val].sort((a,b)=>b.score-a.score)[0];}
+ else R.w=[...val].sort((a,b)=>a.bid-b.bid)[0]||null;
+ R.cancel=!R.w||R.cancel;});
+wrap('step3',function(o){const s=this.sim,t=this.selectedTender;
+ if(/Pazarlık/.test(t.method)&&this.selectedRole==='yüklenici'&&!s.negDone)return `<div class="space-y-3"><h4 class="text-sm font-bold text-amber-400 uppercase">Pazarlık Turu</h4><p class="text-xs text-slate-300">Pazarlık usulünde rakipler fiyatlarını %3 düşürecek. Siz de indirim yapar mısınız?</p><div class="flex gap-2"><button onclick="app.negotiate(true)" class="text-xs font-bold bg-amber-500 text-black px-4 py-2.5 rounded-xl">Fiyatı %3 indir</button><button onclick="app.negotiate(false)" class="text-xs font-bold bg-slate-800 border border-slate-700 px-4 py-2.5 rounded-xl">Teklifi koru</button></div></div>`;
+ this.tone(440,.15);return o.call(this);});
+wrap('step4',function(o){const s=this.sim,h=o.call(this);if(!s.snd){s.snd=1;this.tone(s.won?660:200,.3);}
+ const R=s.res,ap=this.selectedRole==='yüklenici'&&!s.won&&!R.cancel&&!s.appealed?`<div class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs space-y-2"><b class="text-amber-400">İtirazen Şikayet Dilekçesi:</b> gerekçenizi seçin<div class="flex flex-wrap gap-2">${['Kazananın belgeleri eksik','Şartname rekabeti kısıtlıyor','Fiyatım daha iyi olmalıydı'].map((x,i)=>`<button onclick="app.appeal(${i})" class="bg-slate-800 border border-slate-700 px-3 py-2 rounded-xl">${x}</button>`).join('')}</div></div>`:'';
+ return h+`<div class="mt-3 space-y-3">${ap}<div class="flex flex-wrap gap-2"><button onclick="app.quiz(0)" class="text-xs font-bold bg-sky-600 hover:bg-sky-500 text-white px-4 py-2.5 rounded-xl"><i class="fa-solid fa-circle-question mr-1.5"></i>Mini Quiz</button><button onclick="window.print()" class="text-xs font-bold bg-slate-800 border border-slate-700 px-4 py-2.5 rounded-xl"><i class="fa-solid fa-file-pdf mr-1.5"></i>Karneyi PDF Yap</button></div><div id="qz"></div></div>`;});
+wrap('renderStepContent',function(o){o.call(this);const s=this.sim,c=document.getElementById('sim-step-content');if(this.simStep===1&&this.diff==='baslangic'&&s&&s.restr)c.insertAdjacentHTML('beforeend','<div class="mt-3 text-[11px] text-amber-300">💡 İpucu: Bu şart rekabeti daraltıyor olabilir.</div>');});
+wrap('completeSimulation',function(o){const s=this.sim;o.call(this);if(this.history[0]&&!s.ptsDone){s.ptsDone=1;this.history[0].pts=Math.round(s.score*(this.diff==='uzman'?1.5:1));this.save();this.renderTenderList();}
+ if(this.stats.budget<=0){this.showModal('İflas!','Kasanız tükendi. İlerleme sıfırlanıyor.');setTimeout(()=>this.resetAll(),2500);}});
+wrap('renderTenderList',function(o){o.call(this);const h=document.getElementById('hist'),top=[...this.history].filter(x=>x.pts!=null).sort((a,b)=>b.pts-a.pts).slice(0,5);if(h&&top.length)h.insertAdjacentHTML('beforeend',`<div class="glass-panel rounded-2xl p-5 border border-slate-800 mt-4"><h3 class="text-sm font-bold text-white mb-2">🏆 Yerel Liderlik Tablosu</h3>${top.map((x,i)=>`<div class="flex justify-between text-xs py-1 border-t border-slate-800"><span>${i+1}. ${x.title}</span><b class="text-amber-400">${x.pts} puan</b></div>`).join('')}</div>`);});
+})();
+</script>
+
+<script>
+/* === v4: +10 ihale, yeni türler, sözleşme uygulaması, ortak girişim, kampanya, vaka/hata defteri, CSV, bağlantı, onboarding === */
+(function(){
+const A=app,R0=Math.random,fmt=n=>'₺'+Math.round(n).toLocaleString('tr-TR');
+const wrap=(n,f)=>{const o=A[n];A[n]=function(...a){return f.call(this,o,...a);};};
+const T=[
+['2026/71001','Devlet Hastanesi Hasta Yemek Hizmeti','İl Sağlık Müdürlüğü','Hizmet Alımı','Açık İhale Usulü',18000000,365,75,'Orta','14 Aralık 2026 - 10:00','Malatya','Madde 8.2: Üretim Kapasitesi','"Günlük en az 1.200 öğün kapasiteli ISO 22000 belgeli tesis şarttır."',0,['Gıda güvenliği denetimi','Hammadde fiyat artışı','Personel devri']],
+['2026/71002','Belediye Çöp Toplama Aracı Alımı (12 adet)','Büyükşehir Belediyesi Fen İşleri','Mal Alımı','Pazarlık Usulü',36000000,150,80,'Orta','16 Aralık 2026 - 11:00','Malatya','Madde 5.1: Marka Şartı','"Araçların yalnızca X-Motor marka şasi ile teslim edilmesi zorunludur." (eşdeğer ibaresi yok)',1,['Şasi tedarik süresi','Kur dalgalanması','Yedek parça ağı']],
+['2026/71003','İlkokul Binası Depreme Güçlendirme','İl Milli Eğitim Müdürlüğü','Yapım İşleri','Açık İhale Usulü',54000000,270,85,'Yüksek','18 Aralık 2026 - 14:00','Malatya','Madde 21.4: Zemin Etüdü','"Son 3 yılda en az 5 okul güçlendirme işi yapmış olma şartı aranır."',0,['Eğitim yılı içinde çalışma','Beklenmeyen zemin sorunu','İş güvenliği']],
+['2026/71004','Kamu Bankası Dijital Strateji Danışmanlığı','Kalkınma Ajansı','Danışmanlık Hizmeti','Belli İstekliler Arasında İhale',9500000,200,85,'Düşük','20 Aralık 2026 - 10:30','Ankara','Madde 6.3: Referans','"Danışman ekibinde en az 2 doktoralı uzman bulunmalıdır."',0,['Kapsam genişlemesi','Veri gizliliği','Uzman bulunabilirliği']],
+['2026/71005','Ofis Kırtasiye ve Toner Alımı','Üniversite Strateji Daire Bşk.','Mal Alımı','Doğrudan Temin',450000,30,70,'Düşük','10 Aralık 2026 - 16:00','Malatya','Madde 2.1: Teslim Süresi','"Malzemeler 5 iş günü içinde teslim edilecektir."',0,['Stok yetersizliği','Ürün uyumsuzluğu','Fiyat farkı']],
+['2026/71006','Köprü Prefabrik Kiriş İmalatı ve Montajı','Karayolları 8. Bölge','Yapım İşleri','Açık İhale Usulü',110000000,360,90,'Yüksek','22 Aralık 2026 - 11:30','Elazığ','Madde 30.2: Patentli Kiriş','"Yalnızca tek firmanın patentini taşıdığı kiriş sistemi kullanılabilir."',1,['Vinç kapasitesi','Nehir debisi','Kalıp tedariki']],
+['2026/71007','Üniversite Siber Güvenlik Merkezi Hizmeti','Rektörlük Bilgi İşlem','Hizmet Alımı','Açık İhale Usulü',14000000,240,85,'Orta','24 Aralık 2026 - 15:00','Malatya','Madde 12.5: Sertifika','"Ekipte en az 4 CISSP sertifikalı uzman çalışacaktır."',0,['Sızma testi izinleri','Uzman devri','KVKK uyumu']],
+['2026/71008','Atık Su Arıtma Tesisi Genişletme','Su ve Kanalizasyon İdaresi','Yapım İşleri','Açık İhale Usulü',210000000,540,85,'Yüksek','28 Aralık 2026 - 10:00','Malatya','Madde 33.1: Çevre İzni','"Çevre ve Şehircilik onaylı ÇED olumlu belgesi sunulacaktır."',0,['Koku/gürültü şikayeti','Kazı güvenliği','Ekipman ithalatı']],
+['2026/71009','Hastane İlaç ve Serum Alımı','Şehir Hastanesi Eczane Birimi','Mal Alımı','Pazarlık Usulü',72000000,180,90,'Orta','30 Aralık 2026 - 09:30','Malatya','Madde 14.2: Soğuk Zincir','"Ürünler 2-8 °C soğuk zincir kayıtlarıyla teslim edilecektir."',0,['Soğuk zincir kopması','Son kullanma tarihi','Tedarik krizi']],
+['2026/71010','Kurumsal Hukuk Müşavirliği Hizmeti','Belediye Hukuk İşleri','Danışmanlık Hizmeti','Doğrudan Temin',720000,365,80,'Düşük','09 Aralık 2026 - 12:00','Malatya','Madde 4.1: Kıdem','"Avukatın en az 10 yıl kamu davası tecrübesi aranır."',0,['Dava yoğunluğu','Çıkar çatışması','Gizlilik']]];
+const mk=r=>{const e=r[5],dir=/Doğrudan/.test(r[4]),cs=[{name:'Atlas Grup A.Ş.',bid:e*.93,status:'Geçerli',note:'Geçerli Teklif'},{name:'Boran Ltd.',bid:e*.97,status:'Geçerli',note:'Maliyete Yakın'},{name:'Firmamız (Siz)',bid:e*.88,status:'Geçerli',note:'Teklifiniz'}];
+ if(!dir)cs.push({name:'Çınar Yapı',bid:e*.8,status:'Elendi',note:'Geçici Teminat Mektubu Eksik'},{name:'Deniz A.Ş.',bid:e*.66,status:'Elendi',note:'Aşırı Düşük Açıklaması Reddedildi'});cs.forEach(c=>c.bid=Math.round(c.bid));
+ return{id:r[0],title:r[1],dept:r[2],type:r[3],method:r[4],estimatedCost:e,userBid:Math.round(e*.88),subcontractorCost:e*.65,guaranteeRate:3,durationDays:r[6],techScoreBar:r[7],riskLevel:r[8],deadline:r[9],location:r[10],specIssueTitle:r[11],specIssueDesc:r[12],restr:!!r[13],eat:/Danışmanlık|Hizmet/.test(r[3]),risks:r[14],competitors:cs};};
+const EX=[{q:'İşte 20 günlük gecikme oluştu.',o:[{l:'Belgeli süre uzatımı iste',d:-.005,e:2,ok:1,m:'Süre uzatımı belgelendi, ceza uygulanmadı.'},{l:'Gecikme cezasını öde',d:-.02,r:-1,ok:0,m:'Gecikme cezası kesildi.'}]},{q:'İdare %15 ilave iş (iş artışı) istiyor.',o:[{l:'Birim fiyatla kabul et',d:.04,ok:1,m:'Sınır içi iş artışı kabul edildi (genel sınır %20, 4735 md.24).'},{l:'Reddet',r:-1,ok:0,m:'Yasal sınır içindeki talebi reddettiniz; ilişki zedelendi.'}]},{q:'Hakediş ödemesi 45 gün gecikti.',o:[{l:'Gecikme faizi talep et',d:.01,ok:1,m:'Gecikme faizi tahsil edildi.'},{l:'Sessiz kal',d:-.015,r:-1,ok:0,m:'Nakit sıkıştı, taşeron borcu faize bindi.'}]}];
+const QB=[['Aşırı düşük teklifte idare ne ister?',['Yazılı açıklama','Ek teminat','İhale iptali']],['Rekabeti kısıtlayan şart için ilk başvuru yolu?',['İdareye şikayet','Doğrudan mahkeme','KİK kararı']],['Geçici teminat neyi güvenceye alır?',['Teklifin ciddiyetini','İşin kalitesini','Personel maaşını']],['Açık ihale usulünde kim teklif verebilir?',['Şartları taşıyan tüm istekliler','Yalnızca davet edilenler','Yalnızca yerli firmalar']],['Belli istekliler usulünde kim teklif verir?',['Ön yeterlik sonrası davet edilenler','Herkes','Yalnızca idarenin seçtiği tek firma']],['Zeyilname nedir?',['İhale dokümanında resmi düzeltme','Teklif iptal dilekçesi','Sözleşme feshi']],['Ekonomik açıdan en avantajlı teklif nasıl belirlenir?',['Fiyat ve kalite kriterleriyle','Yalnızca en düşük fiyatla','Kura ile']],['Sınır değer nedir?',['Altındaki tekliften açıklama istenen eşik','Azami teklif tutarı','Teminat tutarı']]];
+const CASES=[['Marka şartı','Araç alımında tek marka şart koşuldu; şikayet sonrası "eşdeğer" ibaresi eklendi. Ders: marka/patent anılacaksa eşdeğeri kabul edilmeli.'],['Aşırı düşük teklif','Sınır değerin altındaki teklifin kalem kalem açıklaması belgelenemedi ve teklif reddedildi.'],['Teminat süresi','Mektubun süresi ihale tarihini kapsamadığından zarf değerlendirme dışı kaldı.'],['Geç teklif','Son saatten 5 dakika sonra yüklenen e-teklif işleme alınmadı.'],['İş artışı','%25 iş artışı talebi sözleşme sınırını aştığından yeni ihale gerekti.']];
+Object.assign(A,{wrongs:[],camp:null,
+ exec(i,j){const s=this.sim,t=this.selectedTender,b=document.getElementById('ex');if(!b||(i===0&&s.execDone))return;
+  if(j!==undefined){const o=EX[i-1].o[j];s.dB+=(o.d||0)*t.userBid;this.rec(!!o.ok,o.m,'Sözleşme uygulaması (4735 sayılı Kanun).',o.e||0,o.r||0);s.score=Math.round(s.log.filter(l=>l.ok).length/s.log.length*100);}
+  if(i>=EX.length){s.execDone=true;b.innerHTML=`<p class="text-xs font-bold text-emerald-400">Sözleşme tamamlandı. Nihai kâr: ${fmt(s.dB)} · Karne puanı %${s.score}</p>`;return;}
+  b.innerHTML=`<p class="text-xs text-slate-200 mb-2">Uygulama ${i+1}/${EX.length} · ${EX[i].q}</p><div class="flex flex-wrap gap-2">${EX[i].o.map((o,k)=>`<button onclick="app.exec(${i+1},${k})" class="text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-2 rounded-xl">${o.l}</button>`).join('')}</div>`;},
+ quiz(i,j){const box=document.getElementById('qz');if(!box)return;let z=this.qq;if(i===0&&j===undefined)z=this.qq={c:0,l:[...QB].sort(()=>R0()-.5).slice(0,3)};if(j===0)z.c++;
+  if(i>=z.l.length){const s=this.sim;if(z.c===z.l.length&&!s.badges.includes('📘 Bilgi Ustası'))s.badges.push('📘 Bilgi Ustası');box.innerHTML=`<p class="text-xs font-bold text-amber-400">Quiz: ${z.c}/${z.l.length} doğru${z.c===z.l.length?' · 📘 Bilgi Ustası!':''}</p>`;return;}
+  const q=z.l[i],op=q[1].map((t,k)=>[t,k]).sort(()=>R0()-.5);box.innerHTML=`<p class="text-xs text-slate-200 mb-2">${i+1}/${z.l.length} · ${q[0]}</p><div class="flex flex-wrap gap-2">${op.map(([t,k])=>`<button onclick="app.quiz(${i+1},${k})" class="text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-2 rounded-xl">${t}</button>`).join('')}</div>`;},
+ startCamp(){this.camp={left:5,wins:0,start:this.stats.budget};this.showModal('Kampanya Başladı','5 ihale tamamlayın; sonunda yıl sonu bilançosu hazırlanır.');},
+ exportCsv(){const r=[['Tarih','İhale','Rol','Başarı','Puan','Kâr']].concat(this.history.map(x=>[x.date,x.title,x.role,x.won?'Evet':'Hayır',x.score,x.profit]));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+r.map(v=>v.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\n')],{type:'text/csv'}));a.download='ihale-sonuclar.csv';a.click();},
+ copyLink(){const u=location.href.split('?')[0]+(this.seed?'?kod='+encodeURIComponent(this.seed):'');try{navigator.clipboard.writeText(u);this.showModal('Bağlantı Kopyalandı',u);}catch(e){this.showModal('Bağlantı',u);}}});
+wrap('init',function(o){const ex=new Set(this.tenders.map(t=>t.id));T.forEach(r=>{if(!ex.has(r[0]))this.tenders.push(mk(r));});
+ try{this.wrongs=JSON.parse(localStorage.getItem('ihaleWrong'))||[];}catch(e){}
+ const f=document.getElementById('filter-type');if(f&&!f.querySelector('[value="Danışmanlık Hizmeti"]'))f.insertAdjacentHTML('beforeend','<option value="Danışmanlık Hizmeti">Danışmanlık Hizmeti</option>');
+ o.call(this);
+ const bar=document.getElementById('sel-diff').closest('div'),inp=bar.querySelector('input[placeholder]'),q=new URLSearchParams(location.search).get('kod');if(q){this.seed=q;inp.value=q;}
+ bar.insertAdjacentHTML('beforeend','<button onclick="app.startCamp()" class="font-bold bg-amber-500 text-black px-3 py-1.5 rounded-xl">Kampanya (5 İhale)</button><button onclick="app.copyLink()" class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-xl">Kodlu Bağlantıyı Kopyala</button>');
+ try{if(!localStorage.getItem('ihaleSeen')){localStorage.setItem('ihaleSeen',1);this.showModal('Hoş Geldiniz','1) İhale seçin 2) Rol seçin 3) Süre dolmadan karar verin. Karne sonunda hatalarınızı ve mevzuat notlarını göreceksiniz. Zorluk ve sınıf kodunu ana sayfadan ayarlayabilirsiniz.');}}catch(e){}});
+wrap('startSimulation',function(o){const t=this.selectedTender;o.call(this);if(this.currentView!==3)return;const s=this.sim;if(t.restr!==undefined)s.restr=t.restr;if(/Doğrudan/.test(t.method)){t.competitors=t.competitors.slice(0,2);s.restr=false;}this.renderStepContent();});
+wrap('evaluate',function(o){const s=this.sim,sv=s.sub;if(s.jv&&sv!=='high')s.sub='high';o.call(this);s.sub=sv;});
+wrap('renderStepContent',function(o){o.call(this);const s=this.sim;if(this.simStep===2&&this.selectedRole==='yüklenici')document.getElementById('sim-step-content').insertAdjacentHTML('beforeend',`<label class="mt-3 flex gap-2 text-xs text-slate-300"><input type="checkbox" ${s.jv?'checked':''} onchange="app.sim.jv=this.checked" class="accent-amber-500">Ortak girişim kur (referans/teknik gücü artar, kâr %30 ortağa gider)</label>`);});
+wrap('step4',function(o){const s=this.sim;let h=o.call(this);if(s.jv&&s.won&&!s.jvDone){s.jvDone=1;s.dB*=.7;h=o.call(this);}
+ return h+(this.selectedRole==='yüklenici'&&s.won&&!s.execDone?`<div class="mt-3 space-y-2"><button onclick="app.exec(0)" class="text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2.5 rounded-xl"><i class="fa-solid fa-helmet-safety mr-1.5"></i>Sözleşme Uygulamasını Başlat</button><div id="ex"></div></div>`:'');});
+wrap('completeSimulation',function(o){const s=this.sim,first=!s.applied;o.call(this);if(!first)return;this.wrongs=[...s.log.filter(l=>!l.ok).map(l=>({text:l.text,law:l.law})),...this.wrongs].slice(0,8);try{localStorage.setItem('ihaleWrong',JSON.stringify(this.wrongs));}catch(e){}this.renderTenderList();
+ const c=this.camp;if(c){c.left--;if(s.won)c.wins++;if(c.left<=0){this.showModal('Yıl Sonu Bilançosu','Kampanyada '+c.wins+'/5 başarı. Net kasa değişimi: '+fmt(this.stats.budget-c.start)+'. Etik: '+this.stats.ethics+'/100, İtibar: '+this.stats.reputation+'/100.');this.camp=null;}}});
+wrap('renderTenderList',function(o){o.call(this);const h=document.getElementById('hist');if(!h)return;
+ h.insertAdjacentHTML('beforeend',`<details class="glass-panel rounded-2xl p-5 border border-slate-800 mt-4 text-xs text-slate-300"><summary class="cursor-pointer font-bold text-white">Vaka Kütüphanesi <span class="font-normal text-slate-500">(eğitim amaçlı kurgusal örnekler)</span></summary>${CASES.map(c=>`<p class="mt-2"><b class="text-amber-400">${c[0]}:</b> ${c[1]}</p>`).join('')}</details><details class="glass-panel rounded-2xl p-5 border border-slate-800 mt-4 text-xs text-slate-300"><summary class="cursor-pointer font-bold text-white">Hata Defteri (${this.wrongs.length})</summary>${this.wrongs.length?this.wrongs.map(w=>`<p class="mt-2"><b class="text-red-400">✗</b> ${w.text}<br><span class="text-slate-500">${w.law}</span></p>`).join(''):'<p class="mt-2 text-slate-500">Henüz hata yok.</p>'}</details><div class="mt-4"><button onclick="app.exportCsv()" class="text-xs bg-slate-800 border border-slate-700 px-3 py-2 rounded-xl"><i class="fa-solid fa-file-csv mr-1.5"></i>Sonuçları CSV İndir</button></div>`);});
+})();
+</script>
+
+<script>
+/* === v5: Açık Artırma, Açık Eksiltme, E-Eksiltme (canlı oturum), usul filtresi ve etiketleri === */
+(function(){
+const A=app,fmt=n=>'₺'+Math.round(n).toLocaleString('tr-TR');
+const wrap=(n,f)=>{const o=A[n];A[n]=function(...a){return f.call(this,o,...a);};};
+const AU=[
+['2026/72001','Belediye Taşınmazı (Arsa) Satışı','Belediye Emlak ve İstimlak Müdürlüğü','Satış / Kiralama','Açık Artırma Usulü (2886)',24000000,'artirma','Malatya','Madde 3: Muhammen Bedel','"Muhammen bedelin altındaki teklifler kabul edilmez; artırma oturumu açık yapılır."'],
+['2026/72002','Okul Kantini Kiralama (5 Yıl)','İl Milli Eğitim Müdürlüğü','Satış / Kiralama','Açık Artırma Usulü (2886)',3600000,'artirma','Malatya','Madde 5: Kira Bedeli','"Yıllık kira bedeli her yıl ÜFE oranında artırılır."'],
+['2026/72003','Hurda Araç ve Makine Satışı','İl Özel İdaresi','Satış / Kiralama','Açık Artırma Usulü (2886)',1200000,'artirma','Elazığ','Madde 2: Teslim Alma','"Araçlar bulundukları yerde ve görüldüğü gibi satılacaktır."'],
+['2026/72004','Sulama Kanalı Yapımı (Birim Fiyat)','Organize Sanayi Bölgesi Müdürlüğü','Yapım İşleri','Açık Eksiltme Usulü',42000000,'eksiltme','Malatya','Madde 7: Birim Fiyat Cetveli','"Kesin teminat sözleşme bedelinin %6\'sıdır."'],
+['2026/72005','Şehir Parkı Peyzaj ve Bakım İşleri','Belediye Park Bahçeler Müdürlüğü','Yapım İşleri','Açık Eksiltme Usulü',15000000,'eksiltme','Malatya','Madde 9: Bitki Cinsleri','"Tüm fidanlar yerel fidanlıklardan temin edilecektir."'],
+['2026/72006','Kurumsal Yazıcı Kiralama ve Baskı Hizmeti','Vergi Dairesi Başkanlığı','Hizmet Alımı','Açık İhale + Elektronik Eksiltme',8000000,'eksiltme','Ankara','Madde 11: Elektronik Eksiltme','"Geçerli tekliflerin ardından EKAP üzerinde elektronik eksiltme turu yapılacaktır."']];
+const mk=r=>{const e=r[5],ar=r[6]==='artirma',cs=[0,1,2].map(i=>({name:['Atlas Grup A.Ş.','Boran Ltd.','Çınar Yapı'][i],bid:Math.round(e*(ar?1+.01*i:.97-.01*i)),status:'Geçerli',note:'Geçerli Teklif'}));cs.push({name:'Firmamız (Siz)',bid:Math.round(e*(ar?1.02:.9)),status:'Geçerli',note:'Teklifiniz'});
+ return{id:r[0],title:r[1],dept:r[2],type:r[3],method:r[4],estimatedCost:e,mp:e,value:e*1.18,auction:r[6],userBid:Math.round(e*(ar?1.02:.9)),subcontractorCost:e*.65,guaranteeRate:3,durationDays:ar?30:240,techScoreBar:75,riskLevel:'Orta',deadline:'20 Aralık 2026 - 11:00',location:r[7],specIssueTitle:r[8],specIssueDesc:r[9],restr:false,eat:false,risks:ar?['Piyasa değerini fazla tahmin etme','Tapu/devir masrafları','Rakip tur dinamiği']:['Maliyet altına inme','Nakit akışı','Rakip fiyat kırma']  ,competitors:cs};};
+Object.assign(A,{
+ auInit(){const t=this.selectedTender,s=this.sim,ar=t.auction==='artirma',you=this.selectedRole==='yüklenici';
+  const rv=t.competitors.filter(c=>!/Siz/.test(c.name)).slice(0,3).map(c=>({name:c.name,bid:Math.round(t.mp*(ar?1+Math.random()*.03:.97-Math.random()*.02)),res:t.mp*(ar?1.04+Math.random()*.12:.70+Math.random()*.18),out:false}));
+  s.au={ar,rv,you:{bid:t.userBid},round:0,max:6,done:false,auto:!you};},
+ auBest(){const s=this.sim,a=s.au,n=this.selectedRole==='yüklenici'?'Firmamız (Siz)':'Firmamız';const all=[...(s.timeout?[]:[{n,b:a.you.bid,you:1}]),...a.rv.map(r=>({n:r.name,b:r.bid}))];return all.sort((x,y)=>a.ar?y.b-x.b:x.b-y.b);},
+ auStep(p){const s=this.sim,a=s.au;if(!a||a.done)return;if(a.auto)p=2;a.you.bid=Math.max(1,Math.round(a.ar?a.you.bid*(1+p/100):a.you.bid*(1-p/100)));this.selectedTender.userBid=a.you.bid;
+  a.rv.forEach(r=>{const top=this.auBest()[0];if(r.out||top.n===r.name)return;const tg=Math.round(a.ar?top.b*(1+.01+Math.random()*.03):top.b*(1-.01-Math.random()*.03));if(a.ar?tg<=r.res:tg>=r.res)r.bid=tg;else r.out=true;});
+  a.round++;if(a.round>=a.max||a.rv.every(r=>r.out))this.auEnd();this.tone(500,.08);this.renderStepContent();},
+ auEnd(){const s=this.sim,a=s.au,t=this.selectedTender,you=this.selectedRole==='yüklenici',rows=this.auBest().map(x=>({name:x.n,bid:x.b,st:'Geçerli',note:x.you?'Son teklifiniz':'Son teklif',you:!!x.you&&you}));a.done=true;s.res={rows,L:t.mp,w:rows[0],cancel:false};s.evtDone=true;}});
+wrap('init',function(o){const ex=new Set(this.tenders.map(t=>t.id));AU.forEach(r=>{if(!ex.has(r[0]))this.tenders.push(mk(r));});
+ const f=document.getElementById('filter-type');if(f&&!f.querySelector('[value="Satış / Kiralama"]'))f.insertAdjacentHTML('beforeend','<option value="Satış / Kiralama">Satış / Kiralama</option>');
+ o.call(this);
+ document.getElementById('sel-diff').closest('div').insertAdjacentHTML('beforeend','<label>Usul <select id="filter-method" onchange="app.renderTenderList()" class="bg-navy-950 border border-slate-700 rounded-lg px-2 py-1"><option value="ALL">Tümü</option><option>Açık İhale</option><option>Pazarlık</option><option>Belli İstekliler</option><option>Doğrudan</option><option>Açık Artırma</option><option>Açık Eksiltme</option><option>Elektronik Eksiltme</option></select></label>');});
+wrap('renderTenderList',function(o){o.call(this);const g=document.getElementById('tenders-grid'),m=(document.getElementById('filter-method')||{}).value;
+ [...g.children].forEach(c=>{const b=c.querySelector('button[onclick^="app.chooseTender"]');if(!b)return;const t=this.tenders[+b.getAttribute('onclick').match(/\d+/)[0]];if(m&&m!=='ALL'&&!t.method.includes(m)){c.style.display='none';return;}c.querySelector('h3').insertAdjacentHTML('afterend','<p class="text-[10px] font-semibold text-sky-400 mb-1">'+t.method+'</p>');});});
+wrap('updateCalculations',function(o){o.call(this);const t=this.selectedTender;if(!t||t.auction!=='artirma'||!document.getElementById('calc-profit'))return;const p=t.value-t.userBid;const e=document.getElementById('calc-profit');e.textContent=fmt(p);e.className='font-bold font-mono mt-1 '+(p<0?'text-red-400':'text-emerald-400');document.getElementById('calc-threshold').textContent=fmt(t.mp);});
+wrap('submitBid',function(o){const t=this.selectedTender;if(t&&t.auction==='artirma'){if(!(t.userBid>=t.mp))return this.showModal('Geçersiz Açılış','Açık artırmada teklif muhammen bedelin altında olamaz.');const e=t.estimatedCost;t.estimatedCost=1e15;o.call(this);t.estimatedCost=e;return;}o.call(this);});
+wrap('step3',function(o){const t=this.selectedTender,s=this.sim;if(!t.auction)return o.call(this);if(!s.au)this.auInit();const a=s.au,R=this.auBest(),B=a.ar?['+1%','+3%','+5%']:['−1%','−3%','−5%'],hint=this.diff==='baslangic';
+ const info=a.ar?'Fiyat yükseldikçe kazanma şansınız artar; tahmini piyasa değerini aşarsanız zarar edersiniz'+(hint?' (tahmini değer: '+fmt(t.value)+')':'')+'.':'Fiyat düştükçe kazanma şansınız artar; maliyetinizin altına ('+fmt(t.subcontractorCost)+') inerseniz zarar edersiniz.';
+ return `<div class="space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><h4 class="text-sm font-bold text-amber-400 uppercase tracking-wider"><i class="fa-solid fa-hammer mr-2"></i>${a.ar?'Açık Artırma':'Açık Eksiltme'} · Canlı Oturum</h4><span class="text-xs font-mono text-amber-400">Tur ${Math.min(a.round,a.max)}/${a.max}</span></div><p class="text-[11px] text-slate-400">${info}</p>
+ <div class="space-y-2">${R.map((x,i)=>`<div class="flex items-center justify-between p-3 rounded-xl bg-slate-950 border ${x.you?'border-amber-500/50':'border-slate-800'} text-xs"><span class="font-bold text-white">${i===0?'👑 ':''}${x.n}</span><span class="font-mono font-bold text-amber-400">${fmt(x.b)}</span></div>`).join('')}</div>
+ ${a.done?`<div class="p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-xs text-slate-200">Oturum kapandı. Kazanan: <b>${s.res.w.name}</b> (${fmt(s.res.w.bid)})</div><button onclick="app.toStep4()" class="w-full text-xs font-bold bg-amber-500 hover:bg-amber-600 text-black py-3 rounded-xl">Karara İlerle</button>`
+ :(a.auto?`<button onclick="app.auStep(2)" class="w-full text-xs font-bold bg-amber-500 hover:bg-amber-600 text-black py-3 rounded-xl">Turu İlerlet (oturum başkanı)</button>`:`<div class="flex flex-wrap gap-2">${[1,3,5].map((p,i)=>`<button onclick="app.auStep(${p})" class="text-xs font-bold bg-amber-500 hover:bg-amber-600 text-black px-4 py-2.5 rounded-xl">${B[i]}</button>`).join('')}<button onclick="app.auStep(0)" class="text-xs font-bold bg-slate-800 border border-slate-700 px-4 py-2.5 rounded-xl">Bekle</button></div>`)}
+ <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-[11px] text-slate-400"><b class="text-amber-400">Mevzuat Notu:</b> Açık artırma/eksiltme klasik olarak 2886 sayılı Devlet İhale Kanunu ve 4734 dışı kuruluşların usulleridir; 4734'te benzeri "elektronik eksiltme" vardır. Madde ve kapsamı güncel mevzuattan doğrulayın.</div></div>`;});
+wrap('step4',function(o){const s=this.sim,t=this.selectedTender;let h=o.call(this);if(t.auction==='artirma'&&s.won&&this.selectedRole==='yüklenici'&&!s.arDone){s.arDone=1;s.dB=t.value-t.userBid-(s.evtCost||0);if(t.value-t.userBid<0)this.rec(false,'Tahmini piyasa değerini aşan teklifle kazandınız (kazananın laneti).','Artırmada üst sınır, mal/hakkın gerçek değeridir.',-2,-1);h=o.call(this);}return h;});
+})();
+</script>
+
+<script>
+/* === v6: +10 ihale (çerçeve anlaşma, dinamik alım), sipariş yönetimi, sıralama, günün ihalesi, kalıcı rozetler, düzeltmeler === */
+(function(){
+const A=app,fmt=n=>'₺'+Math.round(n).toLocaleString('tr-TR');
+const wrap=(n,f)=>{const o=A[n];A[n]=function(...a){return f.call(this,o,...a);};};
+const N=[
+['2026/73001','Hastaneler İçin Tıbbi Sarf Çerçeve Anlaşması (2 Yıl)','Merkezi Sağlık Tedarik Birimi','Mal Alımı','Çerçeve Anlaşma',96000000,{framework:1,dur:730,t:'Madde 6: Birim Fiyat Cetveli',d:'"Anlaşma süresince birim fiyatlar sabittir; siparişler ihtiyaç doğdukça verilir."'}],
+['2026/73002','Kamu Araç Filosu Akaryakıt Alımı (Çerçeve)','Kamu Kurumları Ortak Alım Birimi','Mal Alımı','Çerçeve Anlaşma',60000000,{framework:1,restr:1,dur:365,t:'Madde 4: İstasyon Ağı',d:'"Tüm illerde en az 500 akaryakıt istasyonu bulunan firmalar teklif verebilir." (aşırı kapsamlı olabilir)'}],
+['2026/73003','Okullar İçin Bilişim Sarf Malzemesi (Dinamik Alım Sistemi)','Milli Eğitim Bakanlığı','Mal Alımı','Dinamik Alım Sistemi',22000000,{dur:365,t:'Madde 3: Sistem Kaydı',d:'"Sisteme kayıtlı aday firmalar her sipariş için ayrıca teklif verir."'}],
+['2026/73004','Afet Çadır ve Konteyner Acil Alımı','AFAD İl Müdürlüğü','Mal Alımı','Pazarlık Usulü',48000000,{dur:60,t:'Madde 2: Teslim Süresi',d:'"Ürünler 20 gün içinde afet bölgesine teslim edilecektir."'}],
+['2026/73005','Belediye Mobil Uygulama ve Çağrı Merkezi Yazılımı','Büyükşehir Bilgi İşlem','Hizmet Alımı','Belli İstekliler Arasında İhale',17000000,{eat:1,dur:240,t:'Madde 9: Yetkinlik',d:'"Son 3 yılda en az 2 büyükşehir referansı aranır."'}],
+['2026/73006','Devlet Hastanesi Ek Hizmet Binası Yapımı','Sağlık Yatırımları Müdürlüğü','Yapım İşleri','Açık İhale Usulü',88000000,{restr:1,dur:420,t:'Madde 25.6: Referans Firma',d:'"Son 5 yılda yalnızca tek bir firmanın yaptığı tipte yapı referansı aranır."'}],
+['2026/73007','Kamu Binaları Taşıt Kiralama Hizmeti','Genel Sekreterlik','Hizmet Alımı','Açık İhale Usulü',26000000,{eat:1,dur:365,t:'Madde 7: Araç Yaşı',d:'"Kiralanacak araçlar 2 model yaşından büyük olamaz."'}],
+['2026/73008','İlçe Yolları Sathi Asfalt Kaplama','İl Özel İdaresi','Yapım İşleri','Açık Eksiltme Usulü',64000000,{auction:'eksiltme',dur:180,t:'Madde 5: Asfalt Standardı',d:'"Karayolları Teknik Şartnamesi esas alınacaktır."'}],
+['2026/73009','Belediye Çarşı Dükkânı Kiralama (10 Yıl)','Belediye Emlak Müdürlüğü','Satış / Kiralama','Açık Artırma Usulü (2886)',5400000,{auction:'artirma',dur:30,t:'Madde 4: Kullanım Amacı',d:'"Dükkân yalnızca esnaf faaliyeti için kullanılabilir."'}],
+['2026/73010','Okul Bahçesi Küçük Onarım','İlçe Milli Eğitim Müdürlüğü','Yapım İşleri','Doğrudan Temin',680000,{dur:20,t:'Madde 1: Teslim',d:'"İş 20 gün içinde tamamlanacaktır."'}]];
+const mk=r=>{const e=r[5],x=r[6],au=x.auction,ar=au==='artirma',dir=/Doğrudan/.test(r[4]);let cs;
+ if(au)cs=[0,1,2].map(i=>({name:['Atlas Grup A.Ş.','Boran Ltd.','Çınar Yapı'][i],bid:Math.round(e*(ar?1+.01*i:.97-.01*i)),status:'Geçerli',note:'Geçerli Teklif'})).concat({name:'Firmamız (Siz)',bid:Math.round(e*(ar?1.02:.9)),status:'Geçerli',note:'Teklifiniz'});
+ else{cs=[{name:'Atlas Grup A.Ş.',bid:e*.93,status:'Geçerli',note:'Geçerli Teklif'},{name:'Boran Ltd.',bid:e*.97,status:'Geçerli',note:'Maliyete Yakın'},{name:'Firmamız (Siz)',bid:e*.88,status:'Geçerli',note:'Teklifiniz'}];if(!dir)cs.push({name:'Çınar Yapı',bid:e*.8,status:'Elendi',note:'Geçici Teminat Mektubu Eksik'},{name:'Deniz A.Ş.',bid:e*.66,status:'Elendi',note:'Aşırı Düşük Açıklaması Reddedildi'});cs.forEach(c=>c.bid=Math.round(c.bid));}
+ return{id:r[0],title:r[1],dept:r[2],type:r[3],method:r[4],estimatedCost:e,mp:e,value:e*1.18,auction:au,framework:!!x.framework,userBid:Math.round(e*(au?(ar?1.02:.9):.88)),subcontractorCost:e*.65,guaranteeRate:3,durationDays:x.dur||180,techScoreBar:78,riskLevel:'Orta',deadline:'28 Aralık 2026 - 11:00',location:'Malatya',specIssueTitle:x.t,specIssueDesc:x.d,restr:!!x.restr,eat:!!x.eat,risks:['Tedarik gecikmesi','Fiyat dalgalanması','Denetim bulguları'],competitors:cs};};
+const FX=[{q:'İdare 1. siparişi 48 saat içinde istiyor (sözleşmede teslim süresi 7 gün).',o:[{l:'Sözleşmedeki süreyi hatırlat',d:.005,ok:1,m:'Sözleşme süresi esas alındı, ek maliyet doğmadı.'},{l:'Stoktan acil karşıla',d:-.01,r:1,ok:0,m:'Ek maliyet üstlendiniz; sözleşme dışı taahhüt verdiniz.'}]},{q:'Piyasa fiyatı %8 düştü; idare indirim istiyor.',o:[{l:'Anlaşma fiyatında kal',d:.02,ok:1,m:'Çerçeve anlaşma birim fiyatları bağlayıcıdır.'},{l:'Fiyatı kendiliğinden indir',d:-.03,e:-1,ok:0,m:'Gereksiz indirimle kâr kaybettiniz.'}]},{q:'Yıl sonunda siparişler tahminin %40 altında kaldı.',o:[{l:'Alım taahhüdü olmadığını kabul et',ok:1,m:'Çerçeve anlaşmada idare asgari alım taahhüdü vermez (doğrulayın).'},{l:'Tazminat talep et',e:-1,r:-1,ok:0,m:'Talep dayanaksız bulundu, itibar zedelendi.'}]}];
+Object.assign(A,{allBadges:[],
+ dailyPick(){this.chooseTender(Math.floor(Date.now()/864e5)%this.tenders.length);}});
+wrap('init',function(o){const ex=new Set(this.tenders.map(t=>t.id));N.forEach(r=>{if(!ex.has(r[0]))this.tenders.push(mk(r));});
+ try{this.allBadges=JSON.parse(localStorage.getItem('ihaleBadges'))||[];}catch(e){}
+ o.call(this);
+ const fm=document.getElementById('filter-method');if(fm)fm.insertAdjacentHTML('beforeend','<option>Çerçeve Anlaşma</option><option>Dinamik Alım</option>');
+ document.getElementById('sel-diff').closest('div').insertAdjacentHTML('beforeend','<label>Sırala <select id="sort-by" onchange="app.renderTenderList()" class="bg-navy-950 border border-slate-700 rounded-lg px-2 py-1"><option value="">Varsayılan</option><option value="up">Bedel ↑</option><option value="down">Bedel ↓</option></select></label><button onclick="app.dailyPick()" class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-xl">🎲 Günün İhalesi</button>');});
+wrap('renderTenderList',function(o){o.call(this);const g=document.getElementById('tenders-grid'),sb=(document.getElementById('sort-by')||{}).value;
+ if(sb)[...g.children].map(c=>{const b=c.querySelector('button[onclick^="app.chooseTender"]');return[c,b?this.tenders[+b.getAttribute('onclick').match(/\d+/)[0]].estimatedCost:0];}).sort((x,y)=>sb==='up'?x[1]-y[1]:y[1]-x[1]).forEach(x=>g.appendChild(x[0]));
+ const h=document.getElementById('hist');if(h)h.insertAdjacentHTML('beforeend',`<div class="glass-panel rounded-2xl p-5 border border-slate-800 mt-4 text-xs"><b class="text-white">Rozetlerim</b> <span class="text-slate-300">${this.allBadges.length?this.allBadges.join(' · '):'Henüz rozet yok.'}</span></div>`);});
+wrap('completeSimulation',function(o){const s=this.sim;if(s&&s.badges&&!s.applied){s.badges.forEach(b=>{if(!this.allBadges.includes(b))this.allBadges.push(b);});try{localStorage.setItem('ihaleBadges',JSON.stringify(this.allBadges));}catch(e){}}o.call(this);});
+wrap('renderStepContent',function(o){o.call(this);const t=this.selectedTender;if(this.simStep===2&&t&&t.auction==='artirma'){const e=document.getElementById('select-subcontractor');if(e)e.closest('div').style.display='none';}
+ if(this.simStep===1&&t&&t.framework)document.getElementById('sim-step-content').insertAdjacentHTML('beforeend','<div class="mt-3 text-[11px] text-sky-300">ℹ️ Çerçeve anlaşma: kazanınca idare ihtiyaç doğdukça sipariş verir; birim fiyatlar anlaşma boyunca sabittir.</div>');});
+wrap('exec',function(o,i,j){const t=this.selectedTender;if(!t.framework)return o.call(this,i,j);const s=this.sim,b=document.getElementById('ex');if(!b||(i===0&&s.execDone))return;
+ if(j!==undefined){const x=FX[i-1].o[j];s.dB+=(x.d||0)*t.userBid;this.rec(!!x.ok,x.m,'Çerçeve anlaşma uygulaması (güncel mevzuattan doğrulayın).',x.e||0,x.r||0);s.score=Math.round(s.log.filter(l=>l.ok).length/s.log.length*100);}
+ if(i>=FX.length){s.execDone=true;b.innerHTML=`<p class="text-xs font-bold text-emerald-400">Anlaşma tamamlandı. Nihai kâr: ${fmt(s.dB)} · Karne puanı %${s.score}</p>`;return;}
+ b.innerHTML=`<p class="text-xs text-slate-200 mb-2">Sipariş ${i+1}/${FX.length} · ${FX[i].q}</p><div class="flex flex-wrap gap-2">${FX[i].o.map((x,k)=>`<button onclick="app.exec(${i+1},${k})" class="text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-2 rounded-xl">${x.l}</button>`).join('')}</div>`;});
+})();
+</script>
+
 </body>
 </html>
