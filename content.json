@@ -368,11 +368,12 @@
   "e": [
     {
       "id": "slote1",
-      "date": "",
-      "title": "",
-      "place": "",
-      "text": "",
-      "img": ""
+      "date": "4 Aralık 2026 Saat: 16.30",
+      "title": "Fikir Muharebesi",
+      "place": "İİBF Konferans Salonu",
+      "text": "Bizler değil fikirlerimiz çatışıyor!\nFikir Muharebesi\nFikirlerimizle birbirimize dokunuyoruz.\nSadece ekonomi değil spor , genel kültür , güncel olaylar hakkındada konuşuyoruz!\nDüzenlenecek olan etkinliğimize  konuşmacı olarak katılmak istiyorsanız iletişime geçebilirsiniz.",
+      "img": "images/179628944689101.jpg",
+      "kind": "Fikir Muharrebesi"
     },
     {
       "id": "slote2",
