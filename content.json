@@ -415,7 +415,17 @@
       "img": ""
     }
   ],
-  "fme": [],
+  "fme": [
+    {
+      "id": "179628911421702",
+      "date": "4 Aralık 2026 Cuma Saat: 16.30",
+      "title": "Fikir Muharebesi",
+      "place": "İİBF Konferans Salonu ",
+      "text": "",
+      "body": "Bizler değil fikirlerimiz çatışıyor!\nFikir Muharebesi\nFikirlerimizle birbirimize dokunuyoruz.\nSadece ekonomi değil spor , genel kültür , güncel olaylar hakkındada konuşuyoruz!\nDüzenlenecek olan etkinliğimize  konuşmacı olarak katılmak istiyorsanız iletişime geçebilirsiniz.",
+      "img": "images/179628919075803.jpg"
+    }
+  ],
   "konf": [],
   "yz": [],
   "sayi": {
