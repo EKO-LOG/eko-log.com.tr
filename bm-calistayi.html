@@ -45,12 +45,13 @@ nav.acik .mbtn i{background:transparent}nav.acik .mbtn i::before{top:0;transform
   nav.acik .menu{display:flex}
   .menu a{padding:12px 14px;border-radius:10px;border:0;font-size:16px;opacity:1}
   .menu a:hover,.menu a:active{background:rgba(255,255,255,.08)}
-  .giris{padding-top:36px}
 }
 .giris{margin:auto;padding-top:48px;padding-bottom:70px}
 .pill{display:inline-block;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);border-radius:999px;padding:6px 14px;margin-bottom:18px}
 h1{font-size:clamp(36px,6.4vw,66px);font-weight:800;max-width:720px;margin-bottom:16px}
 .giris p{max-width:520px;margin:0 0 26px;font-size:18px;color:rgba(255,255,255,.92)}
+.giris p.slogan{font-weight:600;font-size:20px;line-height:1.4;color:#fff;margin:0 0 12px}
+@media (max-width:760px){.hero .giris{padding-top:40px;padding-bottom:48px}.giris p{font-size:16.5px}.giris p.slogan{font-size:18px}}
 .dugmeler{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:999px;font:700 16px "Bricolage Grotesque",sans-serif;border:1.5px solid transparent;cursor:pointer;background:linear-gradient(120deg,var(--g1),var(--g2));color:#fff;box-shadow:0 10px 24px -12px var(--g1);transition:transform .25s,box-shadow .25s}
 .btn:hover{transform:translateY(-3px);box-shadow:0 16px 30px -12px var(--g1)}
@@ -207,9 +208,8 @@ html:not(.bm-acik) #v-ana,html:not(.bm-acik) #v-basvuru,html:not(.bm-acik) #v-ul
       </nav>
     </div>
     <div class="ic giris">
-      <span class="pill">Birleşmiş Milletler Çalıştayı</span>
       <h1>Diplomasi Zirvesi</h1>
-      <p style="font-weight:600;font-size:1.15em;margin-bottom:.4em">“Kürsüde gençlik, masada dünya, gündemde gelecek.”</p>
+      <p class="slogan">“Kürsüde gençlik, masada dünya, gündemde gelecek.”</p>
       <p>Bir Birleşmiş Milletler organında bir ülkeyi temsil et; araştır, müzakere et, ittifak kur ve karar taslağını oylamaya taşı.</p>
       <div class="dugmeler"><a class="btn beyaz" href="https://docs.google.com/forms/d/e/1FAIpQLSeA8Pyy-Endv33Oxp5hsPpOB9ZYDNSoFDiUh_GssJkYqp1izg/viewform" target="_blank" rel="noopener">Başvur</a><a class="btn cizgi" href="#program">Programı İncele</a></div>
       <div class="cd" id="cd" hidden><span class="lb" id="cd-l"></span><div class="b"><b id="cd-g">0</b><small>gün</small></div><div class="b"><b id="cd-s">0</b><small>saat</small></div><div class="b"><b id="cd-d">0</b><small>dk</small></div><div class="b"><b id="cd-n">0</b><small>sn</small></div></div>
