@@ -32,6 +32,21 @@ nav{display:flex;justify-content:space-between;align-items:center;gap:14px;paddi
 .menu{display:flex;gap:20px;font-size:15px;font-weight:600;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
 .menu::-webkit-scrollbar{display:none}
 .menu a{opacity:.9;border-bottom:2px solid transparent;padding-bottom:2px}.menu a:hover{border-color:#fff;opacity:1}
+nav{position:relative;z-index:20}
+.hero>.ic,.banner>.ic{width:100%;box-sizing:border-box}
+.mbtn{display:none;flex:none;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.14);backdrop-filter:blur(8px);color:#fff;cursor:pointer;padding:0;align-items:center;justify-content:center}
+.mbtn i{display:block;position:relative;width:18px;height:2px;background:currentColor;border-radius:2px;transition:background .2s}
+.mbtn i::before,.mbtn i::after{content:"";position:absolute;left:0;width:18px;height:2px;background:currentColor;border-radius:2px;transition:transform .2s,top .2s}
+.mbtn i::before{top:-6px}.mbtn i::after{top:6px}
+nav.acik .mbtn i{background:transparent}nav.acik .mbtn i::before{top:0;transform:rotate(45deg)}nav.acik .mbtn i::after{top:0;transform:rotate(-45deg)}
+@media (max-width:900px){
+  .mbtn{display:inline-flex}
+  .menu{display:none;position:fixed;top:80px;left:14px;right:14px;max-height:calc(100vh - 100px);overflow-y:auto!important;z-index:50;flex-direction:column;gap:0;padding:8px;background:#1a0b1f;border:1px solid rgba(255,255,255,.14);border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.35);white-space:normal}
+  nav.acik .menu{display:flex}
+  .menu a{padding:12px 14px;border-radius:10px;border:0;font-size:16px;opacity:1}
+  .menu a:hover,.menu a:active{background:rgba(255,255,255,.08)}
+  .giris{padding-top:36px}
+}
 .giris{margin:auto;padding-top:48px;padding-bottom:70px}
 .pill{display:inline-block;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);border-radius:999px;padding:6px 14px;margin-bottom:18px}
 h1{font-size:clamp(36px,6.4vw,66px);font-weight:800;max-width:720px;margin-bottom:16px}
@@ -477,6 +492,18 @@ Birincisi, [sorunun ülkemize etkisini gösteren bir olgu veya rakam].
     document.title=(ap?"Başvuru · ":ul?"Ülkeler · ":"")+"BM Çalıştayı · Eko-Log";
   }
   addEventListener("hashchange",route);route();
+  /* mobil menü */
+  Array.prototype.forEach.call(document.querySelectorAll("nav"),function(n){
+    var m=n.querySelector(".menu");if(!m)return;
+    var b=document.createElement("button");b.type="button";b.className="mbtn";b.setAttribute("aria-label","Menüyü aç");b.setAttribute("aria-expanded","false");b.innerHTML="<i></i>";
+    function kapat(){n.classList.remove("acik");b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","Menüyü aç")}
+    b.onclick=function(e){e.stopPropagation();m.style.top=(n.getBoundingClientRect().bottom+10)+"px";var o=n.classList.toggle("acik");b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?"Menüyü kapat":"Menüyü aç")};
+    m.addEventListener("click",function(e){if(e.target.closest("a"))kapat()});
+    document.addEventListener("click",function(e){if(!n.contains(e.target))kapat()});
+    document.addEventListener("keydown",function(e){if(e.key==="Escape")kapat()});
+    addEventListener("scroll",kapat,{passive:true});
+    n.appendChild(b);
+  });
 
   /* şerit, geri sayım, takvim */
   $("mk").textContent=BM.mekan?" • "+BM.mekan:"";
