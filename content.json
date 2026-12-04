@@ -2108,7 +2108,7 @@
     "imgs": []
   },
   "pg": {
-    "bm-calistayi": false,
+    "bm-calistayi": true,
     "girisimcilik": true,
     "etkinlik": true,
     "konferanslar": true,
