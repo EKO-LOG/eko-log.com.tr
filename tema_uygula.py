@@ -7,12 +7,16 @@
 Tema kaynağı: temayı içeren bir index.html (id="navy-gold" bloğu olan; ana index.html ya da kalkinma/index.html).
 Temayı index.html'de değiştirip betiği tekrar çalıştırırsan tüm sayfalar güncellenir (bloklar yerinde değiştirilir, çoğalmaz).
 
-Kullanım:
-  python3 tema_uygula.py [klasör] [--index yol/index.html]
-  (klasör verilmezse bulunduğun klasör; alt klasörler de taranır)
+Kullanım:  python tema_uygula.py   (Windows: python ya da py;  Mac/Linux: python3)
+  python tema_uygula.py [klasör] [--index yol/index.html]
+  (klasör verilmezse betiğin bulunduğu klasör; alt klasörler de taranır)
 Tekrar çalıştırmak güvenlidir; değişen her dosya için *.bak yedeği bırakır.
 """
 import re, sys, os, glob, shutil, base64
+try:
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
 
 BLOKLAR = ['navy-gold', 'navy-gold-all', 'navy-gold-light', 'premium-feel']   # index.html'den alınır
 
@@ -115,13 +119,23 @@ def blok(s, tag, i):
     return m.group(1) if m else None
 
 def referans_bul(klasor, acik):
-    adaylar = [acik] if acik else sorted(glob.glob(os.path.join(klasor, '**', 'index.html'), recursive=True))
+    if acik:
+        adaylar = [acik]
+    else:
+        hepsi = glob.glob(os.path.join(klasor, '**', '*.html'), recursive=True)
+        adaylar = sorted(hepsi, key=lambda y: (os.path.basename(y) != 'index.html', y.count(os.sep), y))
     for y in adaylar:
-        if y and os.path.exists(y):
-            s = open(y, encoding='utf-8').read()
-            if 'id="navy-gold"' in s:
+        if y and os.path.exists(y) and not y.endswith('.bak'):
+            try:
+                s = open(y, encoding='utf-8', errors='replace').read()
+            except Exception:
+                continue
+            if 'id="navy-gold"' in s and 'id="theme-toggle-js"' in s:
                 return y, s
-    sys.exit('Tema içeren bir index.html bulunamadı (id="navy-gold" bloğu olmalı). --index ile göster.')
+    sys.exit('HATA: Tema içeren index.html bulunamadı.\n'
+             '  -> Bu konuşmada verdiğim TEMALI index.html dosyasını sitenin kök klasörüne koy\n'
+             '     (eski index.html\'in üstüne yaz), sonra betiği tekrar çalıştır.\n'
+             '  -> Ya da elle göster: python tema_uygula.py . --index yol/index.html')
 
 def yerlestir(s, tag, i, icerik, once='</head>'):
     yeni = '<%s id="%s">%s</%s>\n' % (tag, i, icerik, tag)
@@ -148,7 +162,7 @@ def main():
     acik = None
     if '--index' in a:
         k = a.index('--index'); acik = a[k + 1]; del a[k:k + 2]
-    klasor = a[0] if a else '.'
+    klasor = a[0] if a else os.path.dirname(os.path.abspath(__file__))
     yol, rs = referans_bul(klasor, acik)
     ref = {i: blok(rs, 'style', i) for i in BLOKLAR}
     eksik = [i for i, v in ref.items() if v is None]
@@ -166,6 +180,9 @@ def main():
     dosyalar = []
     for desen in ('il-*.html', 'iibf-*.html'):
         dosyalar += glob.glob(os.path.join(klasor, '**', desen), recursive=True)
+    if not dosyalar:
+        print('UYARI: il-*.html / iibf-*.html dosyası bulunamadı. Taranan klasör:', os.path.abspath(klasor))
+        print('       Betiği sitenin kök klasörüne koy ya da klasör yolunu ver: python tema_uygula.py C:\\yol\\site')
     n = 0
     for f in sorted(set(dosyalar)):
         ad = os.path.basename(f)
@@ -195,4 +212,9 @@ def main():
             print('değişiklik yok:', os.path.relpath(f, klasor))
     print('Toplam güncellenen dosya:', n)
 
-main()
+if __name__ == '__main__':
+    try:
+        main()
+    finally:
+        if len(sys.argv) == 1 and sys.stdin and sys.stdin.isatty():
+            input('\nBitti. Kapatmak için Enter...')
