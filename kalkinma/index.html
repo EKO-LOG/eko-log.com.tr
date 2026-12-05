@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Genel Kalkınma – Türkiye’nin 81 İli | Ekonomi ve Diyalog Topluluğu</title>
+<meta name="theme-color" content="#08121f">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
@@ -230,6 +231,340 @@ body.eu-min header .bar{box-shadow:none!important}
 body.hasann header{top:calc(54px + env(safe-area-inset-top,0px))}
 body.hasann .aurora.banner{border-top:44px solid transparent}
 </style>
+<style id="navy-gold">
+/* Lacivert + altın tema (tüm sayfalar) */
+html:root:root:root{--red:#d9b26a;--bg:#08121f;--surf:#0e1b2e;--ink:#e9eef6;--mut:#8fa0b8;--line:#1e3050;--soft:#14263f;--g1:#c9a05a;--g2:#e8cb8f;--glass:rgba(10,22,38,.86);--gold:#c9a05a;--grn:#22a67a;--blu:#3b6fe0;color-scheme:dark}
+body{background:radial-gradient(1200px 600px at 50% -10%,#0f2038,transparent 70%),var(--bg)}
+.bar{border:1px solid var(--line);box-shadow:0 10px 30px -18px #000}
+nav a.on,.btn.grad{background:linear-gradient(120deg,var(--g1),var(--g2));color:#1b1407}
+.btn{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.brand img{box-shadow:0 0 0 2px var(--g1)}
+
+/* ===== Ana sayfa: yeni tasarım ===== */
+#p-home .app{max-width:700px;width:calc(100% - 24px);margin:84px auto 14px;border:1px solid var(--line);border-radius:28px;background:rgba(12,24,41,.92);overflow:hidden}
+#p-home .tkr{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;padding:18px 16px;border-bottom:1px solid var(--line);font-size:16px;color:var(--mut)}
+#p-home .tkr b{color:var(--g2);font-weight:500;margin-left:6px}#p-home .tkr .up{color:var(--grn)}#p-home .tkr .dn{color:#e5707a}
+#p-home .tkr span+span::before,#p-home .ft span+span::before{content:"";display:inline-block;width:5px;height:5px;margin-right:18px;border-radius:50%;background:#2a3d5c;vertical-align:middle}
+#p-home .in{padding:18px 18px 4px}
+#p-home .aurora.hdw{background:none;color:inherit;overflow:visible;isolation:auto}
+#p-home .hd{display:flex;align-items:center;gap:14px;padding-bottom:18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+#p-home .logo{width:58px;height:58px;border-radius:50%;flex:none;overflow:hidden;box-shadow:0 0 0 2px #2b4670,0 0 18px -4px var(--blu);background:#0b1930}
+#p-home .logo img{width:100%;height:100%;object-fit:cover;display:block}
+#p-home .ttl{flex:1 1 210px;font-size:19px;line-height:1.3;margin:0;font-family:inherit;font-weight:400;letter-spacing:0}#p-home .ttl b{font-weight:800}#p-home .ttl span{color:var(--mut)}
+#p-home .site{width:100%;text-align:right;font-size:13px;color:var(--mut);margin-bottom:-8px}
+#p-home .btns{display:flex;gap:10px;margin-left:auto}
+#p-home .b{font:600 15px system-ui,sans-serif;padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:#0b1626;color:var(--ink);text-decoration:none;box-shadow:none}
+#p-home .b.g{background:linear-gradient(180deg,#d4ad6d,#b88f52);border-color:transparent;color:#1b1407}
+#p-home .c{--c:var(--gold);display:block;margin:16px 0;border-radius:18px;padding:18px;background:var(--surf);border:1px solid var(--c);box-shadow:inset 0 0 40px -26px var(--c),0 14px 30px -22px #000;color:var(--ink);text-decoration:none}
+#p-home .c.gr{--c:var(--grn)}#p-home .c.bl{--c:var(--blu)}
+#p-home .c h2{margin:0;font:500 22px/1.3 system-ui,sans-serif;letter-spacing:0}#p-home .c h2 em{font-style:normal;color:var(--g2)}
+#p-home .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#p-home .pill{font-size:12px;font-weight:600;padding:4px 10px;border-radius:7px;background:linear-gradient(180deg,#d4ad6d,#b88f52);color:#1b1407;white-space:nowrap}
+#p-home .news{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;margin-top:20px;min-height:140px;align-items:start}
+#p-home .n{border-left:4px solid var(--gold);padding-left:12px;font-size:17px;line-height:1.35}#p-home .n:nth-child(1){border-color:#34455f}#p-home .n i{font-style:normal;color:var(--gold)}#p-home .n u{text-decoration:none;color:var(--mut)}
+#p-home .dots{display:flex;gap:10px;justify-content:center;margin-top:8px}#p-home .dots button{width:12px;height:12px;border-radius:50%;border:0;background:#2a3d5c;padding:0;min-width:0}#p-home .dots button.on{background:var(--gold)}
+#p-home table{width:100%;border-collapse:collapse;margin-top:12px}#p-home th{font-weight:400;color:var(--mut);text-align:left;padding:8px 0 10px;font-size:15px}
+#p-home th:last-child,#p-home td:last-child{text-align:right}#p-home td{padding:11px 0;border-top:1px solid var(--line);font-size:17px}
+#p-home td.f{display:flex;gap:12px;align-items:center}#p-home .ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;flex:none}
+#p-home .pos{color:var(--grn)}#p-home .neg{color:#e5707a}
+#p-home .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}#p-home .two .c{margin:0;display:flex;flex-direction:column;position:relative}
+#p-home .big{font-size:23px;line-height:1.3;margin:20px 0 10px;font-weight:500}#p-home .sub{color:var(--mut);font-size:15px}
+#p-home .term small{display:block;font-size:19px}#p-home .term h3{margin:6px 0;font-size:28px;color:var(--gold);font-weight:800}
+#p-home .term p{margin:0 0 14px;color:var(--mut);font-size:14.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#p-home .term .b{align-self:flex-start;margin-top:auto}#p-home .bm{position:absolute;right:16px;top:14px}
+#p-home .key{display:flex;align-items:center;justify-content:space-between;gap:12px}#p-home .key h2{font:800 32px/1.15 system-ui,sans-serif;color:var(--gold)}
+#p-home .key .b{display:inline-block;margin-top:14px;padding:6px 16px;background:linear-gradient(180deg,#d4ad6d,#b88f52);color:#1b1407;border:0}
+#p-home .pt{width:120px;height:120px;border-radius:50%;flex:none;border:2px solid #7d6439;box-shadow:0 0 24px -6px var(--gold);background:radial-gradient(circle at 50% 40%,#e9cf9a,#a98448);display:grid;place-items:center;overflow:hidden}
+#p-home .pt img{width:100%;height:100%;object-fit:cover;filter:sepia(.35)}
+#p-home .sep{height:1px;background:var(--line)}
+#p-home .sim h2{display:flex;gap:12px;align-items:center}#p-home .sim h2 span,#p-home .tl span{color:var(--mut)}
+#p-home svg.ch{width:100%;height:auto;margin-top:12px;display:block}
+#p-home .tl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}#p-home .tl .c{margin:0;padding:14px 16px;display:flex;align-items:center;gap:12px;font-size:19px}
+#p-home .ft{max-width:700px;width:calc(100% - 24px);margin:0 auto 40px;padding:16px;border:1px solid var(--gold);border-radius:18px;text-align:center;font-size:18px;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;background:rgba(15,29,49,.85)}
+#p-home .ft b{color:var(--g2);font-weight:600}
+#p-home .pscr{max-height:330px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin-top:12px;padding-right:4px;scrollbar-width:thin;scrollbar-color:#3b5bb5 transparent;-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent)}
+#p-home .pscr.end{-webkit-mask-image:none;mask-image:none}
+#p-home .pscr::-webkit-scrollbar{width:5px}#p-home .pscr::-webkit-scrollbar-thumb{background:#3b5bb5;border-radius:9px}
+#p-home .pscr table{margin-top:0}#p-home .pscr thead th{position:sticky;top:0;background:var(--surf);z-index:1}
+#p-home .pscr th{white-space:nowrap}#p-home .pscr td{white-space:nowrap;font-size:16px}#p-home td.f{white-space:normal}
+#p-home .phint{text-align:center;font-size:12.5px;color:var(--mut);margin-top:8px}#p-home .phint.hide{visibility:hidden}
+#p-home .ic.sm{font-size:10px}
+#p-home .gz .gzh{color:inherit;text-decoration:none}
+#p-home .pill{display:inline-flex;align-items:center;gap:6px}#p-home .pill .live{width:7px;height:7px;border-radius:50%;background:#1b1407;animation:gzl 1.4s ease-in-out infinite}
+@keyframes gzl{50%{opacity:.25}}
+#p-home .gzf{display:flex;gap:6px;margin-top:14px}#p-home .gzf button{font:600 13px system-ui,sans-serif;padding:5px 12px;border-radius:8px;border:1px solid var(--line);background:#0b1626;color:var(--mut);cursor:pointer;min-width:0}
+#p-home .gzf button.on{background:linear-gradient(180deg,#d4ad6d,#b88f52);color:#1b1407;border-color:transparent}
+#p-home .gz .news{margin-top:14px;min-height:150px;overflow:hidden}
+#p-home .gz .n{display:block;color:var(--ink);text-decoration:none;animation:gzin .5s cubic-bezier(.2,.8,.2,1) both}
+#p-home .gz .n:nth-child(2){animation-delay:.07s}#p-home .gz .n:nth-child(3){animation-delay:.14s}#p-home .gz .n:nth-child(4){animation-delay:.21s}
+#p-home .gz .n:hover b{color:var(--g2)}
+#p-home .gz .n b{font-weight:500;transition:color .2s}
+#p-home .gz .n.dg{border-color:var(--blu)}#p-home .gz .n.dg i{color:#7fa3f0}
+#p-home .gz .n i{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:2px}
+#p-home .gz .n:nth-child(1){border-color:var(--gold)}#p-home .gz .n.dg:nth-child(1){border-color:var(--blu)}
+@keyframes gzin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#p-home .gzb{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}#p-home .gzb .dots{margin:0;justify-content:flex-start;flex-wrap:wrap}
+#p-home .gzall{font:600 14px system-ui,sans-serif;color:var(--g2);text-decoration:none;white-space:nowrap}
+#p-home .gzp{height:2px;background:var(--line);border-radius:2px;margin-top:12px;overflow:hidden}#p-home .gzp i{display:block;height:100%;width:0;background:var(--gold)}
+#p-home .gzp i.run{animation:gzp var(--t,6s) linear forwards}#p-home .gz:hover .gzp i.run,#p-home .gz:focus-within .gzp i.run{animation-play-state:paused}
+@keyframes gzp{to{width:100%}}
+@media (prefers-reduced-motion:reduce){#p-home .gz .n,#p-home .pill .live{animation:none}}
+#p-home .gs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+#p-home .gsi{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;background:var(--surf);border:1px solid var(--line);color:var(--ink);text-decoration:none;box-shadow:0 12px 26px -22px #000;transition:border-color .2s,transform .2s}
+#p-home .gsi:hover{border-color:var(--gold);transform:translateY(-2px)}
+#p-home .gsi small{font-size:12.5px;color:var(--mut)}#p-home .gsi b{font:800 22px/1.15 system-ui,sans-serif;color:var(--g2);font-variant-numeric:tabular-nums}#p-home .gsi span{font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#p-home .tb h2{display:flex;align-items:center;gap:10px}#p-home .tb h2 svg{color:var(--gold);flex:none}
+#p-home .tbd{font:600 13px system-ui,sans-serif;color:var(--g2);border:1px solid var(--line);border-radius:8px;padding:4px 10px;white-space:nowrap}
+#p-home .tbx{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:start;margin-top:16px;min-height:96px;animation:gzin .45s cubic-bezier(.2,.8,.2,1) both}
+#p-home .tbx .y{grid-row:span 3;font:800 38px/1 system-ui,sans-serif;color:var(--gold);font-variant-numeric:tabular-nums;padding-right:14px;border-right:2px solid var(--line)}
+#p-home .tbx .w{font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+#p-home .tbx h3{margin:0;font:600 19px/1.3 system-ui,sans-serif;color:var(--ink)}#p-home .tbx p{margin:2px 0 0;font-size:15px;line-height:1.5;color:var(--mut)}
+#p-home .tbn{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+#p-home .tbn button{width:32px;height:32px;min-width:0;border-radius:9px;border:1px solid var(--line);background:#0b1626;color:var(--g2);font:600 18px/1 system-ui;cursor:pointer;padding:0}
+#p-home .tbn button:hover{border-color:var(--gold)}
+#p-home .tbn a{margin-left:auto;color:var(--g2);text-decoration:none;font-weight:600;white-space:nowrap}
+@media(max-width:520px){#p-home .gs{grid-template-columns:1fr 1fr}#p-home .tbx .y{font-size:30px;padding-right:10px}#p-home .tbn a{font-size:12.5px}}
+html[data-theme="light"] #p-home .gsi{box-shadow:0 10px 24px -22px rgba(19,34,58,.4)}html[data-theme="light"] #p-home .tbn button{background:#fff}
+#p-home .gzf a{font:600 13px system-ui,sans-serif;padding:6px 12px;border-radius:8px;border:1px solid var(--gold);background:#0b1626;color:var(--g2);text-decoration:none;white-space:nowrap}
+#p-home .gzf a.dg{border-color:var(--blu);color:#8fb0f5}#p-home .gzf a:hover{background:linear-gradient(180deg,#d4ad6d,#b88f52);color:#1b1407;border-color:transparent}
+#p-home .gzf{flex-wrap:wrap}
+html[data-theme="light"] #p-home .gzf a{background:#fff}html[data-theme="light"] #p-home .gzf a.dg{color:var(--blu)}
+#p-home .ev .gzh{color:inherit;text-decoration:none}
+#p-home .evx{min-height:118px}
+#p-home .evi{display:block;color:var(--ink);text-decoration:none;animation:gzin .45s cubic-bezier(.2,.8,.2,1) both}
+#p-home .evi .big{margin:16px 0 8px}#p-home .evi:hover .big{color:var(--g2)}
+#p-home .evi .k{display:inline-block;font:700 11.5px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--grn);margin-top:14px}
+#p-home .evi .cd{display:inline-flex;gap:6px;align-items:center;margin-top:10px;font:600 13px system-ui,sans-serif;color:var(--grn);border:1px solid var(--grn);border-radius:8px;padding:4px 10px}
+#p-home .evb{display:flex;align-items:center;justify-content:space-between;margin-top:12px}#p-home .evb .dots{margin:0}#p-home .evb .dots button.on{background:var(--grn)}
+#p-home .evn{font-size:12.5px;color:var(--mut)}
+#p-home #evp i{background:var(--grn)}
+#p-home .evb[hidden],#p-home .gzp[hidden],#p-home .dots[hidden]{display:none!important}
+#p-home #nxt{display:none!important}
+#p-home #poll{margin:16px 0 0!important;padding:0!important}
+@media(max-width:520px){#p-home .news,#p-home .two,#p-home .tl{grid-template-columns:1fr}#p-home .key h2{font-size:26px}#p-home .ft{font-size:16px}}
+</style>
+<style id="navy-gold-all">
+/* ===== Lacivert + altın: tüm alt sayfalar, üst şerit ve çekmece menü ===== */
+html{--hdr:calc(46px + env(safe-area-inset-top,0px))}
+/* Duyuru şeridi: ince, lacivert */
+#ann{background:#0b1626!important;color:var(--g2)!important;font:600 13px/20px system-ui,sans-serif!important;padding:6px 12px!important;padding-top:calc(6px + env(safe-area-inset-top,0px))!important;border-bottom:1px solid var(--line)}
+#ann .annsep{width:6px;height:6px;margin:0 18px;background:var(--gold);box-shadow:none}
+/* Menü satırı: küçük ve içeriğin üstünde kendi şeridinde */
+body.hasann header{top:calc(38px + env(safe-area-inset-top,0px))!important}
+body:not(.hasann) header{top:calc(6px + env(safe-area-inset-top,0px))!important}
+header .mbtn{width:38px!important;height:38px!important;margin:0!important}
+header .mbtn img,body.eu-min header .mbtn img{width:32px!important;height:32px!important;background:#0b1930!important;box-shadow:0 0 0 1.5px var(--g1)!important}
+header .mbtn[aria-expanded="true"] img{box-shadow:0 0 0 2.5px var(--g2)!important}
+html.dm-on header .brand-txt{font:800 19px/1 system-ui,sans-serif!important;letter-spacing:.02em!important;background:none!important;color:var(--ink)!important;-webkit-text-fill-color:currentColor;text-shadow:none!important;padding:4px 2px!important}
+header .brand-txt::after{background:var(--gold)!important;width:5px;height:5px}
+#p-home .app{margin-top:calc(86px + env(safe-area-inset-top,0px))}
+body:not(.hasann) #p-home .app{margin-top:calc(54px + env(safe-area-inset-top,0px))}
+#sbtn{background:linear-gradient(180deg,#d4ad6d,#b88f52)!important;color:#1b1407!important;box-shadow:0 10px 24px -10px #000!important;border:0!important}
+
+/* Alt sayfa başlıkları: renkli aurora yerine ana sayfadaki lacivert kart */
+.page:not(#p-home) .aurora.banner{background:rgba(12,24,41,.92)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:28px;width:calc(100% - 24px);max-width:1084px;margin:calc(86px + env(safe-area-inset-top,0px)) auto 0!important;padding:22px 0 22px!important;box-shadow:inset 0 0 60px -40px var(--gold),0 14px 30px -22px #000;overflow:hidden}
+body:not(.hasann) .page:not(#p-home) .aurora.banner{margin-top:calc(54px + env(safe-area-inset-top,0px))!important}
+body.hasann .page:not(.sim)>.aurora:first-child{border-top-width:1px!important;border-top-color:var(--line)!important}
+.page:not(#p-home) .aurora.banner>i{display:none!important}
+.page:not(#p-home) .aurora.banner .wrap{padding-left:18px;padding-right:18px}
+.page:not(#p-home) .aurora.banner h1,.page:not(#p-home) .aurora.banner h2{font:800 clamp(26px,6vw,40px)/1.15 system-ui,sans-serif!important;letter-spacing:0!important;color:var(--ink)!important;background:none!important;-webkit-text-fill-color:currentColor}
+.page:not(#p-home) .aurora.banner p{color:var(--mut)!important;font-size:16px!important;line-height:1.5;margin-top:8px!important}
+.page:not(#p-home) .crumb{background:#0b1626!important;border:1px solid var(--line);color:var(--mut);font:600 12.5px system-ui,sans-serif;padding:4px 12px;margin-bottom:12px;backdrop-filter:none}
+.page:not(#p-home) .crumb a{color:var(--g2)}
+.page:not(#p-home) .aurora.banner .eu-bar span,.page:not(#p-home) .aurora.banner .eu-rt{border-color:var(--line)!important;color:var(--mut)!important;background:#0b1626!important}
+.page:not(#p-home) .aurora.banner+.wave,.page:not(#p-home)>.wave{display:none!important}
+.page:not(#p-home) .wrap.content{padding-top:18px}
+
+/* Kutucuklar: altın / yeşil / mavi kenarlı lacivert kart */
+.page .tile{--c:var(--gold);background:var(--surf)!important;color:var(--ink)!important;border:1px solid var(--c);border-radius:18px!important;padding:18px 18px 16px!important;min-height:0!important;justify-content:flex-start!important;box-shadow:inset 0 0 40px -26px var(--c),0 14px 30px -22px #000!important}
+.page .tile:nth-child(3n+2){--c:var(--grn)}.page .tile:nth-child(3n){--c:var(--blu)}
+.page .tile::before{display:none!important}
+.page .tile small{color:var(--g2)!important;opacity:1!important;font:600 12.5px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.page .tile h3{font:500 22px/1.25 system-ui,sans-serif!important;letter-spacing:0!important;color:var(--ink)!important;margin:0 44px 6px 0!important}
+.page .tile p{color:var(--mut)!important;opacity:1!important;font-size:14.5px!important;line-height:1.5}
+.page .tile .go{width:32px!important;height:32px!important;right:14px!important;top:14px!important;font-size:15px!important;background:#0b1626!important;border:1px solid var(--c);color:var(--g2);backdrop-filter:none}
+.page .tile:hover{transform:translateY(-3px)}
+
+/* Kartlar, başlıklar, düğmeler, sekme çipleri */
+.page:not(#p-home) .card,.page:not(#p-home) .ik-card,.page:not(#p-home) .fact{background:var(--surf)!important;border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:0 14px 30px -22px #000!important}
+.page:not(#p-home):not(.sim) .content h2,.page:not(#p-home):not(.sim) .content h3,.page:not(#p-home):not(.sim) .content h4{font-family:system-ui,sans-serif;letter-spacing:0}
+.page:not(#p-home) .content h2{font-weight:700}
+.page:not(#p-home) .fact b{color:var(--g2)!important;background:none!important;-webkit-text-fill-color:currentColor}
+.page:not(#p-home) .btn{border-radius:10px!important;padding:10px 18px!important;font:600 15px system-ui,sans-serif!important}
+.page:not(#p-home) .btn:not(.grad):not(.wa):not(.ig):not(.li){background:#0b1626!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:none}
+.page:not(#p-home) .btn.grad{background:linear-gradient(180deg,#d4ad6d,#b88f52)!important;color:#1b1407!important}
+.hub-nav a,.np-nav a,.np-nav button,.ad-nav a,.fmx-tabs a,.fmx-tabs button{background:#0b1626!important;border:1px solid var(--line)!important;color:var(--ink)!important;border-radius:10px!important;font-family:system-ui,sans-serif!important}
+.hub-nav a.on,.np-nav a.on,.np-nav button.on,.fmx-tabs a.on,.fmx-tabs button.on,.hub-nav a[aria-current],.np-nav [aria-selected="true"],.fmx-tabs [aria-selected="true"]{background:linear-gradient(180deg,#d4ad6d,#b88f52)!important;color:#1b1407!important;border-color:transparent!important}
+
+/* ===== Çekmece menü: lacivert + altın ===== */
+.dm-ov{background:rgba(4,10,20,.66)!important}
+.dm-panel{background:linear-gradient(180deg,#0e1b2e,#08121f)!important;color:var(--ink)!important;border-left:1px solid var(--line);width:min(84vw,380px)!important;box-shadow:-24px 0 60px -20px #000!important}
+.dm-top{padding:10px 12px 10px 18px!important;border-bottom:1px solid var(--line)!important;gap:10px!important}
+.dm-top img{width:32px!important;height:32px!important;background:#0b1930!important;box-shadow:0 0 0 1.5px var(--g1)}
+.dm-top b{font:800 18px/1 system-ui,sans-serif!important;letter-spacing:.02em!important;background:none!important;color:var(--ink)!important;-webkit-text-fill-color:currentColor}
+.dm-top b::after{content:" · Menü";font-weight:400;color:var(--mut)}
+.dm-x{width:38px!important;height:38px!important;background:#0b1626!important;border:1px solid var(--line)!important;color:var(--g2)!important}
+.dm-x svg{width:18px!important;height:18px!important}
+.dm-list{padding:8px 0!important}
+.dm-list li{border-bottom:1px solid var(--line)!important}
+.dm-list .dm-sub li{border:0!important}
+.dm-list a{min-height:50px!important;padding:10px 18px!important;color:var(--ink)!important;font:500 16.5px/1.3 system-ui,sans-serif!important}
+.dm-list a:hover{background:rgba(201,160,90,.07)!important}
+.dm-list a.on{background:rgba(201,160,90,.1)!important;color:var(--g2)!important;font-weight:700!important}
+.dm-list a.on::before{background:linear-gradient(180deg,var(--g2),var(--g1))!important}
+.dm-list a:focus-visible,.dm-list .dm-tg:focus-visible{outline-color:var(--g2)!important}
+.dm-list a>svg{color:var(--gold)}
+.dm-list .dm-tg{width:32px!important;height:32px!important;margin:0 14px 0 4px!important;border:1px solid var(--line)!important;background:#0b1626!important;color:var(--g2)!important}
+.dm-list .dm-tg svg{width:15px!important;height:15px!important}
+.dm-list .dm-tg:hover{border-color:var(--g1)!important}
+.dm-item.open>.dm-row .dm-tg{background:linear-gradient(180deg,#d4ad6d,#b88f52)!important;color:#1b1407!important;box-shadow:0 5px 16px -6px rgba(201,160,90,.7)!important}
+.dm-list .dm-sub{background:rgba(8,18,31,.6)!important}
+.dm-list .dm-sub::before{left:26px!important;background:var(--line)!important}
+.dm-list .dm-sub a{min-height:42px!important;padding:8px 18px 8px 42px!important;font-size:15px!important;color:var(--mut)!important}
+.dm-list .dm-sub a:hover{color:var(--ink)!important}
+.dm-list .dm-sub a.on{color:var(--g2)!important}
+.dm-list .dm-sub a.on::before{left:24px!important}
+</style>
+<style id="navy-gold-light">
+/* ===== Açık mod (krem + lacivert + altın). Menünün altındaki anahtar: localStorage 'eko-tema' = light / dark ===== */
+html[data-theme="light"]:root:root:root{--red:#a87a32;--bg:#f5f2eb;--surf:#ffffff;--ink:#13223a;--mut:#5d6b80;--line:#e2ddd2;--soft:#efebe2;--g1:#b8893f;--g2:#9a6f2c;--glass:rgba(255,255,255,.9);--gold:#b8893f;--grn:#1a8a62;--blu:#2f5fcf;color-scheme:light}
+html[data-theme="light"] body{background:radial-gradient(1200px 600px at 50% -10%,#fffaf0,transparent 70%),var(--bg)!important;color:var(--ink)}
+html[data-theme="light"] #ann{background:#13223a!important;color:#f1d9a6!important;border-bottom-color:#13223a}
+html[data-theme="light"] header .mbtn img,html[data-theme="light"] .dm-top img{background:#fff!important}
+html[data-theme="light"] header .brand-txt{color:var(--ink)!important}
+/* ana sayfa */
+html[data-theme="light"] #p-home .app{background:rgba(255,255,255,.88);box-shadow:0 20px 50px -30px rgba(19,34,58,.35)}
+html[data-theme="light"] #p-home .logo{background:#fff;box-shadow:0 0 0 2px #e2ddd2,0 0 18px -6px var(--gold)}
+html[data-theme="light"] #p-home .b,html[data-theme="light"] #p-home .gzf button{background:#fff}
+html[data-theme="light"] #p-home .b.g,html[data-theme="light"] #p-home .gzf button.on{background:linear-gradient(180deg,#d4ad6d,#b88f52);color:#1b1407}
+html[data-theme="light"] #p-home .c{box-shadow:inset 0 0 40px -30px var(--c),0 12px 28px -22px rgba(19,34,58,.35)}
+html[data-theme="light"] #p-home .dots button{background:#d8d2c4}html[data-theme="light"] #p-home .dots button.on{background:var(--gold)}
+html[data-theme="light"] #p-home .ft{background:rgba(255,255,255,.9)}
+html[data-theme="light"] #p-home .neg{color:#c0392b}
+html[data-theme="light"] #p-home .gz .n.dg i{color:var(--blu)}
+html[data-theme="light"] #p-home .term h3,html[data-theme="light"] #p-home .key h2{color:var(--g2)}
+/* alt sayfalar */
+html[data-theme="light"] .page:not(#p-home) .aurora.banner{background:rgba(255,255,255,.92)!important;box-shadow:inset 0 0 60px -44px var(--gold),0 14px 30px -24px rgba(19,34,58,.35)}
+html[data-theme="light"] .page:not(#p-home) .crumb,html[data-theme="light"] .page:not(#p-home) .aurora.banner .eu-bar span,html[data-theme="light"] .page:not(#p-home) .aurora.banner .eu-rt{background:var(--soft)!important}
+html[data-theme="light"] .page .tile{box-shadow:inset 0 0 40px -30px var(--c),0 12px 28px -22px rgba(19,34,58,.3)!important}
+html[data-theme="light"] .page .tile .go{background:#fff!important}
+html[data-theme="light"] .page:not(#p-home) .card,html[data-theme="light"] .page:not(#p-home) .ik-card,html[data-theme="light"] .page:not(#p-home) .fact{box-shadow:0 12px 28px -24px rgba(19,34,58,.35)!important}
+html[data-theme="light"] .page:not(#p-home) .btn:not(.grad):not(.wa):not(.ig):not(.li),html[data-theme="light"] :is(.hub-nav a,.np-nav a,.np-nav button,.ad-nav a,.fmx-tabs a,.fmx-tabs button){background:#fff!important}
+html[data-theme="light"] :is(.hub-nav a.on,.np-nav a.on,.np-nav button.on,.fmx-tabs a.on,.fmx-tabs button.on,.hub-nav a[aria-current],.np-nav [aria-selected="true"],.np-nav [aria-pressed="true"],.fmx-tabs [aria-selected="true"]){background:linear-gradient(180deg,#d4ad6d,#b88f52)!important;color:#1b1407!important}
+/* çekmece */
+html[data-theme="light"] .dm-ov{background:rgba(19,34,58,.35)!important}
+html[data-theme="light"] .dm-panel{background:linear-gradient(180deg,#ffffff,#f5f2eb)!important;box-shadow:-24px 0 60px -24px rgba(19,34,58,.45)!important}
+html[data-theme="light"] .dm-x,html[data-theme="light"] .dm-list .dm-tg{background:#fff!important;color:var(--g2)!important}
+html[data-theme="light"] .dm-item.open>.dm-row .dm-tg{background:linear-gradient(180deg,#d4ad6d,#b88f52)!important;color:#1b1407!important}
+html[data-theme="light"] .dm-list .dm-sub{background:rgba(239,235,226,.7)!important}
+html[data-theme="light"] .dm-list a:hover{background:rgba(184,137,63,.08)!important}
+html[data-theme="light"] .dm-list a.on{background:rgba(184,137,63,.12)!important}
+
+/* Menünün altındaki tema anahtarı */
+.dm-foot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-top:1px solid var(--line);color:var(--mut);font:600 14px system-ui,sans-serif}
+.dm-seg{display:flex;padding:3px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+.dm-seg button{display:flex;align-items:center;gap:6px;border:0;background:none;color:var(--mut);font:600 14px system-ui,sans-serif;padding:7px 12px;border-radius:9px;cursor:pointer;min-width:0}
+.dm-seg button svg{width:16px;height:16px}
+.dm-seg button[aria-pressed="true"]{background:linear-gradient(180deg,#d4ad6d,#b88f52);color:#1b1407;box-shadow:0 4px 12px -6px rgba(184,137,63,.8)}
+.dm-seg button:focus-visible{outline:2px solid var(--g2);outline-offset:2px}
+html.tm-anim,html.tm-anim *{transition:background-color .3s,color .3s,border-color .3s!important}
+</style>
+<style id="premium-feel">
+/* ===== Premium dokunuş hissi ===== */
+:root{--spring:cubic-bezier(.22,1,.36,1);--press:cubic-bezier(.3,.7,.4,1)}
+html{-webkit-tap-highlight-color:transparent}
+a,button,.tile,.card,.chip{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn,.chip,.np-nav button,.fmx-tabs a,.mz-chip{position:relative;overflow:hidden;-webkit-user-select:none;user-select:none}
+/* Butonlar */
+.btn{transition:transform .45s var(--spring),box-shadow .45s var(--spring),background-color .3s,filter .3s;box-shadow:0 1px 2px rgba(30,10,30,.08),0 6px 16px -8px rgba(30,10,30,.28)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(30,10,30,.08),0 16px 30px -12px rgba(30,10,30,.42)}
+.btn:active{transform:translateY(0) scale(.965);box-shadow:0 1px 2px rgba(30,10,30,.12),0 3px 8px -4px rgba(30,10,30,.3);transition-duration:.12s;transition-timing-function:var(--press)}
+.btn.grad{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 2px rgba(30,10,30,.1),0 10px 22px -10px color-mix(in srgb,var(--g1) 75%,transparent)}
+.btn.grad:hover{filter:saturate(1.12) brightness(1.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 4px rgba(30,10,30,.1),0 18px 32px -12px color-mix(in srgb,var(--g1) 80%,transparent)}
+.btn.grad::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
+.btn.grad:hover::after{transform:translateX(120%);transition:transform .9s var(--spring)}
+.btn.line,.btn.line:hover{box-shadow:inset 0 0 0 2px currentColor}
+.btn[disabled],.btn.is-off{transform:none!important;filter:none!important}
+/* Kutular */
+.tile{transition:transform .55s var(--spring),box-shadow .55s var(--spring);box-shadow:0 2px 4px rgba(30,10,30,.06),0 14px 28px -18px rgba(30,10,30,.45)}
+.tile:hover{transform:translateY(-7px) scale(1.012);box-shadow:0 4px 8px rgba(30,10,30,.08),0 30px 50px -22px rgba(30,10,30,.55)}
+.tile:active{transform:translateY(-1px) scale(.975);box-shadow:0 2px 6px rgba(30,10,30,.1),0 10px 20px -14px rgba(30,10,30,.5);transition-duration:.14s;transition-timing-function:var(--press)}
+.tile::before{transition:transform .9s var(--spring)}
+.tile:hover::before{transform:translate(-14px,10px) scale(1.12)}
+.tile .go{transition:transform .5s var(--spring),background-color .3s}
+.tile:hover .go{background:rgba(255,255,255,.38)}
+.card{transition:transform .5s var(--spring),box-shadow .5s var(--spring),border-color .3s}
+a>.card:hover,.card[role=button]:hover{transform:translateY(-3px);box-shadow:0 22px 38px -22px rgba(60,10,40,.5);border-color:color-mix(in srgb,var(--g1) 35%,var(--line))}
+a>.card:active{transform:scale(.985);transition-duration:.12s}
+/* Sekmeler, filtreler, menü */
+.chip,.mz-chip{transition:transform .4s var(--spring),background-color .3s,color .3s,box-shadow .3s}
+.chip:hover,.mz-chip:hover{transform:translateY(-1px)}
+.chip:active,.mz-chip:active,.fmx-tabs a:active{transform:scale(.94);transition-duration:.1s}
+.fmx-tabs a{transition:transform .4s var(--spring),background-color .3s,color .3s,border-color .3s,box-shadow .3s}
+.fmx-tabs a:hover{border-color:var(--ink);transform:translateY(-1px)}
+.fmx-tabs a.on{box-shadow:0 8px 18px -10px rgba(30,10,30,.55)}
+.np-nav button{transition:background-color .3s,color .3s,transform .3s var(--spring)}
+.np-nav button:not([aria-pressed=true]):hover{background:var(--soft)}
+.np-nav button:active{transform:scale(.95)}
+/* Üst menü: sade ve sabit; sadece yumuşak renk geçişi */
+header nav a{transition:background-color .25s ease,color .25s ease}
+header nav a:not(.on):active{background:var(--soft)}
+header nav a:focus-visible{outline-offset:-3px}
+/* Haber/etkinlik kartları */
+.feed>article{transition:transform .45s var(--spring)}
+.feed>article:active{transform:scale(.99)}
+.feed>article .cimg{transition:transform .8s var(--spring),filter .4s}
+.feed>article:hover .cimg{transform:scale(1.025)}
+/* Odak halkası */
+:is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2.5px solid color-mix(in srgb,var(--g1,var(--red)) 80%,#fff);outline-offset:3px;border-radius:inherit;transition:outline-offset .2s var(--spring)}
+/* Dalga efekti */
+.rp{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.22;transform:scale(0);animation:rp .65s var(--spring) forwards;z-index:0}
+.tile .rp{background:#fff;opacity:.28}
+.btn.grad .rp{background:#fff;opacity:.35}
+@keyframes rp{to{transform:scale(1);opacity:0}}
+/* Sayfa girişi daha yumuşak */
+.page.on{animation-timing-function:var(--spring)}
+@media(hover:none){.tile:hover,.btn:hover,.card:hover{transform:none}.btn.grad:hover::after{transform:translateX(-120%)}}
+@media(prefers-reduced-motion:reduce){.rp{display:none}.btn,.tile,.chip,.card{transition:none!important}}
+</style>
+<style id="theme-extra">
+/* ===== Kalkınma sayfası: lacivert + altın uyumu (index.html'deki alt sayfa kartıyla aynı) ===== */
+html:root:root:root{--ac2:#7f9cf5;--ok:#3ecf9b;--bad:#e5707a;--ac:var(--g2);--card:var(--surf)}
+html[data-theme="light"]:root:root:root{--ac2:#2f5fcf;--ok:#1a8a62;--bad:#c0392b;--ac:var(--g2)}
+body>.aurora.banner{background:rgba(12,24,41,.92)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:28px;width:calc(100% - 24px);max-width:1084px;margin:calc(86px + env(safe-area-inset-top,0px)) auto 0!important;padding:22px 0!important;box-shadow:inset 0 0 60px -40px var(--gold),0 14px 30px -22px #000;overflow:hidden}
+body:not(.hasann)>.aurora.banner{margin-top:calc(54px + env(safe-area-inset-top,0px))!important}
+body>.aurora.banner>i{display:none!important}
+body>.aurora.banner .wrap{padding-left:18px;padding-right:18px}
+body>.aurora.banner h1{font:800 clamp(26px,6vw,40px)/1.15 system-ui,sans-serif!important;letter-spacing:0!important;color:var(--ink)!important;background:none!important;-webkit-text-fill-color:currentColor}
+body>.aurora.banner p{color:var(--mut)!important;font-size:16px!important;line-height:1.5;margin-top:8px!important}
+body>.aurora.banner .crumb{background:#0b1626!important;border:1px solid var(--line);color:var(--mut);font:600 12.5px system-ui,sans-serif;padding:4px 12px;margin-bottom:12px;backdrop-filter:none}
+body>.aurora.banner .crumb a{color:var(--g2)}
+body>.wave{display:none!important}
+.k,.card{background:var(--surf)!important;border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:0 14px 30px -22px #000!important}
+.k b{background:none!important;-webkit-text-fill-color:currentColor;color:var(--g2)!important;font-family:system-ui,sans-serif!important}
+h2{font-family:system-ui,sans-serif;letter-spacing:0;font-weight:700;border-image:linear-gradient(var(--g2),var(--g1)) 1}
+h3{font-family:system-ui,sans-serif;letter-spacing:0}
+.secnav{top:calc(var(--hdr) + 8px)!important;background:var(--glass)!important;border:1px solid var(--line)!important}
+body.hasann .secnav{top:calc(var(--hdr) + 40px)!important}
+.secnav a.on,.secnav a[aria-current]{background:linear-gradient(180deg,#d4ad6d,#b88f52);color:#1b1407}
+.tabs button{background:#0b1626!important;border:1px solid var(--line);box-shadow:none!important;border-radius:10px!important;font-family:system-ui,sans-serif!important}
+.tabs button.on,.iller button.on,.w .btn{background:linear-gradient(180deg,#d4ad6d,#b88f52)!important;color:#1b1407!important;border-color:transparent}
+.w .btn{border-radius:10px!important;font:600 15px system-ui,sans-serif!important}
+.iller button{background:#0b1626!important;border-radius:10px!important}
+.iller button.on:hover{filter:brightness(1.06)}
+.row .t i{background:linear-gradient(90deg,var(--blu),#12b5c4)!important}
+.row.hl .t i,.col .lo i{background:linear-gradient(90deg,var(--g1),var(--g2))!important}
+.col i{background:linear-gradient(180deg,#12b5c4,var(--blu))!important}
+.col .fc i{background:repeating-linear-gradient(45deg,var(--blu),var(--blu) 5px,transparent 5px,transparent 9px)!important}
+.steps b{background:none!important;-webkit-text-fill-color:currentColor;color:var(--g2)!important}
+.steps div{background:#0b1626!important}
+.tl p:before{background:linear-gradient(180deg,var(--g2),var(--g1))!important}
+#ara{background:#0b1626!important}
+footer{border-top-color:var(--line)}
+html[data-theme="light"] body>.aurora.banner{background:rgba(255,255,255,.92)!important;box-shadow:inset 0 0 60px -44px var(--gold),0 14px 30px -24px rgba(19,34,58,.35)}
+html[data-theme="light"] body>.aurora.banner .crumb,html[data-theme="light"] .tabs button,html[data-theme="light"] .iller button,html[data-theme="light"] .steps div,html[data-theme="light"] #ara{background:#fff!important}
+html[data-theme="light"] .k,html[data-theme="light"] .card{box-shadow:0 12px 28px -24px rgba(19,34,58,.35)!important}
+</style>
 </head>
 <body>
 <header><div class="bar">
@@ -384,21 +719,21 @@ R.classList.add('dm-on');
 })();
 </script>
 
-<div class="aurora banner" id="vbanner" style=""><i></i><i></i><i></i><div class="wrap"><span class="crumb"><a href="index.html">Genel Kalkınma</a></span><h1>Türkiye’nin 81 İli: Kalkınma ve Ekonomi</h1><p>Bir il seç, o ilin ekonomi ve kalkınma dosyası açılsın. Şimdilik 30 il hazır (Malatya, Adana, Gaziantep, Mersin, Konya, Van, Trabzon, Muğla, Şanlıurfa, Hatay, Manisa, Sinop, Hakkari, Bartın, Ardahan, Bingöl, Bitlis, Ankara, İstanbul, İzmir, Diyarbakır, Bursa, Erzurum, Kocaeli, Sakarya, Antalya, Kayseri, Eskişehir, Balıkesir, Sivas); diğer iller sırayla eklenecek.</p></div></div>
-<svg id="vwave" class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C240,80 480,0 720,30 C960,60 1200,10 1440,40 L1440,70 L0,70Z"/></svg>
-<div class="w" id="vmain">
+<div class="aurora banner" style=""><i></i><i></i><i></i><div class="wrap"><span class="crumb"><a href="index.html">Genel Kalkınma</a></span><h1>Türkiye’nin 81 İli: Kalkınma ve Ekonomi</h1><p>Her ilin kendi hikâyesi var: neyi üretiyor, neyi satıyor, nerede güçlü, nerede zorlanıyor. Bir il seç; ekonomisini, öne çıkan sektörlerini ve kalkınma verilerini tek sayfada keşfet.</p></div></div>
+<svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C240,80 480,0 720,30 C960,60 1200,10 1440,40 L1440,70 L0,70Z"/></svg>
+<div class="w">
 <div class="kpis">
     <div class="k"><b>86.092.168</b><span>Türkiye nüfusu (2025)</span></div>
     <div class="k"><b>273,4 milyar $</b><span>İhracat (2025)</span></div>
     <div class="k"><b>44,6 trilyon TL</b><span>GSYH (2024)</span></div>
     <div class="k"><b>15.325 $</b><span>Kişi başı GSYH (2024)</span></div>
     <div class="k"><b>%8,3</b><span>İşsizlik (2025)</span></div>
-    <div class="k"><b id="hz">30 / 81</b><span>Hazır il sayfası</span></div>
+    <div class="k"><b id="hz">81</b><span>İl, tek çatı altında</span></div>
   </div>
 
   <section>
     <h2>İl Seç</h2>
-    <p class="sub">Etkin kutulara tıkla; diğerleri yakında.</p>
+    <p class="sub">Bir ile dokun, ekonomi ve kalkınma dosyası açılsın.</p>
     <div class="card">
       <input id="ara" type="search" placeholder="İl ara (ör. Adana)" style="width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif">
       <div class="iller" id="iller"></div>
@@ -439,15 +774,6 @@ R.classList.add('dm-on');
   </section>
 
   <section>
-    <h2>Kalkınma Projeleri ve Ajansları</h2>
-    <p class="sub">Bölgesel kalkınmanın iki kurumsal ayağı: dört proje idaresi ve 26 kalkınma ajansı.</p>
-    <div class="g2">
-      <a class="card" href="#projeler" style="text-decoration:none;color:inherit"><h3 style="color:var(--ac)">Kalkınma Projeleri →</h3><p style="margin:0" class="note">GAP, DAP, KOP ve DOKAP: 43 ilde 2024–2028 eylem planları, öncelikli dönüşüm programları ve 1,77 trilyon TL’lik kaynak dağılımı. İl yazıp hangi projenin kapsamında olduğunu bul.</p></a>
-      <a class="card" href="#ajanslar" style="text-decoration:none;color:inherit"><h3 style="color:var(--ac)">Kalkınma Ajansları →</h3><p style="margin:0" class="note">26 ajansın bölgeleri, illeri ve görevleri; ajans ile bölge kalkınma idaresi arasındaki fark. İl veya ajans adıyla ara.</p></a>
-    </div>
-  </section>
-
-  <section>
     <h2>Türkiye Geneli: Kısa Pano</h2>
     <p class="sub">Tüm illerin ortak göstergeleri; il sayfaları çoğaldıkça karşılaştırma bölümü de eklenecek.</p>
     <div class="card"><h3>İhracat, 2025, ilk 20 il (milyar $, TİM kanuni merkez esaslı) ve Malatya</h3><div class="bars" id="ihr"></div>
@@ -455,189 +781,14 @@ R.classList.add('dm-on');
     <div class="card"><h3>GSYH, 2024, ilk 10 il (trilyon TL)</h3><div class="bars" id="gs"></div>
       <p class="note">İstanbul GSYH’nin %29,2’sini, ilk on il %64,5’ini oluşturuyor. Kaynak: TÜİK il bazında GSYH 2024.</p></div>
   </section>
+
+  <section>
+    <h2>Sayfa Eklemek</h2>
+    <div class="card"><p style="margin:0">Yeni il eklemek için tek adım, dosyayı bu klasöre <code>il-&lt;il adı&gt;.html</code> adıyla koymaktır (küçük harf, Türkçe karakter yok: <code>il-sivas.html</code>, <code>il-sanliurfa.html</code>, <code>il-kahramanmaras.html</code>). Bu sayfa her açıldığında 81 ilin dosya adını dener; bulduğu ilin kutusunu etkinleştirir, kartını ekler, sayacı ve üstteki cümleyi günceller. Kart açıklaması dosyadaki <code>&lt;meta name="description"&gt;</code> etiketinden, yoksa başlık bandındaki paragraftan alınır. Bu dosyada elle değişiklik gerekmez.</p>
+    <p class="note" style="margin:10px 0 0">Koşullar: il dosyasının <code>&lt;title&gt;</code> etiketinde “İl Ekonomi Dosyası” geçmeli ve sayfa bir web sunucusundan açılmalı (dosyaya çift tıklayıp açınca tarayıcı komşu dosyaları okutmaz; o durumda yalnızca sayfaya gömülü kartlar görünür). Admin panelindeki Kalkınma › İl dosyaları ayarı eskisi gibi çalışır: açıklamayı değiştirebilir ya da ili gizleyebilirsin. Şu an bulunan dosyalar: <span id="hazirliste"></span></p></div>
+  </section>
 </div>
-<style>.bd{display:inline-block;font-weight:700;font-size:12.5px;padding:3px 10px;border-radius:99px;background:var(--soft);margin:2px 4px 2px 0}.bd.g{background:linear-gradient(120deg,var(--g1),var(--g2));color:#fff}.il{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line);margin:2px 3px 2px 0}.in{width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif}.sec2{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}.sec2 .card{margin:0}</style>
-<div id="vprojeler" hidden><div class="aurora banner"><i></i><i></i><i></i><div class="wrap"><span class="crumb"><a href="#">Genel Kalkınma</a></span><h1>Kalkınma Projeleri</h1><p>Dört bölge kalkınma idaresi, 43 il ve 2024–2028 eylem planları: neyi hedefliyorlar, kaynak nereye gidiyor?</p></div></div>
-<svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C240,80 480,0 720,30 C960,60 1200,10 1440,40 L1440,70 L0,70Z"/></svg>
-<div class="w">
-<div class="kpis">
-<div class="k"><b>4</b><span>Bölge Kalkınma İdaresi (GAP, DAP, KOP, DOKAP)</span></div>
-<div class="k"><b>43</b><span>Kapsanan il</span></div>
-<div class="k"><b>673</b><span>Proje (2024–2028 eylem planları)</span></div>
-<div class="k"><b>1,77 trilyon TL</b><span>Planlanan toplam kaynak</span></div>
-</div>
-<section><h2>Dört Bölgesel Proje</h2><p class="sub">Bir proje seç: kapsadığı iller, dönüşüm programları, öne çıkan yatırımlar ve hedefler.</p>
-<div class="tabs" id="tb"></div><div id="pj"></div></section>
-<section><h2>Kaynak Nereye Gidiyor?</h2><p class="sub">Eylem planı kaynağı (milyar TL) ve bunun ne kadarının “öncelikli dönüşüm programlarında” olduğu.</p>
-<div class="card"><h3>Toplam planlanan kaynak, 2024–2028 (milyar TL)</h3><div class="bars" id="b1"></div></div>
-<div class="card"><h3>Kaynağın öncelikli dönüşüm programlarına (ÖDÖP) ayrılan payı</h3><div class="bars" id="b2"></div>
-<p class="note">Payı, ÖDÖP kaynağını toplam kaynağa bölerek hesapladık. Plandaki kategoriler (ÖDÖP, büyük altyapı, küçük ölçekli yatırım) birbiriyle örtüşebilir; oran yaklaşık bir göstergedir. DAP’ta payın düşük çıkması, kaynağın büyük bölümünün büyük ölçekli altyapıda (özellikle sulama ve baraj) toplandığına işaret eder.</p></div></section>
-<section><h2>Benim İlim Hangisinde?</h2><p class="sub">İl adı yaz; hangi proje idaresinin ve hangi kalkınma ajansının kapsamında olduğunu gör.</p>
-<div class="card"><input id="pq" class="in" type="search" placeholder="İl ara (ör. Sivas)"><div id="pr" style="margin-top:12px"></div></div></section>
-<section><h2>Diğer Bölgesel Araçlar</h2>
-<div class="g2">
-<div class="card"><h3>Yerel Kalkınma Hamlesi Programı</h3><p class="note" style="font-size:15px">Kalkınma ajansları eliyle yürütülen teşvik programı: 81 ilde 324 yatırım alanı için destek öngörüyor; amaç illeri uzmanlaştırmak, atıl kaynakları değerlendirmek ve bölgeler arası farkı azaltmak. Uygulama usul ve esasları tebliği 9 Temmuz 2025’te Resmi Gazete’de yayımlandı.</p></div>
-<div class="card"><h3>Yeşilırmak Havzası Gelişim Projesi (YHGP)</h3><p class="note" style="font-size:15px">Amasya, Çorum, Samsun ve Tokat’ı kapsayan havza ölçekli proje; Orta Karadeniz Kalkınma Ajansı’nın bölge planı çalışmalarında YHGP Bölgesel Gelişme Ana Planı temel alınmıştır. Dört proje idaresinden ayrı, daha eski bir örnektir.</p></div>
-<div class="card"><h3>Zonguldak–Bartın–Karabük (ZBK)</h3><p class="note" style="font-size:15px">Maden havzasının dönüşümüne odaklanan bölgesel kalkınma programı; Türkiye’de uygulanan bölge programları arasında anılır. Bugün aynı illeri Batı Karadeniz Kalkınma Ajansı (BAKKA) kapsıyor.</p></div>
-<div class="card"><h3>AB destekli bölgesel programlar</h3><p class="note" style="font-size:15px">MEDA fonuyla Doğu Anadolu Kalkınma Programı ve GAP Bölgesel Kalkınma Programı, ardından IPA bileşenleri kapsamında düzey-2 bölge programları uygulandı; kalkınma ajansları bu birikimin ve AB uyum sürecinin ürünüdür.</p></div>
-</div></section>
-<section><h2>Tartışma Soruları</h2><div class="card"><ul>
-<li>Dört planda da sulama ve tarım öne çıkıyor. Tarıma dayalı kalkınma, bu illerde kalıcı istihdam ve gelir farkı kapatmak için yeterli mi?</li>
-<li>Plan kaynağı ile gerçekleşen harcama aynı şey değil. Hedef göstergeleri (sulanan alan, turist sayısı, ihracat) dönem sonunda nasıl denetlenmeli?</li>
-<li>Bölge idareleri (merkezî, 43 il) ile kalkınma ajansları (26 bölge, yerel ortaklıklar) görev bölüşümünde nerede örtüşüyor, nerede tamamlıyor?</li>
-</ul></div></section>
-<section><h2>Kaynaklar</h2><ul class="src">
-<li>Para Dergi, “Bölgesel kalkınmaya 1,77 trilyon lira” (18–21 Temmuz 2025): eylem planı rakamları, ÖDÖP programları, il listeleri.</li>
-<li>Anadolu Ajansı, “Bölgesel kalkınmaya 3 yılda 18,6 milyar lira ödenek planı”: 2027–2029 Bölgesel Kalkınma Programı ödeneği.</li>
-<li>DOKAP Bölge Kalkınma İdaresi faaliyet raporları (2022–2024); Sayıştay GAP BKİB denetim raporu (388 sayılı KHK).</li>
-<li>Sanayi ve Teknoloji Bakanlığı, Kalkınma Ajansları Genel Müdürlüğü ve ajans faaliyet raporları.</li></ul>
-<p class="note">Rakamlar basında yayımlanan eylem planı özetlerine dayanır; kesin değerler için Bakanlığın ve idarelerin resmî plan metinlerine bakın.</p></section>
-</div></div>
-<div id="vajanslar" hidden><div class="aurora banner"><i></i><i></i><i></i><div class="wrap"><span class="crumb"><a href="#">Genel Kalkınma</a></span><h1>Kalkınma Ajansları</h1><p>26 Düzey-2 bölgesinde 81 ili kapsayan ajanslar: ne yaparlar, hangi illeri kapsarlar, proje idarelerinden farkı nedir?</p></div></div>
-<svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C240,80 480,0 720,30 C960,60 1200,10 1440,40 L1440,70 L0,70Z"/></svg>
-<div class="w">
-<div class="kpis">
-<div class="k"><b>26</b><span>Kalkınma ajansı (26 Düzey-2 bölgesi)</span></div>
-<div class="k"><b>81</b><span>İlde yatırım destek ofisi</span></div>
-<div class="k"><b>2006</b><span>5449 sayılı Kanun; ilk ajanslar İzmir ve Çukurova</span></div>
-<div class="k"><b>1,375 milyar TL</b><span>2026 merkezî transfer ödeneği</span></div>
-</div>
-<section><h2>Kalkınma Ajansı Nedir?</h2><div class="g2">
-<div class="card"><h3>Görev</h3><ul><li>Bölge planını hazırlamak ve izlemek</li><li>Mali ve teknik destek programları yürütmek (ör. sosyal gelişme, KOBİ, yeşil dönüşüm hibeleri)</li><li>Yatırımcıya rehberlik eden yatırım destek ofisleri işletmek</li><li>Kamu, özel sektör ve sivil toplum arasında koordinasyon sağlamak</li></ul></div>
-<div class="card"><h3>Yapı ve koordinasyon</h3><ul><li>Organlar: Kalkınma Kurulu, Yönetim Kurulu, Genel Sekreterlik</li><li>Ulusal koordinasyon: Sanayi ve Teknoloji Bakanlığı, Kalkınma Ajansları Genel Müdürlüğü</li><li>Bölge sınırı: İstatistiki Bölge Birimleri Sınıflandırması (NUTS) Düzey-2</li><li>Kaynak: merkezî transfer ödeneği; 2026 payı sosyo-ekonomik gelişmişlik (SEGE) ve nüfusa göre dağıtılıyor</li></ul></div>
-<div class="card"><h3>Kuruluş</h3><p style="margin:0">İzmir ve Çukurova ajansları 2006’da, kalan 24 ajans 2008–2009’da Bakanlar Kurulu kararlarıyla kuruldu. Ajanslar, AB’ye uyum sürecinde merkezî anlayıştan bölgesel kalkınma anlayışına geçişin ürünüdür.</p></div>
-<div class="card"><h3>Yeni dönem</h3><p style="margin:0">2024–2028 Bölgesel Gelişme Ulusal Stratejisi ve 26 bölge planı yürürlükte. Yerel Kalkınma Hamlesi Programı da ajanslar eliyle yürütülüyor: 81 ilde 324 yatırım alanı.</p></div>
-</div></section>
-<section><h2>Ajansını Bul</h2><p class="sub">İl veya ajans adı/kısaltması yaz; hepsi için boş bırak.</p>
-<div class="card"><input id="aq" class="in" type="search" placeholder="Ör. Malatya, FKA, Karadeniz"><p class="note" id="an" style="margin:8px 0 0"></p></div>
-<div class="sec2" id="acards"></div></section>
-<section><h2>Tablo: 26 Ajans ve Bölgeleri</h2><div class="card tw"><table><thead><tr><th>Kod</th><th>Ajans</th><th>İller</th><th>Proje idaresi</th></tr></thead><tbody id="atbl"></tbody></table>
-<p class="note">“Proje idaresi” sütunu, ajansın illerinin hangi bölge kalkınma idaresinin (GAP, DAP, KOP, DOKAP) kapsamında olduğunu gösterir; bir ajansın illeri birden çok idareye dağılabilir. Örneğin Orta Anadolu (ORAN) bölgesinde Sivas DAP’ta, Yozgat KOP’tadır, Kayseri hiçbirinde değildir.</p></div></section>
-<section><h2>Ajans mı, Proje İdaresi mi?</h2><div class="g2">
-<div class="card"><h3>Kalkınma ajansı</h3><ul><li>26 bölge, 81 il</li><li>Plan, hibe, teknik destek, koordinasyon</li><li>Yerel kurulları (Kalkınma Kurulu) var</li><li>Küçük ve orta ölçekli, yerel projeleri destekler</li></ul></div>
-<div class="card"><h3>Bölge kalkınma idaresi</h3><ul><li>4 idare (GAP, DAP, KOP, DOKAP), 43 il</li><li>Eylem planı ve büyük kamu yatırımları (baraj, sulama, altyapı)</li><li>Doğrudan Sanayi ve Teknoloji Bakanlığına bağlı merkezî teşkilat</li></ul></div></div>
-<p class="note"><a href="#projeler">Dört proje için: Kalkınma Projeleri →</a></p></section>
-<section><h2>Kaynaklar</h2><ul class="src">
-<li>Sanayi ve Teknoloji Bakanlığı Kalkınma Ajansları Genel Müdürlüğü; ajans kuruluş ve faaliyet raporları (İSTKA, KUDAKA, SERKA, OKA, İKA).</li>
-<li>Sayıştay ajans denetim raporları; Resmî Gazete, 6 Temmuz 2006 (26220) ve 22 Kasım 2008 (27062).</li>
-<li>2026 yılı kalkınma ajansları transfer payı kararı (11067); Bölgesel Gelişme Ulusal Stratejisi ve Bölge Planları belgeleri.</li></ul></section>
-</div></div>
 <footer><div class="wrap"><span data-k="k116">© 2026 Eko-Log · İnönü Üniversitesi Ekonomi ve Diyalog Topluluğu</span><span data-k="k117">İletişim: ekologtopluluk0@gmail.com</span><span style="opacity:.75;font-size:.9em">Anonim ziyaret sayısı tutulur; çerez ve kişisel veri kullanılmaz.</span></div></footer>
-<script>
-/* Kalkınma ajansları ve bölge kalkınma idareleri ortak verisi (kalkinma-projeleri.html ve kalkinma-ajanslari.html kullanır). */
-window.KV=(function(){
-var AJ=[
-{k:'TR10',ad:'İstanbul Kalkınma Ajansı',s:'İSTKA',i:['İstanbul']},
-{k:'TR21',ad:'Trakya Kalkınma Ajansı',s:'TRAKYAKA',i:['Edirne','Kırklareli','Tekirdağ']},
-{k:'TR22',ad:'Güney Marmara Kalkınma Ajansı',s:'GMKA',i:['Balıkesir','Çanakkale']},
-{k:'TR31',ad:'İzmir Kalkınma Ajansı',s:'İZKA',i:['İzmir']},
-{k:'TR32',ad:'Güney Ege Kalkınma Ajansı',s:'GEKA',i:['Aydın','Denizli','Muğla']},
-{k:'TR33',ad:'Zafer Kalkınma Ajansı',s:'ZAFER',i:['Afyonkarahisar','Kütahya','Manisa','Uşak']},
-{k:'TR41',ad:'Bursa Eskişehir Bilecik Kalkınma Ajansı',s:'BEBKA',i:['Bilecik','Bursa','Eskişehir']},
-{k:'TR42',ad:'Doğu Marmara Kalkınma Ajansı',s:'MARKA',i:['Bolu','Düzce','Kocaeli','Sakarya','Yalova']},
-{k:'TR51',ad:'Ankara Kalkınma Ajansı',s:'ANKARAKA',i:['Ankara']},
-{k:'TR52',ad:'Mevlana Kalkınma Ajansı',s:'MEVKA',i:['Karaman','Konya']},
-{k:'TR61',ad:'Batı Akdeniz Kalkınma Ajansı',s:'BAKA',i:['Antalya','Burdur','Isparta']},
-{k:'TR62',ad:'Çukurova Kalkınma Ajansı',s:'ÇKA',i:['Adana','Mersin']},
-{k:'TR63',ad:'Doğu Akdeniz Kalkınma Ajansı',s:'DOĞAKA',i:['Hatay','Kahramanmaraş','Osmaniye']},
-{k:'TR71',ad:'Ahiler Kalkınma Ajansı',s:'AHİKA',i:['Aksaray','Kırıkkale','Kırşehir','Nevşehir','Niğde']},
-{k:'TR72',ad:'Orta Anadolu Kalkınma Ajansı',s:'ORAN',i:['Kayseri','Sivas','Yozgat']},
-{k:'TR81',ad:'Batı Karadeniz Kalkınma Ajansı',s:'BAKKA',i:['Bartın','Karabük','Zonguldak']},
-{k:'TR82',ad:'Kuzey Anadolu Kalkınma Ajansı',s:'KUZKA',i:['Çankırı','Kastamonu','Sinop']},
-{k:'TR83',ad:'Orta Karadeniz Kalkınma Ajansı',s:'OKA',i:['Amasya','Çorum','Samsun','Tokat']},
-{k:'TR90',ad:'Doğu Karadeniz Kalkınma Ajansı',s:'DOKA',i:['Artvin','Giresun','Gümüşhane','Ordu','Rize','Trabzon']},
-{k:'TRA1',ad:'Kuzeydoğu Anadolu Kalkınma Ajansı',s:'KUDAKA',i:['Bayburt','Erzincan','Erzurum']},
-{k:'TRA2',ad:'Serhat Kalkınma Ajansı',s:'SERKA',i:['Ağrı','Ardahan','Iğdır','Kars']},
-{k:'TRB1',ad:'Fırat Kalkınma Ajansı',s:'FKA',i:['Bingöl','Elazığ','Malatya','Tunceli']},
-{k:'TRB2',ad:'Doğu Anadolu Kalkınma Ajansı',s:'DAKA',i:['Bitlis','Hakkari','Muş','Van']},
-{k:'TRC1',ad:'İpekyolu Kalkınma Ajansı',s:'İKA',i:['Adıyaman','Gaziantep','Kilis']},
-{k:'TRC2',ad:'Karacadağ Kalkınma Ajansı',s:'KARACADAĞ',i:['Diyarbakır','Şanlıurfa']},
-{k:'TRC3',ad:'Dicle Kalkınma Ajansı',s:'DİKA',i:['Batman','Mardin','Siirt','Şırnak']}
-];
-var BKI={
-GAP:['Adıyaman','Batman','Diyarbakır','Gaziantep','Kilis','Mardin','Siirt','Şanlıurfa','Şırnak'],
-DAP:['Ağrı','Ardahan','Bingöl','Bitlis','Elazığ','Erzincan','Erzurum','Hakkari','Iğdır','Kars','Malatya','Muş','Tunceli','Van','Sivas'],
-KOP:['Aksaray','Karaman','Konya','Niğde','Kırıkkale','Kırşehir','Nevşehir','Yozgat'],
-DOKAP:['Amasya','Artvin','Bayburt','Çorum','Giresun','Gümüşhane','Ordu','Rize','Samsun','Tokat','Trabzon']
-};
-function bki(il){return Object.keys(BKI).filter(function(k){return BKI[k].indexOf(il)>=0})}
-function ajans(il){return AJ.filter(function(a){return a.i.indexOf(il)>=0})[0]||null}
-function iller(){var r=[];AJ.forEach(function(a){a.i.forEach(function(x){r.push(x)})});return r.sort(function(a,b){return a.localeCompare(b,'tr')})}
-function fold(s){return String(s).toLocaleLowerCase('tr').replace(/[^a-z0-9ğüşıöç]/g,'')}
-return {AJ:AJ,BKI:BKI,bki:bki,ajans:ajans,iller:iller,fold:fold};
-})();
-
-</script>
-<script>(function(){
-
-var P={
-GAP:{ad:'Güneydoğu Anadolu Projesi (GAP)',idare:'GAP Bölge Kalkınma İdaresi Başkanlığı (388 sayılı KHK)',yz:'9,7',pr:198,kg:496.2,
-not:'Bölgesel kalkınma politikasının ilk örneği sayılan GAP, Fırat ve Dicle havzalarında su ve toprak kaynaklarının geliştirilmesiyle başladı, sonra çok sektörlü bir bölgesel kalkınma projesine dönüştü. Yeni dönemde “yeşil GAP” vurgusu, akıllı tarım ve sulama öne çıkıyor.',
-pg:[['Sulama',41,214.2],['Tarımda Hassas Dönüşüm',21,63.8],['Turizm Odaklı Ekonomik Büyüme',24,19.3],['Emek Yoğun Sanayi Sektörlerinde Dönüşüm',2,16.1],['GAP Entegre 2.0',5,4.6]],
-on:['Silvan Projesi, Kralkızı-Dicle, Mardin, Hilvan-Siverek ve Adıyaman sulamaları','İyi Pamuk Uygulamaları (çalışılan alan 380 binden 611 bin dekara)','Sulama pompalarında yenilenebilir enerji (GES) kurulumu','GAP Sosyal Etkili Tahvil Modeli: çocuk işçiliği, genç girişimcilik, kadın geliri'],
-hd:['Yeni sulamaya 475 bin 205 ha alan açılması','Bölgenin tarımsal katma değerdeki payının %19,1’e çıkması','AB’de tescilli coğrafi işaretli ürünün 3’ten 13’e çıkması','Yatak kapasitesinin 98 bin 696’ya ulaşması']},
-DAP:{ad:'Doğu Anadolu Projesi (DAP)',idare:'DAP Bölge Kalkınma İdaresi Başkanlığı (2011)',yz:'22,7',pr:151,kg:530.9,
-not:'Türkiye yüzölçümünün beşte birinden fazlasını kapsayan en geniş proje. Hayvancılık, mera ve sulama etrafında kurgulanan plan, kırsal nüfus oranının (%27) korunmasını da hedefliyor.',
-pg:[['Etkin Su ve Havza Yönetimi',34,21.7],['Bitkisel Üretimde Katma Değer Artışı',16,18.5],['Hayvancılık Altyapısında Dönüşüm',17,8.4]],
-on:['Buzağı Kayıplarının Önlenmesi Projesi (250 bin buzağının yaşatılması)','Mera Altyapısını Destekleme Projesi','Ağrı Ovası Yazıcı, Pasinler Söylemez Barajı, Kuzgun Daphan, Kars Çayı Havzası sulamaları','Et ve süt işleme ile dondurulmuş gıda yatırımlarının desteklenmesi'],
-hd:['Sulanan alanın 821 bin 250 ha’dan 1 milyon 50 bin ha’ya çıkması','Buzağı kayıp oranının %20–25’ten %15–20’ye inmesi','Bölgenin tarım GSYH payının %10’dan %13’e çıkması','İyileştirilmiş mera sayısının 150’ye ulaşması']},
-KOP:{ad:'Konya Ovası Projesi (KOP)',idare:'KOP Bölge Kalkınma İdaresi Başkanlığı (2011)',yz:'12,2',pr:166,kg:350.7,
-not:'Türkiye’nin tahıl ambarı Konya Ovası çevresinde su kullanım etkinliği ve tarımsal verimlilik önceliği taşıyor; plan kırsalda dengeli kalkınmayı da ayrı bir program yapıyor.',
-pg:[['Su Kaynaklarının Etkin Yönetimi',37,39.4],['Kırsalda Dengeli Kalkınma',29,11.6],['Tarımda Verimlilik Artışı',15,6.0],['Tarımsal ve Tarıma Dayalı Sanayi',8,0.9]],
-on:['Çumra 3. Merhale, İvriz ve Uzunlu sulaması yenileme projeleri','Yerköy İnandık, Ayrancı ve Delimahmutlu baraj-sulama projeleri','Ilgın Küspe Peleti Tesisi ve Akşehir Gıda İhtisas OSB','Göksu-Taşeli ve Çekerek havza kalkınma projeleri; Kapadokya çevre düzenlemeleri'],
-hd:['Kırsal nüfus oranının sabit tutulması','30 üretici örgütünün kapasitesinin geliştirilmesi','Mevcut sulama sistemlerinin rehabilitasyonu ve su kaynaklarının korunması']},
-DOKAP:{ad:'Doğu Karadeniz Projesi (DOKAP)',idare:'DOKAP Bölge Kalkınma İdaresi Başkanlığı (merkezi Giresun, 2011)',yz:'9,8',pr:158,kg:394.1,
-not:'Tarım, mavi ekonomi ve turizmin birlikte ele alındığı proje. Yeşil Yol ve Kafkasya koridoru üzerindeki lojistik yatırımlar, bölgeyi diğer üç projeden ayırıyor.',
-pg:[['Tarımsal Sulamada Etkin Yönetim',35,31.2],['Turizm Odaklı Ekonomik Büyüme',5,30.3],['Mavi Ekonomide Gelir Artışı',9,13.5],['Tarımda Gelir Artışı',17,8.6]],
-on:['Rize İyidere Lojistik Limanı','Trabzon Su Ürünleri İhtisas OSB ve Mükemmeliyet Merkezi','Sürmene Gemi İnşa ve Yat İhtisas OSB','Yeşil Yol Projesi (2 bin 864 km güzergâhın 1.432 km’sinde çalışma yapıldı), Kaçkar Dağları Milli Parkı alan düzenlemesi','Çarşamba Ovası ve Kelkit Sütveren sulamaları'],
-hd:['Bölgeyi ziyaret eden turistin 2,83 milyondan 4,5 milyona çıkması','Turizm gelirinin yaklaşık 2,8 milyar $’dan 5,6 milyar $’a çıkması','Su ürünleri ihracatının 178’den 220 milyon $’a çıkması','Sulanabilir tarım arazisinin yaklaşık %60 artması']}
-};
-var K=KV,N=function(v){return String(v).replace('.',',')};
-function lst(a){return '<ul>'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'}
-function bar(el,d,hl){var m=Math.max.apply(null,d.map(function(x){return x[1]}));el.innerHTML=d.map(function(x,i){return '<div class="row'+(i===hl?' hl':'')+'"><span class="t0">'+x[0]+'</span><div class="t"><i style="width:'+Math.max(1,x[1]/m*100)+'%"></i></div><em>'+x[2]+'</em></div>'}).join('')}
-var keys=Object.keys(P),tb=document.getElementById('tb');
-tb.innerHTML=keys.map(function(k,i){return '<button class="'+(i?'':'on')+'" data-k="'+k+'">'+k+'</button>'}).join('');
-function show(k){var p=P[k],il=K.BKI[k],aj={};il.forEach(function(x){var a=K.ajans(x);if(a)aj[a.s]=1});
- var od=p.pg.reduce(function(s,x){return s+x[2]},0);
- document.getElementById('pj').innerHTML='<div class="card"><h3>'+p.ad+'</h3><p style="margin:6px 0">'+p.not+'</p><p class="note"><b>İdare:</b> '+p.idare+'</p>'
- +'<div class="kpis"><div class="k"><b>'+il.length+'</b><span>il · yüzölçümün %'+p.yz+'’i</span></div><div class="k"><b>'+p.pr+'</b><span>proje</span></div><div class="k"><b>'+N(p.kg)+' mlr TL</b><span>planlanan kaynak</span></div></div>'
- +'<p style="margin:12px 0 4px"><b>İller:</b> '+il.map(function(x){return '<span class="il">'+x+'</span>'}).join('')+'</p>'
- +'<p style="margin:6px 0"><b>Bölgedeki kalkınma ajansları:</b> '+Object.keys(aj).map(function(s){return '<span class="bd">'+s+'</span>'}).join('')+'</p></div>'
- +'<div class="g2"><div class="card"><h3>Öncelikli dönüşüm programları</h3><div class="bars" id="pg"></div><p class="note">Sağ sütun: kaynak, milyar TL. Parantez: proje sayısı.</p></div>'
- +'<div class="card"><h3>Öne çıkan yatırımlar</h3>'+lst(p.on)+'</div></div>'
- +'<div class="card"><h3>Dönem sonu hedefleri (2028)</h3>'+lst(p.hd)+'</div>';
- bar(document.getElementById('pg'),p.pg.map(function(x){return [x[0]+' ('+x[1]+')',x[2],N(x[2])]}),0)}
-tb.onclick=function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(tb.children,function(c){c.classList.remove('on')});b.classList.add('on');show(b.dataset.k)};
-show('GAP');
-var tot=keys.map(function(k){return [k,P[k].kg,N(P[k].kg)]});bar(document.getElementById('b1'),tot,-1);
-bar(document.getElementById('b2'),keys.map(function(k){var o=P[k].pg.reduce(function(s,x){return s+x[2]},0),r=Math.round(o/P[k].kg*100);return [k,r,'%'+r]}),-1);
-var q=document.getElementById('pq'),r=document.getElementById('pr'),ALL=K.iller();
-function find(){var f=K.fold(q.value);if(!f){r.innerHTML='<p class="note" style="margin:0">Bir il adı yazmaya başla.</p>';return}
- var m=ALL.filter(function(x){return K.fold(x).indexOf(f)>=0}).slice(0,10);
- r.innerHTML=m.length?m.map(function(x){var b=K.bki(x),a=K.ajans(x);return '<p style="margin:8px 0"><b>'+x+'</b> · Proje: '+(b.length?b.map(function(s){return '<span class="bd g">'+s+'</span>'}).join(''):'<span class="note">dört proje idaresi kapsamında değil</span>')+' · Ajans: <span class="bd">'+a.s+'</span> <span class="note">('+a.k+')</span></p>'}).join(''):'<p class="note" style="margin:0">Eşleşen il yok.</p>'}
-q.oninput=find;find();
-
-})();</script>
-<script>(function(){
-
-var K=KV,q=document.getElementById('aq'),cards=document.getElementById('acards'),n=document.getElementById('an'),tbl=document.getElementById('atbl');
-function pr(a){var s={};a.i.forEach(function(x){K.bki(x).forEach(function(b){s[b]=1})});return Object.keys(s)}
-tbl.innerHTML=K.AJ.map(function(a){var p=pr(a);return '<tr><td>'+a.k+'</td><td><b>'+a.s+'</b><br><span class="note">'+a.ad+'</span></td><td>'+a.i.join(', ')+'</td><td>'+(p.length?p.join(', '):'—')+'</td></tr>'}).join('');
-function draw(){var f=K.fold(q.value),m=K.AJ.filter(function(a){return !f||K.fold(a.ad+a.s+a.k+a.i.join('')).indexOf(f)>=0});
- n.textContent=m.length+' ajans gösteriliyor';
- cards.innerHTML=m.map(function(a){var p=pr(a);return '<div class="card"><h3>'+a.s+' <span class="note">· '+a.k+'</span></h3><p style="margin:4px 0 8px;font-weight:600">'+a.ad+'</p><div>'+a.i.map(function(x){return '<span class="il">'+x+'</span>'}).join('')+'</div><div style="margin-top:8px">'+p.map(function(b){return '<span class="bd g">'+b+'</span>'}).join('')+'</div></div>'}).join('')}
-q.oninput=draw;draw();
-
-})();</script>
-<script>(function(){
-var V={'#projeler':'vprojeler','#ajanslar':'vajanslar'},M=['vbanner','vwave','vmain'];
-function g(i){return document.getElementById(i)}
-function route(){var v=V[location.hash],on=!!v;
- M.forEach(function(i){g(i).hidden=on});
- Object.keys(V).forEach(function(k){g(V[k]).hidden=(V[k]!==v)});
- if(on||g('vmain'))window.scrollTo(0,0)}
-addEventListener('hashchange',route);route();
-})();</script>
 <script>
 var N=function(v){return String(v).replace('.',',')};
 function cols(el,data){var m=Math.max.apply(null,data.map(function(d){return d[1]}));
@@ -656,9 +807,9 @@ function draw(q){var f=fold(q||'');
  document.getElementById('iller').innerHTML=IL.map(function(n,i){var k=i+1;if(f&&fold(n).indexOf(f)<0&&String(k)!==f)return '';
   var r=SAYFA[k];return '<button data-k="'+k+'" class="'+(r?'on':'')+'" style="'+(r?'cursor:pointer':'')+'">'+k+' '+n+'</button>'}).join('')}
 draw('');
-document.getElementById('hz').textContent=Object.keys(SAYFA).length+' / 81';
+
 document.getElementById('iller').onclick=function(e){var b=e.target.closest('button');if(!b)return;var k=+b.dataset.k;
- if(SAYFA[k]){location.href=SAYFA[k]}else{document.getElementById('msg').textContent=IL[k-1]+' sayfası henüz hazır değil; yakında eklenecek.'}};
+ if(SAYFA[k]){location.href=SAYFA[k]}else{document.getElementById('msg').textContent=IL[k-1]+' dosyası üzerinde çalışıyoruz, çok yakında burada.'}};
 document.getElementById('ara').oninput=function(){draw(this.value);document.getElementById('msg').textContent=''};
 function bars3(el,data,hl,u){var m=Math.max.apply(null,data.map(function(d){return d[1]}));
  el.innerHTML=data.map(function(d,i){return '<div class="row'+(hl.indexOf(i)>=0?' hl':'')+'"><span class="t0">'+d[0]+'</span><div class="t"><i style="width:'+Math.max(.6,d[1]/m*100)+'%"></i></div><em>'+N(d[1])+'</em></div>'}).join('')}
@@ -689,9 +840,10 @@ bars3(document.getElementById('gs'),[['İstanbul',13.01],['Ankara',4.67],['İzmi
    var t=document.createElement('h3');t.style.color='var(--ac)';t.textContent=IL[k-1]+' →';
    var p=document.createElement('p');p.className='note';p.style.margin='0';p.textContent=cards[k].d;a.appendChild(t);a.appendChild(p);box.appendChild(a)});
   draw(document.getElementById('ara').value||'');
-  document.getElementById('hz').textContent=Object.keys(SAYFA).length+' / 81';
+  
   var names=Object.keys(SAYFA).map(Number).sort(function(a,b){return a-b}).map(function(k){return IL[k-1]});
-  [].forEach.call(document.querySelectorAll('p'),function(p){if(/^Bir il seç/.test(p.textContent)&&/hazır/.test(p.textContent))p.textContent='Bir il seç, o ilin ekonomi ve kalkınma dosyası açılsın. Şimdilik '+names.length+' il hazır ('+names.join(', ')+'); diğer iller sırayla eklenecek.'});
+  
+  var hl=document.getElementById('hazirliste');if(hl)hl.innerHTML=keys.map(function(k){return '<code>'+cards[k].f+'</code>'}).join(', ');
  }
  ciz();
  Promise.all(IL.map(function(n,i){return SAYFA[i+1]?0:dene(i+1)})).then(function(){return load(0)}).then(function(d){
@@ -721,40 +873,21 @@ load(0).then(function(d){if(d&&d.b)B=d.b;show()});
 })();
 </script>
 <script src="../uye.js"></script>
-<script id="ekobot-overlay">
-/* Eko Can / Eko Bot bağlantıları: tam ekran katmanda açılır */
-(function(){
-var D=document,ov=null,fr=null,prevF=null;
-function css(){if(D.getElementById('ekobot-css'))return;var st=D.createElement('style');st.id='ekobot-css';
-st.textContent='#ekobot{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;background:#120c1a;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}#ekobot[hidden]{display:none}#ekobot .eb-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:#1c1328;color:#f6f0fb;font:700 15px "Instrument Sans",system-ui,sans-serif}#ekobot .eb-bar a,#ekobot .eb-bar button{font:600 14px "Instrument Sans",system-ui,sans-serif;color:#f6f0fb;background:rgba(255,255,255,.14);border:0;border-radius:999px;padding:8px 16px;cursor:pointer;text-decoration:none}#ekobot iframe{flex:1 1 auto;width:100%;border:0;min-height:0;background:#120c1a}';
-D.head.appendChild(st)}
-function kapat(){if(!ov)return;ov.hidden=true;D.documentElement.style.overflow=ov._o||'';if(prevF&&prevF.focus)prevF.focus()}
-function ac(url){
-  prevF=D.activeElement;css();
-  if(!ov){
-    ov=D.createElement('div');ov.id='ekobot';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Eko Can');
-    var bar=D.createElement('div');bar.className='eb-bar';var b=D.createElement('b');b.textContent='Eko Can';
-    var r=D.createElement('span');r.style.cssText='display:flex;gap:8px';
-    var nw=D.createElement('a');nw.target='_blank';nw.rel='noopener';nw.textContent='Yeni sekmede aç';nw.id='eb-new';
-    var x=D.createElement('button');x.type='button';x.textContent='\u2715 Kapat';x.addEventListener('click',kapat);
-    r.appendChild(nw);r.appendChild(x);bar.appendChild(b);bar.appendChild(r);
-    fr=D.createElement('iframe');fr.title='Eko Can';fr.setAttribute('allow','clipboard-write; microphone');
-    ov.appendChild(bar);ov.appendChild(fr);D.body.appendChild(ov);
-    D.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov&&!ov.hidden)kapat()});
-  }
-  if(fr.getAttribute('src')!==url)fr.src=url;
-  D.getElementById('eb-new').href=url;
-  ov._o=D.documentElement.style.overflow;D.documentElement.style.overflow='hidden';ov.hidden=false;
-}
-window.EkoBotAc=ac;
-D.addEventListener('click',function(e){
-  if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-  var a=e.target.closest&&e.target.closest('a[href]');
-  if(!a||a.target==='_blank'||a.closest('#ekobot'))return;
-  var h=a.getAttribute('href')||'';
-  if(!/(^|\/)eko-bot\.html(#.*)?$/.test(h))return;
-  e.preventDefault();e.stopPropagation();ac(a.href);
-},true);
+<script id="theme-toggle-js">
+(function(){var D=document,R=D.documentElement;
+var SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
+var MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>';
+function cur(){return R.getAttribute('data-theme')==='light'?'light':'dark'}
+function meta(){var m=D.querySelector('meta[name="theme-color"]');if(m)m.content=cur()==='light'?'#f5f2eb':'#08121f'}
+function set(t){R.classList.add('tm-anim');R.setAttribute('data-theme',t);try{localStorage.setItem('eko-tema',t)}catch(e){}meta();sync();setTimeout(function(){R.classList.remove('tm-anim')},350)}
+var foot=D.createElement('div');foot.className='dm-foot';
+foot.innerHTML='<span>Görünüm</span><div class="dm-seg" role="group" aria-label="Tema"><button type="button" data-t="dark">'+MOON+'Koyu</button><button type="button" data-t="light">'+SUN+'Açık</button></div>';
+function sync(){[].forEach.call(foot.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.dataset.t===cur()?'true':'false')})}
+foot.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&b.dataset.t!==cur())set(b.dataset.t)});
+function mount(){var p=D.querySelector('#dmenu .dm-panel');if(p&&!p.contains(foot))p.appendChild(foot)}
+mount();sync();meta();var _n=0,_iv=setInterval(function(){mount();if(++_n>40||D.querySelector('#dmenu .dm-foot'))clearInterval(_iv)},250);
+addEventListener('storage',function(e){if(e.key==='eko-tema'){var t=e.newValue==='light'?'light':'dark';R.setAttribute('data-theme',t);sync();meta()}});
+try{new MutationObserver(function(){sync();meta()}).observe(R,{attributes:true,attributeFilter:['data-theme']})}catch(e){}
 })();
 </script>
 </body>
