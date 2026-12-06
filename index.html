@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><script>window.__dbo=function(f,ms){var t;return function(){clearTimeout(t);t=setTimeout(f,ms||120)}};(function(){try{var r=document.documentElement,g=function(k){return localStorage.getItem(k)},t=g('eko-tema');if(t==='dark'||t==='light')r.setAttribute('data-theme',t);r.setAttribute('data-fs',+g('eko-fs')||0);if(g('eko-hc')==='1')r.setAttribute('data-hc','1');if(g('eko-rm')==='1')r.setAttribute('data-rm','1')}catch(e){}})();</script>
-<meta charset="utf-8">
+<meta charset="utf-8"><style id="no-flash">html:not(.eko-ready) body{visibility:hidden}html:not(.eko-ready){background:#08121f}html[data-theme="light"]:not(.eko-ready){background:#f5f2eb}</style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://eko-log-b902a-default-rtdb.europe-west1.firebasedatabase.app">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11879,6 +11879,41 @@ html[data-theme="light"] .dm-list a.on{background:rgba(184,137,63,.12)!important
 .dm-seg button:focus-visible{outline:2px solid var(--g2);outline-offset:2px}
 html.tm-anim,html.tm-anim *{transition:background-color .3s,color .3s,border-color .3s!important}
 </style>
+<style id="desktop-clean">
+/* ===== Dış kutu kalksın, çizgiler yumuşasın, footer zemine uysun, PC'de geniş yerleşim ===== */
+#p-home .app{border:0!important;background:transparent!important;border-radius:0!important;overflow:visible!important;box-shadow:none!important}
+#p-home .tkr,#p-home .hd{border-bottom:0!important}
+#p-home .sep{height:0!important;background:none!important}
+#p-home .c,.page .tile{border-color:color-mix(in srgb,var(--c,var(--gold)) 20%,transparent)!important;box-shadow:0 14px 30px -24px rgba(0,0,0,.45)!important}
+html[data-theme="light"] #p-home .c,html[data-theme="light"] .page .tile{box-shadow:0 12px 28px -24px rgba(19,34,58,.28)!important}
+#p-home .gsi,#p-home .xg a{border-color:color-mix(in srgb,var(--line) 50%,transparent)!important}
+#p-home .xg a.xf{border-color:color-mix(in srgb,var(--gold) 22%,transparent)!important;box-shadow:0 14px 30px -24px rgba(0,0,0,.45)!important}
+#p-home .gsi:hover,#p-home .xg a:hover{border-color:color-mix(in srgb,var(--gold) 55%,transparent)!important}
+#p-home td{border-top-color:color-mix(in srgb,var(--line) 45%,transparent)!important}
+#p-home .tbx .y{border-right-color:color-mix(in srgb,var(--line) 55%,transparent)!important}
+#p-home .tbn{border-top-color:color-mix(in srgb,var(--line) 45%,transparent)!important}
+#p-home .ft{border-color:color-mix(in srgb,var(--gold) 20%,transparent)!important;background:transparent!important}
+.page .tile .go{border-color:color-mix(in srgb,var(--c,var(--gold)) 35%,transparent)!important}
+.page:not(#p-home) .aurora.banner{border-color:color-mix(in srgb,var(--line) 55%,transparent)!important}
+.page:not(#p-home) .card,.page:not(#p-home) .ik-card,.page:not(#p-home) .fact{border-color:color-mix(in srgb,var(--line) 55%,transparent)!important}
+/* Footer: sayfa zeminiyle aynı renk */
+footer,footer.site-notu-footer{background:transparent!important;color:var(--mut)!important}
+footer a{color:var(--g2)}
+/* PC: telefon sütunu yerine geniş, iki kolonlu ana sayfa */
+@media(min-width:900px){
+#p-home .app,#p-home .ft{max-width:1180px;width:calc(100% - 64px)}
+#p-home .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row dense;gap:20px;padding:20px 0 8px;align-items:stretch}
+#p-home .in>*{grid-column:1/-1;min-width:0;margin:0}
+#p-home .in>.c.bl,#p-home .in>#tb,#p-home .in>#hw,#p-home .in>.c:has(>.key){grid-column:auto}
+#p-home .in>.xh{margin:14px 0 -6px}
+#p-home .two{gap:20px}
+#p-home .xg{gap:14px}
+#p-home .pscr{max-height:360px}
+#p-home .logo{width:68px;height:68px}
+#p-home .ttl{font-size:24px}
+}
+</style>
+
 <script id="theme-toggle-js">
 (function(){var D=document,R=D.documentElement;
 var SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
@@ -12084,4 +12119,5 @@ fetch('https://en.wikipedia.org/api/rest_v1/page/summary/John_Maynard_Keynes').t
 })();
 const cp=()=>{const a=$('f-sz'),m=$('f-ms'),s=$('f-sim');if(a)$('tl-sz').textContent='('+a.textContent+')';if(m)$('tl-ms').textContent='('+m.textContent+')';if(s)$('f-sim2').textContent='('+s.textContent+')'};setTimeout(cp,800);setTimeout(cp,2500);
 })()</script>
+<script>(function(){var d=document,r=d.documentElement;function go(){requestAnimationFrame(function(){r.classList.add("eko-ready")})}if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",go);else go();setTimeout(function(){r.classList.add("eko-ready")},4000)})();</script>
 </body></html>
