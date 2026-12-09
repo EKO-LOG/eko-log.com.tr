@@ -6686,6 +6686,15 @@ if(ready)on();else setTimeout(()=>{if(!ready){ready=true;on()}},4000);
 /* Eski proje grupları adresi birleşik araştırma sayfasına gider. */
 (()=>{const git=()=>{const h=location.hash;if(/^#\/projeler(\/|$)/.test(h))location.replace('#/arastirma')};addEventListener('hashchange',git);git()})();
 </script>
+<style id="feed-fix">
+/* Tarih ve etiket satırı fotoğrafın dibine yapışmasın: Gazete, Dergi, Arşiv ve Etkinlikler */
+:is(#p-gazete,#p-dergi,#p-arsiv,#p-yazarlar,#p-yy1,#p-yy2,#p-yy3,#p-yy4,#p-yy5,#p-yy6,#p-yy7,#p-yy8,#p-yy9,#p-yy10,#p-yy11,#p-yy12,#p-yy13,#p-yy14,#p-yy15,#p-yy16,#p-yy17,#p-yy18,#p-yy19,#p-yy20,#p-yy21,#p-yy22,#p-yy23,#p-yy24,#p-yy25,#p-yy26,#p-yy27,#p-yy28,#p-yy29,#p-yy30) .feed>article .kick,:is(#p-etkinlik,#p-arsiv) .feed>article .kick,:is(#p-etkinlik,#p-arsiv) .feed>article .edate{padding-top:18px}
+:is(#p-gazete,#p-dergi,#p-arsiv,#p-yazarlar,#p-yy1,#p-yy2,#p-yy3,#p-yy4,#p-yy5,#p-yy6,#p-yy7,#p-yy8,#p-yy9,#p-yy10,#p-yy11,#p-yy12,#p-yy13,#p-yy14,#p-yy15,#p-yy16,#p-yy17,#p-yy18,#p-yy19,#p-yy20,#p-yy21,#p-yy22,#p-yy23,#p-yy24,#p-yy25,#p-yy26,#p-yy27,#p-yy28,#p-yy29,#p-yy30) .feed>article.wide .kick{padding-top:18px}
+@media(max-width:800px){:is(#p-gazete,#p-dergi,#p-arsiv,#p-yazarlar,#p-yy1,#p-yy2,#p-yy3,#p-yy4,#p-yy5,#p-yy6,#p-yy7,#p-yy8,#p-yy9,#p-yy10,#p-yy11,#p-yy12,#p-yy13,#p-yy14,#p-yy15,#p-yy16,#p-yy17,#p-yy18,#p-yy19,#p-yy20,#p-yy21,#p-yy22,#p-yy23,#p-yy24,#p-yy25,#p-yy26,#p-yy27,#p-yy28,#p-yy29,#p-yy30) .feed>article:is(.cover,.story:first-child) .kick{padding-top:18px}}
+#p-arsiv .ar-b{padding:16px 16px 18px;gap:6px}
+/* Etkinlik afişi: kendi boyutunda ve oranında görünsün, sabit yüksekliğe sıkıştırılmasın */
+#p-etkinlik .feed>article .cimg{max-height:none;object-fit:contain}
+</style>
 <script id="pg-gate">
 /* Sayfa anahtarları (Yayın masası → content.json "pg" ve "xp"): kapalı sayfa menüden, kutulardan ve aramadan kalkar, doğrudan bağlantıda "kapalı" iletisi çıkar. Yatay Bakış durumu yb.on ile ortaktır. */
 (()=>{
