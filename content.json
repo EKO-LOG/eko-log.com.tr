@@ -180,6 +180,16 @@
   "i": {},
   "n": [
     {
+      "id": "179684528733301",
+      "kind": "Haber",
+      "title": "Siber Güvenlik Başkanlığından kritik \"NemesIIS\" alarmı: Ülke genelinde güvenlik taraması başlatıldı",
+      "text": "Cumhurbaşkanlığı Siber Güvenlik Başkanlığı, Microsoft ASP.NET uygulamalarında tespit edilen kritik \"NemesIIS\" (CVE-2026-142748) güvenlik açığına karşı ülke genelinde tarama başlatırken kamu ve özel sektör kurumlarına acil güncelleme yapma çağrısında bulundu.\n",
+      "body": "Cumhurbaşkanlığı Siber Güvenlik Başkanlığı, Microsoft .NET Framework üzerinde çalışan ASP.NET uygulamalarında tespit edilen kritik seviyedeki güvenlik açığına karşı ulusal ölçekte güvenlik taraması başlattı ve kamu kurumları ile özel sektöre acil güncelleme çağrısı yaptı.\n\nSiber Güvenlik Başkanlığından yapılan bilgilendirmeye göre, CVE-2026-142748 koduyla tanımlanan ve \"NemesIIS\" olarak adlandırılan kritik zafiyet, özellikle internet üzerinden erişime açık ASP.NET tabanlı IIS sunucularını etkiliyor. Yapılan teknik değerlendirmelerde, söz konusu açığın saldırganlara kimlik doğrulamaya gerek kalmadan hedef sistemlerde yetkisiz uzaktan kod çalıştırma imkânı verebileceği tespit edildi.\n\nİlgili kurumlara acil bildirim iletildi.\n\nZafiyetin oluşturduğu yüksek risk nedeniyle Siber Güvenlik Başkanlığı tarafından ülke genelinde geniş kapsamlı güvenlik taramaları başlatılırken, risk altındaki sistemlerin belirlenmesi amacıyla ilgili kurum ve kuruluşlara acil durum bildirimleri gönderildi.\n\nBaşkanlık, kamu kurumları, kritik altyapı işletmecileri ve özel sektör kuruluşlarının alması gereken öncelikli önlemleri şu şekilde sıraladı:\n\nSistem Tespiti: Altyapı envanterinde yer alan ve etkilenme ihtimali bulunan ASP.NET ve IIS tabanlı sunucuların ivedilikle tespit edilmesi\n\nAcil Yama ve Yeniden Başlatma: Microsoft tarafından 8 Aralık 2026 itibarıyla yayımlanan güvenlik güncellemelerinin gecikmeksizin uygulanması ve güncellemelerin aktif hale gelmesi için sunucuların yeniden başlatılması\n\nGeriye Dönük Log İncelemesi: Sistem kayıtlarının (log) geriye dönük olarak taranarak zafiyetin daha önce istismar edilip edilmediğinin kontrol edilmesi\n\nOlay Bildirimi: İncelemeler sırasında olağandışı erişim veya şüpheli aktivite tespit edilmesi halinde bulguların vakit kaybetmeden Siber Güvenlik Başkanlığına bildirilmesi\n\nKritik altyapılar için zamanla yarış\n\nUzmanlar, kimlik doğrulama gerektirmeyen uzaktan kod çalıştırma zafiyetlerinin siber saldırganlar tarafından kısa sürede otomatik tarama araçlarına dahil edildiğine dikkat çekerek, internete açık sunucu barındıran tüm kurum ve işletmelerin güvenlik yamalarını ertelemeden devreye almasının hayati önem taşıdığını vurguluyor.",
+      "by": "",
+      "dt": "",
+      "img": "images/179684540753202.jpg"
+    },
+    {
       "id": "179684141983503",
       "kind": "Haber",
       "title": "Hanoi’nin yeni zirvesi: Vietnam’da 918 milyon dolarlık \"Trump Tower\" projesi hızlandırıldı",
