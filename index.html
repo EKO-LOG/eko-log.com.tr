@@ -987,29 +987,12 @@ R.classList.add('dm-on');
 
 <div class="two">
 <div class="c gr ev" id="ev-card"><h2 style="font-size:20px;display:flex;gap:10px;align-items:center"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#25a77c" stroke-width="1.8"><rect x="3" y="5" width="20" height="18" rx="3"/><path d="M3 11h20M8 2v5M18 2v5"/></svg><a href="#/etkinlik" class="gzh">Yaklaşan Etkinlikler</a></h2>
-<div class="evx" id="evx" aria-live="polite" hidden></div>
-<div class="evb" id="evb" hidden><div class="dots" id="evdots"></div><span class="evn" id="evn"></span></div><div class="gzp" id="evp" hidden><i id="evbar"></i></div>
-<div class="upd" id="upd" hidden><h3>Son güncellemeler</h3><div class="updn" id="upd-l" aria-live="polite"></div><div class="updb"><div class="dots" id="upd-d"></div></div><div class="gzp" id="upd-p"><i></i></div></div></div>
+<div class="evx" id="evx" aria-live="polite"><a class="evi" href="#/etkinlik"><div class="big">Şu an planlanmış etkinlik yok</div><div class="sub">Topluluk söyleşileri, vaka analizleri ve kurul takvimi</div></a></div>
+<div class="evb" id="evb" hidden><div class="dots" id="evdots"></div><span class="evn" id="evn"></span></div><div class="gzp" id="evp" hidden><i id="evbar"></i></div></div>
 <div class="c term"><svg class="bm" width="20" height="24" viewBox="0 0 22 26" fill="#c9a263"><path d="M2 2h18v22l-9-6-9 6z"/></svg>
 <small>Günün Terimi:</small><h3 id="gt-t">…</h3><span id="gt-c" hidden></span><span id="gt-e" hidden></span><p id="gt-d"></p><a class="b g" href="ansiklopedi.html#/sozluk">Sözlük</a> <a class="b" href="#/quiz">Quiz çöz</a></div>
 </div>
 
-<style id="upd-css">
-#ev-card .upd{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
-#ev-card.noev .upd{margin-top:6px;padding-top:0;border-top:0}
-#ev-card.noev .upd h3{display:none}
-#ev-card .upd h3{margin:0 0 8px;font:700 12px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-#ev-card .upd .updn{display:grid;gap:12px;min-height:150px;align-content:start;overflow:hidden}
-#ev-card .upd .n{display:block;color:var(--ink);text-decoration:none;animation:gzin .5s cubic-bezier(.2,.8,.2,1) both}
-#ev-card .upd .n:nth-child(2){animation-delay:.07s}#ev-card .upd .n:nth-child(3){animation-delay:.14s}
-#ev-card .upd .n:hover b{color:var(--g2)}
-#ev-card .upd .n b{font-weight:500;transition:color .2s}
-#ev-card .upd .n i{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:2px}
-#ev-card .upd .n:nth-child(1){border-color:var(--gold)}
-#ev-card .upd .updb{display:flex;align-items:center;margin-top:12px}#ev-card .upd .updb .dots{margin:0;justify-content:flex-start;flex-wrap:wrap}
-#ev-card:hover #upd-p i.run,#ev-card:focus-within #upd-p i.run{animation-play-state:paused}
-#ev-card .upd .updb[hidden],#ev-card .upd .dots[hidden]{display:none!important}
-</style>
 <style id="home-extra">
 #p-home .hq small{display:block;letter-spacing:.14em;font-weight:700;font-size:12px;color:var(--gold);text-transform:uppercase}
 #p-home .hq p#hwq{margin:8px 0 14px;font:700 19px/1.35 system-ui,sans-serif;color:var(--ink)}
@@ -1034,9 +1017,9 @@ R.classList.add('dm-on');
 </style>
 <div class="c hq" id="hw"><small id="hwk">Haftanın Sorusu</small><p id="hwq"></p><div class="hqb"><button class="b g" id="hwgo" type="button">Cevabını dene</button><button class="b" id="hwh" type="button">İpucu</button></div><p id="hwhint" hidden></p></div>
 
-<a class="c pg-hide" id="bm-home" href="bm-calistayi.html" style="position:relative;overflow:hidden;padding:0;min-height:176px"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/United_Nations_General_Assembly_Hall_%283%29.jpg/800px-United_Nations_General_Assembly_Hall_%283%29.jpg" alt="Birleşmiş Milletler Genel Kurul Salonu" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6"><div style="position:absolute;inset:0;background:linear-gradient(90deg,var(--surf) 6%,color-mix(in srgb,var(--surf) 62%,transparent) 55%,color-mix(in srgb,var(--surf) 12%,transparent))"></div><div style="position:relative;padding:20px 18px;max-width:78%"><small style="display:block;letter-spacing:.14em;font-weight:700;color:var(--gold)">ÇALIŞTAY · BAŞVURULAR AÇIK</small><h2 style="margin:6px 0 4px">BM Çalıştayı</h2><p style="margin:0 0 12px;color:var(--mut)">Bir ülkeyi temsil et, müzakere et, karar taslağını oylamaya taşı.</p><span class="b g">Başvur →</span></div></a>
+<a class="c" id="bm-home" href="bm-calistayi.html" style="position:relative;overflow:hidden;padding:0;min-height:176px"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/United_Nations_General_Assembly_Hall_%283%29.jpg/800px-United_Nations_General_Assembly_Hall_%283%29.jpg" alt="Birleşmiş Milletler Genel Kurul Salonu" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6"><div style="position:absolute;inset:0;background:linear-gradient(90deg,var(--surf) 6%,color-mix(in srgb,var(--surf) 62%,transparent) 55%,color-mix(in srgb,var(--surf) 12%,transparent))"></div><div style="position:relative;padding:20px 18px;max-width:78%"><small style="display:block;letter-spacing:.14em;font-weight:700;color:var(--gold)">ÇALIŞTAY · BAŞVURULAR AÇIK</small><h2 style="margin:6px 0 4px">BM Çalıştayı</h2><p style="margin:0 0 12px;color:var(--mut)">Bir ülkeyi temsil et, müzakere et, karar taslağını oylamaya taşı.</p><span class="b g">Başvur →</span></div></a>
 
-<a class="c" href="ansiklopedi.html#/kisiler/keynes"><div class="key"><div><small style="display:block;letter-spacing:.14em;font-weight:700;font-size:12px;color:var(--gold);margin-bottom:6px">AYIN DÜŞÜNÜRÜ</small><h2>John Maynard Keynes</h2><span class="b">Editorial</span></div>
+<a class="c" href="#/iktisatci"><div class="key"><div><small style="display:block;letter-spacing:.14em;font-weight:700;font-size:12px;color:var(--gold);margin-bottom:6px">AYIN DÜŞÜNÜRÜ</small><h2>John Maynard Keynes</h2><span class="b">Editorial</span></div>
 <div class="pt" id="kpt"><svg width="90" height="90" viewBox="0 0 90 90"><circle cx="45" cy="34" r="17" fill="#3a3226"/><path d="M12 90c2-26 16-32 33-32s31 6 33 32z" fill="#2a2a2e"/></svg></div></div></a>
 
 <h2 class="xh">Sitede neler var</h2>
@@ -1055,6 +1038,16 @@ R.classList.add('dm-on');
 <a href="#/etkinlik"><small>Takvim</small><h3>Topluluk</h3><p>Söyleşiler, vaka sunumları, Para Politikası Kurulu oturumu, atölye ve paneller.</p></a>
 <a class="xw" href="#/katil"><small>Aramıza gel</small><h3>Katıl</h3><p>WhatsApp grubuna katıl, sık sorulanlara bak, etkinliğe yaz ve bize ulaş.</p></a>
 </div>
+<style id="gorus-home-css">
+#p-home .gh{display:flex;align-items:center;gap:14px}
+#p-home .gh>svg{flex:none}
+#p-home .gh .gt{flex:1 1 auto;min-width:0}
+#p-home .gh h2{font:700 20px/1.2 system-ui,sans-serif;margin:0 0 4px}
+#p-home .gh p{margin:0;font:400 13.5px/1.45 system-ui,sans-serif;color:var(--mut)}
+#p-home .gh .ga{flex:none;align-self:center;padding:9px 16px;border-radius:10px;font:600 15px system-ui,sans-serif;background:linear-gradient(180deg,#d4ad6d,#b88f52);color:#1b1407}
+@media(max-width:520px){#p-home .gh{flex-wrap:wrap}#p-home .gh .ga{flex:1 1 100%;text-align:center}}
+</style>
+<a class="c gh" id="gorus-home" href="#/katil" aria-label="Admine anonim görüş gönder"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#c9a05a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H15l-6 6v-6H8a3 3 0 0 1-3-3z"/><path d="M11 11h12M11 16h7"/></svg><div class="gt"><h2>Admine görüş gönder</h2><p>Öneri, eleştiri ya da site hatası. Adını yazmana gerek yok, mesajın doğrudan yönetime ulaşır.</p></div><span class="ga">Görüş yaz</span></a>
 
 
 </div>
@@ -2270,7 +2263,7 @@ addEventListener('hashchange',()=>{if(/^#\/paylas/.test(location.hash))setTimeou
 <div class="page" id="p-etkinlik">
 <div class="aurora banner" style="--a1:#1d4ed8;--a2:#06b6d4;--a3:#7c3aed"><i></i><i></i><i></i><div class="wrap"><span class="crumb"><a href="#/" data-k="k205">Ana sayfa</a> <span data-k="k206">/ Topluluk</span></span><h2 data-k="k207">Topluluk</h2><p data-k="k208">Yaklaşan söyleşiler, kurul oturumları ve topluluk buluşmaları.</p></div></div>
 <svg class="wave" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V30C150 0 300 60 480 35S800 0 1000 30 1150 55 1200 40V70Z"/></svg>
-<div class="wrap content" style="--g1:#1d4ed8;--g2:#06b6d4"><section class="ev-intro" aria-label="Etkinliklere giriş"><small data-k="ek1">Etkinliklerimiz</small><h3 data-k="ek2">Birlikte öğrendiğimiz, tartıştığımız buluşmalar</h3><p data-k="ek3">Söyleşiler, Para Politikası Kurulu oturumları, vaka günleri, mülakat provaları, atölyeler ve paneller burada. Kartlara basarak tarih ve yer bilgisine ulaşabilir, takvimine ekleyebilir, etkinlik hakkında yorum bırakabilirsin.</p><p data-k="ek4">Etkinlikte gösterilen QR’ı okutursan yoklaman otomatik alınır ve o etkinliğe özel “Soru Sor” bölümü bu sayfada açılır.</p></section><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:26px"><a class="tile" href="#/paylas" style="--bg1:#7c3aed;--bg2:#ec4899"><span class="go">→</span><small>Görsel</small><h3>Paylaşım Kartı</h3><p>Kavram, alıntı veya etkinlik duyurusunu 22 farklı arka planla Instagram’a uygun görsele dönüştür.</p></a><a class="tile" href="#/fikir" style="--bg1:#1d4ed8;--bg2:#c4202e"><span class="go">→</span><small data-k="pg_etkinlik_1">Tartışma</small><h3 data-k="pg_etkinlik_2">Fikir Muharebesi</h3><p data-k="pg_etkinlik_3">Haftanın iddiasına katılıyor musun? Tarafını seç, argümanını yaz.</p></a><a class="tile" id="yb-tile" href="#/yatay" style="--bg1:#0e7490;--bg2:#7c3aed"><span class="go">→</span><small data-k="pg_etkinlik_4">Etkinlik</small><h3 data-k="pg_etkinlik_5">Yatay Bakış</h3><p data-k="pg_etkinlik_6">Etkinliğin ne olduğunu, ne zaman ve nerede yapılacağını öğren.</p></a><a class="tile" id="kf-tile" href="#/konferanslar" style="--bg1:#6d28d9;--bg2:#0e9aa7"><span class="go">→</span><small data-k="pg_etkinlik_7">Etkinlik</small><h3 data-k="pg_etkinlik_8">Konferanslar</h3><p data-k="pg_etkinlik_9">Şimdiye kadar yaptığımız konferanslar, konuşmacılar ve fotoğrafları.</p></a><a class="tile" href="#/arastirma" style="--bg1:#6d3fd8;--bg2:#0e9aa7"><span class="go">→</span><small data-k="pg_etkinlik_10">Topluluk</small><h3>Araştırma Projeleri ve Grupları</h3><p>Açık ilanlara ve proje gruplarına katıl ya da kendi proje fikrini öner.</p></a><a class="tile pg-hide" href="bm-calistayi.html" style="--bg1:#8a1229;--bg2:#ff7a45"><span class="go">→</span><small>Çalıştay</small><h3>BM Çalıştayı</h3><p>Bir ülkeyi temsil et, müzakere et, karar taslağını oylamaya taşı. Başvurular açık.</p></a><a class="tile" id="xp-tile" href="#/etkinlik/araclar" style="display:none;--bg1:#2a2d8f;--bg2:#12b5c4"><span class="go">→</span><small>Etkinlik</small><h3>Etkinlik Araçları</h3><p>QR ile yoklama, canlı oylama, soru sorma ve geri bildirim.</p></a></div><section id="xp-room" hidden aria-label="Etkinlik odası"></section><div class="np-bar ev-bar" id="ev-bar" hidden><nav class="np-nav" id="ev-nav" aria-label="Etkinlik türleri"></nav></div><div id="evl" class="feed"></div><div class="mag feed" style="margin:14px auto 20px">
+<div class="wrap content" style="--g1:#1d4ed8;--g2:#06b6d4"><section class="ev-intro" aria-label="Etkinliklere giriş"><small data-k="ek1">Etkinliklerimiz</small><h3 data-k="ek2">Birlikte öğrendiğimiz, tartıştığımız buluşmalar</h3><p data-k="ek3">Söyleşiler, Para Politikası Kurulu oturumları, vaka günleri, mülakat provaları, atölyeler ve paneller burada. Kartlara basarak tarih ve yer bilgisine ulaşabilir, takvimine ekleyebilir, etkinlik hakkında yorum bırakabilirsin.</p><p data-k="ek4">Etkinlikte gösterilen QR’ı okutursan yoklaman otomatik alınır ve o etkinliğe özel “Soru Sor” bölümü bu sayfada açılır.</p></section><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:26px"><a class="tile" href="#/paylas" style="--bg1:#7c3aed;--bg2:#ec4899"><span class="go">→</span><small>Görsel</small><h3>Paylaşım Kartı</h3><p>Kavram, alıntı veya etkinlik duyurusunu 22 farklı arka planla Instagram’a uygun görsele dönüştür.</p></a><a class="tile" href="#/fikir" style="--bg1:#1d4ed8;--bg2:#c4202e"><span class="go">→</span><small data-k="pg_etkinlik_1">Tartışma</small><h3 data-k="pg_etkinlik_2">Fikir Muharebesi</h3><p data-k="pg_etkinlik_3">Haftanın iddiasına katılıyor musun? Tarafını seç, argümanını yaz.</p></a><a class="tile" id="yb-tile" href="#/yatay" style="--bg1:#0e7490;--bg2:#7c3aed"><span class="go">→</span><small data-k="pg_etkinlik_4">Etkinlik</small><h3 data-k="pg_etkinlik_5">Yatay Bakış</h3><p data-k="pg_etkinlik_6">Etkinliğin ne olduğunu, ne zaman ve nerede yapılacağını öğren.</p></a><a class="tile" id="kf-tile" href="#/konferanslar" style="--bg1:#6d28d9;--bg2:#0e9aa7"><span class="go">→</span><small data-k="pg_etkinlik_7">Etkinlik</small><h3 data-k="pg_etkinlik_8">Konferanslar</h3><p data-k="pg_etkinlik_9">Şimdiye kadar yaptığımız konferanslar, konuşmacılar ve fotoğrafları.</p></a><a class="tile" href="#/arastirma" style="--bg1:#6d3fd8;--bg2:#0e9aa7"><span class="go">→</span><small data-k="pg_etkinlik_10">Topluluk</small><h3>Araştırma Projeleri ve Grupları</h3><p>Açık ilanlara ve proje gruplarına katıl ya da kendi proje fikrini öner.</p></a><a class="tile" href="bm-calistayi.html" style="--bg1:#8a1229;--bg2:#ff7a45"><span class="go">→</span><small>Çalıştay</small><h3>BM Çalıştayı</h3><p>Bir ülkeyi temsil et, müzakere et, karar taslağını oylamaya taşı. Başvurular açık.</p></a><a class="tile" id="xp-tile" href="#/etkinlik/araclar" style="display:none;--bg1:#2a2d8f;--bg2:#12b5c4"><span class="go">→</span><small>Etkinlik</small><h3>Etkinlik Araçları</h3><p>QR ile yoklama, canlı oylama, soru sorma ve geri bildirim.</p></a></div><section id="xp-room" hidden aria-label="Etkinlik odası"></section><div class="np-bar ev-bar" id="ev-bar" hidden><nav class="np-nav" id="ev-nav" aria-label="Etkinlik türleri"></nav></div><div id="evl" class="feed"></div><div class="mag feed" style="margin:14px auto 20px">
 <article class="story" data-b="e1"><span class="kick" data-k="k901">Söyleşi</span><h4 data-k="k902">Konuk akademisyenle ekonomi söyleşisi</h4><p data-k="k903">Tarih ve yer yakında duyurulacak.</p></article>
 <article class="story" data-b="e2"><span class="kick" data-k="k904">Kurul</span><h4 data-k="k905">Para Politikası Kurulu oturumu</h4><p data-k="k906">Faiz kararını rollerimizle birlikte tartışıyoruz.</p></article>
 <article class="story" data-b="e3"><span class="kick" data-k="k907">Vaka günü</span><h4 data-k="k908">Ekip vaka sunumları</h4><p data-k="k909">Ekipler vakaları jüriye sunuyor, birlikte değerlendiriyoruz.</p></article>
@@ -2461,7 +2454,34 @@ tabs();draw();if(window.EKO_C)init();
 <a class="btn wa" id="wabtn" href="#" target="_blank" rel="noopener" data-k="k407">WhatsApp grubuna katıl</a>
 <div class="soc"><a class="btn ig" id="igbtn" href="#" target="_blank" rel="noopener">Instagram'da takip et</a><a class="btn li" id="libtn" href="#" target="_blank" rel="noopener">LinkedIn'de takip et</a></div>
 <p style="color:var(--mut);font-size:14px;margin-bottom:0" data-k="k408">Düğmeye basınca WhatsApp açılır, gruba katıl'a basman yeterli.</p></div>
-<div class="wrap" style="max-width:680px;margin:28px auto 0"><div class="card" style="text-align:center"><h3 style="margin:0 0 10px" id="iletisim">İletişim</h3><p data-k="pg_katil_1" style="color:var(--mut);margin:0 0 14px">Siteyi telefonunuzla açmak için QR kodu okutun.</p><img alt="Eko-Log sitesi QR kodu" width="220" height="220" loading="lazy" style="max-width:100%;height:auto;border-radius:12px;background:#fff;padding:8px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAEsAQMAAABDsxw2AAAABlBMVEX///8AAABVwtN+AAAACXBIWXMAAA7EAAAOxAGVKw4bAAABXklEQVRoge2a3Q3DIAyEzQQdoaOyKiMwQdyAf3DaVO0jlu5UVQi+t4svNgrRf6ps6kQPHlvPg6hwK37CDdgeWFfXTuzcOMlzk548sCYnBVg6THwX6wcpvjdzvwFLjIn1w3cOFQ0sM6ZF3X49IcC2x1ZEK1zM+i9JDmxzjE2GXXwXAUuFfWpultsjYCmw6r7HRZuDj/+ApcJG76RdMcm/7vsCWDasyuhq1ocx1t3XJAeWBus26YRnQLspfQYKsFyYy+Gpw26cZOoBtgVWe7gVvPS94ZVKwJJhnr308CI193llL7BEmBeyFjVJFStwE9HAtseGJJl9omllLWaMA0uERdkRLdP5eIeAbY9VNvU4n9r1oLdSwBJh4Q5/yN+8b9YDS4Wp757P2kRNhSQHlhQb1uuYY7XMqz0GlhKj68dItgaWC/OIlpTWVsrHWAKWDWOTlbPU70ppvuu4gG2M/acXsUECTUvLGOwAAAAASUVORK5CYII="><p style="margin:12px 0 0;font-size:14px"><a href="https://eko-log.github.io/">eko-log.github.io</a></p></div></div><h3 style="margin:28px 0 14px;text-align:center" data-k="u10">Sık sorulanlar</h3><div style="max-width:680px;margin:0 auto 20px;display:grid;gap:12px"><div class="card" style="padding:18px 22px"><h4 style="margin:0 0 6px" data-k="uq0">Kimler katılabilir?</h4><p style="margin:0;color:var(--mut)" data-k="ua0">Hangi bölümden olursan ol, merak etmen yeterli.</p></div><div class="card" style="padding:18px 22px"><h4 style="margin:0 0 6px" data-k="uq1">Nasıl üye olurum?</h4><p style="margin:0;color:var(--mut)" data-k="ua1">Yukarıdaki WhatsApp grubuna katıl. Duyurular ve etkinlikler oradan paylaşılıyor.</p></div><div class="card" style="padding:18px 22px"><h4 style="margin:0 0 6px" data-k="uq2">Etkinlikleri nereden öğrenirim?</h4><p style="margin:0;color:var(--mut)" data-k="ua2">WhatsApp grubundan ve sitedeki Topluluk sayfasından.</p></div><div class="card" style="padding:18px 22px"><h4 style="margin:0 0 6px" data-k="uq3">Yazı gönderebilir miyim?</h4><p style="margin:0;color:var(--mut)" data-k="ua3">Evet. Makale sayfasında taslak yazıp bize gönderebilirsin.</p></div><div class="card" style="padding:18px 22px"><h4 style="margin:0 0 6px" data-k="uq4">Bize nasıl ulaşırım?</h4><p style="margin:0;color:var(--mut)" data-k="ua4">ekologtopluluk0@gmail.com adresine yazabilirsin.</p></div></div><div class="next"><a class="btn" href="#/etkinlik" data-k="k409">← Topluluk</a><a class="btn grad" href="#/" data-k="k410">Ana sayfa</a></div></div></div>
+<div class="wrap" style="max-width:680px;margin:28px auto 0"><div class="card" style="text-align:center"><h3 style="margin:0 0 10px" id="iletisim">İletişim</h3><p data-k="pg_katil_1" style="color:var(--mut);margin:0 0 14px">Siteyi telefonunuzla açmak için QR kodu okutun.</p><img alt="Eko-Log sitesi QR kodu" width="220" height="220" loading="lazy" style="max-width:100%;height:auto;border-radius:12px;background:#fff;padding:8px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAEsAQMAAABDsxw2AAAABlBMVEX///8AAABVwtN+AAAACXBIWXMAAA7EAAAOxAGVKw4bAAABXklEQVRoge2a3Q3DIAyEzQQdoaOyKiMwQdyAf3DaVO0jlu5UVQi+t4svNgrRf6ps6kQPHlvPg6hwK37CDdgeWFfXTuzcOMlzk548sCYnBVg6THwX6wcpvjdzvwFLjIn1w3cOFQ0sM6ZF3X49IcC2x1ZEK1zM+i9JDmxzjE2GXXwXAUuFfWpultsjYCmw6r7HRZuDj/+ApcJG76RdMcm/7vsCWDasyuhq1ocx1t3XJAeWBus26YRnQLspfQYKsFyYy+Gpw26cZOoBtgVWe7gVvPS94ZVKwJJhnr308CI193llL7BEmBeyFjVJFStwE9HAtseGJJl9omllLWaMA0uERdkRLdP5eIeAbY9VNvU4n9r1oLdSwBJh4Q5/yN+8b9YDS4Wp757P2kRNhSQHlhQb1uuYY7XMqz0GlhKj68dItgaWC/OIlpTWVsrHWAKWDWOTlbPU70ppvuu4gG2M/acXsUECTUvLGOwAAAAASUVORK5CYII="><p style="margin:12px 0 0;font-size:14px"><a href="https://eko-log.github.io/">eko-log.github.io</a></p></div></div>
+<style id="gorus-css">
+#gorus-formu{scroll-margin-top:90px}
+#gorus-formu .gr-hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0;overflow:hidden}
+#gorus-formu textarea{min-height:150px}
+#gorus-formu .gr-row{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:6px;font-size:13.5px;color:var(--mut)}
+#gorus-formu .gr-ok,#gorus-formu .gr-err{margin-top:16px;padding:14px 18px;border-radius:16px;font-weight:600}
+#gorus-formu .gr-ok{background:rgba(37,211,102,.14);border:1px solid rgba(37,211,102,.5)}
+#gorus-formu .gr-err{background:rgba(196,32,46,.12);border:1px solid rgba(196,32,46,.5)}
+#gorus-formu .gr-ok[hidden],#gorus-formu .gr-err[hidden]{display:none}
+#gorus-formu .gr-note{font-size:14px;color:var(--mut);margin:14px 0 0}
+#gorus-formu button[disabled]{opacity:.6;cursor:default;transform:none}
+</style>
+<div class="wrap" style="max-width:680px;margin:28px auto 0"><div class="card" id="gorus-formu">
+<h3 style="margin:0 0 4px">Admine anonim görüş gönder</h3>
+<p style="margin:0 0 6px;color:var(--mut)">Öneri, eleştiri, etkinlik fikri ya da sitede gördüğün bir hata. Ad, e-posta veya telefon istenmez.</p>
+<label for="gr-konu">Konu</label>
+<select id="gr-konu"><option>Öneri</option><option>Eleştiri / şikâyet</option><option>Etkinlik fikri</option><option>Site hatası</option><option>Diğer</option></select>
+<label for="gr-msg">Görüşün *</label>
+<textarea id="gr-msg" maxlength="2000" placeholder="Ne söylemek istersin? Ne kadar açık yazarsan yönetim o kadar iyi anlar."></textarea>
+<div class="gr-row"><span id="gr-hint">En az 10 karakter</span><span id="gr-cnt">0 / 2000</span></div>
+<div class="gr-hp" aria-hidden="true"><label for="gr-web">Bu alanı boş bırak</label><input id="gr-web" type="text" tabindex="-1" autocomplete="off"></div>
+<div style="margin-top:20px"><button class="btn grad" id="gr-send" type="button">Görüşü gönder</button></div>
+<div class="gr-ok" id="gr-ok" role="status" hidden>✓ Görüşün yönetime iletildi, teşekkürler!</div>
+<div class="gr-err" id="gr-err" role="alert" hidden></div>
+<p class="gr-note">Görüşler anonim kaydedilir, bu yüzden sana geri dönüş yapılamaz. Yanıt beklediğin bir konu varsa ekologtopluluk0@gmail.com adresine yazabilirsin.</p>
+</div></div>
+<h3 style="margin:28px 0 14px;text-align:center" data-k="u10">Sık sorulanlar</h3><div style="max-width:680px;margin:0 auto 20px;display:grid;gap:12px"><div class="card" style="padding:18px 22px"><h4 style="margin:0 0 6px" data-k="uq0">Kimler katılabilir?</h4><p style="margin:0;color:var(--mut)" data-k="ua0">Hangi bölümden olursan ol, merak etmen yeterli.</p></div><div class="card" style="padding:18px 22px"><h4 style="margin:0 0 6px" data-k="uq1">Nasıl üye olurum?</h4><p style="margin:0;color:var(--mut)" data-k="ua1">Yukarıdaki WhatsApp grubuna katıl. Duyurular ve etkinlikler oradan paylaşılıyor.</p></div><div class="card" style="padding:18px 22px"><h4 style="margin:0 0 6px" data-k="uq2">Etkinlikleri nereden öğrenirim?</h4><p style="margin:0;color:var(--mut)" data-k="ua2">WhatsApp grubundan ve sitedeki Topluluk sayfasından.</p></div><div class="card" style="padding:18px 22px"><h4 style="margin:0 0 6px" data-k="uq3">Yazı gönderebilir miyim?</h4><p style="margin:0;color:var(--mut)" data-k="ua3">Evet. Makale sayfasında taslak yazıp bize gönderebilirsin.</p></div><div class="card" style="padding:18px 22px"><h4 style="margin:0 0 6px" data-k="uq4">Bize nasıl ulaşırım?</h4><p style="margin:0;color:var(--mut)" data-k="ua4">ekologtopluluk0@gmail.com adresine yazabilirsin.</p></div></div><div class="next"><a class="btn" href="#/etkinlik" data-k="k409">← Topluluk</a><a class="btn grad" href="#/" data-k="k410">Ana sayfa</a></div></div></div>
 <div id="ekx2-root"></div></main>
 
 <footer><div class="wrap"><span data-k="k116">© 2026 Eko-Log · İnönü Üniversitesi Ekonomi ve Diyalog Topluluğu</span><span data-k="k117">İletişim: ekologtopluluk0@gmail.com</span><span style="opacity:.75;font-size:.9em">Anonim ziyaret sayısı tutulur; çerez ve kişisel veri kullanılmaz.</span></div></footer>
@@ -2497,6 +2517,40 @@ try{if(window.EKO_DB){const r=await fetch(String(window.EKO_DB).replace(/\/+$/,"
 b.disabled=false;if(!ok&&LONG){try{await navigator.clipboard.writeText("Ad soyad: "+nm+"\nİletişim: "+ct+"\nKategori: "+f.c.value+"\n\n"+f.b.value)}catch(e){}}toast(ok?"Makalen kaydedildi. E-posta taslağı açılıyor, göndererek tamamla.":(LONG?"Kayıt yapılamadı ("+er+"). Makalenin tamamı panoya kopyalandı, e-postaya yapıştır.":"Admin kaydı yapılamadı ("+er+"). E-posta taslağı açılıyor."));
 setTimeout(()=>{location.href=mail},ok?600:200)};
 </script>
+<script id="gorus-js">(function(){
+var g=function(i){return document.getElementById(i)},msg=g('gr-msg'),btn=g('gr-send');
+if(!msg||!btn)return;
+var LS='eko-gr',MIN=10,GAP=30000,HOUR=36e5,MAXH=3;
+var cnt=g('gr-cnt'),ok=g('gr-ok'),er=g('gr-err');
+function upd(){cnt.textContent=msg.value.length.toLocaleString('tr-TR')+' / 2.000'}
+msg.addEventListener('input',function(){upd();ok.hidden=true;er.hidden=true});upd();
+function fail(t){er.textContent=t;er.hidden=false;ok.hidden=true}
+function hist(){try{var a=JSON.parse(localStorage.getItem(LS)||'[]');return Array.isArray(a)?a.filter(function(x){return Date.now()-x<HOUR}):[]}catch(e){return[]}}
+function mark(){try{var a=hist();a.push(Date.now());localStorage.setItem(LS,JSON.stringify(a))}catch(e){}}
+btn.onclick=async function(){
+ if(document.body.classList.contains('adm'))return;
+ ok.hidden=true;er.hidden=true;
+ var t=msg.value.trim();
+ if(t.length<MIN){fail('Görüşün en az '+MIN+' karakter olmalı.');msg.focus();return}
+ if(g('gr-web').value){ok.hidden=false;msg.value='';upd();return}
+ var a=hist();
+ if(a.length&&Date.now()-a[a.length-1]<GAP){fail('Az önce bir görüş gönderdin. Birkaç saniye sonra tekrar dene.');return}
+ if(a.length>=MAXH){fail('Bir saat içinde en fazla '+MAXH+' görüş gönderilebilir. Biraz sonra tekrar dene.');return}
+ var db=String(window.EKO_DB||'').replace(/\/+$/,'');
+ if(!db){fail('Gönderim şu an kullanılamıyor. Lütfen sonra tekrar dene.');return}
+ var konu=g('gr-konu').value;
+ var body={g:'gorus',n:'Anonim',c:'-',t:('Anonim görüş: '+konu).slice(0,200),st:'Yeni',dt:new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}),no:('Konu: '+konu).slice(0,200),tx:t.slice(0,2000),d:Date.now()};
+ btn.disabled=true;var done=false;
+ try{var r=await fetch(db+'/apps.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});done=r.ok}catch(e){}
+ btn.disabled=false;
+ if(done){mark();msg.value='';upd();ok.hidden=false}
+ else fail('Görüş gönderilemedi. Bağlantını kontrol edip tekrar dene; yazdığın metin silinmedi.');
+};
+var home=g('gorus-home');
+if(home)home.addEventListener('click',function(){
+ var rm=matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.hasAttribute('data-rm');
+ setTimeout(function(){var f=g('gorus-formu');if(f)f.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});setTimeout(function(){try{msg.focus({preventScroll:true})}catch(e){}},500)},350)});
+})();</script>
 <style>.t5{grid-column:span 6;--bg1:#1d4ed8;--bg2:#06b6d4}#evl{display:grid;gap:16px;margin-bottom:24px}.evc{display:grid;gap:6px;background:var(--surf);border:1px solid var(--line);border-radius:26px;padding:22px 24px}.evc .edate{font-weight:700;color:var(--red);font-size:14px;background:var(--soft);border-radius:999px;padding:3px 12px;width:max-content}.evc h4{font-size:22px;margin:6px 0 0}.evc .eplace{color:var(--mut);font-size:15px;margin:0}.evc .etext{margin:4px 0 0}.t6,.t7,.t8{grid-column:span 2}.t6{--bg1:#065f46;--bg2:#34d399}.t7{--bg1:#9a3412;--bg2:#fbbf24}.t8{--bg1:#4c1d95;--bg2:#a78bfa}
 .cbox{display:grid;gap:16px;margin-bottom:24px}.cbox.gallery{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.cbox.team{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
 .c-team .cimg{width:110px;height:110px;border-radius:50%;margin-bottom:6px}.c-gallery .cimg{max-height:220px;margin:0 0 6px}
@@ -6686,24 +6740,12 @@ if(ready)on();else setTimeout(()=>{if(!ready){ready=true;on()}},4000);
 /* Eski proje grupları adresi birleşik araştırma sayfasına gider. */
 (()=>{const git=()=>{const h=location.hash;if(/^#\/projeler(\/|$)/.test(h))location.replace('#/arastirma')};addEventListener('hashchange',git);git()})();
 </script>
-<style id="feed-fix">
-/* Tarih ve etiket satırı fotoğrafın dibine yapışmasın: Gazete, Dergi, Arşiv ve Etkinlikler */
-:is(#p-gazete,#p-dergi,#p-arsiv,#p-yazarlar,#p-yy1,#p-yy2,#p-yy3,#p-yy4,#p-yy5,#p-yy6,#p-yy7,#p-yy8,#p-yy9,#p-yy10,#p-yy11,#p-yy12,#p-yy13,#p-yy14,#p-yy15,#p-yy16,#p-yy17,#p-yy18,#p-yy19,#p-yy20,#p-yy21,#p-yy22,#p-yy23,#p-yy24,#p-yy25,#p-yy26,#p-yy27,#p-yy28,#p-yy29,#p-yy30) .feed>article .kick,:is(#p-etkinlik,#p-arsiv) .feed>article .kick,:is(#p-etkinlik,#p-arsiv) .feed>article .edate{padding-top:18px}
-:is(#p-gazete,#p-dergi,#p-arsiv,#p-yazarlar,#p-yy1,#p-yy2,#p-yy3,#p-yy4,#p-yy5,#p-yy6,#p-yy7,#p-yy8,#p-yy9,#p-yy10,#p-yy11,#p-yy12,#p-yy13,#p-yy14,#p-yy15,#p-yy16,#p-yy17,#p-yy18,#p-yy19,#p-yy20,#p-yy21,#p-yy22,#p-yy23,#p-yy24,#p-yy25,#p-yy26,#p-yy27,#p-yy28,#p-yy29,#p-yy30) .feed>article.wide .kick{padding-top:18px}
-@media(max-width:800px){:is(#p-gazete,#p-dergi,#p-arsiv,#p-yazarlar,#p-yy1,#p-yy2,#p-yy3,#p-yy4,#p-yy5,#p-yy6,#p-yy7,#p-yy8,#p-yy9,#p-yy10,#p-yy11,#p-yy12,#p-yy13,#p-yy14,#p-yy15,#p-yy16,#p-yy17,#p-yy18,#p-yy19,#p-yy20,#p-yy21,#p-yy22,#p-yy23,#p-yy24,#p-yy25,#p-yy26,#p-yy27,#p-yy28,#p-yy29,#p-yy30) .feed>article:is(.cover,.story:first-child) .kick{padding-top:18px}}
-/* Arşiv kutu kartları: fotoğraf kırpılmasın (afiş tam görünsün), tarih fotoğraftan ayrı dursun */
-#p-arsiv .ar-grid{align-items:start}
-#p-arsiv .ar-c img{aspect-ratio:auto;height:auto;object-fit:contain}
-#p-arsiv .ar-b{padding:22px 18px 20px;gap:8px}
-/* Etkinlik afişi: kendi boyutunda ve oranında görünsün, sabit yüksekliğe sıkıştırılmasın */
-#p-etkinlik .feed>article .cimg{max-height:none;object-fit:contain}
-</style>
 <script id="pg-gate">
 /* Sayfa anahtarları (Yayın masası → content.json "pg" ve "xp"): kapalı sayfa menüden, kutulardan ve aramadan kalkar, doğrudan bağlantıda "kapalı" iletisi çıkar. Yatay Bakış durumu yb.on ile ortaktır. */
 (()=>{
 const EV=['etkinlik','fikir','fikir-canli','fikir-etkinlik','fikir-turler','yatay','konferanslar','projeler','girisimcilik','yazarlar','bm-calistayi'],EP=['kavram','ilanlar','cv','tahmin','profil','paylas','a-grubu','mevzuat','ulke','turkiye','grafikokuma','urun','mutfak','ceviri','arastirma','ikalgoritma'],XL={'a-grubu':'a-grubu/','mevzuat':'mevzuat/','bm-calistayi':'bm-calistayi.html'},FIK=['fikir-canli','fikir-etkinlik','fikir-turler'];
 const C=()=>window.EKO_C||{},adm=()=>document.body.classList.contains('adm');
-const raw=id=>{const c=C();if(id==='yatay')return!(c.yb&&c.yb.on===false);if(id==='yazarlar'||id==='bm-calistayi')return !!(c.pg&&c.pg[id]===true);if(EV.includes(id))return!(c.pg&&c.pg[id]===false);if(EP.includes(id))return!(c.xp&&c.xp[id]===false);return true};
+const raw=id=>{const c=C();if(id==='yatay')return!(c.yb&&c.yb.on===false);if(id==='yazarlar')return !!(c.pg&&c.pg[id]===true);if(EV.includes(id))return!(c.pg&&c.pg[id]===false);if(EP.includes(id))return!(c.xp&&c.xp[id]===false);return true};
 const on=id=>raw(id)&&(FIK.includes(id)?raw('fikir'):true);
 function shut(id,closed){
   const p=document.getElementById('p-'+id),c=p&&p.querySelector('.content');if(!c)return;
@@ -12091,53 +12133,15 @@ fetch('https://en.wikipedia.org/api/rest_v1/page/summary/John_Maynard_Keynes').t
  function restart(){clearTimeout(tm);tm=null;left=T;pi.classList.remove('run');void pi.offsetWidth;if(E.length<2)return;pi.style.setProperty('--t',T+'ms');pi.classList.add('run');t0=Date.now();tm=setTimeout(()=>show((k+1)%E.length),T)}
  const pause=()=>{if(!tm)return;clearTimeout(tm);tm=null;left=Math.max(300,left-(Date.now()-t0))},resume=()=>{if(tm||E.length<2)return;t0=Date.now();tm=setTimeout(()=>show((k+1)%E.length),left)};
  card.addEventListener('mouseenter',pause);card.addEventListener('mouseleave',resume);card.addEventListener('focusin',pause);card.addEventListener('focusout',resume);
- function mode(has){card.classList.toggle('noev',!has);box.hidden=!has;const a=card.querySelector('h2 a.gzh');if(a){a.textContent=has?'Yaklaşan Etkinlikler':'Son güncellemeler';if(has)a.setAttribute('href','#/etkinlik');else a.removeAttribute('href')}}
  function build(){const n=collect(),sig=JSON.stringify(n.map(x=>[x.t,x.dt]));if(sig===build.sig)return;build.sig=sig;E=n;
   const many=E.length>1;bar.hidden=!many;pr.hidden=!many;dts.textContent='';
   if(many)E.forEach((_,j)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Etkinlik '+(j+1));b.onclick=()=>show(j);dts.append(b)});
-  if(!E.length){clearTimeout(tm);box.textContent='';mode(false);return}
-  mode(true);show(Math.min(k,E.length-1))}
+  if(!E.length){clearTimeout(tm);box.innerHTML='<a class="evi" href="#/etkinlik"><div class="big">Şu an planlanmış etkinlik yok</div><div class="sub">Topluluk söyleşileri, vaka analizleri ve kurul takvimi</div></a>';return}
+  show(Math.min(k,E.length-1))}
  setInterval(()=>{const c=box.querySelector('[data-cd]'),e=E[k];if(c&&e)c.textContent='⏱ Kalan: '+left_(e.d);if(e&&e.d<new Date()){build.sig='';build()}},30000);
  let rb;const reb=()=>{clearTimeout(rb);rb=setTimeout(build,250)};build();document.addEventListener('eko:ready',reb);
  const pe=document.getElementById('p-etkinlik');if(pe)new MutationObserver(reb).observe(pe,{childList:true,subtree:true,characterData:true});
 })();
-/* Son güncellemeler (Yaklaşan Etkinlikler kutusunun altı): haberler gibi 3'erli sayfalar hâlinde akar.
-   Yeni bir sayfa ya da özellik eklenince aşağıdaki listenin BAŞINA bir satır ekle:
-   {k:'Üye Alanı', t:'Başlık', d:'Kısa açıklama', h:'eko-plus/', date:'2026-12-09'}  (k ve date isteğe bağlı: YYYY-AA-GG)
-   Yönetim panelinden gelen window.EKO_C.upd listesi varsa o kullanılır. Kapalı sayfalar listede görünmez. */
-(function(){const UPD=[
- {k:'Üye Alanı',t:'Dil Atölyesi',d:'İngilizce, Almanca, Fransızca, İtalyanca ve İspanyolca.',h:'eko-plus/'},
- {k:'Veri ve Pariteler',t:'Ticaret Yolları Haritası',d:'Petrol ve gaz akışları, boğaz senaryoları ve rota planlayıcı tek haritada.',h:'ticaret-yollari.html'},
- {k:'Üye Alanı',t:'Bölüm Laboratuvarları',d:'İşletme, iktisat, ekonometri, maliye, kamu yönetimi, uluslararası ilişkiler ve çalışma ekonomisi.',h:'eko-plus/iibf-laboratuvar.html'},
- {k:'Veri ve Pariteler',t:'Makroekonomi Göstergeleri Panosu',d:'Enflasyon, faiz, büyüme ve işsizlik: 2010–2025 seyir ve yıl karnesi.',h:'#/makro'},
- {k:'Üye Alanı',t:'Mevzuat',d:'Mevzuat sayfası Üye Alanı’nda.',h:'mevzuat/'},
- {k:'Veri ve Pariteler',t:'Korelasyon ve Hareket Deneyicisi',d:'İki göstergeyi iki eksende izle, gecikmeyi kaydır, korelasyonu ölç.',h:'#/korelasyon'},
- {k:'Üye Alanı',t:'A Grubu Simülasyonu',d:'Kamuda A grubu kariyer kadroları için simülasyon.',h:'a-grubu/'},
- {k:'Veri ve Pariteler',t:'Asgari Ücret ve Alım Gücü',d:'İki dönemin net asgari ücretiyle temel sepetten ne alınabildiğini kıyasla.',h:'#/asgari'},
- {k:'Veri ve Pariteler',t:'Bütçe ve Vergi Dilimi Görselleştirici',d:'2026 gelir vergisi dilimleri, KDV/ÖTV katmanları ve bütçe kalemleri bloklarla.',h:'#/vergidilim'}
-];
- const box=document.getElementById('upd'),nw=document.getElementById('upd-l'),dt=document.getElementById('upd-d'),pb=document.getElementById('upd-p'),card=document.getElementById('ev-card');if(!box||!nw||!dt||!pb||!card)return;
- const bar=pb.querySelector('i'),PER=3,T=6000,AY=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
- let L=[],pg=0,timer=null,left=T,t0=0;
- const fd=x=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(x||'');return m?(+m[3])+' '+AY[+m[2]-1]+' '+m[1]:''};
- const closed=h=>{const c=window.EKO_C||{},id=String(h||'').replace(/^#\/?/,'').split('/')[0];if(!id||/\./.test(id))return false;
-  if(id==='yazarlar'||id==='bm-calistayi')return !(c.pg&&c.pg[id]===true);
-  return (c.pg&&c.pg[id]===false)||(c.xp&&c.xp[id]===false)};
- const pages=()=>Math.max(1,Math.ceil(L.length/PER));
- function show(p){pg=p;nw.textContent='';
-  L.slice(p*PER,p*PER+PER).forEach(x=>{const a=document.createElement('a'),i=document.createElement('i'),b=document.createElement('b');
-   a.className='n';a.href=x.h||'#/';i.textContent=[x.k||'Yeni',fd(x.date)].filter(Boolean).join(' · ');b.textContent=x.t;a.append(i,b);
-   if(x.d){const u=document.createElement('u');u.textContent=' — '+x.d;a.append(u)}nw.append(a)});
-  [...dt.children].forEach((b,i)=>{b.classList.toggle('on',i===p);b.setAttribute('aria-current',i===p?'true':'false')});restart()}
- function dots(){dt.textContent='';for(let i=0;i<pages();i++){const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Sayfa '+(i+1));b.onclick=()=>show(i);dt.append(b)}dt.parentNode.hidden=pages()<2;pb.hidden=pages()<2}
- function restart(){clearTimeout(timer);timer=null;left=T;bar.classList.remove('run');void bar.offsetWidth;if(pages()<2)return;bar.style.setProperty('--t',T+'ms');bar.classList.add('run');t0=Date.now();timer=setTimeout(()=>show((pg+1)%pages()),T)}
- const pause=()=>{if(!timer)return;clearTimeout(timer);timer=null;left=Math.max(300,left-(Date.now()-t0))},resume=()=>{if(timer||pages()<2)return;t0=Date.now();timer=setTimeout(()=>show((pg+1)%pages()),left)};
- card.addEventListener('mouseenter',pause);card.addEventListener('mouseleave',resume);card.addEventListener('focusin',pause);card.addEventListener('focusout',resume);
- document.addEventListener('visibilitychange',()=>document.hidden?pause():resume());
- function build(){const c=window.EKO_C||{},src=Array.isArray(c.upd)&&c.upd.length?c.upd:UPD;
-  const n=src.filter(x=>x&&x.t&&x.on!==false&&!closed(x.h)).map((x,i)=>[x,i]).sort((a,b)=>String(b[0].date||'').localeCompare(String(a[0].date||''))||a[1]-b[1]).map(x=>x[0]).slice(0,12),sig=JSON.stringify(n);
-  if(sig===build.sig)return;build.sig=sig;L=n;box.hidden=!L.length;dots();show(Math.min(pg,pages()-1))}
- build();document.addEventListener('eko:ready',build)})();
 const cp=()=>{const a=$('f-sz'),m=$('f-ms'),s=$('f-sim');if(a)$('tl-sz').textContent='('+a.textContent+')';if(m)$('tl-ms').textContent='('+m.textContent+')';if(s)$('f-sim2').textContent='('+s.textContent+')'};setTimeout(cp,800);setTimeout(cp,2500);
 })()</script>
 </body></html>
