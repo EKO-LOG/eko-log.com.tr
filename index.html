@@ -12245,4 +12245,31 @@ fetch('https://en.wikipedia.org/api/rest_v1/page/summary/John_Maynard_Keynes').t
  build();document.addEventListener('eko:ready',build)})();
 const cp=()=>{const a=$('f-sz'),m=$('f-ms'),s=$('f-sim');if(a)$('tl-sz').textContent='('+a.textContent+')';if(m)$('tl-ms').textContent='('+m.textContent+')';if(s)$('f-sim2').textContent='('+s.textContent+')'};setTimeout(cp,800);setTimeout(cp,2500);
 })()</script>
+<style id="pc-genis">
+/* PC düzeni: ana sayfa telefon sütunu yerine geniş, çok sütunlu panel */
+@media (min-width:1024px){
+#p-home .app{max-width:1240px;width:calc(100% - 64px)}
+#p-home .ft{max-width:1240px;width:calc(100% - 64px)}
+#p-home .in{padding:26px 32px 10px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:22px;grid-auto-flow:row dense;align-items:stretch}
+#p-home .in>*{grid-column:1/-1;min-width:0}
+#p-home .in>.gz,#p-home .in>#tb,#p-home .in>#bm-home{grid-column:1}
+#p-home .in>a.c.bl,#p-home .in>#hw,#p-home .in>a.c:has(.key){grid-column:2}
+#p-home .in>.c{margin:0 0 20px}
+#p-home .in>.two{margin:0 0 20px;gap:22px}
+#p-home .in>.gs{gap:16px;margin:0 0 20px}
+#p-home .pscr{max-height:380px}
+#p-home .gz .news{min-height:210px}
+#p-home .xg{grid-template-columns:repeat(3,1fr);gap:16px}
+#p-home .xg a{padding:18px}
+#p-home .xg h3{font-size:19px}
+#p-home .xg p{font-size:13.5px}
+#p-home .xh{margin:10px 0 -2px}
+#p-home .hd{padding-bottom:22px}
+#p-home .logo{width:68px;height:68px}
+#p-home .ttl{font-size:24px}
+}
+@media (min-width:1500px){
+#p-home .app,#p-home .ft{max-width:1360px}
+}
+</style>
 </body></html>
