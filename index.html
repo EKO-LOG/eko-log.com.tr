@@ -148,7 +148,7 @@ label{font-weight:600;font-size:15px;display:block;margin:16px 0 6px}
 .wide h4{font-size:22px;margin:8px 0}.wide p{margin:0 0 14px;color:var(--mut);font-size:15.5px}.wide.q p{color:#fff}
 .next{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:34px 0 70px}
 .next .btn:not(.grad){background:var(--surf);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
-footer{background:var(--bg);color:var(--mut);border-top:1px solid var(--line);padding:34px 0 42px;font-size:15px}
+footer{background:#1a0b1f;color:#cdbfe0;padding:34px 0 42px;font-size:15px}
 footer .wrap{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,90px);background:var(--ink);color:var(--bg);padding:11px 22px;border-radius:999px;transition:transform .4s;z-index:40;font-weight:600}
 #toast.on{transform:translate(-50%,0)}
@@ -2488,27 +2488,17 @@ tabs();draw();if(window.EKO_C)init();
 </style>
 <div class="wrap" style="max-width:680px;margin:28px auto 0"><div class="card" id="gorus-formu">
 <h3 style="margin:0 0 4px">Admine anonim görüş gönder</h3>
-<p style="margin:0 0 6px;color:var(--mut)">Öneri, eleştiri, etkinlik fikri ya da sitede gördüğün bir hata. Ad zorunlu değil; göndermeden önce bir takip kodu alırsın.</p>
+<p style="margin:0 0 6px;color:var(--mut)">Öneri, eleştiri, etkinlik fikri ya da sitede gördüğün bir hata. Ad, e-posta veya telefon istenmez.</p>
 <label for="gr-konu">Konu</label>
 <select id="gr-konu"><option>Öneri</option><option>Eleştiri / şikâyet</option><option>Etkinlik fikri</option><option>Site hatası</option><option>Diğer</option></select>
 <label for="gr-msg">Görüşün *</label>
 <textarea id="gr-msg" maxlength="2000" placeholder="Ne söylemek istersin? Ne kadar açık yazarsan yönetim o kadar iyi anlar."></textarea>
 <div class="gr-row"><span id="gr-hint">En az 10 karakter</span><span id="gr-cnt">0 / 2000</span></div>
-<label for="gr-ic">Yanıtı e-postayla almak ister misin? (isteğe bağlı)</label>
-<input id="gr-ic" type="text" maxlength="120" autocomplete="off" placeholder="E-posta veya telefon; boş bırakırsan anonim kalırsın" style="width:100%">
 <div class="gr-hp" aria-hidden="true"><label for="gr-web">Bu alanı boş bırak</label><input id="gr-web" type="text" tabindex="-1" autocomplete="off"></div>
 <div style="margin-top:20px"><button class="btn grad" id="gr-send" type="button">Görüşü gönder</button></div>
 <div class="gr-ok" id="gr-ok" role="status" hidden>✓ Görüşün yönetime iletildi, teşekkürler!</div>
-<div id="gr-kod" hidden style="margin-top:12px;padding:14px 16px;border-radius:16px;background:var(--soft);border:1px solid var(--line)"><div style="font-size:14px;color:var(--mut)">Takip kodun (yanıtı bununla görürsün):</div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px"><b id="gr-kodv" style="font:800 24px 'Bricolage Grotesque',sans-serif;letter-spacing:.06em"></b><button class="btn" id="gr-kopya" type="button" style="padding:8px 16px;background:var(--surf);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)">Kopyala</button></div><div style="font-size:13px;color:var(--mut);margin-top:6px">Bu kodu bir yere not et. Kod olmadan görüşün sana ait olduğu bilinemez.</div></div>
 <div class="gr-err" id="gr-err" role="alert" hidden></div>
-<p class="gr-note">Ad, e-posta veya telefon yazmak zorunda değilsin. İletişim bilgisi bırakırsan yönetim sana oradan da dönebilir; bırakmazsan takip koduyla yanıtı aşağıdan görürsün.</p>
-</div>
-<div class="card" id="gorus-takip" style="margin-top:16px">
-<h3 style="margin:0 0 4px">Görüşümü sorgula</h3>
-<p style="margin:0 0 6px;color:var(--mut)">Gönderirken aldığın takip kodunu yaz; durumunu ve yönetimin yanıtını gör.</p>
-<div style="display:flex;gap:10px;flex-wrap:wrap"><input id="gr-q" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" placeholder="GR-XXXXXX" style="flex:1 1 180px;text-transform:uppercase"><button class="btn grad" id="gr-qb" type="button">Sorgula</button></div>
-<div id="gr-qk" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"></div>
-<div id="gr-qr" role="status" style="margin-top:12px"></div>
+<p class="gr-note">Görüşler anonim kaydedilir, bu yüzden sana geri dönüş yapılamaz. Yanıt beklediğin bir konu varsa ekologtopluluk0@gmail.com adresine yazabilirsin.</p>
 </div></div>
 <h3 style="margin:28px 0 14px;text-align:center" data-k="u10">Sık sorulanlar</h3><div style="max-width:680px;margin:0 auto 20px;display:grid;gap:12px"><div class="card" style="padding:18px 22px"><h4 style="margin:0 0 6px" data-k="uq0">Kimler katılabilir?</h4><p style="margin:0;color:var(--mut)" data-k="ua0">Hangi bölümden olursan ol, merak etmen yeterli.</p></div><div class="card" style="padding:18px 22px"><h4 style="margin:0 0 6px" data-k="uq1">Nasıl üye olurum?</h4><p style="margin:0;color:var(--mut)" data-k="ua1">Yukarıdaki WhatsApp grubuna katıl. Duyurular ve etkinlikler oradan paylaşılıyor.</p></div><div class="card" style="padding:18px 22px"><h4 style="margin:0 0 6px" data-k="uq2">Etkinlikleri nereden öğrenirim?</h4><p style="margin:0;color:var(--mut)" data-k="ua2">WhatsApp grubundan ve sitedeki Topluluk sayfasından.</p></div><div class="card" style="padding:18px 22px"><h4 style="margin:0 0 6px" data-k="uq3">Yazı gönderebilir miyim?</h4><p style="margin:0;color:var(--mut)" data-k="ua3">Evet. Makale sayfasında taslak yazıp bize gönderebilirsin.</p></div><div class="card" style="padding:18px 22px"><h4 style="margin:0 0 6px" data-k="uq4">Bize nasıl ulaşırım?</h4><p style="margin:0;color:var(--mut)" data-k="ua4">ekologtopluluk0@gmail.com adresine yazabilirsin.</p></div></div><div class="next"><a class="btn" href="#/etkinlik" data-k="k409">← Topluluk</a><a class="btn grad" href="#/" data-k="k410">Ana sayfa</a></div></div></div>
 <div id="ekx2-root"></div></main>
@@ -2556,27 +2546,6 @@ msg.addEventListener('input',function(){upd();ok.hidden=true;er.hidden=true});up
 function fail(t){er.textContent=t;er.hidden=false;ok.hidden=true}
 function hist(){try{var a=JSON.parse(localStorage.getItem(LS)||'[]');return Array.isArray(a)?a.filter(function(x){return Date.now()-x<HOUR}):[]}catch(e){return[]}}
 function mark(){try{var a=hist();a.push(Date.now());localStorage.setItem(LS,JSON.stringify(a))}catch(e){}}
-var AL='ABCDEFGHJKMNPQRSTUVWXYZ23456789',KL='eko-gr-kod';
-function mk(){var a=new Uint8Array(6),o='GR-';try{crypto.getRandomValues(a)}catch(e){for(var i=0;i<6;i++)a[i]=Math.floor(Math.random()*256)}for(var i=0;i<6;i++)o+=AL[a[i]%AL.length];return o}
-function loadK(){try{var a=JSON.parse(localStorage.getItem(KL)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
-function saveK(k){try{var a=loadK().filter(function(x){return x!==k});a.unshift(k);localStorage.setItem(KL,JSON.stringify(a.slice(0,8)));chips()}catch(e){}}
-function chips(){var w=g('gr-qk');if(!w)return;w.textContent='';loadK().forEach(function(k){var b=document.createElement('button');b.type='button';b.className='btn';b.textContent=k;b.style.cssText='padding:6px 14px;font-size:14px;background:var(--soft);color:var(--ink)';b.onclick=function(){g('gr-q').value=k;sorgu()};w.append(b)})}
-async function sorgu(){var out=g('gr-qr'),k=(g('gr-q').value||'').trim().toUpperCase();out.textContent='';
- if(!/^GR-[A-HJ-KM-NP-Z2-9]{6}$/.test(k)){out.textContent='Kod GR-XXXXXX biçiminde olmalı.';return}
- var db=String(window.EKO_DB||'').replace(/\/+$/,'');if(!db){out.textContent='Sorgulama şu an kullanılamıyor.';return}
- g('gr-qb').disabled=true;var j=null,bad=false;
- var why='';try{var r=await fetch(db+'/gorus_takip/'+k+'.json',{cache:'no-store'});if(r.ok)j=await r.json();else{bad=true;var rt='';try{rt=(await r.text()).slice(0,120)}catch(e2){}why='HTTP '+r.status+(rt?' · '+rt:'');console.error('gorus sorgu',r.status,rt)}}catch(e){bad=true;why='ağ/CORS hatası: '+(e&&e.message||e);console.error('gorus sorgu',e)}
- g('gr-qb').disabled=false;
- if(bad){out.textContent='Sorgulanamadı ['+why+']. '+(/HTTP 40[13]/.test(why)?'Sunucu kuralları bu yola izin vermiyor.':'Bağlantını kontrol edip tekrar dene.');return}
- if(!j){out.textContent='Bu kodla bir görüş bulunamadı. Kodu kontrol et.';return}
- var box=document.createElement('div');box.style.cssText='padding:14px 16px;border-radius:16px;background:var(--soft);border:1px solid var(--line)';
- var h=document.createElement('b');h.textContent=k+' · '+(j.konu||'Görüş');var p1=document.createElement('div');p1.style.cssText='margin-top:6px;color:var(--mut);font-size:14px';p1.textContent='Gönderilme: '+(j.dt||'-')+' · Durum: '+(j.st||'Yeni');
- box.append(h,p1);
- var y=document.createElement('div');y.style.marginTop='10px';
- if(j.y){var l=document.createElement('b');l.textContent='Yönetimin yanıtı'+(j.yd?' ('+j.yd+')':'')+':';var t=document.createElement('div');t.style.whiteSpace='pre-wrap';t.textContent=j.y;y.append(l,t)}else y.textContent='Henüz yanıt yok. Daha sonra tekrar sorgulayabilirsin.';
- box.append(y);out.append(box)}
-var kb=g('gr-kopya');if(kb)kb.onclick=function(){var v=g('gr-kodv').textContent;try{navigator.clipboard.writeText(v).then(function(){kb.textContent='Kopyalandı'})}catch(e){}};
-var qb=g('gr-qb');if(qb){qb.onclick=sorgu;g('gr-q').addEventListener('keydown',function(e){if(e.key==='Enter')sorgu()});chips()}
 btn.onclick=async function(){
  if(document.body.classList.contains('adm'))return;
  ok.hidden=true;er.hidden=true;
@@ -2588,14 +2557,14 @@ btn.onclick=async function(){
  if(a.length>=MAXH){fail('Bir saat içinde en fazla '+MAXH+' görüş gönderilebilir. Biraz sonra tekrar dene.');return}
  var db=String(window.EKO_DB||'').replace(/\/+$/,'');
  if(!db){fail('Gönderim şu an kullanılamıyor. Lütfen sonra tekrar dene.');return}
- var konu=g('gr-konu').value,ic=(g('gr-ic').value||'').trim().slice(0,120),kod=mk();
-  var body={g:'gorus',n:'Anonim',c:ic||'-',t:('Anonim görüş: '+konu).slice(0,200),st:'Yeni',dt:new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}),no:('Konu: '+konu+' | Takip: '+kod).slice(0,200),tx:t.slice(0,2000),d:Date.now()};
-  btn.disabled=true;var done=false,tk=false,tkwhy='',H={'Content-Type':'application/json'};
-  try{var r=await fetch(db+'/apps.json',{method:'POST',headers:H,body:JSON.stringify(body)});done=r.ok;
-   if(done){try{var r2=await fetch(db+'/gorus_takip/'+kod+'.json',{method:'PUT',headers:H,body:JSON.stringify({konu:konu,st:'Yeni',dt:body.dt,d:body.d})});tk=r2.ok;if(!tk){var t2='';try{t2=(await r2.text()).slice(0,120)}catch(e3){}tkwhy='HTTP '+r2.status+(t2?' · '+t2:'');console.error('gorus takip yazimi',r2.status,t2)}}catch(e){tkwhy='ağ/CORS hatası: '+(e&&e.message||e);console.error('gorus takip yazimi',e)}}}catch(e){}
-  btn.disabled=false;
-  if(done){mark();msg.value='';g('gr-ic').value='';upd();saveK(kod);g('gr-kodv').textContent=kod;g('gr-kod').hidden=false;ok.hidden=false;if(!tk){er.textContent='Görüşün ulaştı ama takip sistemi şu an kullanılamıyor ['+tkwhy+']; kodla sorgulama daha sonra çalışabilir.';er.hidden=false}}
-  else fail('Görüş gönderilemedi. Bağlantını kontrol edip tekrar dene; yazdığın metin silinmedi.');
+ var konu=g('gr-konu').value;
+ var body={g:'gorus',n:'Anonim',c:'-',t:('Anonim görüş: '+konu).slice(0,200),st:'Yeni',dt:new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}),no:('Konu: '+konu).slice(0,200),tx:t.slice(0,2000),d:Date.now()};
+ btn.disabled=true;var done=false,sc=0;
+ try{var r=await fetch(db+'/apps.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});done=r.ok;sc=r.status}catch(e){}
+ btn.disabled=false;
+ if(done){mark();msg.value='';upd();ok.hidden=false}
+ else if(sc===401||sc===403){console.warn('[gorus] Firebase kuralları g:"gorus" tipini reddetti (HTTP '+sc+'). Yönetim panelindeki güncel kuralları Firebase > Realtime Database > Kurallar bölümünde yayınlayın.');fail('Görüş şu an alınamıyor. Metnin silinmedi, lütfen daha sonra tekrar dene.')}
+ else fail('Görüş gönderilemedi. Bağlantını kontrol edip tekrar dene; yazdığın metin silinmedi.');
 };
 var home=g('gorus-home');
 if(home)home.addEventListener('click',function(){
@@ -11836,7 +11805,7 @@ D.addEventListener('click',function(e){
     if (!footer) {
       var st = document.createElement('style');
       st.textContent =
-        'footer.site-notu-footer{background:var(--bg);color:var(--mut);border-top:1px solid var(--line);padding:28px 0 calc(34px + env(safe-area-inset-bottom,0px));font:15px/1.6 "Instrument Sans",system-ui,sans-serif}' +
+        'footer.site-notu-footer{background:#1a0b1f;color:#cdbfe0;padding:28px 0 calc(34px + env(safe-area-inset-bottom,0px));font:15px/1.6 "Instrument Sans",system-ui,sans-serif}' +
         'footer.site-notu-footer .wrap{max-width:1100px;margin:0 auto;padding:0 22px}';
       document.head.appendChild(st);
       footer = document.createElement('footer');
@@ -12179,7 +12148,15 @@ const TB=[
    put(k,'%'+nf(s[y],1),y+(y>=cy?' tahmini':'')+' · IMF')})
  }).catch(()=>{}).then(wbFallback)})();
 /* Keynes fotoğrafı */
-fetch('https://en.wikipedia.org/api/rest_v1/page/summary/John_Maynard_Keynes').then(r=>r.json()).then(j=>{const s=j&&j.thumbnail&&j.thumbnail.source;if(s)$('kpt').innerHTML='<img alt="John Maynard Keynes" src="'+s+'">'}).catch(()=>{});
+(function(){const box=$('kpt');if(!box)return;const KEY='eko_kpt_v1';
+ /* görseli yükle; yüklenirse kutuya koy */
+ const put=s=>new Promise((ok,no)=>{const i=new Image();i.alt='John Maynard Keynes';i.referrerPolicy='no-referrer';i.decoding='async';i.onload=()=>{box.textContent='';box.append(i);ok(s)};i.onerror=no;i.src=s});
+ let c='';try{c=localStorage.getItem(KEY)||''}catch(e){}
+ /* Vikipedi özetinden küçük resmi al: önce İngilizce, olmazsa Türkçe */
+ const get=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{const s=j&&j.thumbnail&&j.thumbnail.source;if(!s)throw 0;return put(s)});
+ const live=()=>get('https://en.wikipedia.org/api/rest_v1/page/summary/John_Maynard_Keynes').catch(()=>get('https://tr.wikipedia.org/api/rest_v1/page/summary/John_Maynard_Keynes'));
+ /* son başarılı görsel önbellekte varsa anında göster, sonra canlıyı dene */
+ (c?put(c).catch(()=>{}):Promise.resolve()).then(live).then(s=>{try{localStorage.setItem(KEY,s)}catch(e){}}).catch(()=>{if(!box.querySelector('img'))console.warn('[Ayın düşünürü] Keynes fotoğrafı yüklenemedi: Vikipedi/Wikimedia erişimi engelli olabilir.')})})();
 /* Yaklaşan etkinlikler: Topluluk > Etkinlikler sayfasındaki kartlardan okunur. 0 → mesaj, 1 → sabit kart, 2+ → kayan akış */
 (function(){const AYL=['oca','şub','mar','nis','may','haz','tem','ağu','eyl','eki','kas','ara'],tl=x=>String(x||'').toLocaleLowerCase('tr');
  const pd=t=>{t=tl(t);const m=t.match(/(\d{1,2})[\s.\/-]+([a-zçğıöşü]+|\d{1,2})[\s.\/-]*(\d{4})?/);if(!m)return null;const d=+m[1],mo=isNaN(m[2])?AYL.findIndex(a=>m[2].startsWith(a)):+m[2]-1;if(mo<0||mo>11||d<1||d>31)return null;const y=m[3]?+m[3]:new Date().getFullYear(),h=t.slice(m.index+m[0].length).match(/(\d{1,2})[:.](\d{2})/);return{d:new Date(y,mo,d,h?+h[1]:23,h?+h[2]:59),time:!!h}};
@@ -12245,31 +12222,4 @@ fetch('https://en.wikipedia.org/api/rest_v1/page/summary/John_Maynard_Keynes').t
  build();document.addEventListener('eko:ready',build)})();
 const cp=()=>{const a=$('f-sz'),m=$('f-ms'),s=$('f-sim');if(a)$('tl-sz').textContent='('+a.textContent+')';if(m)$('tl-ms').textContent='('+m.textContent+')';if(s)$('f-sim2').textContent='('+s.textContent+')'};setTimeout(cp,800);setTimeout(cp,2500);
 })()</script>
-<style id="pc-genis">
-/* PC düzeni: ana sayfa telefon sütunu yerine geniş, çok sütunlu panel */
-@media (min-width:1024px){
-#p-home .app{max-width:1240px;width:calc(100% - 64px)}
-#p-home .ft{max-width:1240px;width:calc(100% - 64px)}
-#p-home .in{padding:26px 32px 10px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:22px;grid-auto-flow:row dense;align-items:stretch}
-#p-home .in>*{grid-column:1/-1;min-width:0}
-#p-home .in>.gz,#p-home .in>#tb,#p-home .in>#bm-home{grid-column:1}
-#p-home .in>a.c.bl,#p-home .in>#hw,#p-home .in>a.c:has(.key){grid-column:2}
-#p-home .in>.c{margin:0 0 20px}
-#p-home .in>.two{margin:0 0 20px;gap:22px}
-#p-home .in>.gs{gap:16px;margin:0 0 20px}
-#p-home .pscr{max-height:380px}
-#p-home .gz .news{min-height:210px}
-#p-home .xg{grid-template-columns:repeat(3,1fr);gap:16px}
-#p-home .xg a{padding:18px}
-#p-home .xg h3{font-size:19px}
-#p-home .xg p{font-size:13.5px}
-#p-home .xh{margin:10px 0 -2px}
-#p-home .hd{padding-bottom:22px}
-#p-home .logo{width:68px;height:68px}
-#p-home .ttl{font-size:24px}
-}
-@media (min-width:1500px){
-#p-home .app,#p-home .ft{max-width:1360px}
-}
-</style>
 </body></html>
