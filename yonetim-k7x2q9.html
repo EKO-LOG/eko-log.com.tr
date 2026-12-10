@@ -2874,6 +2874,15 @@ function rulesText(email){
       st:{'.validate':opt(30)},dt:{'.validate':opt(60)},no:{'.validate':opt(2000)},no2:{'.validate':opt(2000)},tx:{'.validate':opt(3000000)+" && (newData.parent().child('g').val() !== 'gorus' || newData.val().length <= 2000)"},f:{'.validate':opt(300)},fn:{'.validate':opt(120)},
       fz:{'.validate':'newData.isNumber()'},d:{'.validate':'newData.isNumber()'},u:{'.validate':'newData.isNumber()'},
       '$other':{'.validate':false}}},
+    gorus_takip:{'$kod':{
+      '.read':true,
+      '.write':`${A} || (!data.exists() && newData.exists())`,
+      '.validate':"$kod.matches(/^GR-[A-HJ-KM-NP-Z2-9]{6}$/) && newData.hasChildren(['st','d','konu'])",
+      konu:{'.validate':str(40)},dt:{'.validate':opt(60)},
+      st:{'.validate':`newData.isString() && newData.val().length > 0 && newData.val().length <= 20 && (${A} || newData.val() === 'Yeni')`},
+      d:{'.validate':'newData.isNumber()'},u:{'.validate':'newData.isNumber()'},
+      y:{'.validate':`${A} && newData.isString() && newData.val().length <= 3000`},yd:{'.validate':`${A} && ${opt(40)}`},
+      '$other':{'.validate':false}}},
     appf:{'.read':A,'.write':A,'$id':{
       '.validate':"newData.hasChildren(['n','z','x'])",
       n:{'.validate':opt(120)},y:{'.validate':opt(100)},z:{'.validate':'newData.isNumber()'},
@@ -3840,7 +3849,8 @@ VIEWS.pmakale=()=>fbGate('Gelen makaleler','Sitedeki Makale formundan gönderile
     if(e&&e.message==='perm'){modal({title:'Veritabanı kuralları güncellenmeli',body:h('div',{class:'stack'},h('p',{class:'mut',text:'Firebase’deki kurallar eski. Aşağıdaki kuralları bir kez yapıştırman yeterli.'}),rulesBox())});return}
     toast((e&&e.message)||'İşlem başarısız.')};
   const newN=()=>st.rows.filter(r=>r.st==='Yeni').length;
-  const patch=async(r,o)=>{Object.assign(r,o,{u:Date.now()});await FB.req('apps/'+r.id,{method:'PATCH',body:Object.assign({},o,{u:r.u})})};
+  const patch=async(r,o)=>{Object.assign(r,o,{u:Date.now()});await FB.req('apps/'+r.id,{method:'PATCH',body:Object.assign({},o,{u:r.u})});
+    if(o.st){const k=kod(r);if(k){try{await FB.req('gorus_takip/'+k,{method:'PATCH',body:{st:o.st,u:r.u,konu:konu(r).slice(0,40),dt:r.dt||fmtTs(r.d),d:r.d||Date.now()}})}catch(e){}}}};
   const csvB=h('button',{class:'btn',type:'button',text:'CSV indir',onclick:()=>{
     if(!st.rows.length){toast('İndirilecek makale yok.');return}
     const head=['Başlık','Yazar','İletişim','Kategori','Durum','Tarih','Not','Metin'];
@@ -3905,10 +3915,11 @@ VIEWS.pmakale=()=>fbGate('Gelen makaleler','Sitedeki Makale formundan gönderile
 
 
 /* ---------- Gelen görüşler: siteden gelen anonim mesajlar ---------- */
-VIEWS.gorus=()=>fbGate('Gelen görüşler','Sitedeki “Admine görüş gönder” formundan gelen anonim mesajlar buraya otomatik düşer. Gönderenin adı ya da iletişim bilgisi tutulmaz, bu yüzden geri dönüş yapılamaz.',root=>{
+VIEWS.gorus=()=>fbGate('Gelen görüşler','Sitedeki “Admine görüş gönder” formundan gelen anonim mesajlar buraya otomatik düşer. Her görüşe bir takip kodu verilir; yazdığın yanıt, kullanıcı kodu sitede sorgulayınca görünür. İletişim bilgisi bırakanlara ayrıca e-postayla dönebilirsin.',root=>{
   const STS=['Yeni','Okundu','İşleme alındı','Çözüldü'];
   const st={rows:[],sel:null,s:'',q:''};
-  const konu=r=>String(r.no||'').replace(/^Konu:\s*/,'').trim()||'Diğer';
+  const konu=r=>String(r.no||'').replace(/^Konu:\s*/,'').replace(/\s*\|\s*Takip:.*$/,'').trim()||'Diğer';
+  const kod=r=>(String(r.no||'').match(/GR-[A-HJ-KM-NP-Z2-9]{6}/)||[''])[0];
   const baslik=r=>{const t=String(r.tx||'').replace(/\s+/g,' ').trim();return t?(t.length>70?t.slice(0,70)+'…':t):'(boş görüş)'};
   const q=h('input',{type:'search',placeholder:'Görüş metninde ya da konuda ara','aria-label':'Ara'});
   const chips=h('div',{class:'pe-jump'}),list=h('div',{class:'ilist'}),view=h('div',{class:'view'}),stat=h('p',{class:'hint'});
@@ -3919,32 +3930,48 @@ VIEWS.gorus=()=>fbGate('Gelen görüşler','Sitedeki “Admine görüş gönder�
   const patch=async(r,o)=>{Object.assign(r,o,{u:Date.now()});await FB.req('apps/'+r.id,{method:'PATCH',body:Object.assign({},o,{u:r.u})})};
   const csvB=h('button',{class:'btn',type:'button',text:'CSV indir',onclick:()=>{
     if(!st.rows.length){toast('İndirilecek görüş yok.');return}
-    const head=['Konu','Görüş','Durum','Tarih','Notum'];
-    const body=st.rows.map(r=>[konu(r),r.tx,r.st,r.dt||fmtTs(r.d),r.no2].map(csvCell).join(';'));
+    const head=['Konu','Görüş','Durum','Tarih','Notum','Takip kodu','İletişim'];
+    const body=st.rows.map(r=>[konu(r),r.tx,r.st,r.dt||fmtTs(r.d),r.no2,kod(r),r.c&&r.c!=='-'?r.c:''].map(csvCell).join(';'));
     const blob=new Blob(['\ufeff'+[head.map(csvCell).join(';'),...body].join('\r\n')],{type:'text/csv;charset=utf-8'});
     const l=h('a',{href:URL.createObjectURL(blob),download:'gorusler-'+new Date().toISOString().slice(0,10)+'.csv'});document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(l.href),1000)}});
   root.append(h('div',{class:'toolbar'},q,h('button',{class:'btn',type:'button',text:'Yenile',onclick:()=>load()}),csvB),chips,stat,h('div',{class:'inbox'},list,view));
 
+  const tkc={};
+  async function tkGet(k){if(k in tkc)return tkc[k];try{tkc[k]=(await FB.req('gorus_takip/'+k))||null}catch(e){tkc[k]=null}return tkc[k]}
   function drawView(){
     view.replaceChildren();
     const r=st.rows.find(x=>x.id===st.sel);
     if(!r){view.append(h('div',{class:'empty'},h('b',{text:st.rows.length?'Soldan bir görüş seç':'Henüz görüş gelmedi'}),h('span',{text:st.rows.length?'Seçtiğin görüş burada tam metniyle açılır.':'Sitedeki “Admine görüş gönder” formundan biri mesaj yolladığında burada görünecek.'})));return}
+    const k=kod(r),ic=(r.c&&r.c!=='-')?String(r.c):'';
     const sel=h('select',{'aria-label':'Durum'},STS.map(x=>h('option',{value:x,text:x})));sel.value=STS.includes(r.st)?r.st:STS[0];
     sel.addEventListener('change',async()=>{try{await patch(r,{st:sel.value});toast('Durum: '+sel.value);draw()}catch(e){sel.value=r.st;fail(e)}});
     const note=h('textarea',{rows:3,maxlength:'2000',placeholder:'Kendine not: ne yapılacak, kim ilgilenecek…'});note.value=r.no2||'';
+    const ya=h('textarea',{rows:4,maxlength:'3000',placeholder:'Kullanıcıya görünecek yanıt. Takip koduyla sitede açılır.'});
+    const yst=h('span',{class:'hint'});
+    const yb=h('button',{class:'btn solid sm',type:'button',text:'Yanıtı yayınla',onclick:async()=>{
+      const t=ya.value.trim();if(!t){toast('Önce yanıt metnini yaz.');return}
+      const o={konu:konu(r).slice(0,40),dt:r.dt||fmtTs(r.d),d:r.d||Date.now(),st:r.st||'Yeni',y:t.slice(0,3000),yd:new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}),u:Date.now()};
+      try{await FB.req('gorus_takip/'+k,{method:'PATCH',body:o});tkc[k]=Object.assign({},tkc[k],o);yb.textContent='Yanıtı güncelle';yst.textContent='Sitede yayında: '+o.yd;toast('Yanıt sitede yayında.')}catch(e){fail(e)}}});
+    const yd=h('button',{class:'btn sm ghost',type:'button',text:'Yanıtı kaldır',onclick:async()=>{
+      if(!(await ask('Yanıtı kaldır','Yanıt, kullanıcının sorgu ekranından kalkar.','Kaldır',true)))return;
+      try{await FB.req('gorus_takip/'+k,{method:'PATCH',body:{y:null,yd:null,u:Date.now()}});if(tkc[k]){delete tkc[k].y;delete tkc[k].yd}ya.value='';yb.textContent='Yanıtı yayınla';yst.textContent='';toast('Yanıt kaldırıldı.')}catch(e){fail(e)}}});
+    const mb=ic.includes('@')?h('button',{class:'btn sm',type:'button',text:'E-postayla yanıtla',onclick:()=>{location.href='mailto:'+ic+'?subject='+encodeURIComponent('Eko-Log görüşün hakkında')+'&body='+encodeURIComponent(ya.value)}}):null;
+    if(k)tkGet(k).then(v=>{if(st.sel===r.id&&v&&v.y){ya.value=v.y;yb.textContent='Yanıtı güncelle';yst.textContent='Sitede yayında'+(v.yd?': '+v.yd:'')}});
     view.append(h('div',{class:'reader'},
       h('h3',{text:konu(r)}),
-      h('div',{class:'meta'},h('span',{text:'🕶️ Anonim'}),h('span',{text:'📅 '+(r.dt||fmtTs(r.d))})),
+      h('div',{class:'meta'},h('span',{text:ic?'🕶️ Anonim (iletişim bıraktı)':'🕶️ Anonim'}),h('span',{text:'📅 '+(r.dt||fmtTs(r.d))}),k?h('span',{text:'🔑 '+k}):null,ic?h('span',{text:'✉ '+ic}):null),
       r.tx?h('div',{class:'art',text:r.tx}):h('p',{class:'hint',text:'Bu kayıtta metin yok.'}),
       h('div',{class:'row'},h('span',{class:'hint',text:'Durum'}),sel),
-      h('div',{class:'fld',style:'margin:0'},h('label',{text:'Notum'}),note),
+      k?h('div',{class:'fld',style:'margin:0'},h('label',{text:'Kullanıcıya yanıt (takip koduyla sitede görünür)'}),ya):h('p',{class:'hint',text:'Bu eski bir kayıt; takip kodu yok, sitede yanıt gösterilemez.'}),
+      k?h('div',{class:'row'},yb,yd,mb,yst):null,
+      h('div',{class:'fld',style:'margin:0'},h('label',{text:'Notum (yalnızca sen görürsün)'}),note),
       h('div',{class:'row'},
         h('button',{class:'btn solid sm',type:'button',text:'Notu kaydet',onclick:async()=>{try{await patch(r,{no2:note.value.slice(0,2000)});toast('Not kaydedildi.')}catch(e){fail(e)}}}),
         h('button',{class:'btn sm',type:'button',text:'Metni kopyala',onclick:async()=>{try{await navigator.clipboard.writeText(r.tx||'');toast('Görüş kopyalandı.')}catch(e){toast('Kopyalanamadı.')}}}),
         h('span',{style:'flex:1'}),
         h('button',{class:'btn sm danger',type:'button',text:'Sil',onclick:async()=>{
           if(!(await ask('Görüşü sil','Bu görüş kalıcı olarak silinir. Geri alınamaz.','Sil',true)))return;
-          try{await FB.req('apps/'+r.id,{method:'DELETE'});st.rows=st.rows.filter(x=>x!==r);st.sel=null;draw();toast('Silindi.')}catch(e){fail(e)}}}))));
+          try{await FB.req('apps/'+r.id,{method:'DELETE'});if(k){try{await FB.req('gorus_takip/'+k,{method:'DELETE'})}catch(e){}}st.rows=st.rows.filter(x=>x!==r);st.sel=null;draw();toast('Silindi.')}catch(e){fail(e)}}}))));
   }
   function draw(){
     setNewG(newN());
@@ -3952,7 +3979,7 @@ VIEWS.gorus=()=>fbGate('Gelen görüşler','Sitedeki “Admine görüş gönder�
     const mk=(label,val,n)=>chips.append(h('button',{type:'button','aria-pressed':String(st.s===val),text:label+' ('+n+')',onclick:()=>{st.s=val;draw()}}));
     mk('Tümü','',st.rows.length);STS.forEach(x=>mk(x,x,st.rows.filter(r=>r.st===x).length));
     const qq=st.q.trim().toLocaleLowerCase('tr');
-    const rows=st.rows.filter(r=>(!st.s||r.st===st.s)&&(!qq||[konu(r),r.tx,r.no2].join(' ').toLocaleLowerCase('tr').includes(qq)));
+    const rows=st.rows.filter(r=>(!st.s||r.st===st.s)&&(!qq||[konu(r),r.tx,r.no2,kod(r),r.c].join(' ').toLocaleLowerCase('tr').includes(qq)));
     stat.textContent=st.rows.length?(st.rows.length+' görüş'+(newN()?' · '+newN()+' yeni':'')):'';
     list.replaceChildren();
     if(!rows.length)list.append(h('p',{class:'hint',text:st.rows.length?'Eşleşen görüş yok.':'Henüz görüş yok.'}));
