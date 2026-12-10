@@ -30,7 +30,7 @@ nav a:hover{background:var(--soft)}nav a.on{background:linear-gradient(120deg,va
 nav{flex:1 1 auto;min-width:0;justify-content:flex-end}
 nav a{padding:9px clamp(7px,.85vw,14px);font-size:clamp(12px,1.05vw,15px)}
 }
-@media (min-width:761px) and (max-width:99999px){.brand span{display:none}}
+@media (min-width:761px) and (max-width:1099px){.brand span{display:none}}
 .page{display:none}.page.on{display:block;animation:in .6s cubic-bezier(.2,.8,.2,1)}
 @keyframes in{from{opacity:0;transform:translateY(28px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 /* aurora */
@@ -330,12 +330,12 @@ body:not(.uye-ok) .page.xp:not(#p-kitaplik):not(#p-forum){display:none!important
 .xhub{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;padding-bottom:30px}
 .xhub .tile{grid-column:auto!important;min-height:210px}
 .brand-txt{display:none}
-@media (max-width:99999px){.brand-txt{display:inline-flex;align-items:center;flex:none;margin:0 4px 0 -4px;padding:6px 4px;text-decoration:none;white-space:nowrap;font:800 clamp(19px,5.2vw,24px)/1 "Bricolage Grotesque","Trebuchet MS",sans-serif;letter-spacing:-.03em;background:linear-gradient(120deg,#c4202e 10%,#f0561f 70%,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent;transition:transform .25s,filter .25s}
+@media (max-width:1099px){.brand-txt{display:inline-flex;align-items:center;flex:none;margin:0 4px 0 -4px;padding:6px 4px;text-decoration:none;white-space:nowrap;font:800 clamp(19px,5.2vw,24px)/1 "Bricolage Grotesque","Trebuchet MS",sans-serif;letter-spacing:-.03em;background:linear-gradient(120deg,#c4202e 10%,#f0561f 70%,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent;transition:transform .25s,filter .25s}
 .brand-txt:hover{transform:translateY(-1px);filter:brightness(1.12)}
 .brand-txt::after{content:"";width:6px;height:6px;border-radius:50%;margin:6px 0 0 4px;background:#ff8a3d;flex:none}
 header nav{min-width:0}}
-@media (max-width:99999px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand-txt{background-image:linear-gradient(120deg,#ff6470 10%,#ff8f5a 65%,#ffc371)}}
-@media (max-width:99999px){:root[data-theme="dark"] .brand-txt{background-image:linear-gradient(120deg,#ff6470 10%,#ff8f5a 65%,#ffc371)}}
+@media (max-width:1099px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand-txt{background-image:linear-gradient(120deg,#ff6470 10%,#ff8f5a 65%,#ffc371)}}
+@media (max-width:1099px){:root[data-theme="dark"] .brand-txt{background-image:linear-gradient(120deg,#ff6470 10%,#ff8f5a 65%,#ffc371)}}
 </style>
 
 
@@ -607,7 +607,7 @@ addEventListener('load',function(){f();setTimeout(f,400)});addEventListener('has
    Kaydırmalı üst menü yerine: Eko-Log simgesine dokun -> sağdan açılan menü sayfası.
    Masaüstü sınırını değiştirmek için 1099px değerlerini (CSS + JS'teki matchMedia) birlikte güncelle. */
 header .mbtn{display:none}
-@media (max-width:99999px){
+@media (max-width:1099px){
 html.dm-on header nav{display:none!important}
 html.dm-on header .brand{display:none!important}
 html.dm-on header .mbtn{display:grid}
@@ -805,7 +805,7 @@ html[data-theme="light"] #p-home .gzf a{background:#fff}html[data-theme="light"]
 (function(){
 var D=document,R=D.documentElement,H=D.getElementById('site-hd')||D.querySelector('header'),nav=H&&H.querySelector('nav'),btn=D.getElementById('mbtn'),logo=H&&H.querySelector('.brand img');
 if(!H||!nav||!btn)return;
-var isOpen=false,lastF=null,uidN=0,mq=matchMedia('(max-width:99999px)');
+var isOpen=false,lastF=null,uidN=0,mq=matchMedia('(max-width:1099px)');
 function mk(t,c){var e=D.createElement(t);if(c)e.className=c;return e}
 var CHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5l7.5 7.5L9 19.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 var DOWN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 9l6.5 6.5L18.5 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
