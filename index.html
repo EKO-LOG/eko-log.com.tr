@@ -2565,9 +2565,9 @@ async function sorgu(){var out=g('gr-qr'),k=(g('gr-q').value||'').trim().toUpper
  if(!/^GR-[A-HJ-KM-NP-Z2-9]{6}$/.test(k)){out.textContent='Kod GR-XXXXXX biçiminde olmalı.';return}
  var db=String(window.EKO_DB||'').replace(/\/+$/,'');if(!db){out.textContent='Sorgulama şu an kullanılamıyor.';return}
  g('gr-qb').disabled=true;var j=null,bad=false;
- try{var r=await fetch(db+'/gorus_takip/'+k+'.json',{cache:'no-store'});if(r.ok)j=await r.json();else bad=true}catch(e){bad=true}
+ var why='';try{var r=await fetch(db+'/gorus_takip/'+k+'.json',{cache:'no-store'});if(r.ok)j=await r.json();else{bad=true;var rt='';try{rt=(await r.text()).slice(0,120)}catch(e2){}why='HTTP '+r.status+(rt?' · '+rt:'');console.error('gorus sorgu',r.status,rt)}}catch(e){bad=true;why='ağ/CORS hatası: '+(e&&e.message||e);console.error('gorus sorgu',e)}
  g('gr-qb').disabled=false;
- if(bad){out.textContent='Sorgulanamadı. Bağlantını kontrol edip tekrar dene.';return}
+ if(bad){out.textContent='Sorgulanamadı ['+why+']. '+(/HTTP 40[13]/.test(why)?'Sunucu kuralları bu yola izin vermiyor.':'Bağlantını kontrol edip tekrar dene.');return}
  if(!j){out.textContent='Bu kodla bir görüş bulunamadı. Kodu kontrol et.';return}
  var box=document.createElement('div');box.style.cssText='padding:14px 16px;border-radius:16px;background:var(--soft);border:1px solid var(--line)';
  var h=document.createElement('b');h.textContent=k+' · '+(j.konu||'Görüş');var p1=document.createElement('div');p1.style.cssText='margin-top:6px;color:var(--mut);font-size:14px';p1.textContent='Gönderilme: '+(j.dt||'-')+' · Durum: '+(j.st||'Yeni');
@@ -2590,11 +2590,11 @@ btn.onclick=async function(){
  if(!db){fail('Gönderim şu an kullanılamıyor. Lütfen sonra tekrar dene.');return}
  var konu=g('gr-konu').value,ic=(g('gr-ic').value||'').trim().slice(0,120),kod=mk();
   var body={g:'gorus',n:'Anonim',c:ic||'-',t:('Anonim görüş: '+konu).slice(0,200),st:'Yeni',dt:new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}),no:('Konu: '+konu+' | Takip: '+kod).slice(0,200),tx:t.slice(0,2000),d:Date.now()};
-  btn.disabled=true;var done=false,tk=false,H={'Content-Type':'application/json'};
+  btn.disabled=true;var done=false,tk=false,tkwhy='',H={'Content-Type':'application/json'};
   try{var r=await fetch(db+'/apps.json',{method:'POST',headers:H,body:JSON.stringify(body)});done=r.ok;
-   if(done){try{var r2=await fetch(db+'/gorus_takip/'+kod+'.json',{method:'PUT',headers:H,body:JSON.stringify({konu:konu,st:'Yeni',dt:body.dt,d:body.d})});tk=r2.ok}catch(e){}}}catch(e){}
+   if(done){try{var r2=await fetch(db+'/gorus_takip/'+kod+'.json',{method:'PUT',headers:H,body:JSON.stringify({konu:konu,st:'Yeni',dt:body.dt,d:body.d})});tk=r2.ok;if(!tk){var t2='';try{t2=(await r2.text()).slice(0,120)}catch(e3){}tkwhy='HTTP '+r2.status+(t2?' · '+t2:'');console.error('gorus takip yazimi',r2.status,t2)}}catch(e){tkwhy='ağ/CORS hatası: '+(e&&e.message||e);console.error('gorus takip yazimi',e)}}}catch(e){}
   btn.disabled=false;
-  if(done){mark();msg.value='';g('gr-ic').value='';upd();saveK(kod);g('gr-kodv').textContent=kod;g('gr-kod').hidden=false;ok.hidden=false;if(!tk){er.textContent='Görüşün ulaştı ama takip sistemi şu an kullanılamıyor; kodla sorgulama daha sonra çalışabilir.';er.hidden=false}}
+  if(done){mark();msg.value='';g('gr-ic').value='';upd();saveK(kod);g('gr-kodv').textContent=kod;g('gr-kod').hidden=false;ok.hidden=false;if(!tk){er.textContent='Görüşün ulaştı ama takip sistemi şu an kullanılamıyor ['+tkwhy+']; kodla sorgulama daha sonra çalışabilir.';er.hidden=false}}
   else fail('Görüş gönderilemedi. Bağlantını kontrol edip tekrar dene; yazdığın metin silinmedi.');
 };
 var home=g('gorus-home');
