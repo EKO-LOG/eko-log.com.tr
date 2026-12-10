@@ -4164,7 +4164,7 @@ const idt=async(p,b)=>{let r;try{r=await fetch('https://identitytoolkit.googleap
 async function tok(){if(!S)throw new Error('auth');if(Date.now()<S.exp)return S.t;let r;try{r=await fetch('https://securetoken.googleapis.com/v1/token?key='+encodeURIComponent(KEY),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(S.r)})}catch(e){throw new Error(NET)}const j=await r.json().catch(()=>({}));if(!r.ok){S=null;keep();throw new Error('auth')}S.t=j.id_token;S.r=j.refresh_token;S.exp=Date.now()+(Number(j.expires_in||3600)-90)*1e3;keep();return S.t}
 const db=async(p,m,b,q)=>{const t=await tok();let r;try{r=await fetch(DBU+'/'+p+'.json?'+(q?q+'&':'')+'auth='+encodeURIComponent(t),{method:m||'GET',cache:'no-store',headers:b!==undefined?{'Content-Type':'application/json'}:{},body:b!==undefined?JSON.stringify(b):undefined})}catch(e){throw new Error('Veritabanına ulaşılamadı. İnternetini kontrol et.')}if(r.status===401||r.status===403)throw new Error('perm');if(!r.ok)throw new Error('Veritabanı beklenmedik bir yanıt verdi ('+r.status+').');return r.json()};
 const setS=(j,email,name)=>{S={t:j.idToken,r:j.refreshToken,exp:Date.now()+(Number(j.expiresIn||3600)-90)*1e3,uid:j.localId,e:email,n:name||''};keep()};
-const RE=/^[^@\s]+@([a-z0-9-]+\.)*inonu\.edu\.tr$/i;
+const RE=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const say=(o,t)=>{o.textContent=t;o.hidden=!t};
 function logout(){S=null;okm=false;ADM=false;HOCA=false;HM=false;keep();showAuth()}
 /* ---- giriş / üye ol formu ---- */
@@ -4179,13 +4179,13 @@ function showAuth(note,tab){
     sg?fld('lb-n','Ad soyad','text',{autocomplete:'name',maxlength:'80'}):null,
     sg?el('label',{class:'lb-f','for':'lb-b'},'Bölüm',el('select',{id:'lb-b',required:true},el('option',{value:'',text:'Bölümünü seç'}),LOPT.map(x=>el('option',{value:x[0],text:x[1]})))):null,
     sg?fld('lb-c','Sınıf','text',{maxlength:'40',placeholder:'Örn. 2. sınıf'}):null,
-    fld('lb-e','Üniversite e-postası','email',{autocomplete:'username',inputmode:'email',placeholder:hc?'ad.soyad@inonu.edu.tr':'ad.soyad@ogr.inonu.edu.tr'}),
+    fld('lb-e','E-posta','email',{autocomplete:'username',inputmode:'email',placeholder:'ornek@gmail.com'}),
     fld('lb-p','Parola','password',{autocomplete:sg?'new-password':'current-password',minlength:'6'}),
-    el('p',{class:'lb-n',text:hc?'Hocalar buradan girer ve doğrudan laboratuvara geçer. Hesabın yoksa “Hesap oluştur”a bas ve e-postanı doğrula; yönetici seni yetkilendirince giriş açılır.':sg?'Yalnızca inonu.edu.tr uzantılı e-postalar kabul edilir. Başvurun yönetici onayından geçince üyeliğin başlar; ayrıca e-postanı doğrulaman gerekir.':'Üyeliğin henüz onaylanmadıysa giriş yapınca durumunu görürsün.'}),
+    el('p',{class:'lb-n',text:hc?'Hocalar buradan girer ve doğrudan laboratuvara geçer. Hesabın yoksa “Hesap oluştur”a bas ve e-postanı doğrula; yönetici seni yetkilendirince giriş açılır.':sg?'Herhangi bir e-posta adresiyle (Gmail, Outlook vb.) başvurabilirsin. Başvurun yönetici onayından geçince üyeliğin başlar; ayrıca e-postanı doğrulaman gerekir.':'Üyeliğin henüz onaylanmadıysa giriş yapınca durumunu görürsün.'}),
     hc?el('div',{class:'lb-row'},btn,mkb):btn,out);
   f.addEventListener('submit',async ev=>{ev.preventDefault();say(out,'');const mk=mkf;mkf=false;HM=hc;
     const v=id=>(f.querySelector('#'+id)||{value:''}).value.trim(),em=v('lb-e').toLowerCase(),pw=f.querySelector('#lb-p').value;
-    if(sg&&!RE.test(em)){say(out,'Üniversite e-postanı yaz (…@inonu.edu.tr ya da …@ogr.inonu.edu.tr).');return}
+    if(sg&&!RE.test(em)){say(out,'Geçerli bir e-posta adresi yaz.');return}
     if(!/^\S+@\S+\.\S+$/.test(em)){say(out,'E-posta adresi geçersiz.');return}
     if(pw.length<6){say(out,'Parola en az 6 karakter olmalı.');return}
     if(sg&&v('lb-n').length<3){say(out,'Ad soyadını yaz.');return}
