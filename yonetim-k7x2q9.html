@@ -2847,8 +2847,8 @@ function rulesText(email){
   const A=`(auth != null && auth.token.email === '${E}')`;
   const KL=`(auth != null && root.child('klup').child(auth.uid).exists() && data.exists() && data.child('p').val().beginsWith('ek' + root.child('klup').child(auth.uid).val() + '_') && (!newData.exists() || newData.child('p').val() === data.child('p').val()))`;
   const str=(n)=>`newData.isString() && newData.val().length > 0 && newData.val().length <= ${n}`;
-  const ST=`(auth != null && auth.token.email_verified === true && auth.token.email.matches(/^[^@]+@([a-z0-9-]+\\.)*inonu\\.edu\\.tr$/))`;
-  const STE=`(auth != null && auth.token.email.matches(/^[^@]+@([a-z0-9-]+\\.)*inonu\\.edu\\.tr$/))`;
+  const ST=`(auth != null && auth.token.email_verified === true && auth.token.email.matches(/^[^@]+@[^@]+\\.[^@]+$/))`;
+  const STE=`(auth != null && auth.token.email.matches(/^[^@]+@[^@]+\\.[^@]+$/))`;
   const H=`(auth != null && auth.token.email_verified === true && root.child('hoca').child(auth.token.email.replace('.', ',')).exists())`;
   const INC='newData.isNumber() && newData.val() === (data.exists() ? data.val() : 0) + 1';
   const opt=(n)=>`newData.isString() && newData.val().length <= ${n}`;
@@ -3115,14 +3115,14 @@ async function memRefresh(){
   catch(e){MEM.err=e&&e.message||'Okunamadı.'}
   MEM.loaded=true;memNav();
 }
-VIEWS.members=()=>fbGate('Üyelik başvuruları','“Üye ol” diyenler burada listelenir. Yeni sistemde yalnızca inonu.edu.tr uzantılı e-postalar kabul edilir; kişi e-postasını doğrulayıp sen onaylayınca Üye Alanı’na girer (Laboratuvar, Mevzuat, Veri Analizi, Soru-Cevap). Üye olurken seçtiği bölüm laboratuvarını, seçtiği sınıf ise İktisat Laboratuvarı’nda hangi derslerin ve modüllerin görüneceğini belirler; istersen aşağıdan değiştirebilirsin. Bekleyen ve reddedilen kişiler giremez. Kaydet dediğin anda uygulanır, “Yayınla” gerekmez.',root=>{
+VIEWS.members=()=>fbGate('Üyelik başvuruları','“Üye ol” diyenler burada listelenir. Üyelik için artık her e-posta adresi (Gmail, Outlook vb.) kabul edilir, inonu.edu.tr zorunlu değildir; kişi e-postasını doğrulayıp sen onaylayınca Üye Alanı’na girer (Laboratuvar, Mevzuat, Veri Analizi, Soru-Cevap). Üye olurken seçtiği bölüm laboratuvarını, seçtiği sınıf ise İktisat Laboratuvarı’nda hangi derslerin ve modüllerin görüneceğini belirler; istersen aşağıdan değiştirebilirsin. Bekleyen ve reddedilen kişiler giremez. Kaydet dediğin anda uygulanır, “Yayınla” gerekmez.',root=>{
   const st={q:'',f:'bekliyor',l:'',a:'',b:'',y:'',o:'yeni',sel:new Set()};
   const CLS=['Hazırlık','1. sınıf','2. sınıf','3. sınıf','4. sınıf','Yüksek lisans'];
   const clsOf=r=>{const c=String(r.c||'').toLocaleLowerCase('tr');if(!c.trim())return'';if(/hazırlık|hazirlik/.test(c))return'Hazırlık';if(/yüksek|lisansüstü|lisansustu|doktora/.test(c))return'Yüksek lisans';const m=c.match(/[1-4]/);return m?m[0]+'. sınıf':''};
   const LABL=[['isletme','İşletme & Finans'],['iktisat','İktisat'],['ekonometri','Ekonometri'],['maliye','Maliye & Vergi'],['kamu','Kamu Yönetimi'],['uluslararasi','Uluslararası İlişkiler'],['ticaret','Uluslararası Ticaret ve İşletmecilik'],['ceko','Çalışma Ekonomisi ve Endüstri İlişkileri'],['gelisim','Gelişim ve Kariyer']];
   const labsOf=r=>{let a=[];if(r.ll&&typeof r.ll==='object')a=LABL.map(x=>x[0]).filter(k=>r.ll[k]);if(!a.length&&r.l&&LABL.some(x=>x[0]===r.l))a=[r.l];if(a.length)return a;const b=String(r.b||'').toLocaleLowerCase('tr');for(const[k,re]of[['ekonometri',/ekonometri/],['ticaret',/ticaret|i[şs]letmecilik/],['uluslararasi',/uluslararas/],['maliye',/maliye/],['kamu',/kamu|siyaset/],['ceko',/çalışma|calisma|endüstri|ceko/],['isletme',/işletme|isletme/],['iktisat',/iktisat|ekonomi/]])if(re.test(b))return[k];return[]};
   const labN=k=>(LABL.find(x=>x[0]===k)||['',''])[1];
-  const acct=r=>{const d=String(r.e||'').toLowerCase().split('@')[1]||'';return /(^|\.)ogr\.inonu\.edu\.tr$/.test(d)?['Öğrenci','ogr']:/(^|\.)inonu\.edu\.tr$/.test(d)?['Personel','per']:['Alan dışı','dis']};
+  const acct=r=>{const d=String(r.e||'').toLowerCase().split('@')[1]||'';return /(^|\.)ogr\.inonu\.edu\.tr$/.test(d)?['Öğrenci','ogr']:/(^|\.)inonu\.edu\.tr$/.test(d)?['Personel','per']:['Diğer','dis']};
   const LB={bekliyor:['Bekleyen','warn'],onay:['Onaylı','ok'],red:['Reddedilen','']};
   const cur=r=>LB[r.s]?r.s:'bekliyor';
   const ini=n=>{const p=String(n||'?').trim().split(/\s+/);return((p[0]||'?')[0]+(p.length>1?p[p.length-1][0]:'')).toLocaleUpperCase('tr')};
@@ -3132,7 +3132,7 @@ VIEWS.members=()=>fbGate('Üyelik başvuruları','“Üye ol” diyenler burada 
   const cards=h('div',{style:'display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px'});
   const q=h('input',{type:'search',placeholder:'Ad, e-posta, bölüm ya da sınıfta ara','aria-label':'Üyelerde ara'});
   const lsel=h('select',{'aria-label':'Laboratuvara göre süz'});
-  const asel=h('select',{'aria-label':'Hesap türüne göre süz'},h('option',{value:'',text:'Tüm hesaplar'}),h('option',{value:'ogr',text:'Öğrenci (ogr.inonu.edu.tr)'}),h('option',{value:'per',text:'Personel (inonu.edu.tr)'}),h('option',{value:'dis',text:'Alan dışı (eski kayıt)'}));
+  const asel=h('select',{'aria-label':'Hesap türüne göre süz'},h('option',{value:'',text:'Tüm hesaplar'}),h('option',{value:'ogr',text:'Öğrenci (ogr.inonu.edu.tr)'}),h('option',{value:'per',text:'Personel (inonu.edu.tr)'}),h('option',{value:'dis',text:'Diğer e-postalar (Gmail vb.)'}));
   const bsel=h('select',{'aria-label':'Bölüme göre süz'});
   const ysel=h('select',{'aria-label':'Sınıfa göre süz'},h('option',{value:'',text:'Tüm sınıflar'}),...CLS.map(x=>h('option',{value:x,text:x})),h('option',{value:'-',text:'Sınıfı belli olmayanlar'}));
   const osel=h('select',{'aria-label':'Sırala'},h('option',{value:'yeni',text:'Yeni başvuru önce'}),h('option',{value:'eski',text:'Eski başvuru önce'}),h('option',{value:'ad',text:'Ada göre (A-Z)'}));
@@ -3142,7 +3142,7 @@ VIEWS.members=()=>fbGate('Üyelik başvuruları','“Üye ol” diyenler burada 
   const rulesB=h('button',{class:'btn sm ghost',type:'button',text:'Veritabanı kuralları',onclick:()=>modal({title:'Veritabanı kuralları',body:rulesBox()})});
   const info=h('details',{class:'panel',style:'padding:12px 16px'},h('summary',{style:'cursor:pointer;font-weight:600',text:'Üyelik nasıl işliyor?'}),
     h('ol',{class:'mut',style:'margin:10px 0 0;padding-left:20px;display:grid;gap:4px'},
-      h('li',{text:'Kişi sitede “Üye ol”a basar; ad soyad, bölüm, sınıf ve inonu.edu.tr e-postasıyla kayıt olur. Kayıt “Bekleyen” olarak buraya düşer.'}),
+      h('li',{text:'Kişi sitede “Üye ol”a basar; ad soyad, bölüm, sınıf ve kendi e-postasıyla kayıt olur. Kayıt “Bekleyen” olarak buraya düşer.'}),
       h('li',{text:'Kişiye e-posta doğrulama bağlantısı gider. Doğrulama durumu Firebase Authentication’da görünür; bu listede görünmez. Doğrulamayan onaylı üye de giremez.'}),
       h('li',{text:'Sen “Onayla” dersin. Laboratuvarı boşsa bölümünden otomatik atanır; birden fazla laboratuvar işaretleyebilirsin.'}),
       h('li',{text:'Sınıf artık seçmeli (Hazırlık, 1–4. sınıf, Yüksek lisans). İktisat Laboratuvarı üyeye yalnızca kendi sınıfının derslerini ve bu derslere bağlı modülleri gösterir; sınıfı belli olmayana tüm dersleri gösterir. Hoca ve yönetici hepsini görür. Eski serbest yazılı sınıflar (örn. “2.sınıf”) otomatik tanınır.'}),
@@ -3226,7 +3226,7 @@ VIEWS.members=()=>fbGate('Üyelik başvuruları','“Üye ol” diyenler burada 
         h('div',{'aria-hidden':'true',style:'width:42px;height:42px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:700;color:var(--ink)',text:ini(r.n)}),
         h('div',{class:'stack',style:'gap:8px;min-width:0'},
           h('div',{class:'row',style:'justify-content:space-between;gap:8px'},
-            h('div',{class:'row',style:'gap:6px'},h('b',{text:r.n}),h('span',{class:'chip'+(LB[c][1]?' '+LB[c][1]:''),text:LB[c][0]}),h('span',{class:'chip'+(clsOf(r)?'':' warn'),title:clsOf(r)?'':'Sınıf belli değil: İktisat Laboratuvarı bu üyeye tüm dersleri gösterir.',text:clsOf(r)||'Sınıf yok'}),h('span',{class:'chip'+(ac[1]==='dis'?' warn':''),title:ac[1]==='dis'?'Yeni sistem yalnızca inonu.edu.tr e-postalarını kabul eder; bu kayıt eski.':'',text:ac[0]})),
+            h('div',{class:'row',style:'gap:6px'},h('b',{text:r.n}),h('span',{class:'chip'+(LB[c][1]?' '+LB[c][1]:''),text:LB[c][0]}),h('span',{class:'chip'+(clsOf(r)?'':' warn'),title:clsOf(r)?'':'Sınıf belli değil: İktisat Laboratuvarı bu üyeye tüm dersleri gösterir.',text:clsOf(r)||'Sınıf yok'}),h('span',{class:'chip'+(''),title:'',text:ac[0]})),
             h('span',{class:'mut',style:'font-size:13.5px',text:'Başvuru: '+fmtTs(r.d)+(r.o&&c!=='bekliyor'?' · Karar: '+fmtTs(r.o):'')})),
           h('div',{class:'mut',style:'overflow-wrap:anywhere',text:[r.e,r.b,clsOf(r)||r.c].filter(Boolean).join(' · ')}),
           h('label',{class:'row',style:'gap:8px'},h('span',{class:'mut',text:'Sınıfı:'}),(()=>{const sl=h('select',{'aria-label':r.n+' sınıfı',style:'max-width:200px'},h('option',{value:'',text:'Belli değil'}),...CLS.map(x=>h('option',{value:x,text:x,selected:clsOf(r)===x})));sl.addEventListener('change',()=>setC(r,sl.value));return sl})()),
