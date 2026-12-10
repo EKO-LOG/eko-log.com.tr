@@ -252,6 +252,71 @@ html[data-theme="light"] #p-home .gzf a{background:#fff}html[data-theme="light"]
 #p-home #nxt{display:none!important}
 #p-home #poll{margin:16px 0 0!important;padding:0!important}
 @media(max-width:520px){#p-home .news,#p-home .two,#p-home .tl{grid-template-columns:1fr}#p-home .key h2{font-size:26px}#p-home .ft{font-size:16px}}
+/* ===== DUYARLI YERLEŞİM: telefon / tablet / PC ayrı ayrı boyutlanır ===== */
+/* Tablet */
+@media(min-width:768px) and (max-width:1023px){
+#p-home .app,#p-home .ft{max-width:860px}
+#p-home .in{padding:24px 28px 6px}
+#p-home .hd .ttl{font-size:21px}
+}
+/* PC: geniş çok sütunlu pano */
+@media(min-width:1024px){
+#p-home .app{max-width:1240px;width:calc(100% - 56px);margin-top:98px;border-radius:34px}
+#p-home .ft{max-width:1240px;width:calc(100% - 56px);font-size:18px}
+#p-home .tkr{font-size:17px;padding:20px 32px}
+#p-home .in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px;padding:32px 38px 16px;align-items:stretch}
+#p-home .in>*{grid-column:1/-1;min-width:0}
+#p-home .in>:is(.c,.gs,.two,.tl,.xg){margin:0}
+#p-home .in>#gz-card{grid-column:span 7;display:flex;flex-direction:column}
+#p-home .in>#gz-card .news{flex:1 1 auto;min-height:170px}
+#p-home .in>a.c.bl{grid-column:span 5}
+#p-home .in>.tb{grid-column:span 5;display:flex;flex-direction:column}
+#p-home .in>.tb .tbx{flex:1 1 auto}
+#p-home .in>.two{grid-column:span 7}
+#p-home .hd{padding-bottom:22px;gap:18px}
+#p-home .logo{width:74px;height:74px}
+#p-home .hd .ttl{font-size:26px;flex-basis:320px}
+#p-home .site{font-size:14px}
+#p-home .b{font-size:16px;padding:11px 22px}
+#p-home .c{padding:24px 26px}
+#p-home .c h2{font-size:26px}
+#p-home .n{font-size:18px}
+#p-home .big{font-size:26px}
+#p-home .term h3{font-size:32px}
+#p-home .pscr{max-height:360px}
+#p-home td,#p-home .pscr td{font-size:18px}
+#p-home .gsi{padding:18px 22px}
+#p-home .gsi b{font-size:28px}
+#p-home .gsi small{font-size:14px}
+#p-home .tbx .y{font-size:46px}
+#p-home .tbx h3{font-size:22px}
+#p-home .key h2{font-size:38px}
+#p-home .pt{width:140px;height:140px}
+#p-home .tl .c{padding:18px 22px;font-size:20px}
+}
+/* Geniş ekran */
+@media(min-width:1600px){
+#p-home .app,#p-home .ft{max-width:1380px}
+#p-home .in{padding:38px 48px 20px;gap:26px}
+}
+/* Telefon */
+@media(max-width:520px){
+#p-home .app{width:calc(100% - 16px);margin-top:78px;border-radius:24px}
+#p-home .ft{width:calc(100% - 16px);font-size:15px}
+#p-home .tkr{font-size:14px;padding:14px 10px}
+#p-home .in{padding:14px 12px 2px}
+#p-home .logo{width:50px;height:50px}
+#p-home .hd .ttl{font-size:17px;flex-basis:calc(100% - 74px)}
+#p-home .btns{width:100%;margin-left:0}
+#p-home .btns .b{flex:1 1 0;text-align:center}
+#p-home .c{padding:15px;margin:12px 0}
+#p-home .c h2{font-size:20px}
+#p-home .n{font-size:16px}
+#p-home .big{font-size:21px}
+#p-home .term h3{font-size:25px}
+#p-home td,#p-home .pscr td{font-size:15.5px}
+}
+@media(hover:none){#p-home .gzf button,#p-home .gzf a{padding:8px 14px}}
 </style>
 <style id="navy-gold-all">
 /* ===== Lacivert + altın: tüm alt sayfalar, üst şerit ve çekmece menü ===== */
