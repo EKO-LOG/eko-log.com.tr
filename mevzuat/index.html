@@ -563,7 +563,9 @@ function build(){
     }
     if(t==='Katıl')addItem({text:'Eko Can',click:function(){if(window.EkoBotAc)EkoBotAc(U('../eko-bot.html'));else location.href=U('../eko-bot.html')}});
     var base=h.split('#')[0],sub=SUB[t];
-    addItem({text:t,href:h,on:t==='Mevzuat',kids:sub?sub.map(function(k){return{text:k[1],href:base+'#/'+k[0]}}):null});
+    var kidsM=sub?sub.map(function(k){return{text:k[1],href:base+'#/'+k[0]}}):null;
+    if(t==='Mevzuat')kidsM=[{text:'Kanunlar',href:h},{text:'Hukuk-Ekonomi Lab',href:'../mevzuat/hukuk-ekonomi-lab.html'}];
+    addItem({text:t,href:h,on:t==='Mevzuat',kids:kidsM});
   });
 }
 function openM(){
@@ -637,6 +639,25 @@ const put=()=>{
     const w=app.querySelector('.wrap');(w||app).prepend(a);
   }
   const h=href();if(a.getAttribute('href')!==h)a.setAttribute('href',h);
+};
+document.addEventListener('DOMContentLoaded',()=>{const app=document.getElementById('app');if(app)new MutationObserver(put).observe(app,{childList:true,subtree:true});put()});
+window.addEventListener('hashchange',put);
+})();
+</script>
+<script id="mz-lab-btn">
+/* Mevzuat sayfasının içine "Hukuk-Ekonomi Lab" düğmesi koyar; hukuk-ekonomi-lab.html'i açar (Düello, Sözleşme Kurucu, Dilekçe). */
+(()=>{
+const css=document.createElement('style');
+css.textContent='#mz-lab{display:inline-flex;align-items:center;gap:8px;margin:18px 10px 6px 0;padding:13px 22px;border-radius:999px;font:700 16px "Instrument Sans",system-ui,sans-serif;color:#fff;text-decoration:none;background:linear-gradient(120deg,var(--g1,#c4202e),var(--g2,#ff7a45));box-shadow:0 12px 28px -12px rgba(196,32,46,.8)}#mz-lab:hover{filter:brightness(1.08)}';
+document.head.appendChild(css);
+const put=()=>{
+  const app=document.getElementById('app');if(!app)return;
+  let a=document.getElementById('mz-lab');
+  if(app.querySelector('.mzg-card')||/Üye girişi gerekli/.test(app.textContent)){if(a)a.remove();return}
+  if(!a||!app.contains(a)){
+    a=document.createElement('a');a.id='mz-lab';a.href='hukuk-ekonomi-lab.html';a.textContent='⚖ Hukuk-Ekonomi Lab · Sözleşme ve Dilekçe';
+    const w=app.querySelector('.wrap');(w||app).prepend(a);
+  }
 };
 document.addEventListener('DOMContentLoaded',()=>{const app=document.getElementById('app');if(app)new MutationObserver(put).observe(app,{childList:true,subtree:true});put()});
 window.addEventListener('hashchange',put);

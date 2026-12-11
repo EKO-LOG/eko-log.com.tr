@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="tr"><head><script>(function(){try{var r=document.documentElement,t=localStorage.getItem('eko-tema');if(t==='dark'||t==='light')r.setAttribute('data-theme',t)}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hukuk-Ekonomi Lab · Eko-Log</title>
+<meta name="theme-color" content="#08121f">
+<meta name="description" content="Ekonomi & Hukuk Düellosu (hızlı bilgi yarışması) ve Hukuk & Sözleşme Pratiği Atölyesi.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="icon" href="../favicon.png">
+<style>
+:root{--bg:#08121f;--surf:#0e1b2e;--soft:#14263f;--ink:#e9eef6;--mut:#8fa0b8;--line:#1e3050;--g1:#c9a05a;--g2:#e8cb8f;--grn:#22a67a;--blu:#3b6fe0;--red:#e5707a;--ink2:#1b1407;color-scheme:dark}
+html[data-theme="light"]{--bg:#f5f2eb;--surf:#fff;--soft:#efebe2;--ink:#13223a;--mut:#5d6b80;--line:#e2ddd2;--g1:#b8893f;--g2:#9a6f2c;--grn:#1a8a62;--blu:#2f5fcf;--red:#c0392b;color-scheme:light}
+*{box-sizing:border-box}html{scroll-padding-top:120px}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#0f2038,transparent 70%),var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:hidden}
+html[data-theme="light"] body{background:radial-gradient(1200px 600px at 50% -10%,#fffaf0,transparent 70%),var(--bg)}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--g2);outline-offset:3px}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .back{font:600 14px system-ui;text-decoration:none;color:var(--g2);padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surf);white-space:nowrap}
+.top b{flex:1;font:800 17px system-ui;letter-spacing:.01em}
+.top b::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--g1);margin-left:5px;vertical-align:middle}
+#th{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surf);font-size:17px;padding:0}
+.tabs{display:flex;gap:8px;padding:10px 14px;max-width:760px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+.tabs a,.sub button,.opt-row button{white-space:nowrap}
+.tabs a{flex:1;text-align:center;text-decoration:none;font:600 15px system-ui;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surf);color:var(--ink)}
+.tabs a.on,.sub button.on,.sel button.on{background:linear-gradient(180deg,#d4ad6d,#b88f52);color:var(--ink2);border-color:transparent}
+main{max-width:760px;margin:0 auto;padding:6px 14px 40px}
+h1,h2,h3{font-family:system-ui,sans-serif;margin:0;line-height:1.2}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 14px 30px -24px #000}
+.hero{padding:22px 18px;border-radius:26px;border:1px solid var(--line);background:rgba(12,24,41,.92);box-shadow:inset 0 0 60px -40px var(--g1);margin-top:10px}
+html[data-theme="light"] .hero{background:rgba(255,255,255,.92)}
+.hero h1{font-size:clamp(26px,6.5vw,38px);font-weight:800}.hero p{color:var(--mut);margin:10px 0 0;font-size:16px}
+.pill{display:inline-block;font:700 12px system-ui;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:8px;background:linear-gradient(180deg,#d4ad6d,#b88f52);color:var(--ink2);margin-bottom:10px}
+.big{display:block;text-decoration:none;border:1px solid var(--c,var(--g1));border-radius:18px;padding:18px;margin:14px 0;background:var(--surf);box-shadow:inset 0 0 40px -26px var(--c,var(--g1))}
+.big h2{font-size:22px;font-weight:600}.big p{margin:6px 0 0;color:var(--mut);font-size:15px}.big em{font-style:normal;color:var(--g2);font-weight:700;font-size:14px;display:block;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips a{font:600 13px system-ui;padding:6px 12px;border-radius:999px;border:1px solid var(--line);text-decoration:none;background:var(--soft);color:var(--g2)}
+.chips a:hover{border-color:var(--g1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font:600 15px system-ui;text-decoration:none}
+.btn.g{background:linear-gradient(180deg,#d4ad6d,#b88f52);color:var(--ink2);border-color:transparent}
+.btn[disabled]{opacity:.45;cursor:default}
+.sel{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.sel button,.sub button{padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:var(--soft);font:600 14.5px system-ui;min-height:42px}
+.sub{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:6px 0}
+.lbl{font:600 13px system-ui;color:var(--mut);margin:12px 0 6px;text-transform:uppercase;letter-spacing:.05em}
+.sc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tm{padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surf);transition:border-color .2s,box-shadow .2s}
+.tm.on{border-color:var(--g1);box-shadow:0 0 0 2px color-mix(in srgb,var(--g1) 35%,transparent)}
+.tm small{display:block;color:var(--mut);font-size:12.5px}.tm b{font:800 24px system-ui;color:var(--g2);font-variant-numeric:tabular-nums}
+.tm span{font-size:12.5px;color:var(--mut);margin-left:6px}
+.solo .sc{grid-template-columns:1fr}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font:600 13px system-ui;color:var(--mut);margin:14px 2px 6px}
+.cat{padding:3px 10px;border-radius:7px;border:1px solid var(--line);color:var(--g2)}
+.bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:100%;background:var(--g1);transition:width .25s linear}
+.bar i.lo{background:var(--red)}
+.q{font:600 21px/1.4 system-ui;margin:16px 0 14px}
+.o{display:block;width:100%;text-align:left;padding:14px 16px;margin:8px 0;border-radius:14px;border:1px solid var(--line);background:var(--soft);font:500 16.5px/1.4 system-ui;min-height:52px;transition:transform .15s,border-color .2s}
+.o:hover:not([disabled]){border-color:var(--g1)}.o:active:not([disabled]){transform:scale(.985)}
+.o.ok{border-color:var(--grn);background:color-mix(in srgb,var(--grn) 22%,var(--surf))}
+.o.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 20%,var(--surf))}
+.o.fade{opacity:.3}.o[disabled]{cursor:default}
+.fb{border-left:4px solid var(--g1);background:var(--soft);padding:12px 14px;border-radius:0 14px 14px 0;margin:14px 0;font-size:15.5px}
+.fb.ok{border-color:var(--grn)}.fb.bad{border-color:var(--red)}
+.fb b{display:block;margin-bottom:4px}.fb small{display:block;color:var(--g2);margin-top:6px;font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.res h2{font-size:28px;color:var(--g2)}
+.pb{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:14.5px}.pb span:first-child{width:90px;color:var(--mut)}.pb .bar{flex:1;height:10px}.pb .bar i{background:var(--grn)}
+.note{margin:14px 0;padding:12px 14px;border-radius:14px;border:1px dashed var(--line);color:var(--mut);font-size:14.5px}.note b{color:var(--g2)}
+.clause{font:500 19px/1.5 system-ui;padding:16px;border-radius:14px;background:var(--soft);border:1px solid var(--line);margin:12px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form{display:grid;gap:10px}.form label{display:grid;gap:4px;font:600 13.5px system-ui;color:var(--mut)}
+.form input,.form select{font:500 16px system-ui;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 12px;width:100%;min-height:46px}
+.form .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.doc{background:#fff;color:#1a1a1a;border-radius:14px;padding:20px 18px;font:15.5px/1.65 Georgia,"Times New Roman",serif;margin-top:12px;border:1px solid var(--line)}
+.doc h3{text-align:center;font:700 17px Georgia,serif;margin-bottom:12px}.doc p{margin:0 0 10px}.doc b{font-weight:700}
+.warn{margin:10px 0;padding:10px 14px;border-radius:12px;border:1px solid #c9a05a;background:color-mix(in srgb,var(--g1) 14%,var(--surf));font-size:14.5px}
+.warn.okk{border-color:var(--grn);background:color-mix(in srgb,var(--grn) 14%,var(--surf))}
+.disc{font-size:13px;color:var(--mut);margin:18px 2px}
+footer{max-width:760px;margin:0 auto;padding:10px 16px 50px;color:var(--mut);font-size:13px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--surf);color:var(--ink);border:1px solid var(--line);padding:10px 20px;border-radius:999px;opacity:0;transition:.3s;z-index:50;font-size:15px;pointer-events:none}#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:520px){.q{font-size:19px}.two{grid-template-columns:1fr}.top b{font-size:15px}}
+@media print{body.pr .top,body.pr .tabs,body.pr .form,body.pr .noprint,body.pr footer,body.pr .sub,body.pr .hero,body.pr .meta{display:none!important}body.pr,body.pr main{background:#fff}body.pr .doc{border:0;padding:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.st{padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--surf)}.st small{display:block;color:var(--mut);font-size:12.5px}.st b{font:800 22px system-ui;color:var(--g2)}
+.res-line{padding:10px 14px;border-radius:12px;background:var(--soft);border:1px solid var(--line);margin:8px 0;font-size:15.5px}.res-line b{color:var(--g2)}
+.kbd{font:600 12px system-ui;color:var(--mut)}
+.form textarea{font:500 16px system-ui;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 12px;width:100%;resize:vertical;min-height:96px}
+.doc p.c{text-align:center}.doc p.j{text-align:justify}
+</style></head><body>
+<header class="top"><a class="back" href="./">← Mevzuat</a><b>Hukuk-Ekonomi Lab</b><button id="th" type="button" aria-label="Tema değiştir">◐</button></header>
+<nav class="tabs" aria-label="Bölümler"><a href="#/" data-r="">Ana Sayfa</a><a href="#/duello" data-r="duello">⚔ Düello</a><a href="#/atolye" data-r="atolye">✍ Atölye</a></nav>
+<main id="v"></main>
+<footer>© 2026 Eko-Log · Eğitim amaçlıdır, hukuki danışmanlık değildir. Resmî metin için <a href="./">Mevzuat</a> bölümüne veya mevzuat.gov.tr’ye bakınız.</footer>
+<div id="toast" role="status"></div>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},V=$('#v');
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1800)}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+
+/* ===== Tema ===== */
+$('#th').onclick=function(){var R=document.documentElement,n=R.getAttribute('data-theme')==='light'?'dark':'light';R.setAttribute('data-theme',n);ls('eko-tema',n);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=n==='light'?'#f5f2eb':'#08121f'};
+
+/* ===== Soru bankası: [kategori, soru, [doğru, yanlış, yanlış, yanlış], açıklama, dayanak] ===== */
+var CAT={E:'Ekonomi',H:'Hukuk',K:'Köprü: Hukuk ve İktisat'};
+var Q=[
+["E","“Kötü para iyi parayı piyasadan kovar” ilkesi hangi adla bilinir?",["Gresham Yasası","Say Yasası","Engel Yasası","Okun Yasası"],"Yasal değeri eşit iki paradan değerli olanı insanlar biriktirir, değeri düşük olan dolaşımda kalır.","İktisat tarihi"],
+["E","İşlem maliyetleri düşükse mülkiyet hakları kime verilirse verilsin tarafların pazarlıkla etkin sonuca ulaşacağını savunan görüş hangisidir?",["Coase Teoremi","Ricardo Denkliği","Modigliani–Miller Teoremi","Pareto Eniyiliği"],"Coase, hukuk ve iktisat ilişkisinin kurucu fikirlerinden biridir: hukuk kuralları işlem maliyetlerini değiştirdiği ölçüde sonucu da değiştirir.","Hukukun iktisadi analizi"],
+["E","İkinci el araç piyasasında alıcının kaliteyi bilememesi yüzünden iyi malların piyasadan çekilmesine ne ad verilir?",["Ters seçim","Ahlaki tehlike","Veblen etkisi","Fırsat maliyeti"],"Akerlof’un “Limonlar Pazarı” makalesi: bilgi asimetrisi piyasayı bozar. Bu yüzden ayıp ve bilgilendirme hükümleri vardır.","Bilgi asimetrisi"],
+["E","Sigortalanan kişinin sözleşmeden sonra daha az özen göstermesi hangi kavramla açıklanır?",["Ahlaki tehlike","Ters seçim","Dışsallık","Marjinal fayda"],"Sözleşme sonrası davranış değişikliği: gizli eylem sorunudur. Sözleşmelerdeki özen ve bildirim yükümlülükleri buna karşı konur.","Bilgi asimetrisi"],
+["E","Hem dışlanamayan hem de rakipsiz olan mal türüne ne denir?",["Kamusal mal","Özel mal","Kulüp malı","Ortak kaynak"],"Kamusal mallarda bedavacılık sorunu çıkar; bu yüzden kamu maliyesi (5018 sayılı Kanun) devreye girer.","Kamu iktisadı"],
+["E","Yaklaşık olarak reel faiz hangisidir?",["Nominal faiz − beklenen enflasyon","Nominal faiz + beklenen enflasyon","Nominal faiz × enflasyon","Nominal faiz ÷ büyüme"],"Fisher denklemi: i ≈ r + π<sup>e</sup>.","Para teorisi"],
+["E","1211 sayılı Kanun’a göre Merkez Bankası’nın temel amacı nedir?",["Fiyat istikrarını sağlamak","İstihdamı azamileştirmek","Döviz kurunu sabit tutmak","Bütçe açığını finanse etmek"],"1211 sayılı TCMB Kanunu m.4: Bankanın temel amacı fiyat istikrarını sağlamaktır.","1211 s. K. m.4"],
+["E","Talebin fiyat esnekliği mutlak değerce 1’den büyükken fiyat artarsa toplam hasılat ne olur?",["Azalır","Artar","Değişmez","Önce azalır sonra artar"],"Esnek talepte miktar fiyattan orantılı olarak daha çok düşer; hasılat azalır.","Mikroiktisat"],
+["E","Başka birini kötüleştirmeden kimsenin durumunun iyileştirilemediği dağılıma ne denir?",["Pareto etkin dağılım","Nash dengesi","Laffer noktası","Gini eşitliği"],"Pareto etkinliği; etkinlik adaleti garanti etmez.","Refah iktisadı"],
+["K","Sözleşmedeki cezai şartın iktisadi işlevi en çok hangisidir?",["İhlali caydırmak ve zarar ispatının maliyetini azaltmak","Vergi gelirini artırmak","Enflasyonu düşürmek","Rekabeti sınırlamak"],"Cezai şart önceden belirlenmiş bir tazminat gibi çalışır. Aşırıysa hâkim indirebilir.","TBK m.179–182"],
+["K","Türk Borçlar Kanunu’nda genel işlem koşulları (standart şartlar) hangi maddelerde düzenlenmiştir?",["m.20–25","m.1–5","m.49–60","m.344–356"],"Karşı tarafın okumadığı standart şartlar için bilgilendirme ve içerik denetimi öngörülür (m.21 yazılmamış sayılma, m.25 içerik denetimi).","TBK m.20–25"],
+["K","Vergilerin ancak kanunla konulabileceği ilke Anayasa’nın hangi maddesindedir?",["m.73","m.38","m.90","m.125"],"Anayasa m.73: vergi, resim, harç ve benzeri mali yükümlülükler kanunla konulur.","Anayasa m.73"],
+["K","Aşağıdakilerden hangisi Kamu İhale Kanunu’nun temel ilkelerinden değildir?",["Kâr azamileştirme","Saydamlık","Rekabet","Eşit muamele"],"KİK m.5: saydamlık, rekabet, eşit muamele, güvenirlik, gizlilik, kamuoyu denetimi, ihtiyaçların uygun şartlarla karşılanması, kaynakların verimli kullanılması.","4734 s. K. m.5"],
+["K","Adli ve idari yargı arasındaki görev uyuşmazlığını hangi mahkeme çözer?",["Uyuşmazlık Mahkemesi","Anayasa Mahkemesi","Yargıtay Hukuk Genel Kurulu","Danıştay İdari Dava Daireleri Kurulu"],"Görev uyuşmazlıklarını Uyuşmazlık Mahkemesi çözer.","2247 s. K."],
+["K","Zamanaşımı sürelerinin sözleşmeyle değiştirilmesi hakkında hangisi doğrudur?",["Mümkün değildir","Serbestçe uzatılabilir","Yalnızca kısaltılabilir","Yalnızca tacirler için mümkündür"],"Hem uzatma hem kısaltma yasaktır; belirlilik ve hukuki güvenlik sağlanır.","TBK m.148"],
+["H","İdari Yargılama Usulü Kanunu’na göre özel kanunda hüküm yoksa idare mahkemelerinde dava açma süresi kaç gündür? (Vergi mahkemelerinde süre farklıdır.)",["60 gün","30 gün","15 gün","90 gün"],"İYUK m.7: Danıştay ve idare mahkemelerinde 60 gün, vergi mahkemelerinde 30 gün.","2577 s. K. m.7"],
+["H","“İdarenin her türlü eylem ve işlemine karşı yargı yolu açıktır” hükmü Anayasa’nın hangi maddesindedir?",["m.125","m.2","m.36","m.138"],"Anayasa m.125: idarenin her türlü eylem ve işlemine karşı yargı yolu açıktır.","Anayasa m.125"],
+["H","İYUK’a göre yürütmenin durdurulması kararı için hangi koşullar birlikte aranır?",["İşlemin açıkça hukuka aykırılığı ve telafisi güç zarar","Yalnızca işlemin hukuka aykırı olması","Yalnızca zarar doğması","Dava harcının yatırılması"],"İYUK m.27: uygulanması hâlinde telafisi güç veya imkânsız zararlar doğması ve işlemin açıkça hukuka aykırı olması birlikte aranır.","2577 s. K. m.27"],
+["H","Vergi Usul Kanunu’na göre genel vergi zamanaşımı süresi kaç yıldır?",["5 yıl","2 yıl","10 yıl","20 yıl"],"VUK m.114: vergi alacağı, doğduğu takvim yılını izleyen yılın başından itibaren 5 yılda zamanaşımına uğrar.","213 s. K. m.114"],
+["H","İş Kanunu’na göre 2 yıl kıdemi olan işçiye yapılacak feshin asgari ihbar süresi nedir?",["6 hafta","2 hafta","4 hafta","8 hafta"],"İş K. m.17: 6 aydan az 2 hafta, 6 ay–1,5 yıl 4 hafta, 1,5–3 yıl 6 hafta, 3 yıldan fazla 8 hafta.","4857 s. K. m.17"],
+["H","İş güvencesi hükümleri için işyerinde en az kaç işçi ve işçinin en az ne kadar kıdemi aranır?",["30 işçi, 6 ay","10 işçi, 1 yıl","50 işçi, 3 ay","20 işçi, 2 yıl"],"İş K. m.18: otuz veya daha fazla işçi çalıştıran işyerinde en az altı aylık kıdemi olan işçi.","4857 s. K. m.18"],
+["H","İş Kanunu’nda genel haftalık çalışma süresi en çok kaç saattir?",["45 saat","40 saat","48 saat","50 saat"],"İş K. m.63: haftalık çalışma süresi en çok 45 saattir. Fazla çalışma %50 zamlı ödenir (m.41).","4857 s. K. m.63"],
+["H","“Herkes haklarını kullanırken ve borçlarını yerine getirirken dürüstlük kurallarına uymak zorundadır” hükmü hangisidir?",["TMK m.2","TMK m.1","TMK m.3","TMK m.6"],"Dürüstlük kuralı (TMK m.2) tüm hukukun temel ilkesidir; hakkın kötüye kullanılmasını da yasaklar.","4721 s. K. m.2"],
+["H","Kefalet sözleşmesinin geçerli olması için hangisi gerekir?",["Yazılı şekil; azami miktar ve kefalet tarihinin belirtilmesi","Sözlü anlaşma ve tanık","Noter onayı","Tapu müdürlüğünde düzenleme"],"TBK m.583: yazılı şekil; kefilin sorumlu olacağı azami miktar ve kefalet tarihi belirtilmelidir. Eş rızası da gerekir (m.584).","6098 s. K. m.583–584"],
+["H","Konut kirasında kira bedeli artışı sözleşmede belirlenmiş olsa bile hangi sınırı aşamaz?",["12 aylık TÜFE ortalaması","Yıllık %100","Enflasyon hedefi","Sınır yoktur"],"TBK m.344: yeni kira dönemi için kira bedeli, bir önceki 12 aylık TÜFE ortalama değişim oranını geçemez.","6098 s. K. m.344"],
+["E","Gelir dağılımı eşitsizliğini 0 ile 1 arasında bir sayıyla ölçen gösterge hangisidir?",["Gini katsayısı","Fisher endeksi","Laspeyres endeksi","Okun katsayısı"],"Gini katsayısı 0’a yaklaştıkça eşitlik, 1’e yaklaştıkça eşitsizlik artar.","Gelir dağılımı"],
+["E","Bir mal için taban fiyat değil, piyasa fiyatının altında bir tavan fiyat uygulanırsa genellikle ne görülür?",["Talep fazlası (kıtlık)","Arz fazlası","Fiyatların düşmesi ve bolluk","Hiçbir etki olmaz"],"Bağlayıcı tavan fiyat talep edilen miktarı artırır, arzı azaltır; kıtlık ve karaborsa riski doğar.","Mikroiktisat"],
+["E","Bir seçimde vazgeçilen en iyi alternatifin değerine ne ad verilir?",["Fırsat maliyeti","Batık maliyet","Marjinal maliyet","Sabit maliyet"],"Her tercih bir vazgeçiştir; iktisadın temel kavramıdır.","Temel kavramlar"],
+["E","Herkesin ortak kaynağı aşırı kullanıp kaynağın tükenmesine yol açması hangi adla bilinir?",["Ortak kaynaklar trajedisi","Giffen paradoksu","Likidite tuzağı","Su-elmas paradoksu"],"Hardin’in kavramı: mülkiyet ve kullanım kuralları net değilse ortak kaynak aşırı kullanılır.","Kamu iktisadı"],
+["E","Pozitif dışsallık yaratan bir faaliyet (ör. aşı) serbest piyasada genellikle nasıl üretilir?",["Toplumsal olarak etkin düzeyin altında","Etkin düzeyin üzerinde","Tam etkin düzeyde","Hiç üretilmez"],"Özel fayda toplumsal faydadan küçük olduğundan, kamu desteği ya da sübvansiyon gerekçelendirilir.","Dışsallıklar"],
+["K","Emredici hükümlere veya kamu düzenine aykırı bir sözleşme hükmü hakkında hangisi doğrudur?",["Kesin hükümsüzdür","Geçerlidir","Yalnızca iptal edilebilir","Hâkim onaylarsa geçerli olur"],"TBK m.27: emredici hükümlere, kamu düzenine, ahlaka, kişilik haklarına aykırı veya konusu imkânsız sözleşmeler kesin hükümsüzdür.","6098 s. K. m.27"],
+["K","Gabin (aşırı yararlanma) için hangisi gereklidir?",["Edimler arasında açık oransızlık ve karşı tarafın zor durum, düşüncesizlik veya tecrübesizliğinden yararlanılması","Yalnızca fiyatın yüksek olması","Sözleşmenin noterde yapılması","Tarafların tacir olması"],"TBK m.28: iki koşul birlikte aranır; mağdur belirli süre içinde sözleşmeyle bağlı olmadığını bildirebilir.","6098 s. K. m.28"],
+["K","Sözleşme kurulduktan sonra öngörülemeyen olağanüstü bir değişim ifayı aşırı güçleştirirse hâkimden sözleşmenin uyarlanması isteyebilmeyi düzenleyen hüküm hangisidir?",["TBK m.138 (aşırı ifa güçlüğü)","TBK m.1","TBK m.27","TBK m.182"],"Enflasyon ve kur şokları gibi durumlarda tartışılan klasik hükümdür; koşulları sıkı ve içtihatla çerçevelenmiştir.","6098 s. K. m.138"],
+["H","İş Kanunu’na göre deneme süresi en çok kaç aydır? (Toplu iş sözleşmesiyle uzatma hariç.)",["2 ay","1 ay","3 ay","6 ay"],"İş K. m.15: deneme süresi en çok 2 ay; toplu iş sözleşmesiyle 4 aya kadar uzatılabilir.","4857 s. K. m.15"],
+["H","TBK’da genel zamanaşımı süresi kaç yıldır?",["10 yıl","5 yıl","2 yıl","20 yıl"],"TBK m.146: kanunda başka süre öngörülmeyen alacaklar 10 yılda zamanaşımına uğrar.","6098 s. K. m.146"],
+["H","Haksız fiilde tazminat davasında, zararı ve faili öğrenmeden itibaren zamanaşımı süresi ile her hâlde işleyen üst süre hangisidir?",["2 yıl ve 10 yıl","1 yıl ve 5 yıl","5 yıl ve 20 yıl","10 yıl ve 20 yıl"],"TBK m.72: öğrenmeden itibaren 2 yıl, her hâlde fiilden itibaren 10 yıl.","6098 s. K. m.72"],
+["H","Anayasa’nın hangi maddesi Cumhuriyetin niteliklerini sayar ve hukuk devleti ilkesini içerir?",["m.2","m.1","m.3","m.4"],"Anayasa m.2: Türkiye Cumhuriyeti, toplumun huzuru, millî dayanışma ve adalet anlayışı içinde, insan haklarına saygılı, demokratik, laik ve sosyal bir hukuk Devletidir.","Anayasa m.2"],
+["H","HMK’ya göre genel yetkili mahkeme hangisidir?",["Davalının yerleşim yeri mahkemesi","Davacının yerleşim yeri mahkemesi","Sözleşmenin yapıldığı yer mahkemesi","İstanbul mahkemeleri"],"HMK m.6: genel yetkili mahkeme, dava açıldığı tarihte davalının yerleşim yeri mahkemesidir.","6100 s. K. m.6"]
+];
+
+/* ===== Yönlendirici ===== */
+function route(){
+  var h=(location.hash||'#/').replace(/^#\/?/,'').split('/')[0];
+  clearInterval(TM);
+  document.querySelectorAll('.tabs a').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-r')===h)});
+  if(h==='duello')duelSetup();else if(h==='atolye')atolye();else hub();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+
+/* ===== Ana sayfa ===== */
+function missList(){try{return JSON.parse(ls('hl-miss')||'[]')}catch(e){return[]}}
+function saveMiss(a){ls('hl-miss',JSON.stringify(a.slice(-80)))}
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function best(){return +ls('hl-best')||0}
+function hub(){
+  var laws=[['2577','İYUK'],['2709','Anayasa'],['6098','TBK'],['6102','TTK'],['6100','HMK'],['4721','TMK'],['4857','İş K.'],['213','VUK'],['4734','KİK'],['2575','Danıştay K.']];
+  V.innerHTML='<div class="hero"><span class="pill">Mevzuat · Uygulama</span><h1>Hukuk-Ekonomi Lab</h1><p>Kanun metnini okumak bir şey, kullanmak başka bir şey. Burada bilgini yarışarak ölç, sözleşme maddelerini sınayarak pekiştir.</p></div>'+
+  '<div class="stats"><div class="st"><small>En iyi skor</small><b>'+best()+'</b></div><div class="st"><small>Hata defteri</small><b>'+missList().length+'</b></div><div class="st"><small>Soru bankası</small><b>'+Q.length+'</b></div></div>'+
+  '<div class="card" id="daily"></div>'+
+  '<a class="big" href="#/duello" style="--c:var(--g1)"><h2>⚔ Ekonomi & Hukuk Düellosu</h2><p>Konu, soru sayısı ve süre seç; tek başına ya da Ekonomi–Hukuk takımı olarak oyna. Yanlışların Hata Defteri’ne düşer.</p><em>Düelloya başla →</em></a>'+
+  '<a class="big" href="#/atolye" style="--c:var(--grn)"><h2>✍ Hukuk & Sözleşme Pratiği Atölyesi</h2><p>Madde Avı, Yargı Yolu, süre/ihbar Hesaplayıcı, 17 türde Sözleşme Kurucu ve 11 türde Dava Dilekçesi sihirbazı.</p><em>Atölyeye gir →</em></a>'+
+  '<div class="card"><h3 style="font-size:18px">İlgili kanunlar</h3><div class="chips">'+laws.map(function(l){return'<a href="./#/'+l[0]+'">'+esc(l[1])+' · '+l[0]+'</a>'}).join('')+'</div></div>'+
+  '<p class="disc">Sorular ve açıklamalar eğitim amaçlıdır; uygulamada güncel mevzuat ve içtihada bakılmalıdır.</p>';
+  daily();
+}
+function daily(){
+  var d=new Date(),k=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,0))/864e5),q=Q[(k*7+d.getFullYear())%Q.length],el=$('#daily'),key=today();
+  var o=shuffle(q[2].map(function(t,j){return{t:t,ok:j===0}}));
+  function draw(a){
+    var r=a!==null;
+    el.innerHTML='<span class="pill">Günün sorusu · '+CAT[q[0]]+'</span><div class="q" style="font-size:19px;margin:6px 0 8px">'+q[1]+'</div>'+
+    o.map(function(x,j){var c='o';if(r){if(x.ok)c+=' ok';else if(j===a)c+=' bad'}return'<button class="'+c+'" data-j="'+j+'"'+(r?' disabled':'')+'>'+esc(x.t)+'</button>'}).join('')+
+    (r?'<div class="fb" role="status"><b>Açıklama</b>'+q[3]+'<small>Dayanak: '+esc(q[4])+'</small></div>':'');
+    el.querySelectorAll('.o').forEach(function(b){b.onclick=function(){var j=+b.dataset.j;ls('hl-daily',key);if(!o[j].ok){var m=missList();if(m.indexOf(q[1])<0){m.push(q[1]);saveMiss(m)}}draw(j)}});
+  }
+  draw(ls('hl-daily')===key?-1:null);
+}
+
+/* ===== Düello ===== */
+var SM='solo',SN=10,SC='all',ST=20,G,CUR,TM;
+function pool(){var m=missList();return Q.filter(function(q){return SC==='defter'?m.indexOf(q[1])>-1:(SC==='all'||q[0]===SC)})}
+function btns(g,arr,c){return'<div class="sel" data-g="'+g+'">'+arr.map(function(x){return'<button data-v="'+x[0]+'" class="'+(String(c)===String(x[0])?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>'}
+function duelSetup(){
+  var av=pool().length,mm=missList().length,need=SM==='duo'?2:1;
+  V.innerHTML='<div class="hero"><span class="pill">Hızlı Bilgi Yarışması</span><h1>Ekonomi & Hukuk Düellosu</h1><p>Ne kadar hızlı bilirsen o kadar çok puan. Yanlışların Hata Defteri’ne yazılır; sonra yalnızca onlardan çalışabilirsin.</p></div>'+
+  '<div class="card"><div class="lbl">Mod</div>'+btns('m',[['solo','Tek oyunculu'],['duo','İki takım: Ekonomi ↔ Hukuk']],SM)+
+  '<div class="lbl">Konu</div>'+btns('c',[['all','Karışık'],['E','Ekonomi'],['H','Hukuk'],['K','Köprü'],['defter','Hata defteri ('+mm+')']],SC)+
+  '<div class="lbl">Soru sayısı'+(SM==='duo'?' (toplam)':'')+'</div>'+btns('n',[[6,'6'],[10,'10'],[14,'14'],[20,'20']],SN)+
+  '<div class="lbl">Soru başına süre</div>'+btns('t',[[10,'10 sn'],[20,'20 sn'],[30,'30 sn']],ST)+
+  '<div class="note"><b>Puan:</b> doğru cevap 10 puan + süre bonusu (en çok 5). Tek oyunculuda 3 doğru üst üste gelince her doğruya +2 seri bonusu. Her oyuncu/takımın bir 50/50 jokeri var. <span class="kbd">Klavye: 1–4 ile cevapla, Enter ile ilerle.</span><br>Bu seçimde <b>'+av+'</b> soru var.'+(best()?'<br><b>En iyi tek oyunculu skorun:</b> '+best():'')+'</div>'+
+  '<button class="btn g" id="go" style="width:100%"'+(av<need?' disabled':'')+'>'+(av<need?'Bu seçimde yeterli soru yok':'Başla')+'</button></div>';
+  V.querySelectorAll('.sel').forEach(function(sl){sl.onclick=function(e){var b=e.target.closest('button');if(!b)return;var g=sl.dataset.g,v=b.dataset.v;if(g==='m')SM=v;else if(g==='c')SC=v;else if(g==='n')SN=+v;else ST=+v;duelSetup()}});
+  $('#go').onclick=start;
+}
+function cur(){return G.mode==='duo'?G.i%2:0}
+function start(){
+  var p=shuffle(pool()),n=Math.min(SN,p.length);if(SM==='duo'&&n%2)n--;
+  if(n<1){toast('Bu seçimde yeterli soru yok');return}
+  G={mode:SM,i:0,pool:p.slice(0,n),defter:SC==='defter',tm:[{n:SM==='duo'?'Ekonomi Takımı':'Sen',s:0,st:0,ok:0,ll:1},{n:'Hukuk Takımı',s:0,st:0,ok:0,ll:1}],cat:{E:[0,0],H:[0,0],K:[0,0]},miss:[]};
+  nextQ();
+}
+function nextQ(){
+  clearInterval(TM);
+  if(G.i>=G.pool.length)return endGame();
+  var q=G.pool[G.i];
+  CUR={q:q,opts:shuffle(q[2].map(function(t,j){return{t:t,ok:j===0}})),T:ST,left:ST,ans:null,hid:[],pts:0,t0:Date.now()};
+  drawQ();TM=setInterval(tick,250);
+}
+function tick(){
+  CUR.left=Math.max(0,CUR.T-(Date.now()-CUR.t0)/1000);
+  var b=$('#tb'),t=$('#tl');if(b){b.style.width=(CUR.left/CUR.T*100)+'%';b.classList.toggle('lo',CUR.left<=CUR.T*.3)}if(t)t.textContent=Math.ceil(CUR.left)+' sn';
+  if(CUR.left<=0)pick(-1);
+}
+function pick(j){
+  if(CUR.ans!==null)return;clearInterval(TM);CUR.ans=j;
+  var t=G.tm[cur()],q=CUR.q,ok=j>=0&&CUR.opts[j].ok,m=missList(),k=m.indexOf(q[1]);
+  G.cat[q[0]][1]++;
+  if(ok){t.st++;t.ok++;CUR.pts=10+Math.ceil(CUR.left/CUR.T*5)+(G.mode==='solo'&&t.st>=3?2:0);t.s+=CUR.pts;G.cat[q[0]][0]++;if(G.defter&&k>-1){m.splice(k,1);saveMiss(m)}}
+  else{t.st=0;G.miss.push(q);if(k<0){m.push(q[1]);saveMiss(m)}}
+  drawQ();
+}
+function drawQ(){
+  var q=CUR.q,t=G.tm[cur()],a=CUR.ans!==null;
+  var sb=G.tm.slice(0,G.mode==='duo'?2:1).map(function(x,k){return'<div class="tm'+(k===cur()?' on':'')+'"><small>'+esc(x.n)+'</small><b>'+x.s+'</b><span>'+(x.st>=2?'🔥 seri '+x.st:'')+'</span></div>'}).join('');
+  var ops=CUR.opts.map(function(o,j){var c='o';if(a){if(o.ok)c+=' ok';else if(j===CUR.ans)c+=' bad'}else if(CUR.hid.indexOf(j)>-1)c+=' fade';
+    return'<button class="'+c+'" data-j="'+j+'"'+(a||CUR.hid.indexOf(j)>-1?' disabled':'')+'><span class="kbd">'+(j+1)+'</span>  '+esc(o.t)+'</button>'}).join('');
+  var fb='';
+  if(a){var ok=CUR.ans>=0&&CUR.opts[CUR.ans].ok;
+    fb='<div class="fb '+(ok?'ok':'bad')+'" role="status"><b>'+(CUR.ans<0?'⏱ Süre doldu':ok?'✔ Doğru! +'+CUR.pts+' puan':'✘ Yanlış')+'</b>'+q[3]+'<small>Dayanak: '+esc(q[4])+'</small></div><button class="btn g" id="nx" style="width:100%">'+(G.i+1>=G.pool.length?'Sonuçları gör':(G.mode==='duo'?'Sıra '+esc(G.tm[(G.i+1)%2].n)+' →':'Sonraki soru →'))+'</button>'}
+  V.innerHTML='<div class="'+(G.mode==='solo'?'solo':'')+'"><div class="sc" style="margin-top:12px">'+sb+'</div></div>'+
+  '<div class="meta"><span>Soru '+(G.i+1)+'/'+G.pool.length+(G.mode==='duo'?' · Sıra: '+esc(t.n):'')+'</span><span class="cat">'+CAT[q[0]]+'</span><span id="tl">'+(a?'':Math.ceil(CUR.left)+' sn')+'</span></div>'+
+  '<div class="bar"><i id="tb" style="width:'+(CUR.left/CUR.T*100)+'%"></i></div>'+
+  '<div class="q">'+q[1]+'</div>'+ops+
+  (a?'':'<div class="row"><button class="btn" id="ll"'+(t.ll<1||CUR.hid.length?' disabled':'')+'>50/50 ('+t.ll+')</button><button class="btn" id="qt">Bitir</button></div>')+fb;
+  V.querySelectorAll('.o').forEach(function(b){b.onclick=function(){pick(+b.dataset.j)}});
+  var ll=$('#ll');if(ll)ll.onclick=function(){var w=[];CUR.opts.forEach(function(o,j){if(!o.ok)w.push(j)});CUR.hid=shuffle(w).slice(0,2);t.ll--;drawQ()};
+  var qt=$('#qt');if(qt)qt.onclick=function(){if(confirm('Yarışmayı bitirip sonuçlara geçilsin mi?')){G.i=G.pool.length;endGame()}};
+  var nx=$('#nx');if(nx)nx.onclick=function(){G.i++;nextQ()};
+}
+function endGame(){
+  clearInterval(TM);
+  var a=G.tm[0],b=G.tm[1],tot=0,okn=0;Object.keys(G.cat).forEach(function(k){tot+=G.cat[k][1];okn+=G.cat[k][0]});
+  var h='<div class="hero res"><span class="pill">Sonuç</span>',share='';
+  if(G.mode==='duo'){var w=a.s===b.s?'Berabere! 🤝':(a.s>b.s?'Ekonomi Takımı kazandı! 🏆':'Hukuk Takımı kazandı! 🏆');
+    h+='<h2>'+w+'</h2></div><div class="sc" style="margin-top:12px"><div class="tm"><small>Ekonomi Takımı</small><b>'+a.s+'</b><span>'+a.ok+' doğru</span></div><div class="tm"><small>Hukuk Takımı</small><b>'+b.s+'</b><span>'+b.ok+' doğru</span></div></div>';
+    share='⚔ Hukuk-Ekonomi Düellosu: Ekonomi '+a.s+' – Hukuk '+b.s+' ('+w.replace(/[^\wÇĞİÖŞÜçğıöşü! ]/g,'').trim()+')'}
+  else{var nb=a.s>best();if(nb)ls('hl-best',String(a.s));
+    h+='<h2>'+a.s+' puan</h2><p style="color:var(--mut);margin:8px 0 0">'+okn+'/'+tot+' doğru'+(nb&&a.s>0?' · 🎉 yeni rekor!':'')+'</p></div>';
+    share='⚔ Hukuk-Ekonomi Düellosu: '+a.s+' puan, '+okn+'/'+tot+' doğru'}
+  var bars=Object.keys(CAT).map(function(k){var c=G.cat[k];if(!c[1])return'';return'<div class="pb"><span>'+(k==='K'?'Köprü':CAT[k])+'</span><div class="bar"><i style="width:'+(c[0]/c[1]*100)+'%"></i></div><span>'+c[0]+'/'+c[1]+'</span></div>'}).join('');
+  var ms=G.miss.length?'<div class="card"><h3 style="font-size:18px">Tekrar edilecekler <span class="kbd">(Hata Defteri’ne eklendi)</span></h3>'+G.miss.map(function(q){return'<div class="fb"><b>'+q[1]+'</b>Doğru: '+esc(q[2][0])+'. '+q[3]+'<small>'+esc(q[4])+'</small></div>'}).join('')+'</div>':'<div class="note"><b>Hiç yanlışın yok!</b> Atölyede sözleşme maddeleriyle devam edebilirsin.</div>';
+  V.innerHTML=h+'<div class="card"><h3 style="font-size:18px">Alan bazında</h3>'+bars+'</div>'+ms+'<div class="row"><button class="btn g" id="again">Tekrar oyna</button><button class="btn" id="sh">Sonucu kopyala</button><a class="btn" href="#/atolye">Atölyeye geç →</a></div>';
+  $('#again').onclick=start;
+  $('#sh').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(share).then(function(){toast('Kopyalandı')},function(){toast('Kopyalanamadı')});else toast('Tarayıcı kopyalamayı desteklemiyor')};
+}
+document.addEventListener('keydown',function(e){
+  if(!G||!CUR||location.hash.indexOf('duello')<0||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+  if(CUR.ans===null&&/^[1-4]$/.test(e.key)){var b=V.querySelectorAll('.o')[+e.key-1];if(b&&!b.disabled)b.click()}
+  else if(CUR.ans!==null&&e.key==='Enter'){var n=$('#nx');if(n)n.click()}
+});
+
+/* ===== Atölye ===== */
+var AT='madde',S={};
+var MADDE=[
+["Kiracı, her kira yılı başında kira bedelinin %100 artırılacağını peşinen kabul eder.",false,"TBK m.344: yeni dönem kira artışı bir önceki 12 aylık TÜFE ortalamasını aşamaz. Sınırı aşan hüküm bağlayıcı değildir."],
+["Satıcı, ağır kusuru bulunsa bile satılan maldaki hiçbir ayıptan sorumlu değildir.",false,"TBK m.115 ve m.221: ağır kusur ve kasttan doğacak sorumluluğu önceden kaldıran anlaşma geçersizdir."],
+["Kefil, 500.000 TL’ye kadar ve 31.12.2027 tarihine kadar müteselsil kefildir; miktar ve tarih kefilin kendi el yazısıyla yazılmıştır, eşinin yazılı rızası alınmıştır.",true,"TBK m.583–584: yazılı şekil, azami miktar, kefalet tarihi ve eş rızası şartları karşılanmış görünüyor."],
+["Taraflar tacirdir. Sözleşmeden doğan uyuşmazlıklarda İstanbul mahkemeleri ve icra daireleri yetkilidir.",true,"HMK m.17: tacirler ve kamu tüzel kişileri yetki sözleşmesi yapabilir."],
+["İşçi, kullanması gereken ücretli yıllık izin hakkından peşinen feragat etmiştir.",false,"İş K. m.53: yıllık ücretli izin hakkından vazgeçilemez; emredici hükümdür."],
+["Gecikilen her gün için sözleşme bedelinin %5’i cezai şart olarak ödenir, toplam tutar sınırsızdır.",false,"Aşırı cezai şart hâkim tarafından indirilebilir (TBK m.182/3). Tacirler için TTK m.22 ayrıca değerlendirilmelidir. Sınırsız tavan sözleşme riskini artırır."],
+["Gecikmenin her günü için bedelin binde 1’i cezai şart olarak ödenir; toplam cezai şart bedelin %10’unu aşamaz.",true,"Makul oran ve tavan içeren cezai şart (TBK m.179 vd.) caydırıcıdır ve denetime dayanma ihtimali yüksektir."],
+["Hizmet sağlayıcı, fiyatı ve tüm şartları dilediği zaman tek taraflı değiştirebilir; karşı taraf itiraz edemez.",false,"TBK m.20–25: karşı tarafı aleyhine, dürüstlük kuralına aykırı standart şartlar içerik denetiminde geçersiz sayılabilir."],
+["Taşınmaz satışı taraflar arasında adi yazılı sözleşmeyle yapılmıştır; tapuya gerek yoktur.",false,"TBK m.237 ve TMK m.706: taşınmaz satışı resmî şekle (tapu müdürlüğünde düzenleme) bağlıdır."],
+["Alacağın zamanaşımı süresi sözleşmeyle 10 yıldan 20 yıla çıkarılmıştır.",false,"TBK m.148: zamanaşımı süreleri sözleşmeyle değiştirilemez."],
+["Haftalık normal çalışma süresi 60 saattir.",false,"İş K. m.63: haftalık çalışma süresi en çok 45 saattir."],
+["Fazla çalışmanın her saati, normal saat ücretinin %50 fazlasıyla ödenir.",true,"İş K. m.41: fazla çalışma ücreti normal çalışma ücretinin %50 yüksekliğiyle ödenir."],
+["Taraflardan biri sözleşmeye aykırı davranırsa diğer taraf, yazılı ve süre vererek ihtarda bulunup sürede giderilmezse sözleşmeyi feshedebilir.",true,"Süre verme ve ihtar mekanizması TBK’nın borca aykırılık hükümleriyle uyumlu, dengeli bir fesih düzenlemesidir."]
+];
+MADDE.push(
+["İş sözleşmesinde deneme süresi 6 ay olarak belirlenmiştir.",false,"İş K. m.15: deneme süresi en çok 2 aydır; toplu iş sözleşmesiyle 4 aya kadar uzatılabilir."],
+["Deneme süresi 2 aydır; bu süre içinde taraflar bildirim süresi vermeden ve tazminatsız fesih yapabilir.",true,"İş K. m.15: deneme süresi içinde bildirim süresi ve tazminat gerekmeksizin fesih mümkündür."],
+["Satıcı, alıcının çaresiz durumunu bilerek malı rayiç değerinin birkaç katı fiyata satmış, alıcı da sözleşmeyi imzalamıştır.",false,"TBK m.28 (gabin): edimler arasında açık oransızlık ve zor durumdan yararlanma varsa mağdur, belirli süre içinde sözleşmeyle bağlı olmadığını bildirebilir."],
+["Taraflar, bu maddenin yasanın emredici bir hükmüne aykırı olsa da geçerli olacağını kabul eder.",false,"TBK m.27: emredici hükümlere aykırı sözleşme hükümleri kesin hükümsüzdür; tarafların kabulü bunu değiştirmez."]
+);
+var YOL=[
+["Belediye meclisinin imar planı kararının iptali istenmektedir.","idare","İmar planı idari işlemdir; idare mahkemesinde iptal davası açılır (İYUK m.2)."],
+["Re’sen tarhiyat ve vergi ziyaı cezasına karşı dava açılacaktır.","vergi","Vergi uyuşmazlıkları vergi mahkemesinde görülür (2576 s. K.). Dava süresi genelde 30 gündür."],
+["Konut kiracısına tahliye davası açılacaktır.","sulh","Kira ilişkisinden doğan davalar sulh hukuk mahkemesinin görevindedir (HMK m.4)."],
+["İşçi, kıdem tazminatı alacağını istemektedir.","is","İş sözleşmesinden doğan uyuşmazlıklar iş mahkemesinde görülür (7036 s. K.)."],
+["Bir bakanlığın çıkardığı düzenleyici yönetmeliğin iptali istenmektedir.","danistay","Düzenleyici işlemlere karşı iptal davaları Danıştay’da ilk derecede görülür (2575 s. K. m.24)."],
+["Kamu ihalesinde ihale komisyonunun yaptığı değerlendirme işleminin iptali istenmektedir.","idare","İhale süreci idari işlemlerden oluşur. Önce Kamu İhale Kurumu’na itirazen şikâyet yolu işletilir, sonra idari yargı yoluna gidilir (4734 s. K. m.54 ve m.56 / İYUK)."],
+["İhale sonrası imzalanan sözleşmenin ifasından doğan alacak talep edilmektedir.","asliye","İhale sonrası sözleşme özel hukuk sözleşmesidir. Uyuşmazlık adli yargıda (asliye hukuk) görülür."],
+["Memura verilen kademe ilerlemesinin durdurulması cezası kaldırılmak istenmektedir.","idare","Disiplin cezaları idari işlemdir; idare mahkemesinde iptal davası açılır (657 s. K.)."],
+["Özel kişiler arasındaki trafik kazasında araç hasarı tazminatı talep edilmektedir.","asliye","Haksız fiil tazminatı adli yargıdadır; özel kişiler arasında asliye hukuk mahkemesi (HMK m.2)."]
+];
+var YOLO=[['idare','İdare Mahkemesi'],['vergi','Vergi Mahkemesi'],['danistay','Danıştay (ilk derece)'],['sulh','Sulh Hukuk Mahkemesi'],['asliye','Asliye Hukuk Mahkemesi'],['is','İş Mahkemesi']];
+var NOTE={
+ dilekce:'Dilekçe, mahkemeye maliyetli bir sinyaldir: eksik veya dağınık dilekçe duruşma, süre ve giderle ödenir. İyi dilekçe uyuşmazlığı tek bakışta ‘olay–hukuk–talep’ olarak okutur.',
+ hesap:'Süreler hak düşürücüdür: bir gün gecikme hak kaybı demektir. Takvimi doğru kurmak da işlem maliyetini ve hata riskini azaltır.',
+ madde:'Standart şartları çoğu kişi okumaz; bilgi asimetrisi sürerse kötü şartlar iyi şartları piyasadan atar. Bu yüzden emredici sınırlar (ör. TBK m.115, m.344) vardır.',
+ yol:'Yanlış yargı yoluna gitmek zaman, harç ve dava süresi kaçırma riski demektir: yüksek işlem maliyeti. Süreler hak düşürücüdür.',
+ kur:'Her sözleşme eksiktir; kapsamlı yazmak işlem maliyetidir. İyi taslak, riski olası ve maliyetli olduğu yerlere harcar: ödeme, gecikme, fesih, yetki.'
+};
+function atolye(){
+  var tabs=[['madde','Madde Avı'],['yol','Yargı Yolu'],['hesap','Hesaplayıcı'],['kur','Sözleşme Kurucu'],['dilekce','Dilekçe Yazımı']];
+  V.innerHTML='<div class="hero"><span class="pill">Pratik</span><h1>Hukuk & Sözleşme Pratiği Atölyesi</h1><p>Okuduğunu uygulamaya çevir: maddeyi yakala, mahkemeyi bul, taslağı kur.</p></div>'+
+  '<div class="sub" style="margin-top:12px">'+tabs.map(function(t){return'<button data-t="'+t[0]+'" class="'+(AT===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div><div id="at"></div>'+
+  '<div class="note"><b>Ekonomist’in notu:</b> '+NOTE[AT]+'</div><p class="disc">Örnek taslak ve açıklamalar eğitim amaçlıdır; gerçek bir sözleşme veya dava için avukata danışın.</p>';
+  V.querySelector('.sub').onclick=function(e){var b=e.target.closest('button');if(b){AT=b.dataset.t;atolye()}};
+  if(AT==='madde')drill('madde',MADDE.map(function(x,i){return{i:i,t:x[0],a:x[1]?'ok':'bad',e:x[2]}}),
+    function(it){return'<div class="lbl">Bu hüküm geçerli ve dengeli mi?</div><div class="clause">“'+esc(it.t)+'”</div>'},
+    [['ok','✔ Geçerli'],['bad','✘ Sorunlu / geçersiz']]);
+  else if(AT==='yol')drill('yol',YOL.map(function(x,i){return{i:i,t:x[0],a:x[1],e:x[2]}}),
+    function(it){return'<div class="lbl">Hangi yargı mercii?</div><div class="clause">'+esc(it.t)+'</div>'},YOLO);
+  else if(AT==='hesap')hesap();else if(AT==='dilekce')dilekce();else kurucu();
+}
+function drill(key,items,show,opts){
+  var s=S[key];if(!s||s.n!==items.length){s=S[key]={n:items.length,ord:shuffle(items),i:0,sc:0,a:null}}
+  var el=$('#at');
+  function end(){el.innerHTML='<div class="card res"><span class="pill">Tamamlandı</span><h2>'+s.sc+' / '+s.ord.length+'</h2><p style="color:var(--mut)">'+(s.sc===s.ord.length?'Kusursuz!':s.sc>=s.ord.length*.7?'Çok iyi, yanlışlara göz at.':'Maddelerin dayanaklarını gözden geçirip tekrar dene.')+'</p><div class="row"><button class="btn g" id="rs">Yeniden başla</button><a class="btn" href="#/duello">Düelloya git →</a></div></div>';
+    $('#rs').onclick=function(){delete S[key];atolye()}}
+  function draw(){
+    if(s.i>=s.ord.length)return end();
+    var it=s.ord[s.i],a=s.a!==null;
+    el.innerHTML='<div class="meta"><span>'+(s.i+1)+'/'+s.ord.length+'</span><span>Puan: '+s.sc+'</span></div><div class="bar"><i style="width:'+(s.i/s.ord.length*100)+'%"></i></div>'+show(it)+
+    '<div class="'+(opts.length>2?'':'two')+'">'+opts.map(function(o){var c='o';if(a){if(o[0]===it.a)c+=' ok';else if(o[0]===s.a)c+=' bad'}return'<button class="'+c+'" data-k="'+o[0]+'"'+(a?' disabled':'')+'>'+o[1]+'</button>'}).join('')+'</div>'+
+    (a?'<div class="fb '+(s.a===it.a?'ok':'bad')+'"><b>'+(s.a===it.a?'✔ Doğru':'✘ Yanlış')+'</b>'+esc(it.e)+'</div><button class="btn g" id="nx" style="width:100%">'+(s.i+1>=s.ord.length?'Sonucu gör':'Sonraki →')+'</button>':'');
+    el.querySelectorAll('.o').forEach(function(b){b.onclick=function(){if(s.a!==null)return;s.a=b.dataset.k;if(s.a===it.a)s.sc++;draw()}});
+    var nx=$('#nx');if(nx)nx.onclick=function(){s.i++;s.a=null;draw()};
+  }
+  draw();
+}
+
+/* ===== Hesaplayıcı ===== */
+function pd(v){return new Date(v+'T00:00:00Z')}
+function fd(d){return d.toLocaleDateString('tr-TR',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric',weekday:'long'})}
+function am(d,n){var x=new Date(d.getTime());x.setUTCMonth(x.getUTCMonth()+n);return x}
+function hesap(){
+  var el=$('#at'),td=today();
+  el.innerHTML='<div class="card"><h3 style="font-size:18px">Asgari ihbar süresi (İş K. m.17)</h3><div class="form" style="margin-top:10px"><div class="g2"><label>İşe giriş tarihi<input id="h1" type="date"></label><label>Fesih bildirimi tarihi<input id="h2" type="date" value="'+td+'"></label></div><button class="btn g" id="hb">Hesapla</button></div><div id="ho"></div></div>'+
+  '<div class="card"><h3 style="font-size:18px">Dava açma süresi son günü (İYUK m.7)</h3><div class="form" style="margin-top:10px"><div class="g2"><label>Dava türü<select id="d1"><option value="60">İdari dava (60 gün)</option><option value="30">Vergi davası (30 gün)</option></select></label><label>Tebliğ tarihi<input id="d2" type="date" value="'+td+'"></label></div><button class="btn g" id="db">Hesapla</button></div><div id="do"></div></div>';
+  $('#hb').onclick=function(){
+    var v1=$('#h1').value,v2=$('#h2').value,o=$('#ho');
+    if(!v1||!v2){o.innerHTML='<div class="warn">⚠ İki tarihi de gir.</div>';return}
+    var a=pd(v1),b=pd(v2);
+    if(b<a){o.innerHTML='<div class="warn">⚠ Fesih tarihi işe girişten önce olamaz.</div>';return}
+    var w=b<am(a,6)?2:b<am(a,18)?4:b<=am(a,36)?6:8;
+    var mo=(b.getUTCFullYear()-a.getUTCFullYear())*12+b.getUTCMonth()-a.getUTCMonth()-(b.getUTCDate()<a.getUTCDate()?1:0);
+    var end=new Date(b.getTime()+w*7*864e5);
+    o.innerHTML='<div class="res-line">Kıdem: <b>'+Math.floor(mo/12)+' yıl '+(mo%12)+' ay</b></div><div class="res-line">Asgari ihbar süresi: <b>'+w+' hafta</b></div><div class="res-line">Bildirim karşı tarafa bugün ulaşırsa iş ilişkisi en erken <b>'+fd(end)+'</b> tarihinde sona erer.</div><div class="warn">İhbar süresi sözleşmeyle artırılabilir. Süreye uyulmazsa ihbar süresine ait ücret tutarında ihbar tazminatı doğar. Deneme süresi içindeki fesihte ihbar süresi aranmaz.</div>';
+  };
+  $('#db').onclick=function(){
+    var n=+$('#d1').value,v=$('#d2').value,o=$('#do');
+    if(!v){o.innerHTML='<div class="warn">⚠ Tebliğ tarihini gir.</div>';return}
+    var t=pd(v),last=new Date(t.getTime()+n*864e5),moved=false;
+    while(last.getUTCDay()===0||last.getUTCDay()===6){last=new Date(last.getTime()+864e5);moved=true}
+    o.innerHTML='<div class="res-line">Son gün: <b>'+fd(last)+'</b></div><div class="warn">Süre, tebliği izleyen günden işlemeye başlar. '+(moved?'Süre sonu hafta sonuna denk geldiği için ilk iş gününe uzatıldı. ':'')+'Resmî tatil, bayram ve adli tatil etkisini ayrıca kontrol edin; riskli durumlarda süreyi kısa tutup avukata danışın.</div>';
+  };
+}
+
+/* ===== Sözleşme Kurucu ===== */
+var KT={
+ hizmet:{ad:'Hizmet Sözleşmesi (işletmeler arası)',f:[['a','Hizmeti alan (unvan)','text','… A.Ş.'],['b','Hizmeti veren (unvan)','text','… Ltd. Şti.'],['konu','Hizmetin konusu','text','kurumsal yazılım bakım ve destek hizmeti'],['bedel','Aylık bedel (TL, KDV hariç)','number','25000'],['sure','Süre (ay)','number','12'],['vade','Ödeme vadesi (gün)','number','30'],['ceza','Günlük cezai şart (binde)','number','1'],['tavan','Cezai şart tavanı (bedelin %)','number','10'],['ihbar','Fesih ihbar süresi (gün)','number','30'],['sehir','Yetkili mahkeme şehri','text','İstanbul']]},
+ nda:{ad:'Gizlilik Sözleşmesi (NDA)',f:[['a','Bilgiyi açıklayan','text','… A.Ş.'],['b','Bilgiyi alan','text','… Ltd. Şti.'],['konu','Amaç','text','olası ortak proje değerlendirmesi'],['sure','Gizlilik süresi (yıl)','number','3'],['tutar','Cezai şart (sabit, TL)','number','100000'],['sehir','Yetkili mahkeme şehri','text','Ankara']]},
+ kira:{ad:'Konut Kira Sözleşmesi',f:[['a','Kiraya veren','text','… '],['b','Kiracı','text','… '],['adres','Kiralanan adres','text','… Mah. … Sok. No: …'],['bedel','Aylık kira (TL)','number','20000'],['sure','Süre (yıl)','number','1'],['dep','Depozito (kaç aylık kira)','number','2'],['gun','Ödeme günü (ayın)','number','5'],['sehir','Kiralananın bulunduğu il','text','Malatya']]}
+};
+KT.is={ad:'İş Sözleşmesi (belirsiz süreli)',f:[['a','İşveren (unvan)','text','… A.Ş.'],['b','İşçi (ad soyad)','text','…'],['gorev','Görev / unvan','text','muhasebe uzmanı'],['ucret','Aylık brüt ücret (TL)','number','50000'],['deneme','Deneme süresi (ay)','number','2'],['hafta','Haftalık çalışma (saat)','number','45'],['yer','İşyeri','text','… adresi']]};
+KT.satis={ad:'Taşınır Mal Satış Sözleşmesi',f:[['a','Satıcı','text','… A.Ş.'],['b','Alıcı','text','… Ltd. Şti.'],['mal','Satılan mal','text','bilgisayar ekipmanı'],['adet','Adet','number','10'],['bedel','Toplam bedel (TL, KDV hariç)','number','100000'],['teslim','Teslim tarihi','text','…/…/20…'],['yer','Teslim yeri','text','… adresi'],['vade','Ödeme vadesi (gün)','number','30'],['garanti','Garanti süresi (ay)','number','24'],['ayip','Ayıp bildirim süresi (gün)','number','8'],['sehir','Yetkili mahkeme şehri','text','İstanbul']]};
+KT.eser={ad:'Eser (İş Yapma) Sözleşmesi',f:[['a','İş sahibi','text','… A.Ş.'],['b','Yüklenici','text','… Ltd. Şti.'],['eser','Yapılacak eser / iş','text','kurumsal web sitesi geliştirme'],['bedel','Götürü bedel (TL, KDV hariç)','number','150000'],['sure','Teslim süresi (gün)','number','90'],['avans','Avans (bedelin %)','number','30'],['ceza','Günlük cezai şart (binde)','number','2'],['tavan','Cezai şart tavanı (bedelin %)','number','10'],['ayip','Muayene / ayıp bildirim (gün)','number','15'],['garanti','Garanti (ay)','number','12'],['sehir','Yetkili mahkeme şehri','text','Ankara']]};
+KT.borc={ad:'Borç (Ödünç) Sözleşmesi',f:[['a','Ödünç veren','text','…'],['b','Ödünç alan','text','…'],['tutar','Ödünç tutarı (TL)','number','100000'],['faiz','Yıllık faiz (%, faizsizse 0)','number','0'],['vade','Vade (ay)','number','12'],['taksit','Taksit sayısı (tek seferde ise 1)','number','1'],['sehir','Yetkili mahkeme şehri','text','Malatya']]};
+KT.isyeri={ad:'İşyeri Kira Sözleşmesi',f:[['a','Kiraya veren','text','…'],['b','Kiracı (unvan)','text','… Ltd. Şti.'],['adres','Kiralanan adres','text','… Cad. No: …'],['amac','Kullanım amacı','text','büro'],['bedel','Aylık kira (TL)','number','40000'],['sure','Süre (yıl)','number','3'],['dep','Depozito (kaç aylık kira)','number','2'],['gun','Ödeme günü (ayın)','number','5'],['sehir','Kiralananın bulunduğu il','text','Malatya']]};
+KT.danis={ad:'Danışmanlık (Vekâlet) Sözleşmesi',f:[['a','Müşteri','text','… A.Ş.'],['b','Danışman','text','… Danışmanlık Ltd. Şti.'],['konu','Danışmanlık konusu','text','mali ve idari süreç danışmanlığı'],['ucret','Aylık ücret (TL, KDV hariç)','number','30000'],['sure','Süre (ay)','number','12'],['ihbar','Fesih ihbar süresi (gün)','number','15'],['limit','Sorumluluk sınırı (aylık ücretin kaç katı)','number','12'],['sehir','Yetkili mahkeme şehri','text','İstanbul']]};
+KT.kefalet={ad:'Kefalet Sözleşmesi',f:[['a','Kefil (ad soyad)','text','…'],['b','Alacaklı','text','… Bankası A.Ş.'],['c','Asıl borçlu','text','…'],['borc','Güvence altına alınan borç','text','… tarihli kredi sözleşmesinden doğan borç'],['miktar','Azami kefalet miktarı (TL)','number','500000'],['tarih','Kefalet tarihi','date',''],['tur','Kefalet türü',['Müteselsil kefalet','Adi kefalet'],'Müteselsil kefalet'],['evli','Kefilin medeni durumu',['Evli','Bekâr / diğer'],'Evli'],['sehir','Yetkili mahkeme şehri','text','Malatya']]};
+KT.arac={ad:'Araç Satış Sözleşmesi',f:[['a','Satıcı (ad soyad)','text','…'],['b','Alıcı (ad soyad)','text','…'],['arac','Araç (marka, model, yıl)','text','… marka … model 2020'],['plaka','Plaka','text','34 ABC 123'],['km','Kilometre','number','85000'],['bedel','Satış bedeli (TL)','number','750000'],['odeme',' Ödeme şekli',['Peşin (banka havalesi)','Kısmen peşin, kalanı vadeli'],'Peşin (banka havalesi)'],['hasar','Hasar / boya kaydı',['Hasar kaydı yok','Hasar kaydı var (ekspertizde belirtilmiştir)'],'Hasar kaydı yok'],['sehir','Yetkili mahkeme şehri','text','Malatya']]};
+KT.bayilik={ad:'Bayilik / Distribütörlük Sözleşmesi',f:[['a','Tedarikçi (unvan)','text','… A.Ş.'],['b','Bayi (unvan)','text','… Ltd. Şti.'],['urun','Ürün grubu','text','ev tipi küçük aletler'],['bolge','Bölge','text','Malatya ili'],['sure','Süre (yıl)','number','3'],['hedef','Yıllık satış hedefi (TL)','number','5000000'],['rekyil','Rekabet yasağı süresi (yıl, yoksa 0)','number','0'],['munh','Bölge münhasırlığı',['Münhasır (tek bayi)','Münhasır değil'],'Münhasır değil'],['sehir','Yetkili mahkeme şehri','text','İstanbul']]};
+KT.ortak={ad:'Adi Ortaklık Sözleşmesi',f:[['a','1. ortak (ad soyad / unvan)','text','…'],['b','2. ortak (ad soyad / unvan)','text','…'],['konu','Ortaklığın amacı','text','birlikte kafe işletmek'],['sa','1. ortağın sermayesi (TL)','number','200000'],['sb','2. ortağın sermayesi (TL)','number','200000'],['pa','1. ortağın kâr payı (%)','number','50'],['pb','2. ortağın kâr payı (%)','number','50'],['sure','Süre (yıl)','number','5'],['sehir','Yetkili mahkeme şehri','text','Malatya']]};
+KT.ikale={ad:'İkale (Anlaşmalı Fesih) Sözleşmesi',f:[['a','İşveren (unvan)','text','… A.Ş.'],['b','İşçi (ad soyad)','text','…'],['son','İş ilişkisinin sona ereceği tarih','text','…/…/20…'],['tutar','İkale bedeli (TL, net)','number','0'],['kidem','Kıdem tazminatı ödenecek mi?',['Evet, ayrıca ödenecek','Hayır'],'Evet, ayrıca ödenecek'],['izin','Yıllık izin ücreti ödenecek mi?',['Evet','Hayır'],'Evet'],['sehir','Yetkili mahkeme şehri','text','İstanbul']]};
+KT.freelance={ad:'Serbest Çalışan (Freelance) Hizmet Sözleşmesi',f:[['a','Müşteri (unvan / ad soyad)','text','… A.Ş.'],['b','Serbest çalışan (ad soyad)','text','…'],['konu','İşin konusu','text','kurumsal tanıtım videosu tasarımı'],['bedel','Toplam bedel (TL)','number','60000'],['odeme','Ödeme planı',['Tesliminde','%50 peşin, %50 teslimde','Aylık'],'%50 peşin, %50 teslimde'],['gun','Teslim süresi (gün)','number','30'],['rev','Dâhil revizyon sayısı','number','2'],['fikri','Fikrî haklar',['Müşteriye devredilir','Çalışanda kalır, müşteriye kullanım lisansı verilir'],'Müşteriye devredilir'],['sehir','Yetkili mahkeme şehri','text','İstanbul']]};
+KT.ariyet={ad:'Kullanım Ödüncü (Ariyet) Sözleşmesi',f:[['a','Ödünç veren','text','…'],['b','Ödünç alan','text','…'],['esya','Ödünç verilen şey','text','… marka fotoğraf makinesi ve lens seti'],['deger','Tahmini değer (TL)','number','80000'],['sure','Süre (gün)','number','30'],['ucret','Karşılığında ücret var mı?',['Hayır (bedelsiz)','Evet'],'Hayır (bedelsiz)'],['sehir','Yetkili mahkeme şehri','text','Malatya']]};
+KT.taseron={ad:'Alt İşverenlik (Taşeron) Sözleşmesi',f:[['a','Asıl işveren (unvan)','text','… A.Ş.'],['b','Alt işveren (unvan)','text','… Hizmet Ltd. Şti.'],['is','Üstlenilen iş','text','işyeri temizlik ve yemekhane hizmeti'],['bedel','Aylık hizmet bedeli (TL, KDV hariç)','number','180000'],['kisi','Görevlendirilecek işçi sayısı','number','12'],['sure','Süre (ay)','number','12'],['asil','İş, asıl işin bir bölümü mü?',['Hayır, yardımcı iş','Evet, asıl işin bir bölümü'],'Hayır, yardımcı iş'],['sehir','Yetkili mahkeme şehri','text','Ankara']]};
+/* Kimlik / vergi no alanlarını her türün 1. ve 2. tarafı için ekle (örnek: 123456789) */
+Object.keys(KT).forEach(function(k){var f=KT[k].f;if(f.some(function(x){return x[0]==='ta'}))return;
+ f.splice(2,0,['ta',f[0][1].replace(/ \(.*\)/,'')+' – T.C. kimlik / vergi no','text','123456789'],['tb',f[1][1].replace(/ \(.*\)/,'')+' – T.C. kimlik / vergi no','text','123456789'])});
+var KS='hizmet';
+function kurucu(){
+  var d=KT[KS],el=$('#at');
+  el.innerHTML='<div class="card"><div class="lbl">Sözleşme türü</div><div class="sel" id="kt">'+Object.keys(KT).map(function(k){return'<button data-k="'+k+'" class="'+(k===KS?'on':'')+'">'+KT[k].ad.split(' (')[0]+'</button>'}).join('')+'</div><div class="form" id="kf">'+
+   d.f.map(fld).join('')+'</div><div class="row noprint"><button class="btn g" id="gen">Taslağı oluştur</button></div></div><div id="out"></div>';
+  $('#kt').onclick=function(e){var b=e.target.closest('button');if(b){KS=b.dataset.k;kurucu()}};
+  $('#gen').onclick=gen;
+}
+function gv(id){var e=$('#f_'+id);return e?e.value.trim():''}
+function tl(n){return (+n||0).toLocaleString('tr-TR')}
+function gen(){
+  var f={};KT[KS].f.forEach(function(x){f[x[0]]=gv(x[0])});
+  var W=[],P=[],t='';
+  var sehir=esc(f.sehir||'…');
+  if(KS==='hizmet'){
+    var ceza=+f.ceza||0,tav=+f.tavan||0,ih=+f.ihbar||0,vd=+f.vade||0;
+    if(!(+f.bedel>0))W.push('Bedel girilmemiş: bedel sözleşmenin asli unsurudur.');
+    if(ceza>10)W.push('Günlük cezai şart binde '+ceza+' (%'+ceza/10+'): aşırı bulunup hâkim tarafından indirilebilir (TBK m.182/3; tacirler için TTK m.22 ayrıca değerlendirilir).');
+    if(!tav)W.push('Cezai şart için tavan belirlenmemiş; tavan öngörmek uyuşmazlık riskini azaltır.');
+    if(ih&&ih<15)W.push('Fesih ihbar süresi çok kısa ('+ih+' gün); karşı tarafı hazırlıksız bırakabilir.');
+    if(vd>60)W.push('Ödeme vadesi '+vd+' gün: uzun vade alacaklı için finansman maliyetidir.');
+    P=['<p><b>1. Taraflar.</b> Hizmeti alan: '+esc(f.a)+' (“Müşteri”); hizmeti veren: '+esc(f.b)+' (“Hizmet Veren”).</p>',
+    '<p><b>2. Konu.</b> Hizmet Veren, Müşteri’ye '+esc(f.konu)+' sunacaktır. Hizmetin kapsamı ve nitelikleri Ek-1’de gösterilir.</p>',
+    '<p><b>3. Süre.</b> Sözleşme imza tarihinde başlar ve '+esc(f.sure)+' ay sürer. Süre sonunda yazılı uzatma yapılmadıkça sona erer.</p>',
+    '<p><b>4. Bedel ve ödeme.</b> Aylık bedel '+tl(f.bedel)+' TL + KDV’dir. Fatura tarihinden itibaren '+esc(f.vade)+' gün içinde ödenir. Gecikmede yasal temerrüt faizi işler.</p>',
+    '<p><b>5. Gecikme ve cezai şart.</b> Hizmet Veren’in süreli edimlerde gecikmesi hâlinde gecikilen her gün için aylık bedelin binde '+esc(f.ceza)+'’i cezai şart ödenir. Toplam cezai şart, ilgili dönem bedelinin %'+esc(f.tavan)+'’unu aşamaz. Cezai şart, ayrıca ispatlanacak zararın tazminini engellemez.</p>',
+    '<p><b>6. Gizlilik.</b> Taraflar, sözleşme dolayısıyla öğrendikleri ticari sırları ve kişisel verileri üçüncü kişilere açıklamaz; ilgili veri koruma mevzuatına uyar.</p>',
+    '<p><b>7. Fesih.</b> Her iki taraf, '+esc(f.ihbar)+' gün önceden yazılı bildirimle sözleşmeyi feshedebilir. Esaslı aykırılıkta diğer taraf, uygun bir süre vererek ihtar çekip aykırılık giderilmezse derhâl feshedebilir.</p>',
+    '<p><b>8. Uyuşmazlık.</b> Bu sözleşmeden doğan uyuşmazlıklarda '+sehir+' mahkemeleri ve icra daireleri yetkilidir.</p>',
+    '<p><b>9. Yürürlük.</b> Sözleşme iki nüsha olarak imzalanmıştır. Değişiklikler yazılı olarak yapılır.</p>'];
+  }else if(KS==='nda'){
+    var yr=+f.sure||0,tu=+f.tutar||0;
+    if(!yr)W.push('Gizlilik süresi belirtilmemiş; süresiz ve sınırsız yükümlülük aşırı yük sayılabilir.');
+    if(yr>10)W.push('Gizlilik süresi '+yr+' yıl: uzun süre orantılılık denetiminde sorun çıkarabilir.');
+    if(!tu)W.push('Sabit cezai şart yok; ihlalde zararı ispat yükü ihlali yaşayan tarafta kalır.');
+    P=['<p><b>1. Taraflar.</b> Bilgiyi açıklayan: '+esc(f.a)+'; bilgiyi alan: '+esc(f.b)+'.</p>',
+    '<p><b>2. Amaç.</b> Taraflar, '+esc(f.konu)+' amacıyla gizli bilgi paylaşabilir. Bilgi, yalnızca bu amaçla kullanılır.</p>',
+    '<p><b>3. Gizli bilgi.</b> Yazılı, sözlü veya elektronik ortamda paylaşılan ticari, mali, teknik ve müşteri bilgileri gizli bilgidir.</p>',
+    '<p><b>4. İstisnalar.</b> Kamuya açık olan, önceden bilinen, bağımsız geliştirilen veya yasal zorunlulukla açıklanan bilgiler gizli bilgi sayılmaz. Yasal açıklamada diğer taraf derhâl bilgilendirilir.</p>',
+    '<p><b>5. Yükümlülükler.</b> Bilgiyi alan, gizli bilgiyi korur, yalnızca bilmesi gereken çalışanlarla paylaşır, izinsiz kopyalamaz.</p>',
+    '<p><b>6. Süre.</b> Gizlilik yükümlülüğü sözleşmenin sona ermesinden sonra '+esc(f.sure)+' yıl devam eder.</p>',
+    '<p><b>7. Cezai şart.</b> İhlal hâlinde bilgiyi alan, ihlal başına '+tl(f.tutar)+' TL cezai şart öder. Bu, daha yüksek zararın tazminini engellemez.</p>',
+    '<p><b>8. Uyuşmazlık.</b> '+sehir+' mahkemeleri ve icra daireleri yetkilidir.</p>'];
+  }else if(KS==='satis'){
+    var ay=+f.ayip||0,gr=+f.garanti||0,vs=+f.vade||0;
+    if(!(+f.bedel>0))W.push('Bedel girilmemiş.');
+    if(ay>0&&ay<8)W.push('Ayıp bildirim süresi '+ay+' gün: kısa süre alıcıyı zor durumda bırakır; açık olmayan ayıplar ortaya çıktığında bildirilebilmelidir (TBK m.223).');
+    if(!gr)W.push('Garanti süresi yok; yasal ayıp sorumluluğu (TBK m.219) saklıdır, yine de açık bir garanti süresi yazmak yararlıdır.');
+    if(vs>90)W.push('Ödeme vadesi '+vs+' gün: uzun vade satıcı için finansman ve tahsilat riskidir.');
+    P=['<p><b>1. Taraflar.</b> Satıcı: '+esc(f.a)+'; alıcı: '+esc(f.b)+'.</p>',
+    '<p><b>2. Konu.</b> Satıcı, '+esc(f.adet)+' adet '+esc(f.mal)+' alıcıya satmayı, alıcı bedelini ödemeyi kabul eder. Malın nitelikleri Ek-1’de gösterilir.</p>',
+    '<p><b>3. Bedel ve ödeme.</b> Toplam bedel '+tl(f.bedel)+' TL + KDV’dir. Ödeme, fatura tarihinden itibaren '+esc(f.vade)+' gün içinde yapılır. Gecikmede yasal temerrüt faizi işler.</p>',
+    '<p><b>4. Teslim.</b> Mal '+esc(f.teslim)+' tarihinde '+esc(f.yer)+' adresinde teslim edilir. Mal üzerindeki yarar ve hasar teslimle alıcıya geçer.</p>',
+    '<p><b>5. Ayıp ve garanti.</b> Satıcı, malın ayıpsız olduğunu ve '+esc(f.garanti)+' ay garantili olduğunu taahhüt eder. Alıcı malı teslimde gözden geçirir, açık ayıpları '+esc(f.ayip)+' gün içinde yazılı bildirir; gizli ayıplar ortaya çıktığında gecikmeden bildirilir. Satıcının ağır kusuru hâlinde sorumsuzluk anlaşması geçerli değildir.</p>',
+    '<p><b>6. Fesih.</b> Taraflardan birinin esaslı aykırılığında diğer taraf uygun süre vererek yazılı ihtarda bulunur; süre sonunda aykırılık giderilmezse sözleşmeyi feshedebilir.</p>',
+    '<p><b>7. Uyuşmazlık.</b> '+sehir+' mahkemeleri ve icra daireleri yetkilidir.</p>'];
+  }else if(KS==='eser'){
+    var ce=+f.ceza||0,tv=+f.tavan||0,av=+f.avans||0;
+    if(!(+f.bedel>0))W.push('Bedel girilmemiş.');
+    if(!(+f.sure>0))W.push('Teslim süresi yok; gecikme ve cezai şart hesaplanamaz.');
+    if(ce>10)W.push('Günlük cezai şart binde '+ce+': aşırı bulunabilir ve hâkim tarafından indirilebilir (TBK m.182/3).');
+    if(!tv)W.push('Cezai şart için tavan belirlenmemiş.');
+    if(av>50)W.push('Avans %'+av+': yüksek avans iş sahibi için risk doğurur; ilerlemeye veya teminat mektubuna bağlamayı düşünün.');
+    P=['<p><b>1. Taraflar.</b> İş sahibi: '+esc(f.a)+'; yüklenici: '+esc(f.b)+'.</p>',
+    '<p><b>2. Eser ve kapsam.</b> Yüklenici, '+esc(f.eser)+' işini kendi hesabına ve sorumluluğunda yapmayı üstlenir. Teknik kapsam Ek-1’de gösterilir.</p>',
+    '<p><b>3. Süre.</b> İş, sözleşme tarihinden itibaren '+esc(f.sure)+' gün içinde teslim edilir. İş sahibinin bilgi, belge veya malzeme verme gecikmesi süreyi aynı oranda uzatır.</p>',
+    '<p><b>4. Bedel.</b> Götürü bedel '+tl(f.bedel)+' TL + KDV’dir. Bedelin %'+esc(f.avans)+'’i avans olarak sözleşme imzasında, kalanı teslim ve kabulde ödenir. Kapsam dışı değişiklikler yazılı ve ek bedelle yapılır.</p>',
+    '<p><b>5. Teslim ve kabul.</b> İş sahibi, eseri teslimde gözden geçirir; ayıpları '+esc(f.ayip)+' gün içinde yazılı bildirir. Bildirilmeyen açık ayıplar kabul edilmiş sayılır.</p>',
+    '<p><b>6. Gecikme ve cezai şart.</b> Gecikilen her gün için bedelin binde '+esc(f.ceza)+'’si cezai şart ödenir; toplam cezai şart bedelin %'+esc(f.tavan)+'’sini aşamaz.</p>',
+    '<p><b>7. Garanti.</b> Yüklenici, eserin sözleşmeye uygun olduğunu '+esc(f.garanti)+' ay boyunca garanti eder ve bu sürede ortaya çıkan ayıpları ücretsiz giderir.</p>',
+    '<p><b>8. Fesih.</b> İş sahibi, yapılmış işin bedelini ödemek ve yüklenicinin zararını gidermek koşuluyla eser teslim edilmeden önce sözleşmeden dönebilir. Esaslı aykırılıkta tarafların süre verip ihtar çekme hakkı saklıdır.</p>',
+    '<p><b>9. Uyuşmazlık.</b> '+sehir+' mahkemeleri ve icra daireleri yetkilidir.</p>'];
+  }else if(KS==='borc'){
+    var tu2=+f.tutar||0,fz=+f.faiz||0,tk=+f.taksit||1;
+    if(!(tu2>0))W.push('Tutar girilmemiş.');
+    if(fz>0)W.push('Faiz belirlendi: akdi faiz için yasal azami sınırlara uyumu kontrol edin (TBK m.88).');
+    if(tk>1)W.push('Taksitli ödemede, bir taksitin ödenmemesi hâlinde kalan borcun muaccel olacağı maddesi eklendi.');
+    P=['<p><b>1. Taraflar.</b> Ödünç veren: '+esc(f.a)+'; ödünç alan: '+esc(f.b)+'.</p>',
+    '<p><b>2. Ödünç.</b> Ödünç veren, '+tl(f.tutar)+' TL’yi sözleşme tarihinde ödünç alana teslim etmiştir; ödünç alan tutarı aldığını kabul eder. İmza, makbuz yerine geçer.</p>',
+    '<p><b>3. Faiz.</b> '+(fz>0?'Borca yıllık %'+esc(f.faiz)+' oranında faiz işletilir.':'Borç faizsizdir.')+'</p>',
+    '<p><b>4. Geri ödeme.</b> Borç '+esc(f.vade)+' ay içinde, '+(tk>1?esc(f.taksit)+' eşit taksitle':'tek seferde')+' ödenir.</p>',
+    '<p><b>5. Temerrüt.</b> Ödemede gecikme hâlinde yasal temerrüt faizi işler.'+(tk>1?' Bir taksitin zamanında ödenmemesi hâlinde borcun tamamı muaccel olur.':'')+'</p>',
+    '<p><b>6. Uyuşmazlık.</b> '+sehir+' mahkemeleri ve icra daireleri yetkilidir.</p>'];
+  }else if(KS==='isyeri'){
+    var dp2=+f.dep||0,gn2=+f.gun||0;
+    if(!(+f.bedel>0))W.push('Kira bedeli girilmemiş.');
+    if(dp2>3)W.push('Depozito '+dp2+' aylık kira: üç aylık kira bedelini aşamaz (TBK m.342).');
+    if(gn2<1||gn2>28)W.push('Ödeme günü 1–28 aralığında olmalı.');
+    P=['<p><b>1. Taraflar.</b> Kiraya veren: '+esc(f.a)+'; kiracı: '+esc(f.b)+'.</p>',
+    '<p><b>2. Kiralanan ve amaç.</b> '+esc(f.adres)+' adresindeki çatılı işyeri, '+esc(f.amac)+' amacıyla kiralanmıştır. Kiracı, kullanım amacını yazılı izin olmadan değiştiremez; kiralananı üçüncü kişiye devredemez.</p>',
+    '<p><b>3. Süre.</b> Kira süresi '+esc(f.sure)+' yıldır. Süre sonunda taraflarca bildirim yapılmazsa sözleşme aynı koşullarla birer yıl uzar.</p>',
+    '<p><b>4. Kira bedeli ve artış.</b> Aylık kira '+tl(f.bedel)+' TL’dir ve her ayın '+esc(f.gun)+'. gününe kadar ödenir. Yeni kira dönemlerinde artış, bir önceki 12 aylık TÜFE ortalama değişim oranını aşamaz (TBK m.344).</p>',
+    '<p><b>5. Depozito.</b> Kiracı, '+esc(f.dep)+' aylık kira tutarında ('+tl((+f.dep||0)*(+f.bedel||0))+' TL) depozito verir; depozito sözleşme sonunda iade edilir (TBK m.342).</p>',
+    '<p><b>6. Giderler.</b> Elektrik, su, aidat ve işletme giderleri kiracıya, esaslı onarım ve vergiler kiraya verene aittir.</p>',
+    '<p><b>7. Teslim.</b> Kiracı, sözleşme sonunda kiralananı olağan kullanım aşınması dışında teslim aldığı durumda iade eder.</p>',
+    '<p><b>8. Uyuşmazlık.</b> Kiralananın bulunduğu '+sehir+' sulh hukuk mahkemeleri ve icra daireleri yetkilidir.</p>'];
+  }else if(KS==='danis'){
+    var ih2=+f.ihbar||0,lm=+f.limit||0;
+    if(!(+f.ucret>0))W.push('Ücret girilmemiş.');
+    if(ih2&&ih2<7)W.push('İhbar süresi '+ih2+' gün: çok kısa; vekâlet sözleşmesi her zaman feshedilebilir ama elverişsiz zamanda fesih tazminata yol açar (TBK m.512).');
+    if(lm)W.push('Sorumluluk sınırı yalnızca hafif kusurda işler; ağır kusur ve kasıt sınırın dışındadır (TBK m.115).');
+    P=['<p><b>1. Taraflar.</b> Müşteri: '+esc(f.a)+'; danışman: '+esc(f.b)+'.</p>',
+    '<p><b>2. Konu.</b> Danışman, müşteriye '+esc(f.konu)+' hizmeti verecektir. Hizmet kapsamı Ek-1’de gösterilir.</p>',
+    '<p><b>3. Ücret ve masraflar.</b> Aylık ücret '+tl(f.ucret)+' TL + KDV’dir. Önceden onaylanan ve belgelenen masraflar ayrıca ödenir.</p>',
+    '<p><b>4. Süre.</b> Sözleşme '+esc(f.sure)+' ay sürer; yazılı anlaşmayla uzatılabilir.</p>',
+    '<p><b>5. Özen ve sadakat.</b> Danışman, işi özenle ve müşterinin menfaatlerini gözeterek yürütür; müşteri gerekli bilgi ve belgeleri zamanında verir.</p>',
+    '<p><b>6. Gizlilik.</b> Taraflar, işin yürütülmesinde öğrendikleri gizli bilgileri korur.</p>',
+    '<p><b>7. Sorumluluk sınırı.</b> '+(lm?'Danışmanın hafif kusurdan doğan sorumluluğu, aylık ücretin '+esc(f.limit)+' katı ile sınırlıdır. Ağır kusur ve kasıt bu sınırın dışındadır.':'Danışman, kusuru oranında sorumludur.')+'</p>',
+    '<p><b>8. Fesih.</b> Taraflar sözleşmeyi her zaman feshedebilir; fesih '+esc(f.ihbar)+' gün önceden yazılı bildirilir. Elverişsiz zamanda yapılan fesih, karşı tarafın zararının tazminini gerektirebilir.</p>',
+    '<p><b>9. Uyuşmazlık.</b> '+sehir+' mahkemeleri ve icra daireleri yetkilidir.</p>'];
+  }else if(KS==='kefalet'){
+    var mk=+f.miktar||0,mt=f.tur==='Müteselsil kefalet';
+    if(!(mk>0))W.push('Azami miktar yazılmamış: kefalet sözleşmesi azami miktar olmadan geçerli olmaz (TBK m.583).');
+    if(!f.tarih)W.push('Kefalet tarihi seçilmemiş: tarih, geçerlilik için sözleşmede ve kefilin el yazısında yer almalıdır (TBK m.583).');
+    if(f.evli==='Evli')W.push('Kefil evli: eşin kefalet sözleşmesinden önce veya sözleşme sırasında verdiği yazılı rıza gerekir; rıza yoksa kefalet geçersizdir (TBK m.584).');
+    if(mt)W.push('Müteselsil kefalette alacaklı kefili doğrudan takip edebilir; sonuçları kefile açıkça anlatılmalıdır.');
+    P=['<p><b>1. Taraflar.</b> Kefil: '+esc(f.a)+'; alacaklı: '+esc(f.b)+'; asıl borçlu: '+esc(f.c)+'.</p>',
+    '<p><b>2. Güvence altına alınan borç.</b> '+esc(f.borc)+'.</p>',
+    '<p><b>3. Kefalet.</b> Kefil, asıl borçlunun yukarıdaki borcu için en çok '+tl(f.miktar)+' TL ile sınırlı olmak üzere '+(mt?'müteselsil kefil':'adi kefil')+' olduğunu kabul eder. Kefalet tarihi: '+dstr(f.tarih)+'.</p>',
+    '<p><b>4. Şekil.</b> Kefil, azami miktarı ve kefalet tarihini'+(mt?' ve müteselsil kefil olduğunu belirten ibareyi':'')+' kendi el yazısıyla yazar (TBK m.583).</p>',
+    '<p><b>5. Eş rızası.</b> '+(f.evli==='Evli'?'Kefil evlidir; eşinin yazılı rızası sözleşmeye eklenmiştir (TBK m.584).':'Kefil, medeni durumunun eş rızası gerektirmediğini beyan eder.')+'</p>',
+    '<p><b>6. Kapsam.</b> Kefilin sorumluluğu, azami miktar ile sınırlıdır; asıl alacağı, faizi ve takip giderlerini bu sınır içinde kapsar.</p>',
+    '<p><b>7. Uyuşmazlık.</b> '+sehir+' mahkemeleri ve icra daireleri yetkilidir.</p>'];
+  }else if(KS==='is'){
+    var dn=+f.deneme||0,hf=+f.hafta||0;
+    if(!(+f.ucret>0))W.push('Ücret girilmemiş: ücret iş sözleşmesinin temel unsurudur.');
+    if(dn>4)W.push('Deneme süresi '+dn+' ay: en çok 2 ay, toplu iş sözleşmesiyle 4 ay olabilir (İş K. m.15).');
+    else if(dn>2)W.push('Deneme süresi '+dn+' ay: 2 ayı aşması ancak toplu iş sözleşmesiyle mümkündür (İş K. m.15).');
+    if(hf>45)W.push('Haftalık çalışma '+hf+' saat: genel sınır 45 saattir; aşan kısım fazla çalışmadır (İş K. m.63, m.41).');
+    P=['<p><b>1. Taraflar.</b> İşveren: '+esc(f.a)+'; işçi: '+esc(f.b)+'.</p>',
+    '<p><b>2. Görev ve işyeri.</b> İşçi, '+esc(f.gorev)+' olarak '+esc(f.yer)+' işyerinde çalışacaktır. İşveren, işin gereği ve işçinin niteliklerine uygun biçimde görev tanımında yönetim hakkını kullanır.</p>',
+    '<p><b>3. Süre.</b> Sözleşme belirsiz süreli olup işe başlama tarihi …/…/20…’dir.</p>',
+    '<p><b>4. Deneme süresi.</b> Deneme süresi '+esc(f.deneme)+' aydır. Bu süre içinde taraflar bildirim süresi vermeden ve tazminatsız sözleşmeyi feshedebilir.</p>',
+    '<p><b>5. Ücret.</b> Aylık brüt ücret '+tl(f.ucret)+' TL’dir ve ayda bir, banka hesabına ödenir. Yasal kesintiler işveren tarafından yapılır.</p>',
+    '<p><b>6. Çalışma süresi.</b> Haftalık çalışma süresi '+esc(f.hafta)+' saattir. Fazla çalışma işçinin onayıyla yapılır ve normal saat ücretinin %50 fazlasıyla ödenir.</p>',
+    '<p><b>7. Yıllık izin.</b> İşçi, yasal ücretli yıllık izin hakkına sahiptir; bu haktan vazgeçilemez.</p>',
+    '<p><b>8. Fesih.</b> Taraflar, yasal ihbar sürelerine uyarak sözleşmeyi feshedebilir. Haklı nedenle fesih hâlleri İş Kanunu’nun ilgili hükümlerine tabidir.</p>',
+    '<p><b>9. Gizlilik.</b> İşçi, işi dolayısıyla öğrendiği ticari sırları ve kişisel verileri korur.</p>',
+    '<p><b>10. Uyuşmazlık.</b> Bu sözleşmeden doğan uyuşmazlıklarda iş mahkemeleri görevlidir.</p>'];
+  }else if(KS==='kira'){
+    var dp=+f.dep||0,sr=+f.sure||0,gn=+f.gun||0;
+    if(dp>3)W.push('Depozito '+dp+' aylık kira: konut kirasında depozito üç aylık kira bedelini aşamaz (TBK m.342).');
+    if(!(+f.bedel>0))W.push('Kira bedeli girilmemiş.');
+    if(gn<1||gn>28)W.push('Ödeme günü 1–28 aralığında olmalı; ay sonu günleri sorun çıkarabilir.');
+    if(sr&&sr<1)W.push('Süre bir yıldan kısa belirlenirse konut kiralarında belirsiz süreli sayılma riski doğar (TBK m.327).');
+    P=['<p><b>1. Taraflar.</b> Kiraya veren: '+esc(f.a)+'; kiracı: '+esc(f.b)+'.</p>',
+    '<p><b>2. Kiralanan.</b> '+esc(f.adres)+' adresindeki konut, mesken olarak kullanılmak üzere kiralanmıştır.</p>',
+    '<p><b>3. Süre.</b> Kira süresi '+esc(f.sure)+' yıldır. Süre sonunda taraflarca bildirim yapılmazsa sözleşme aynı koşullarla birer yıl uzar.</p>',
+    '<p><b>4. Kira bedeli ve artış.</b> Aylık kira '+tl(f.bedel)+' TL’dir ve her ayın '+esc(f.gun)+'. gününe kadar ödenir. Yeni kira dönemlerinde artış, bir önceki 12 aylık TÜFE ortalama değişim oranını aşamaz (TBK m.344).</p>',
+    '<p><b>5. Depozito.</b> Kiracı, '+esc(f.dep)+' aylık kira tutarında ('+tl((+f.dep||0)*(+f.bedel||0))+' TL) depozito verir; depozito vadeli hesapta tutulur ve sözleşme sonunda iade edilir (TBK m.342).</p>',
+    '<p><b>6. Kullanım.</b> Kiracı, konutu özenle kullanır; üçüncü kişiye devretmez veya kiraya vermez. Olağan kullanım giderleri kiracıya, esaslı onarımlar kiraya verene aittir.</p>',
+    '<p><b>7. Tahliye.</b> Tahliye hâlleri TBK’nın kira hükümlerine tabidir. Kiracı, tahliyede konutu teslim tutanağıyla iade eder.</p>',
+    '<p><b>8. Uyuşmazlık.</b> Kiralananın bulunduğu '+sehir+' sulh hukuk mahkemeleri ve icra daireleri yetkilidir.</p>'];
+  }else if(KS==='arac'){
+    var avb=+f.bedel||0;
+    W.push('Araç satışı noterde yapılmalıdır (Noterlik K. m.60); bu taslak noter işleminin hazırlığıdır, tek başına devir sağlamaz.');
+    if(!(avb>0))W.push('Satış bedeli girilmemiş.');
+    if(f.hasar!=='Hasar kaydı yok')W.push('Hasar kaydı var: ekspertiz raporunu sözleşmeye ek yapın; bildirilmeyen hasar ayıp ve hile iddiasına yol açar.');
+    if(!f.plaka)W.push('Plaka yazılmamış.');
+    W.push('Bedeli banka havalesiyle ödemek ve açıklamaya plaka yazmak ispat ve vergi açısından güvenlidir.');
+    P=['<p><b>1. Taraflar.</b> Satıcı: '+esc(f.a)+'; alıcı: '+esc(f.b)+'.</p>',
+    '<p><b>2. Konu.</b> Satıcı, '+esc(f.plaka)+' plakalı '+esc(f.arac)+' aracı ('+tl(f.km)+' km) alıcıya satmayı; alıcı satın almayı kabul eder.</p>',
+    '<p><b>3. Bedel.</b> Satış bedeli '+tl(f.bedel)+' TL’dir. Ödeme: '+esc(f.odeme)+'. Bedelin ödenmesiyle satıcı, araç üzerindeki her türlü hakkını alıcıya devreder.</p>',
+    '<p><b>4. Araç durumu.</b> '+esc(f.hasar)+'. Alıcı, aracı görmüş ve incelemiş; satıcı bilinen ayıpları bildirmiştir. Gizli ayıplar bakımından TBK’nın ayıp hükümleri saklıdır.</p>',
+    '<p><b>5. Borçlar.</b> Devir tarihine kadar doğmuş trafik cezası, vergi ve sigorta borçları satıcıya; sonrası alıcıya aittir.</p>',
+    '<p><b>6. Teslim ve devir.</b> Araç, noterde yapılacak satış işlemiyle aynı gün teslim edilir; yarar ve hasar bu tarihte alıcıya geçer.</p>',
+    '<p><b>7. Uyuşmazlık.</b> '+sehir+' mahkemeleri ve icra daireleri yetkilidir.</p>'];
+  }else if(KS==='bayilik'){
+    var ry=+f.rekyil||0,hd=+f.hedef||0;
+    if(ry>5)W.push('Rekabet yasağı '+ry+' yıl: 5 yılı aşan süreler dikey anlaşmalarda Rekabet Hukuku bakımından sorun çıkarabilir.');
+    if(f.munh==='Münhasır (tek bayi)')W.push('Münhasırlık verildi: tedarikçi aynı bölgede başka bayi atayamaz; karşılığında satış hedefini ve asgari alımı bağlayıcı yazın.');
+    if(!(hd>0))W.push('Satış hedefi yok: bayinin performansı ölçülemez, fesih gerekçesi belirsizleşir.');
+    W.push('Bayilik sözleşmeleri sona erince bayi “goodwill / denkleştirme” talep edebilir; tazminat ve stok iadesini sözleşmede açıkça düzenleyin.');
+    P=['<p><b>1. Taraflar.</b> Tedarikçi: '+esc(f.a)+'; bayi: '+esc(f.b)+'.</p>',
+    '<p><b>2. Konu.</b> Tedarikçi, '+esc(f.urun)+' ürünlerinin '+esc(f.bolge)+' içinde satışı için bayiyi yetkilendirir. '+(f.munh==='Münhasır (tek bayi)'?'Yetki münhasırdır.':'Yetki münhasır değildir.')+'</p>',
+    '<p><b>3. Süre.</b> Sözleşme '+esc(f.sure)+' yıl sürer; yazılı uzatma yapılmadıkça sona erer.</p>',
+    '<p><b>4. Satış hedefi.</b> Bayi, yıllık '+tl(f.hedef)+' TL satış hedefini gerçekleştirmeyi taahhüt eder. Hedefin gerçekleşmemesi, uyarıya rağmen sürmesi hâlinde fesih sebebidir.</p>',
+    '<p><b>5. Fiyat ve ödeme.</b> Bayi alış fiyatları tedarikçinin güncel liste fiyatıdır; satış fiyatını bayi serbestçe belirler. Ödeme vadesi faturada yazılıdır.</p>',
+    '<p><b>6. Marka ve itibar.</b> Bayi markayı yalnızca sözleşme kapsamında kullanır; sona erince kullanımı bırakır.</p>',
+    '<p><b>7. Rekabet yasağı.</b> '+(ry>0?'Bayi, sözleşme süresince ve sona ermesinden sonra '+ry+' yıl boyunca aynı bölgede rakip ürünleri satmaz.':'Taraflar arasında rekabet yasağı kararlaştırılmamıştır.')+'</p>',
+    '<p><b>8. Fesih ve tasfiye.</b> Esaslı aykırılıkta yazılı ihtar ve süre verilir; süre sonunda giderilmezse fesih yapılır. Stok ve satılmayan ürünlerin geri alımı ayrıca düzenlenir.</p>',
+    '<p><b>9. Uyuşmazlık.</b> '+sehir+' mahkemeleri ve icra daireleri yetkilidir.</p>'];
+  }else if(KS==='ortak'){
+    var sA=+f.sa||0,sB=+f.sb||0,pA=+f.pa||0,pB=+f.pb||0;
+    if(pA+pB!==100)W.push('Kâr payları toplamı %'+(pA+pB)+': %100 olmalı; aksi hâlde pay oranları uyuşmazlık çıkarır.');
+    if(sA+sB>0&&Math.abs(sA/(sA+sB)*100-pA)>15)W.push('Sermaye oranı ile kâr payı oranı arasında belirgin fark var; farkın gerekçesini (emek, bilgi, know-how) yazmak iyi olur.');
+    W.push('Adi ortaklığın tüzel kişiliği yoktur; ortaklık borçlarından ortaklar kişisel olarak sorumlu olabilir (TBK m.620 vd.). Büyüyen işlerde şirket kurulumu düşünülmelidir.');
+    if(!(+f.sure>0))W.push('Süre yazılmamış; ortaklık belirsiz sürelidir, her ortak fesih bildirebilir.');
+    P=['<p><b>1. Taraflar.</b> Ortaklar: '+esc(f.a)+' ve '+esc(f.b)+'.</p>',
+    '<p><b>2. Amaç.</b> Ortaklar, '+esc(f.konu)+' amacıyla adi ortaklık kurmuştur (TBK m.620).</p>',
+    '<p><b>3. Sermaye.</b> '+esc(f.a)+' '+tl(sA)+' TL, '+esc(f.b)+' '+tl(sB)+' TL sermaye koyar; sermaye taahhüdünün ifa şekli ve tarihi ek protokolde yazılır.</p>',
+    '<p><b>4. Kâr ve zarar.</b> Kâr ve zarar, %'+pA+' / %'+pB+' oranında paylaşılır.</p>',
+    '<p><b>5. Yönetim.</b> Olağan işler ortaklarca birlikte yönetilir; belirli bir tutarı aşan harcamalar yazılı onay gerektirir.</p>',
+    '<p><b>6. Süre ve ayrılma.</b> Ortaklık '+esc(f.sure)+' yıl sürer. Ortaklardan biri haklı sebeple her zaman ortaklıktan ayrılabilir; çıkış hâlinde hesap kesilir.</p>',
+    '<p><b>7. Uyuşmazlık.</b> '+sehir+' mahkemeleri ve icra daireleri yetkilidir.</p>'];
+  }else if(KS==='ikale'){
+    var tk=+f.tutar||0;
+    W.push('İkale, işçi için kıdem tazminatı ve işe iade haklarını kaybettirebilir; işçinin serbest iradesiyle ve karşılığında makul bir menfaat sağlanarak yapılmalıdır.');
+    if(f.kidem==='Hayır')W.push('Kıdem tazminatı ödenmiyor: Yargıtay uygulamasında ikalenin geçerliliği tartışmalıdır; işçi aleyhine görünen yapılar iptal edilebilir.');
+    if(!(tk>0))W.push('İkale bedeli yok: karşılıksız ikale işçiyi zor durumda bırakır ve geçersizlik iddiasına açıktır.');
+    W.push('İşsizlik ödeneği bakımından ikale, kendi isteğiyle ayrılma gibi değerlendirilebilir; işçi bunu İŞKUR’dan önceden sormalıdır (4447 s. K.).');
+    W.push('Baskı, aldatma veya zorlama ile imzalatılan ikale iptal edilebilir (TBK m.30–36); bu yüzden düşünme süresi tanımak iyi uygulamadır.');
+    P=['<p><b>1. Taraflar.</b> İşveren: '+esc(f.a)+'; işçi: '+esc(f.b)+'.</p>',
+    '<p><b>2. Konu.</b> Taraflar, aralarındaki iş sözleşmesini '+esc(f.son)+' tarihinde karşılıklı anlaşarak sona erdirmektedir.</p>',
+    '<p><b>3. Ödemeler.</b> İşveren, işçiye net '+tl(f.tutar)+' TL ikale bedeli öder. '+(f.kidem==='Hayır'?'Kıdem tazminatı bu bedele dâhildir.':'Kıdem tazminatı ayrıca ödenir.')+' Yıllık izin ücreti '+(f.izin==='Evet'?'ayrıca ödenir.':'ödenmeyecektir.')+'</p>',
+    '<p><b>4. Serbest irade.</b> İşçi, sözleşmeyi baskı altında olmadan, okuyup anlayarak imzaladığını beyan eder.</p>',
+    '<p><b>5. İbra.</b> İşçi, ödemelerin banka yoluyla yapılması ve hesabına geçmesiyle işverenin bu sözleşmede yazılı yükümlülüklerinden ibra etmiş sayılır.</p>',
+    '<p><b>6. Uyuşmazlık.</b> '+sehir+' iş mahkemeleri görevlidir.</p>'];
+  }else if(KS==='freelance'){
+    var fb=+f.bedel||0,rv=+f.rev||0;
+    if(!(fb>0))W.push('Bedel girilmemiş.');
+    if(f.fikri==='Müşteriye devredilir')W.push('Mali hakların devri yazılı olmalı ve devredilen hakların türü, kapsamı belirtilmelidir (FSEK m.52); manevi haklar devredilemez (m.16).');
+    if(rv<1)W.push('Revizyon sayısı yazılmamış: sınırsız revizyon, serbest çalışanın en büyük gizli maliyetidir.');
+    if(f.odeme==='Tesliminde')W.push('Ödeme yalnızca teslimde: serbest çalışan için tahsilat riski yüksek; kısmî peşin istemek riski dengeler.');
+    W.push('Çalışan düzenli saatlerde ve talimatla çalışıyorsa ilişki “gizli iş sözleşmesi” sayılabilir; bağımsızlık unsurlarını (kendi araçları, kendi zamanı) koruyun.');
+    P=['<p><b>1. Taraflar.</b> Müşteri: '+esc(f.a)+'; serbest çalışan: '+esc(f.b)+'.</p>',
+    '<p><b>2. Konu.</b> Serbest çalışan, '+esc(f.konu)+' işini bağımsız olarak üstlenir. Müşteri, ayrıntıları ve içerikleri zamanında iletir.</p>',
+    '<p><b>3. Bedel.</b> Toplam bedel '+tl(f.bedel)+' TL’dir. Ödeme: '+esc(f.odeme)+'. Gerekli vergi belgesi (serbest meslek makbuzu / fatura) düzenlenir.</p>',
+    '<p><b>4. Süre.</b> İş, '+esc(f.gun)+' gün içinde teslim edilir; müşteri kaynaklı gecikme süreyi aynı oranda uzatır.</p>',
+    '<p><b>5. Revizyon.</b> Bedele '+rv+' revizyon dâhildir; fazlası ayrıca ücretlendirilir.</p>',
+    '<p><b>6. Fikrî haklar.</b> '+(f.fikri==='Müşteriye devredilir'?'Bedelin tamamı ödendiğinde eser üzerindeki mali haklar müşteriye devredilir.':'Mali haklar serbest çalışanda kalır; müşteriye işin amacı ile sınırlı kullanım lisansı verilir.')+'</p>',
+    '<p><b>7. Gizlilik.</b> Taraflar, işle ilgili öğrendikleri ticari bilgileri üçüncü kişilere açıklamaz.</p>',
+    '<p><b>8. Fesih.</b> Taraflar yazılı bildirimle sözleşmeyi feshedebilir; fesih hâlinde o ana kadar yapılan işin bedeli ödenir.</p>',
+    '<p><b>9. Uyuşmazlık.</b> '+sehir+' mahkemeleri ve icra daireleri yetkilidir.</p>'];
+  }else if(KS==='ariyet'){
+    if(f.ucret==='Evet')W.push('Karşılığında ücret alınıyorsa sözleşme ariyet değil kira sözleşmesi sayılır (TBK m.299 ve m.379).');
+    if(!(+f.sure>0))W.push('Süre yazılmamış: ödünç veren kullanım amacı ve süreye göre iade isteyebilir (TBK m.386).');
+    if((+f.deger||0)>50000)W.push('Şeyin değeri yüksek: teslim tutanağı, fotoğraf ve gerekirse sigorta ile kayıt altına alın.');
+    W.push('Ödünç alan, ödünç alınan şeyi özenle kullanmak ve zararından sorumlu olmak zorundadır; olağan kullanımın yol açtığı aşınma sorumluluk doğurmaz.');
+    P=['<p><b>1. Taraflar.</b> Ödünç veren: '+esc(f.a)+'; ödünç alan: '+esc(f.b)+'.</p>',
+    '<p><b>2. Konu.</b> Ödünç veren, '+esc(f.esya)+' şeyini '+tl(f.deger)+' TL tahmini değerle, '+esc(f.sure)+' gün süreyle ücretsiz kullanım için ödünç alana teslim eder (TBK m.379).</p>',
+    '<p><b>3. Kullanım.</b> Ödünç alan şeyi yalnızca sözleşme amacıyla kullanır, üçüncü kişiye devretmez ve özenle korur.</p>',
+    '<p><b>4. Zarar.</b> Şeyin kayıp veya hasarından, ödünç alanın kusuru bulunuyorsa ödünç alan sorumludur.</p>',
+    '<p><b>5. İade.</b> Süre sonunda şey, teslimde bulunduğu hâlde iade edilir; teslim ve iade tutanakla yapılır.</p>',
+    '<p><b>6. Uyuşmazlık.</b> '+sehir+' mahkemeleri yetkilidir.</p>'];
+  }else if(KS==='taseron'){
+    W.push('Asıl işin bir bölümü ancak işletmenin ve işin gereği ile teknolojik nedenlerle uzmanlık gerektiren işlerde alt işverene verilebilir (İş K. m.2/6–7); aksi hâlde muvazaa ve asıl işveren işçisi sayılma riski doğar.');
+    if(f.asil==='Evet, asıl işin bir bölümü')W.push('Asıl işin bir bölümü verilmiş: işçiler işin başından itibaren asıl işverenin işçisi sayılabilir.');
+    W.push('Asıl işveren, alt işverenin işçilere karşı yükümlülüklerinden onunla birlikte müteselsilen sorumludur; ödeme ve SGK primi denetim hakkını sözleşmeye yazın.');
+    if(!(+f.bedel>0))W.push('Hizmet bedeli yok.');
+    P=['<p><b>1. Taraflar.</b> Asıl işveren: '+esc(f.a)+'; alt işveren: '+esc(f.b)+'.</p>',
+    '<p><b>2. Konu.</b> Alt işveren, '+esc(f.is)+' işini kendi işçileriyle ve kendi yönetimi altında yürütür; bu iş için '+esc(f.kisi)+' işçi görevlendirir.</p>',
+    '<p><b>3. Süre.</b> Sözleşme '+esc(f.sure)+' ay sürer.</p>',
+    '<p><b>4. Bedel.</b> Aylık hizmet bedeli '+tl(f.bedel)+' TL + KDV’dir. Ödeme, alt işverenin önceki aya ait işçi ücretlerini ve SGK primlerini belgelemesi şartına bağlıdır.</p>',
+    '<p><b>5. İşçi hakları.</b> Alt işveren, işçilerin ücret, SGK primi, izin ve iş sağlığı güvenliği yükümlülüklerini yerine getirir; asıl işveren bunları denetleyebilir.</p>',
+    '<p><b>6. Sorumluluk.</b> Alt işveren, işçilerin açacağı davalarda asıl işverene rücu edilebilecek tutarları karşılar.</p>',
+    '<p><b>7. Fesih.</b> İşçi ücretlerinin ödenmemesi veya prim borcu, asıl işveren için haklı fesih sebebidir.</p>',
+    '<p><b>8. Uyuşmazlık.</b> '+sehir+' mahkemeleri ve icra daireleri yetkilidir.</p>'];
+  }
+  if(P.length&&(f.ta||f.tb)){P[0]=P[0].replace(/<\/p>$/,' (Kimlik / vergi no: '+esc(f.ta||'…')+' ve '+esc(f.tb||'…')+')</p>')}
+  t='<h3>'+esc(KT[KS].ad.toLocaleUpperCase('tr-TR'))+'</h3>'+P.join('')+'<p style="margin-top:18px">Tarih: …/…/20…<br>İmzalar: ………………… &nbsp;&nbsp; …………………</p>';
+  var wh=W.length?W.map(function(w){return'<div class="warn">⚠ '+esc(w)+'</div>'}).join(''):'<div class="warn okk">✔ Girdiğin değerlerde belirgin bir risk uyarısı yok. Yine de metni bir hukukçuya okutmanı öneririz.</div>';
+  $('#out').innerHTML='<div class="card"><div class="lbl">Risk kontrolü</div>'+wh+'<div class="doc" id="doc">'+t+'</div><div class="row noprint"><button class="btn g" id="cp">Kopyala</button><button class="btn" id="pr">Yazdır / PDF</button></div></div>';
+  $('#cp').onclick=function(){var txt=$('#doc').innerText;if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){toast('Kopyalandı')},function(){toast('Kopyalanamadı')});else toast('Tarayıcı kopyalamayı desteklemiyor')};
+  $('#pr').onclick=function(){document.body.classList.add('pr');window.print();setTimeout(function(){document.body.classList.remove('pr')},500)};
+  $('#out').scrollIntoView({behavior:'smooth',block:'start'});
+}
+/* ===== Alan oluşturucu ===== */
+function fld(f){var id='f_'+f[0],v=f[3];
+  if(Array.isArray(f[2]))return'<label>'+f[1]+'<select id="'+id+'">'+f[2].map(function(o){return'<option'+(o===v?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select></label>';
+  if(f[2]==='area')return'<label>'+f[1]+'<textarea id="'+id+'" rows="4">'+esc(v)+'</textarea></label>';
+  return'<label>'+f[1]+'<input id="'+id+'" type="'+f[2]+'" value="'+esc(v)+'" inputmode="'+(f[2]==='number'?'decimal':'text')+'"></label>'}
+function dstr(v){return v?v.split('-').reverse().join('/'):'…/…/20…'}
+function nb(v){return esc(v||'').replace(/\n/g,'<br>')}
+
+/* ===== Dava Dilekçesi ===== */
+function dc1(){return[['sehir','Mahkemenin bulunduğu il','text','Malatya'],['dv','Davacı (ad soyad / unvan)','text','…'],['tc','T.C. kimlik / vergi no','text','123456789'],['adr','Davacı adresi','text',''],['vekil','Vekil (varsa)','text','']]}
+function dc2(){return[['dtc','Davalı T.C. kimlik / vergi no','text','123456789'],['olay','Olaylar: ne oldu? (kronolojik, kısaca)','area',''],['gerekce','Hukuka aykırılık / dayanak iddiaların','area',''],['delil','Deliller (virgülle ayır)','text','İşlem örneği, tebliğ belgesi, ilgili belgeler']]}
+var YDS=['Evet','Hayır'];
+var DT={
+ iptal:{ad:'İptal davası',f:[['dl','Davalı idare','text','… Belediye Başkanlığı'],['konu','İptali istenen işlem','text','… tarih ve … sayılı işlem'],['itar','İşlem tarihi','date',''],['teb','Tebliğ tarihi','date',''],['yd','Yürütmenin durdurulması talebi',YDS,'Evet']]},
+ vergi:{ad:'Vergi davası',f:[['dl','Davalı vergi dairesi','text','… Vergi Dairesi Başkanlığı'],['konu','Dava konusu vergi / ceza','text','… dönemi KDV tarhiyatı ve vergi ziyaı cezası'],['tutar','Dava konusu toplam tutar (TL)','number','0'],['itar','İhbarname tarihi','date',''],['teb','Tebliğ tarihi','date',''],['yd','Yürütmenin durdurulması talebi',YDS,'Hayır']]},
+ tam:{ad:'Tam yargı (tazminat) davası',f:[['dl','Davalı idare','text','… Bakanlığı'],['konu','Zarara yol açan işlem / eylem','text','…'],['zarar','Maddi tazminat (TL)','number','0'],['manevi','Manevi tazminat (TL)','number','0'],['bas','İdareye ilk başvuru tarihi','date',''],['ret','Ret / cevap tarihi (varsa)','date','']]},
+ isci:{ad:'İşçilik alacağı davası',f:[['dl','Davalı işveren','text','… A.Ş.'],['ise','İşe giriş tarihi','date',''],['cik','İşten çıkış tarihi','date',''],['ucret','Son brüt aylık ücret (TL)','number','0'],['fesih','Sona erme biçimi',['İşveren feshetti','İşçi haklı nedenle feshetti','Diğer'],'İşveren feshetti'],['kalem','Talep edilen alacaklar','text','kıdem tazminatı, ihbar tazminatı, ödenmemiş ücret, fazla çalışma, yıllık izin ücreti'],['tutar','Şimdilik talep edilen tutar (TL)','number','10000'],['arab','Arabuluculuk son tutanak tarihi','date',''],['arabno','Arabuluculuk dosya no','text','']]},
+ iseiade:{ad:'İşe iade davası',f:[['dl','Davalı işveren','text','… A.Ş.'],['ise','İşe giriş tarihi','date',''],['cik','İşten çıkış (fesih) tarihi','date',''],['ucret','Son brüt aylık ücret (TL)','number','0'],['isci','İşyerindeki işçi sayısı','number','30'],['neden','İşverenin gösterdiği fesih nedeni','text','performans yetersizliği'],['arab','Arabuluculuk son tutanak tarihi','date',''],['arabno','Arabuluculuk dosya no','text','']]},
+ itirazin:{ad:'İtirazın iptali davası',f:[['dl','Davalı (borçlu)','text','… Ltd. Şti.'],['tacir','Ticari dava mı?',['Hayır (adi)','Evet (ticari)'],'Hayır (adi)'],['icra','İcra dairesi','text','… İcra Dairesi'],['esas','Takip (dosya) no','text','2026/… Esas'],['snz','Alacağın kaynağı','text','… tarihli fatura / sözleşme'],['tutar','Takip tutarı (TL)','number','0'],['itar','İtirazın tebliğ tarihi','date',''],['arab','Arabuluculuk son tutanak tarihi (ticari ise)','date','']]},
+ kira:{ad:'Kira tahliye davası',f:[['dl','Davalı kiracı','text','…'],['adres','Kiralanan adres','text','… Mah. … Sok. No: …'],['bedel','Aylık kira bedeli (TL)','number','0'],['sebep','Tahliye sebebi',['İhtiyaç nedeniyle tahliye','Kira bedelinin ödenmemesi','Kira süresinin sona ermesi'],'İhtiyaç nedeniyle tahliye'],['bitis','Kira süresinin sona erme tarihi','date',''],['ihtar','İhtar / ihtarname tarihi','date',''],['arab','Arabuluculuk son tutanak tarihi','date','']]},
+ tuketici:{ad:'Tüketici davası (ayıplı mal)',f:[['dl','Davalı satıcı / sağlayıcı','text','… A.Ş.'],['urun','Mal veya hizmet','text','cep telefonu'],['tarih','Satın alma / teslim tarihi','date',''],['ayip','Ayıp bildirim tarihi','date',''],['tutar','Bedel (TL)','number','0'],['talep','Tüketicinin seçtiği hak',['Bedel iadesi (sözleşmeden dönme)','Ücretsiz onarım','Malın ayıpsızıyla değiştirilmesi','Bedelden indirim'],'Bedel iadesi (sözleşmeden dönme)'],['heyet','Hakem heyeti kararı / başvurusu var mı?',['Hayır','Evet'],'Hayır']]},
+ ihale:{ad:'İhale iptal davası',f:[['dl','Davalı idare','text','… Belediye Başkanlığı'],['ikn','İhale adı / kayıt no (İKN)','text','2026/… - … işi'],['tutar','İhale bedeli (TL)','number','0'],['sik','İdareye şikâyet tarihi','date',''],['kik','Kurum kararının tebliğ tarihi','date',''],['yd','Yürütmenin durdurulması talebi',YDS,'Evet']]},
+ menfi:{ad:'Menfi tespit davası',f:[['dl','Davalı (takip alacaklısı)','text','… A.Ş.'],['tacir','Ticari dava mı?',['Hayır (adi)','Evet (ticari)'],'Hayır (adi)'],['icra','İcra dairesi','text','… İcra Dairesi'],['esas','Takip (dosya) no','text','2026/… Esas'],['tutar','Takip tutarı (TL)','number','0'],['odeme','Takip konusu borç ödendi mi?',['Hayır (borcum yok)','Evet, baskı altında ödedim (istirdat)'],'Hayır (borcum yok)'],['arab','Arabuluculuk son tutanak tarihi (ticari ise)','date','']]},
+ alacak:{ad:'Sözleşme alacağı davası',f:[['dl','Davalı','text','… Ltd. Şti.'],['tacir','Ticari dava mı?',['Hayır (adi)','Evet (ticari)'],'Hayır (adi)'],['snz','Alacağın kaynağı','text','… tarihli … sözleşmesi'],['tutar','Alacak tutarı (TL)','number','0'],['vade','Temerrüt / vade tarihi','date',''],['ihtar','İhtarname tarihi','date',''],['arab','Arabuluculuk son tutanak tarihi (ticari ise)','date','']]}
+};
+var DS='iptal';
+function dilekce(){
+  var d=DT[DS],el=$('#at');
+  el.innerHTML='<div class="card"><div class="lbl">Dilekçe türü</div><div class="sel" id="dt">'+Object.keys(DT).map(function(k){return'<button data-k="'+k+'" class="'+(k===DS?'on':'')+'">'+DT[k].ad+'</button>'}).join('')+'</div><div class="form">'+dc1().concat(d.f,dc2()).map(fld).join('')+'</div><div class="row noprint"><button class="btn g" id="gen">Dilekçeyi oluştur</button></div></div><div id="out"></div>';
+  $('#dt').onclick=function(e){var b=e.target.closest('button');if(b){DS=b.dataset.k;dilekce()}};
+  $('#gen').onclick=dlkGen;
+}
+function lastDay(t,n){var l=new Date(t.getTime()+n*864e5);while(l.getUTCDay()===0||l.getUTCDay()===6)l=new Date(l.getTime()+864e5);return l}
+function numb(list){var a=String(list||'').split(',').map(function(x){return x.trim()}).filter(Boolean);return a.length?a.map(function(x,i){return(i+1)+') '+esc(x)}).join('<br>'):'…'}
+function dlkGen(){
+  var f={};dc1().concat(DT[DS].f,dc2()).forEach(function(x){f[x[0]]=gv(x[0])});
+  var W=[],T=[],sehir=esc((f.sehir||'…').toLocaleUpperCase('tr-TR')),k=DS,todayD=pd(today());
+  function sure(base,n,ad){
+    if(!base){W.push(ad+' girilmemiş: dava süresi kontrol edilemedi.');return}
+    var l=lastDay(pd(base),n),rem=Math.round((l-todayD)/864e5);
+    if(rem<0)W.push('Süre dolmuş görünüyor (son gün '+fd(l)+'). Süre aşımı davanın usulden reddine yol açar; avukata danışın.');
+    else W.push('Son dava açma günü '+fd(l)+' (kalan '+rem+' gün). Resmî tatil ve adli tatil etkisini ayrıca kontrol edin.');
+  }
+  if(!f.dv)W.push('Davacı adı yok.');
+  if(!f.tc)W.push('T.C. kimlik / vergi numarası boş (HMK m.119 ve İYUK m.3 kimlik bilgilerini arar).');
+  if(!f.olay)W.push('Olaylar bölümü boş; dilekçenin çekirdeği budur.');
+  if(!f.gerekce)W.push('Hukuka aykırılık / dayanak bölümü boş; mahkeme talebini bu gerekçeye dayandırır.');
+  var mah,hdr,dava,ozel='',hukuk,sonuc;
+  if(k==='iptal'){
+    mah=sehir+' İDARE MAHKEMESİ';sure(f.teb,60,'Tebliğ tarihi');
+    if(!f.itar)W.push('İşlem tarihi boş.');
+    dava='<p><b>DAVA KONUSU</b> : '+nb(f.konu)+' işleminin iptali'+(f.yd==='Evet'?' ve yürütmesinin durdurulması':'')+' istemidir.</p><p><b>İŞLEM TARİHİ / TEBLİĞ TARİHİ</b> : '+dstr(f.itar)+' / '+dstr(f.teb)+'</p>';
+    hukuk='Dava konusu işlem, yetki, şekil, sebep, konu ve maksat unsurlarından biri veya birkaçı yönünden hukuka aykırıdır (İYUK m.2/1-a). Anayasa m.125 uyarınca idarenin her türlü eylem ve işlemine karşı yargı yolu açıktır. İşlem, davacının menfaatini doğrudan ihlal etmektedir.';
+    sonuc='Yukarıda açıklanan nedenlerle, '+nb(f.konu)+' işleminin iptaline'+(f.yd==='Evet'?'; işlemin uygulanması hâlinde telafisi güç veya imkânsız zararlar doğacağından ve işlem açıkça hukuka aykırı olduğundan İYUK m.27 uyarınca yürütmesinin durdurulmasına':'')+'; yargılama giderleri ile vekâlet ücretinin davalı idareye yükletilmesine karar verilmesini saygıyla arz ve talep ederim.';
+    var sebep='Anayasa m.125, 2577 sayılı İYUK (m.2, m.3, m.7, m.27) ve ilgili mevzuat.';
+  }else if(k==='vergi'){
+    mah=sehir+' VERGİ MAHKEMESİ';sure(f.teb,30,'Tebliğ tarihi');
+    dava='<p><b>DAVA KONUSU</b> : '+nb(f.konu)+(+f.tutar>0?' (toplam '+tl(f.tutar)+' TL)':'')+' tarhiyatın ve cezanın kaldırılması istemidir.</p><p><b>İHBARNAME TARİHİ / TEBLİĞ TARİHİ</b> : '+dstr(f.itar)+' / '+dstr(f.teb)+'</p>';
+    hukuk='Tarhiyat, kanunilik ilkesine (Anayasa m.73) ve vergi mevzuatına aykırıdır. Dava konusu vergi ve vergi ziyaı cezası, dayanaktan yoksun biçimde tarh ve kesilmiştir.';
+    sonuc='Yukarıda açıklanan nedenlerle, dava konusu vergi ve cezanın'+(+f.tutar>0?' ('+tl(f.tutar)+' TL)':'')+' kaldırılmasına'+(f.yd==='Evet'?'; tahsilatın durdurulması için yürütmenin durdurulmasına':'')+'; yargılama giderleri ile vekâlet ücretinin davalı idareye yükletilmesine karar verilmesini saygıyla arz ve talep ederim.';
+    sebep='Anayasa m.73, 2576 ve 2577 sayılı Kanunlar, 213 sayılı VUK ve ilgili vergi mevzuatı.';
+  }else if(k==='tam'){
+    mah=sehir+' İDARE MAHKEMESİ';
+    if(!f.bas)W.push('İdareye başvuru tarihi yok: tam yargı davasından önce idareye başvurmak gerekir (İYUK m.13).');
+    else if(f.ret)sure(f.ret,30,'Ret tarihi');
+    else{var rs=new Date(pd(f.bas).getTime()+60*864e5);W.push('Başvuruya 60 gün içinde cevap verilmezse istem reddedilmiş sayılır (en erken '+fd(rs)+' sonrası); dava süresi bu tarihten sonra 30 gündür (İYUK m.13).')}
+    if(!(+f.zarar>0||+f.manevi>0))W.push('Maddi veya manevi tazminat tutarı girilmemiş.');
+    dava='<p><b>DAVA KONUSU</b> : '+nb(f.konu)+' nedeniyle uğranılan zararın tazmini istemidir.</p><p><b>İDAREYE BAŞVURU / CEVAP TARİHİ</b> : '+dstr(f.bas)+' / '+dstr(f.ret)+'</p>';
+    hukuk='Davacının uğradığı zarar, davalı idarenin hizmet kusurundan doğmuştur. Anayasa m.125 uyarınca idare, kendi eylem ve işlemlerinden doğan zararı ödemekle yükümlüdür. Dava, İYUK m.13 uyarınca idareye yapılan başvurunun reddi veya ret sayılması üzerine açılmıştır.';
+    sonuc='Yukarıda açıklanan nedenlerle, '+(+f.zarar>0?tl(f.zarar)+' TL maddi tazminatın ':'')+(+f.manevi>0?(+f.zarar>0?'ile ':'')+tl(f.manevi)+' TL manevi tazminatın ':'')+'idareye başvuru tarihinden itibaren işleyecek yasal faiziyle birlikte davalı idareden tahsiline; yargılama giderleri ile vekâlet ücretinin davalı idareye yükletilmesine karar verilmesini saygıyla arz ve talep ederim.';
+    sebep='Anayasa m.125, 2577 sayılı İYUK (m.2/1-b, m.13) ve ilgili mevzuat.';
+  }else if(k==='isci'){
+    mah=sehir+' İŞ MAHKEMESİ';
+    if(!f.arab)W.push('Arabuluculuk son tutanağı yok: işçilik alacaklarında arabuluculuk dava şartıdır; tutanak olmadan dava usulden reddedilir (7036 s. K. m.3).');
+    if(!(+f.ucret>0))W.push('Brüt ücret girilmemiş; alacak hesabı yapılamaz.');
+    if(!f.ise||!f.cik)W.push('İşe giriş ve çıkış tarihleri eksik; kıdem hesabı için gereklidir.');
+    dava='<p><b>DAVA KONUSU</b> : '+nb(f.kalem)+' alacaklarının tahsili istemidir.</p><p><b>DAVA DEĞERİ</b> : '+tl(f.tutar)+' TL (belirsiz alacak davası, HMK m.107)</p>';
+    hukuk='Davacı '+dstr(f.ise)+' tarihinde işe başlamış, '+dstr(f.cik)+' tarihinde iş ilişkisi sona ermiştir ('+esc(f.fesih)+'). Son brüt aylık ücreti '+tl(f.ucret)+' TL’dir. Yasal alacaklar ödenmemiştir. 7036 sayılı Kanun m.3 gereği dava şartı olan arabuluculuk yoluna başvurulmuş ve anlaşma sağlanamamıştır (son tutanak tarihi: '+dstr(f.arab)+(f.arabno?', dosya no: '+esc(f.arabno):'')+').';
+    sonuc='Yukarıda açıklanan nedenlerle, '+nb(f.kalem)+' alacaklarının; fazlaya ilişkin haklarımız saklı kalmak kaydıyla (HMK m.107) şimdilik '+tl(f.tutar)+' TL’sinin, kıdem tazminatı için bankalarca mevduata uygulanan en yüksek faiz, diğer alacaklar için yasal faizle birlikte davalıdan tahsiline; yargılama giderleri ile vekâlet ücretinin davalıya yükletilmesine karar verilmesini saygıyla arz ve talep ederim.';
+    sebep='4857 sayılı İş Kanunu, 1475 sayılı İş Kanunu m.14, 7036 sayılı Kanun m.3, 6100 sayılı HMK (m.107, m.119) ve ilgili mevzuat.';
+  }else if(k==='alacak'){
+    var tc2=f.tacir==='Evet (ticari)';
+    mah=sehir+(tc2?' ASLİYE TİCARET MAHKEMESİ':' ASLİYE HUKUK MAHKEMESİ');
+    if(tc2&&!f.arab)W.push('Ticari dava: para alacağında arabuluculuk dava şartıdır; son tutanak olmadan dava usulden reddedilir (TTK m.5/A).');
+    if(!(+f.tutar>0))W.push('Alacak tutarı girilmemiş.');
+    if(!f.ihtar)W.push('İhtarname tarihi yok; temerrüt için ihtar gerekebilir (vadesi belli borçlarda vade ihtar yerine geçer).');
+    dava='<p><b>DAVA KONUSU</b> : '+nb(f.snz)+' kaynaklı '+tl(f.tutar)+' TL alacağın tahsili istemidir.</p><p><b>VADE / İHTAR TARİHİ</b> : '+dstr(f.vade)+' / '+dstr(f.ihtar)+'</p>';
+    hukuk='Taraflar arasındaki '+nb(f.snz)+' gereği davalı borcunu ifa etmemiş ve temerrüde düşmüştür (TBK m.117). Alacak muaccel ve likittir; davacı edimini yerine getirmiştir.';
+    sonuc='Yukarıda açıklanan nedenlerle, '+tl(f.tutar)+' TL alacağın '+dstr(f.vade)+' tarihinden itibaren işleyecek temerrüt faiziyle birlikte davalıdan tahsiline; yargılama giderleri ile vekâlet ücretinin davalıya yükletilmesine karar verilmesini saygıyla arz ve talep ederim.';
+    sebep='6098 sayılı TBK (m.112, m.117, m.120), 6100 sayılı HMK'+(tc2?', 6102 sayılı TTK (m.5/A)':'')+' ve ilgili mevzuat.';
+  }else if(k==='iseiade'){
+    mah=sehir+' İŞ MAHKEMESİ';
+    sure(f.arab,14,'Arabuluculuk son tutanak tarihi');
+    if(!f.arab)W.push('Arabuluculuk son tutanağı yok: işe iade davasında arabuluculuk dava şartıdır (İş K. m.20, 7036 s. K. m.3).');
+    if((+f.isci||0)<30)W.push('İşyerinde '+(f.isci||0)+' işçi: iş güvencesi hükümleri için en az 30 işçi gerekir (İş K. m.18). İşçi sayısını ve işyeri bütününü kontrol edin.');
+    if(f.ise&&f.cik){var ay=(pd(f.cik)-pd(f.ise))/864e5/30.4;if(ay<6)W.push('Kıdem yaklaşık '+Math.floor(ay)+' ay: iş güvencesi için en az 6 ay kıdem gerekir (İş K. m.18).')}
+    else W.push('İşe giriş ve çıkış tarihleri eksik; 6 aylık kıdem şartı kontrol edilemedi.');
+    if(!(+f.ucret>0))W.push('Brüt ücret girilmemiş; işe başlatmama tazminatı ve boşta geçen süre ücreti hesaplanamaz.');
+    dava='<p><b>DAVA KONUSU</b> : '+dstr(f.cik)+' tarihli feshin geçersizliğine ve davacının işe iadesine karar verilmesi istemidir.</p><p><b>İŞE GİRİŞ / ÇIKIŞ TARİHİ</b> : '+dstr(f.ise)+' / '+dstr(f.cik)+'</p>';
+    hukuk='Davacı '+dstr(f.ise)+' tarihinden itibaren davalı işyerinde çalışmıştır; son brüt aylık ücreti '+tl(f.ucret)+' TL’dir. İş sözleşmesi, '+(f.neden?'“'+nb(f.neden)+'” gerekçesiyle ':'')+'geçerli bir neden gösterilmeden ve savunması alınmadan feshedilmiştir. İş K. m.18 ve m.19 gereği fesih için geçerli neden gösterilmesi ve yazılı bildirim yapılması zorunludur; ispat yükü işverendedir (m.20). 7036 sayılı Kanun m.3 gereği dava şartı olan arabuluculuk tamamlanmış, anlaşma sağlanamamıştır (son tutanak: '+dstr(f.arab)+(f.arabno?', dosya no: '+esc(f.arabno):'')+').';
+    sonuc='Yukarıda açıklanan nedenlerle, feshin geçersizliğine ve davacının işe iadesine; işverenin davacıyı süresinde işe başlatmaması hâlinde 4 ile 8 aylık ücreti tutarında işe başlatmama tazminatına (İş K. m.21/1) ve en çok 4 aylık boşta geçen süre ücret ve diğer haklarına hükmedilmesine; yargılama giderleri ile vekâlet ücretinin davalıya yükletilmesine karar verilmesini saygıyla arz ve talep ederim.';
+    sebep='4857 sayılı İş Kanunu (m.18, m.19, m.20, m.21), 7036 sayılı Kanun m.3, 6100 sayılı HMK ve ilgili mevzuat.';
+  }else if(k==='itirazin'){
+    var tc3=f.tacir==='Evet (ticari)';
+    mah=sehir+(tc3?' ASLİYE TİCARET MAHKEMESİ':' ASLİYE HUKUK MAHKEMESİ');
+    sure(f.itar,365,'İtirazın tebliğ tarihi');
+    if(tc3&&!f.arab)W.push('Ticari dava: para alacağında arabuluculuk dava şartıdır (TTK m.5/A); itirazın iptali davasında da aranır.');
+    if(!f.esas)W.push('İcra takip dosya numarası yok; dilekçede açıkça yazılmalıdır.');
+    if(!(+f.tutar>0))W.push('Takip tutarı girilmemiş.');
+    W.push('İtirazın iptali davasını itirazın tebliğinden itibaren 1 yıl içinde açın (İİK m.67). Belgeye dayalı alacaklarda icra mahkemesinde itirazın kaldırılması yolu 6 ay içinde ayrıca vardır (İİK m.68).');
+    W.push('Alacak likitse ve davalı haksız itiraz etmişse, asıl alacağın %20’sinden az olmamak üzere icra inkâr tazminatı istenebilir (İİK m.67/2); dilekçeye bu talep eklenmiştir.');
+    dava='<p><b>DAVA KONUSU</b> : '+nb(f.icra)+' '+nb(f.esas)+' sayılı takibe vaki itirazın iptali ile takibin devamı istemidir.</p><p><b>TAKİP TUTARI / İTİRAZIN TEBLİĞ TARİHİ</b> : '+tl(f.tutar)+' TL / '+dstr(f.itar)+'</p>';
+    hukuk='Davacı, davalıdan '+nb(f.snz)+' nedeniyle '+tl(f.tutar)+' TL alacaklıdır. Davalı borcunu ödemediğinden '+nb(f.icra)+' '+nb(f.esas)+' sayılı dosyası ile takip başlatılmış, davalı haksız ve dayanaksız biçimde takibe itiraz ederek takibi durdurmuştur. Alacak muaccel ve belirlidir; itiraz süreyi uzatmak amacıyla yapılmıştır.';
+    sonuc='Yukarıda açıklanan nedenlerle, davalının '+nb(f.icra)+' '+nb(f.esas)+' sayılı takibe vaki itirazının iptali ile takibin devamına; asıl alacağın %20’sinden az olmamak üzere icra inkâr tazminatına (İİK m.67/2) ve yargılama giderleri ile vekâlet ücretinin davalıya yükletilmesine karar verilmesini saygıyla arz ve talep ederim.';
+    sebep='2004 sayılı İİK (m.67), 6098 sayılı TBK, 6100 sayılı HMK'+(tc3?', 6102 sayılı TTK (m.5/A)':'')+' ve ilgili mevzuat.';
+  }else if(k==='kira'){
+    mah=sehir+' SULH HUKUK MAHKEMESİ';
+    if(!f.arab)W.push('Kira uyuşmazlıklarında arabuluculuk dava şartı olabilir (HUAK m.18/A); son tutanak yoksa dava usulden reddedilebilir, güncel hükmü kontrol edin.');
+    if(f.sebep==='İhtiyaç nedeniyle tahliye'){
+      sure(f.bitis,30,'Kira süresi sona erme tarihi');
+      W.push('İhtiyaç nedeniyle tahliyede ihtiyacın gerçek, samimi ve zorunlu olduğu ispatlanmalıdır; kiraya veren, tahliyeden sonra 3 yıl kiralananı başkasına kiralayamaz (TBK m.350–355).');
+    }else if(f.sebep==='Kira bedelinin ödenmemesi'){
+      if(!f.ihtar)W.push('İhtar tarihi yok: kira bedelinin ödenmemesinde, konut ve çatılı işyerinde en az 30 gün süre veren yazılı ihtar şarttır (TBK m.315).');
+      else{var ih2=new Date(pd(f.ihtar).getTime()+30*864e5);W.push('İhtardaki 30 günlük ödeme süresi '+fd(ih2)+' tarihinde dolar; tahliye davası bundan sonra açılabilir (TBK m.315).')}
+    }else{
+      sure(f.bitis,30,'Kira süresi sona erme tarihi');
+      W.push('Süre sonu tahliyesi, belirli süreli sözleşmede yenileme dönemi dikkate alınarak değerlendirilir; kiracı sözleşmenin sürdüğünü ileri sürebilir.');
+    }
+    if(!(+f.bedel>0))W.push('Kira bedeli girilmemiş.');
+    dava='<p><b>DAVA KONUSU</b> : '+nb(f.adres)+' adresindeki taşınmazın '+esc(f.sebep.toLocaleLowerCase('tr-TR'))+' sebebiyle tahliyesi istemidir.</p><p><b>KİRA BEDELİ / SÜRE SONU</b> : '+tl(f.bedel)+' TL / '+dstr(f.bitis)+'</p>';
+    hukuk='Davacı kiraya veren, davalı kiracıdır; aylık kira bedeli '+tl(f.bedel)+' TL’dir. Tahliye istemi '+esc(f.sebep.toLocaleLowerCase('tr-TR'))+' sebebine dayanmaktadır. '+(f.sebep==='Kira bedelinin ödenmemesi'?'Davalıya '+dstr(f.ihtar)+' tarihli ihtarla 30 gün süre verilmiş, süre içinde ödeme yapılmamıştır (TBK m.315).':'Kira ilişkisinin devamı davacı için artık katlanılabilir değildir (TBK m.350 vd.).');
+    sonuc='Yukarıda açıklanan nedenlerle, '+nb(f.adres)+' adresindeki taşınmazın tahliyesine; yargılama giderleri ile vekâlet ücretinin davalıya yükletilmesine karar verilmesini saygıyla arz ve talep ederim.';
+    sebep='6098 sayılı TBK (m.315, m.347, m.350–355), 6100 sayılı HMK ve ilgili mevzuat.';
+  }else if(k==='tuketici'){
+    mah=sehir+' TÜKETİCİ MAHKEMESİ';
+    if(!f.tarih)W.push('Satın alma tarihi boş: ayıp ve zamanaşımı süreleri kontrol edilemedi.');
+    else{var yl=new Date(pd(f.tarih).getTime()+730*864e5);W.push('Ayıplı malda sorumluluk süresi teslimden itibaren 2 yıldır (TKHK m.12); bu süre '+fd(yl)+' tarihinde dolar. Gizli ayıpta satıcının ağır kusuru varsa süre uygulanmaz.')}
+    if(!f.ayip)W.push('Ayıp bildirim tarihi yok: ayıbı satıcıya yazılı bildirmek ve belgelemek ispat için önemlidir.');
+    W.push('Değeri parasal sınırın altında kalan uyuşmazlıklarda önce Tüketici Hakem Heyeti’ne başvurmak zorunludur (TKHK m.68); sınırlar her yıl güncellenir, güncel tutarı kontrol edin.');
+    if(f.heyet==='Evet')W.push('Hakem heyeti kararına karşı, kararın tebliğinden itibaren 15 gün içinde tüketici mahkemesinde dava açılabilir (TKHK m.70).');
+    if(!(+f.tutar>0))W.push('Bedel girilmemiş.');
+    dava='<p><b>DAVA KONUSU</b> : '+nb(f.urun)+' ile ilgili ayıp nedeniyle "'+esc(f.talep)+'" hakkının kullanılması istemidir.</p><p><b>SATIN ALMA / AYIP BİLDİRİM TARİHİ</b> : '+dstr(f.tarih)+' / '+dstr(f.ayip)+'</p>';
+    hukuk='Davacı tüketici, '+dstr(f.tarih)+' tarihinde '+tl(f.tutar)+' TL bedelle '+nb(f.urun)+' satın almıştır. Mal ayıplı çıkmış, ayıp '+dstr(f.ayip)+' tarihinde davalıya bildirilmiş, ancak davalı gereğini yapmamıştır. 6502 sayılı Kanun m.8 ve m.11 uyarınca tüketici, ayıplı mal hâlinde sözleşmeden dönme, bedel indirimi, ücretsiz onarım veya ayıpsız misli ile değiştirme haklarından birini seçebilir.';
+    sonuc='Yukarıda açıklanan nedenlerle, davacının seçimlik hakkı olan "'+esc(f.talep)+'" talebinin kabulüne; bedel iadesi söz konusu ise '+tl(f.tutar)+' TL’nin ödeme tarihinden itibaren yasal faiziyle davalıdan tahsiline; yargılama giderleri ile vekâlet ücretinin davalıya yükletilmesine karar verilmesini saygıyla arz ve talep ederim.';
+    sebep='6502 sayılı TKHK (m.8, m.11, m.12, m.68, m.70), 6100 sayılı HMK ve ilgili mevzuat.';
+  }else if(k==='ihale'){
+    mah=sehir+' İDARE MAHKEMESİ';
+    sure(f.kik,60,'Kurum kararının tebliğ tarihi');
+    W.push('İhale uyuşmazlıklarında önce idareye şikâyet, sonra Kamu İhale Kurumu’na itirazen şikâyet gerekir; bu aşamaların kısa süreleri vardır (4734 s. K. m.54–55). Dava süresini ilgili hükümden ayrıca teyit edin.');
+    if(!f.sik)W.push('İdareye şikâyet tarihi yok: şikâyet yolu tüketilmeden dava açılamaz.');
+    if(!f.ikn)W.push('İhale kayıt numarası (İKN) yok.');
+    dava='<p><b>DAVA KONUSU</b> : '+nb(f.ikn)+' sayılı ihalenin iptali'+(f.yd==='Evet'?' ve yürütmesinin durdurulması':'')+' istemidir.</p><p><b>İHALE BEDELİ / KURUM KARARI TEBLİĞ TARİHİ</b> : '+tl(f.tutar)+' TL / '+dstr(f.kik)+'</p>';
+    hukuk='Dava konusu ihale, 4734 sayılı Kamu İhale Kanunu’nun temel ilkeleri olan rekabet, eşit muamele, şeffaflık ve güvenilirliğe aykırı biçimde sonuçlandırılmıştır. Davacı, '+dstr(f.sik)+' tarihinde idareye şikâyette bulunmuş, '+dstr(f.kik)+' tarihinde tebliğ edilen Kurum kararıyla istemi reddedilmiştir.';
+    sonuc='Yukarıda açıklanan nedenlerle, '+nb(f.ikn)+' sayılı ihale işlemlerinin iptaline'+(f.yd==='Evet'?'; sözleşme imzalanması hâlinde telafisi güç zararlar doğacağından İYUK m.27 uyarınca yürütmesinin durdurulmasına':'')+'; yargılama giderleri ile vekâlet ücretinin davalı idareye yükletilmesine karar verilmesini saygıyla arz ve talep ederim.';
+    sebep='4734 sayılı Kamu İhale Kanunu (m.5, m.54, m.55), 2577 sayılı İYUK (m.2, m.7, m.27) ve ilgili mevzuat.';
+  }else if(k==='menfi'){
+    var tc4=f.tacir==='Evet (ticari)';
+    var ist=f.odeme.indexOf('istirdat')>-1;
+    mah=sehir+(tc4?' ASLİYE TİCARET MAHKEMESİ':' ASLİYE HUKUK MAHKEMESİ');
+    if(tc4&&!f.arab)W.push('Ticari dava: arabuluculuk dava şartı olabilir (TTK m.5/A); menfi tespit davasında da kontrol edin.');
+    if(!f.esas)W.push('İcra takip dosya numarası yok.');
+    if(!(+f.tutar>0))W.push('Takip tutarı girilmemiş.');
+    if(ist)W.push('Baskı altında yapılan ödemeyi geri almak için istirdat davası takibin kesinleşmesi hâlinde ödeme tarihinden itibaren 1 yıl içinde açılır (İİK m.72/7).');
+    else W.push('Menfi tespit davası açmak takibi kendiliğinden durdurmaz; takibin durması için mahkemeden ihtiyati tedbir istemeli ve %15 teminat yatırmanız gerekebilir (İİK m.72/3).');
+    dava='<p><b>DAVA KONUSU</b> : '+nb(f.icra)+' '+nb(f.esas)+' sayılı takibe konu '+tl(f.tutar)+' TL bakımından davacının borçlu olmadığının tespiti'+(ist?' ve ödenen bedelin iadesi':'')+' istemidir.</p>';
+    hukuk='Davalı, davacı aleyhine '+nb(f.icra)+' '+nb(f.esas)+' sayılı dosyasıyla '+tl(f.tutar)+' TL tutarında takip başlatmıştır. Davacının davalıya böyle bir borcu yoktur; takip haksız ve dayanaksızdır. '+(ist?'Davacı, takip tehdidi altında ödeme yapmak zorunda kalmıştır; bu ödeme borç doğurmadığından iadesi gerekir.':'Davacının borçlu olmadığı bu dava ile tespit edilmelidir.')+' İİK m.72 uyarınca borçlu olmadığını iddia eden kişi menfi tespit davası açabilir.';
+    sonuc='Yukarıda açıklanan nedenlerle, davacının davalıya '+tl(f.tutar)+' TL bakımından borçlu olmadığının tespitine'+(ist?' ve ödenen bedelin ödeme tarihinden itibaren faiziyle iadesine':'; takibin teminat karşılığında tedbiren durdurulmasına')+'; yargılama giderleri ile vekâlet ücretinin davalıya yükletilmesine karar verilmesini saygıyla arz ve talep ederim.';
+    sebep='2004 sayılı İİK (m.72), 6098 sayılı TBK, 6100 sayılı HMK'+(tc4?', 6102 sayılı TTK (m.5/A)':'')+' ve ilgili mevzuat.';
+  }
+  var DAV=(DT[DS].f[0][0]==='dl'?f.dl:'');
+  var t='<p class="c"><b>'+mah+' SAYIN HAKİMLİĞİNE</b></p>'+
+   '<p><b>DAVACI</b> : '+nb(f.dv)+(f.tc?' (T.C. Kimlik / Vergi No: '+esc(f.tc)+')':'')+'<br>Adres : '+nb(f.adr)+'</p>'+
+   (f.vekil?'<p><b>VEKİLİ</b> : '+nb(f.vekil)+'</p>':'')+
+   '<p><b>DAVALI</b> : '+nb(DAV)+(f.dtc?' (T.C. Kimlik / Vergi No: '+esc(f.dtc)+')':'')+'</p>'+dava+
+   '<p><b>AÇIKLAMALAR</b> :</p><p class="j">1. '+(f.olay?nb(f.olay):'…')+'</p><p class="j">2. '+hukuk+'</p>'+(f.gerekce?'<p class="j">3. '+nb(f.gerekce)+'</p>':'')+
+   '<p><b>HUKUKİ SEBEPLER</b> : '+sebep+'</p><p><b>DELİLLER</b> : '+numb(f.delil)+'</p><p><b>SONUÇ VE İSTEM</b> : '+sonuc+'</p>'+
+   '<p style="margin-top:18px">Tarih: …/…/20…<br>Davacı (vekili)<br>İmza</p><p>Ekler: Dilekçenin ve ekli belgelerin örnekleri, vekâletname (varsa).</p>';
+  var wh=W.length?W.map(function(w){return'<div class="warn">⚠ '+esc(w)+'</div>'}).join(''):'<div class="warn okk">✔ Belirgin bir eksik görünmüyor.</div>';
+  $('#out').innerHTML='<div class="card"><div class="lbl">Kontrol</div>'+wh+'<div class="doc" id="doc">'+t+'</div><div class="row noprint"><button class="btn g" id="cp">Kopyala</button><button class="btn" id="pr">Yazdır / PDF</button></div><p class="disc">Taslak, girdiğin bilgilere göre kalıp bir metindir. Hukuki nitelendirme, harç ve yetki dava türüne ve olaya göre değişir; dilekçeyi vermeden önce bir avukata okutun.</p></div>';
+  $('#cp').onclick=function(){var txt=$('#doc').innerText;if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){toast('Kopyalandı')},function(){toast('Kopyalanamadı')});else toast('Tarayıcı kopyalamayı desteklemiyor')};
+  $('#pr').onclick=function(){document.body.classList.add('pr');window.print();setTimeout(function(){document.body.classList.remove('pr')},500)};
+  $('#out').scrollIntoView({behavior:'smooth',block:'start'});
+}
+route();
+})();
+</script>
+</body></html>
