@@ -656,6 +656,110 @@ main{max-width:1440px;margin:0 auto;padding:0 18px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}.bm-btn,.kart{transition:none}}
 @media (max-width:760px){#jx #jx-modes{flex-wrap:wrap;overflow:visible;justify-content:center;width:100%}#jx-modes .st{padding:8px 14px;font-size:14px}.bm-giris{padding-top:34px}.bm-ic.bm-giris{padding-top:34px;padding-bottom:56px}.bm-cd{margin-top:26px;gap:12px}.bm-cd div{background:rgba(42,11,34,.78);backdrop-filter:none;-webkit-backdrop-filter:none}}
 
+
+/* aktör ve kurum ilişki haritası + koridor anlatıları */
+.ak-sub{margin:10px 0 6px}.ak-intro{margin:6px 0 10px}
+.ak-leg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.ak-lg{display:inline-flex;gap:9px;align-items:center;border:1.5px solid var(--line);background:var(--surf);border-radius:14px;padding:6px 12px;cursor:pointer;color:var(--ink);font:inherit;text-align:left;transition:opacity .2s}
+.ak-lg[aria-pressed=false]{opacity:.45}.ak-lg[aria-pressed=false] b{text-decoration:line-through}
+.ak-lg svg{width:34px;height:10px;flex:none;overflow:visible}.ak-lg b{font-size:13.5px;display:block;line-height:1.2}.ak-lg small{display:block;color:var(--mut);font-size:11.5px;line-height:1.25}
+.ak-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:var(--soft);padding:6px;-webkit-overflow-scrolling:touch}
+.ak-svg{display:block;min-width:760px;width:100%;height:auto}
+.ak-colh{font:700 11px "Instrument Sans",sans-serif;fill:var(--mut);letter-spacing:.05em;text-transform:uppercase}
+.ak-e{fill:none;stroke-width:1.9;opacity:.55;transition:opacity .2s,stroke-width .2s}
+.ak-e.yetki{stroke:var(--red)}.ak-e.sermaye{stroke:var(--br);stroke-dasharray:7 5}.ak-e.tedarik{stroke:var(--ac);stroke-width:2.3}.ak-e.etki{stroke:#8b5cf6;stroke-dasharray:2 5;stroke-linecap:round}
+.ak-ar.yetki{fill:var(--red)}.ak-ar.sermaye{fill:var(--br)}.ak-ar.tedarik{fill:var(--ac)}.ak-ar.etki{fill:#8b5cf6}
+.ak-svg.sel .ak-e{opacity:.07}.ak-svg.sel .ak-e.hot{opacity:1;stroke-width:2.8}
+.ak-n{cursor:pointer;outline:none;transition:opacity .2s}
+.ak-n rect{fill:var(--surf);stroke-width:2.2;transition:stroke-width .2s,fill .2s}
+.ak-n text{font:600 12px "Instrument Sans",sans-serif;fill:var(--ink);pointer-events:none}
+.ak-n .ak-ty{font:700 9.5px "Instrument Sans",sans-serif;fill:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.ak-n:hover rect{stroke-width:3.4}.ak-n:focus-visible rect{stroke:var(--g2);stroke-width:4.5}
+.ak-n.cur rect{fill:var(--soft);stroke-width:4}
+.ak-svg.sel .ak-n{opacity:.28}.ak-svg.sel .ak-n.hot{opacity:1}
+.t-dev rect,.ak-kt.t-dev i{stroke:var(--red);background:var(--red)}.t-ulus rect,.ak-kt.t-ulus i{stroke:var(--ac);background:var(--ac)}
+.t-sirket rect,.ak-kt.t-sirket i{stroke:var(--br);background:var(--br)}.t-piyasa rect,.ak-kt.t-piyasa i{stroke:#8b5cf6;background:#8b5cf6}
+.t-risk rect{stroke:var(--mut);stroke-dasharray:5 4}.ak-kt.t-risk i{background:var(--mut)}.t-altyapi rect,.ak-kt.t-altyapi i{stroke:#3f7fd9;background:#3f7fd9}
+.ak-el{font:600 11.5px "Instrument Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--soft);stroke-width:5px;stroke-linejoin:round;pointer-events:none}
+.ak-key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0}.ak-kt{display:inline-flex;gap:6px;align-items:center;font-size:13px}.ak-kt i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.ak-det{margin:10px 0;background:var(--soft);border-radius:18px;padding:14px 16px}.ak-det h4{margin:8px 0 4px}.ak-det p{margin:.3em 0 .6em}
+.ak-hint{margin:10px 0}
+.ak-ul{list-style:none;padding:0;margin:6px 0 0}.ak-ul li{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.ak-ul em{font-style:normal;color:var(--mut);font-size:13px;flex:1 1 100%}
+.ak-rt{display:inline-flex;gap:6px;align-items:center;font:700 11.5px "Instrument Sans",sans-serif;border:1.5px solid var(--c);border-radius:999px;padding:1px 9px;color:var(--ink);white-space:nowrap}
+.ak-rt::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.ak-rt.yetki{--c:var(--red)}.ak-rt.sermaye{--c:var(--br)}.ak-rt.tedarik{--c:var(--ac)}.ak-rt.etki{--c:#8b5cf6}
+.ak-tab{margin:12px 0}.ak-tab summary{cursor:pointer;font-weight:600}
+.cm-who{display:block;font-weight:700;font-size:13px;margin-bottom:2px}
+.kr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0}
+.kr-card{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;background:var(--soft);border:1.5px solid var(--line);border-radius:20px;padding:16px 18px;cursor:pointer;font:inherit;color:var(--ink);transition:transform .25s,border-color .25s}
+.kr-card:hover{transform:translateY(-3px);border-color:var(--g2)}.kr-card b{font:700 18px/1.2 "Bricolage Grotesque",sans-serif}.kr-card span:not(.pill){color:var(--mut);font-size:14px}.kr-card small{color:var(--red);font-weight:700;margin-top:auto}
+.kr-strip{list-style:none;display:flex;gap:0;margin:14px 0 6px;padding:2px 2px 10px;overflow-x:auto;scroll-snap-type:x proximity}
+.kr-strip li{flex:1 0 98px;position:relative;text-align:center;font-size:12px;line-height:1.3;color:var(--mut);padding:0 4px;scroll-snap-align:center}
+.kr-strip li::before{content:"";position:absolute;top:17px;left:-50%;right:50%;height:3px;background:var(--line)}
+.kr-strip li:first-child::before{display:none}.kr-strip li.done::before,.kr-strip li.cur::before{background:linear-gradient(90deg,var(--g1),var(--g2))}
+.kr-strip button{position:relative;z-index:1;width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:var(--surf);color:var(--ink);font:700 14px "Bricolage Grotesque",sans-serif;cursor:pointer;margin-bottom:6px}
+.kr-strip li.done button{border-color:var(--g2)}.kr-strip li.cur button{background:linear-gradient(120deg,var(--g1),var(--g2));border-color:transparent;color:#fff}.kr-strip li.cur span{color:var(--ink);font-weight:700}
+.kr-step{background:var(--soft);border-radius:20px;padding:16px 18px;margin:6px 0 12px}.kr-step h4{font-size:21px;margin:8px 0 4px}.kr-step p{margin:.3em 0 .8em}
+.kr-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.kr-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.kr-nav button[disabled]{opacity:.4;cursor:default;transform:none}
+.kr-why p{font-size:14px}.kr-all{padding-left:20px}.kr-all li{margin:8px 0}
+@media (max-width:760px){.ak-lg small{display:none}.kr-step h4{font-size:19px}}
+@media (prefers-reduced-motion:reduce){.ak-e,.ak-n,.ak-n rect,.kr-card{transition:none}}
+:root[data-rm] .ak-e,:root[data-rm] .ak-n,:root[data-rm] .kr-card{transition:none}
+/* bağımlılık ve etki + dönüm noktası görünümleri */
+.bg-core{background:var(--soft);border:1.5px solid var(--line);border-radius:20px;padding:14px 18px;margin:14px 0 8px}
+.bg-core h4{font-size:22px;margin:4px 0 6px}.bg-core p{margin:0 0 6px;font-size:15px}.bg-core small{color:var(--mut);font-weight:600}
+.bg-key{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:12.5px;color:var(--mut);margin:0 0 10px}
+.bg-key i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px;background:var(--ac)}.bg-key i.piyasa{background:var(--br)}.bg-key i.kurum{background:var(--red)}
+.bg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.bg-col{min-width:0}
+.bg-h{font:800 14px "Bricolage Grotesque",sans-serif;text-transform:uppercase;letter-spacing:.06em;margin:0 0 10px;padding-bottom:6px;border-bottom:3px solid var(--ink)}
+.bg-h.dep::before{content:"\2192  "}.bg-h.out::after{content:"  \2192"}
+.bg-c{background:var(--surf);border:1.5px solid var(--line);border-left:5px solid var(--ac);border-radius:16px;padding:10px 14px;margin:0 0 10px;overflow-wrap:anywhere}
+.bg-c.piyasa{border-left-color:var(--br)}.bg-c.kurum{border-left-color:var(--red)}
+.bg-k{display:block;font-size:11.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.bg-c h5{margin:2px 0 4px;font:700 16px/1.25 "Bricolage Grotesque",sans-serif}.bg-c p{margin:0 0 4px;font-size:14px}
+@media (max-width:760px){.bg-grid{grid-template-columns:1fr}}
+.dn-list{display:grid;gap:14px;margin:12px 0}
+.dn-c{background:var(--surf);border:1.5px solid var(--line);border-top:4px solid var(--red);border-radius:20px;padding:14px 18px;overflow-wrap:anywhere}
+.dn-c.karar{border-top-color:var(--ac)}.dn-c.piyasa{border-top-color:var(--br)}
+.dn-top{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}.dn-top time{font-weight:800;font-size:13px;margin-right:4px}.dn-top .pill{margin:0}
+.dn-c h4{font-size:20px;margin:10px 0 8px}
+.dn-q{margin:0;display:grid;gap:8px}.dn-q>div{background:var(--soft);border-radius:14px;padding:8px 12px}
+.dn-q dt{font:800 13px "Bricolage Grotesque",sans-serif;color:var(--red);margin-bottom:2px}.dn-q dd{margin:0;font-size:14.5px}
+.dn-m{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.dn-m li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:14px;border-left:3px solid var(--br);padding-left:10px}
+.dn-m li span{flex:1 1 100%;color:var(--mut);font-size:13px}.dn-m b{font:800 15px "Bricolage Grotesque",sans-serif}.dn-m i{font-style:normal;color:var(--mut)}
+.dn-c .jx-links{align-items:center}.dn-c .jx-links a{font-size:13px;font-weight:600}.dn-c .ev-g{font-size:12px;color:var(--mut)}
+/* kısa/uzun vade, denge kartları, kısıt haritası */
+.vd-c,.dg-c{background:var(--surf);border:1.5px solid var(--line);border-radius:20px;padding:14px 18px;overflow-wrap:anywhere}
+.dg-c{margin:12px 0}.vd-c h4,.dg-c h4{font-size:20px;margin:10px 0 8px}
+.vd-iz{font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;border:2px solid var(--line)}
+.vd-iz.kalici{border-color:var(--red)}.vd-iz.kismi{border-color:var(--br)}.vd-iz.belirsiz{border-style:dashed;border-color:var(--mut)}.vd-iz.geri{border-color:var(--ac)}
+.vd-grid,.dg-low,.ks-grid{display:grid;gap:10px}.vd-grid,.dg-low{grid-template-columns:repeat(2,minmax(0,1fr))}.vd-grid.tek{grid-template-columns:1fr}
+.vd-col,.dg-low>div{background:var(--soft);border-radius:14px;padding:10px 14px;min-width:0}
+.vd-col.kisa{border-top:4px solid var(--br)}.vd-col.uzun{border-top:4px solid var(--ac)}
+.vd-col h5,.dg-s h5{margin:0;font:800 15px "Bricolage Grotesque",sans-serif}.vd-col small{color:var(--mut);font-weight:600}
+.vd-col ul,.dg-low ul{margin:6px 0;padding-left:18px;font-size:14px}.vd-col li,.dg-low li{margin:4px 0}
+.vd-ders{margin:10px 0 4px;font-size:14.5px}
+.dg-why{margin:0 0 10px;font-size:15px}
+.dg-grid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:stretch;margin-bottom:10px}
+.dg-s{border:1.5px solid var(--line);border-top:5px solid var(--ac);border-radius:16px;padding:10px 14px}.dg-s.b{border-top-color:var(--br)}
+.dg-s p{margin:8px 0 0;font-size:14px}.dg-s p b{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}.dg-s p b.bed{color:var(--red)}
+.dg-mid{align-self:center;font-size:26px;font-weight:800;color:var(--mut)}
+.dg-low>div>b{font:800 13px "Bricolage Grotesque",sans-serif}.dg-low p{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:4px}.dg-low .pill{margin:0}
+.ks-wrap{position:relative;overflow-x:auto;max-width:100%}.ks-ik{display:none}.ks-t{min-width:0;width:100%;border-collapse:collapse;font-size:13px;margin:0 0 12px}.ks-t th,.ks-t td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:center}
+.ks-t tbody th{text-align:left}.ks-t tr.on{background:var(--soft)}
+.ks-t tbody th button{border:0;background:none;padding:4px 0;color:var(--ink);font:700 13px inherit;font-family:inherit;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ks-t i,.ks-key i{display:inline-block;width:12px;height:12px;border-radius:50%;border:3px solid var(--br)}
+.ks-t i.ana,.ks-key i.ana{background:var(--red);border-color:var(--red)}
+.ks-key{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:12.5px;color:var(--mut);margin:0 0 8px}
+.ks-grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:10px 0}
+.ks-c{background:var(--surf);border:1.5px solid var(--line);border-radius:16px;padding:10px 14px;min-width:0;overflow-wrap:anywhere}
+.ks-c.bos{border-style:dashed}.ks-c h5{margin:0 0 6px;font:800 15px "Bricolage Grotesque",sans-serif}
+.ks-c>div{border-top:1px solid var(--line);padding:8px 0 0;margin-top:8px}.ks-c>div b{display:block;font-size:14px}.ks-c>div p{margin:3px 0 0;font-size:13.5px}
+.ks-ana{display:inline-block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:1px 8px;margin-bottom:4px}
+@media (max-width:760px){.vd-grid,.dg-low,.dg-grid{grid-template-columns:1fr}.dg-mid{justify-self:center;transform:rotate(90deg)}.ks-ik{display:inline;font-size:15px}.ks-ad{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.ks-t th,.ks-t td{padding:6px 3px}}
+@media (min-width:901px){.bm-uclu>.kart:last-child:nth-child(3n+1){grid-column:2}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.17/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/1.6.9/topojson.min.js"></script>
@@ -671,7 +775,7 @@ main{max-width:1440px;margin:0 auto;padding:0 18px}
 <div class="bm-ic">
 <nav class="bm-nav" aria-label="Sayfa menüsü">
 <a class="bm-marka" href="index.html">Eko-Log</a>
-<div class="bm-menu"><a href="#harita">Harita</a><a href="#harita" data-bm="akis">Akışlar</a><a href="#harita" data-bm="ulke">Ülkeler</a><a href="#harita" data-bm="route">Rota</a><a href="#harita" data-bm="sim">Kapatma</a><a href="#analiz">Analiz</a><a href="#hesap">Hesap</a><a href="index.html#/piyasa">Veri ve Pariteler</a></div>
+<div class="bm-menu"><a href="#harita">Harita</a><a href="#harita" data-bm="akis">Akışlar</a><a href="#harita" data-bm="ulke">Ülkeler</a><a href="#harita" data-bm="route">Rota</a><a href="#harita" data-bm="sim">Kapatma</a><a href="#analiz" data-bmm="koridor">Koridorlar</a><a href="#analiz" data-bmm="aktor">Aktörler</a><a href="#analiz" data-bmm="bagim">Bağımlılık</a><a href="#analiz" data-bmm="donum">Dönüm noktaları</a><a href="#analiz" data-bmm="vade">Kısa/uzun vade</a><a href="#analiz" data-bmm="denge">Dengeler</a><a href="#analiz" data-bmm="kisit">Engeller</a><a href="#analiz">Analiz</a><a href="#hesap">Hesap</a><a href="index.html#/piyasa">Veri ve Pariteler</a></div>
 <button class="tbtn" id="thm" type="button" aria-label="Tema değiştir">◐</button>
 </nav>
 </div>
@@ -693,6 +797,13 @@ main{max-width:1440px;margin:0 auto;padding:0 18px}
 <article class="kart rv"><span class="n">04</span><span class="ik" aria-hidden="true">⛔</span><h3>Boğaz kapat</h3><p>Bir geçit kapanırsa yollar nasıl uzar, kim ne kaybeder?</p><a class="bm-btn hafif kucuk" href="#harita" data-bm="sim">Senaryo kur</a></article>
 <article class="kart rv"><span class="n">05</span><span class="ik" aria-hidden="true">🇹🇷</span><h3>Türkiye paneli</h3><p>Petrol ve doğal gazda Türkiye’nin tedarik ve geçiş görünümü.</p><a class="bm-btn hafif kucuk" href="#analiz" data-bmm="turkiye">Paneli aç</a></article>
 <article class="kart rv"><span class="n">06</span><span class="ik" aria-hidden="true">⚖</span><h3>Karşılaştır</h3><p>İki ülkeyi yan yana koy; bağlantılarını ve akışlarını incele.</p><a class="bm-btn hafif kucuk" href="#analiz" data-bmm="karsi">Karşılaştır</a></article>
+<article class="kart rv"><span class="n">07</span><span class="ik" aria-hidden="true">🕸</span><h3>Aktör haritası</h3><p>Kurum, bakanlık, şirket ve piyasa aktörleri birbirine yetki, sermaye ya da tedarikle nasıl bağlı?</p><a class="bm-btn hafif kucuk" href="#analiz" data-bmm="aktor">Aktörleri aç</a></article>
+<article class="kart rv"><span class="n">08</span><span class="ik" aria-hidden="true">🛤</span><h3>Koridor anlatıları</h3><p>Bir boru hattını ya da deniz ve kara koridorunu başından sonuna, durak durak izle.</p><a class="bm-btn hafif kucuk" href="#analiz" data-bmm="koridor">Koridor seç</a></article>
+<article class="kart rv"><span class="n">09</span><span class="ik" aria-hidden="true">⇄</span><h3>Bağımlılık ve etki</h3><p>Bir sektör, ülke ya da düzenleme neye bağlı, neyi etkiliyor? İki yönlü kartlarla oku.</p><a class="bm-btn hafif kucuk" href="#analiz" data-bmm="bagim">Bağları aç</a></article>
+<article class="kart rv"><span class="n">10</span><span class="ik" aria-hidden="true">⚡</span><h3>Dönüm noktaları</h3><p>Yönü değiştiren tekil olaylar: ne oldu, neden o an kırılma yarattı, sonra ne değişti?</p><a class="bm-btn hafif kucuk" href="#analiz" data-bmm="donum">Kartları aç</a></article>
+<article class="kart rv"><span class="n">11</span><span class="ik" aria-hidden="true">⏳</span><h3>Kısa ve uzun vade</h3><p>Bir karar ya da şok ilk aylarda ne yaptı, yıllar içinde ne kalıcılaştı?</p><a class="bm-btn hafif kucuk" href="#analiz" data-bmm="vade">İki vadeyi aç</a></article>
+<article class="kart rv"><span class="n">12</span><span class="ik" aria-hidden="true">⚖️</span><h3>Denge kartları</h3><p>Büyüme ile fiyat istikrarı, esneklik ile hukuki belirlilik gibi hedefler birbirini nasıl zorlar?</p><a class="bm-btn hafif kucuk" href="#analiz" data-bmm="denge">Dengeleri aç</a></article>
+<article class="kart rv"><span class="n">13</span><span class="ik" aria-hidden="true">🚧</span><h3>Kısıt ve engeller</h3><p>Bir yatırımın ya da reformun önünde hangi hukuki, finansal, lojistik ve kapasite engelleri var?</p><a class="bm-btn hafif kucuk" href="#analiz" data-bmm="kisit">Haritayı aç</a></article>
 </div>
 </div>
 
@@ -778,7 +889,7 @@ main{max-width:1440px;margin:0 auto;padding:0 18px}
 </div>
 </div>
 </div>
-<div class="bm-baslik bm-blok rv" id="analiz"><span class="bm-ey">Analiz</span><h2>Karşılaştır, incele, indir</h2><p>Türkiye’nin enerji paneli, fiyat ve olay çizelgesi, iki ülkeyi yan yana karşılaştırma ve tabloları indirme.</p></div>
+<div class="bm-baslik bm-blok rv" id="analiz"><span class="bm-ey">Analiz</span><h2>Karşılaştır, incele, indir</h2><p>Türkiye’nin enerji paneli, fiyat ve olay çizelgesi, iki ülkeyi yan yana karşılaştırma, karşılıklı bağımlılık ve etki kartları, dönüm noktası kartları, kısa ve uzun vadeli etki görünümü, denge kartları, kısıt ve engeller haritası, aktör ve kurum ilişki haritası, adım adım koridor anlatıları ve tabloları indirme.</p></div>
 <div id="jx-more" class="card" role="region" aria-label="Karşılaştırma ve çıktılar">
 <div id="jx-mtabs" role="tablist" aria-label="Ek bölümler"></div>
 <div id="jx-mbody" role="tabpanel"></div>
@@ -1824,7 +1935,7 @@ return t+"</div>"}
 function dzSuf2(n){const u=n%10,o=n%100;if(u)return["","i","si","ü","ü","i","sı","si","i","u"][u];return{10:"u",20:"si",30:"u",40:"ı",50:"si",60:"ı",70:"i",80:"i",90:"ı",0:"ü"}[o]}
 
 /* ================= EK BÖLÜM (harita altı) ================= */
-const MORE=[["turkiye","Türkiye enerji"],["zaman","Fiyat ve olaylar"],["karsi","Ülke karşılaştır"],["indir","Excel ve çıktı"]];
+const MORE=[["turkiye","Türkiye enerji"],["zaman","Fiyat ve olaylar"],["donum","Dönüm noktaları"],["karsi","Ülke karşılaştır"],["bagim","Bağımlılık ve etki"],["vade","Kısa ve uzun vade"],["denge","Denge kartları"],["kisit","Kısıt ve engeller"],["aktor","Aktör ve kurumlar"],["koridor","Koridor anlatıları"],["indir","Excel ve çıktı"]];
 const mr={tab:"turkiye",a:"TUR",b:"RUS"};
 const MRV={};
 function moreShow(k){
@@ -1892,6 +2003,274 @@ MRV.indir=()=>{
 $("jx-mbody").innerHTML=`<h4>Excel’de açılan tablolar (CSV)</h4><p class="jx-m">Noktalı virgülle ayrılmış, Türkçe karakterli dosyalardır; ondalık ayırıcı virgüldür.</p>
 <div class="jx-start cm-dl">${Object.keys(CSVS).map(k=>`<button type="button" class="st" data-csv="${k}"><b>${CSVS[k][0]}</b><span>${CSVS[k][1]} · ${CSVS[k][2]}</span></button>`).join("")}</div>
 <h4>Yazdırma ve PDF</h4><p class="jx-m">Haritada açtığın ülke, geçit, hat ya da akış kartının altındaki “Yazdır / PDF” düğmesi yalnız o kartı yazdırır. Açılan pencerede hedef olarak “PDF olarak kaydet” seçebilirsin.</p>`};
+
+
+/* ================= AKTÖR VE KURUM İLİŞKİ HARİTASI + KORİDOR ANLATILARI ================= */
+const AKT={yetki:["Yetki","kural koyma, izin, denetim"],sermaye:["Sermaye","mülkiyet, ortaklık, finansman"],tedarik:["Tedarik","mal, hizmet ya da yük akışı"],etki:["Etki","dolaylı baskı, fiyat ya da risk"]};
+const AKN={dev:"Kurum",ulus:"Uluslararası",sirket:"Şirket",piyasa:"Piyasa",risk:"Risk",altyapi:"Altyapı"};
+/* düğüm: [id, ad, tür, sütun, açıklama, haritada bağlantı] · ilişki: [kimden, kime, tür, açıklama] */
+const AK=[
+{id:"bogaz",t:"Türk Boğazları geçiş rejimi",sub:"Kim kural koyuyor, kim uyguluyor, yükün sahibi kim?",
+ cols:["Kural","Uygulayan kurumlar","Taşıma ve piyasa","Karşı taraflar"],maps:["c:bos","r:blk"],kor:["blk"],
+ nodes:[
+ ["mon","Montrö Boğazlar Sözleşmesi (1936)","ulus",0,"Türk Boğazları’nın geçiş rejimini belirler: barış zamanında ticaret gemilerine geçiş serbestliği tanır, savaş gemileri için bildirim ve tonaj sınırları koyar.","c:bos"],
+ ["imo","IMO (Uluslararası Denizcilik Örgütü)","ulus",0,"Denizde seyir güvenliği ve çevre kurallarını belirler; Boğazlardaki gemi trafik düzeni de bu çerçevede yürür."],
+ ["dis","Dışişleri Bakanlığı","dev",1,"Montrö’nün uygulanmasında diplomatik muhatap; özellikle savaş gemisi geçiş bildirimleri bu kanaldan yürür."],
+ ["ula","Ulaştırma ve Altyapı Bakanlığı (Kıyı Emniyeti)","dev",1,"Boğazlardaki gemi trafik hizmetlerini işletir; geçiş sırası, çarpışma önleme ve seyir bilgisi bu merkezlerden yönetilir."],
+ ["sg","Sahil Güvenlik ve denetim birimleri","dev",1,"Denizde güvenlik, arama kurtarma ve denetim görevlerini yürütür."],
+ ["arm","Armatörler ve tanker işletmecileri","sirket",2,"Geçiş maliyetini, bekleme süresini ve sigorta şartlarını üstlenen taraf; rota ve zamanlama kararını verir."],
+ ["sig","P&I kulüpleri ve deniz sigortacıları","piyasa",2,"Kaza ve bekleme riskini fiyatlar. Sigorta belgesi talepleri geçiş kuyruklarını uzatabilir; 2022 sonundaki tanker kuyruğu bunun örneğiydi."],
+ ["ihr","Karadeniz ihracatçıları (tahıl, petrol, ürün)","piyasa",2,"Yükün sahibi; Boğazlar yavaşlarsa ya da kapanırsa alternatif yol çok daha pahalıdır."],
+ ["kiy","Karadeniz kıyıdaş devletleri","dev",3,"Rusya, Ukrayna, Romanya, Bulgaristan, Gürcistan ve Türkiye. Montrö’de savaş gemisi geçişi bakımından kıyıdaş olmayanlardan farklı konumdadırlar.","k:TUR"],
+ ["alc","Akdeniz, Avrupa ve Asya alıcıları","piyasa",3,"Tahıl ve enerjinin gittiği pazarlar; fiyat ve tedarik güvenliği Boğazlardan geçişe bağlıdır."]],
+ edges:[
+ ["mon","dis","yetki","uygulama ve bildirim muhatabı"],["mon","ula","yetki","geçiş serbestliği çerçevesi"],["imo","ula","yetki","trafik ve emniyet standartları"],
+ ["ula","arm","yetki","geçiş sırası ve talimatlar"],["sg","arm","yetki","güvenlik denetimi"],["mon","kiy","etki","kıyıdaş devlet ayrıcalıkları"],
+ ["dis","kiy","etki","diplomatik bildirim ve temas"],["sig","arm","etki","prim ve teminat şartı"],["ihr","arm","tedarik","yük sağlar"],
+ ["arm","alc","tedarik","yükü taşır"],["kiy","ihr","etki","ihracat politikası ve savaş riski"]]},
+{id:"gaz",t:"Güney Gaz Koridoru",sub:"Şah Deniz’den İtalya’ya: sahip, işletici, düzenleyici ve alıcı",
+ cols:["Saha ve ortaklar","Hat şirketleri","Düzenleme ve finans","Alıcılar"],maps:["e:tanap","e:tap","e:btc","f:tanap","f:tap","f:btc","f:az-gas"],kor:["sgc","btc"],
+ nodes:[
+ ["sd","Şah Deniz konsorsiyumu","sirket",0,"Hazar’daki Şah Deniz gaz sahasının ortaklığı; BP operatördür, SOCAR ve TPAO gibi ortaklar yer alır. Hattın başındaki gazın sahibidir."],
+ ["bp","BP","sirket",0,"Şah Deniz ve Güney Kafkasya Hattı’nın operatörü; ayrıca hat ortaklıklarında yer alır."],
+ ["socar","SOCAR (Azerbaycan)","sirket",0,"Azerbaycan’ın devlet petrol ve gaz şirketi; saha, TANAP ve TAP ortaklıklarında bulunur. Ülkenin ihracat gelirinin ana taşıyıcısıdır.","k:AZE"],
+ ["tpao","TPAO","sirket",0,"Türkiye’nin devlet petrol şirketi; Şah Deniz’de ortaktır."],
+ ["botas","BOTAŞ","sirket",1,"Türkiye’nin kamu boru hattı ve gaz ticaret şirketi; TANAP’ta ortaktır ve Türkiye’ye ayrılan gazı alır.","k:TUR"],
+ ["tanap","TANAP","sirket",1,"Türkiye’yi doğudan batıya geçen hat şirketi: Gürcistan sınırından Yunanistan sınırına gazı taşır.","e:tanap"],
+ ["tap","TAP (Trans-Adriyatik)","sirket",1,"Türkiye–Yunanistan sınırından Arnavutluk ve Adriyatik tabanı üzerinden İtalya’ya uzanan hat şirketi.","e:tap"],
+ ["ene","Enerji ve Tabii Kaynaklar Bakanlığı","dev",2,"Türkiye’nin enerji politikası ve hükümetlerarası anlaşmaların muhatabı."],
+ ["epdk","EPDK","dev",2,"Türkiye’de doğal gaz piyasasının düzenleyicisi: ithalat, iletim ve toptan satış lisanslarını verir."],
+ ["ab","Avrupa Komisyonu ve AB gaz kuralları","ulus",2,"AB iç enerji piyasası kurallarını ve proje destek statüsünü belirler; koridor AB’nin Rusya dışı arz çeşitlendirmesine hizmet eder."],
+ ["kb","Kalkınma bankaları","piyasa",2,"Hat yatırımlarını uzun vadeli kredilerle finanse eden çok taraflı kuruluşlar (ör. Avrupa Yatırım Bankası, Dünya Bankası grubu)."],
+ ["trp","Türkiye gaz pazarı","piyasa",3,"Türkiye için ayrılan hacim; Rusya, İran, LNG ve yerli kaynaklar arasında çeşitlendirme sağlar.","f:tr-gas"],
+ ["gr","Yunanistan ve komşu pazarlar","piyasa",3,"TAP üzerinden Yunanistan’a ve bağlantı hatlarıyla bölgeye ulaşan hacim."],
+ ["it","İtalya ve Güney Avrupa alıcıları","piyasa",3,"Hattın son noktasında teslim alan pazar; AB için Rusya dışı gaz.","f:az-gas"]],
+ edges:[
+ ["bp","sd","sermaye","operatör ve ortak"],["socar","sd","sermaye","ortak"],["tpao","sd","sermaye","ortak"],
+ ["sd","tanap","tedarik","gazı Gürcistan hattından teslim eder"],["bp","tanap","sermaye","ortak"],["socar","tanap","sermaye","ortak"],["botas","tanap","sermaye","ortak"],
+ ["bp","tap","sermaye","ortak"],["socar","tap","sermaye","ortak"],["tanap","trp","tedarik","Türkiye teslim noktaları"],["tanap","tap","tedarik","Yunanistan sınırında teslim"],
+ ["tap","gr","tedarik","Yunanistan teslimi"],["tap","it","tedarik","İtalya’da teslim"],["botas","trp","tedarik","toptan satış"],
+ ["ene","tanap","yetki","hükümetlerarası anlaşma çerçevesi"],["epdk","botas","yetki","ithalat ve iletim lisansları"],["ab","tap","yetki","AB kuralları ve proje statüsü"],
+ ["ab","it","etki","arz çeşitlendirme politikası"],["kb","tanap","sermaye","uzun vadeli kredi"],["kb","tap","sermaye","uzun vadeli kredi"]]},
+{id:"suveys",t:"Süveyş–Kızıldeniz konteyner zinciri",sub:"Rota kararını kim veriyor, riski kim fiyatlıyor, maliyet kime yansıyor?",
+ cols:["Kural ve risk","Geçit işletenler","Taşıyıcı ve piyasa","Yükün iki ucu"],maps:["c:sue","c:bab","r:suv","r:cape"],kor:["suv"],
+ nodes:[
+ ["imo","IMO","ulus",0,"Denizde can ve seyir emniyeti kurallarını belirler; gemilerin Kızıldeniz’de aldığı önlemler bu çerçevede yürür."],
+ ["jwc","Lloyd’s Ortak Savaş Komitesi (JWC)","piyasa",0,"Sigorta piyasasının “listelenmiş bölge” kararlarını verir; bir deniz alanı listeye girince savaş riski primi ve ek teminat şartı doğar."],
+ ["hus","Husiler (Yemen)","risk",0,"2023’ten beri Kızıldeniz ve Aden Körfezi’nde gemilere yönelik saldırılar hattın riskini belirleyen dış etkendir (sayfadaki geçit kartına bak).","c:bab"],
+ ["egy","Mısır devleti","dev",1,"Süveyş Kanalı’nın sahibi ve gelir alıcısı; kanal gelirleri ülkenin ana döviz kaynaklarından biridir.","k:EGY"],
+ ["sca","Süveyş Kanalı İdaresi","dev",1,"Kanalı işletir; geçiş ücretlerini ve indirim politikasını belirler, gemi trafiğini yönetir.","c:sue"],
+ ["hat","Konteyner hatları","sirket",2,"Rota kararını veren taraf: Süveyş ile Ümit Burnu arasında seçim yapar, sefer sürelerini ve kapasiteyi buna göre yeniden planlar.","r:cape"],
+ ["sig","Deniz sigortacıları","piyasa",2,"Savaş riski primi ve teminat şartını koyar; prim yükselirse rota kararı değişir."],
+ ["nav","Navlun piyasası","piyasa",2,"Kapasite ve sefer süresi değişince navlun fiyatları oynar; ek maliyet ithal mal fiyatlarına yansır."],
+ ["asy","Asya üreticileri ve ihracatçılar","piyasa",3,"Yükün çıktığı taraf; teslim süresi ve navlun maliyeti rekabet gücünü etkiler."],
+ ["avr","Avrupa ithalatçıları ve perakendeciler","piyasa",3,"Yükü alan taraf; gecikme stok, fiyat ve üretim planlarını etkiler."]],
+ edges:[
+ ["imo","hat","yetki","emniyet kuralları"],["jwc","sig","etki","listelenmiş bölge kararı"],["hus","jwc","etki","tehdit listeye yansır"],["hus","hat","etki","saldırı riski rotayı değiştirir"],
+ ["egy","sca","yetki","sahiplik ve politika"],["sca","egy","sermaye","geçiş geliri"],["sca","hat","tedarik","kanal geçiş hizmeti"],["sig","hat","etki","prim ve teminat şartı"],
+ ["asy","hat","tedarik","yük sağlar"],["hat","avr","tedarik","yükü taşır"],["hat","nav","etki","kapasite kaybı navlunu iter"],["nav","avr","etki","ithal fiyatına yansır"]]},
+{id:"hurmuz",t:"Hürmüz enerji zinciri",sub:"Üreticiden Asya rafinerisine: boğaz, bypass hatları, sigorta ve acil stok",
+ cols:["Üreticiler","Geçit ve altyapı","Taşıma ve sigorta","Alıcılar ve kriz yönetimi"],maps:["c:hrm","e:ew","e:hf","r:gulf","f:hrm-o"],kor:["hrm"],
+ nodes:[
+ ["opec","OPEC ve OPEC+","ulus",0,"Üretici ülkelerin üretim politikalarını eşgüdümleyen grup; Körfez üreticilerinin ihracat hacmini etkiler."],
+ ["aramco","Saudi Aramco","sirket",0,"Suudi Arabistan’ın devlet şirketi; Hürmüz’ü atlayan Doğu-Batı hattını işletir.","e:ew"],
+ ["adnoc","ADNOC","sirket",0,"Abu Dhabi’nin ulusal petrol şirketi; Habşan–Füceyra hattıyla Umman Körfezi’ne ulaşır.","e:hf"],
+ ["korf","Diğer Körfez üreticileri (Irak, Kuveyt, Katar, İran)","sirket",0,"İhracatını büyük ölçüde boğazdan yapan üreticiler; alternatif çıkışları sınırlıdır."],
+ ["hrm","Hürmüz Boğazı","altyapi",1,"Körfez’in açık denize tek çıkışı; petrol, ürün ve LNG buradan geçer.","c:hrm"],
+ ["ew","Doğu-Batı hattı (Yanbu çıkışı)","altyapi",1,"Basra Körfezi’ndeki petrolü Kızıldeniz kıyısına taşıyarak boğazı atlayan hat.","e:ew"],
+ ["hf","Habşan–Füceyra hattı","altyapi",1,"Abu Dhabi petrolünü Umman Körfezi’ne çıkaran hat; kapasitesi boğazdan geçen hacmin küçük bir kısmıdır.","e:hf"],
+ ["tan","Tanker işletmecileri","sirket",2,"Yükü gemiye alan ve rota seçen taraf; boğazdan geçiş ya da bypass terminali kararını verir."],
+ ["sig","Savaş riski sigortacıları","piyasa",2,"Prim ve teminat şartlarını koyar; prim yükselince geçiş maliyeti artar ve bazı gemiler kaçınır."],
+ ["asy","Asya rafinerileri ve alıcılar","piyasa",3,"Çin, Hindistan, Japonya ve Güney Kore’nin rafinerileri; Körfez petrolüne en çok bağımlı alıcılar.","r:gulf"],
+ ["iea","IEA ve üye ülke stokları","ulus",3,"Üye ülkeler net ithalatları kadar acil stok tutar; arz kesintisinde koordineli stok kullanımı bu çerçevede yapılır."]],
+ edges:[
+ ["opec","aramco","etki","üretim politikası"],["opec","korf","etki","üretim politikası"],["aramco","ew","sermaye","sahip ve işletir"],["adnoc","hf","sermaye","sahip ve işletir"],
+ ["aramco","hrm","tedarik","Körfez terminallerinden ihracat"],["adnoc","hrm","tedarik","boğazdan ihracat"],["korf","hrm","tedarik","ihracatın ana yolu"],
+ ["ew","tan","tedarik","Yanbu’da yükleme"],["hf","tan","tedarik","Füceyra’da yükleme"],["hrm","tan","tedarik","boğaz geçişi"],["sig","tan","etki","prim ve teminat"],
+ ["tan","asy","tedarik","yükü taşır"],["iea","asy","etki","acil stok koordinasyonu"]]},
+{id:"gumruk",t:"İthalat denetimi ve gümrük süreci (Türkiye)",sub:"Bir düzenlemenin sahada nasıl işlediği: kural, kurum, firma, fiyat",
+ cols:["Politika ve kural","Uygulayan kurumlar","Sahadaki aktörler","Karşı taraflar"],maps:[],kor:["mid"],
+ nodes:[
+ ["cum","Cumhurbaşkanlığı kararları","dev",0,"İthalat rejimi, ek gümrük vergisi ve korunma önlemlerinde çerçeveyi kararlarla belirler."],
+ ["gb","AB–Türkiye Gümrük Birliği","ulus",0,"Sanayi ürünlerinde AB’nin ortak gümrük tarifesiyle uyumu gerektirir; Türkiye’nin tarife hareket alanını sınırlar."],
+ ["dto","Dünya Ticaret Örgütü (DTÖ)","ulus",0,"Bağlı tarife tavanlarını ve ticaret önlemlerinin kurallarını belirler."],
+ ["tic","Ticaret Bakanlığı","dev",1,"Dış ticaret politikasını yürütür; gümrük idaresi ve ithalat denetimi bu çatı altındadır.","k:TUR"],
+ ["gum","Gümrük idaresi","dev",1,"Beyannameleri işler, tarife sınıflandırmasını yapar, vergileri tahakkuk ettirir ve eşyayı denetler."],
+ ["urn","Ürün güvenliği ve teknik denetim","dev",1,"Ürünlerin teknik düzenlemelere ve güvenlik şartlarına uygunluğunu denetler."],
+ ["tar","Tarım ve Orman Bakanlığı","dev",1,"Gıda, tarım ve bitki sağlığı ürünlerinin sınırda kontrolünden sorumludur."],
+ ["ith","İthalatçı firmalar","sirket",2,"Beyanı veren, vergiyi ödeyen ve ürünü piyasaya süren taraf."],
+ ["mus","Gümrük müşavirleri","sirket",2,"İthalatçı adına beyan ve evrak işlemlerini yürütür."],
+ ["loj","Lojistik ve nakliye firmaları","sirket",2,"Yükü sınır kapısına ve limana getiren, bekleme ve aktarma maliyetini üstlenen taraf."],
+ ["ban","Bankalar","piyasa",2,"Akreditif, döviz ve ödeme işlemleriyle ithalatı finanse eder."],
+ ["ted","Yurt dışı tedarikçiler","piyasa",3,"Malı gönderen taraf; Türkiye’nin gümrük ve teknik şartları teslim planını belirler."],
+ ["tuk","Yurt içi üreticiler ve tüketiciler","piyasa",3,"Vergi ve denetim maliyetinin son fiyattaki karşılığını gören taraf."]],
+ edges:[
+ ["cum","tic","yetki","politika çerçevesi"],["gb","cum","etki","tarife uyum yükümlülüğü"],["dto","cum","etki","bağlı tarife sınırları"],["tic","gum","yetki","gümrük idaresi"],
+ ["tic","urn","yetki","ürün güvenliği politikası"],["gum","ith","yetki","beyan, vergi, denetim"],["urn","ith","yetki","uygunluk şartı"],["tar","ith","yetki","sınır kontrolü"],
+ ["mus","ith","tedarik","beyan hizmeti"],["loj","ith","tedarik","taşıma ve bekleme"],["ban","ith","sermaye","ödeme ve finansman"],["ted","loj","tedarik","yükü teslim eder"],
+ ["ith","tuk","tedarik","mal ve girdi"],["cum","tuk","etki","vergi maliyeti"]]}
+];
+const akS={d:"bogaz",sel:null,rel:{yetki:1,sermaye:1,tedarik:1,etki:1}};
+const akWrap=(s,m)=>{const w=s.split(" "),o=[];let c="";w.forEach(x=>{if((c+" "+x).trim().length>m&&c){o.push(c);c=x}else c=(c+" "+x).trim()});if(c)o.push(c);return o.slice(0,3)};
+function akLayout(d){
+const CW=244,NW=172,PT=40,SL=88,per=d.cols.map((_,c)=>d.nodes.filter(n=>n[3]===c)),rows=Math.max.apply(null,per.map(a=>a.length)),pos={};
+per.forEach((a,c)=>a.forEach((n,i)=>{const ln=akWrap(n[1],24);pos[n[0]]={x:c*CW+CW/2,y:PT+(i+.5)*(rows*SL/a.length),w:NW,h:28+ln.length*14,ln:ln,c:c}}));
+return{W:d.cols.length*CW,H:PT+rows*SL+8,CW:CW,pos:pos}}
+function akGeom(a,b){
+if(a.c===b.c){const x=a.x+a.w/2;return[x,a.y,x+48,a.y,x+48,b.y,x,b.y]}
+const r=a.c<b.c,x1=r?a.x+a.w/2:a.x-a.w/2,x2=r?b.x-b.w/2:b.x+b.w/2,dx=Math.max(40,Math.abs(x2-x1)*.5)*(r?1:-1);
+return[x1,a.y,x1+dx,a.y,x2-dx,b.y,x2,b.y]}
+const akPath=g=>`M${g[0]} ${g[1]}C${g[2]} ${g[3]} ${g[4]} ${g[5]} ${g[6]} ${g[7]}`;
+const akBez=(g,t)=>{const u=1-t;return[u*u*u*g[0]+3*u*u*t*g[2]+3*u*t*t*g[4]+t*t*t*g[6],u*u*u*g[1]+3*u*u*t*g[3]+3*u*t*t*g[5]+t*t*t*g[7]]};
+MRV.aktor=()=>{
+const d=AK.find(x=>x.id===akS.d)||AK[0],L=akLayout(d),sel=akS.sel&&d.nodes.some(n=>n[0]===akS.sel)?akS.sel:null;akS.sel=sel;
+const E=d.edges.filter(e=>akS.rel[e[2]]),hot=e=>sel&&(e[0]===sel||e[1]===sel),hn=new Set(sel?[sel]:[]);E.filter(hot).forEach(e=>{hn.add(e[0]);hn.add(e[1])});
+const nm=id=>d.nodes.find(x=>x[0]===id)[1];
+const nbox=d.nodes.map(n=>{const p=L.pos[n[0]];return[p.x-p.w/2-3,p.y-p.h/2-3,p.x+p.w/2+3,p.y+p.h/2+3]}),placed=[],ov=(a,b)=>!(a[2]<b[0]||a[0]>b[2]||a[3]<b[1]||a[1]>b[3]);
+const lab=E.filter(hot).map(e=>{const g=akGeom(L.pos[e[0]],L.pos[e[1]]),w=e[3].length*5.7+10;
+ for(const t of [.5,.42,.58,.34,.66,.26,.74,.18,.82]){const q=akBez(g,t),b=[q[0]-w/2,q[1]-13,q[0]+w/2,q[1]+5];
+  if(b[0]<0||b[2]>L.W)continue;
+  if(!placed.some(a=>ov(a,b))&&!nbox.some(a=>ov(a,b))){placed.push(b);return`<text class="ak-el" x="${q[0].toFixed(1)}" y="${q[1].toFixed(1)}" text-anchor="middle">${h(e[3])}</text>`}}
+ return""}).join("");
+const mk=Object.keys(AKT).map(k=>`<marker id="ak-m-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ak-ar ${k}"/></marker>`).join("");
+const svg=`<svg class="ak-svg${sel?" sel":""}" viewBox="0 0 ${L.W} ${L.H}" role="group" aria-label="${h(d.t)}: ${d.nodes.length} aktör, ${E.length} ilişki. Ayrıntı için bir aktör seç; tüm ilişkiler aşağıdaki tabloda da var."><defs>${mk}</defs>
+${d.cols.map((c,i)=>`<text class="ak-colh" x="${i*L.CW+L.CW/2}" y="20" text-anchor="middle">${h(c)}</text>`).join("")}
+${E.map(e=>`<path class="ak-e ${e[2]}${hot(e)?" hot":""}" d="${akPath(akGeom(L.pos[e[0]],L.pos[e[1]]))}" marker-end="url(#ak-m-${e[2]})"/>`).join("")}
+${d.nodes.map(n=>{const p=L.pos[n[0]],top=p.y-p.h/2;return`<g class="ak-n t-${n[2]}${n[0]===sel?" cur":""}${hn.has(n[0])?" hot":""}" data-akn="${n[0]}" tabindex="0" role="button" aria-pressed="${n[0]===sel}" aria-label="${h(n[1])}, ${AKN[n[2]]}"><rect x="${p.x-p.w/2}" y="${top}" width="${p.w}" height="${p.h}" rx="14"/><text class="ak-ty" x="${p.x}" y="${top+14}" text-anchor="middle">${AKN[n[2]]}</text><text x="${p.x}" y="${top+29}" text-anchor="middle">${p.ln.map((s,i)=>`<tspan x="${p.x}" dy="${i?14:0}">${h(s)}</tspan>`).join("")}</text></g>`}).join("")}
+${lab}</svg>`;
+let det;
+if(sel){const n=d.nodes.find(x=>x[0]===sel),out=d.edges.filter(e=>e[0]===sel),inn=d.edges.filter(e=>e[1]===sel);
+ const li=(e,o)=>`<li><span class="ak-rt ${e[2]}">${AKT[e[2]][0]}</span><button type="button" class="st jx-l" data-akn="${o}">${h(nm(o))}</button><em>${h(e[3])}</em></li>`;
+ det=`<div class="ak-det" aria-live="polite"><span class="pill b">${AKN[n[2]]}</span><h4>${h(n[1])}</h4><p>${h(n[4])}</p>${n[5]?`<div class="jx-links">${link(n[5],"Haritada göster")}</div>`:""}
+ <div class="cm-row"><div><span class="cm-who">Yönelttiği ilişkiler (${out.length})</span>${out.length?`<ul class="ak-ul">${out.map(e=>li(e,e[1])).join("")}</ul>`:'<p class="jx-m">Bu aktör zincirin sonunda; dışa yönelen ilişki yok.</p>'}</div><div><span class="cm-who">Kendisine yönelen ilişkiler (${inn.length})</span>${inn.length?`<ul class="ak-ul">${inn.map(e=>li(e,e[0])).join("")}</ul>`:'<p class="jx-m">Bu aktör zincirin başında; kendisine yönelen ilişki yok.</p>'}</div></div><p class="jx-m">Çizgi üzerinde sığmayan kısa etiketler yalnızca bu listede görünür.</p></div>`}
+else det=`<p class="jx-m ak-hint">Bir aktöre dokun: yetki, sermaye, tedarik ve etki ilişkileri vurgulanır, açıklaması burada listelenir. Aynı aktöre yeniden dokunursan seçim kalkar.</p>`;
+const kor=(d.kor||[]).map(k=>KR.find(x=>x.id===k)).filter(Boolean);
+$("jx-mbody").innerHTML=`<div class="cm-pick"><h3>Aktör ve kurum ilişki haritası</h3><button type="button" class="st" data-csv="aktor">CSV indir</button><button type="button" class="st" data-print="jx-mbody">Yazdır / PDF</button></div>
+<p class="jx-m ak-intro">Bir dosyada yer alan kurum, bakanlık, şirket ve piyasa aktörlerinin birbirine yetki, sermaye, tedarik ya da etki ilişkisiyle nasıl bağlandığını gösterir. Şema öğreticidir ve ilişkileri sadeleştirir; sahiplik payları, lisanslar ve kurum adları değişebilir, karar vermeden önce kurumun kendi açıklamasına bak.</p>
+<div class="jx-links" role="group" aria-label="Dosya seç">${AK.map(a=>`<button type="button" class="st${a.id===d.id?" on":""}" data-aks="${a.id}" aria-pressed="${a.id===d.id}">${h(a.t)}</button>`).join("")}</div>
+<p class="ak-sub"><b>${h(d.t)}.</b> ${h(d.sub)}</p>
+<div class="ak-leg" role="group" aria-label="İlişki türleri (aç ya da kapat)">${Object.keys(AKT).map(k=>`<button type="button" class="ak-lg ${k}" data-akr="${k}" aria-pressed="${!!akS.rel[k]}"><svg viewBox="0 0 34 10" aria-hidden="true"><path class="ak-e ${k}" d="M1 5H33" style="opacity:1"/></svg><span><b>${AKT[k][0]}</b><small>${AKT[k][1]}</small></span></button>`).join("")}</div>
+<div class="ak-wrap" tabindex="-1">${svg}</div>
+<p class="jx-m ak-key">${Object.keys(AKN).map(k=>`<span class="ak-kt t-${k}"><i></i>${AKN[k]}</span>`).join("")}</p>
+${det}
+${kor.length?`<div class="jx-now"><b>Bu dosyayla ilgili koridor anlatıları</b><div class="jx-links">${kor.map(k=>`<button type="button" class="st jx-l" data-kro="${k.id}">${h(k.t)}</button>`).join("")}</div></div>`:""}
+<details class="ak-tab"><summary>Tüm ilişkileri tablo olarak gör (${d.edges.length})</summary><div class="sc card"><table><thead><tr><th>Kimden</th><th>İlişki</th><th>Kime</th><th>Açıklama</th></tr></thead><tbody>${d.edges.map(e=>`<tr><td>${h(nm(e[0]))}</td><td><span class="ak-rt ${e[2]}">${AKT[e[2]][0]}</span></td><td>${h(nm(e[1]))}</td><td>${h(e[3])}</td></tr>`).join("")}</tbody></table></div></details>`;
+};
+
+/* ---- koridor anlatıları ---- */
+const KT={uretim:"Üretim",terminal:"Terminal",hat:"Hat",gecit:"Geçit",sinir:"Sınır kapısı",liman:"Liman",deniz:"Deniz geçişi",pazar:"Pazar"};
+/* durak: [ad, tür, ülke, ekonomik rol, haritada bağlantı] */
+const KR=[
+{id:"btc",t:"Bakü–Tiflis–Ceyhan petrol hattı",tag:"Petrol boru hattı",sum:"Hazar petrolünün Rusya’ya ve Hürmüz’e uğramadan Akdeniz’e çıkışı.",src:[["EL","btc"]],go:"e:btc",ak:"gaz",maps:["e:btc","f:btc"],
+ stops:[
+ ["Azeri–Çırağ–Güneşli sahaları","uretim","Azerbaycan","Hazar’ın Azerbaycan sektöründeki açık deniz sahaları hattın ana petrol kaynağıdır; üretim düşerse hattın doluluğu da düşer."],
+ ["Sangaçal terminali","terminal","Azerbaycan","Bakü yakınında; deniz sahalarından gelen petrol burada toplanır, işlenir ve ihraç hatlarına dağıtılır."],
+ ["Azerbaycan ve Gürcistan geçişi","hat","Azerbaycan–Gürcistan","Hat Azerbaycan’dan Gürcistan’a geçer ve Tiflis çevresinden Türkiye sınırına uzanır. Gürcistan transit ülke olarak hizmet geliri elde eder ve güzergâh güvenliğine ortak olur.","e:btc"],
+ ["Türkiye sınırı ve Anadolu geçişi","sinir","Gürcistan–Türkiye","Hat Ardahan’dan Türkiye’ye girer ve Doğu ile İç Anadolu üzerinden güneye iner; en uzun bölüm Türkiye’dedir. Türkiye transit geliri alır.","e:btc"],
+ ["Ceyhan deniz terminali","terminal","Türkiye","Hattın Akdeniz’deki çıkışı: petrol depolanır ve tankerlere yüklenir. Tek terminal olması, burada yaşanacak bir aksamayı hattın tamamına yayar.","e:btc"],
+ ["Akdeniz tanker rotası ve pazarlar","pazar","Akdeniz","Petrol tankerlerle Avrupa rafinerilerine ve daha uzak alıcılara gider; Avrupa’ya giden yük için Hürmüz ve Süveyş’e uğramaz.","f:btc"]]},
+{id:"sgc",t:"Güney Gaz Koridoru",tag:"Doğal gaz boru hattı",sum:"Hazar gazının Gürcistan, Türkiye, Yunanistan ve Arnavutluk üzerinden İtalya’ya ulaşan hattı.",src:[["EL","tanap"],["EL","tap"]],go:"e:tanap",ak:"gaz",maps:["e:tanap","e:tap","f:tanap","f:tap","f:az-gas"],
+ stops:[
+ ["Şah Deniz sahası","uretim","Azerbaycan","Hazar’daki dev gaz sahası; ikinci aşama üretimi koridorun Avrupa ayağını mümkün kıldı."],
+ ["Sangaçal gaz terminali","terminal","Azerbaycan","Denizden gelen gaz burada işlenir ve Güney Kafkasya Hattı’na verilir."],
+ ["Güney Kafkasya Hattı","hat","Azerbaycan–Gürcistan","Gazı Gürcistan üzerinden Türkiye sınırına taşır; Gürcistan transit ülke olarak gelir elde eder.","e:tanap"],
+ ["TANAP: Türkiye geçişi","hat","Türkiye","Gürcistan sınırından Yunanistan sınırına uzanır. Türkiye gazın bir bölümünü kendi şebekesine alır, kalanı Avrupa’ya geçirir; bu yüzden hat hem ithalat hem transit geliri anlamına gelir.","e:tanap"],
+ ["Kipoi–İpsala bağlantı noktası","sinir","Türkiye–Yunanistan","TANAP’ın bittiği, TAP’ın başladığı nokta. Sınırı geçerken gaz farklı bir işletme ve düzenleme rejimine girer."],
+ ["TAP: Yunanistan, Arnavutluk, Adriyatik","hat","Yunanistan–Arnavutluk–İtalya","Hat dağlık araziyi ve Adriyatik tabanını aşar; Arnavutluk’a transit ve altyapı yatırımı getirir.","e:tap"],
+ ["Melendugno çıkışı","pazar","İtalya","Gaz İtalyan şebekesine girer; AB için Rusya dışı kaynak çeşitlendirmesi böylece fiilen gerçekleşir.","f:az-gas"]]},
+{id:"mid",t:"Orta Koridor",tag:"Kara, demiryolu ve Hazar geçişi",sum:"Çin’i Rusya’yı ve Süveyş’i atlayarak Hazar, Kafkasya ve Türkiye üzerinden Avrupa’ya bağlayan çok aktarmalı hat.",src:[["TR","mid"]],go:"r:mid",ak:"gumruk",maps:["r:mid"],
+ stops:[
+ ["Alaşankou–Dostık sınır kapısı","sinir","Çin–Kazakistan","Çin’den gelen demiryolu yükleri burada Kazakistan hattına geçer. Ray genişliği farkı yüzünden aktarma ya da dingil değişimi gerekir; bekleme burada başlar."],
+ ["Aktau ve Kuryk limanları","liman","Kazakistan","Hazar’ın doğu kıyısındaki limanlar; yükler trenden gemiye aktarılır. Liman ve gemi kapasitesi koridorun hacmini sınırlar."],
+ ["Hazar geçişi","deniz","Hazar Denizi","Feribot ve ro-ro gemileri yükü karşı kıyıya taşır. Gemi sayısı ve sefer sıklığı koridorun en bilinen darboğazlarındandır."],
+ ["Bakü limanı (Alat)","liman","Azerbaycan","Hazar’ın batı kıyısındaki ana kapı; yükler buradan Azerbaycan ve Gürcistan demiryoluna verilir."],
+ ["Gürcistan demiryolu","hat","Gürcistan","Yük Gürcistan’ı doğudan batıya geçer; Poti ve Batum limanları Karadeniz’e ayrı bir çıkış sağlar."],
+ ["Bakü–Tiflis–Kars hattı ve Kars","sinir","Gürcistan–Türkiye","2017’de açılan hat Gürcistan’ı Türkiye’ye bağlar; sınırda gümrük ve tarife farkları aktarma süresini belirler.","r:mid"],
+ ["Marmaray ve Avrupa çıkışı","pazar","Türkiye–Bulgaristan","Boğaz altından geçen demiryolu tüpü yükün İstanbul’u aşmasını sağlar; Edirne’deki Kapıkule kapısı AB’ye karayolu geçişidir."]]},
+{id:"suv",t:"Süveyş–Kızıldeniz konteyner koridoru",tag:"Konteyner deniz yolu",sum:"Doğu Asya’nın hazır mal ihracatının Malakka, Bab el-Mendeb ve Süveyş üzerinden Avrupa’ya gidişi.",src:[["TR","suv"]],go:"r:suv",ak:"suveys",maps:["r:suv","c:sue","c:bab","c:mal","r:cape"],
+ stops:[
+ ["Şanghay ve Ningbo","liman","Çin","Dünyanın en yoğun konteyner limanlarından; Avrupa’ya giden hazır mal buradan çıkar."],
+ ["Malakka Boğazı ve Singapur","gecit","Singapur–Malezya–Endonezya","Asya–Avrupa hattının zorunlu geçidi; Singapur aktarma ve yakıt ikmal merkezi olarak yükü yeniden dağıtır.","c:mal"],
+ ["Hint Okyanusu ve Aden Körfezi","deniz","Açık deniz","Güvenlik riski burada başlar: gemiler sigorta, koruma ve rota seçimini bu bölgenin tehdit düzeyine göre planlar."],
+ ["Bab el-Mendeb","gecit","Yemen–Cibuti–Eritre","Kızıldeniz’in güney kapısı. 2023’ten beri saldırılar gemileri Ümit Burnu’na yöneltti; sayfadaki veriler dönüşün tam olmadığını gösteriyor.","c:bab"],
+ ["Süveyş Kanalı","gecit","Mısır","Kanal Mısır için ana döviz kaynaklarından biridir; geçiş ücreti ve indirim politikası taşıyıcıların rota kararını etkiler.","c:sue"],
+ ["Port Said ve Akdeniz aktarması","liman","Mısır","Akdeniz çıkışındaki aktarma limanları; yük buradan Avrupa ve Doğu Akdeniz limanlarına dağıtılır."],
+ ["Pire ve Rotterdam","liman","Yunanistan–Hollanda","Avrupa’ya giriş kapıları; Pire’de Çinli bir taşıyıcı şirketin yatırımı var, Rotterdam ise iç Avrupa dağıtımının merkezidir.","r:suv"]]},
+{id:"hrm",t:"Hürmüz–Asya enerji koridoru",tag:"Petrol ve LNG deniz yolu",sum:"Körfez’in petrol ve LNG’sinin Hürmüz’den çıkıp Hint Okyanusu ve Malakka üzerinden Asya’ya ulaşması.",src:[["TR","gulf"]],go:"r:gulf",ak:"hurmuz",maps:["r:gulf","c:hrm","e:ew","e:hf","f:hrm-o"],
+ stops:[
+ ["Körfez sahaları ve ihracat terminalleri","uretim","Suudi Arabistan, Irak, BAE, Kuveyt, Katar, İran","Üretici ülkelerin devlet şirketleri petrolü ve LNG’yi terminallerde gemiye yükler; bütçeleri bu ihracata bağlıdır."],
+ ["Hürmüz Boğazı","gecit","İran–Umman","Körfez’in açık denize tek çıkışı. Kapanma ya da kısıtlama, Asya’nın enerji faturasını ve Körfez bütçelerini birlikte vurur.","c:hrm"],
+ ["Bypass hatları: Doğu-Batı ve Habşan–Füceyra","hat","Suudi Arabistan–BAE","Boğazı atlayan hatlar yedek çıkış sağlar ama kapasiteleri boğazdan geçen hacmin yalnızca bir kısmıdır.","e:ew"],
+ ["Füceyra ve Umman Körfezi","liman","BAE","Habşan–Füceyra hattının çıkışı; büyük bir yakıt ikmal merkezi olduğu için hem yük hem hizmet ticareti burada toplanır.","e:hf"],
+ ["Hint Okyanusu geçişi","deniz","Açık deniz","Tankerler Asya limanlarına bu uzun hatta ilerler; sefer süresi ve sigorta primi navlun maliyetini belirler."],
+ ["Malakka Boğazı ve Doğu Asya","gecit","Singapur–Malezya–Endonezya","Çin, Japonya ve Güney Kore’ye giden yükün önemli bölümü buradan geçer; ikinci darboğaz zinciri kurar.","c:mal"],
+ ["Asya rafinerileri","pazar","Çin, Hindistan, Japonya, Güney Kore","Rafineriler stok, alternatif tedarik ve fiyat kararlarını burada verir; acil stok sistemleri son halka olarak devreye girer.","r:gulf"]]},
+{id:"blk",t:"Karadeniz–Türk Boğazları koridoru",tag:"Tahıl, petrol ve ürün deniz yolu",sum:"Karadeniz limanlarından çıkan yükün İstanbul ve Çanakkale boğazlarından Akdeniz’e açılması.",src:[["TR","blk"]],go:"r:blk",ak:"bogaz",maps:["r:blk","c:bos","e:cpc","f:cpc"],
+ stops:[
+ ["Karadeniz çıkış limanları","liman","Rusya–Ukrayna–Romanya–Bulgaristan","Novorossiysk, Odesa bölgesi ve Köstence gibi limanlar tahıl, gübre, metal ve petrol yükünü gemiye verir."],
+ ["CPC terminali","terminal","Rusya","Kazak petrolünün Karadeniz çıkışı; hattın ucu savaş bölgesine yakın olduğu için hava saldırısı ve fırtına riski taşır.","e:cpc"],
+ ["İstanbul Boğazı","gecit","Türkiye","Dar ve yoğun bir geçit; gemi trafik hizmetleri sırayı yönetir. Tanker kuyruğu ve kaza riski burada birikir.","c:bos"],
+ ["Marmara Denizi","deniz","Türkiye","İki boğaz arasındaki bekleme, demirleme ve limanlara ayrılma alanı; Marmara limanları hem geçen yükü hem Türkiye’nin kendi ticaretini taşır."],
+ ["Çanakkale Boğazı","gecit","Türkiye","Boğazlar sisteminin ikinci kapısı; Montrö kuralları burada da uygulanır.","c:bos"],
+ ["Ege, Akdeniz ve Süveyş","pazar","Akdeniz","Yükler Avrupa’ya, Süveyş üzerinden Asya’ya ya da Cebelitarık yoluyla Atlantik’e açılır.","r:blk"]]}
+];
+const kr={id:null,step:0};
+const elInfo=r=>{const o=r[0]==="EL"?EL.find(x=>x.id===r[1]):TR.find(x=>x.id===r[1]);return o||null};
+function krRecs(k){return k.src.map(elInfo).filter(Boolean)}
+MRV.koridor=()=>{
+const c=kr.id&&KR.find(x=>x.id===kr.id);
+if(!c){
+ $("jx-mbody").innerHTML=`<div class="cm-pick"><h3>Koridor anlatıları</h3><button type="button" class="st" data-csv="koridor">CSV indir</button></div>
+ <p class="jx-m">Bir lojistik hattını, boru hattını ya da sınır kapısı zincirini başından sonuna, duraklarının ekonomik rolüyle birlikte adım adım izle. Her anlatının bir bağlantısı var; paylaşabilirsin.</p>
+ <div class="kr-grid">${KR.map((k,i)=>`<button type="button" class="kr-card" data-kro="${k.id}"><span class="pill">${h(k.tag)}</span><b>${h(k.t)}</b><span>${h(k.sum)}</span><small>${k.stops.length} durak · anlatıyı aç →</small></button>`).join("")}</div>`;return}
+const s=Math.max(0,Math.min(kr.step,c.stops.length-1)),st=c.stops[s],recs=krRecs(c);
+const why=recs.map(o=>o.eko).filter(Boolean).join(" "),risk=recs.map(o=>o.risk).filter(Boolean).join(" ");
+const meta=recs.map(o=>[o.len,o.cap||o.vol].filter(Boolean).join(" · ")).filter(Boolean);
+$("jx-mbody").innerHTML=`<div class="cm-pick"><h3>${h(c.t)}</h3><button type="button" class="st" data-kro="">← Tüm koridorlar</button><button type="button" class="st" data-krcopy="1">Bağlantıyı kopyala</button><button type="button" class="st" data-print="jx-mbody">Yazdır / PDF</button></div>
+<p><span class="pill b">${h(c.tag)}</span> ${h(c.sum)}</p>
+${meta.length?`<p class="jx-m">Haritadaki kayıt: ${meta.map(h).join(" / ")}</p>`:""}
+<ol class="kr-strip" aria-label="Güzergâh durakları">${c.stops.map((p,i)=>`<li class="${i<s?"done":i===s?"cur":""}"><button type="button" data-krs="${i}" aria-label="${i+1}. durak: ${h(p[0])}"${i===s?' aria-current="step"':""}>${i+1}</button><span>${h(p[0])}</span></li>`).join("")}</ol>
+<article class="kr-step" aria-live="polite"><div class="kr-meta"><span class="pill b">${KT[st[1]]}</span><span class="pill">${h(st[2])}</span><span class="jx-m">Durak ${s+1} / ${c.stops.length}</span></div>
+<h4>${h(st[0])}</h4><p>${h(st[3])}</p>${st[4]?`<div class="jx-links">${link(st[4],"Haritada göster")}</div>`:""}
+<div class="kr-nav"><button type="button" class="st" data-krn="-1"${s===0?" disabled":""}>← Önceki durak</button><button type="button" class="btn" data-krn="1"${s===c.stops.length-1?" disabled":""}>Sonraki durak →</button></div></article>
+<div class="cm-row kr-why">${why?`<div><span class="cm-who">Neden önemli</span><p>${h(why)}</p></div>`:""}${risk?`<div><span class="cm-who">Risk ve darboğaz</span><p>${h(risk)}</p></div>`:""}</div>
+<div class="jx-links">${c.go?link(c.go,"Tüm koridoru haritada göster"):""}${c.ak?`<button type="button" class="st jx-l" data-aks="${c.ak}" data-akopen="1">Aktör haritasını aç</button>`:""}</div>
+<details class="ak-tab"><summary>Tüm durakları liste olarak gör</summary><ol class="kr-all">${c.stops.map(p=>`<li><b>${h(p[0])}</b> <small>${KT[p[1]]} · ${h(p[2])}</small><br>${h(p[3])}</li>`).join("")}</ol></details>
+<p class="jx-m">Anlatı öğreticidir; duraklar şematik, miktar ve risk notları sayfadaki harita kayıtlarından alınır.</p>`};
+function krScroll(){const m=$("jx-more");if(m)m.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+function openKor(id,fromHash){
+kr.id=id||null;kr.step=0;moreShow("koridor");
+try{if(!fromHash)history.replaceState(null,"",id?"#koridor-"+id:"#analiz")}catch(e){}
+krScroll()}
+function krHash(){const m=/^#koridor-([a-z0-9]+)$/.exec(location.hash||"");if(m&&KR.some(k=>k.id===m[1]))openKor(m[1],true)}
+function krTail(id){
+const ks=KR.filter(k=>k.maps.indexOf(id)>-1),as=AK.filter(a=>a.maps.indexOf(id)>-1);
+if(!ks.length&&!as.length)return"";
+return`<div class="jx-now"><b>Derinleş</b><div class="jx-links">${ks.map(k=>`<button type="button" class="st jx-l" data-kro="${k.id}">Koridor anlatısı: ${h(k.t)}</button>`).join("")}${as.map(a=>`<button type="button" class="st jx-l" data-aks="${a.id}" data-akopen="1">Aktör haritası: ${h(a.t)}</button>`).join("")}</div></div>`}
+function akFocus(id){const n=root.querySelector('g[data-akn="'+id+'"]');if(n)n.focus({preventScroll:true})}
+root.addEventListener("click",e=>{
+const t=e.target;if(!t.closest)return;
+const n=t.closest("[data-akn]");
+if(n){const id=n.dataset.akn,g=n.tagName.toLowerCase()==="g";akS.sel=g&&akS.sel===id?null:id;MRV.aktor();akFocus(id);return}
+const a=t.closest("[data-aks]");
+if(a){akS.d=a.dataset.aks;akS.sel=null;if(a.dataset.akopen){moreShow("aktor");krScroll()}else MRV.aktor();return}
+const r=t.closest("[data-akr]");
+if(r){const k=r.dataset.akr;akS.rel[k]=akS.rel[k]?0:1;MRV.aktor();const b=root.querySelector('[data-akr="'+k+'"]');if(b)b.focus({preventScroll:true});return}
+const o=t.closest("[data-kro]");
+if(o){openKor(o.dataset.kro);return}
+const s=t.closest("[data-krs]");
+if(s){kr.step=+s.dataset.krs;MRV.koridor();const b=root.querySelector('[data-krs="'+kr.step+'"]');if(b)b.focus({preventScroll:true});return}
+const v=t.closest("[data-krn]");
+if(v){const c=KR.find(x=>x.id===kr.id);kr.step=Math.max(0,Math.min(c.stops.length-1,kr.step+(+v.dataset.krn)));MRV.koridor();const b=root.querySelector('[data-krn="'+v.dataset.krn+'"]');if(b&&!b.disabled)b.focus({preventScroll:true});return}
+const cp=t.closest("[data-krcopy]");
+if(cp){const u=location.href.split("#")[0]+"#koridor-"+kr.id;const done=()=>{$("jx-status").textContent="Bağlantı kopyalandı.";cp.textContent="Kopyalandı ✓"};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,()=>{window.prompt("Bağlantıyı kopyala:",u)});else window.prompt("Bağlantıyı kopyala:",u)}});
+root.addEventListener("keydown",e=>{
+if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("g[data-akn]")){e.preventDefault();e.target.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
+window.addEventListener("hashchange",krHash);
+Object.assign(CSVS,{
+aktor:["Aktör ve kurum ilişkileri","tüm dosyalar","aktor-iliskileri.csv",()=>[["Dosya","Kimden","İlişki türü","Kime","Açıklama"]].concat(...AK.map(d=>d.edges.map(e=>[d.t,d.nodes.find(n=>n[0]===e[0])[1],AKT[e[2]][0],d.nodes.find(n=>n[0]===e[1])[1],e[3]])))],
+koridor:["Koridor durakları","güzergâh ve ekonomik rol","koridor-duraklari.csv",()=>[["Koridor","Sıra","Durak","Tür","Ülke","Ekonomik rol"]].concat(...KR.map(k=>k.stops.map((p,i)=>[k.t,i+1,p[0],KT[p[1]],p[2],p[3]])))]});
 
 /* ---- yalnız seçilen bölümü yazdır ---- */
 function printPart(id){
@@ -2054,6 +2433,427 @@ donem:["Savaş öncesi ve 2026","karşılaştırma satırları","once-2026-karsi
 turkiye:["Türkiye ithalatı","gaz 2025, petrol 2025 ve Nisan 2026","turkiye-enerji-ithalati.csv",()=>[["Yakıt","Dönem","Ülke / grup","Miktar","Birim","Kaynak bağlantısı"]].concat(flById("tr-gas").from.map(a=>["Doğalgaz","2025",a[0]==="AZE"?"Azerbaycan ve diğerleri (hesap)":FP[a[0]][2],a[1],"milyar m³",FS.osw[1]]),[["2025",TROIL25,"trp"],["Nisan 2026",TROIL26,"tra"]].flatMap(p=>p[1].map(v=>["Petrol ve ürünleri",p[0],v[0]==="_REST"?"Diğer (hesap)":FP[v[0]][2],v[1],"milyon ton",FS[p[2]][1]])))],
 fiyat:["Fiyat serileri","Brent ve Avrupa gazı","fiyat-serileri.csv",()=>[["Seri","Dönem","Değer","Birim","Kaynak bağlantısı"]].concat(BRENT.map(v=>["Brent",v[0],v[1],"$/varil",FS.fred[1]]),GASEU.map(v=>["Avrupa doğalgazı",v[0],v[1],"$/MMBtu",FS[v[0]<"2023"?"wb24":"wb"][1]]),B26.map(v=>["Brent",v[0]==="Ç4*"?"2026 Ç4 (tahmin içerir)":"2026 "+v[0],v[1],"$/varil",FS.steo[1]]),G26.map(v=>["Avrupa doğalgazı",v[0]+" 2026",v[1],"$/MMBtu",FS.wb[1]]))],
 olay:["Olay zaman çizgisi","2020–2026","olaylar.csv",()=>[["Tarih","Olay","Kaynak"]].concat(EV.map(e=>[e[0],e[1],e[3]?FS[e[3]][1]:"genel bilgi (ayrıca doğrulanmadı)"]))]});
+
+/* ================= KARŞILIKLI BAĞIMLILIK VE ETKİ ALANI + DÖNÜM NOKTALARI ================= */
+const BGK={girdi:"Girdi ve tedarik",piyasa:"Piyasa ve fiyat",kurum:"Kurum ve düzenleme"};
+const serV=(id,y)=>{const f=flById(id);return f&&f.ser?f.ser[FY.indexOf(y)]:null};
+const srcUrls=a=>(a||[]).filter(k=>FS[k]).map(k=>FS[k][1]).join(" ");
+/* kart: {k:tür, t:başlık, x:açıklama, go:[haritada bağlantılar], ak:aktör haritası} */
+const BG=[
+{id:"tur",n:"Türkiye enerji sistemi",tag:"Ülke",
+ sum:"Gazın ve petrolün büyük bölümünü dışarıdan alan; aynı zamanda Boğazlar, TürkAkım ve Ceyhan çıkışıyla başkalarının akışına yol olan bir ülke.",
+ dep:[
+ {k:"girdi",t:"Rus boru gazı",x:"2025’te 57,96 milyar m³ gazın 21,16’sı Rusya’dan geldi (≈%36,5, bu sayfada hesaplandı). Gazprom sözleşmeleri 2026 sonuna kadar uzatıldı.",go:["f:tr-gas"]},
+ {k:"girdi",t:"Rus ham petrolü ve ürünleri",x:`2025’te petrol ve ürün ithalatının 15,23 milyon tonu Rusya’dandı (toplam 31,94; ≈%48, hesap). Nisan 2026’da da Rusya ilk sırada: ${nf(TROIL26[0][1],3)} milyon ton.`,go:["k:RUS"]},
+ {k:"kurum",t:"İran gazı: biten sözleşme, yaptırım uyarısı",x:"Tebriz–Ankara hattından 2025’te ≈7,7 milyar m³ geldi. Yıllık 9,5 milyar m³’lük sözleşme Temmuz 2026 sonunda bitti; akış geçmişten kalan “telafi gazı” olarak sürüyor ve ABD’nin yaptırım uyarısı var.",go:["f:tab","k:IRN"]},
+ {k:"piyasa",t:"LNG piyasası",x:"ABD LNG’si 9,19, diğer LNG 3,5 milyar m³ (2025); birlikte ≈%22 (hesap). Azerbaycan ve diğer kaynaklar ≈16,4 milyar m³.",go:["f:az-gas"]}],
+ etki:[
+ {k:"girdi",t:"TürkAkım: Avrupa’ya geçen gaz",x:"TürkAkım’ın Avrupa kolundan 2025’te ≈18 milyar m³ gaz güney ve güneydoğu Avrupa’ya aktı (%8,3 artış). Bu rakam Türkiye’nin kendi aldığı gazı içermez.",go:["f:ts"]},
+ {k:"girdi",t:"Azeri gazının geçişi",x:"Azerbaycan’ın 2026 ilk yarıdaki 12,7 milyar m³’lük gaz ihracatından 4,9’u Türkiye’ye (3’ü TANAP’la), 5,9’u Avrupa’ya gitti.",go:["f:az-gas","f:tanap"]},
+ {k:"girdi",t:"Ceyhan çıkışı",x:"Irak petrolü Kerkük–Ceyhan hattıyla Ceyhan’dan ihraç ediliyor; hat 17 Kasım 2026’da 120 bin v/g ile yeniden başladı. BTC’nin Türkiye bölümünden Ocak–Ekim 2025’te 172,79 milyon varil geçti.",go:["f:kyh","f:btc"]},
+ {k:"kurum",t:"Boğazlar rejimi",x:"Karadeniz’in tek denize çıkışı Türk Boğazları’ndan yılda ≈40 bin gemi geçer; geçiş Montrö Sözleşmesi (1936) rejimine bağlıdır.",go:["c:bos"],ak:"bogaz"},
+ {k:"piyasa",t:"Rus ürünlerinin en büyük alıcısı",x:"Rusya’nın rafine ürün ihracatının %27’si Türkiye’ye gitti (birikimli, 2025 sonuna kadar); ham petrolde pay %6.",go:["f:ru-prod","f:ru-crude"]}],
+ mut:"Bağ iki yönlü: Türkiye gazının ≈%36,5’ini Rusya’dan alırken, Rusya’nın petrol ürünü ihracatının %27’si Türkiye’ye gidiyor.",
+ src:["osw","tass","gcap","casp","crea","azg","natk","btc"]},
+{id:"ab",n:"Avrupa gaz piyasası ve Rus gazı yasağı",tag:"Sektör · Düzenleme",
+ sum:"2025 tedarik haritası Norveç ve ABD LNG’sine yaslanıyordu; Rus gazına yasak 2026’da devreye girdi.",
+ dep:[
+ {k:"girdi",t:"Norveç boru gazı",x:"89,3 milyar m³; AB gazının %30,9’u ile en büyük tek tedarikçi (2025, boru + LNG).",go:["f:eu-gas","f:no-gas"]},
+ {k:"piyasa",t:"ABD LNG’si",x:"75,6 milyar m³ (%26,2). AB’nin 140 milyar m³’ü aşan LNG ithalatının ≈%58’i ABD’den.",go:["f:us-lng"]},
+ {k:"piyasa",t:"Katar LNG’si ve Hürmüz",x:"Katar 10,6 milyar m³ (%3,7) sağladı. Katar LNG’sinin %93’ü Hürmüz’den çıkar; Ras Laffan 2 Mart 2026 saldırısından beri devre dışı, mücbir sebep sürüyor.",go:["f:qa-lng","c:hrm"]},
+ {k:"kurum",t:"Rus gazına yasak",x:"Ocak 2026 tarihli düzenleme Rus boru gazını ve LNG’sini 18 Mart 2026’dan itibaren, geçiş süreleriyle yasaklıyor. 2025’te Rusya hâlâ 36,0 milyar m³ (%12,5) sağlamıştı.",go:["f:eu-gas"]}],
+ etki:[
+ {k:"piyasa",t:"Avrupa gaz fiyatı",x:"TTF bir ay vadeli fiyatı 27 Ekim 2026’da 95,83 €/MWh’ydi (1 Ekim’den beri ≈+%31); 28 Ekim’de gün içinde 100 €’yu aştı."},
+ {k:"piyasa",t:"Rus LNG’sinin satış haritası",x:"Rus LNG’sinin birikimli payları: AB %49, Çin %23, Japonya %18. AB yasağı sonrası tablonun değiştiği belirtiliyor.",go:["f:ru-lng"]},
+ {k:"girdi",t:"Rus boru gazı alıcıları",x:"Birikimli paylar: AB %35, Çin %31, Türkiye %28. Ukrayna transiti 1 Ocak 2025’te sona erdi; TürkAkım Avrupa kolu 2025’te ≈18 milyar m³ taşıdı.",go:["f:ru-pipe","e:ukr","f:ts"]},
+ {k:"girdi",t:"Azeri gazı için pazar",x:"AB’nin Azerbaycan’dan aldığı 11,3 milyar m³ (%3,9) 2025’te; Azerbaycan’ın 2026 ilk yarıdaki ihracatından 5,9 milyar m³ Avrupa’ya gitti.",go:["f:az-gas"]}],
+ mut:"Bağ iki yönlü: AB alım kararlarıyla Rusya’nın, Katar’ın ve Azerbaycan’ın satış haritasını belirliyor; Katar LNG’sinin devre dışı kalması gibi dış kesintiler ise kendi tedarik seçeneklerini daraltıyor.",
+ src:["eu","eial","natq","sole","ttf","crea","casp","azg"]},
+{id:"korfez",n:"Körfez petrolü ve LNG’si",tag:"Sektör",
+ sum:"Savaş öncesinde dünya sıvı petrol tüketiminin yaklaşık beşte biri ve küresel LNG’nin yaklaşık beşte biri Hürmüz’den geçiyordu; alternatifler sınırlı.",
+ dep:[
+ {k:"girdi",t:"Hürmüz geçişi",x:"2025 ilk yarıda ≈20,9 mn v/g petrol bu boğazdan geçti. 2025’te en çok Suudi Arabistan (6,23), Irak (3,63) ve BAE (3,24) gönderdi (ham petrol + ürün, mn v/g).",go:["c:hrm","f:hrm-o"]},
+ {k:"girdi",t:"Bypass hatları",x:"Boru hatlarıyla boğazı aşma imkânı 3,5–5,5 mn v/g (IEA). Doğu-Batı hattı 6 Ekim 2026’da 5,8 mn v/g pompaladı (azami 7); Habşan–Füceyra’nın tasarım kapasitesi 1,5 mn v/g.",go:["f:ew","f:hf"]},
+ {k:"piyasa",t:"Asya alıcıları",x:"Ham petrol ve kondensatın ≈%89’u Asya’ya gidiyor; Çin, Hindistan, Japonya ve Güney Kore birlikte %74 alıyor (2025 ilk yarı).",go:["f:hrm-o"]},
+ {k:"kurum",t:"Savaş, abluka ve ateşkes kararları",x:"28 Şubat 2026’da başlayan savaş, ABD’nin Nisan ve Temmuz’daki deniz ablukası kararları ve ateşkes görüşmeleri akışı belirliyor. Haziran’daki geçici ateşkesten sonra akış arttı, Temmuz’da çatışmalar yeniden başladı.",go:["k:IRN"]}],
+ etki:[
+ {k:"piyasa",t:"Petrol fiyatı",x:"Brent 8 Mart 2026’da dört yıl sonra ilk kez 100 doları aştı; 2026 Ç2 ortalaması 102,93 $, Ekim ortalaması 124 $. 4 Kasım’da fiyat 100 doların altına indi."},
+ {k:"girdi",t:"Asya’nın LNG girdisi",x:"Hürmüz LNG’sinin ≈%90’ı Asya’ya gidiyor (Asya’nın LNG ithalatının ≈%27’si). Bangladeş, Hindistan ve Pakistan LNG’lerinin yaklaşık üçte ikisini buradan alıyor.",go:["f:hrm-g"]},
+ {k:"kurum",t:"IEA acil stok salımı",x:"IEA 11 Mart 2026’da 400 milyon varil acil stok salımına karar verdi; bu, boru hatlarıyla aşılamayan açığın ≈23–26 gününe denk (bu sayfada hesaplandı).",go:["c:hrm"]},
+ {k:"girdi",t:"Kızıldeniz çıkışı ve Babülmendeb",x:"Yanbu çıkışlı petrol Babülmendeb’e bağlı; Hürmüz krizi bu geçidin önemini büyüttü ama güvenlik zayıf.",go:["c:bab"]},
+ {k:"girdi",t:"Irak ihracatı",x:"Irak’ın petrol ihracatı Şubat 2026’daki 3,36 mn v/g’den Nisan’da 131 bin v/g’ye düştü; Kerkük–Ceyhan hattı 17 Kasım’da yeniden petrol vermeye başladı.",go:["f:kyh","k:IRQ"]}],
+ mut:"Bağ iki yönlü: Körfez, Asya’nın petrol ve LNG girdisini sağlıyor; kesinti ise petrol, LNG ve gübre fiyatını, Asya’nın ithalat faturasını ve Körfez bütçelerini birlikte etkiliyor.",
+ src:["eiaw","ieaf","iea","disc","aj1","natk","steo","wiki"]},
+{id:"cin",n:"Çin’in enerji ithalatı",tag:"Ülke",
+ sum:"Petrolün ve gazın kritik bölümü Malakka, Rusya ve Orta Asya hatları gibi birkaç koridora bağlı.",
+ dep:[
+ {k:"girdi",t:"Malakka Boğazı",x:"Malakka’dan geçen ithalat hacminin %48’i Çin’e gitti; boğaz ≈23 mn v/g taşıdı (2025 ilk yarı). “Malakka ikilemi”: ithal petrolün büyük kısmı tek dar geçide bağlı.",go:["c:mal"]},
+ {k:"girdi",t:"Rus petrolü",x:"Rusya’dan 2024’te 108,5 milyon ton (≈2,2 mn v/g) ham petrol geldi; Çin’in ham petrol ithalatının ≈%20’si, pay 2025 Ç3’te %17’ye geriledi.",go:["f:ru-cn"]},
+ {k:"girdi",t:"Rus ve Orta Asya gazı",x:"Sibirya’nın Gücü 1’den 2025’te 38,8 milyar m³ geldi; Sibirya’nın Gücü 2 (50 milyar m³) henüz sonuçlanmadı. Ocak–Eylül 2025 boru gazı ithalat değeri: Rusya 7,29, Türkmenistan 6,46 milyar $.",go:["f:ps1","f:cn-gas"]},
+ {k:"piyasa",t:"Körfez petrolü",x:"Çin ve Hindistan, Hürmüz’den geçen ham petrolün %44’ünü aldı (IEA, 2025).",go:["f:hrm-o"]}],
+ etki:[
+ {k:"piyasa",t:"Rusya’nın satış haritası",x:"Rus ham petrolünün %47’si, Rus boru gazının %31’i, Rus LNG’sinin %23’ü Çin’e gitti (birikimli, 2025 sonuna kadar).",go:["f:ru-crude","f:ru-pipe","f:ru-lng"]},
+ {k:"girdi",t:"Ümit Burnu trafiği",x:"Ümit Burnu’ndan geçen ham petrolün >%40’ı Çin’e gidiyor; rota Süveyş’e güvenli alternatif.",go:["f:cap-o"]},
+ {k:"girdi",t:"Kazakistan–Çin hattı",x:"Kazakistan–Çin petrol hattı Ocak–Ağustos 2026’da 13,1 milyon ton taşıdı (≈0,40 mn v/g); Kazakistan’ın 2025 ihracatından Çin’e 3,8 milyon ton gitti.",go:["f:kcp","f:kz-oil"]}],
+ mut:"Çin hem alıcı hem belirleyici: Rusya, Kazakistan ve Türkmenistan’ın satış yönünü şekillendiriyor; kendi akışı ise dar geçitlere bağlı.",
+ src:["eiaw","oswc","pos","tca","iea","crea","kzd","kzc"]},
+{id:"sue",n:"Süveyş Kanalı ve Mısır",tag:"Ülke",
+ sum:"Asya–Avrupa deniz ticaretinin ana kısayolu; Mısır’ın döviz gelirinde büyük pay sahibi.",
+ dep:[
+ {k:"girdi",t:"Babülmendeb güvenliği",x:"Babülmendeb, Süveyş trafiğinin ön şartı. Husilerin Yemen’deki ilerleyişi ve gemi saldırıları yeniden artıyor; geçişlerin önemi büyüdü ama güvenlik zayıf.",go:["c:bab"]},
+ {k:"piyasa",t:"Gemi sayısı",x:"2024’te 13.213, 2025’te 12.758 gemi geçti; Ağustos 2026’da 1.232.",go:["c:sue"]},
+ {k:"kurum",t:"Hürmüz krizinin gölgesi",x:"Kanal, Husi saldırıları ile Hürmüz krizi arasında kalıyor; toparlanma Babülmendeb güvenliğine bağlı.",go:["c:hrm"]}],
+ etki:[
+ {k:"piyasa",t:"Mısır’ın döviz geliri",x:"Mısır’ın açıklamasına göre kriz boyunca kanal gelirinde kayıp ≈10 milyar $ oldu; geçişler arttıkça gelir ve dış denge düzelir.",go:["k:EGY"]},
+ {k:"girdi",t:"LNG yolu",x:"2023’ten beri Süveyş’ten geçen LNG neredeyse tamamen Mısır ya da Ürdün’e gidiyor.",go:["f:sue-g"]},
+ {k:"piyasa",t:"Ümit Burnu’na kayış",x:`2023’ten 2024’e Süveyş + SUMED petrolü ${nf(serV("sue-o","2023"),1)}’den ${nf(serV("sue-o","2024"),1)} mn v/g’ye inerken Ümit Burnu ${nf(serV("cap-o","2023"),1)}’den ${nf(serV("cap-o","2024"),1)} mn v/g’ye çıktı.`,go:["c:cap","f:cap-o"]},
+ {k:"girdi",t:"Asya–Avrupa deniz ticareti",x:"Asya–Avrupa deniz ticaretinin ana kısayolu; trafik düştüğünde rota Ümit Burnu’na kayar, süre ve yakıt maliyeti navluna yansır.",go:["r:suv"]}],
+ mut:"Bağ iki yönlü: Mısır’ın geliri küresel yük akışının yönüne bağlı; küresel yükün yolu da Mısır’ın kanalının güvenliğine ve Babülmendeb’e bağlı.",
+ src:["eiaw"]},
+{id:"montro",n:"Montrö rejimi ve Karadeniz çıkışı",tag:"Düzenleme",
+ sum:"1936 tarihli sözleşme, Karadeniz’in tek denize çıkışı olan Türk Boğazları’ndan geçişin kuralını belirler.",
+ dep:[
+ {k:"kurum",t:"Sözleşme ve uygulayan kurumlar",x:"Montrö, barış zamanında ticaret gemilerine geçiş serbestliği tanır; savaş gemileri için bildirim ve tonaj sınırları koyar. Dışişleri diplomatik muhatap, Kıyı Emniyeti gemi trafik hizmetlerini işletir.",ak:"bogaz",go:["c:bos"]},
+ {k:"kurum",t:"IMO çerçevesi",x:"IMO seyir güvenliği ve çevre kurallarını belirler; Boğazlardaki gemi trafik düzeni bu çerçevede yürür.",ak:"bogaz"},
+ {k:"piyasa",t:"Karadeniz’deki savaş",x:"Savaş sigorta primini yükseltir; tanker yoğunluğu çevre ve kaza riski yaratır. Savaş gemisi kısıtları siyasi ağırlık taşır.",go:["c:bos"]}],
+ etki:[
+ {k:"girdi",t:"Karadeniz çıkışı",x:"Ukrayna ve Rusya’nın tahıl-enerji ihracatı ile Kazak petrolü (CPC) buradan geçer; yılda ≈40 bin gemi. Boğazlardan geçen petrol 3,7 mn v/g (2025 ilk yarı), en büyük ihracatçı Kazakistan.",go:["c:bos","r:blk","f:bos-o"]},
+ {k:"girdi",t:"CPC petrolü",x:"CPC 2025’te 70,52 milyon ton taşıdı; Kazakistan’ın 76,3 milyon tonluk ihracatının 64,8’i bu hatla gitti. İtalya toplam ihracatın %37,8’ini aldı.",go:["f:cpc","f:kz-oil"]},
+ {k:"kurum",t:"Tahıl anlaşması",x:"Karadeniz Tahıl Girişimi 22 Temmuz 2022’de İstanbul’da imzalandı; Rusya 17 Temmuz 2023’te çekildi.",go:["k:UKR"]}],
+ mut:"Düzenleme iki yönlü okunur: kural gemilerin geçişini belirler; savaş, sigorta ve tanker yoğunluğu da kuralın pratik ağırlığını belirler.",
+ src:["cpc","kzd","eiaw","wiki"]},
+{id:"rus",n:"Rusya’nın enerji ihracatı",tag:"Ülke",
+ sum:"Satışı alıcı piyasalara, taşıma yollarına ve AB kararlarına bağlı; kendisi de bazı alıcıların girdisini belirliyor.",
+ dep:[
+ {k:"piyasa",t:"Ham petrol alıcıları",x:"Birikimli (yaptırım dönemi) paylar: Çin %47, Hindistan %38, Türkiye %6, AB %6.",go:["f:ru-crude"]},
+ {k:"piyasa",t:"Ürün alıcıları",x:"Rus petrol ürünlerinin %27’si Türkiye’ye, %13’ü Çin’e, %11’i Brezilya’ya, %8’i Hindistan’a gitti.",go:["f:ru-prod"]},
+ {k:"kurum",t:"AB ambargosu ve G7 fiyat tavanı",x:"5 Aralık 2022’de AB’nin Rus deniz yolu ham petrolü ambargosu ve G7 fiyat tavanı başladı.",go:["f:ru-crude"]},
+ {k:"kurum",t:"AB gaz yasağı ve transit",x:"Ukrayna üzerinden gaz transiti 1 Ocak 2025’te sona erdi; AB, Rus boru gazını ve LNG’sini 18 Mart 2026’dan itibaren geçiş süreleriyle yasaklıyor.",go:["f:eu-gas","e:ukr"]},
+ {k:"girdi",t:"Taşıma yolları",x:"Baltık çıkışı Danimarka Boğazları’ndan, Karadeniz çıkışı Türk Boğazları’ndan geçer. Drujba Ocak 2026 sonunda İHA hasarıyla durdu, Nisan’da yeniden başladı.",go:["c:dan","c:bos","f:dr"]}],
+ etki:[
+ {k:"girdi",t:"Türkiye’nin gazı",x:"Türkiye’nin 57,96 milyar m³’lük gaz ithalatının 21,16’sı Rusya’dan.",go:["f:tr-gas"]},
+ {k:"piyasa",t:"Çin’in petrolü",x:"Rusya → Çin ham petrolü 2024’te 108,5 milyon ton (≈2,2 mn v/g); Çin’in ham petrol ithalatının ≈%20’si.",go:["f:ru-cn"]},
+ {k:"girdi",t:"Orta Avrupa’nın petrolü",x:"Drujba: Macaristan ve Slovakya’ya akış Mayıs 2026’da normale döndü.",go:["f:dr"]},
+ {k:"piyasa",t:"AB’nin kalan Rus gazı",x:"2025’te AB 36,0 milyar m³ (%12,5) Rus gazı aldı; TürkAkım Avrupa kolu ≈18 milyar m³ taşıdı.",go:["f:eu-gas","f:ts"]}],
+ mut:"Bağ iki yönlü: Rusya’nın geliri alıcıların kararlarına bağlı; Türkiye gazı, Macaristan ve Slovakya petrolü gibi alıcıların bir kısmı da Rus girdisine bağlı.",
+ src:["crea","eu","oswc","osw","dru","casp","wiki"]}
+];
+const bgLn=id=>{const f=find(id);return id.indexOf("f:")===0?link(id,flShort(f.o)+" · "+f.o.n.replace(/ \(.*\)/,"")):link(id)};
+const bgGo=c=>{const a=(c.go||[]).filter(id=>find(id)).map(bgLn);if(c.ak)a.push(`<button type="button" class="st jx-l" data-aks="${c.ak}" data-akopen="1">Aktör haritası</button>`);return a.length?`<div class="jx-links">${a.join("")}</div>`:""};
+const bgCard=c=>`<article class="bg-c ${c.k}"><span class="bg-k">${BGK[c.k]}</span><h5>${h(c.t)}</h5><p>${h(c.x)}</p>${bgGo(c)}</article>`;
+mr.bg="tur";
+MRV.bagim=()=>{
+const e=BG.find(x=>x.id===mr.bg)||BG[0];
+$("jx-mbody").innerHTML=`<div class="cm-pick"><h3>Karşılıklı bağımlılık ve etki alanı</h3><button type="button" class="st" data-csv="bagim">CSV indir</button><button type="button" class="st" data-print="jx-mbody">Yazdır / PDF</button></div>
+<p class="jx-m">Bir sektörün, ülkenin ya da düzenlemenin neye bağlı olduğunu ve neyi etkilediğini yan yana oku. Kartlar haritadaki kayıtlara bağlanır.</p>
+<div class="jx-links" role="group" aria-label="Varlık seç">${BG.map(x=>`<button type="button" class="st jx-l" data-bge="${x.id}" aria-pressed="${x.id===e.id}">${h(x.n)}</button>`).join("")}</div>
+<div class="bg-core"><span class="pill b">${h(e.tag)}</span><h4>${h(e.n)}</h4><p>${h(e.sum)}</p><small>${e.dep.length} bağımlılık · ${e.etki.length} etki alanı</small></div>
+<p class="bg-key" aria-hidden="true"><i class="girdi"></i>${BGK.girdi} <i class="piyasa"></i>${BGK.piyasa} <i class="kurum"></i>${BGK.kurum}</p>
+<div class="bg-grid"><div class="bg-col" role="group" aria-label="Neye bağlı"><h4 class="bg-h dep">Neye bağlı</h4>${e.dep.map(bgCard).join("")}</div><div class="bg-col" role="group" aria-label="Neyi etkiliyor"><h4 class="bg-h out">Neyi etkiliyor</h4>${e.etki.map(bgCard).join("")}</div></div>
+<div class="jx-now"><b>Karşılıklı bağ</b><p>${h(e.mut)}</p></div>
+<p class="jx-m">Oranlar kaynaktaki ifadeye göredir; “birikimli” paylar yaptırım dönemini kapsar ve tek bir yılın payı değildir. “Hesap” etiketli oranlar bu sayfada hesaplandı.</p>
+${srcLinks(e.src.filter(k=>FS[k]))}`};
+
+/* ---- dönüm noktası ve kırılma anı kartları ---- */
+const DNP={rusya:"Rusya ve Avrupa enerjisi",hurmuz:"Hürmüz krizi",kizil:"Kızıldeniz ve Süveyş",kara:"Karadeniz ve Boğazlar"};
+const DNT={olay:"Saha olayı",karar:"Kurumsal karar",piyasa:"Piyasa eşiği"};
+const sr=(id,y)=>nf(serV(id,y),1);
+/* g:1 → olayın kendisi sayfada ayrıca kaynaklandırılmadı (genel bilgi) */
+const DN=[
+{id:"evergiven",p:"kizil",tp:"olay",d:"2021-03-23",t:"Ever Given Süveyş’i tıkadı",g:1,
+ ne:"Ever Given gemisi Süveyş Kanalı’nı yaklaşık altı gün tıkadı.",
+ neden:"Asya–Avrupa deniz ticaretinin ana kısayolu olan ≈193 km’lik kanalda tek bir gemi trafiği durdurdu.",
+ sonra:"Dosyadaki akış serileri bu olayın kalıcı bir izini göstermiyor; yön değiştiren kalıcı kırılma 2023 sonundaki saldırı döneminde geldi (Kızıldeniz kartına bak).",
+ go:["c:sue"],src:[]},
+{id:"harekat",p:"rusya",tp:"olay",d:"2022-02-24",t:"Geniş çaplı harekât",g:1,
+ ne:"Rusya, Ukrayna’ya geniş çaplı askerî harekât başlattı.",
+ neden:"Rus enerjisinin alıcıları, taşıma yolları ve fiyatı bir anda siyasi kararlara bağlandı; Karadeniz’deki savaş sigorta primini de yükseltti.",
+ sonra:"Yıllık ortalamalarda Brent 2021’de 70,86 $’dan 2022’de 100,93 $’a, Avrupa gazı 16,12’den 40,34 $/MMBtu’ya çıktı. Aynı yıl Kuzey Akım sabote edildi ve AB ambargosu başladı. Ortalamalar neden-sonuç kanıtı değildir.",
+ m:[["Brent, $/varil (yıllık ort.)","70,86","100,93"],["Avrupa gazı, $/MMBtu (yıllık ort.)","16,12","40,34"]],
+ go:["k:RUS","k:UKR"],src:["fred","wb24"]},
+{id:"tahilimza",p:"kara",tp:"karar",d:"2022-07-22",t:"Karadeniz Tahıl Girişimi imzalandı",g:1,
+ ne:"Karadeniz Tahıl Girişimi İstanbul’da imzalandı.",
+ neden:"Türk Boğazları Karadeniz’in tek denize çıkışı; Ukrayna ve Rusya’nın tahıl ve enerji ihracatı buradan geçiyor ve savaş sigorta primini yükseltiyor.",
+ sonra:"Bir yıl dolmadan sona erdi: Rusya 17 Temmuz 2023’te anlaşmadan çekildi.",
+ go:["c:bos","r:blk"],ak:"bogaz",src:[]},
+{id:"kuzeyakim",p:"rusya",tp:"olay",d:"2022-09-26",t:"Kuzey Akım sabote edildi",g:1,
+ ne:"Kuzey Akım boru hatları sabote edildi.",
+ neden:"İki hat (2×55 mrd m³/yıl) Rus gazını Baltık altından doğrudan Almanya’ya taşıyordu; tek tedarikçiye bağımlılığın bedeli bir anda görünür oldu.",
+ sonra:"Avrupa gaz fiyatları sıçradı, Alman sanayisi ucuz enerji avantajını kaybetti ve LNG ithalatı hızla büyüdü. Hat kullanılamaz durumda; yeniden açılması AB’de tartışmalı. (Sayfadaki hat kaydı.)",
+ go:["e:ns","k:DEU"],src:[]},
+{id:"tavan",p:"rusya",tp:"karar",d:"2022-12-05",t:"AB ambargosu ve G7 fiyat tavanı",g:1,
+ ne:"AB’nin Rus deniz yolu ham petrolü ambargosu ve G7 fiyat tavanı başladı.",
+ neden:"Alıcı seçimi piyasa pazarlığından düzenlemeye taşındı: AB pazarı kapandı, geriye kalan satışa tavan kondu.",
+ sonra:"Yaptırım dönemi birikimli payları: Rus ham petrolünün %47’si Çin’e, %38’i Hindistan’a gitti; Türkiye ve AB %6’şar aldı. Rus rafine ürünlerinin %27’si Türkiye’ye gitti.",
+ go:["f:ru-crude","f:ru-prod"],src:["crea"]},
+{id:"tahilcekilme",p:"kara",tp:"karar",d:"2023-07-17",t:"Rusya tahıl anlaşmasından çekildi",g:1,
+ ne:"Rusya tahıl anlaşmasından çekildi.",
+ neden:"Anlaşma Ukrayna tahıl çıkışının çerçevesiydi; çekilmeyle bu çerçeve ortadan kalktı.",
+ sonra:"Dosya tahıl hacmi vermiyor. Türk Boğazları’ndan petrol geçişi ise 2022’de 3,2’den 2025 ilk yarıda 3,7 mn v/g’ye çıktı; kaynak, Kazak ve Rus akışının 0,4 mn v/g arttığını belirtiyor.",
+ m:[["Türk Boğazları petrol, mn v/g",sr("bos-o","2022")+" (2022)",sr("bos-o","2025 1Y")+" (2025 1Y)"]],
+ go:["k:UKR","c:bos"],src:["eiaw"]},
+{id:"husi",p:"kizil",tp:"olay",d:"2023-11-19",t:"Kızıldeniz saldırı dönemi başladı",g:1,
+ ne:"Husiler Galaxy Leader gemisine el koydu; Kızıldeniz saldırı dönemi başladı.",
+ neden:"Babülmendeb, Süveyş trafiğinin ön şartı; Asya–Avrupa konteyneri ve Yanbu çıkışlı petrol bu geçide bağlı.",
+ sonra:"2023’ten 2024’e Süveyş ve Bab el-Mendeb’deki petrol ve LNG akışı düşerken Ümit Burnu rotası yükseldi. Mısır’ın açıklamasına göre kanal gelirinde kayıp ≈10 milyar $ oldu.",
+ m:[["Bab el-Mendeb petrol, mn v/g (2023 → 2024)",sr("bab-o","2023"),sr("bab-o","2024")],["Süveyş + SUMED petrol, mn v/g",sr("sue-o","2023"),sr("sue-o","2024")],["Ümit Burnu petrol, mn v/g",sr("cap-o","2023"),sr("cap-o","2024")],["Ümit Burnu LNG, milyar fit³/gün",sr("cap-g","2023"),sr("cap-g","2024")]],
+ go:["c:bab","c:sue","c:cap"],src:["eiaw"]},
+{id:"transit",p:"rusya",tp:"karar",d:"2025-01-01",t:"Ukrayna gaz transiti bitti",g:1,
+ ne:"Rus gazının Ukrayna üzerinden transiti sona erdi (1 Ocak 2025).",
+ neden:"Uzun yıllar Rus gazının Avrupa’ya ana güzergâhı olan hat, transit sözleşmesi yenilenmediği için kapandı; Avrupa’ya giriş TürkAkım’a kaldı. (Sayfadaki hat kaydı.)",
+ sonra:"TürkAkım Avrupa kolu 2025’te %8,3 artışla ≈18 milyar m³ taşıdı. AB yine de 2025’te 36,0 milyar m³ (%12,5) Rus gazı aldı; Slovakya ve Avusturya gibi bağımlı ülkelerde tedarik ve fiyat tartışmaları sürdü.",
+ go:["e:ukr","f:ts"],src:["casp","eu"]},
+{id:"hurmuzkapandi",p:"hurmuz",tp:"olay",d:"2026-02-28",dl:"28 Şubat – 2 Mart 2026",t:"Hürmüz fiilen kapandı",
+ ne:"ABD ve İsrail İran’a saldırdı; Hürmüz trafiği saatler içinde büyük ölçüde düştü. 2 Mart’ta İran boğazın kapalı olduğunu doğruladı.",
+ neden:"Boğaz savaş öncesinde ≈20,9 mn v/g petrol ve küresel LNG’nin yaklaşık beşte birini taşıyordu; boru hatlarıyla aşılabilen miktar yalnız 3,5–5,5 mn v/g.",
+ sonra:"Geçiş 2025 son çeyreğinde 21,6 iken 2026 ikinci çeyreğinde 4,9 mn v/g’ye indi (EIA’ya atıfla, ikincil kaynak). Katar’ın Ras Laffan tesisi 2 Mart’ta devre dışı kaldı; mücbir sebep sürüyor.",
+ m:[["Hürmüz geçişi, mn v/g","21,6 (2025 Ç4)","4,9 (2026 Ç2)"]],
+ go:["c:hrm","f:hrm-o","f:qa-lng"],src:["wiki","iea","ieaf","eiah","disc"]},
+{id:"brent100",p:"hurmuz",tp:"piyasa",d:"2026-03-08",t:"Brent 100 doları aştı",
+ ne:"Brent petrol dört yıl sonra ilk kez 100 doları aştı.",
+ neden:"Savaşın ilk haftasında fiyat, 2022’den beri görülmeyen eşiği aştı; son kez 2022’de yıllık ortalama 100,93 $ olmuştu.",
+ sonra:"2026 çeyrek ortalamaları: Ç1 81,11, Ç2 102,93, Ç3 95,95 $. Ekim ortalaması 124 $’dı; 4 Kasım’da fiyat 100 doların altına indi. Ortalamalar neden-sonuç kanıtı değildir.",
+ m:[["Brent, $/varil (çeyrek ort.)","81,11 (Ç1)","102,93 (Ç2)"]],
+ go:["c:hrm"],src:["wiki","steo"]},
+{id:"iea400",p:"hurmuz",tp:"karar",d:"2026-03-11",t:"IEA 400 milyon varil stok salımı",
+ ne:"IEA acil stoklardan 400 milyon varil salmayı kararlaştırdı (11 Mart).",
+ neden:"Boğazdan geçen ≈20,9 mn v/g’nin boru hatlarıyla aşılamayan kısmı ≈15,4–17,4 mn v/g; 400 milyon varil bu açığın ≈23–26 gününe denk (bu sayfada hesaplandı).",
+ sonra:"Tampon yaklaşık üç buçuk haftalık açığı karşılıyordu; kriz ise Nisan’daki ateşkes ve abluka ile Temmuz’daki çöküşle aylarca sürdü.",
+ go:["c:hrm"],src:["wiki","ieaf"]},
+{id:"ab-yasak",p:"rusya",tp:"karar",d:"2026-03-18",t:"AB’nin Rus gazı yasağı yürürlükte",
+ ne:"Ocak 2026 tarihli AB düzenlemesi, Rus boru gazı ve LNG’sini 18 Mart 2026’dan itibaren, geçiş süreleriyle yasakladı.",
+ neden:"Gaz alımı sözleşme ve fiyat pazarlığından çıkıp kurumsal bir yasağa bağlandı; 2025’te Rusya hâlâ AB’nin 36,0 milyar m³’lük (%12,5) tedarikçisiydi.",
+ sonra:"Rus LNG’sinin birikimli paylarında AB %49, Çin %23, Japonya %18 idi; AB yasağı sonrası bu tablonun değiştiği belirtiliyor.",
+ go:["f:eu-gas","f:ru-lng"],src:["eu","crea"]},
+{id:"atesles",p:"hurmuz",tp:"olay",d:"2026-07-08",dl:"8–15 Temmuz 2026",t:"Ateşkes çöktü, abluka yeniden başladı",
+ ne:"17 Haziran’daki İslamabad Mutabakatı’nın ardından geçici ateşkes, ticaret gemilerine saldırılarla çöktü (8 Temmuz); ABD 15 Temmuz’da deniz ablukasını yeniden başlattı.",
+ neden:"Haziran’daki geçici ateşkesten sonra akış artmıştı; çöküş bu toparlanmayı geri aldı.",
+ sonra:"1–22 Kasım 2026’da AIS verisine göre Hürmüz’den 13 tanker geçti; bir yıl önce bu sayı 915’ti.",
+ m:[["Hürmüz’den geçen tanker (1–22 Kasım)","915 (2025)","13 (2026)"]],
+ go:["c:hrm","k:IRN"],src:["wiki","iri","iea"]},
+{id:"doguBati",p:"hurmuz",tp:"olay",d:"2026-10-06",t:"Doğu-Batı hattı 5,8 mn v/g",
+ ne:"Suudi Arabistan, Doğu-Batı hattının 5,8 mn v/g pompaladığını açıkladı (6 Ekim).",
+ neden:"Hürmüz’ü atlayan bu hat artık boğazdaki kaybın anlamlı bir bölümünü Yanbu’ya taşıyor; açıklanan azami kapasite 7 mn v/g.",
+ sonra:"2026 başında kullanım ≈2 mn v/g idi (IEA). Eylül’de İHA saldırıları hattı birkaç gün durdurdu; 9 Kasım’da yeni saldırı bildirildi, Riyad işletmenin etkilenmediğini açıkladı.",
+ m:[["Doğu-Batı hattı, mn v/g","≈2 (2026 başı)","5,8 (6 Ekim)"]],
+ go:["f:ew","c:bab"],src:["aj1","aj2","ieaf"]},
+{id:"kerkuk",p:"hurmuz",tp:"olay",d:"2026-11-17",t:"Kerkük–Ceyhan yeniden açıldı",
+ ne:"Irak, Kerkük–Ceyhan hattına yeniden petrol vermeye başladı (17 Kasım).",
+ neden:"Irak’ın ihracatı savaşla çökmüştü: Şubat’ta 3,36 mn v/g iken Nisan’da 131 bin v/g’ye düştü. Ceyhan çıkışı Basra Körfezi’ne bağlı olmayan bir yol açıyor.",
+ sonra:"Başlangıç 120 bin v/g; hedef 500 bin v/g (Ağustos’taki haberde 750 bin geçiyor, iki rakam uzlaştırılamadı).",
+ go:["f:kyh","k:IRQ"],src:["natk","aj3"]}
+];
+mr.df="";
+const dnCard=c=>`<article class="dn-c ${c.tp}" id="dn-${c.id}"><div class="dn-top"><time datetime="${c.d}">${c.dl||trDate(c.d)}</time><span class="pill b">${DNT[c.tp]}</span><span class="pill">${h(DNP[c.p])}</span></div><h4>${h(c.t)}</h4>
+<dl class="dn-q"><div><dt>Ne oldu?</dt><dd>${h(c.ne)}</dd></div><div><dt>Neden o an kırılma?</dt><dd>${h(c.neden)}</dd></div><div><dt>Sonrasında ne değişti?</dt><dd>${h(c.sonra)}</dd></div></dl>
+${c.m&&c.m.length?`<ul class="dn-m" aria-label="Önce ve sonra">${c.m.map(r=>`<li><span>${h(r[0])}</span><b>${h(r[1])}</b><i aria-hidden="true">→</i><b>${h(r[2])}</b></li>`).join("")}</ul>`:""}
+<div class="jx-links">${c.go.filter(id=>find(id)).map(bgLn).join("")}${c.ak?`<button type="button" class="st jx-l" data-aks="${c.ak}" data-akopen="1">Aktör haritası</button>`:""}${c.g?'<span class="ev-g">olay: genel bilgi</span>':""}</div>${c.src.some(k=>FS[k])?srcLinks(c.src.filter(k=>FS[k])):""}</article>`;
+MRV.donum=()=>{
+const f=[[""," Tümü"]].concat(Object.keys(DNP).map(k=>[k,DNP[k]])),list=DN.filter(c=>!mr.df||c.p===mr.df).sort((a,b)=>a.d.localeCompare(b.d));
+$("jx-mbody").innerHTML=`<div class="cm-pick"><h3>Dönüm noktaları ve kırılma anları</h3><button type="button" class="st" data-csv="donum">CSV indir</button><button type="button" class="st" data-print="jx-mbody">Yazdır / PDF</button></div>
+<p class="jx-m">Bir sürecin yönünü değiştiren tekil olaylar: ne oldu, neden o an kırılma yarattı, sonrasında ne değişti? Tam olay çizgisi ve fiyat grafikleri için “Fiyat ve olaylar” sekmesine bak.</p>
+<div class="jx-links" role="group" aria-label="Süreç">${f.map(v=>`<button type="button" class="st jx-l" data-dnf="${v[0]}" aria-pressed="${mr.df===v[0]}">${h(v[1].trim())}</button>`).join("")}<button type="button" class="st jx-l" data-mt="zaman">Olay çizgisini aç →</button></div>
+<p class="jx-m">${list.length} kart · tarih sırasıyla</p>
+<div class="dn-list">${list.map(dnCard).join("")}</div>
+<p class="jx-m">Önce–sonra rakamları sayfadaki akış serilerinden ve kaynaklardan alınır; yıllık ya da çeyreklik ortalamalar neden-sonuç ilişkisi anlamına gelmez. “Olay: genel bilgi” etiketli olaylar bu çalışma sırasında ayrı kaynaktan doğrulanmadı.</p>`};
+
+root.addEventListener("click",e=>{
+const t=e.target;if(!t.closest)return;
+const a=t.closest("[data-bge]");
+if(a){mr.bg=a.dataset.bge;moreShow("bagim");const b=root.querySelector('[data-bge="'+mr.bg+'"]');if(b)b.focus({preventScroll:true});return}
+const d=t.closest("[data-dnf]");
+if(d){mr.df=d.dataset.dnf;moreShow("donum");const b=root.querySelector('[data-dnf="'+mr.df+'"]');if(b)b.focus({preventScroll:true})}});
+
+Object.assign(CSVS,{
+bagim:["Bağımlılık ve etki","her kart bir satır","bagimlilik-ve-etki.csv",()=>[["Varlık","Tür","Yön","Kart türü","Başlık","Açıklama","Kaynak bağlantıları"]].concat(BG.flatMap(e=>[["Neye bağlı",e.dep],["Neyi etkiliyor",e.etki]].flatMap(p=>p[1].map(c=>[e.n,e.tag,p[0],BGK[c.k],c.t,c.x,srcUrls(e.src)]))))],
+donum:["Dönüm noktaları","her kart bir satır","donum-noktalari.csv",()=>[["Tarih","Süreç","Tür","Başlık","Ne oldu","Neden o an kırılma","Sonrasında ne değişti","Önce → sonra","Kaynak bağlantıları"]].concat(DN.slice().sort((a,b)=>a.d.localeCompare(b.d)).map(c=>[c.dl||c.d,DNP[c.p],DNT[c.tp],c.t,c.ne,c.neden,c.sonra,(c.m||[]).map(r=>r[0]+": "+r[1]+" → "+r[2]).join(" | "),srcUrls(c.src)]))]});
+
+/* ================= KISA VE UZUN VADE + DENGE KARTLARI + KISIT HARİTASI ================= */
+const goRow=(go,extra)=>{const a=(go||[]).filter(id=>find(id)).map(bgLn);if(extra)a.push(extra);return a.length?`<div class="jx-links">${a.join("")}</div>`:""};
+const srcOf=a=>(a||[]).some(k=>FS[k])?srcLinks(a.filter(k=>FS[k])):"";
+const cmHead=(t,csv)=>`<div class="cm-pick"><h3>${t}</h3><button type="button" class="st" data-csv="${csv}">CSV indir</button><button type="button" class="st" data-print="jx-mbody">Yazdır / PDF</button></div>`;
+const chipRow=(label,attr,list,cur)=>`<div class="jx-links" role="group" aria-label="${label}">${list.map(v=>`<button type="button" class="st jx-l" ${attr}="${v[0]}" aria-pressed="${cur===v[0]}">${h(v[1])}</button>`).join("")}</div>`;
+FS.lli=["Lloyd’s List Intelligence · Kızıldeniz özeti","https://www.lloydslistintelligence.com/resources/blog/red-sea-brief---12-november-2026","12 Kasım 2026"];
+
+/* ---- kısa vadeli etki / uzun vadeli iz ---- */
+const VDS={kalici:"Kalıcılaştı",kismi:"Kısmen kalıcı",belirsiz:"Henüz belli değil",geri:"Geri döndü"};
+const VD=[
+{id:"v-rus",tp:"Kurumsal karar · piyasa",t:"Rus enerjisinden kopuş (2022 →)",iz:"kalici",
+ kw:"2022, ilk aylar ve ilk yıl",k:[`Brent yıllık ortalaması 70,86 $’dan (2021) 100,93 $’a çıktı.`,`Avrupa gazı 16,12’den 40,34 $/MMBtu’ya yükseldi.`,`Kuzey Akım sabote edildi; AB ambargosu ve G7 fiyat tavanı 5 Aralık’ta başladı.`],
+ uw:"2025–2026, yapısal iz",u:[`AB’nin en büyük tedarikçisi artık Norveç (%30,9); ABD LNG’si %26,2 (2025).`,`Rus ham petrolünün yönü Asya’ya döndü: birikimli paylarda Çin %47, Hindistan %38.`,`Geçici tepki hukuka bağlandı: AB, Rus gazını 18 Mart 2026’dan itibaren geçiş süreleriyle yasaklıyor.`],
+ ders:"Fiyat sıçraması geriledi ya da başka şoklarla karıştı; tedarik haritası ve hukuki çerçeve ise eski haline dönmedi.",
+ izle:"Yasağın geçiş süreleri bittikçe AB’deki kalan Rus payı (2025’te %12,5).",go:["f:eu-gas","f:ru-crude","e:ns"],src:["fred","wb24","eu","crea"]},
+{id:"v-hrm",tp:"Saha olayı",t:"Hürmüz’ün fiilen kapanması (2026)",iz:"belirsiz",
+ kw:"Mart–Haziran 2026",k:[`Geçiş 21,6’dan (2025 Ç4) 4,9 mn v/g’ye indi (2026 Ç2; ikincil kaynak).`,`Brent 8 Mart’ta 100 doları aştı.`,`IEA 400 milyon varil acil stok salımına karar verdi.`],
+ uw:"2026 sonrası, oluşmakta olan iz",u:[`Katar onarımın yıllar süreceğini söylüyor; IEA 2026–2030 LNG kaybını ≈140 milyar m³ öngörüyor (tahmin).`,`Boğazı atlayan hatlara yük kayıyor: Doğu-Batı hattı 6 Ekim’de 5,8 mn v/g.`,`Kasım 2026’da geçişler hâlâ çok düşük (1–22 Kasım: 13 tanker).`],
+ ders:"Kriz sürdüğü için kalıcı iz henüz ölçülemez. LNG tesisi hasarı, fiyat şokundan daha uzun sürecek gibi görünüyor.",
+ izle:"Ras Laffan’ın dönüş tarihi, mücbir sebebin kalkması, bypass hatlarının kalıcı kullanım oranı.",go:["c:hrm","f:qa-lng","f:ew"],src:["disc","wiki","ieaf","ajq","aj1"]},
+{id:"v-kizil",tp:"Saha olayı",t:"Kızıldeniz saldırıları ve Süveyş’ten kaçış (2023 →)",iz:"kismi",
+ kw:"Kasım 2023 – 2024",k:[`Süveyş + SUMED petrolü ${sr("sue-o","2023")}’den ${sr("sue-o","2024")} mn v/g’ye indi (yıllık, 2023 → 2024).`,`Ümit Burnu petrolü ${sr("cap-o","2023")}’den ${sr("cap-o","2024")} mn v/g’ye çıktı.`,`Şanghay–Avrupa navlunu iki ayda %256 arttı (UNCTAD).`],
+ uw:"2026 itibarıyla iz",u:[`Ekim 2026’da Süveyş geçişi 1.338; kriz öncesinin hâlâ %34 altında.`,`Mısır’ın açıklamasına göre kanal gelirindeki kayıp ≈10 milyar $.`,`Ümit Burnu artık yedek değil, fiyatlanmış bir seçenek: +10–14 gün.`],
+ ders:"Navlun sıçraması kısa vadeliydi; rota alışkanlığı ve güvenlik primi yıllara yayıldı.",
+ izle:"Aylık Süveyş geçiş sayısı ve Babülmendeb savaş riski primi (≈%0,5).",go:["c:sue","c:bab","c:cap"],src:["eiaw","lli"]},
+{id:"v-ukr",tp:"Kurumsal karar",t:"Ukrayna gaz transitinin bitmesi (2025)",iz:"kalici",
+ kw:"2025’in ilk ayları",k:[`Rus gazının Ukrayna üzerinden transiti 1 Ocak 2025’te sona erdi.`,`Avrupa’ya boru girişi TürkAkım’a kaldı.`,`Slovakya ve Avusturya gibi bağımlı ülkelerde tedarik ve fiyat tartışması başladı.`],
+ uw:"Yıl sonu ve sonrası",u:[`TürkAkım Avrupa kolu 2025’te %8,3 artışla ≈18 milyar m³ taşıdı.`,`AB 2025’te yine de 36,0 milyar m³ (%12,5) Rus gazı aldı.`,`2026 yasağı kalan akışı da takvime bağladı.`],
+ ders:"Bir güzergâh kapanınca bağımlılık hemen bitmedi; önce başka hatta yoğunlaştı.",
+ izle:"TürkAkım Avrupa hacmi ve yasak takvimi.",go:["e:ukr","f:ts"],src:["casp","eu"]},
+{id:"v-tahil",tp:"Kurumsal anlaşma",t:"Karadeniz Tahıl Girişimi (2022–2023)",iz:"geri",
+ kw:"Temmuz 2022’den sonraki aylar",k:[`İstanbul’da imzalandı (22 Temmuz 2022).`,`Ukrayna tahıl çıkışı için bir çerçeve kuruldu.`],
+ uw:"Bir yıl ve sonrası",u:[`Rusya 17 Temmuz 2023’te çekildi; çerçeve ortadan kalktı.`,`Kalıcı olan kural Montrö rejimi; anlaşma onun üzerine eklenen geçici bir düzenlemeydi.`],
+ ders:"Hızlı etki yaratan bir siyasi anlaşma, tarafların rızasına bağlı kaldıkça kalıcı kurum yerine geçmez.",
+ izle:"Karadeniz savaş riski primi ve liman saldırıları.",go:["c:bos","r:blk"],src:[]},
+{id:"v-pnm",tp:"İklim şoku",t:"Panama kuraklığı (2023–2024)",iz:"kismi",
+ kw:"Kuraklık dönemi",k:[`Gatun Gölü’ndeki su azlığı günlük geçiş sayısını kısıtladı.`,`Gemiler sıra bekledi ya da daha uzun rotaya döndü.`],
+ uw:"Yapısal risk",u:[`Kanalın tatlı su bağımlılığı kalıcı bir risk olarak fiyatlanıyor.`,`Su sıkıntısı ve sıra sorunları LNG gemilerinin çoğunu Ümit Burnu’na yönlendiriyor (sayfadaki hat kaydı).`],
+ ders:"Kısıtlama mevsimlikti; kanalın güvenilirliğine dair soru işareti kaldı.",
+ izle:"Gatun su seviyesi ve günlük geçiş kotası.",go:["c:pnm","c:cap"],src:[]}
+];
+mr.vv="iki";
+const vdCol=(cls,head,when,items)=>`<div class="vd-col ${cls}"><h5>${head}</h5><small>${h(when)}</small><ul>${items.map(x=>`<li>${h(x)}</li>`).join("")}</ul></div>`;
+MRV.vade=()=>{
+const v=mr.vv;
+$("jx-mbody").innerHTML=cmHead("Kısa vadeli etki ve uzun vadeli iz","vade")+`
+<p class="jx-m">Aynı karar ya da şok iki zaman diliminde ayrı okunur: ilk aylarda ne oldu, yıllar içinde ne kalıcılaştı?</p>
+${chipRow("Zaman dilimi","data-vdv",[["iki","İkisi yan yana"],["kisa","Yalnız ilk aylar"],["uzun","Yalnız uzun vade"]],v)}
+<div class="dn-list">${VD.map(c=>`<article class="vd-c"><div class="dn-top"><span class="pill b">${h(c.tp)}</span><span class="vd-iz ${c.iz}">${VDS[c.iz]}</span></div><h4>${h(c.t)}</h4>
+<div class="vd-grid${v==="iki"?"":" tek"}">${v!=="uzun"?vdCol("kisa","⚡ İlk aylar",c.kw,c.k):""}${v!=="kisa"?vdCol("uzun","⏳ Uzun vadeli iz",c.uw,c.u):""}</div>
+<p class="vd-ders"><b>Okuma:</b> ${h(c.ders)}</p><p class="jx-m"><b>İzlenecek işaret:</b> ${h(c.izle)}</p>${goRow(c.go)}${srcOf(c.src)}</article>`).join("")}</div>
+<p class="jx-m">“Kalıcılaştı / Kısmen / Henüz belli değil / Geri döndü” etiketleri ve “Okuma” satırları bu sayfanın yorumudur, ölçüm değildir. Rakamlar Kasım 2026’ya kadarki kayıtlara dayanır.</p>`};
+
+/* ---- denge / çelişki kartları ---- */
+const DG=[
+{id:"buyume",n:"Büyüme ↔ Fiyat istikrarı",
+ a:{t:"Büyümeyi korumak",art:"Üretim ve istihdam desteklenir.",bed:"Enerji faturası fiyatlara yansırken talebi canlı tutmak enflasyonu kalıcılaştırabilir."},
+ b:{t:"Fiyat istikrarını korumak",art:"Enflasyon beklentisi ve kur baskısı sınırlanır.",bed:"Sıkı para ve maliye politikası, arz şokuyla zaten yavaşlayan ekonomiyi daha da yavaşlatabilir."},
+ neden:"Petrol ve navlun şoku aynı anda maliyeti artırır ve geliri azaltır; tek araçla ikisini birden düzeltmek zordur.",
+ veri:["Kalıcı %10 petrol artışı ≈ −0,1 puan büyüme (IMF, OeNB).","Brent çeyrek ortalaması 81,11 $’dan (2026 Ç1) 102,93 $’a (Ç2) çıktı."],
+ arac:["Geçici ve hedefli destek","Stok salımı","Açık iletişimle beklenti yönetimi"],izle:["Enflasyon","Büyüme","Cari açık"],go:["c:hrm"],src:["steo"]},
+{id:"butce",n:"Kamu harcaması ↔ Bütçe dengesi",
+ a:{t:"Harcamayı artırmak",art:"Koridor, liman, depolama ve geçici akaryakıt desteği kırılganlığı azaltır ya da şoku yumuşatır.",bed:"Borç ve faiz yükü artar; geçici destek kalıcılaşabilir."},
+ b:{t:"Bütçe dengesini korumak",art:"Borçlanma maliyeti ve mali güven korunur.",bed:"Altyapı ve stok yatırımı ertelenir; şok doğrudan tüketiciye ve sanayiye geçer."},
+ neden:"Dayanıklılık yatırımının bedeli bugün ödenir, getirisi ise kriz çıkarsa görünür.",
+ veri:["IEA üyeleri en az 90 günlük net ithalat stoku tutar.","Çin–Kırgızistan–Özbekistan demiryolu için 4,7 milyar $’lık kredi imzalandı.","Gelir tarafı da oynar: Mısır’ın kanal geliri kaybı ≈10 milyar $."],
+ arac:["Süre sınırlı destek","Kamu–özel ve çok taraflı finansman","Aşamalı yatırım"],izle:["Bütçe açığı","Kamu borcu","Faiz gideri"],go:["r:ckuz","k:EGY"],src:[]},
+{id:"hukuk",n:"Esneklik ↔ Hukuki belirlilik",
+ a:{t:"Esnek kalmak",art:"Kısa vadeli alım, telafi gazı ve istisnalarla krize hızlı uyum sağlanır.",bed:"Yatırımcı ve alıcı yarını öngöremez; yaptırım ve sözleşme riski artar."},
+ b:{t:"Kuralı sabitlemek",art:"Uzun sözleşme ve açık yasak ya da serbestlik, yatırım kararını kolaylaştırır.",bed:"Koşul değişince çıkış pahalı olur; şok anında manevra alanı daralır."},
+ neden:"Aynı hüküm sakin dönemde güvence, kriz döneminde kısıt gibi çalışır.",
+ veri:["Gazprom sözleşmeleri 2026 sonuna kadar uzatıldı.","İran gaz sözleşmesi Temmuz 2026 sonunda bitti; akış “telafi gazı” olarak sürüyor, ABD yaptırım uyarısı var.","AB yasağı tarihli ve geçiş süreli: belirlilik ile esnekliği birlikte kurmaya çalışıyor.","Montrö (1936) uzun ömürlü sabit kurala örnek."],
+ arac:["Gözden geçirme maddesi","Mücbir sebep ve çıkış hükümleri","Takvimli geçiş dönemi"],izle:["Sözleşme bitiş tarihleri","Yaptırım duyuruları"],go:["f:tr-gas","f:tab","c:bos"],src:["tass","gcap","eu"]},
+{id:"rota",n:"Verimlilik ↔ Dayanıklılık",
+ a:{t:"En ucuz rotayı kullanmak",art:"Birim maliyet ve süre en düşük olur.",bed:"Tek geçit kapanınca kayıp büyük ve ani olur."},
+ b:{t:"Yedek kapasite tutmak",art:"Kesintide akışın bir kısmı sürer, pazarlık gücü artar.",bed:"Sakin dönemde atıl kalan hat, gemi ve depo maliyet yaratır."},
+ neden:"Ölçek ekonomisi yükü dar geçitlerde toplar; güvenlik ise yükü dağıtmayı ister.",
+ veri:["Hürmüz’den ≈20,9 mn v/g geçerken boru bypass’ı yalnız 3,5–5,5 mn v/g (IEA).","Süveyş yerine Ümit Burnu ≈ +10 gün ve +3.000–3.500 deniz mili."],
+ arac:["Bypass hattı","Stok","Birden çok liman ve tedarikçi"],izle:["Bypass kullanım oranı","Navlun","Sigorta primi"],go:["c:hrm","f:ew","c:cap"],src:["ieaf","aj1"]},
+{id:"guvenlik",n:"Arz güvenliği ↔ Ucuz enerji",
+ a:{t:"Güvenliği öne koymak",art:"Tek tedarikçiye bağımlılık ve siyasi baskı riski azalır.",bed:"LNG ve yeni altyapı çoğu zaman uzun sözleşme ve daha yüksek maliyet getirir."},
+ b:{t:"Ucuzluğu öne koymak",art:"Sanayi rekabeti ve hane faturası kısa vadede rahatlar.",bed:"Tedarikçi ya da hat kesilirse fiyat bir anda sıçrar."},
+ neden:"Ucuz boru gazı çoğu kez tek yöne bağlar; çeşitlendirme ise sigorta primi gibidir.",
+ veri:["2021 → 2022 Avrupa gazı 16,12’den 40,34 $/MMBtu’ya çıktı.","AB LNG ithalatının ≈%58’i ABD’den: yeni bir yoğunlaşma."],
+ arac:["Depolama","Çoklu tedarik","Talep tasarrufu ve yerli üretim"],izle:["TTF fiyatı","En büyük tedarikçinin payı"],go:["f:eu-gas","f:us-lng","e:ns"],src:["wb24","eu","ttf"]},
+{id:"yaptirim",n:"Yaptırım baskısı ↔ Piyasa arzı",
+ a:{t:"Baskıyı sıkılaştırmak",art:"Hedef ülkenin geliri ve seçenekleri daralır.",bed:"Arz daralırsa fiyat yükselir; yük dolaylı yollara ve gölge filoya kayar."},
+ b:{t:"Arzı akıtmak",art:"Fiyat ve tedarik daha sakin kalır.",bed:"Yaptırımın caydırıcılığı zayıflar."},
+ neden:"Yasaklanan yük yok olmaz; çoğu kez alıcı ve rota değiştirir.",
+ veri:["Fiyat tavanı ve ambargo sonrası Rus ham petrolünün %47’si Çin’e, %38’i Hindistan’a gitti (birikimli).","Rus ürünlerinin %27’si Türkiye’ye gitti.","Gölge filo tankerleri kaza, sigorta ve çevre riski yaratıyor."],
+ arac:["Fiyat tavanı","Geçiş süreleri","Denetim ve sigorta koşulu"],izle:["İndirim farkı","Alıcı payları"],go:["f:ru-crude","f:ru-prod","c:dan"],src:["crea"]},
+{id:"transit",n:"Transit geliri ↔ Kriz açıklığı (Türkiye)",
+ a:{t:"Geçiş merkezi olmak",art:"Transit geliri, yatırım ve pazarlık gücü artar.",bed:"Komşu krizleri, yaptırım baskısı ve güvenlik riski doğrudan içeri taşınır."},
+ b:{t:"Açıklığı sınırlamak",art:"Dış şoklara ve tek ortağa bağımlılık azalır.",bed:"Gelir ve bölgesel ağırlık fırsatı başka güzergâhlara gidebilir."},
+ neden:"Aynı hat ve boğaz hem varlık hem temas yüzeyidir.",
+ veri:["Türk Boğazları’ndan yılda ≈40 bin gemi geçer.","2025 gaz ithalatının ≈%36,5’i Rusya’dandı (hesap).","TürkAkım Avrupa kolu ≈18 milyar m³ (2025)."],
+ arac:["Kaynak çeşitlendirme","Depolama","Açık ve öngörülebilir transit kuralı"],izle:["Tedarikçi payı","Ceyhan ve Boğaz akışı"],go:["c:bos","f:ts","f:kyh"],src:["osw","tass","casp"]}
+];
+mr.dg="buyume";
+const dgSide=(s,cls)=>`<div class="dg-s ${cls}"><h5>${h(s.t)}</h5><p><b class="art">Kazanç</b>${h(s.art)}</p><p><b class="bed">Bedel</b>${h(s.bed)}</p></div>`;
+MRV.denge=()=>{
+const c=DG.find(x=>x.id===mr.dg)||DG[0];
+$("jx-mbody").innerHTML=cmHead("Denge ve çelişki kartları","denge")+`
+<p class="jx-m">İki hedef birbirini nasıl zorluyor? Bir çift seç.</p>
+${chipRow("Denge seç","data-dge",DG.map(x=>[x.id,x.n]),c.id)}
+<article class="dg-c"><h4>${h(c.n)}</h4><p class="dg-why">${h(c.neden)}</p>
+<div class="dg-grid">${dgSide(c.a,"a")}<div class="dg-mid" aria-hidden="true">⇄</div>${dgSide(c.b,"b")}</div>
+<div class="dg-low"><div><b>Sayfadaki veriler</b><ul>${c.veri.map(x=>`<li>${h(x)}</li>`).join("")}</ul></div><div><b>Dengeyi kuran araçlar</b><ul>${c.arac.map(x=>`<li>${h(x)}</li>`).join("")}</ul><b>İzlenecek göstergeler</b><p>${c.izle.map(x=>`<span class="pill">${h(x)}</span>`).join(" ")}</p></div></div>
+${goRow(c.go)}${srcOf(c.src)}</article>
+<p class="jx-m">Kazanç, bedel ve araçlar genel iktisat mantığına dayanan öğretici bir çerçevedir; hangisinin ağır basacağı ülkeye ve döneme göre değişir.</p>`};
+
+/* ---- kısıt ve engeller haritası ---- */
+const KST={hukuk:["Hukuki","⚖"],finans:["Finansal","₺"],lojistik:["Lojistik","🚚"],duzen:["Düzenleyici ve siyasi","🏛"],kapasite:["Kapasite","▥"]};
+/* e: [tür, başlık, açıklama, ana darboğaz mı] */
+const KS=[
+{id:"mid",n:"Orta Koridor",tp:"Kara ve Hazar koridoru",go:["r:mid"],src:[],e:[
+ ["kapasite","Küçük hacim","Yılda birkaç milyon ton; Süveyş’e göre çok küçük. Hazar’da liman ve gemi sayısı ile Bakü–Tiflis–Kars hattı sınırlı.",1],
+ ["lojistik","Çok aktarma","Gemi–tren aktarması süreyi ve maliyeti artırır.",1],
+ ["duzen","Farklı gümrük ve tarifeler","Birçok ülkenin ayrı sınır işlemi ve tarifesi var."],
+ ["duzen","Bölgesel istikrar","Güney Kafkasya’daki durum ve Çin’in ilgisi belirleyici."]]},
+{id:"imec",n:"IMEC",tp:"Hindistan–Orta Doğu–Avrupa koridoru",go:["r:imec","c:hrm"],src:[],e:[
+ ["duzen","Savaş ve normalleşme belirsizliği","Bölgesel savaşlar ve İsrail–Arap normalleşmesindeki belirsizlik ilerlemeyi sınırlıyor.",1],
+ ["finans","Finansman eksikliği","Proje duyuruldu (Eylül 2023) ama finansman netleşmiş değil.",1],
+ ["hukuk","Ortak standart yok","Ortak teknik ve işlem standardı eksik."],
+ ["lojistik","Körfez çıkışı belirsiz","Hürmüz krizi deniz ayağının Körfez çıkış noktasını da belirsizleştiriyor."]]},
+{id:"dev",n:"Kalkınma Yolu",tp:"Irak–Türkiye koridoru",go:["r:dev","c:hrm"],src:[],e:[
+ ["finans","Finansman belirsiz","≈1.200 km demiryolu ve karayolu için kaynak netleşmiş değil.",1],
+ ["duzen","Güvenlik ve siyasi uzlaşma","Irak içi uzlaşma ve güvenlik koşulu."],
+ ["lojistik","Deniz ucu Hürmüz’ün içinde","Fav Limanı boğazın içinde; Hürmüz kapanınca deniz ayağı da kesilir.",1],
+ ["kapasite","Henüz planlanan hat","Liman yapım aşamasında; işleyen bir koridor kapasitesi yok."]]},
+{id:"instc",n:"Kuzey-Güney Koridoru",tp:"Hindistan–İran–Rusya",go:["r:instc"],src:[],e:[
+ ["lojistik","Eksik demiryolu halkası","Rasht–Astara demiryolu tamamlanmadı.",1],
+ ["duzen","Yaptırımlar","İran ve Rusya yaptırımları hattı kırılgan kılıyor.",1],
+ ["finans","Sigorta ve ödeme güçlüğü","Yaptırım ortamında ödeme ve sigorta zorlaşır (genel mekanizma)."],
+ ["kapasite","Tam kapasite yok","Hat tam kapasiteyle çalışmıyor; hacim küçük."]]},
+{id:"ckuz",n:"Çin–Kırgızistan–Özbekistan demiryolu",tp:"Yapım aşamasında demiryolu",go:["r:ckuz"],src:[],e:[
+ ["lojistik","Ray açıklığı farkı","Standart ve geniş ölçü arasındaki fark aktarma maliyeti doğuracak.",1],
+ ["kapasite","Dağlık arazi, erken aşama","Çok sayıda tünel ve köprü; inşaat ≈%17–22.",1],
+ ["finans","Borçla finansman","4,7 milyar $’lık kredi 2025 sonunda imzalandı; geri ödeme yükü hattın gelirine bağlı."]]},
+{id:"eacop",n:"EACOP",tp:"Uganda–Tanzanya ham petrol hattı",go:["e:eacop"],src:[],e:[
+ ["finans","Finansman ve sigorta çekingenliği","Bazı kurumlar destek vermekten kaçınıyor.",1],
+ ["duzen","İklim ve çevre kampanyaları","Toplumsal ve çevresel itirazlar süreci zorluyor."],
+ ["lojistik","Ekipman gecikmesi","Orta Doğu savaşı ekipman teslimini geciktirdi."],
+ ["kapasite","Takvim kayması","İlk petrol hedefi birkaç kez kaydı; şimdi Haziran 2027 öncesi.",1]]},
+{id:"bypass",n:"Hürmüz’ü aşmak",tp:"Enerji güvenliği adımı",go:["c:hrm","f:ew","f:hf"],src:["ieaf","aj1","aj2"],e:[
+ ["kapasite","Yedek hat yetmiyor","3,5–5,5 mn v/g bypass’a karşılık ≈20,9 mn v/g akış (IEA).",1],
+ ["kapasite","LNG için yol yok","Katar LNG’sinin boru alternatifi yok.",1],
+ ["lojistik","Risk başka geçide taşınıyor","Yanbu çıkışlı petrol Babülmendeb’e bağlı."],
+ ["duzen","Saldırı riski","Doğu-Batı hattı Eylül’de İHA saldırılarıyla birkaç gün durdu."]]},
+{id:"abgaz",n:"AB’nin Rus gazından çıkışı",tp:"Piyasa reformu",go:["f:eu-gas","f:us-lng"],src:["eu","eial","casp","natq"],e:[
+ ["hukuk","Sözleşmeler ve geçiş süreleri","Yasak geçiş süreleriyle uygulanıyor; mevcut sözleşmeler tasfiye takvimine bağlı.",1],
+ ["finans","Pahalı ikame","LNG alımı fiyat oynaklığına açık; TTF 28 Ekim 2026’da gün içinde 100 €’yu aştı."],
+ ["lojistik","Denize kıyısı olmayan ülkeler","Boru gazına bağlı ülkelerde LNG’ye erişim daha zor (genel mekanizma)."],
+ ["duzen","Üye ülke ayrışması","Slovakya ve Avusturya gibi bağımlı ülkelerde tedarik ve fiyat tartışması sürüyor."],
+ ["kapasite","Küresel LNG daraldı","Ras Laffan devre dışı; 2026–2030 LNG kaybı ≈140 milyar m³ (IEA tahmini).",1]]},
+{id:"nsr",n:"Kuzey Deniz Yolu",tp:"Arktik deniz rotası",go:["r:nsr"],src:[],e:[
+ ["lojistik","Buz ve altyapı","Buzkıran zorunlu; liman ve kurtarma altyapısı sınırlı.",1],
+ ["kapasite","Kısa sezon","Yaz–güz ağırlıklı kullanım düzenli sefer planını zorlaştırır.",1],
+ ["finans","Buzkıran maliyeti","Kısalan mesafenin tasarrufunu azaltabilir."],
+ ["duzen","Yaptırım ve Rus denetimi","Batı yaptırımları ve geçiş denetimi çekingenlik yaratıyor."]]}
+];
+mr.ks="mid";
+const ksTable=()=>`<div class="ks-wrap"><table class="ks-t"><thead><tr><th>Girişim</th>${Object.values(KST).map(v=>`<th title="${v[0]}"><span class="ks-ik" aria-hidden="true">${v[1]}</span><span class="ks-ad">${v[0]}</span></th>`).join("")}</tr></thead><tbody>${KS.map(p=>`<tr${p.id===mr.ks?' class="on"':""}><th scope="row"><button type="button" data-kse="${p.id}">${h(p.n)}</button></th>${Object.keys(KST).map(k=>{const a=p.e.filter(x=>x[0]===k),m=a.some(x=>x[3]);return`<td>${a.length?`<i class="${m?"ana":""}" aria-hidden="true"></i><span class="jx-sr">${m?"Ana darboğaz":"Engel var"}</span>`:'<span aria-label="Kayıt yok">–</span>'}</td>`}).join("")}</tr>`).join("")}</tbody></table></div>`;
+MRV.kisit=()=>{
+const p=KS.find(x=>x.id===mr.ks)||KS[0];
+$("jx-mbody").innerHTML=cmHead("Kısıt ve engeller haritası","kisit")+`
+<p class="jx-m">Bir yatırımın, rotanın ya da reformun önünde ne duruyor? Tablodan ya da düğmelerden bir girişim seç.</p>
+<p class="ks-key"><i class="ana"></i>Ana darboğaz <i></i>Engel var <span>– kayıt yok</span></p>
+${ksTable()}
+${chipRow("Girişim seç","data-kse",KS.map(x=>[x.id,x.n]),p.id)}
+<div class="bg-core"><span class="pill b">${h(p.tp)}</span><h4>${h(p.n)}</h4><small>${p.e.length} engel · ${p.e.filter(x=>x[3]).length} ana darboğaz</small></div>
+<div class="ks-grid">${Object.keys(KST).map(k=>{const a=p.e.filter(x=>x[0]===k);return`<div class="ks-c${a.length?"":" bos"}"><h5><span aria-hidden="true">${KST[k][1]}</span> ${KST[k][0]}</h5>${a.length?a.map(x=>`<div>${x[3]?'<span class="ks-ana">Ana darboğaz</span>':""}<b>${h(x[1])}</b><p>${h(x[2])}</p></div>`).join(""):'<p class="jx-m">Sayfadaki kayıtlarda bu türde belirgin bir engel yok. Bu, engel olmadığı anlamına gelmez.</p>'}</div>`}).join("")}</div>
+${goRow(p.go)}${srcOf(p.src)}
+<p class="jx-m">Engeller sayfadaki hat ve koridor kayıtlarından derlendi (Kasım 2026). Türlere ayırma ve “ana darboğaz” işareti bu sayfanın yorumudur.</p>`};
+
+root.addEventListener("click",e=>{
+const t=e.target;if(!t.closest)return;
+for(const[attr,key,tab]of[["data-vdv","vv","vade"],["data-dge","dg","denge"],["data-kse","ks","kisit"]]){
+ const b=t.closest("["+attr+"]");if(!b)continue;
+ mr[key]=b.getAttribute(attr);const inTable=!!b.closest("table");moreShow(tab);
+ const n=root.querySelector((inTable?"table ":".jx-links ")+"["+attr+'="'+mr[key]+'"]');if(n)n.focus({preventScroll:true});return}});
+
+Object.assign(CSVS,{
+vade:["Kısa ve uzun vade","her olay bir satır","kisa-uzun-vade.csv",()=>[["Konu","Tür","İz durumu","İlk dönem","İlk aylarda ne oldu","Uzun dönem","Uzun vadeli iz","Okuma","İzlenecek işaret","Kaynak bağlantıları"]].concat(VD.map(c=>[c.t,c.tp,VDS[c.iz],c.kw,c.k.join(" | "),c.uw,c.u.join(" | "),c.ders,c.izle,srcUrls(c.src)]))],
+denge:["Denge kartları","her çift bir satır","denge-kartlari.csv",()=>[["Denge","Neden çatışır","Birinci hedef","Kazanç","Bedel","İkinci hedef","Kazanç","Bedel","Veriler","Araçlar","Göstergeler","Kaynak bağlantıları"]].concat(DG.map(c=>[c.n,c.neden,c.a.t,c.a.art,c.a.bed,c.b.t,c.b.art,c.b.bed,c.veri.join(" | "),c.arac.join(" | "),c.izle.join(" | "),srcUrls(c.src)]))],
+kisit:["Kısıt ve engeller","her engel bir satır","kisit-ve-engeller.csv",()=>[["Girişim","Tür","Engel türü","Ana darboğaz","Başlık","Açıklama"]].concat(KS.flatMap(p=>p.e.map(x=>[p.n,p.tp,KST[x[0]][0],x[3]?"Evet":"Hayır",x[1],x[2]])))]});
 
 /* ================= DURUM ================= */
 const LAY=[["ipek","İpek Yolu"],["bahar","Baharat Yolu"],["sea","Deniz yolları"],["land","Kara koridorları"],["pipe","Petrol ve gaz hatları"],["oil","Akış miktarı"],["cp","Boğazlar"],["pt","Şehir ve limanlar"]];
@@ -2347,7 +3147,7 @@ else if(s.type==="country"){
  t=top+dzCard(k,t)}
 else{
  t=`<span class="pill b">${o.t==="o"?"Petrol hattı":"Doğalgaz hattı"}</span><span class="pill">${{a:"Aktif",r:"Riskli / kısmi",k:"Kapalı",p:"Planlanan"}[o.s]||""}</span><h3>${h(o.n)}</h3><p class="jx-m">${o.ct}</p>${flBlock("e:"+o.id)||'<p class="jx-m">Bu hat için dönemi belli, kaynaklı bir akış miktarı eklenmedi; aşağıdaki rakam kapasitedir.</p>'}<p><b>Uzunluk:</b> ${o.len} · <b>Kapasite:</b> ${o.cap} · <b>Devreye:</b> ${o.yr}</p><h4>Ekonomik önemi</h4><p>${o.eko}</p><h4>Jeopolitik risk</h4><p>${o.risk}</p>`+dzRel(o.cc)}
-bx.innerHTML=t+'<div class="jx-links pr-btn"><button type="button" class="st jx-l" data-print="jx-info">Yazdır / PDF</button></div>'}
+bx.innerHTML=t+krTail(sel)+'<div class="jx-links pr-btn"><button type="button" class="st jx-l" data-print="jx-info">Yazdır / PDF</button></div>'}
 function ensureLayer(id){
 const f=find(id);if(!f)return;
 if(era>=0){const e=ERAS[era];const ok=e.today?!(f.type==="hist"||(f.type==="node"&&f.o.lay!=="hub")):(f.type==="hist"&&e.ids.indexOf(f.o.id)>-1);if(!ok)endEra()}
@@ -2552,7 +3352,7 @@ let built=false;
 window.tInit=function(){
 const tb=$("tcp");if(tb&&!tb.children.length)tb.innerHTML=CP.map(c=>`<tr><td><b>${c.n}</b><br><small style="color:var(--mut)">${c.w}</small></td><td>${c.v}</td><td>${c.risk}</td></tr>`).join("");
 if(!built){built=true;build();dzBuild();moreBuild();inited=init();chips();info();eraUI();planner();
- setView(narrow()?"ortadogu":"avrasya",true);sim();render()}
+ setView(narrow()?"ortadogu":"avrasya",true);sim();render();krHash()}
 else{fitAspect();render();sim()}};
 window.TKD=function(){if(!built)return;render();sim();planner();const s=selObj();if(s&&(s.type==="cp"||s.type==="route"||s.type==="country"))info()};
 window.JX={routes:HR,nodes:NODES,dep:RCP,alt:ALT,rp,sea:SEA};
