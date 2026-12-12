@@ -30,6 +30,24 @@
         ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 3px; }
         ::-webkit-scrollbar-thumb:hover { background: #334155; }
         .progress-bar-fill { transition: width 0.3s ease-in-out, background-color 0.3s ease-in-out; }
+        @keyframes pop { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+        @keyframes flashUp { 0% { color: #6ee7b7; text-shadow: 0 0 10px #10b981; } 100% { text-shadow: none; } }
+        @keyframes flashDown { 0% { color: #fda4af; text-shadow: 0 0 10px #f43f5e; } 100% { text-shadow: none; } }
+        .flash-up { animation: flashUp .9s ease-out; }
+        .flash-down { animation: flashDown .9s ease-out; }
+        #audit-modal > div, #petition-modal > div, #toast { animation: pop .18s ease-out; }
+        @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+        @media (max-width: 639px) {
+            header { padding: 6px 10px !important; gap: 6px !important; }
+            header h1 { font-size: 14px !important; }
+            #office-name-display { display: none; }
+            #kpi-row { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 4px !important; width: 100%; order: 3; }
+            #kpi-row > div { padding: 3px 6px !important; gap: 0 !important; min-width: 0; }
+            #kpi-row svg, #kpi-row i { display: none !important; }
+            #kpi-row .w-16 { width: 100% !important; }
+            #kpi-row > div:nth-child(3) { display: none; }
+            #kpi-row.kpi-collapsed > div:nth-child(n+4) { display: none; }
+        }
     </style>
 </head>
 <body class="h-full flex flex-col font-sans overflow-hidden antialiased bg-slate-950 text-slate-100 select-none">
@@ -53,7 +71,7 @@
         </div>
 
         <!-- KPI Indicators -->
-        <div class="flex items-center gap-2 sm:gap-3 text-xs font-semibold flex-wrap">
+        <div id="kpi-row" class="flex items-center gap-2 sm:gap-3 text-xs font-semibold flex-wrap">
             <!-- Tarih -->
             <div class="flex items-center gap-2 bg-slate-950/80 px-3 py-1.5 rounded-xl border border-slate-800 shadow-inner">
                 <i data-lucide="calendar" class="w-4 h-4 text-cyan-400"></i>
@@ -126,6 +144,7 @@
 
         <!-- Controls -->
         <div class="flex items-center gap-2">
+            <button onclick="toggleKpi()" class="sm:hidden p-2 bg-slate-800 text-slate-200 rounded-lg border border-slate-700 text-xs font-bold" aria-label="Göstergeleri aç/kapat">📊</button>
             <button id="btn-pause" onclick="togglePause()" class="p-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg border border-slate-700 transition flex items-center gap-1 text-xs font-bold">
                 <i id="icon-pause" data-lucide="pause" class="w-4 h-4"></i>
                 <span id="text-pause" class="hidden md:inline">Durdur</span>
@@ -138,6 +157,7 @@
                 <i data-lucide="coffee" class="w-4 h-4"></i>
                 <span class="hidden sm:inline">Mola (₺200)</span>
             </button>
+            <button id="btn-reset" onclick="resetGame(this)" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg border border-slate-700 text-xs font-bold transition">Yeni Oyun</button>
         </div>
     </header>
 
@@ -166,6 +186,10 @@
         <button onclick="switchTab('tab-office')" id="nav-tab-office" class="tab-btn px-4 py-3 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2 transition whitespace-nowrap">
             <i data-lucide="building" class="w-4 h-4"></i> Ekip & YMM Kariyeri
         </button>
+        <button onclick="switchTab('tab-books')" id="nav-tab-books" class="tab-btn px-4 py-3 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2 transition whitespace-nowrap">
+            <i data-lucide="book-open" class="w-4 h-4"></i> Defterler & Denetim
+            <span id="badge-books" class="hidden bg-rose-500 text-white text-[10px] font-extrabold px-1.5 py-0.2 rounded-full">0</span>
+        </button>
     </nav>
 
     <!-- MAIN VIEW CONTAINER -->
@@ -173,6 +197,16 @@
 
         <!-- TAB 1: OVERVIEW & CALENDAR -->
         <div id="tab-overview" class="tab-content h-full flex flex-col gap-4 overflow-y-auto pr-1">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-lg">
+                <div class="flex items-center justify-between mb-2">
+                    <h2 class="font-bold text-sm">🎚️ Zorluk</h2>
+                    <div id="diff-btns" class="flex gap-1.5"></div>
+                </div>
+                <p id="diff-desc" class="text-[11px] text-slate-400 mb-1"></p>
+                <p id="audit-prep" class="text-[11px] text-slate-400 mb-3"></p>
+                <h2 class="font-bold text-sm mb-2">🏅 Başarımlar <span id="achv-count" class="text-xs text-slate-400 font-mono"></span></h2>
+                <div id="achv-list" class="flex flex-wrap gap-1.5"></div>
+            </div>
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
                 
                 <!-- Mali Takvim Card -->
@@ -266,7 +300,7 @@
                         <h2 class="font-bold text-base text-slate-100 flex items-center gap-2">
                             <i data-lucide="file-search" class="w-5 h-5 text-blue-400"></i> Evrak & Fatura İnceleme Terminali
                         </h2>
-                        <p class="text-xs text-slate-400">Gelen faturaları inceleyin. Sahte/Naylon faturaları tespit edip **İptal Edin**, gerçek faturaları işleyin!</p>
+                        <p class="text-xs text-slate-400">İsme değil bilgilere bak: vergi numarası 10 hane mi, tarih mantıklı mı, birim × adet tutarla uyuşuyor mu? Sahteyi iptal et, gerçeği işle.</p>
                     </div>
                     <div class="text-right">
                         <span class="text-xs text-slate-400">Kalan Evrak:</span>
@@ -299,6 +333,8 @@
                         <div class="bg-slate-900 p-3 rounded-xl border border-slate-800 mb-5 text-xs space-y-1 font-mono text-slate-300">
                             <div class="flex justify-between"><span>Açıklama:</span> <span id="inv-desc" class="text-slate-100 font-sans">Danışmanlık ve Bilgisayar Alımı</span></div>
                             <div class="flex justify-between"><span>Evrak No:</span> <span id="inv-no">GİB2026000129</span></div>
+                            <div class="flex justify-between"><span>Vergi No:</span> <span id="inv-vkn">-</span></div>
+                            <div class="flex justify-between"><span>Birim × Adet:</span> <span id="inv-line">-</span></div>
                             <div class="flex justify-between"><span>Tarih:</span> <span id="inv-date">10.01.2026</span></div>
                         </div>
 
@@ -306,6 +342,7 @@
                         <div class="space-y-4">
                             <div>
                                 <label class="block text-xs font-semibold text-slate-300 mb-2">1. KDV Oranını Doğrulayın:</label>
+                                <p class="text-[11px] text-slate-400 mb-2"><b>Rehber:</b> %1 ekmek ve toptan temel ürünler · %10 gıda, yemek, giyim, tekstil, tıbbi malzeme · %20 diğer mal ve hizmetler · Tarım müşterisi %1, sağlık müşterisi %10</p>
                                 <div class="grid grid-cols-3 gap-3">
                                     <button type="button" onclick="selectKdv(1)" class="kdv-btn border border-slate-700 bg-slate-900 hover:bg-slate-800 p-2.5 rounded-xl text-xs font-bold transition">
                                         %1 KDV
@@ -535,6 +572,15 @@
 
         <!-- TAB 7: OFİS & YMM KARİYERİ -->
         <div id="tab-office" class="tab-content hidden h-full flex flex-col gap-4 overflow-y-auto pr-1">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-lg">
+                <h2 class="font-bold text-sm mb-1">🏢 Büro Görünümü</h2>
+                <p id="office-view-info" class="text-[11px] text-slate-400 mb-3"></p>
+                <div id="office-view" class="rounded-xl p-3 border border-slate-800"></div>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-lg">
+                <h2 class="font-bold text-sm mb-3">💻 Teknoloji Yatırımı</h2>
+                <div id="tech-list" class="space-y-2"></div>
+            </div>
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
                 
                 <!-- Kariyer & YMM Unvanı -->
@@ -553,6 +599,8 @@
                                 <span id="career-office-display" class="text-xs font-bold text-cyan-300">Ev-Ofis (Seviye 1)</span>
                             </div>
                         </div>
+
+                        <div id="career-steps" class="space-y-2"></div>
 
                         <!-- Upgrade Office Level -->
                         <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-3">
@@ -587,6 +635,24 @@
             </div>
         </div>
 
+        <!-- TAB: DEFTERLER, SGK, DENETİM -->
+        <div id="tab-books" class="tab-content hidden h-full flex flex-col gap-4 overflow-y-auto pr-1">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-lg">
+                <h2 class="font-bold text-sm mb-1">📒 Muhasebe Fişleri <span id="entries-count" class="text-xs text-slate-400 font-mono"></span></h2>
+                <p class="text-[11px] text-slate-400 mb-3">Her işlemde borçlanan ve alacaklanan hesabı seç. Hatasız mizan ay sonunda ödül getirir, eksik kayıt vergi riskini artırır. KDV ve muhtasar için fişlerin kaydedilmiş olması gerekir.</p>
+                <div id="entry-box"></div>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-lg">
+                <h2 class="font-bold text-sm mb-1">🧑‍💼 Personel Giriş-Çıkış (SGK) <span id="hr-count" class="text-xs text-slate-400 font-mono"></span></h2>
+                <p class="text-[11px] text-slate-400 mb-3">İşe giriş bildirgesini hızlı ver, bilgileri kontrol et (oyunda asgari ücret ₺30.000). Çıkışta doğru çıkış nedenini seç. Süresi geçen bildirge ceza getirir. Bordro uzmanı bunları senin yerine halleder. Kurallar oyunda sadeleştirilmiştir.</p>
+                <div id="hr-box" class="space-y-3"></div>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-lg">
+                <h2 class="font-bold text-sm mb-3">🔍 YMM Denetim & Raporlama</h2>
+                <div id="audit-box" class="space-y-3"></div>
+            </div>
+        </div>
+
     </main>
 
     <!-- PETITION DEFENSE BUILDER MODAL (MINIGAME) -->
@@ -607,6 +673,7 @@
 
             <div class="space-y-4">
                 <div>
+                    <p id="petition-brief" class="text-xs bg-slate-950 border border-slate-800 rounded-xl p-3 text-slate-300 mb-3"></p>
                     <label class="block text-xs font-bold text-slate-300 mb-1">1. Hukuki Gerekçe / Kanun Maddesi:</label>
                     <select id="petition-ground" class="w-full bg-slate-950 border border-slate-800 text-xs text-slate-200 rounded-xl p-2.5 focus:border-purple-500 outline-none">
                         <option value="vuk359">VUK 359: Kaçakçılık Suçu Unsuru Oluşmamıştır (Niyet Eksikliği)</option>
@@ -733,6 +800,20 @@
                 osc.connect(gain); gain.connect(this.ctx.destination);
                 osc.start(); osc.stop(now + 0.3);
             }
+            playSeq(freqs, type = 'triangle', step = 0.09, vol = 0.12) {
+                this.init();
+                const now = this.ctx.currentTime, end = now + freqs.length * step + 0.1;
+                const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
+                osc.type = type;
+                freqs.forEach((f, i) => osc.frequency.setValueAtTime(f, now + i * step));
+                gain.gain.setValueAtTime(vol, now);
+                gain.gain.linearRampToValueAtTime(0.01, end);
+                osc.connect(gain); gain.connect(this.ctx.destination);
+                osc.start(); osc.stop(end);
+            }
+            playTax() { this.playSeq([440, 554, 659], 'square', 0.07, 0.06); }
+            playWin() { this.playSeq([523, 659, 784, 1047], 'triangle', 0.1, 0.15); }
+            playMonth() { this.playSeq([392, 523], 'sine', 0.12, 0.1); }
             playError() {
                 this.init();
                 const now = this.ctx.currentTime;
@@ -762,7 +843,7 @@
             speed: 1,
             timer: null,
             
-            rank: 'SMMM',
+            rank: 'Stajyer',
             officeLevel: 1,
 
             taxStatus: { sgk: false, kdv: false, muhtasar: false },
@@ -807,24 +888,758 @@
             ],
 
             activePetitionCaseId: null,
-            isAuditActive: false
+            isAuditActive: false,
+
+            totalDays: 0,
+            nextCrisisDay: 12,
+            nextAuditDay: 0,
+            crisisDeck: [],
+            difficulty: 'normal',
+            seasonDone: false,
+            lastPenaltyDay: 0,
+            stats: { fakeCaught: 0, seasonFiled: 0, casesWon: 0 },
+            achv: {},
+            stories: {},
+            raise: 0,
+            entries: [], entryIndex: 0, entryErrors: 0,
+            hrTasks: [], hrId: 0,
+            auditOffers: [], auditJob: null,
+            tech: { software: false, ocr: false, edefter: false },
+            yr: { income: 0, expenses: 0, penalty: 0, won: 0, lost: 0, fake0: 0 },
+
+            expertDone: false,
+            clientSearched: false,
+            nextBreakDay: 0,
+            over: null,
+            log: []
         };
+        gameState.clients.forEach(c => c.satisfaction = 70);
 
         const MONTH_NAMES = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
 
         // --- INITIALIZATION ---
+        // --- KAYIT SİSTEMİ ---
+        const SAVE_KEY = 'smmm-sim-kayit-v1';
+        let resetting = false;
+
+        function saveGame() {
+            if (resetting) return;
+            const { timer, isPaused, isAuditActive, activePetitionCaseId, selectedKdv, ...data } = gameState;
+            try { localStorage.setItem(SAVE_KEY, JSON.stringify(data)); } catch (e) {}
+        }
+
+        function loadGame() {
+            try {
+                const data = JSON.parse(localStorage.getItem(SAVE_KEY));
+                if (!data || !Array.isArray(data.clients)) return false;
+                Object.assign(gameState, data);
+                return true;
+            } catch (e) { return false; }
+        }
+
+        function resetGame(btn) {
+            if (btn.dataset.sure !== '1') {
+                btn.dataset.sure = '1';
+                btn.textContent = 'Emin misin?';
+                setTimeout(() => { btn.dataset.sure = ''; btn.textContent = 'Yeni Oyun'; }, 3000);
+                return;
+            }
+            resetting = true;
+            try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+            location.reload();
+        }
+
+        // Ekranın altında tek satırlık bilgi mesajı
+        let toastTimer = null;
+        function notify(text) {
+            let el = document.getElementById('toast');
+            if (!el) {
+                el = document.createElement('div');
+                el.id = 'toast';
+                el.className = "fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-slate-800 border border-slate-600 text-slate-100 text-xs font-bold px-4 py-2.5 rounded-xl shadow-2xl max-w-[90vw] text-center";
+                document.body.appendChild(el);
+            }
+            el.textContent = text;
+            el.style.display = 'block';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.style.display = 'none', 3000);
+        }
+
+        // --- KAZANMA / KAYBETME ---
+        const END_TEXT = {
+            iflas: ["💸 İflas Ettin", "Kasa -₺20.000 sınırını aştı, büro kapandı."],
+            stres: ["🥵 Tükendin", "Stres %100'e ulaştı. Doktor kesin istirahat verdi."],
+            itibar: ["📉 İtibarın Sıfırlandı", "Kimse defterini sana emanet etmek istemiyor."],
+            denetim: ["🏢 Büyük Denetim Firmasında Ortak Oldun!", "Stajyerlikten ortaklığa uzanan yolu tamamladın. İstersen devam edebilirsin."],
+            ymm: ["👑 Yeminli Mali Müşavir Oldun!", "Oyunun hedefine ulaştın. İstersen oynamaya devam edebilirsin."]
+        };
+
+        function checkEnd() {
+            if (gameState.over) return;
+            if (gameState.budget < -20000) gameState.over = 'iflas';
+            else if (gameState.stress >= 100) gameState.over = 'stres';
+            else if (gameState.reputation <= 0) gameState.over = 'itibar';
+            if (gameState.over) showEnd();
+        }
+
+        function showEnd() {
+            const [title, desc] = END_TEXT[gameState.over];
+            const el = document.createElement('div');
+            el.id = 'end-screen';
+            el.className = "fixed inset-0 bg-slate-950/95 z-[60] flex items-center justify-center p-4";
+            el.innerHTML = `<div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-sm w-full p-6 text-center">
+                <h2 class="font-black text-xl mb-2">${title}</h2>
+                <p class="text-sm text-slate-300 mb-4">${desc}</p>
+                <p class="text-xs text-slate-300 mb-3 text-left whitespace-pre-line select-text">${summaryText()}</p>
+                <button id="end-copy" class="w-full py-2.5 mb-2 bg-slate-800 text-slate-200 font-bold rounded-xl text-xs">Skoru Kopyala</button>
+                <button id="end-new" class="w-full py-3 bg-blue-600 text-white font-bold rounded-xl text-xs">Yeni Oyun</button>
+                ${['ymm', 'denetim'].includes(gameState.over) ? '<button id="end-continue" class="w-full py-3 mt-2 bg-slate-800 text-slate-200 font-bold rounded-xl text-xs">Devam Et</button>' : ''}
+            </div>`;
+            document.body.appendChild(el);
+            el.querySelector('#end-new').onclick = e => { e.target.dataset.sure = '1'; resetGame(e.target); };
+            el.querySelector('#end-copy').onclick = () => {
+                try { navigator.clipboard.writeText(summaryText()).then(() => notify('Skor kopyalandı.'), () => notify('Kopyalanamadı, metni elle seç.')); }
+                catch (e) { notify('Kopyalanamadı, metni elle seç.'); }
+            };
+            const cont = el.querySelector('#end-continue');
+            if (cont) cont.onclick = () => { gameState.over = null; el.remove(); saveGame(); };
+        }
+
+        // --- INITIALIZATION ---
         window.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
-            generateDailyInvoices();
+            try { document.getElementById('kpi-row').classList.toggle('kpi-collapsed', localStorage.getItem('smmm-kpi') === '1'); } catch (e) {}
+            const loaded = loadGame();
+            document.getElementById('speed-text').textContent = gameState.speed + 'x';
+            if (loaded) {
+                gameState.log.forEach(addLogEntry);
+                updateInvoiceDisplay();
+                notify("Kayıtlı oyun yüklendi.");
+            } else {
+                generateDailyInvoices();
+                logActivity("Büro açıldı. Evrakları işle, beyannameleri zamanında ver.");
+            }
             updateUI();
+            if (gameState.over) showEnd();
             startDayTimer();
-            logActivity("Mali Müşavir & YMM Simulator 4.0 - Hukuk & Mahkeme Modülü Yayında!");
         });
+
+        // --- ZORLUK ---
+        const DIFF = {
+            easy:   { name: 'Kolay',  income: 1.1, cost: 0.9, penalty: 0.75, unpaid: 0.12, info: 'Gelir +%10, giderler -%10, cezalar -%25, tahsilat sorunu az.' },
+            normal: { name: 'Normal', income: 1,   cost: 1,   penalty: 1,    unpaid: 0.2,  info: 'Dengeli oyun.' },
+            hard:   { name: 'Zor',    income: 0.8, cost: 1.2, penalty: 1.3,  unpaid: 0.3,  info: 'Gelir -%20, giderler +%20, cezalar +%30, tahsilat sorunu sık.' }
+        };
+        function D() { return DIFF[gameState.difficulty] || DIFF.normal; }
+        function setDifficulty(k) {
+            sfx.playClick();
+            gameState.difficulty = k;
+            logActivity(`🎚️ Zorluk: ${DIFF[k].name}`);
+            updateUI();
+        }
+
+        // --- DÖNEMSEL İŞLER ---
+        function seasonNow() {
+            const m = gameState.month;
+            if (m === 2) return { label: 'Yıllık Gelir Vergisi', deadline: 25, penalty: 8000, reward: 6000 };
+            if (m === 3) return { label: 'Kurumlar Vergisi', deadline: 25, penalty: 9000, reward: 8000 };
+            if ([1, 4, 7, 10].includes(m)) return { label: 'Geçici Vergi', deadline: 17, penalty: 5000, reward: 3500 };
+            return null;
+        }
+        function fileSeasonal() {
+            sfx.playClick();
+            const s = seasonNow();
+            if (!s || gameState.seasonDone) return;
+            if (pendingInvoices() > 0) { notify(`Önce ${pendingInvoices()} evrakı işlemelisin.`); return; }
+            gameState.seasonDone = true;
+            gameState.stats.seasonFiled++;
+            gameState.budget += s.reward;
+            gameState.reputation = Math.min(100, gameState.reputation + 3);
+            sfx.playTax();
+            logActivity(`✅ GİB PORTAL: ${s.label} beyannamesi verildi. Dönem işi geliri ₺${s.reward}.`, "text-emerald-400 font-bold");
+            notify(`${s.label} verildi. +₺${s.reward}`);
+            updateUI();
+        }
+
+        // --- BAŞARIMLAR ---
+        const ACHV = [
+            ['fake10', '🕵️', '10 sahte fatura yakala', () => gameState.stats.fakeCaught >= 10],
+            ['clean', '🛡️', 'Hiç ceza yemeden 1 yıl', () => gameState.totalDays - gameState.lastPenaltyDay >= 360],
+            ['season', '📅', 'İlk dönemsel beyanname', () => gameState.stats.seasonFiled >= 1],
+            ['court', '⚖️', 'İlk davanı kazan', () => gameState.stats.casesWon >= 1],
+            ['rich', '💰', 'Kasada ₺100.000', () => gameState.budget >= 100000],
+            ['entry20', '📒', '20 muhasebe fişi doğru', () => (gameState.stats.entriesOk || 0) >= 20],
+            ['audit1', '🔍', 'İlk denetim raporu', () => (gameState.stats.auditsDone || 0) >= 1],
+            ['clients', '🤝', '8 müşteri', () => gameState.clients.length >= 8]
+        ];
+        function checkAchievements() {
+            ACHV.forEach(([id, , name, test]) => {
+                if (!gameState.achv[id] && test()) {
+                    gameState.achv[id] = true;
+                    sfx.playSuccess();
+                    notify(`🏅 Başarım: ${name}`);
+                    logActivity(`🏅 BAŞARIM: ${name}`, "text-amber-300 font-bold");
+                }
+            });
+        }
+        function renderMeta() {
+            const d = gameState.difficulty;
+            document.getElementById('diff-btns').innerHTML = Object.entries(DIFF).map(([k, v]) =>
+                `<button onclick="setDifficulty('${k}')" class="px-3 py-1 rounded-lg text-xs font-bold border ${k === d ? 'bg-blue-600 border-blue-500 text-white' : 'bg-slate-950 border-slate-700 text-slate-400'}">${v.name}</button>`).join('');
+            document.getElementById('diff-desc').textContent = D().info;
+            document.getElementById('audit-prep').textContent = `🗂️ Denetim hazırlığı: %${auditPrep()} (müfettiş cezası %${Math.round(auditPrep() / 2)} indirimli)`;
+            document.getElementById('achv-count').textContent = `${Object.keys(gameState.achv).length}/${ACHV.length}`;
+            document.getElementById('achv-list').innerHTML = ACHV.map(([id, ic, name]) => gameState.achv[id]
+                ? `<span class="text-[11px] px-2 py-1 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300 font-bold">${ic} ${name}</span>`
+                : `<span class="text-[11px] px-2 py-1 rounded-lg bg-slate-950 border border-slate-800 text-slate-500">🔒 ${name}</span>`).join('');
+        }
+
+        // --- KARİYER ---
+        const RANKS = ['Stajyer', 'SMMM', 'YMM', 'Ortak'];
+        const RANK_LABEL = { Stajyer: 'Stajyer', SMMM: 'SMMM', YMM: 'YMM', Ortak: 'Denetim Ortağı' };
+        function rankIdx() { return Math.max(0, RANKS.indexOf(gameState.rank)); }
+        function renderCareer() {
+            const i = rankIdx();
+            const steps = [['Stajyer', 'Sadece esnaf müşteri'], ['SMMM', 'Tüm sektörler'], ['YMM', 'Kurumsal müşteriler'], ['Denetim Ortağı', 'Büyük denetim firması']];
+            const reqs = ['SMMM sınavı: ₺10.000, %55 itibar, en az 120 gün', 'YMM sınavı: ₺100.000, %80 itibar', 'Ortaklık: ₺250.000, %90 itibar'];
+            const btn = i === 0 ? ['takeSMMMExam()', 'SMMM Sınavına Gir (₺10.000)'] : i === 2 ? ['joinAuditFirm()', 'Denetim Firmasına Ortak Ol (₺250.000)'] : null;
+            document.getElementById('career-steps').innerHTML = steps.map(([n, d], k) =>
+                `<div class="flex items-center justify-between text-[11px] p-2 rounded-lg border ${k < i ? 'border-emerald-700/50 text-emerald-300' : k === i ? 'border-blue-500 text-blue-300 bg-blue-950/30' : 'border-slate-800 text-slate-500'}"><span>${k < i ? '✅' : k === i ? '▶️' : '🔒'} ${n}</span><span>${d}</span></div>`).join('')
+                + (i < 3 ? `<p class="text-[11px] text-slate-400">${reqs[i]}</p>` : '')
+                + (btn ? `<button onclick="${btn[0]}" class="w-full py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl text-xs">${btn[1]}</button>` : '');
+        }
+        function takeSMMMExam() {
+            sfx.playClick();
+            if (gameState.rank !== 'Stajyer') return;
+            if (gameState.budget < 10000 || gameState.reputation < 55 || gameState.totalDays < 120) { notify("SMMM şartları: ₺10.000, %55 itibar, en az 120 gün staj."); return; }
+            gameState.budget -= 10000;
+            gameState.rank = 'SMMM';
+            sfx.playSuccess();
+            logActivity("🎓 SMMM ruhsatını aldın! Artık her sektörden müşteri alabilirsin.", "text-amber-300 font-bold");
+            updateUI();
+        }
+        function joinAuditFirm() {
+            sfx.playClick();
+            if (gameState.rank !== 'YMM') return;
+            if (gameState.budget < 250000 || gameState.reputation < 90) { notify("Ortaklık şartları: ₺250.000 ve %90 itibar."); return; }
+            gameState.budget -= 250000;
+            gameState.rank = 'Ortak';
+            gameState.over = 'denetim';
+            sfx.playSuccess();
+            logActivity("🏢 Büyük denetim firmasına ortak oldun!", "text-amber-300 font-bold");
+            showEnd();
+            updateUI();
+        }
+
+        // --- MÜŞTERİ HİKÂYELERİ ---
+        function addNamedClient(name, sector, fee) {
+            if (clientByName(name)) return null;
+            const c = { id: Math.max(0, ...gameState.clients.map(x => x.id)) + 1, name, sector, fee, unpaidMonths: 0, satisfaction: 70 };
+            gameState.clients.push(c);
+            return c;
+        }
+        function clientByName(n) { return gameState.clients.find(c => c.name === n); }
+        function showEvent(title, desc, opts) {
+            gameState.isAuditActive = true;
+            sfx.playError();
+            const modal = document.getElementById('audit-modal');
+            const box = document.getElementById('audit-choices');
+            document.getElementById('audit-title').textContent = title;
+            document.getElementById('audit-desc').textContent = desc;
+            box.innerHTML = '';
+            opts.forEach(([text, fn]) => {
+                const b = document.createElement('button');
+                b.className = "w-full text-left p-3 rounded-xl bg-slate-800 hover:bg-slate-700/80 border border-slate-700 transition text-xs font-bold text-slate-200";
+                b.textContent = text;
+                b.onclick = () => { fn(); modal.classList.add('hidden'); gameState.isAuditActive = false; updateUI(); };
+                box.appendChild(b);
+            });
+            modal.classList.remove('hidden');
+        }
+        const STORIES = {
+            ahsen: {
+                client: 'Mahalle Bakkalı Ahsen', start: 45,
+                title: '🛒 Bakkal Ahsen Batma Noktasında',
+                desc: 'Mahalleye zincir market açıldı. Ahsen Efendi gözleri dolu geldi: üç aydır ücretini ödeyemiyor, ne yapacağını bilmiyor.',
+                opts: [
+                    ['Ücretini yarıya indir', () => { const c = clientByName('Mahalle Bakkalı Ahsen'); if (c) { c.fee = Math.round(c.fee / 2); changeSatisfaction(20, c.id); } return 'discount'; }],
+                    ['Borcunu sil, devam et (Stres -5)', () => { const c = clientByName('Mahalle Bakkalı Ahsen'); if (c) { c.unpaidMonths = 0; changeSatisfaction(30, c.id); } applyEffect({ stress: -5 }); return 'forgive'; }],
+                    ['İcra yoluna git', () => { const c = clientByName('Mahalle Bakkalı Ahsen'); if (c) { gameState.budget += c.fee * 3; gameState.clients = gameState.clients.filter(x => x !== c); } applyEffect({ reputation: -3 }); return 'sue'; }]
+                ],
+                after: {
+                    discount: ['🏪 Ahsen Ayağa Kalktı', 'Aylar sonra Ahsen ikinci şubeyi açtı ve muhasebesini yine sana emanet etti.', () => { addNamedClient('Ahsen Market 2. Şube', 'Esnaf', 4500); applyEffect({ reputation: 4 }); }],
+                    forgive: ['🤝 Ahsen Vefayı Unutmadı', 'Toparlanan Ahsen, mahalle esnafına seni anlatmış. İki komşu dükkan kapına geldi.', () => { addNamedClient('Komşu Kasap', 'Esnaf', 2500); addNamedClient('Köşe Eczanesi', 'Esnaf', 3200); applyEffect({ reputation: 5 }); }],
+                    sue: ['😶 Mahallede Söz Çıktı', 'Ahsen dükkanı kapattı. Mahalle "hocamız bakkalı icraya verdi" diye konuşuyor.', () => applyEffect({ reputation: -10 })]
+                }
+            },
+            akdeniz: {
+                client: 'Akdeniz İnşaat A.Ş.', start: 120,
+                title: '🏗️ Akdeniz İnşaat Ortakları Kavgalı',
+                desc: 'İki ortaktan biri diğerinin şirketten para çektiğini iddia ediyor. İkisi de senden kendi lehine rapor bekliyor.',
+                opts: [
+                    ['Tarafsız kal, ikisine aynı raporu ver (Stres +5)', () => { applyEffect({ stress: 5 }); return 'neutral'; }],
+                    ['Mağdur görünen ortağın yanında dur (+₺6.000)', () => { applyEffect({ budget: 6000 }); const c = clientByName('Akdeniz İnşaat A.Ş.'); if (c) changeSatisfaction(-25, c.id); return 'side'; }],
+                    ['Arabulucu getir (₺3.000)', () => { applyEffect({ budget: -3000 }); const c = clientByName('Akdeniz İnşaat A.Ş.'); if (c) changeSatisfaction(10, c.id); return 'mediate'; }]
+                ],
+                after: {
+                    neutral: ['🏗️ Ortaklar Yollarını Ayırdı', 'Şirket ikiye bölündü. Tarafsızlığına güvenen ikinci ortak da yeni şirketiyle sana geldi.', () => { addNamedClient('Akdeniz Yapı (2. Ortak)', 'İnşaat', 14000); applyEffect({ reputation: 5 }); }],
+                    side: ['⚖️ Karşı Ortak Dava Açtı', 'Hazırladığın raporu gerekçe gösteren karşı ortak tazminat davası açtı. Uzlaşma masrafı ₺10.000.', () => applyEffect({ budget: -10000, reputation: -8 })],
+                    mediate: ['🤝 Ortaklar Barıştı', 'Arabulucu süreci işe yaradı. Ortaklar seni herkese tavsiye ediyor.', () => { const c = clientByName('Akdeniz İnşaat A.Ş.'); if (c) changeSatisfaction(25, c.id); applyEffect({ reputation: 6 }); }]
+                }
+            }
+        };
+        function storyTick() {
+            if (gameState.isAuditActive) return true;
+            for (const [id, s] of Object.entries(STORIES)) {
+                const st = gameState.stories[id] || (gameState.stories[id] = { stage: 0 });
+                if (st.stage === 0 && gameState.totalDays >= s.start && clientByName(s.client)) {
+                    showEvent(s.title, s.desc, s.opts.map(([t, fn]) => [t, () => { st.choice = fn(); st.stage = 1; st.due = gameState.totalDays + 120; }]));
+                    return true;
+                }
+                if (st.stage === 1 && gameState.totalDays >= st.due) {
+                    const a = s.after[st.choice];
+                    st.stage = 2;
+                    if (!a) continue;
+                    showEvent(a[0], a[1], [['Tamam', a[2]]]);
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        // --- MEVSİMSEL YOĞUNLUK, ÇALIŞAN / RAKİP OLAYLARI, SEKTÖR KURALLARI ---
+        function seasonLoad() { return { 2: 0.4, 3: 0.5, 5: 0.3, 11: 0.3 }[gameState.month] || 0; }
+        function feeMult(c) {
+            if (c.sector !== 'Turizm') return 1;
+            const m = gameState.month;
+            return (m >= 5 && m <= 8) ? 1.5 : [10, 11, 0, 1, 2].includes(m) ? 0.3 : 1;
+        }
+        function evt(title, desc, opts) {
+            showEvent(title, desc, opts.map(([t, f]) => [t, () => { f(); logActivity('OLAY: ' + title + ' → ' + t.split(' (')[0], 'text-amber-300'); }]));
+            return true;
+        }
+        function monthlyEvents() {
+            if (seasonLoad()) logActivity(`🔥 ${MONTH_NAMES[gameState.month]}: yoğun dönem, stres daha hızlı artıyor.`, "text-orange-300");
+            [storyTick, staffEvent, rivalEvent, seasonCrisis].some(f => f());
+        }
+        const SEASON_CRISES = {
+            2: ['📚 Gelir Vergisi Kuyruğu', 'Müşteriler beyannameyi son haftaya bıraktı, büronun önünde kuyruk var.', [['Mesai yap (Stres +15, +₺4.000)', { stress: 15, budget: 4000 }], ['Geçici eleman tut (₺3.000)', { budget: -3000 }]]],
+            3: ['🏢 Bilanço Baskısı', 'Kurumlar vergisi dönemi: şirketlerin bilançoları aynı haftada bekliyor.', [['Geceleri çalış (Stres +15, İtibar +4)', { stress: 15, reputation: 4 }], ['Bazı müşterilerden süre iste (İtibar -4)', { reputation: -4 }]]],
+            5: ['☀️ Haziran Beyanname Yoğunluğu', 'Tatil öncesi herkes evraklarını aynı anda getirdi.', [['Hafta sonu çalış (Stres +10, +₺2.000)', { stress: 10, budget: 2000 }], ['Öncelik sırası yap (Stres +5, İtibar -2)', { stress: 5, reputation: -2 }]]],
+            11: ['🎄 Yıl Sonu Kapanışı', 'Envanter, mutabakat ve kapanış kayıtları birikti.', [['Hepsini tamamla (Stres +12, İtibar +5)', { stress: 12, reputation: 5 }], ["Ocak'a bırak (Vergi Riski +10)", { taxRisk: 10 }]]]
+        };
+        function seasonCrisis() {
+            const c = SEASON_CRISES[gameState.month];
+            if (!c || Math.random() > 0.6) return false;
+            return evt(c[0], c[1], c[2].map(([t, e]) => [t, () => applyEffect(e)]));
+        }
+        function leaveSenior() {
+            gameState.staff.senior = Math.max(0, gameState.staff.senior - 1);
+            applyEffect({ stress: 10 });
+            logActivity('👋 Kıdemli muhasebeci başka büroya geçti.', 'text-rose-400 font-bold');
+            addHrTask({ kind: 'cikis', client: 'Kendi büron', name: 'Kıdemli muhasebeci', scenario: 0 });
+        }
+        function staffEvent() {
+            const st = gameState.staff;
+            if (Math.random() > 0.3) return false;
+            const evs = [];
+            if (st.intern > 0) evs.push(['🧑‍🎓 Stajyer Tutarsızlığı Sezdi', 'Stajyerin, müşterinin getirdiği faturadaki tutarsızlığı kendi fark etmiş.',
+                [['Prim ver (₺2.000, Stres -5, İtibar +2)', () => applyEffect({ budget: -2000, stress: -5, reputation: 2 })], ['Sadece teşekkür et', () => applyEffect({ stress: -2 })]]]);
+            if (st.senior > 0) evs.push(['💼 Kıdemli Muhasebeci Teklif Aldı', 'Rakip büro kıdemli muhasebecine daha yüksek maaş teklif etmiş.',
+                [['Zam ver (aylık +₺3.000 kalıcı)', () => { gameState.raise += 3000; }],
+                 ['Prim teklif et (₺10.000, %60 kalır)', () => { applyEffect({ budget: -10000 }); if (Math.random() >= 0.6) leaveSenior(); }],
+                 ['Gitmesine izin ver', leaveSenior]]]);
+            if (st.payroll > 0) evs.push(['📋 Bordro Hatası', 'Bordro uzmanı bir çalışanın SGK girişini yanlış yapmış.',
+                [['Cezayı üstlen (₺3.000)', () => applyEffect({ budget: -3000 })], ['Uzmanı uyar (Stres +5, İtibar -2)', () => applyEffect({ stress: 5, reputation: -2 })]]]);
+            if (!evs.length) return false;
+            const [t, d, o] = evs[Math.floor(Math.random() * evs.length)];
+            return evt(t, d, o);
+        }
+        function rivalEvent() {
+            const g = gameState;
+            if (g.clients.length < 2 || Math.random() > (g.reputation < 50 ? 0.4 : g.reputation < 70 ? 0.25 : 0.1)) return false;
+            const c = g.clients.filter(x => x.satisfaction < 75).sort((a, b) => a.satisfaction - b.satisfaction)[0];
+            if (!c) return false;
+            const r = ['Güvenilir Müşavirlik', 'Hızlı Mali Danışmanlık', 'Pusula Muhasebe'][Math.floor(Math.random() * 3)];
+            return evt(`🦈 ${r} Müşterine Göz Dikti`, `${c.name} için %30 indirimli teklif vermişler.`, [
+                ['Fiyat kır (Ücret %15 düşer, memnuniyet +20)', () => { c.fee = Math.round(c.fee * 0.85); changeSatisfaction(20, c.id); }],
+                ['Hizmeti iyileştir (₺4.000, memnuniyet +15, Stres +8)', () => { applyEffect({ budget: -4000, stress: 8 }); changeSatisfaction(15, c.id); }],
+                ['Müdahale etme', () => {
+                    if (Math.random() < Math.min(0.9, (100 - c.satisfaction) / 100 + 0.3)) {
+                        g.clients = g.clients.filter(x => x !== c);
+                        applyEffect({ reputation: -3 });
+                        logActivity(`🦈 ${c.name}, ${r} firmasına geçti.`, 'text-rose-400 font-bold');
+                    } else logActivity(`${c.name} teklifi reddetti, sana sadık kaldı.`, 'text-emerald-400');
+                }]]);
+        }
+
+        // --- DENETİM HAZIRLIĞI ---
+        function auditPrep() {
+            const g = gameState;
+            let p = 0;
+            if (pendingInvoices() === 0) p += 25;
+            if (g.totalDays - g.lastPenaltyDay >= 60) p += 25;
+            p += Math.min(25, g.stats.fakeCaught * 5);
+            if (g.taxStatus.kdv && g.taxStatus.muhtasar) p += 15;
+            if (g.tech.edefter) p += 10;
+            return Math.min(100, p);
+        }
+        function auditFine(base) { return Math.round(base * (1 - auditPrep() / 200)); }
+
+        // --- TEKNOLOJİ ---
+        const TECH = {
+            software: ['🧾 Muhasebe Yazılımı', 'Stres her gün biraz azalır.', 12000, 1500],
+            ocr: ['🖨️ OCR Tarayıcı', 'İki günde bir evrak otomatik işlenir, sahteyi %70 yakalar.', 18000, 2000],
+            edefter: ['📘 E-Defter Modülü', 'Denetim hazırlığı +%10, her ay vergi riski -3.', 25000, 2500]
+        };
+        function techFees() { return Object.entries(TECH).reduce((a, [k, t]) => a + (gameState.tech[k] ? t[3] : 0), 0); }
+        function buyTech(k) {
+            sfx.playClick();
+            const t = TECH[k];
+            if (gameState.tech[k]) return;
+            if (gameState.budget < t[2]) { notify('Yetersiz bütçe!'); return; }
+            gameState.budget -= t[2];
+            gameState.tech[k] = true;
+            sfx.playSuccess();
+            logActivity(`💻 TEKNOLOJİ: ${t[0]} kuruldu.`, "text-cyan-300 font-bold");
+            updateUI();
+        }
+        function renderTech() {
+            document.getElementById('tech-list').innerHTML = Object.entries(TECH).map(([k, t]) =>
+                `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 flex items-center justify-between gap-2"><div><h4 class="font-bold text-xs text-slate-200">${t[0]}</h4><p class="text-[11px] text-slate-400">${t[1]} Lisans: ₺${t[3].toLocaleString('tr-TR')}/ay</p></div>${gameState.tech[k] ? '<span class="text-[10px] text-emerald-400 font-bold">Kurulu</span>' : `<button onclick="buyTech('${k}')" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl text-xs whitespace-nowrap">Al (₺${t[2].toLocaleString('tr-TR')})</button>`}</div>`).join('');
+        }
+
+        // --- OYUN SONU İSTATİSTİKLERİ ---
+        function noteLoss(a, t) {
+            const st = gameState.stats;
+            if (a > (st.worstLoss || 0)) { st.worstLoss = a; st.worstText = t; }
+        }
+        function summaryText() {
+            const g = gameState, st = g.stats, tl = n => '₺' + n.toLocaleString('tr-TR');
+            const best = g.clients.slice().sort((a, b) => b.fee - a.fee)[0];
+            const yrs = (st.years || []).slice(-3).map(y => `${y.y}: ${y.net >= 0 ? '+' : ''}${tl(y.net)}`).join(' · ');
+            return [`📊 Mali Müşavir Sim — ${RANK_LABEL[g.rank] || g.rank}`,
+                `Süre: ${Math.floor(g.totalDays / 360)} yıl ${Math.floor(g.totalDays % 360 / 30)} ay`,
+                `Kasa: ${tl(g.budget)} · Müşteri: ${g.clients.length}`,
+                best ? `En büyük müşteri: ${best.name} (${tl(best.fee)}/ay)` : '',
+                `Dava: ${st.casesWon} kazanıldı / ${st.casesLost || 0} kaybedildi · Yakalanan sahte fatura: ${st.fakeCaught}`,
+                st.worstText ? `En pahalı hata: ${st.worstText} (${tl(st.worstLoss)})` : '',
+                yrs ? `Yıllık net: ${yrs}` : '',
+                `Başarım: ${Object.keys(g.achv).length}/${ACHV.length}`].filter(Boolean).join('\n');
+        }
+
+        // --- GÖRSEL CİLA ---
+        let lastBudget = null;
+        function flashBudget() {
+            const el = document.getElementById('kpi-budget');
+            if (lastBudget !== null && gameState.budget !== lastBudget) {
+                el.classList.remove('flash-up', 'flash-down');
+                void el.offsetWidth;
+                el.classList.add(gameState.budget > lastBudget ? 'flash-up' : 'flash-down');
+            }
+            lastBudget = gameState.budget;
+        }
+
+        // ================= DEFTERLER, SGK, DENETİM =================
+        const rand = n => Math.floor(Math.random() * n);
+        const shuffle = a => a.slice().sort(() => Math.random() - 0.5);
+        const tl = n => '₺' + Math.round(n).toLocaleString('tr-TR');
+        function pendingEntries() { return Math.max(0, gameState.entries.length - gameState.entryIndex); }
+
+        // --- Muhasebe fişleri ---
+        const ACC = { 100: 'Kasa', 102: 'Bankalar', 120: 'Alıcılar', 153: 'Ticari Mallar', 320: 'Satıcılar', 335: 'Personele Borçlar', 600: 'Yurtiçi Satışlar', 770: 'Genel Yönetim Giderleri' };
+        const ENTRY_POOL = [
+            ['Büro kirası nakit ödendi', 770, 100], ['Vadeli mal satışı yapıldı (KDV hariç)', 120, 600],
+            ['Alıcıdan banka havalesiyle tahsilat geldi', 102, 120], ['Vadeli ticari mal alındı (KDV hariç)', 153, 320],
+            ['Satıcıya banka ile ödeme yapıldı', 320, 102], ['Personel maaşı tahakkuk ettirildi', 770, 335],
+            ['Personel maaşı kasadan ödendi', 335, 100], ['Kasadaki nakit bankaya yatırıldı', 102, 100],
+            ['Bankadan kasaya nakit çekildi', 100, 102], ['Peşin nakit satış yapıldı', 100, 600],
+            ['Elektrik faturası bankadan ödendi', 770, 102]
+        ];
+        const entryOpt = (b, a) => `Borç ${b} ${ACC[b]} / Alacak ${a} ${ACC[a]}`;
+        function generateEntries() {
+            const g = gameState;
+            g.entries = []; g.entryIndex = 0; g.entryErrors = 0;
+            if (!g.clients.length) return;
+            const n = Math.min(6, 2 + Math.ceil(g.clients.length / 2));
+            shuffle(ENTRY_POOL).slice(0, n).forEach(([text, b, a], i) => {
+                const c = g.clients[i % g.clients.length];
+                const amount = Math.round((500 + rand(19500)) / 50) * 50;
+                const other = shuffle(Object.keys(ACC).map(Number).filter(k => k !== a && k !== b))[0];
+                const opts = shuffle([[b, a], [a, b], [b, other]]);
+                g.entries.push({ id: i + 1, clientId: c.id, text: `${c.name}: ${text} (${tl(amount)})`, options: opts.map(([x, y]) => entryOpt(x, y)), correct: opts.findIndex(([x, y]) => x === b && y === a) });
+            });
+        }
+        function postEntry(i) {
+            sfx.playClick();
+            const g = gameState, e = g.entries[g.entryIndex];
+            if (!e) return;
+            if (i === e.correct) {
+                g.budget += 150; changeSatisfaction(2, e.clientId);
+                g.stats.entriesOk = (g.stats.entriesOk || 0) + 1;
+                sfx.playSuccess(); notify('Doğru kayıt! +₺150');
+            } else {
+                sfx.playError();
+                g.budget -= 300; g.taxRisk = Math.min(100, g.taxRisk + 3); g.entryErrors++; changeSatisfaction(-4, e.clientId);
+                notify(`Yanlış. Doğrusu: ${e.options[e.correct]}`);
+                logActivity(`📒 Hatalı fiş: ${e.options[e.correct]} olmalıydı. (-₺300, Risk +%3)`, 'text-rose-400');
+            }
+            g.entryIndex++;
+            updateUI();
+        }
+        function closeBooks() {
+            const g = gameState, left = pendingEntries();
+            if (left > 0) {
+                g.taxRisk = Math.min(100, g.taxRisk + left * 4);
+                logActivity(`📒 ${left} fiş kaydedilmedi, mizan eksik! Risk +%${left * 4}`, 'text-rose-400 font-bold');
+            } else if (g.entries.length && g.entryErrors === 0) {
+                applyEffect({ budget: 1000, reputation: 2 });
+                logActivity('📒 Mizan hatasız dengelendi. +₺1.000, itibar +2', 'text-emerald-400 font-bold');
+            }
+            if (g.auditJob) {
+                applyEffect({ reputation: -5 });
+                logActivity(`🔍 ${g.auditJob.title} süresinde teslim edilmedi! İtibar -5`, 'text-rose-400 font-bold');
+                g.auditJob = null;
+            }
+            g.auditOffers = rankIdx() >= 2 ? makeAuditOffers() : [];
+        }
+
+        // --- Personel giriş / çıkış (SGK) ---
+        const MIN_WAGE = 30000;
+        const HR_NAMES = ['Ali Demir', 'Ayşe Kaya', 'Mehmet Yıldız', 'Fatma Çelik', 'Hasan Aydın', 'Zeynep Arslan', 'Emre Şahin', 'Elif Koç'];
+        const CODE_NAMES = { '01': 'Deneme süreli sözleşmenin işverence feshi', '03': 'Belirsiz süreli sözleşmenin işçi tarafından feshi (istifa)', '04': 'Belirsiz süreli sözleşmenin işverence haklı sebep bildirilmeden feshi', '05': 'Belirli süreli sözleşmenin sona ermesi', '08': 'İşçinin haklı nedenle feshi (4857/24)', '09': 'İşverenin ahlak ve iyi niyet kurallarına aykırılık nedeniyle feshi (4857/25-II)' };
+        const EXITS = [
+            ['Çalışan "ayrılıyorum" diyerek istifa dilekçesi verdi.', '03'],
+            ['İşveren, belirsiz süreli sözleşmeyi haklı sebep göstermeden feshetti.', '04'],
+            ['Belirli süreli sözleşmenin süresi dolarak sona erdi.', '05'],
+            ['Çalışan, maaşı ödenmediği için haklı nedenle işi bıraktı.', '08'],
+            ['Deneme süresi içinde işveren sözleşmeyi feshetti.', '01'],
+            ['Çalışan işyerinde hırsızlık yaptı; işveren ahlak ve iyi niyet kurallarına aykırılıkla feshetti.', '09']
+        ];
+        function addHrTask(o) {
+            const g = gameState;
+            g.hrId = (g.hrId || 0) + 1;
+            const t = { id: g.hrId, kind: o.kind, client: o.client, clientId: o.clientId || null, name: o.name, due: g.totalDays + (o.kind === 'giris' ? 4 : 12), flaw: null };
+            if (o.kind === 'giris') {
+                t.tc = String(10000000000 + rand(89999999999));
+                t.wage = MIN_WAGE + rand(8) * 1000;
+                t.late = 0;
+                if (!o.own && Math.random() < 0.55) {
+                    const f = rand(3);
+                    if (f === 0) { t.tc = t.tc.slice(0, 10); t.flaw = 'TC kimlik numarası 10 haneli'; }
+                    else if (f === 1) { t.wage = 22000 + rand(6) * 1000; t.flaw = 'Ücret asgari ücretin altında'; }
+                    else { t.late = 5; t.flaw = 'Çalışan 5 gün önce işe başlamış'; }
+                }
+            } else {
+                t.scenario = o.scenario ?? rand(EXITS.length);
+                const right = EXITS[t.scenario][1];
+                t.options = shuffle([right].concat(shuffle(Object.keys(CODE_NAMES).filter(k => k !== right)).slice(0, 2)));
+            }
+            g.hrTasks.push(t);
+            return t;
+        }
+        function maybeHrTask() {
+            const g = gameState;
+            if (!g.clients.length || g.hrTasks.length >= 4 || Math.random() > 0.1) return;
+            const c = g.clients[rand(g.clients.length)];
+            const kind = Math.random() < 0.6 ? 'giris' : 'cikis';
+            const t = addHrTask({ kind, client: c.name, clientId: c.id, name: HR_NAMES[rand(HR_NAMES.length)] });
+            logActivity(`🧑‍💼 ${c.name}: ${t.name} için ${kind === 'giris' ? 'işe giriş' : 'işten çıkış'} bildirgesi bekliyor.`, 'text-cyan-300');
+        }
+        function checkHrDeadlines() {
+            const g = gameState;
+            g.hrTasks = g.hrTasks.filter(t => {
+                if (g.totalDays <= t.due) return true;
+                applyTaxPenalty(`SGK ${t.kind === 'giris' ? 'işe giriş' : 'işten çıkış'} bildirgesi gecikti (${t.name})!`, 2500);
+                if (t.clientId) changeSatisfaction(-8, t.clientId);
+                return false;
+            });
+        }
+        function hrTask(id) { return gameState.hrTasks.find(t => t.id === id); }
+        function hrRemove(id) { gameState.hrTasks = gameState.hrTasks.filter(t => t.id !== id); }
+        function hrFile(id) {
+            sfx.playClick();
+            const t = hrTask(id); if (!t) return;
+            if (t.flaw) {
+                applyTaxPenalty(`Hatalı SGK bildirgesi verildi: ${t.flaw}`, 3000);
+                if (t.clientId) changeSatisfaction(-5, t.clientId);
+            } else {
+                gameState.budget += 300;
+                if (t.clientId) changeSatisfaction(3, t.clientId);
+                sfx.playSuccess(); notify(`${t.name} bildirgesi verildi. +₺300`);
+                logActivity(`🧑‍💼 SGK işe giriş bildirgesi verildi: ${t.name}`, 'text-emerald-400');
+            }
+            hrRemove(id);
+            updateUI();
+        }
+        function hrReturn(id) {
+            sfx.playClick();
+            const t = hrTask(id); if (!t) return;
+            if (t.flaw) {
+                sfx.playSuccess();
+                applyEffect({ reputation: 1, budget: 200 });
+                if (t.clientId) changeSatisfaction(2, t.clientId);
+                notify(`Hata yakalandı: ${t.flaw}. +₺200`);
+                logActivity(`🕵️ Bildirge hatası yakalandı (${t.name}): ${t.flaw}`, 'text-emerald-400');
+                hrRemove(id);
+            } else {
+                sfx.playError();
+                if (t.clientId) changeSatisfaction(-6, t.clientId);
+                notify('Bilgiler doğruydu, müşteri sinirlendi.');
+            }
+            updateUI();
+        }
+        function hrExit(id, code) {
+            const t = hrTask(id); if (!t) return;
+            if (code === EXITS[t.scenario][1]) {
+                sfx.playSuccess(); gameState.budget += 300;
+                if (t.clientId) changeSatisfaction(3, t.clientId);
+                notify('Doğru çıkış kodu. +₺300');
+            } else {
+                sfx.playError();
+                gameState.budget -= 500; gameState.taxRisk = Math.min(100, gameState.taxRisk + 5);
+                if (t.clientId) changeSatisfaction(-10, t.clientId);
+                notify(`Yanlış kod. Doğrusu ${EXITS[t.scenario][1]}: ${CODE_NAMES[EXITS[t.scenario][1]]}`);
+                logActivity(`🧑‍💼 Yanlış çıkış kodu (${t.name}). Doğrusu ${EXITS[t.scenario][1]}. (-₺500, Risk +%5)`, 'text-rose-400');
+            }
+            hrRemove(id);
+            updateUI();
+        }
+
+        // --- YMM denetim işleri ---
+        const AUDIT_TYPES = [['Tam Tasdik Raporu', 18000, 1], ['KDV İade Raporu', 12000, 1], ['Bağımsız Denetim', 30000, 2]];
+        function makeAuditOffers() {
+            const g = gameState;
+            if (!g.clients.length || rankIdx() < 2) return [];
+            const lvl = g.rank === 'Ortak' ? 2 : 1, mult = g.rank === 'Ortak' ? 1.5 : 1;
+            return shuffle(AUDIT_TYPES.filter(t => t[2] <= lvl)).slice(0, 2).map((t, i) => ({ id: i + 1, title: t[0], fee: Math.round(t[1] * mult), client: g.clients[rand(g.clients.length)].name }));
+        }
+        function makeAuditItems() {
+            const kinds = [['Kasa', (a, b) => `Defter ${tl(a)} · Sayım ${tl(b)}`], ['Banka', (a, b) => `Defter ${tl(a)} · Ekstre ${tl(b)}`],
+                ['Stok', (a, b) => `Stok kartı ${a / 100} adet · Sayım ${b / 100} adet`], ['Alacaklar', (a, b) => `Cari ekstre ${tl(a)} · Mutabakat ${tl(b)}`],
+                ['KDV', (a, b) => `Beyan ${tl(a)} · Kayıtlardan hesaplanan ${tl(b)}`]];
+            return shuffle(kinds).slice(0, 4).map(([label, f]) => {
+                const a = 1000 + rand(50) * 100, flaw = Math.random() < 0.45;
+                return { label, text: f(a, flaw ? a + (rand(2) ? 1 : -1) * (100 + rand(9) * 100) : a), flaw, mark: false };
+            });
+        }
+        function acceptAudit(id) {
+            sfx.playClick();
+            const g = gameState, o = g.auditOffers.find(x => x.id === id);
+            if (!o) return;
+            if (g.auditJob) { notify('Önce elindeki raporu tamamla.'); return; }
+            g.auditJob = Object.assign({}, o, { items: makeAuditItems() });
+            g.auditOffers = g.auditOffers.filter(x => x.id !== id);
+            applyEffect({ stress: 6 });
+            logActivity(`🔍 ${o.title} işi kabul edildi (${o.client}).`, 'text-cyan-300');
+            updateUI();
+        }
+        function markAudit(i) {
+            sfx.playClick();
+            const it = gameState.auditJob && gameState.auditJob.items[i];
+            if (it) { it.mark = !it.mark; updateUI(); }
+        }
+        function signAudit() {
+            const g = gameState, j = g.auditJob;
+            if (!j) return;
+            const ok = j.items.filter(it => it.mark === it.flaw).length;
+            if (ok === 4) { g.budget += j.fee; applyEffect({ reputation: 3 }); sfx.playWin(); notify(`Kusursuz rapor! +${tl(j.fee)}`); logActivity(`🔍 ${j.title} kusursuz teslim edildi. +${tl(j.fee)}`, 'text-emerald-400 font-bold'); }
+            else if (ok === 3) { const f = Math.round(j.fee * 0.8); g.budget += f; sfx.playSuccess(); notify(`Rapor kabul edildi, bir kalem atlandı. +${tl(f)}`); logActivity(`🔍 ${j.title} teslim edildi, 1 kalem atlandı. +${tl(f)}`, 'text-amber-300'); }
+            else { sfx.playError(); applyEffect({ reputation: -8, taxRisk: 10 }); notify('Hatalı rapor! Ücret alınamadı.'); logActivity(`🔍 ${j.title} hatalı çıktı: ücret yok, itibar -8, risk +%10`, 'text-rose-400 font-bold'); }
+            if (ok >= 3) g.stats.auditsDone = (g.stats.auditsDone || 0) + 1;
+            g.auditJob = null;
+            updateUI();
+        }
+
+        // --- Defterler sekmesi çizimi ---
+        function renderBooks() {
+            const g = gameState;
+            const badge = document.getElementById('badge-books'), n = pendingEntries() + g.hrTasks.length;
+            badge.textContent = n; badge.classList.toggle('hidden', n === 0);
+
+            document.getElementById('entries-count').textContent = `${pendingEntries()} fiş kaldı`;
+            const e = g.entries[g.entryIndex];
+            document.getElementById('entry-box').innerHTML = e
+                ? `<p class="text-sm text-slate-100 mb-3">${e.text}</p><div class="space-y-2">${e.options.map((o, i) => `<button onclick="postEntry(${i})" class="w-full text-left p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-600 text-xs font-mono">${o}</button>`).join('')}</div>`
+                : '<p class="text-xs text-emerald-400">Bu ayın tüm fişleri kaydedildi.</p>';
+
+            document.getElementById('hr-count').textContent = `${g.hrTasks.length} bekliyor`;
+            document.getElementById('hr-box').innerHTML = g.hrTasks.map(t => {
+                const left = Math.max(0, t.due - g.totalDays);
+                const head = `<div class="flex justify-between items-start mb-2"><div><span class="text-[10px] font-bold px-2 py-0.5 rounded ${t.kind === 'giris' ? 'bg-blue-900/60 text-blue-300' : 'bg-amber-900/60 text-amber-300'}">${t.kind === 'giris' ? 'İŞE GİRİŞ' : 'İŞTEN ÇIKIŞ'}</span><h4 class="font-bold text-sm mt-1">${t.name}</h4><p class="text-[11px] text-slate-400">${t.client}</p></div><span class="text-[11px] font-mono ${left <= 1 ? 'text-rose-400' : 'text-slate-400'}">${left} gün kaldı</span></div>`;
+                if (t.kind === 'giris') return `<div class="bg-slate-950 border border-slate-800 rounded-xl p-3">${head}
+                    <div class="text-xs font-mono text-slate-300 space-y-0.5 mb-3"><div class="flex justify-between"><span>TC No:</span><span>${t.tc}</span></div><div class="flex justify-between"><span>Aylık ücret:</span><span>${tl(t.wage)}</span></div><div class="flex justify-between"><span>İşe başlama:</span><span>${t.late ? t.late + ' gün önce' : 'Bugün'}</span></div></div>
+                    <div class="grid grid-cols-2 gap-2"><button onclick="hrFile(${t.id})" class="py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-lg text-xs">Bildirgeyi Ver</button><button onclick="hrReturn(${t.id})" class="py-2 bg-rose-600/20 text-rose-300 border border-rose-500/40 font-bold rounded-lg text-xs">Düzelttir</button></div></div>`;
+                return `<div class="bg-slate-950 border border-slate-800 rounded-xl p-3">${head}<p class="text-xs text-slate-300 mb-3">${EXITS[t.scenario][0]}</p>
+                    <div class="space-y-1.5">${t.options.map(c => `<button onclick="hrExit(${t.id}, '${c}')" class="w-full text-left p-2 rounded-lg bg-slate-900 border border-slate-800 hover:border-slate-600 text-[11px]"><b class="font-mono">${c}</b> · ${CODE_NAMES[c]}</button>`).join('')}</div></div>`;
+            }).join('') || '<p class="text-xs text-emerald-400">Bekleyen SGK bildirgesi yok.</p>';
+
+            const ab = document.getElementById('audit-box');
+            if (rankIdx() < 2) { ab.innerHTML = '<p class="text-xs text-slate-400">🔒 YMM unvanı gerekir. YMM olunca her ay tam tasdik ve KDV iade raporu teklifleri gelir.</p>'; return; }
+            const j = g.auditJob;
+            if (j) {
+                ab.innerHTML = `<p class="text-sm font-bold">${j.title} · ${j.client}</p><p class="text-[11px] text-slate-400">Rakamları karşılaştır, fark varsa "Bulgu var" yap. Ücret: ${tl(j.fee)}. Ay sonuna kadar teslim et.</p>`
+                    + j.items.map((it, i) => `<div class="flex items-center justify-between gap-2 p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-xs"><div><b>${it.label}</b><div class="font-mono text-slate-300">${it.text}</div></div><button onclick="markAudit(${i})" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold border whitespace-nowrap ${it.mark ? 'bg-rose-600/30 border-rose-500/50 text-rose-200' : 'bg-slate-800 border-slate-700 text-slate-300'}">${it.mark ? 'Bulgu var' : 'Temiz'}</button></div>`).join('')
+                    + '<button onclick="signAudit()" class="w-full py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl text-xs">Raporu İmzala</button>';
+            } else if (g.auditOffers.length) {
+                ab.innerHTML = g.auditOffers.map(o => `<div class="p-3 bg-slate-950 border border-slate-800 rounded-xl flex items-center justify-between gap-2"><div><h4 class="font-bold text-xs">${o.title}</h4><p class="text-[11px] text-slate-400">${o.client} · ${tl(o.fee)}</p></div><button onclick="acceptAudit(${o.id})" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl text-xs">Kabul Et</button></div>`).join('');
+            } else ab.innerHTML = '<p class="text-xs text-slate-400">Bu ay yeni teklif yok. Gelecek ay yeni denetim işleri gelir.</p>';
+        }
+
+        // --- YIL SONU KARNESİ ---
+        function showYearCard(y) {
+            const r = gameState.yr, net = r.income - r.expenses;
+            const grade = ['D', 'C', 'B', 'A', 'A+'][(net > 0) + (r.penalty === 0) + (gameState.reputation >= 60) + (gameState.stress < 60)];
+            const fake = gameState.stats.fakeCaught - r.fake0;
+            gameState.stats.years = (gameState.stats.years || []).concat({ y, net });
+            gameState.yr = { income: 0, expenses: 0, penalty: 0, won: 0, lost: 0, fake0: gameState.stats.fakeCaught };
+            gameState.isAuditActive = true;
+            const row = (a, b) => `<div class="flex justify-between text-xs py-1 border-b border-slate-800/60"><span class="text-slate-400">${a}</span><span class="font-mono font-bold text-slate-100">${b}</span></div>`;
+            const fmt = n => '₺' + n.toLocaleString('tr-TR');
+            const el = document.createElement('div');
+            el.className = "fixed inset-0 bg-slate-950/95 z-[55] flex items-center justify-center p-4";
+            el.innerHTML = `<div class="bg-slate-900 border border-amber-500/40 rounded-2xl max-w-sm w-full p-6">
+                <h2 class="font-black text-lg text-center mb-1">📋 ${y} Yıl Sonu Karnesi</h2>
+                <p class="text-center text-4xl font-black text-amber-300 mb-3">${grade}</p>
+                ${row('Kazanç', fmt(r.income))}${row('Giderler', fmt(r.expenses))}${row('Net', fmt(net))}${row('Cezalar', fmt(r.penalty))}
+                ${row('Davalar', r.won + ' kazanıldı / ' + r.lost + ' kaybedildi')}${row('Yakalanan sahte fatura', fake)}
+                ${row('Müşteri sayısı', gameState.clients.length)}${row('Kasa', fmt(gameState.budget))}
+                <button class="w-full mt-4 py-3 bg-blue-600 text-white font-bold rounded-xl text-xs">Yeni Yıla Başla</button></div>`;
+            el.querySelector('button').onclick = () => { el.remove(); gameState.isAuditActive = false; updateUI(); };
+            document.body.appendChild(el);
+        }
+
+        // --- TELEFON: GÖSTERGELERİ SIKIŞTIR ---
+        function toggleKpi() {
+            sfx.playClick();
+            const on = document.getElementById('kpi-row').classList.toggle('kpi-collapsed');
+            try { localStorage.setItem('smmm-kpi', on ? '1' : '0'); } catch (e) {}
+        }
+
+        // --- OFİS GÖRÜNÜMÜ ---
+        function renderOffice() {
+            const g = gameState, plaza = g.officeLevel >= 2, st = g.staff;
+            const owner = g.stress >= 70 ? '😵' : { Stajyer: '🙋', SMMM: '🧑‍💼', YMM: '🕴️', Ortak: '🏆' }[g.rank] || '🧑‍💼';
+            const people = [[owner, 'Sen']]
+                .concat(Array(st.intern).fill(['🧑‍🎓', 'Stajyer']), Array(st.senior).fill(['👩‍💼', 'Kıdemli']), Array(st.payroll).fill(['🧑‍💻', 'Bordro']));
+            const slots = Math.max(plaza ? 8 : 4, people.length + 1);
+            const pending = pendingInvoices();
+            let html = '';
+            for (let i = 0; i < slots; i++) {
+                const p = people[i];
+                html += `<div class="rounded-lg bg-slate-950/70 border border-slate-800 py-2 text-center"><div class="text-2xl">${p ? p[0] : '🪑'}</div><div class="text-[9px] text-slate-400">${p ? p[1] : 'Boş masa'}</div></div>`;
+            }
+            const box = document.getElementById('office-view');
+            box.className = `rounded-xl p-3 border border-slate-800 bg-gradient-to-b ${plaza ? 'from-sky-950/60' : 'from-amber-950/30'} to-slate-950`;
+            box.innerHTML = `<div class="text-[11px] text-slate-300 mb-2">${plaza ? '🏢 Plaza Katı' : '🏠 Ev-Ofis'}</div><div class="grid grid-cols-4 gap-2">${html}</div>`;
+            document.getElementById('office-view-info').textContent = `${pending ? '📄'.repeat(Math.min(pending, 6)) + ' ' + pending + ' evrak masada' : '✨ Masa temiz'} · 👥 ${g.clients.length} müşteri · ${people.length} kişi`;
+        }
 
         function startDayTimer() {
             if (gameState.timer) clearInterval(gameState.timer);
             gameState.timer = setInterval(() => {
-                if (!gameState.isPaused && !gameState.isAuditActive) advanceDay();
+                const formOpen = ['petition-modal', 'new-case-modal'].some(id => !document.getElementById(id).classList.contains('hidden'));
+                if (!gameState.isPaused && !gameState.isAuditActive && !formOpen && !gameState.over) advanceDay();
             }, 3000 / gameState.speed);
         }
 
@@ -841,26 +1656,82 @@
             startDayTimer();
         }
 
+        // --- PERSONEL & STRES ---
+        function pendingInvoices() {
+            return Math.max(0, gameState.invoices.length - gameState.currentInvoiceIndex);
+        }
+
+        function changeSatisfaction(delta, clientId) {
+            gameState.clients.forEach(c => {
+                if (clientId === undefined || c.id === clientId) c.satisfaction = Math.max(0, Math.min(100, c.satisfaction + delta));
+            });
+        }
+
+        function staffWork() {
+            const { intern, senior, payroll } = gameState.staff;
+            // Her stajyer 3 günde bir evrak işler; kıdemli yoksa sahteyi kaçırabilir
+            for (let i = 0; i < intern && pendingInvoices() > 0 && gameState.day % 3 === 0; i++) {
+                const inv = gameState.invoices[gameState.currentInvoiceIndex];
+                if (!inv.isFake) {
+                    changeSatisfaction(3, inv.clientId);
+                    logActivity(`Stajyer evrak işledi: ${inv.vendor}`);
+                } else if (senior === 0 && Math.random() < 0.4) {
+                    gameState.taxRisk = Math.min(100, gameState.taxRisk + 15);
+                    logActivity(`⚠️ Stajyer sahte faturayı fark etmeden işledi: ${inv.vendor} (Risk +%15)`, "text-rose-400");
+                } else {
+                    logActivity(`🛡️ Sahte fatura ayıklandı: ${inv.vendor}`, "text-emerald-400");
+                }
+                gameState.currentInvoiceIndex++;
+                updateInvoiceDisplay();
+            }
+            if (payroll > 0 && gameState.hrTasks.length) {
+                const t = gameState.hrTasks.shift();
+                logActivity(t.flaw ? `🧑‍💼 Bordro uzmanı ${t.name} bildirgesindeki hatayı yakalayıp geri gönderdi.` : `🧑‍💼 Bordro uzmanı ${t.name} bildirgesini verdi.`, "text-emerald-400");
+            }
+            if (gameState.tech.software && pendingEntries() > 0 && gameState.day % 2 === 1) {
+                gameState.entryIndex++;
+                gameState.stats.entriesOk = (gameState.stats.entriesOk || 0) + 1;
+                logActivity("🧾 Yazılım bir muhasebe fişini otomatik kaydetti.", "text-cyan-300");
+            }
+            if (gameState.tech.ocr && pendingInvoices() > 0 && gameState.day % 2 === 0) {
+                const inv = gameState.invoices[gameState.currentInvoiceIndex];
+                if (!inv.isFake) { changeSatisfaction(2, inv.clientId); logActivity(`🖨️ OCR evrakı işledi: ${inv.vendor}`); }
+                else if (Math.random() < 0.7) { gameState.stats.fakeCaught++; logActivity(`🖨️ OCR sahte faturayı ayıkladı: ${inv.vendor}`, "text-emerald-400"); }
+                else { gameState.taxRisk = Math.min(100, gameState.taxRisk + 15); logActivity(`⚠️ OCR sahte faturayı kaçırdı: ${inv.vendor} (Risk +%15)`, "text-rose-400"); }
+                gameState.currentInvoiceIndex++;
+                updateInvoiceDisplay();
+            }
+            if (payroll > 0 && !gameState.taxStatus.sgk && gameState.day >= 10) {
+                gameState.taxStatus.sgk = true;
+                changeSatisfaction(2);
+                logActivity("✅ Bordro uzmanı SGK bildirgelerini gönderdi.", "text-emerald-400");
+            }
+        }
+
+        function dailyStress() {
+            const delta = (pendingInvoices() > 0 ? 0.6 : -0.6) - gameState.staff.senior * 0.6 + seasonLoad() - (gameState.tech.software ? 0.2 : 0);
+            gameState.stress = Math.max(0, Math.min(100, gameState.stress + delta));
+            if (gameState.stress >= 80) gameState.reputation = Math.max(0, gameState.reputation - 0.5);
+        }
+
         // --- MAIN TIME LOOP ---
         function advanceDay() {
             gameState.day += 1;
 
-            // Automation by staff
-            if (gameState.staff.intern > 0 && gameState.invoices.length > 0 && gameState.currentInvoiceIndex < gameState.invoices.length) {
-                gameState.currentInvoiceIndex++;
-                logActivity("Stajyer otomatik olarak 1 evrak işledi.");
-            }
+            staffWork();
+            dailyStress();
 
             // Court Case Progression
             progressCourtCases();
 
-            // High Risk Check -> Inspector Audit Trigger
-            if (gameState.taxRisk >= 60 && Math.random() < 0.25) {
+            // Olaylar: aynı anda tek pencere, aralarda bekleme süresi var
+            gameState.totalDays += 1;
+            if (gameState.taxRisk >= 60 && gameState.totalDays >= gameState.nextAuditDay && Math.random() < 0.25) {
+                gameState.nextAuditDay = gameState.totalDays + 45;
+                gameState.nextCrisisDay = Math.max(gameState.nextCrisisDay, gameState.totalDays + 10);
                 triggerInspectorAudit();
-            }
-
-            // Random Events
-            if (Math.random() < 0.04) {
+            } else if (gameState.totalDays >= gameState.nextCrisisDay && Math.random() < 0.08) {
+                gameState.nextCrisisDay = gameState.totalDays + 20;
                 triggerRandomCrisis();
             }
 
@@ -876,13 +1747,22 @@
             if (gameState.day === 16 && !gameState.taxStatus.sgk) applyTaxPenalty("SGK Bildirgesi Gecikti!", 4000);
             if (gameState.day === 25 && !gameState.taxStatus.kdv) applyTaxPenalty("KDV1 Beyannamesi Verilmedi!", 6000);
             if (gameState.day === 27 && !gameState.taxStatus.muhtasar) applyTaxPenalty("Muhtasar Beyannamesi Kaçırıldı!", 5000);
+            const s = seasonNow();
+            if (s && gameState.day === s.deadline && !gameState.seasonDone) applyTaxPenalty(`${s.label} Beyannamesi Verilmedi!`, s.penalty);
+            checkHrDeadlines();
+            maybeHrTask();
         }
 
         function applyTaxPenalty(msg, penalty) {
             sfx.playError();
+            penalty = Math.round(penalty * D().penalty);
+            gameState.lastPenaltyDay = gameState.totalDays;
+            gameState.yr.penalty += penalty;
+            noteLoss(penalty, msg);
             gameState.budget -= penalty;
             gameState.reputation = Math.max(0, gameState.reputation - 8);
             gameState.stress = Math.min(100, gameState.stress + 10);
+            changeSatisfaction(-12);
             logActivity(`🚨 CEZA: ${msg} (-₺${penalty})`, "text-rose-400 font-bold");
         }
 
@@ -892,6 +1772,8 @@
             if (gameState.month === 0) gameState.year += 1;
 
             gameState.taxStatus = { sgk: false, kdv: false, muhtasar: false };
+            gameState.seasonDone = false;
+            if (gameState.tech.edefter) gameState.taxRisk = Math.max(0, gameState.taxRisk - 3);
 
             // Monthly interest from deposit
             if (gameState.depositAccount > 0) {
@@ -902,7 +1784,7 @@
 
             // Loan interest payment
             if (gameState.loanDebt > 0) {
-                let loanInterest = Math.round(gameState.loanDebt * 0.03);
+                let loanInterest = Math.round(gameState.loanDebt * 0.045);
                 gameState.budget -= loanInterest;
                 logActivity(`🏦 KREDİ FAİZİ: ₺${loanInterest} banka tarafından kesildi.`, "text-rose-400");
             }
@@ -916,25 +1798,45 @@
             // Collections
             let totalIncome = 0;
             gameState.clients.forEach(c => {
-                if (Math.random() < 0.2) {
+                if (Math.random() < D().unpaid) {
                     c.unpaidMonths += 1;
                     logActivity(`⚠️ TAHSİLAT SORUNU: ${c.name} bu ayki muhasebe ücretini ödemedi!`, "text-amber-400");
                 } else {
-                    totalIncome += c.fee;
+                    totalIncome += Math.round(c.fee * feeMult(c));
                 }
             });
 
+            totalIncome = Math.round(totalIncome * D().income);
             // Expense calculations
             let officeRent = gameState.officeLevel === 1 ? 10000 : 35000;
-            let staffSalary = (gameState.staff.intern * 6000) + (gameState.staff.senior * 20000) + (gameState.staff.payroll * 22000);
-            let totalExpenses = officeRent + staffSalary + totalLawyerFees;
+            let staffSalary = gameState.raise + (gameState.staff.intern * 6000) + (gameState.staff.senior * 20000) + (gameState.staff.payroll * 22000);
+            let totalExpenses = Math.round((officeRent + staffSalary + totalLawyerFees + techFees()) * D().cost);
 
             let netProfit = totalIncome - totalExpenses;
             gameState.budget += netProfit;
 
+            // Müşteri memnuniyeti: mutsuz ayrılır, çok memnun olan tavsiye eder
+            if (gameState.stress > 70) changeSatisfaction(-5);
+            gameState.clients.filter(c => c.satisfaction < 30).forEach(c =>
+                logActivity(`👋 ${c.name} memnun kalmadığı için ayrıldı.`, "text-rose-400 font-bold"));
+            gameState.clients = gameState.clients.filter(c => c.satisfaction >= 30);
+            const fan = gameState.clients.find(c => c.satisfaction >= 85);
+            if (fan && Math.random() < 0.35) {
+                const added = addClient();
+                if (added) logActivity(`🤝 ${fan.name} seni tavsiye etti: ${added.name} portföye katıldı!`, "text-emerald-400 font-bold");
+            }
+            closeBooks();
+            gameState.expertDone = false;
+            gameState.clientSearched = false;
+
             generateDailyInvoices();
-            sfx.playSuccess();
+            const sea = seasonNow();
+            if (sea) logActivity(`📅 ${MONTH_NAMES[gameState.month]} dönemi: ${sea.label} (son gün ${sea.deadline - 1}). Evrak yoğunluğu arttı.`, "text-cyan-300 font-bold");
+            sfx.playMonth();
             logActivity(`📅 AY SONU: Tahsil Edilen: ₺${totalIncome} | Giderler (Ofis+Avukat): ₺${totalExpenses} | Net: ₺${netProfit}`, "text-emerald-400 font-bold");
+            gameState.yr.income += totalIncome;
+            gameState.yr.expenses += totalExpenses;
+            if (gameState.month === 0) showYearCard(gameState.year - 1); else monthlyEvents();
         }
 
         // --- COURT CASE ENGINE ---
@@ -957,19 +1859,24 @@
         function resolveCourtVerdict(courtCase) {
             let lawyer = gameState.lawyers.find(l => l.id === courtCase.lawyerId);
             let lawyerBonus = lawyer ? lawyer.winRateBonus : 0;
-            let finalWinRate = courtCase.baseWinRate + lawyerBonus + (courtCase.petitionDone ? 20 : 0);
+            let finalWinRate = courtCase.baseWinRate + lawyerBonus + (courtCase.petitionDone ? (courtCase.petitionBonus ?? 20) : 0);
 
             let isWon = Math.random() * 100 < finalWinRate;
 
             if (isWon) {
-                sfx.playSuccess();
+                sfx.playWin();
                 gameState.budget += courtCase.targetRefund;
+                gameState.stats.casesWon++;
+                gameState.yr.won++;
                 gameState.reputation = Math.min(100, gameState.reputation + 15);
                 gameState.taxRisk = Math.max(0, gameState.taxRisk - 15);
                 logActivity(`⚖️ DAVA KAZANILDI! #${courtCase.id} ${courtCase.title} - ₺${courtCase.targetRefund} Hazine İadesi Alındı!`, "text-emerald-400 font-bold");
             } else {
                 sfx.playError();
                 gameState.budget -= 8000; // Litigation penalty
+                gameState.yr.lost++;
+                gameState.stats.casesLost = (gameState.stats.casesLost || 0) + 1;
+                noteLoss(8000, "Kaybedilen dava");
                 gameState.reputation = Math.max(0, gameState.reputation - 10);
                 logActivity(`❌ DAVA REDDEDİLDİ: #${courtCase.id} Dosyası Kaybedildi! (₺8.000 Yargılama Gideri)`, "text-rose-400 font-bold");
             }
@@ -978,9 +1885,20 @@
             gameState.courtCases = gameState.courtCases.filter(c => c.id !== courtCase.id);
         }
 
+        const PETITION = {
+            vuk359: { brief: 'Müfettiş, kayıtlardaki hatayı kasten yapılmış sayıyor ve kaçakçılık iddiasında bulunuyor.', ev: 'expert' },
+            iyuk27: { brief: 'Vergi dairesi tahsilata başladı; beklenirse firma telafisi imkânsız zarar görecek.', ev: 'bank' },
+            tbk117: { brief: 'Karşı taraf, ödemeyi yaptığın halde seni temerrüde düşmüş sayıyor.', ev: 'bank' }
+        };
         function openPetitionModal(caseId) {
             sfx.playClick();
             gameState.activePetitionCaseId = caseId;
+            const c = gameState.courtCases.find(x => x.id === caseId);
+            if (c && !c.spec) c.spec = Object.keys(PETITION)[Math.floor(Math.random() * 3)];
+            document.getElementById('petition-brief').textContent = '📁 Dosya özeti: ' + (c ? PETITION[c.spec].brief : '');
+            document.getElementById('petition-ground').selectedIndex = 0;
+            ['bank', 'expert'].forEach(k => document.getElementById('chk-evidence-' + k).checked = false);
+            document.getElementById('petition-win-rate').textContent = 'Dosyaya uygun gerekçe ve delili seç';
             document.getElementById('petition-modal').classList.remove('hidden');
         }
 
@@ -992,9 +1910,19 @@
             sfx.playClick();
             const c = gameState.courtCases.find(item => item.id === gameState.activePetitionCaseId);
             if (c) {
+                const sp = PETITION[c.spec] || PETITION.iyuk27;
+                let bonus = 0;
+                const notes = [];
+                if (document.getElementById('petition-ground').value === c.spec) { bonus += 12; notes.push('gerekçe isabetli'); } else notes.push('gerekçe dosyayla uyumsuz');
+                ['bank', 'expert'].forEach(k => {
+                    if (!document.getElementById('chk-evidence-' + k).checked) return;
+                    if (k === sp.ev) { bonus += 8; notes.push('doğru delil'); } else { bonus -= 4; notes.push('alakasız delil dosyayı zayıflattı'); }
+                });
                 c.petitionDone = true;
-                sfx.playSuccess();
-                logActivity(`📄 HUKUK: #${c.id} Dosyası İçin Gerekçeli Savunma Dilekçesi Mahkemeye Verildi. (+%20 Kazanma Şansı)`, "text-purple-300 font-bold");
+                c.petitionBonus = Math.max(-5, bonus);
+                bonus >= 20 ? sfx.playSuccess() : sfx.playClick();
+                logActivity(`📄 HUKUK: #${c.id} dilekçesi verildi (${notes.join(', ')}). Kazanma şansı ${c.petitionBonus >= 0 ? '+' : ''}${c.petitionBonus}`, "text-purple-300 font-bold");
+                notify(`Dilekçe verildi: ${notes.join(', ')}.`);
             }
             closePetitionModal();
             updateUI();
@@ -1020,7 +1948,7 @@
 
         function confirmCreateCase() {
             sfx.playClick();
-            if (gameState.budget < 5000) { alert("Yetersiz Bütçe!"); return; }
+            if (gameState.budget < 5000) { notify("Yetersiz Bütçe!"); return; }
 
             const type = document.getElementById('select-case-type').value;
             const lawyerId = parseInt(document.getElementById('select-case-lawyer').value);
@@ -1050,7 +1978,7 @@
             if (!client) return;
 
             let debt = client.fee * client.unpaidMonths;
-            if (debt === 0) { alert("Bu müşterinin birikmiş borcu yok!"); return; }
+            if (debt === 0) { notify("Bu müşterinin birikmiş borcu yok!"); return; }
 
             // Execution process
             gameState.budget += debt;
@@ -1080,26 +2008,50 @@
 
         // --- INVOICE MINI-GAME ---
         function generateDailyInvoices() {
-            const vendors = [
-                { name: "Selin Market", desc: "Ofis Malzemesi", amount: 1200, correctKdv: 10, isFake: false },
-                { name: "Hayali Naylon Ltd.", desc: "Danışmanlık Faturası (Şüpheli)", amount: 85000, correctKdv: 20, isFake: true },
-                { name: "Çelik Lojistik A.Ş.", desc: "Nakliye Faturası", amount: 14000, correctKdv: 20, isFake: false },
-                { name: "Sahte Demirbaş A.Ş.", desc: "Yüksek Tutarlı Demirbaş (Naylon)", amount: 120000, correctKdv: 20, isFake: true }
+            // [firma, açıklama, tutar, doğru KDV, sahte mi] — sahteler isminden belli olmaz
+            const pool = [
+                ["Selin Market", "Büro Temizlik Malzemesi", 1200, 20, false],
+                ["Çelik Lojistik A.Ş.", "Nakliye Faturası", 14000, 20, false],
+                ["Yıldız Kırtasiye", "Yazıcı Toneri", 850, 20, false],
+                ["Anadolu Fırın", "Ekmek Alımı", 600, 1, false],
+                ["Güven Medikal", "İlk Yardım Tıbbi Malzemesi", 950, 10, false],
+                ["Mavi Bilişim", "Bilgisayar Bakımı", 4500, 20, false],
+                ["Deniz Tekstil", "İş Kıyafeti", 7200, 10, false],
+                ["Lezzet Catering", "Personel Yemeği", 3200, 10, false],
+                ["Atlas Danışmanlık Ltd.", "Danışmanlık Hizmeti", 85000, 20, true],
+                ["Kuzey Demirbaş A.Ş.", "Ofis Demirbaş Alımı", 120000, 20, true],
+                ["Yıldırım Hafriyat Ltd.", "Hafriyat Hizmeti", 96000, 20, true],
+                ["Pınar Reklam", "Tanıtım ve Reklam Gideri", 64000, 20, true]
             ];
+            const g = gameState;
+            const rnd = n => Math.floor(Math.random() * n);
+            const extra = seasonNow() ? 1 : 0;
+            const picked = pool.sort(() => Math.random() - 0.5).slice(0, g.clients.length ? 4 + extra : 0);
 
-            gameState.invoices = vendors.map((v, i) => ({
-                id: i + 1,
-                vendor: v.name,
-                client: gameState.clients[i % gameState.clients.length].name,
-                amount: v.amount,
-                desc: v.desc,
-                no: `GİB2026${Math.floor(1000 + Math.random() * 9000)}`,
-                date: `${gameState.day}.${gameState.month + 1}.${gameState.year}`,
-                correctKdv: v.correctKdv,
-                isFake: v.isFake
-            }));
+            g.invoices = picked.map(([name, desc, amount, correctKdv, isFake], i) => {
+                const c = g.clients[i % g.clients.length];
+                const qty = 2 + rnd(4);
+                const unit = Math.max(10, Math.round(amount / qty / 10) * 10);
+                const inv = {
+                    id: i + 1, vendor: name, client: c.name, clientId: c.id, desc, correctKdv, isFake,
+                    amount: unit * qty, unit, qty, flaw: null,
+                    no: `GİB2026${1000 + rnd(9000)}`,
+                    date: `${g.day}.${g.month + 1}.${g.year}`,
+                    vkn: String(1000000000 + rnd(8999999999))
+                };
+                if (!isFake && c.sector === 'Tarım') { inv.correctKdv = 1; inv.desc = 'Tarım Girdisi · ' + desc; }
+                else if (!isFake && c.sector === 'Sağlık') { inv.correctKdv = 10; inv.desc = 'Klinik Gideri · ' + desc; }
+                if (isFake) {
+                    const t = rnd(3);
+                    if (t === 0) { inv.vkn = inv.vkn.slice(0, 9); inv.flaw = 'Vergi numarası 9 haneli (10 olmalı)'; }
+                    else if (t === 1) { inv.date = `${g.day}.${g.month + 1}.${g.year + 1}`; inv.flaw = 'Fatura tarihi gelecek yılda'; }
+                    else { inv.amount += (rnd(2) ? 1 : -1) * unit; inv.flaw = 'Birim × adet toplamı fatura tutarıyla tutmuyor'; }
+                }
+                return inv;
+            });
 
-            gameState.currentInvoiceIndex = 0;
+            g.currentInvoiceIndex = 0;
+            generateEntries();
             updateInvoiceDisplay();
         }
 
@@ -1107,7 +2059,7 @@
             sfx.playClick();
             gameState.selectedKdv = rate;
             document.querySelectorAll('.kdv-btn').forEach(btn => {
-                if (btn.innerText.includes(`%${rate}`)) {
+                if (btn.textContent.trim() === `%${rate} KDV`) {
                     btn.classList.add('border-blue-500', 'bg-blue-900/50', 'text-blue-300');
                 } else {
                     btn.classList.remove('border-blue-500', 'bg-blue-900/50', 'text-blue-300');
@@ -1118,16 +2070,28 @@
         function submitInvoiceProcess() {
             const current = gameState.invoices[gameState.currentInvoiceIndex];
             if (!current) return;
+            if (!gameState.selectedKdv) { notify("Önce KDV oranını seç."); return; }
 
             if (current.isFake) {
                 sfx.playError();
                 gameState.taxRisk = Math.min(100, gameState.taxRisk + 25);
                 gameState.reputation = Math.max(0, gameState.reputation - 5);
+                changeSatisfaction(-6, current.clientId);
                 logActivity(`🚨 NAYLON FATURA İŞLENDİ! Vergi İnceleme Riskiniz +%25 Arttı!`, "text-rose-400 font-bold");
+                notify("Sahteydi: " + (current.flaw || "naylon fatura") + ". Risk +%25");
+            } else if (gameState.selectedKdv !== current.correctKdv) {
+                sfx.playError();
+                gameState.budget -= 500;
+                gameState.taxRisk = Math.min(100, gameState.taxRisk + 8);
+                changeSatisfaction(-8, current.clientId);
+                logActivity(`❌ Yanlış KDV oranı: ${current.vendor} (doğrusu %${current.correctKdv}, -₺500)`, "text-rose-400");
+                notify(`Yanlış oran. Doğrusu %${current.correctKdv}. -₺500, Risk +%8`);
             } else {
                 sfx.playSuccess();
                 gameState.budget += 200;
+                changeSatisfaction(4, current.clientId);
                 logActivity(`✅ Evrak Başarıyla İşlendi: ${current.vendor}`);
+                notify("Doğru! +₺200");
             }
 
             nextInvoice();
@@ -1141,9 +2105,14 @@
                 sfx.playSuccess();
                 gameState.taxRisk = Math.max(0, gameState.taxRisk - 10);
                 gameState.reputation = Math.min(100, gameState.reputation + 3);
+                changeSatisfaction(2, current.clientId);
+                gameState.stats.fakeCaught++;
+                notify("Yakaladın: " + (current.flaw || "sahte fatura") + ".");
                 logActivity(`🛡️ SAHTE FATURA YAKALANDI! İptal Edildi. Risk -%10 Düştü.`, "text-emerald-400 font-bold");
             } else {
                 sfx.playError();
+                changeSatisfaction(-8, current.clientId);
+                notify("Bu fatura gerçekti.");
                 logActivity(`⚠️ Gerçek Fatura Yanlışlıkla İptal Edildi!`, "text-amber-400");
             }
 
@@ -1152,6 +2121,7 @@
 
         function nextInvoice() {
             gameState.selectedKdv = null;
+            document.querySelectorAll('.kdv-btn').forEach(b => b.classList.remove('border-blue-500', 'bg-blue-900/50', 'text-blue-300'));
             gameState.currentInvoiceIndex++;
             updateInvoiceDisplay();
             updateUI();
@@ -1178,6 +2148,8 @@
                 document.getElementById('inv-desc').textContent = inv.desc;
                 document.getElementById('inv-no').textContent = inv.no;
                 document.getElementById('inv-date').textContent = inv.date;
+                document.getElementById('inv-vkn').textContent = inv.vkn || '-';
+                document.getElementById('inv-line').textContent = inv.unit ? `₺${inv.unit.toLocaleString('tr-TR')} × ${inv.qty}` : '-';
             }
         }
 
@@ -1191,14 +2163,14 @@
             choices.innerHTML = '';
 
             document.getElementById('audit-title').textContent = "Vergi Müfettişi Kapıda!";
-            document.getElementById('audit-desc').textContent = "Yüksek vergi riski veya şüpheli naylon fatura ihbarı nedeniyle Vergi Müfettişi denetime geldi.";
+            document.getElementById('audit-desc').textContent = `Yüksek vergi riski veya şüpheli naylon fatura ihbarı nedeniyle Vergi Müfettişi denetime geldi. Denetim hazırlığın %${auditPrep()}: cezalar %${Math.round(auditPrep() / 2)} indirimli uygulanacak.`;
 
             const options = [
                 {
                     text: "Defterleri Teslim Et & İşbirliği Yap (₺15.000 Ceza)",
                     action: () => {
                         gameState.taxRisk = 20;
-                        gameState.budget -= 15000;
+                        gameState.budget -= auditFine(15000);
                         logActivity("VERGİ DENETİMİ: Defterler incelendi. ₺15.000 Usulsüzlük Cezası kesildi.", "text-amber-400");
                     }
                 },
@@ -1206,7 +2178,7 @@
                     text: "Uzlaşma Komisyonuna Git (Pazarlık Yap)",
                     action: () => {
                         gameState.taxRisk = 30;
-                        gameState.budget -= 7500;
+                        gameState.budget -= auditFine(7500);
                         logActivity("UZLAŞMA: Vergi Dairesi ile uzlaşıldı. Ceza %50 indirildi (₺7.500).", "text-indigo-300");
                     }
                 },
@@ -1214,6 +2186,7 @@
                     text: "Vergi Mahkemesinde Dava Aç (₺5.000 Harç)",
                     action: () => {
                         gameState.budget -= 5000;
+                        gameState.taxRisk = 35;
                         gameState.courtCases.push({
                             id: Math.floor(100 + Math.random() * 900),
                             title: "Müfettiş Tarhiyatı İptal Davası",
@@ -1246,6 +2219,42 @@
             modal.classList.remove('hidden');
         }
 
+        // Her olay: başlık, açıklama, seçenekler [metin, etki, kayıt]
+        const CRISES = [
+            ["🚨 GİB Sunucuları Çöktü!", "Son beyanname saatlerinde e-Beyanname portalı kilitlendi. Müşteriler panik halinde!", [
+                ["Gece açılmasını bekle (Stres +25)", { stress: 25 }, "Sistem gece açıldı, beyannameler yetiştirildi."],
+                ["Vergi dairesine elden dilekçe ver (₺2.000)", { budget: -2000 }, "Dilekçe elden teslim edildi."]]],
+            ["📦 Müşteri Fişleri Ayakkabı Kutusunda Getirdi", "Ay kapanışına az kala bir müşteri aylardır biriken fişleri masaya boşalttı.", [
+                ["Sabaha kadar kendin işle (Stres +15, İtibar +5)", { stress: 15, reputation: 5 }, "Fişler tek tek işlendi."],
+                ["Dışarıdan destek al (₺3.000)", { budget: -3000 }, "Geçici eleman kutuyu eritti."]]],
+            ["💻 Muhasebe Programı Verileri Kilitledi", "Güncelleme sonrası şirket kayıtları açılmıyor.", [
+                ["Teknik servis çağır (₺4.000)", { budget: -4000 }, "Veriler kurtarıldı."],
+                ["Yedekten kendin dön (Stres +20)", { stress: 20 }, "Yedekten dönüldü, birkaç kayıt yeniden girildi."]]],
+            ["🧾 Müşteri 'Bir Fatura Ayarlayıver' Dedi", "Önemli bir müşteri, KDV'si yüksek çıkınca gider faturası bulmanı istiyor.", [
+                ["Kesin bir dille reddet (İtibar +6, Stres +8)", { reputation: 6, stress: 8 }, "Sahte belge talebi reddedildi."],
+                ["Göz yum (₺8.000, Vergi Riski +30)", { budget: 8000, taxRisk: 30 }, "Şüpheli belge kayda girdi."]]],
+            ["🎓 Meslek Odasında Mevzuat Semineri", "Yeni tebliğ anlatılacak ama işler birikmiş durumda.", [
+                ["Katıl (₺1.500, Vergi Riski -10, İtibar +3)", { budget: -1500, taxRisk: -10, reputation: 3 }, "Seminere katılındı."],
+                ["Büroda kal (₺2.500 ek iş)", { budget: 2500 }, "Seminer kaçırıldı, ek iş tamamlandı."]]],
+            ["👪 Akraba Ziyareti", "Bir akraban 'bizim beyannameyi de aradan çıkarıver' diye geldi.", [
+                ["Ücretsiz yap (Stres +10, İtibar +2)", { stress: 10, reputation: 2 }, "Akraba beyannamesi aradan çıkarıldı."],
+                ["Tarifeyi söyle (₺2.000, İtibar -2)", { budget: 2000, reputation: -2 }, "Akrabadan ücret alındı, biraz alındı."]]],
+            ["🖨️ Yazıcı Tam Teslim Günü Bozuldu", "İmzaya gidecek belgeler basılamıyor.", [
+                ["Yeni yazıcı al (₺5.000)", { budget: -5000 }, "Yeni yazıcı kuruldu."],
+                ["Kırtasiyeye koş (₺300, Stres +10)", { budget: -300, stress: 10 }, "Belgeler kırtasiyede basıldı."]]],
+            ["📞 Gece 23.00'te Müşteri Telefonu", "'Hocam yarın kredi başvurusu var, bilanço lazım!'", [
+                ["Hazırla (₺3.500, Stres +15)", { budget: 3500, stress: 15 }, "Bilanço gece hazırlandı."],
+                ["Mesaiye bırak (İtibar -4)", { reputation: -4 }, "Müşteri sabahı beklemek zorunda kaldı."]]]
+        ];
+
+        function applyEffect(effect) {
+            const clamp = v => Math.max(0, Math.min(100, v));
+            gameState.budget += effect.budget || 0;
+            ['stress', 'reputation', 'taxRisk'].forEach(k => {
+                gameState[k] = clamp(gameState[k] + (effect[k] || 0));
+            });
+        }
+
         function triggerRandomCrisis() {
             gameState.isAuditActive = true;
             sfx.playError();
@@ -1254,25 +2263,19 @@
             const choices = document.getElementById('audit-choices');
             choices.innerHTML = '';
 
-            document.getElementById('audit-title').textContent = "🚨 KRİZ: GİB Sunucuları Çöktü!";
-            document.getElementById('audit-desc').textContent = "Son beyanname saatlerinde GİB e-Beyanname portalı kilitlendi. Müşteriler panik halinde!";
+            // Deste bitmeden aynı olay tekrar gelmez
+            if (gameState.crisisDeck.length === 0) {
+                gameState.crisisDeck = CRISES.map((_, i) => i).sort(() => Math.random() - 0.5);
+            }
+            const [title, desc, list] = CRISES[gameState.crisisDeck.pop()];
 
-            const options = [
-                {
-                    text: "Gece Yarısına Kadar Açılmasını Bekle (Stres +25)",
-                    action: () => {
-                        gameState.stress = Math.min(100, gameState.stress + 25);
-                        logActivity("KRİZ: Sistem gece saatlerinde açıldı. Beyannameler son dakika yetiştirildi.");
-                    }
-                },
-                {
-                    text: "Nöbetçi Vergi Dairesine Elden Dilekçe Ver (₺2.000 Taksi/Masraf)",
-                    action: () => {
-                        gameState.budget -= 2000;
-                        logActivity("KRİZ: Dilekçe vergi dairesine fiziki teslim edildi.", "text-emerald-400");
-                    }
-                }
-            ];
+            document.getElementById('audit-title').textContent = title;
+            document.getElementById('audit-desc').textContent = desc;
+
+            const options = list.map(([text, effect, note]) => ({
+                text,
+                action: () => { applyEffect(effect); logActivity(`OLAY: ${note}`, "text-amber-300"); }
+            }));
 
             options.forEach(opt => {
                 const btn = document.createElement('button');
@@ -1294,6 +2297,7 @@
         // --- BANKING & INVESTMENTS ---
         function takeBankLoan(amount) {
             sfx.playClick();
+            if (gameState.loanDebt + amount > 100000) { notify("Kredi limitin ₺100.000."); return; }
             gameState.budget += amount;
             gameState.loanDebt += amount;
             logActivity(`🏦 BANKA: ₺${amount} tutarında kredi çekildi.`, "text-emerald-400 font-bold");
@@ -1302,7 +2306,7 @@
 
         function payBankLoan() {
             sfx.playClick();
-            if (gameState.budget < gameState.loanDebt) { alert("Yetersiz Bütçe!"); return; }
+            if (gameState.budget < gameState.loanDebt) { notify("Yetersiz Bütçe!"); return; }
             gameState.budget -= gameState.loanDebt;
             gameState.loanDebt = 0;
             logActivity("🏦 BANKA: Kredi borcu tamamen kapatıldı!", "text-emerald-400 font-bold");
@@ -1311,7 +2315,7 @@
 
         function investDeposit(amount) {
             sfx.playClick();
-            if (gameState.budget < amount) { alert("Yetersiz Bütçe!"); return; }
+            if (gameState.budget < amount) { notify("Yetersiz Bütçe!"); return; }
             gameState.budget -= amount;
             gameState.depositAccount += amount;
             logActivity(`📈 MEVDUAT: ₺${amount} banka faizine yatırıldı.`, "text-indigo-300");
@@ -1328,6 +2332,9 @@
 
         function acceptExpertMission() {
             sfx.playClick();
+            if (gameState.expertDone) { notify("Bu ayki bilirkişilik dosyan tamamlandı. Gelecek ay yenisi gelir."); return; }
+            gameState.expertDone = true;
+            gameState.stress = Math.min(100, gameState.stress + 8);
             gameState.budget += 12000;
             gameState.reputation = Math.min(100, gameState.reputation + 4);
             logActivity("⚖️ BİLİRKİŞİLİK: Adliye dosyası tamamlandı. ₺12.000 gelir elde edildi!", "text-purple-300 font-bold");
@@ -1340,11 +2347,17 @@
             const client = gameState.clients.find(c => c.id === clientId);
             if (!client || client.unpaidMonths === 0) return;
 
-            let debt = client.fee * client.unpaidMonths;
-            gameState.budget += debt;
-            client.unpaidMonths = 0;
-            sfx.playSuccess();
-            logActivity(`💰 TAHSİLAT: ${client.name} firmasından ₺${debt} borç tahsil edildi!`, "text-emerald-400 font-bold");
+            changeSatisfaction(-5, clientId);
+            if (Math.random() < 0.4) {
+                notify(`${client.name} ödemeyi erteledi.`);
+                logActivity(`⏳ TAHSİLAT: ${client.name} ödemeyi erteledi.`, "text-amber-400");
+            } else {
+                const debt = client.fee * client.unpaidMonths;
+                gameState.budget += debt;
+                client.unpaidMonths = 0;
+                sfx.playSuccess();
+                logActivity(`💰 TAHSİLAT: ${client.name} firmasından ₺${debt} borç tahsil edildi!`, "text-emerald-400 font-bold");
+            }
             updateUI();
         }
 
@@ -1355,21 +2368,30 @@
             updateUI();
         }
 
+        function addClient() {
+            const pool = [
+                ["Anadolu Lojistik", "E-Ticaret", 9000], ["Kule İnşaat A.Ş.", "İnşaat", 22000],
+                ["Ege Restoran", "Esnaf", 3500], ["Yeşil Manav", "Esnaf", 2200],
+                ["Bulut Yazılım", "E-Ticaret", 11000], ["Marmara Yapı", "İnşaat", 16000],
+                ["Nehir Butik", "Esnaf", 2800], ["Pusula Turizm", "Hizmet", 7500],
+                ["Sağlık Poliklinik", "Sağlık", 12000], ["Şifa Diş Kliniği", "Sağlık", 9000], ["Kıyı Otel", "Turizm", 15000], ["Palmiye Tatil Köyü", "Turizm", 20000],
+                ["Verim Çiftliği", "Tarım", 5000], ["Güneş Seracılık", "Tarım", 6500], ["Anka Holding", "Kurumsal", 40000], ["Boğaziçi Enerji A.Ş.", "Kurumsal", 45000], ["Ulusal Gıda Grubu", "Kurumsal", 38000]
+            ].filter(([name, sec]) => !gameState.clients.some(c => c.name === name) && (rankIdx() >= 1 || sec === 'Esnaf') && (rankIdx() >= 2 || sec !== 'Kurumsal'));
+            if (!pool.length) return null;
+            const [name, sector, fee] = pool[Math.floor(Math.random() * pool.length)];
+            const client = { id: Math.max(0, ...gameState.clients.map(c => c.id)) + 1, name, sector, fee, unpaidMonths: 0, satisfaction: 70 };
+            gameState.clients.push(client);
+            return client;
+        }
+
         function searchNewClient() {
             sfx.playClick();
-            if (gameState.budget < 1000) { alert("Yetersiz Bütçe!"); return; }
+            if (gameState.clientSearched) { notify("Bu ay zaten müşteri aradın."); return; }
+            if (gameState.budget < 1000) { notify("Yetersiz bütçe!"); return; }
+            const newC = addClient();
+            if (!newC) { notify("Şu an yeni aday yok."); return; }
+            gameState.clientSearched = true;
             gameState.budget -= 1000;
-
-            const pool = [
-                { name: "Anadolu Lojistik", sector: "E-Ticaret", fee: 9000 },
-                { name: "Kule İnşaat A.Ş.", sector: "İnşaat", fee: 22000 },
-                { name: "Ege Restoran", sector: "Esnaf", fee: 3500 }
-            ];
-            const newC = pool[Math.floor(Math.random() * pool.length)];
-            newC.id = gameState.clients.length + 1;
-            newC.unpaidMonths = 0;
-
-            gameState.clients.push(newC);
             sfx.playSuccess();
             logActivity(`🎉 YENİ SÖZLEŞME: ${newC.name} portföye katıldı!`, "text-emerald-400 font-bold");
             updateUI();
@@ -1378,13 +2400,19 @@
         // --- GİB BEYANNAME FILING ---
         function submitTaxDeclaration(type) {
             sfx.playClick();
-            if (type === 'SGK') gameState.taxStatus.sgk = true;
-            if (type === 'KDV') gameState.taxStatus.kdv = true;
-            if (type === 'MUHTASAR') gameState.taxStatus.muhtasar = true;
-
-            sfx.playSuccess();
+            const key = type.toLowerCase();
+            if (gameState.taxStatus[key]) { notify("Bu ay zaten gönderildi."); return; }
+            if (type !== 'SGK' && pendingInvoices() > 0) {
+                notify(`Önce ${pendingInvoices()} evrakı işlemelisin.`);
+                return;
+            }
+                        if (type !== 'SGK' && pendingEntries() > 0) { notify(`Önce ${pendingEntries()} muhasebe fişini kaydetmelisin.`); return; }
+            gameState.taxStatus[key] = true;
+            sfx.playTax();
             gameState.reputation = Math.min(100, gameState.reputation + 2);
+            changeSatisfaction(2);
             logActivity(`✅ GİB PORTAL: ${type} Beyannameleri başarıyla onaylandı.`, "text-emerald-400");
+            notify(`${type} gönderildi.`);
             updateUI();
         }
 
@@ -1401,19 +2429,23 @@
 
         function takeYMMExam() {
             sfx.playClick();
-            if (gameState.budget < 100000 || gameState.reputation < 80 || gameState.rank === 'YMM') {
-                alert("YMM Sınavı Şartları Sağlanmadı! (En az ₺100.000 Bütçe ve %80 İtibar gerekiyor)");
+            if (gameState.rank !== 'SMMM') { notify(gameState.rank === 'Stajyer' ? "Önce SMMM olmalısın." : "YMM unvanı zaten alındı."); return; }
+            if (gameState.budget < 100000 || gameState.reputation < 80) {
+                notify("YMM Sınavı Şartları Sağlanmadı! (En az ₺100.000 Bütçe ve %80 İtibar gerekiyor)");
                 return;
             }
             gameState.budget -= 100000;
             gameState.rank = 'YMM';
+            gameState.auditOffers = makeAuditOffers();
             sfx.playSuccess();
-            logActivity("👑 TEBRİKLER! YMM (Yeminli Mali Müşavir) Sınavını Kazandınız!", "text-amber-300 font-bold");
+            logActivity("👑 YMM sınavını kazandın! Kurumsal müşteriler artık kapında.", "text-amber-300 font-bold");
+            notify("YMM oldun! Sıradaki hedef: denetim firması ortaklığı.");
             updateUI();
         }
 
         function hireStaff(role) {
             sfx.playClick();
+            const before = gameState.staff[role];
             if (role === 'intern' && gameState.budget >= 3000) {
                 gameState.budget -= 3000; gameState.staff.intern++;
             } else if (role === 'senior' && gameState.budget >= 15000) {
@@ -1421,12 +2453,15 @@
             } else if (role === 'payroll' && gameState.budget >= 18000) {
                 gameState.budget -= 18000; gameState.staff.payroll++;
             }
+            if (gameState.staff[role] > before) addHrTask({ kind: 'giris', client: 'Kendi büron', name: { intern: 'Yeni stajyer', senior: 'Yeni kıdemli muhasebeci', payroll: 'Yeni bordro uzmanı' }[role], own: true });
             updateUI();
         }
 
         function takeBreak() {
             sfx.playClick();
             if (gameState.budget < 200) return;
+            if (gameState.totalDays < gameState.nextBreakDay) { notify(`Yeni mola ${gameState.nextBreakDay - gameState.totalDays} gün sonra.`); return; }
+            gameState.nextBreakDay = gameState.totalDays + 5;
             gameState.budget -= 200;
             gameState.stress = Math.max(0, gameState.stress - 20);
             logActivity("☕ Kahve Molası Verildi. Stres -20 Azaldı.");
@@ -1462,6 +2497,9 @@
 
             document.getElementById('kpi-risk-val').textContent = `${gameState.taxRisk}%`;
             document.getElementById('kpi-risk-bar').style.width = `${gameState.taxRisk}%`;
+            document.getElementById('kpi-risk-bar').className = `h-full rounded-full progress-bar-fill ${gameState.taxRisk >= 60 ? 'bg-rose-500' : gameState.taxRisk >= 30 ? 'bg-amber-400' : 'bg-emerald-500'}`;
+            document.getElementById('kpi-stress-bar').className = `h-full rounded-full progress-bar-fill bg-purple-500 ${gameState.stress >= 80 ? 'animate-pulse' : ''}`;
+            flashBudget();
 
             document.getElementById('kpi-rep-val').textContent = `${Math.round(gameState.reputation)}%`;
             document.getElementById('kpi-rep-bar').style.width = `${gameState.reputation}%`;
@@ -1469,7 +2507,7 @@
             document.getElementById('kpi-stress-val').textContent = `${Math.round(gameState.stress)}%`;
             document.getElementById('kpi-stress-bar').style.width = `${gameState.stress}%`;
 
-            document.getElementById('kpi-rank-badge').textContent = `${gameState.rank} Unvanı`;
+            document.getElementById('kpi-rank-badge').textContent = `${RANK_LABEL[gameState.rank] || gameState.rank} Unvanı`;
             document.getElementById('office-name-display').textContent = `Büro Seviyesi: ${gameState.officeLevel === 1 ? 'Ev-Ofis (Seviye 1)' : 'Plaza Katı (Seviye 2)'}`;
 
             document.getElementById('badge-court-count').textContent = `${gameState.courtCases.length}`;
@@ -1479,18 +2517,60 @@
             document.getElementById('deposit-val').textContent = `₺${gameState.depositAccount.toLocaleString('tr-TR')}`;
 
             // Summaries
-            let income = gameState.clients.reduce((acc, c) => acc + c.fee, 0);
+            let income = Math.round(gameState.clients.reduce((acc, c) => acc + c.fee * feeMult(c), 0) * D().income);
             let rent = gameState.officeLevel === 1 ? 10000 : 35000;
-            let staff = (gameState.staff.intern * 6000) + (gameState.staff.senior * 20000) + (gameState.staff.payroll * 22000);
+            let staff = gameState.raise + (gameState.staff.intern * 6000) + (gameState.staff.senior * 20000) + (gameState.staff.payroll * 22000);
             let lawyerRetainers = gameState.lawyers.filter(l => l.isHired).reduce((acc, l) => acc + l.retainerFee, 0);
 
             document.getElementById('summary-income').textContent = `₺${income.toLocaleString('tr-TR')}`;
-            document.getElementById('summary-expenses').textContent = `₺${(rent + staff + lawyerRetainers).toLocaleString('tr-TR')}`;
+            document.getElementById('summary-expenses').textContent = `₺${Math.round((rent + staff + lawyerRetainers + techFees()) * D().cost).toLocaleString('tr-TR')}`;
 
             renderClients();
             renderStaff();
             renderCourtCases();
             renderLawyers();
+            renderTasks();
+            checkAchievements();
+            renderMeta();
+            renderCareer();
+            renderOffice();
+            renderTech();
+            renderBooks();
+            checkEnd();
+            saveGame();
+        }
+
+        function renderTasks() {
+            const pending = pendingInvoices();
+            document.getElementById('tax-period-label').textContent = `${MONTH_NAMES[gameState.month]} Dönemi${seasonNow() ? ' · ' + seasonNow().label : ''}`;
+            ['sgk', 'kdv', 'muhtasar'].forEach(k => {
+                const done = gameState.taxStatus[k];
+                const el = document.getElementById(`status-${k}`);
+                el.textContent = done ? 'Gönderildi' : 'Bekliyor';
+                el.className = `text-[10px] font-bold px-2 py-0.5 rounded border ${done ? 'bg-emerald-950/80 text-emerald-400 border-emerald-800/60' : 'bg-amber-950/80 text-amber-400 border-amber-800/60'}`;
+                document.getElementById(`btn-submit-${k}`).style.opacity = done || (k !== 'sgk' && pending) ? 0.5 : 1;
+            });
+
+            const badge = document.getElementById('badge-invoices');
+            badge.textContent = pending;
+            badge.classList.toggle('hidden', pending === 0);
+
+            const tasks = [];
+            if (pending) tasks.push([`${pending} evrak işlenmeyi bekliyor`, 'tab-desk']);
+            if (!gameState.taxStatus.sgk) tasks.push(["SGK bildirgesi (son gün 15)", 'tab-gib']);
+            if (!gameState.taxStatus.kdv) tasks.push(["KDV beyannamesi (son gün 24)", 'tab-gib']);
+            if (!gameState.taxStatus.muhtasar) tasks.push(["Muhtasar beyannamesi (son gün 26)", 'tab-gib']);
+            if (pendingEntries()) tasks.push([`${pendingEntries()} muhasebe fişi kaydedilmeyi bekliyor`, 'tab-books']);
+            if (gameState.hrTasks.length) tasks.push([`${gameState.hrTasks.length} SGK bildirgesi bekliyor`, 'tab-books']);
+            const sea = seasonNow();
+            if (sea && !gameState.seasonDone) tasks.push([`${sea.label} (son gün ${sea.deadline - 1})`, 'fn:fileSeasonal()']);
+            gameState.courtCases.filter(c => !c.petitionDone).forEach(c => tasks.push([`Dosya #${c.id} için dilekçe yaz`, 'tab-court']));
+            if (gameState.clients.some(c => c.unpaidMonths)) tasks.push(["Ödenmemiş müşteri borcu var", 'tab-clients']);
+
+            document.getElementById('pending-count-label').textContent = `${tasks.length} İş Var`;
+            document.getElementById('task-list').innerHTML = tasks.map(([text, tab]) =>
+                `<button onclick="${tab.startsWith('fn:') ? tab.slice(3) : `switchTab('${tab}')`}" class="w-full text-left p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-600 text-xs">${text}</button>`
+            ).join('') || '<p class="text-xs text-emerald-400">Tüm işler tamam. Eline sağlık!</p>';
         }
 
         function renderClients() {
@@ -1504,11 +2584,12 @@
                     <div>
                         <div class="flex justify-between items-start mb-2">
                             <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-900 text-cyan-300 border border-slate-800">${c.sector}</span>
-                            <span class="text-xs font-mono font-bold text-emerald-400">₺${c.fee}/ay</span>
+                            <span class="text-xs font-mono font-bold text-emerald-400">₺${c.fee}/ay${c.sector === 'Turizm' ? ' · sezonluk' : ''}</span>
                         </div>
                         <h4 class="font-bold text-sm text-slate-100 mb-1">${c.name}</h4>
                         ${c.unpaidMonths > 0 ? `<p class="text-xs text-rose-400 font-bold mb-2">⚠️ Ödenmemiş Borç: ${c.unpaidMonths} Ay (₺${c.fee * c.unpaidMonths})</p>` : `<p class="text-xs text-emerald-400 mb-2">Ödemeler Düzenli</p>`}
                     </div>
+                    <p class="text-[11px] mb-2 ${c.satisfaction < 45 ? 'text-rose-400' : c.satisfaction >= 85 ? 'text-emerald-400' : 'text-slate-400'}">Memnuniyet: %${Math.round(c.satisfaction)}${c.satisfaction < 45 ? ' · ayrılabilir' : ''}</p>
                     <div class="border-t border-slate-800/80 pt-3 flex items-center justify-between text-xs gap-1">
                         ${c.unpaidMonths > 0 ? 
                             `<button onclick="collectDebt(${c.id})" class="px-2 py-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg text-[10px] transition">Tahsil Et</button>
@@ -1589,7 +2670,7 @@
                 <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 flex items-center justify-between">
                     <div>
                         <h4 class="font-bold text-xs text-slate-200">Stajyer Eleman (Mevcut: ${gameState.staff.intern})</h4>
-                        <p class="text-[11px] text-slate-400">Evrakları otomatik işler. Maaş: ₺6.000/ay</p>
+                        <p class="text-[11px] text-slate-400">3 günde bir evrak işler, kıdemli yoksa hata yapabilir. Maaş: ₺6.000/ay</p>
                     </div>
                     <button onclick="hireStaff('intern')" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl text-xs transition">
                         İşe Al (₺3.000)
@@ -1598,7 +2679,7 @@
                 <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 flex items-center justify-between">
                     <div>
                         <h4 class="font-bold text-xs text-slate-200">Kıdemli Muhasebeci (Mevcut: ${gameState.staff.senior})</h4>
-                        <p class="text-[11px] text-slate-400">Hataları önler ve stresi azaltır. Maaş: ₺20.000/ay</p>
+                        <p class="text-[11px] text-slate-400">Stajyer hatalarını önler, stresi her gün azaltır. Maaş: ₺20.000/ay</p>
                     </div>
                     <button onclick="hireStaff('senior')" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl text-xs transition">
                         İşe Al (₺15.000)
@@ -1607,7 +2688,7 @@
                 <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 flex items-center justify-between">
                     <div>
                         <h4 class="font-bold text-xs text-slate-200">Bordro Uzmanı (Mevcut: ${gameState.staff.payroll})</h4>
-                        <p class="text-[11px] text-slate-400">SGK bildirgelerini otomatik süzgeçten geçirir. Maaş: ₺22.000/ay</p>
+                        <p class="text-[11px] text-slate-400">SGK bildirgesini her ayın 10'unda kendisi gönderir. Maaş: ₺22.000/ay</p>
                     </div>
                     <button onclick="hireStaff('payroll')" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl text-xs transition">
                         İşe Al (₺18.000)
@@ -1617,19 +2698,24 @@
         }
 
         function logActivity(text, customClass = "text-slate-300") {
+            const timeStr = `${gameState.day < 10 ? '0' + gameState.day : gameState.day} ${MONTH_NAMES[gameState.month]}`;
+            const item = { text, customClass, timeStr };
+            gameState.log = [...gameState.log, item].slice(-60);
+            addLogEntry(item);
+        }
+
+        function addLogEntry({ text, customClass, timeStr }) {
             const logBox = document.getElementById('activity-log');
             const gibLogBox = document.getElementById('gib-history-list');
-
-            const timeStr = `${gameState.day < 10 ? '0' + gameState.day : gameState.day} ${MONTH_NAMES[gameState.month]}`;
             const entry = document.createElement('div');
             entry.className = `${customClass} border-b border-slate-800/40 pb-1`;
             entry.textContent = `[${timeStr}] ${text}`;
 
             logBox.insertBefore(entry, logBox.firstChild);
+            while (logBox.children.length > 60) logBox.lastChild.remove();
 
             if (gibLogBox && (text.includes("GİB") || text.includes("Beyanname") || text.includes("SGK"))) {
-                const gibEntry = entry.cloneNode(true);
-                gibLogBox.insertBefore(gibEntry, gibLogBox.firstChild);
+                gibLogBox.insertBefore(entry.cloneNode(true), gibLogBox.firstChild);
             }
         }
     </script>
