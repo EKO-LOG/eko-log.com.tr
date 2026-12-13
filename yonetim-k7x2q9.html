@@ -6109,7 +6109,7 @@ VIEWS.labsifre=()=>{
 
 /* ---------- Sayfa kapatma: sayfayı “kapatılmıştır” yazısıyla değiştirir (GitHub 404 yerine), asıl dosya _kapali/ altında saklanır ---------- */
 const KP={t:null,busy:false,err:'',q:''};
-const KP_NAME={'ticaret-yollari.html':'Ticaret Yolları ve Jeo-Ekonomi Haritası','futbol-veri-analizi.html':'Futbol Veri Analizi','hukuk-ekonomi-lab.html':'Hukuk-Ekonomi Lab','diller-atolyesi.html':'Diller Atölyesi','dijital-kultur-ve-ekonomi.html':'Dijital Kültür ve Ekonomi','bm-calistayi.html':'BM Çalıştayı','simulasyon-merkezi.html':'Simülasyon Merkezi','ansiklopedi.html':'İktisadi Ansiklopedi','veri-analizi.html':'Veri Analizi','borsa.html':'Borsa Simülasyonu','kalkinma.html':'Genel Kalkınma','eko-bot.html':'Eko Bot','iibf-laboratuvar.html':'İİBF Laboratuvarı (giriş)','iibf-iktisat.html':'İktisat Laboratuvarı','iibf-isletme.html':'İşletme ve Finans Laboratuvarı','iibf-kamu.html':'Kamu Yönetimi Laboratuvarı','iibf-maliye.html':'Maliye ve Vergi Laboratuvarı','iibf-ceko.html':'ÇEKO Laboratuvarı','iibf-ekonometri.html':'Ekonometri Laboratuvarı','iibf-uluslararasi.html':'Uluslararası İlişkiler Laboratuvarı','iibf-ticaret.html':'Uluslararası Ticaret ve İşletmecilik Laboratuvarı','iibf-gelisim.html':'Gelişim ve Kariyer Laboratuvarı','iibf-muhasebe.html':'Bilgisayarlı Muhasebe Uygulama Laboratuvarı'};
+const KP_NAME={'gundem.html':'Gündem','kulup.html':'Kulüp paneli','sim/vaka.html':'Vaka Analizi','sim/ppk.html':'Başkan Simülasyonu','sim/borsa.html':'Borsa Simülasyonu','sim/bakan.html':'Bakanlık Simülasyonu','sim/girisim.html':'Girişimci','sim/kur.html':'Dış Ticaret','sim/burokrat.html':'Kamu Bürokratı','sim/muzakere.html':'Müzakere Masası','sim/ihale.html':'Kamu İhalesi','sim/hakimlik.html':'Hâkimlik Simülasyonu','sim/valilik.html':'Kaymakamlık ve Valilik','sim/smmm.html':'Mali Müşavirlik','a-grubu/index.html':'A Grubu Makam Simülasyonu','mevzuat/index.html':'Mevzuat','ticaret-yollari.html':'Ticaret Yolları ve Jeo-Ekonomi Haritası','futbol-veri-analizi.html':'Futbol Veri Analizi','hukuk-ekonomi-lab.html':'Hukuk-Ekonomi Lab','diller-atolyesi.html':'Diller Atölyesi','dijital-kultur-ve-ekonomi.html':'Dijital Kültür ve Ekonomi','bm-calistayi.html':'BM Çalıştayı','simulasyon-merkezi.html':'Simülasyon Merkezi','ansiklopedi.html':'İktisadi Ansiklopedi','veri-analizi.html':'Veri Analizi','borsa.html':'Borsa Simülasyonu','kalkinma.html':'Genel Kalkınma','eko-bot.html':'Eko Bot','iibf-laboratuvar.html':'İİBF Laboratuvarı (giriş)','iibf-iktisat.html':'İktisat Laboratuvarı','iibf-isletme.html':'İşletme ve Finans Laboratuvarı','iibf-kamu.html':'Kamu Yönetimi Laboratuvarı','iibf-maliye.html':'Maliye ve Vergi Laboratuvarı','iibf-ceko.html':'ÇEKO Laboratuvarı','iibf-ekonometri.html':'Ekonometri Laboratuvarı','iibf-uluslararasi.html':'Uluslararası İlişkiler Laboratuvarı','iibf-ticaret.html':'Uluslararası Ticaret ve İşletmecilik Laboratuvarı','iibf-gelisim.html':'Gelişim ve Kariyer Laboratuvarı','iibf-muhasebe.html':'Bilgisayarlı Muhasebe Uygulama Laboratuvarı'};
 /* Güvenlik: ana sayfa, 404, yönetim sayfası ve arama motoru doğrulama dosyaları kapatılamaz */
 const KP_SKIP=f=>f==='index.html'||f==='404.html'||/^yonetim/i.test(f)||/^google[0-9a-f]+\.html$/i.test(f)||f===decodeURIComponent(location.pathname.split('/').pop());
 const IL81=['Adana','Adıyaman','Afyonkarahisar','Ağrı','Amasya','Ankara','Antalya','Artvin','Aydın','Balıkesir','Bilecik','Bingöl','Bitlis','Bolu','Burdur','Bursa','Çanakkale','Çankırı','Çorum','Denizli','Diyarbakır','Edirne','Elazığ','Erzincan','Erzurum','Eskişehir','Gaziantep','Giresun','Gümüşhane','Hakkâri','Hatay','Isparta','Mersin','İstanbul','İzmir','Kars','Kastamonu','Kayseri','Kırklareli','Kırşehir','Kocaeli','Konya','Kütahya','Malatya','Manisa','Kahramanmaraş','Mardin','Muğla','Muş','Nevşehir','Niğde','Ordu','Rize','Sakarya','Samsun','Siirt','Sinop','Sivas','Tekirdağ','Tokat','Trabzon','Tunceli','Şanlıurfa','Uşak','Van','Yozgat','Zonguldak','Aksaray','Bayburt','Karaman','Kırıkkale','Batman','Şırnak','Bartın','Ardahan','Iğdır','Yalova','Karabük','Kilis','Osmaniye','Düzce'];
@@ -6118,7 +6118,7 @@ const IL_MAP=new Map(IL81.map(n=>[kpFold(n),n]));
 const IL_RE=/^il-[a-z0-9-]+\.html$/;
 const kpIl=f=>{const b=f.split('/').pop();if(!IL_RE.test(b))return null;const s=b.replace(/^il-|\.html$/g,'');return IL_MAP.get(kpFold(s))||s};
 const kpBase=f=>f.split('/').pop();
-const kpName=f=>KP_NAME[f]||KP_NAME[kpBase(f)]&&(f.includes('/')?KP_NAME[kpBase(f)]+' ('+f.slice(0,f.lastIndexOf('/'))+'/)':KP_NAME[f])||(kpIl(f)?kpIl(f)+' il sayfası':null)||f.replace(/\.html$/i,'');
+const kpName=f=>KP_NAME[f]||KP_NAME[kpBase(f)]&&(f.includes('/')?KP_NAME[kpBase(f)]+' ('+f.slice(0,f.lastIndexOf('/'))+'/)':KP_NAME[f])||(kpIl(f)?kpIl(f)+' il sayfası':null)||(kpBase(f)==='index.html'&&f.includes('/')?f.slice(0,f.lastIndexOf('/'))+' klasörü ana sayfası':f.replace(/\.html$/i,''));
 const KP_CSS=':root{color-scheme:light dark;--bg:#f6f7fb;--ink:#14213d;--mut:#5b6478;--card:#fff;--line:#dfe3ec;--ac:#1d4ed8;--on:#fff}@media(prefers-color-scheme:dark){:root{--bg:#0b1220;--ink:#e8ecf5;--mut:#9aa6bd;--card:#121a2c;--line:#24304a;--ac:#6ea0ff;--on:#0b1220}}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}main{max-width:520px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px 26px;text-align:center}h1{font-size:22px;margin:0 0 10px}p{margin:0 0 14px;color:var(--mut)}b{color:var(--ink)}a.b{display:inline-block;margin-top:6px;padding:11px 22px;border-radius:10px;background:var(--ac);color:var(--on);text-decoration:none;font-weight:600}.i{font-size:42px;margin-bottom:6px}';
 const kpEsc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function kapaliHtml(ad,msg){
@@ -6269,7 +6269,7 @@ VIEWS.kapat=()=>{
 /* ---------- Sayfa haritası: her sayfanın yönetimde nereden düzenlendiği ve açık/kapalı durumu ---------- */
 const SM={t:null,busy:false,err:'',dates:{}};
 const smCands=x=>x.f.includes('*')?[]:[x.f].concat(x.f.endsWith('/index.html')?[]:[x.f.replace(/\.html$/,'/index.html')]);
-const smPath=x=>{if(!SM.t)return null;return smCands(x).find(c=>SM.t.m.has(c))||null};
+const smPath=x=>{if(!SM.t)return null;const c=smCands(x).find(c=>SM.t.m.has(c));if(c)return c;if(x.f.includes('*')||x.f.includes('/'))return null;return[...SM.t.m.values()].find(e=>e.type==='blob'&&e.path.endsWith('/'+x.f)&&!/^[._]/.test(e.path))?.path||null};
 const smDate=d=>{try{return new Date(d).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})}catch(e){return''}};
 async function smYukle(P){
   SM.busy=true;SM.err='';
@@ -6283,6 +6283,20 @@ async function smYukle(P){
   }catch(e){SM.err=String(e.message||e)}
   SM.busy=false;
 }
+
+/* Depodaki .html dosyalarından, haritadaki hiçbir satırın kapsamına girmeyenleri bulur */
+function smEksik(P){
+  if(!SM.t)return[];
+  const cov=new Set(),wild=[];
+  P.forEach(x=>{
+    if(x.f.includes('*'))wild.push(new RegExp('^'+(x.f.includes('/')?'':'(?:.*/)?')+x.f.replace(/[.]/g,'\\.').replace('*','[a-z0-9-]+')+'$'));
+    else{cov.add(x.f);const q=smPath(x);if(q)cov.add(q)}
+  });
+  return[...SM.t.m.values()].filter(e=>e.type==='blob'&&/\.html$/i.test(e.path)&&!/^[._]/.test(e.path)&&!/(^|\/)(node_modules|\.git)\//.test(e.path))
+    .map(e=>e.path)
+    .filter(f=>!cov.has(f)&&!wild.some(r=>r.test(f))&&!IL_RE.test(f.split('/').pop())&&f!=='404.html'&&!/^yonetim/i.test(f)&&!/^google[0-9a-f]+\.html$/i.test(f))
+    .sort((a,b)=>a.localeCompare(b,'tr'));
+}
 VIEWS.sayfalar=()=>{
   const w=S.work,pg=w.pg||{},xp=w.xp||{},xc=w.xc||{};
   const P=[
@@ -6295,6 +6309,11 @@ VIEWS.sayfalar=()=>{
     {f:'kalkinma.html',t:'Genel Kalkınma (81 il)',d:'İl dosyaları; yeni il sayfaları otomatik bulunur.',st:null,ids:['xc-kalkinma','kapat']},
     {f:'borsa.html',t:'Borsa simülasyonu',d:'Piyasa terminali ve makro simülatörü.',st:null,ids:['borsa','kapat']},
     {f:'eko-bot.html',t:'Eko Bot',d:'Sohbet sayfası. Bilgisi gündem haberleriyle güncellenir.',st:null,ids:['botbilgi','gundem','kapat']},
+    {f:'gundem.html',t:'Gündem',d:'Günlük ekonomi gündemi. Haberler Eko Bot bilgisine de işlenir.',st:null,ids:['gundem','botbilgi','kapat']},
+    {f:'sim/*.html',t:'Simülasyonlar (12 sayfa)',d:'Vaka Analizi, Başkan, Borsa, Bakanlık, Girişimci, Dış Ticaret, Kamu Bürokratı, Müzakere, Kamu İhalesi, Hâkimlik, Kaymakamlık ve Valilik, Mali Müşavirlik.',st:null,ids:['sims','kapat'],no:'Yönetimden yalnızca kart fotoğrafları değişir; simülasyonların içeriği sayfaların kodunda.'},
+    {f:'a-grubu/index.html',t:'A Grubu Makam Simülasyonu',d:'Ayrı sayfa; ana sitede ve Eko-Plus’ta kutu olarak görünür.',st:pg['a-grubu']!==false,ids:['etkpg','kapat'],no:'İçeriği sayfanın kodunda; yönetimden açma / kapama yapılır.'},
+    {f:'mevzuat/index.html',t:'Mevzuat',d:'Ayrı sayfa; ana sitede, Keşfet’te ve Eko-Plus’ta kutu olarak görünür.',st:pg['mevzuat']!==false,ids:['etkpg','kapat'],no:'İçeriği sayfanın kodunda; yönetimden açma / kapama yapılır.'},
+    {f:'kulup.html',t:'Kulüp paneli',d:'Kulüplerin kendi yayınlarına, gazeteye, etkinliklere ve dergiye yazı eklediği giriş sayfası.',st:null,ids:['klup','onay','kapat']},
     {f:'iibf-laboratuvar.html',t:'İİBF Laboratuvarı (giriş)',d:'Bölüm laboratuvarlarının giriş sayfası. Üye girişi ve ek şifre ister.',st:null,ids:['members','teachers','labsifre','kapat']},
     {f:'iibf-*.html',t:'Bölüm laboratuvarları (9 sayfa)',d:'İktisat, İşletme, Kamu, Maliye, ÇEKO, Ekonometri, Uluslararası İlişkiler, Ticaret, Gelişim.',st:null,ids:['members','kapat'],no:'İçerikleri sayfaların kodunda; yönetimden yalnızca üyelik ve kapatma yönetilir.'},
     {f:'ticaret-yollari.html',t:'Ticaret Yolları ve Jeo-Ekonomi Haritası',d:'Harita, boğaz senaryoları, rota planlayıcı.',st:null,ids:['kapat'],no:'İçerik sayfanın kodunda; yönetimden değiştirilemiyor.'},
@@ -6322,7 +6341,12 @@ VIEWS.sayfalar=()=>{
       h('p',{class:'hint',text:P.length+' sayfadan '+ok+' tanesi yönetimden düzenlenebiliyor, '+(P.length-ok)+' tanesi düzenlenemiyor.'}),
       h('div',{class:'row',style:'margin-top:10px'},h('button',{class:'btn sm solid',type:'button',disabled:SM.busy,text:SM.busy?'Depo okunuyor…':(SM.t?'Depo bilgisini yenile':'Depodan durum ve son değişiklikleri getir'),onclick:async()=>{const p=smYukle(P);redraw();await p;redraw()}})),
       SM.err?h('p',{class:'err',text:SM.err}):null));
-    list.replaceChildren(...P.map(card));
+    const ek=smEksik(P);
+    list.replaceChildren(...(SM.t?[h('div',{class:'panel'},
+      h('h3',{text:ek.length?'Haritada olmayan sayfalar ('+ek.length+')':'Haritada olmayan sayfa yok'}),
+      h('p',{class:'hint',text:ek.length?'Depoda bulunan ama yukarıdaki satırların hiçbirine girmeyen .html dosyaları. Bunlar yönetimde tanımlı değil; kapatma ekranından kapatılıp açılabilirler.':'Depodaki bütün .html dosyaları yukarıdaki satırlardan biriyle eşleşti.'}),
+      ek.map(f=>h('div',{class:'xp-row',style:'padding:6px 0;border-top:1px solid var(--line)'},h('div',{class:'xp-txt'},h('b',{text:kpName(f)}),h('code',{text:f})),SM.t.m.has('_kapali/'+f)?h('span',{class:'xp-st off',text:'Kapatıldı'}):null)),
+      ek.length?h('div',{class:'row',style:'margin-top:10px'},h('a',{class:'btn sm',href:'#/kapat',text:'Sayfa kapatma'})):null)]:[]),...P.map(card));
   };
   const card=x=>{
     const links=[...new Set(x.ids)].filter(i=>VIEWS[i]&&known.has(i));
@@ -6331,7 +6355,7 @@ VIEWS.sayfalar=()=>{
     const info=[];
     if(SM.t){
       if(x.f.includes('*')){
-        const re=new RegExp('^'+x.f.replace(/[.]/g,'\\.').replace('*','[a-z0-9-]+')+'$'),n=[...SM.t.m.values()].filter(e=>e.type==='blob'&&re.test(e.path)&&e.path!=='iibf-laboratuvar.html').length;
+        const re=new RegExp('^'+(x.f.includes('/')?'':'(?:.*/)?')+x.f.replace(/[.]/g,'\\.').replace('*','[a-z0-9-]+')+'$'),n=[...SM.t.m.values()].filter(e=>e.type==='blob'&&re.test(e.path)&&!/(^|\/)iibf-laboratuvar\.html$/.test(e.path)&&!/^_/.test(e.path)).length;
         info.push('Depoda '+n+' sayfa bulundu');
       }else{
         const pth=smPath(x);
