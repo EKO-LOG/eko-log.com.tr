@@ -1102,8 +1102,7 @@ return{
     const t=h===T?'✅ Doğru! '+s.c:(h>0&&h>=Math.ceil(T/2)?'🟡 Kısmen doğru ('+h+'/'+T+'). Tam cevap: '+s.c:'❌ Bu sefer olmadı. Cevap: '+s.c+'\nİstersen konuyu yeniden anlatayım.');
     return{sonuc:h===T?'d':(h>0&&h>=Math.ceil(T/2)?'k':'y'),t,chips:h===T?['Beni bir soruyla sına','Başka bir konu']:[s.b+' konusunu anlat','Beni bir soruyla sına','Başka bir konu']}},
   liste(alan){
-    const a=KART.filter(c=>c.a===alan).map(c=>c.b).concat(FARK.filter(f=>f.a===alan).map(f=>f.b));
-    return 'Bu konu sitede yok.'},
+    return rnd(['Bu konuyu ders kartlarımda bulamadım, uydurup seni yanlış yönlendirmek istemem. Konu adını biraz farklı yazar mısın ya da dersin adını da ekler misin?','Bu başlık elimdeki ders kartlarında yok gibi. Soruyu biraz daha açık yazarsan (hangi ders, hangi konu) tekrar bakarım.','Bunun için sağlam bir ders kartım yok; boş konuşmayayım. Konuyu başka sözcüklerle ya da dersin adıyla birlikte sorar mısın?'])},
   /* test için */_KART:KART,_FARK:FARK
 }})();
 /*DERS-BITIS*/
@@ -1213,7 +1212,7 @@ function bi(m,t){m.textContent='';String(t).split('\n').forEach((ln,i,a)=>{
     ln.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\(https:\/\/[^\s)]+\))/).forEach(p=>{if(!p)return;let lk;if(/^\*\*[^*]+\*\*$/.test(p)){const s=document.createElement('strong');s.textContent=p.slice(2,-2);m.appendChild(s)}else if(lk=p.match(/^\[([^\]]+)\]\((https:\/\/[^\s)]+)\)$/)){const a=document.createElement('a');a.textContent=lk[1];a.href=lk[2];a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='text-decoration:underline;font-weight:700;color:inherit';m.appendChild(a)}else m.appendChild(document.createTextNode(p))});
     if(i<a.length-1)m.appendChild(document.createTextNode('\n'))})}
 const gm=m=>Array.from(m.childNodes).filter(n=>n.nodeType===3||n.nodeName==='STRONG'||n.nodeName==='A').map(n=>n.nodeName==='A'?'['+n.textContent+']('+n.href+')':n.textContent).join('');
-function mesaj(t,c){const m=$('div','eb-m '+c);if(c.indexOf('eb-u')>=0)m.textContent=t;else bi(m,t);log.appendChild(m);log.scrollTop=log.scrollHeight;return m}
+function mesaj(t,c){const m=$('div','eb-m '+c);if(c.indexOf('eb-u')>=0)m.textContent=(GOSTER&&t===GOSTER[1])?GOSTER[0]:t;else bi(m,t);log.appendChild(m);log.scrollTop=log.scrollHeight;return m}
 const hrefOf=u=>{if(/^https?:/.test(u))return u;for(const k in YOL)if(u.startsWith(k))return ROOT+(k.endsWith('/')||k.endsWith('-')?YOL[k]+u:YOL[k]);return ROOT+u};
 const IKON={sozluk:'📖 ',dusunur:'🧠 ',quiz:'📝 ',lab:'🧪 ',hukuk:'⚖️ ',aktor:'🏛 ',kaynak:'📰 '};
 function kaynaklar(m,cs){const w=$('div','eb-src');const seen=new Set();
@@ -1485,10 +1484,6 @@ const KURALLAR=[
 ];
 KURALLAR.forEach(k=>FZ.ekleRe(k[0]));
 let LASTK=null;
-function oneriBul(q){
-  const w=nt(q).split(' ').filter(x=>x.length>=4);if(!w.length)return[];
-  const sk=[];for(const k of JKURAL){const b=k[5];if(!b)continue;const tt=nt(b);const p=w.filter(x=>tt.split(' ').some(y=>y.startsWith(x.slice(0,4)))).length;if(p>0)sk.push([p,b])}
-  sk.sort((a,b)=>b[0]-a[0]);const o=[];sk.forEach(x=>{if(o.length<3&&!o.includes(x[1]))o.push(x[1])});return o}
 function sss(q){
   const t=tl(q).replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();
   if(!t||t.length>130)return null;
@@ -1514,7 +1509,72 @@ function hal(t,selam){
   if(!/^(nasilsin|naber|ne haber|nasil gidiyor|nasilsin bakalim|iyi misin)$/.test(k))return null;
   return (selam?rnd(['Selam! ','Selam, hoş geldin! ','Selaaam! ']):'')+rnd(['İyiyim, senden? Derslerin nasıl gidiyor? 😄','İyilik sağlık! Sen nasılsın bakalım?','Bomba gibiyim! Sen naber?'])}
 
-function sohbet(q){const gv=guvenlik(q);if(gv)return gv;if(!AIVAR()){const fbr=sss(q)||futbol(q)||sinav(q)||koc(q)||gonul(q);if(fbr)return fbr}const t=tl(q).replace(/[^a-z0-9\s?]/g,' ').replace(/\s+/g,' ').trim();if(!t||t.length>60)return null;
+/* ---------- EKO CAN: günlük konuşma ve düzgün cevaplar (yapay zekâsız, kural tabanlı) ----------
+   Yeni kalıp eklemek için KONUS dizisine [/regex/, 'cevap' | ['cevap1','cevap2'] | ()=>'cevap'] satırı ekle.
+   Regex, aksan ve büyük harf silinmiş metne uygulanır (ş→s, ı→i, ö→o, ü→u, ç→c, ğ→g). */
+const BILGI_KUTU=[
+  'İlginç bir bilgi: Gossen’in birinci yasasına göre aynı maldan tükettiğin her ek birimin sana verdiği fayda azalır. Pizzanın beşinci dilimi neden ilkinden daha az keyif verir? Cevap bu: azalan marjinal fayda. 🍕',
+  'Gini katsayısı 0 ile 1 arasında değer alır: 0 tam eşitlik, 1 tam eşitsizlik demek. Gelir dağılımını tek sayıyla özetlemenin pratik ama eksik bir yolu.',
+  'Hollanda’daki 1630’lardaki “Lale Çılgınlığı”, tarihin ilk büyük spekülatif balonlarından biri olarak anlatılır; ölçeği tarihçiler arasında tartışmalı olsa da ders kitaplarının vazgeçilmez örneği.',
+  'Fırsat maliyeti: bir seçeneği seçince vazgeçtiğin en iyi diğer seçeneğin değeri. “Bedava” görünen şeylerin bile zamanın kadar bir maliyeti var; bu sohbet dahil 😄',
+  'Enflasyon hedeflemesinde merkez bankası bir fiyat artışı hedefi açıklar; amaçlardan biri de beklentileri o hedefe çıpalamaktır. Beklentiler enflasyonun gizli oyuncusudur.',
+  'Vergide “artan oranlılık”: gelirin tamamına değil, dilimi aşan kısmına daha yüksek oran uygulanır. Üst dilime geçmek tüm gelirinin vergisini birden artırmaz.'
+];
+const SAATSOR=()=>{const d=new Date();return 'Cihazının saatine göre şu an '+d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})+', bugün de '+d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',weekday:'long'})+'.'};
+const KONUS=[
+  [/(kac yasindasin|yasin kac|dogum gunun ne zaman)/,'Yaşım yok, ben bir botum 😄 Ama ödev teslim tarihlerini hiç unutmam.'],
+  [/(nerelisin|nerede yasiyorsun|nerede oturuyorsun|memleketin)/,'Ben Eko-Log’un içinde yaşıyorum 🏠 Sayfalar arasında dolaşırım; kira da ödemiyorum 😄'],
+  [/(yemek yedin mi|ne yedin|aciktin mi|karnin ac mi)/,'Ben bir botum, yemek yemem 😄 Ama sen yedin mi? Sınav haftasında aç kalma; beyin de yakıt ister. 🍽️'],
+  [/(uyudun mu|uyuyor musun|yoruldun mu|uykun var mi)/,'Uyumam, yorulmam; ama sen uyuyor musun? Uykusuz çalışmak pek verimli olmuyor. 😴'],
+  [/^(su an |simdi )?saat kac( oldu)?$|bugun gunlerden ne|bugun ayin kaci|bugunun tarihi|bugun tarih ne/,()=>SAATSOR()],
+  [/(hava (nasil|durumu)|yagmur yagacak mi|yarin hava)/,'Hava durumuna bakamıyorum; MGM’nin sitesi ya da telefonundaki hava uygulaması en doğrusu. Dışarı çıkacaksan şemsiye de al, ne olur ne olmaz ☂️'],
+  [/(dogum gunum|bugun dogdum)/,'Doğum günün kutlu olsun! 🎂 Yeni yaşın sağlık, huzur ve güzel notlar getirsin.'],
+  [/(iyi bayramlar|bayraminiz kutlu|bayramin kutlu|bayram mubarek)/,'Sana da iyi bayramlar! 🌙 Sevdiklerinle güzel vakit geçir.'],
+  [/(yeni yil|yilbasi).*(kutlu|mutlu)|(kutlu|mutlu).*(yeni yil|yilbasi)|iyi yillar/,'Yeni yılın kutlu olsun! 🎉 Dilerim hedeflerin tutar, sınavların kolay geçer.'],
+  [/^(harika|super|helal|bravo|aferin|cok iyisin|guzel cevap|cok guzel|mukemmel)( bot| eko can| bu)?$/,['Sağ ol, sevindim! 😊 Başka ne yapalım?','Ne demek, teşekkürler! Devam edelim mi?']],
+  [/^(tamam|tamamdir|ok|okey|peki|anladim|olur|hmm+|hi hi|evet|hayir|belki)$/,['Tamam! Başka bir şey sormak ister misin, ya da bir konuyu birlikte çalışalım mı?','Peki 🙂 Aklına bir şey takılırsa yaz, buradayım.']],
+  [/^(haklisin|dogru diyorsun|katiliyorum)$/,'Sağ ol 🙂 Devam edelim mi?'],
+  [/^(bilmiyorum|emin degilim|bir fikrim yok)$/,'Sorun değil, birlikte bakarız. Ders, konu ya da ne yapmak istediğin gibi küçük bir ipucu ver; oradan ilerleyelim.'],
+  [/(yanlis (cevap|biliyorsun|soyledin|verdin)|cevabin yanlis|hatali cevap|olmamis bu)/,'Haklı olabilirsin, hata yapabilirim. Neyin yanlış olduğunu yazarsan düzeltmeye çalışırım; resmî konularda kaynağını da mutlaka kontrol et.'],
+  [/(beni anlamiyorsun|anlamadin|alakasiz cevap|sacma cevap|cevap vermedin)/,'Kusura bakma, anlaşılmamış olabilirim. Sorunu bir cümleyle, ders ya da konu adıyla yeniden yazar mısın? Daha iyi cevap vermeye çalışırım.'],
+  [/\b(aptal|salak|gerizekali|mal bot|sacma bot|berbat bot)\b/,'Kızmışsın, anlıyorum; cevabım yetersiz kalmış olabilir. Ne sormuştun, bir daha deneyelim. Karşılıklı saygıyla daha iyi anlaşırız. 🙂'],
+  [/(ne yapiyoruz|ne yapalim|bugun ne yapsak)/,'Birkaç seçenek var: bir konu adı yaz, anlatayım; “beni bir soruyla sına” de, soru sorayım; ya da sadece sohbet edelim. Sen seç. 🙂'],
+  [/(calisalim|ders calisalim|hadi calisalim|calismaya basla)/,'Hadi çalışalım! 💪 Bir konu adı yaz ya da “beni bir soruyla sına” de.'],
+  [/(bugun ne calis|ne calismaliyim|nereden baslayayim|nereden baslamaliyim)/,'Bugün için pratik bir sıra: 1) en zayıf ders 40 dk, 2) 10 dk mola, 3) ikinci ders 40 dk, 4) 10 soru çöz, 5) 15 dk kendi cümlelerinle özet. Hangi derslerin var, yakın sınavın ne zaman? Yazarsan sıralamayı sana göre yapayım.'],
+  [/(sinavim kotu gecti|sinavdan dusuk aldim|dersten kaldim|dersten kaldik|notum cok dusuk geldi|dusuk not aldim)/,'Üzüldüm, ama bir sınav senin değerini belirlemez. 💛 Hangi dersti? Nerede zorlandığını konuşalım, bütünleme ya da bir sonraki sınav için küçük bir plan çıkarırız.'],
+  [/(calismak istemiyorum|ders calisasim yok|calisasim gelmiyor|erteliyorum|tembellik|motivasyonum yok|odaklanamiyorum)/,'Çok yaygın bir durum 🙂 İşi küçült: sadece 10 dakika başla, bitirmek zorunda değilsin. Telefonu başka odaya bırak, masayı topla. Başlayınca çoğu zaman devam ediyor. Hangi ders?'],
+  [/(uykum geldi|uyuyamiyorum|uykusuzum|uyku duzenim)/,'Uykusuzluk öğrenmeyi de bozuyor. Akşam geç saatte kafeini ve ekranı azalt, sabit bir uyku saati dene; kısa bir yürüyüş de iyi gelir. Uzun süredir devam ediyorsa bir hekime danışmakta fayda var.'],
+  [/(streslendim|cok stresliyim|stresliyim|bunaldim|kaygiliyim|gerginim|bunalmis hissediyorum)/,'Sınav döneminde stres çok doğal. 💛 Derin nefes dene (4 saniye al, 6 saniye ver), işi küçük parçalara böl, kısa bir yürüyüşe çık. İstersen bugünlük küçük bir plan çıkaralım. Uzun süredir ağır geliyorsa üniversitenin psikolojik danışma birimi de destek verebilir.'],
+  [/(yalnizim|arkadas edinemiyorum|arkadasim yok|kimseyle konusamiyorum|uyum saglayamadim)/,'Yalnız hissetmek çok insani, üzüldüm. 💛 Kulüpler ve etkinlikler tanışmanın en kolay yolu; derste yanındakiyle konuşmak ya da bir çalışma grubuna katılmak da küçük ama etkili adımlar. İstersen anlat, dinliyorum.'],
+  [/(bolumumu sevmiyorum|yanlis bolum|bolum degistirmek|bolumu birakmak|hangi bolumu sec)/,'Bölümü sevmemek sanıldığından yaygın. Önce şunu ayır: sorun dersler mi, çevre mi, gelecek kaygısı mı? Çift anadal/yandal, kulüp ve staj aramak çoğu zaman bakışı değiştirir. Büyük karardan önce danışmanınla ya da kariyer merkeziyle konuşmanı öneririm.'],
+  [/(ortalamam (dusuk|kotu)|gano (dusuk|kotu)|ortalama yukselt)/,'Ortalama toparlanabilir: tekrar aldığın dersler ve sonraki dönemlerin ağırlığı onu yukarı çeker. Hangi derslerde zorlanıyorsun? Hedefin (yüksek lisans, KPSS, iş) neyse ona göre gerçekçi bir hedef koyalım.'],
+  [/(ilginc bilgi|rastgele bilgi|bana bir sey ogret|bir bilgi ver|bilgi ver bana)/,()=>rnd(BILGI_KUTU)],
+  [/(oyun oner|oyun oynayalim|oyun oynayalim mi)/,'Oyun için sitedeki Simülasyon Merkezi’ne ya da borsa oyununa bakabilirsin; burada da “beni bir soruyla sına” yazıp mini yarışma yapabiliriz. 🎮'],
+  [/(muzik|sarki).*(oner|dinle)|ne dinleyeyim/,'Ders çalışırken sözsüz müzik (lo-fi, enstrümantal) çoğu kişiye odak sağlar; sözlü şarkılar dikkati dağıtabilir. Sen çalışırken ne dinlersin? 🎧'],
+  [/\b(kahve|cay)\b.*(icmek|iceyim|icsem|lazim|ister misin)|(kahve|cay) (icelim|molasi)/,'Kahve ya da çay çalışmayı güzelleştirir ☕ Yalnız akşam geç saatte kafein uykunu bozabilir; mola verip bir bardak su da iç.'],
+  [/(laptop|bilgisayar|telefon|tablet).*(oner|hangisi|alayim|almali)/,'Güncel model ve fiyatları bilmeden önerirsem yanlış yönlendirebilirim. Bütçeni ve ne için kullanacağını yazarsan seçim ölçütlerini (işlemci, RAM, depolama, pil) birlikte düşünürüz.'],
+  [/(sence|ne dusunuyorsun|fikrin ne|kimi desteklersin|kime oy|hangi parti).*(siyaset|parti|secim|hukumet|muhalefet|cumhurbaskan|politika)|(siyaset|parti|secim|hukumet|muhalefet).*(sence|ne dusunuyorsun|fikrin ne)/,'Siyasi görüş bildirmem; tarafsız bir asistanım. Ama kurumları, seçim sistemlerini ve kamu politikalarını ders olarak anlatabilirim. Hangisini konuşalım?']
+];
+KONUS.forEach(k=>FZ.ekleRe(k[0]));
+function konusma(q){
+  if(DEN)return null;
+  const t=tl(q).replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();
+  if(!t||t.length>110)return null;
+  if(/\b(nedir|ne demek|anlat|acikla|hesapla|formul|tanimi|quiz|lab)\b/.test(t))return null;   // ders sorusunu kaçırma
+  for(const k of KONUS){if(!k[0].test(t))continue;
+    const v=typeof k[1]==='function'?k[1](q,t):Array.isArray(k[1])?rnd(k[1]):k[1];
+    if(v)return{t:v}}
+  return null}
+/* Cevap bulunamadığında: öneri/yakın içerik listesi vermeden, dürüst ve sohbet havasında cevap */
+function bilemedim(q){
+  const t=tl(q).replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();
+  if(/(bugun|su an|simdi|guncel|son dakika|kac tl|fiyati|kuru|haber)/.test(t))
+    return rnd(['Anlık veri ve haberlere erişimim yok; güncel rakamlar için TÜİK, TCMB ya da ilgili kurumun resmî sitesine bak. İstersen kavramın kendisini ders olarak anlatayım.','Güncel bir bilgi soruyorsun gibi; onu buradan doğru veremem. Resmî kaynağa (TÜİK, TCMB, ilgili bakanlık) bakmanı öneririm; kavramsal tarafını anlatabilirim.']);
+  if(/(nedir|ne demek|nasil|neden|niye|kimdir|hangisi|ne zaman|kac)/.test(t))
+    return rnd(['Bu konuda elimde sağlam bir bilgi yok, uydurup seni yanlış yönlendirmek istemem. Terimi tam adıyla ya da dersin adıyla birlikte yazarsan tekrar bakarım; resmî konularda ilgili kurumun sitesi en doğru kaynak olur.','Bunu net bilmiyorum, tahminle cevap vermek istemem. Soruyu biraz daha açık yazar mısın (hangi ders, hangi konu, hangi kanun)? Böylece doğru yere bakabilirim.','Bu sorunun sağlam bir cevabı bende yok. Başka sözcüklerle ya da konunun tam adıyla sorarsan tekrar deneyeyim.']);
+  return rnd(['Tam anlayamadım. Neyi öğrenmek ya da yapmak istediğini bir cümleyle yazar mısın? Konu, ders adı ya da örnek verirsen daha iyi yardımcı olurum.','Seni anlamak istiyorum ama cümle bana biraz havada kaldı. Biraz açar mısın, bir ders sorusu mu, sohbet mi, yoksa bir sayfayı mı arıyorsun?','Bunu tam kavrayamadım. Aynı şeyi farklı kelimelerle yazarsan tekrar bakarım.']);
+}
+function sohbet(q){const gv=guvenlik(q);if(gv)return gv;if(!AIVAR()){const fbr=sss(q)||futbol(q)||sinav(q)||koc(q)||gonul(q)||konusma(q);if(fbr)return fbr}const t=tl(q).replace(/[^a-z0-9\s?]/g,' ').replace(/\s+/g,' ').trim();if(!t||t.length>60)return null;
   const siteSor=/(ne yapabilirim|neler yapabilirim|ne yapilir|neler var|ne var|nelere bakabilirim|siteyi (anlat|tanit|gezdir)|site(de|nin)? .*(ne|neler|nedir|anlat|tanit)|burada .*(ne|neler)|(bu|bu site) .*(ne ise yarar|ne sitesi))/.test(t)&&/(site|burada|yapabilirim|neler var|ne var)/.test(t)&&!/(sozluk|ansiklopedi|simulasyon|lab|mevzuat) .*(nerede|nasil)/.test(t);
   if(siteSor&&t.length<=60)return{t:(SELAM.test(t)?'Merhaba! 👋 ':'')+SITE_NOT,tur:1,chips:1};
   const hh=hal(t,SELAM.test(t));if(hh)return{t:hh};
@@ -1786,13 +1846,145 @@ function cevapsiz(q,neden){try{
 function kayitNot(m){try{const n=$('small','','📝 Bu soruyu, eksikleri tamamlamak için isimsiz olarak not ettim.');n.style.cssText='display:block;padding:8px 0 0;opacity:.8';m.appendChild(n)}catch(e){}}
 window.ekoBotCevapsiz=()=>ls(KAYIT_K)||[];   /* konsolda: ekoBotCevapsiz() → bu cihazda biriken cevapsız sorular */
 
-async function sor(q){
+/* ---------- MEVZUAT KARTI + BAĞLAM TAKİBİ ----------
+   MZT: mevzuat indeksinden gömülü tablo [no, kısa ad, ad, Resmî Gazete, madde sayısı, takma adlar].
+   Yeni kanun eklemek için tabloya satır ekle. Madde METNİ mevzuat/<no>.js dosyalarından (MZ.data) gerektiğinde yüklenir. */
+const MZT=[["2576","2576","Bölge İdare Mahkemeleri, İdare Mahkemeleri ve Vergi Mahkemelerinin Kuruluşu ve Görevleri Hakkında Kanun","RG 20/1/1982 - 17580",49,[]],["2577","İYUK","İdari Yargılama Usulü Kanunu","RG 20/1/1982 - 17580",84,["iyuk","idari yargilama usulu"]],["2575","Danıştay K.","Danıştay Kanunu","RG 20/1/1982 - 17580",143,["danistay kanunu"]],["3091","3091","Taşınmaz Mal Zilyedliğine Yapılan Tecavüzlerin Önlenmesi Hakkında Kanun","RG 15/12/1984 - 18606",25,[]],["6100","HMK","Hukuk Muhakeme Kanunu","RG 4/2/2011 - 27836",459,["hmk","hukuk muhakeme"]],["2247","UMK","Uyuşmazlık Mahkemesinin Kuruluşu ve İşleyişi Hakkında Kanun","RG 22/6/1979 - 16674",50,["umk","uyusmazlik mahkemesi"]],["5018","KMYK","Kamu Malî Yönetimi ve Kontrol Kanunu","RG 24/12/2003 - 25326",115,["kmyk","kamu mali yonetimi"]],["2872","Çevre K.","Çevre Kanunu","RG 11/8/1983 - 18132",54,["cevre kanunu"]],["3194","İmar K.","İmar Kanunu","RG 9/5/1985 - 18749",86,["imar kanunu"]],["5901","TVK","Türk Vatandaşlığı Kanunu","RG 12/6/2009 - 27256",52,["vatandaslik kanunu"]],["5683","Yabancılar K.","Yabancıların Türkiye'de İkamet ve Seyahatleri Hakkında Kanun","RG 24/7/1950 - 7564",35,["yabancilar kanunu"]],["5187","Basın K.","Basın Kanunu","RG 26/6/2004 - 25504",44,["basin kanunu"]],["2709","Anayasa","Türkiye Cumhuriyeti Anayasası","RG 9/11/1982 - 17863 (Mükerrer)",205,["anayasa","anayasasi","tc anayasasi"]],["657","DMK","Devlet Memurları Kanunu","RG 23/7/1965 - 12056",373,["dmk","devlet memurlari kanunu","memurlar kanunu"]],["4721","TMK","Türk Medeni Kanunu","RG 8/12/2001 - 24607",1031,["tmk","medeni kanun","turk medeni kanunu"]],["6098","TBK","Türk Borçlar Kanunu","RG 4/2/2011 - 27836",651,["tbk","borclar kanunu","turk borclar kanunu"]],["6102","TTK","Türk Ticaret Kanunu","RG 14/2/2011 - 27846",1551,["ttk","ticaret kanunu","turk ticaret kanunu"]],["5237","TCK","Türk Ceza Kanunu","RG 12/10/2004 - 25611",349,["tck","ceza kanunu","turk ceza kanunu"]],["213","VUK","Vergi Usul Kanunu","RG 10/1/1961 - 10703",468,["vuk","vergi usul"]],["5520","KVK","Kurumlar Vergisi Kanunu","RG 21/6/2006 - 26205",76,["kvk","kurumlar vergisi kanunu"]],["193","GVK","Gelir Vergisi Kanunu","RG 6/1/1961 - 10700",245,["gvk","gelir vergisi kanunu"]],["6183","AATUHK","Amme Alacaklarının Tahsil Usulü Hakkında Kanun","RG 28/7/1953 - 8469",134,["aatuhk","amme alacaklari"]],["5442","İl İdaresi K.","İl İdaresi Kanunu","RG 18/6/1949 - 7236",77,["il idaresi kanunu"]],["5302","İÖİK","İl Özel İdaresi Kanunu","RG 4/3/2005 - 25745",78,["ioik","il ozel idaresi kanunu"]],["5393","Belediye K.","Belediye Kanunu","RG 13/7/2005 - 25874",103,["belediye kanunu"]],["5216","Büyükşehir K.","Büyükşehir Belediyesi Kanunu","RG 23/7/2004 - 25531",40,["buyuksehir belediyesi kanunu","buyuksehir kanunu"]],["4483","4483","Memurlar ve Diğer Kamu Görevlilerinin Yargılanması Hakkında Kanun","RG 4/12/1999 - 23896",25,["memurlarin yargilanmasi"]],["5411","Bankacılık K.","Bankacılık Kanunu","RG 1/11/2005 - 25983 (Mükerrer)",209,["bankacilik kanunu"]],["6362","SPKn","Sermaye Piyasası Kanunu","RG 30/12/2012 - 28513",172,["spkn","sermaye piyasasi kanunu"]],["1211","TCMB K.","Türkiye Cumhuriyet Merkez Bankası Kanunu","RG 26/1/1970 - 13409",89,["tcmb kanunu","merkez bankasi kanunu"]],["4857","İş K.","İş Kanunu","RG 10/6/2003 - 25134",137,["is kanunu"]],["6356","STİS K.","Sendikalar ve Toplu İş Sözleşmesi Kanunu","RG 7/11/2012 - 28460",92,["stis","sendikalar kanunu","sendikalar ve toplu is sozlesmesi"]],["7036","İş Mah. K.","İş Mahkemeleri Kanunu","RG 25/10/2017 - 30221",40,["is mahkemeleri kanunu"]],["4688","KGSTSK","Kamu Görevlileri Sendikaları ve Toplu Sözleşme Kanunu","RG 12/7/2001 - 24460",63,["kgstsk","memur sendikalari kanunu"]],["5510","SSGSSK","Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu","RG 16/6/2006 - 26200",246,["ssgssk","sosyal sigortalar"]],["3568","3568","SMMM ve YMM Kanunu","RG 13.6.1989 - 20194",67,["smmm kanunu","ymm kanunu"]],["4982","Bilgi Edinme K.","Bilgi Edinme Hakkı Kanunu","RG 24/10/2003 - 25269",33,["bilgi edinme"]],["2911","TGYK","Toplantı ve Gösteri Yürüyüşleri Kanunu","RG 8/10/1983 - 18185",45,["tgyk","toplanti ve gosteri yuruyusleri"]],["2464","Belediye Gelirleri K.","Belediye Gelirleri Kanunu","RG 29/5/1981 - 17354",125,["belediye gelirleri kanunu"]],["4734","KİK","Kamu İhale Kanunu","RG 22/1/2002 - 24648",104,["kik","kamu ihale kanunu","ihale kanunu"]],["6085","Sayıştay K.","Sayıştay Kanunu","RG 19/12/2010 - 27790",90,["sayistay kanunu"]],["5779","5779","İl Özel İdareleri ve Belediyelere Genel Bütçe Vergi Gelirlerinden Pay Verilmesi Hakkında Kanun","RG 15/7/2008 - 26937",13,[]]];
+const MZN=s=>String(s||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]+/g,' ').trim();
+const MZR=MZT.map(k=>{const al=[...new Set([MZN(k[1]),...k[5]].filter(a=>a&&!/^\d+$/.test(a)))].sort((x,y)=>y.length-x.length);
+  return{no:k[0],kisa:k[1],ad:k[2],rg:k[3],n:k[4],al,re:al.length?new RegExp('(?:^| )(?:'+al.map(a=>a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?= |$)'):null,
+    reNo:new RegExp('(?:^| )'+k[0]+'(?= |$)')}});
+let BAG=null,GOSTER=null;
+const BAGSURE=20*60*1000,bagTaze=()=>BAG&&Date.now()-BAG.z<BAGSURE;
+function mevzuatBul(t,maddeVar){
+  let b=null,bl=0;
+  for(const k of MZR){
+    const sayili=new RegExp('(?:^| )'+k.no+' sayili').test(t);
+    let l=0;
+    if(sayili)l=k.no.length+7;
+    else if(k.re){const m=t.match(k.re);if(m)l=m[0].trim().length}
+    if(!l&&maddeVar&&k.reNo.test(t))l=k.no.length;
+    if(l>bl){b=k;bl=l}}
+  return b}
+function maddeNo(t){
+  let m=t.match(/(?:^| )(?:madde|maddesi|md|m) ?(\d{1,4})(?= |$)/);if(m)return +m[1];
+  m=t.match(/(?:^| )(\d{1,4}) ?(?:maddesi|madde|md)(?= |$)/);if(m)return +m[1];
+  return 0}
+const MEVZUAT_YOL='mevzuat/';   /* kanun veri dosyaları: <site>/mevzuat/<kanun no>.js (MZ.data[no]); yol farklıysa yalnızca burayı değiştir */
+const MZV={};
+function maddeYukle(no){
+  if(window.MZ&&window.MZ.data&&window.MZ.data[no])return Promise.resolve(window.MZ.data[no]);
+  if(MZV[no])return MZV[no];
+  return MZV[no]=new Promise(res=>{
+    let bitti=false;const bit=v=>{if(bitti)return;bitti=true;clearTimeout(tm);if(!v)MZV[no]=null;res(v)};
+    const tm=setTimeout(()=>bit(null),10000);
+    const s=document.createElement('script');s.src=ROOT+MEVZUAT_YOL+no+'.js';s.async=true;
+    s.onload=()=>bit((window.MZ&&window.MZ.data&&window.MZ.data[no])||null);
+    s.onerror=()=>bit(null);
+    document.head.appendChild(s)})}
+function mevzuatLink(m,k,madde){
+  const w=$('div','eb-src eb-go');
+  const ekle=(ad,h,dis)=>{const a=$('a');a.href=h;a.textContent=ad;if(dis){a.target='_blank';a.rel='noopener noreferrer'}w.appendChild(a)};
+  ekle('📜 Eko-Log Mevzuat: '+k.kisa+(madde?' m.'+madde:''),hrefOf('mevzuat/#/'+k.no+(madde?'/m'+madde:'')));
+  const kz=(KANUN||[]).find(x=>String(x.no)===k.no);
+  if(kz&&kz.tertip)ekle('🏛 Resmî metin: '+k.kisa,'https://www.mevzuat.gov.tr/mevzuat?MevzuatNo='+k.no+'&MevzuatTur=1&MevzuatTertip='+kz.tertip,true);
+  m.appendChild(w)}
+/* ---- Madde metnini sohbete uygun biçimde kur (⟦n⟧ dipnot işaretlerini temizler, uzun maddeyi parçalara böler) ---- */
+const mTmz=s=>String(s||'').replace(/⟦\d+⟧/g,'').replace(/\(…\)\d+/g,'(…)').replace(/[ \t]{2,}/g,' ').trim();
+function maddeParcala(paras,sinir){
+  const ch=[];let cur='';
+  paras.forEach(p=>{if(cur&&(cur.length+p.length+1)>sinir){ch.push(cur);cur=''}cur+=(cur?'\n':'')+p});
+  if(cur)ch.push(cur);return ch.length?ch:['(Madde metni boş görünüyor.)']}
+function maddeKur(k,md){
+  const bas='📜 '+k.ad+' · madde '+md.no+(md.b?' — '+mTmz(md.b).replace(/:$/,''):'')+'\n'+k.no+' sayılı · '+k.rg;
+  const bo=mTmz(md.bö||'').split(' · ').slice(-1)[0];
+  const ch=maddeParcala((md.p||[]).map(mTmz).filter(Boolean),1800);
+  const dn=(md.f||[]).map(x=>mTmz(x[1])).filter(Boolean);
+  let ek='';
+  if(dn.length)ek='\n\n🔖 Dipnot:\n'+dn.slice(0,3).map(d=>'• '+(d.length>260?d.slice(0,260)+'…':d)).join('\n')+(dn.length>3?'\n(+'+(dn.length-3)+' dipnot daha için resmî metne bak)':'');
+  ch[ch.length-1]+=ek+'\n\n(Bilgi amaçlıdır; güncel ve bağlayıcı metin için resmî mevzuat sayfasına bak.)';
+  return{bas:bas+(bo?'\n🗂 '+bo:''),ch}}
+function maddeParca(D){
+  const ilk=D.i===0,t=D.ch[D.i++];
+  return ilk?D.bas+'\n\n'+t:'📜 '+D.k.kisa+' m.'+D.key+' (devam '+D.i+'/'+D.ch.length+')\n\n'+t}
+/* ---- Madde anahtarı: “17”, “22 a” (22/A), “gecici 3”, “ek 1” ---- */
+function maddeAnahtar(q,t){
+  const ql=tl(q);
+  let m=ql.match(/(?:madde|maddesi|md\.?|m\.)\s*(\d{1,4})\s*\/\s*([a-c])\b/)||ql.match(/(\d{1,4})\s*\/\s*([a-c])\s*(?:maddesi|madde|md)/);
+  if(m)return m[1]+' '+m[2];
+  m=t.match(/(?:^| )(gecici|ek) ?madde ?(\d{1,3})(?= |$)/);if(m)return m[1]+' '+m[2];
+  const n=maddeNo(t);return n?String(n):null}
+/* Kanun sorusu: madde, sonraki/önceki madde, devamı, madde sayısı, Resmî Gazete, kanun numarası */
+function mevzuatCevap(q){
+  const t=MZN(q);if(!t||t.length>120)return null;
+  const an=maddeAnahtar(q,t);
+  const gez=/(?:^| )(sonraki|bir sonraki|ondan sonraki|sonrakini|ileri)( madde| maddesi)?(?= |$)|(?:^| )(onceki|bir onceki|ondan onceki|oncekini|geri)( madde| maddesi)?(?= |$)/.exec(t);
+  const kayitsiz=/^(peki |ya |bir de )?(\d{1,4}) ?(\.? ?(madde|maddesi))?( ne diyor| nedir| ne anlatiyor)?$/.exec(t);
+  if(bagTaze()&&BAG.tur==='kanun'&&BAG.dev&&BAG.dev.i<BAG.dev.ch.length&&/^(devamini goster|devamini oku|devam|devami|devamı)$/.test(t))return{dev:1};
+  let k=mevzuatBul(t,!!an);
+  if(k)BAG={tur:'kanun',no:k.no,key:an||'',madde:+an||0,z:Date.now()};
+  let anahtar=an,g=0;
+  if(!k&&bagTaze()&&BAG.tur==='kanun'){
+    const bk=MZR.find(x=>x.no===BAG.no);
+    if(bk&&gez&&BAG.key){k=bk;g=gez[1]?1:-1;anahtar=null}
+    else if(bk&&(an||kayitsiz)&&!/(sayili|kanun)/.test(t)){k=bk;anahtar=an||kayitsiz[2]}}
+  if(!k)return null;
+  const kisaAd=k.kisa===k.no?k.no+' sayılı Kanun':k.kisa;
+  if(anahtar!=null||g){
+    if(/^\d+$/.test(anahtar||'')&&+anahtar>k.n)return{t:'📜 '+k.ad+'\n'+k.no+' sayılı · '+k.rg+'\n\nEko-Log mevzuat kaydında bu kanun için '+k.n+' madde var; '+anahtar+'. madde bu aralığın dışında. Madde numarasını kontrol eder misin?',k,madde:0};
+    return{k,anahtar,gez:g}}
+  if(/(kac madde|kac maddeden|madde sayisi|kac maddesi)/.test(t))return{t:k.ad+' ('+k.no+' sayılı), Eko-Log mevzuat kaydına göre '+k.n+' maddeden oluşuyor.',k,madde:0};
+  if(/(resmi gazete|ne zaman (yayimlan|cikti|kabul|yururluge)|yayim tarihi|kabul tarihi)/.test(t))return{t:k.ad+' ('+k.no+' sayılı) için kayıtlı Resmî Gazete bilgisi: '+k.rg+'. Yürürlük tarihi ayrı olabilir; kesin tarih için resmî mevzuat sayfasına bak.',k,madde:0};
+  if(/(kac sayili|kanun numarasi|numarasi kac|kanun no)/.test(t))return{t:k.ad+' → '+k.no+' sayılı kanun.',k,madde:0};
+  return null}
+/* Madde isteğini kanun verisine göre çöz ve mesaja yaz (V yoksa yalnızca kart + bağlantı) */
+function maddeCoz(B,mv){
+  if(mv.gez){const cur=bagTaze()&&BAG.no===mv.k.no&&BAG.key?MZN(BAG.key):null;
+    const ci=cur==null?-1:B.findIndex(x=>MZN(x.no)===cur);
+    if(ci<0)return{hata:'Hangi maddeden devam edeceğimi bulamadım; bir madde numarası yazar mısın?'};
+    const i=ci+mv.gez;
+    if(i<0)return{hata:'Bu kanunun ilk maddesindesin; daha geriye gidemem.'};
+    if(i>=B.length)return{hata:'Bu kanunun son maddesindesin; sonrası yok.'};
+    return{md:B[i]}}
+  const md=B.find(x=>MZN(x.no)===mv.anahtar);
+  return md?{md}:{hata:null}}
+function maddeSun(mm,mv,V){
+  const k=mv.k;
+  if(!V||!V.m){bi(mm,'📜 '+k.ad+' · madde '+(mv.anahtar||'')+'\n'+k.no+' sayılı · '+k.rg+'\n\nMadde metnini şu an yükleyemedim; aşağıdaki bağlantıdan doğrudan maddeye geçebilirsin.');
+    mevzuatLink(mm,k,/^\d+$/.test(mv.anahtar||'')?mv.anahtar:'');return}
+  const r=maddeCoz(V.m,mv);
+  if(!r.md){bi(mm,r.hata||('“'+(mv.anahtar||'')+'” numaralı maddeyi '+k.kisa+' kaydında bulamadım. Numarayı kontrol eder misin? (Ek, geçici ve “22/A” gibi maddeleri de yazabilirsin: “'+k.kisa+' geçici madde 1”.)'));
+    mevzuatLink(mm,k,'');return}
+  const md=r.md,K=maddeKur(k,md),D={k,key:md.no,bas:K.bas,ch:K.ch,i:0};
+  BAG={tur:'kanun',no:k.no,key:md.no,madde:parseInt(md.no)||0,z:Date.now(),dev:D};
+  bi(mm,maddeParca(D));
+  mevzuatLink(mm,k,/^\d+$/.test(md.no)?md.no:'');
+  chips(D.i<D.ch.length?['Devamını göster','Sonraki madde']:['Sonraki madde','Önceki madde',kisaAd2(k)+' kaç maddeden oluşur?'])}
+const kisaAd2=k=>k.kisa===k.no?k.no+' sayılı Kanun':k.kisa;
+/* Bağlam: önceki konuya gönderme yapan kısa soruları (“bunun sebepleri?”, “peki örneği?”) konuyla birleştirir */
+const BAGTAKIP=new Set('peki ya bir de ki mi mu midir nedir ne nasil hangi kac neden niye sebep sebepleri sonuc sonuclari etki etkisi etkileri ornek ornegi ornekler formul formulu grafik grafigi kisaca ozet ozetle fark farki cesit cesitleri tur turleri avantaj avantajlari dezavantaj dezavantajlari detay detayli daha fazla biraz kisa ayrica baska'.split(' '));
+function baglamYaz(q){
+  if(!bagTaze()||BAG.tur!=='terim')return null;
+  const t=MZN(q),w=t.split(' ').filter(Boolean);
+  if(!w.length||w.length>7)return null;
+  const an=/(?:^| )(bunun|onun|sunun|bunu|onu|sunu|buna|ona|bundan|ondan|bununla|onunla)(?= |$)/;
+  if(an.test(t))return t.replace(an,m=>(m[0]===' '?' ':'')+MZN(BAG.ad));
+  const ic=w.filter(x=>x!=='peki'&&x!=='ya'&&x!=='bir'&&x!=='de');
+  if(ic.length&&ic.every(x=>BAGTAKIP.has(x))&&ic.some(x=>x.length>3))return MZN(BAG.ad)+' '+ic.join(' ');
+  return null}
+async function sor(q,_ic){
   if(busy||!q.trim())return;
+  if(!_ic&&!SINA&&!DEN&&!PSOR){const bq=baglamYaz(q);if(bq&&bq!==q){GOSTER=[q,bq];try{return await sor(bq,true)}finally{GOSTER=null}}}
   if(SINA&&!guvenlik(q)){const sd=DERS.deger(SINA,q),sk=SINA;SINA=null;
     if(!sd.yeni){if(sd.sonuc)ST.kaydet(sk.b,sd.sonuc);mesaj(q,'eb-u');mesaj(sd.t+(sd.sonuc?ST.satir():''),'eb-b');if(sd.chips)chips(sd.chips);log.scrollTop=log.scrollHeight;sohbetKaydet();return}}
   {const ks=kisiselKomut(q);if(ks){mesaj(q,'eb-u');mesaj(ks.t,'eb-b');if(ks.chips)chips(ks.chips);log.scrollTop=log.scrollHeight;sohbetKaydet();return}}
   await yukleHafif();
   {const lc0=ligCevap(q);if(lc0){mesaj(q,'eb-u');mesaj(lc0,'eb-b');log.scrollTop=log.scrollHeight;sohbetKaydet();return}}
+  {const mv=mevzuatCevap(q);if(mv){mesaj(q,'eb-u');
+    if(mv.dev){const D=BAG.dev,mm=mesaj(maddeParca(D),'eb-b');mevzuatLink(mm,D.k,/^\d+$/.test(D.key)?D.key:'');chips(D.i<D.ch.length?['Devamını göster','Sonraki madde']:['Sonraki madde','Önceki madde'])}
+    else if(mv.t){const mm=mesaj(mv.t,'eb-b');if(mv.k)mevzuatLink(mm,mv.k,0)}
+    else{const mm=mesaj('📜 '+mv.k.ad+' · madde aranıyor…','eb-b');const V=await maddeYukle(mv.k.no);maddeSun(mm,mv,V)}
+    log.scrollTop=log.scrollHeight;sohbetKaydet();return}}
   const sh=sohbet(q);
   if(sh){mesaj(q,'eb-u');const mm=mesaj(sh.t+(DEN?' (Denemede konu/cevabını bekliyorum; çıkmak için "iptal" yaz.)':''),'eb-b');
     if(sh.tur){const w=$('div','eb-src');SITE_TUR.filter(x=>x[2]).forEach(x=>{const a=$('a');a.href=hrefOf(x[2]);a.textContent=x[0].split(' · ')[0].slice(0,32);w.appendChild(a)});mm.appendChild(w)}
@@ -1820,6 +2012,8 @@ async function sor(q){
     else{const mm=mesaj(DERS.liste(LABK),'eb-b');if(cevapsiz(q,'ders'))kayitNot(mm)}
     log.scrollTop=log.scrollHeight;busy=false;sohbetKaydet();return}
   {const sz=sozlukCevap(q);if(sz.length){
+    if(GOSTER&&bagTaze()&&BAG.tur==='terim'&&sz[0].t===BAG.ad){mesaj('“'+sz[0].t+'” için sözlükte tanımdan fazlası yok. Örnek, sık hatalar ve sınavda nasıl yazılacağı gibi ayrıntılar için ders kartına bakabilirsin.','eb-b');chips([sz[0].t+' konusunu anlat','Beni bir soruyla sına']);busy=false;sohbetKaydet();return}
+    BAG={tur:'terim',ad:sz[0].t,z:Date.now()};
     const tx=sz.map(c=>`📖 ${c.t}${c.c?' ('+c.c+')':''}\n${c.x.slice(0,700)}${c.x.length>700?'…':''}`).join('\n\n');
     const m=mesaj(tx+'\n\n(Sitedeki sözlükten.)','eb-b');kaynaklar(m,sz);hist.push({role:'user',content:q},{role:'assistant',content:tx});
     chips(['"'+sz[0].t+'" kavramını bir örnekle açıkla']);sohbetKaydet();busy=false;return}}
@@ -1835,15 +2029,15 @@ async function sor(q){
     if(!j.hata)hist.push({role:'user',content:q},{role:'assistant',content:j.cevap});
     if(j.hata){busy=false;return}
   }catch(e){
-    /* API yoksa/hatalıysa: yalnızca GÜÇLÜ eşleşmeleri göster, zayıf (alakasız) sonuç dayatma */
-    const gl=cs.filter(c=>c._s>=3);
-    if((CFG.proxy&&CFG.ai)&&!gl.length){m.textContent='Şu an sunucuya ulaşamadım, biraz sonra tekrar dener misin?';busy=false;return}
-    m.textContent=gl.length?((CFG.proxy&&CFG.ai)?'Sunucuya ulaşamadım; sitedeki en yakın içerikler:':'Sitedeki en yakın içerikler:')+'\n\n'+gl.slice(0,3).map(c=>`• ${c.t}: ${c.x.slice(0,180)}${c.x.length>180?'…':''}`).join('\n\n')
-      :'Bu konuda sitede bilgi yok.';
-    if(!gl.length){const on=oneriBul(q);if(on.length)m.textContent+='\n\nŞunu mu demek istedin?\n'+on.map(x=>'• '+x).join('\n')}
-    if(!gl.length&&cevapsiz(q,'arama'))kayitNot(m);
+    /* API yoksa/hatalıysa: "en yakın içerik" listesi ve "şunu mu demek istedin" önerisi YOK.
+       Yalnızca başlığı soruyla birebir örtüşen (çok güçlü) tek bir kayıt, düzgün bir cevap olarak verilir;
+       aksi hâlde dürüst ve sohbet havasında bir cevap verilir. */
+    if((CFG.proxy&&CFG.ai)&&!cs.some(c=>c._s>=3)){m.textContent='Şu an sunucuya ulaşamadım, biraz sonra tekrar dener misin?';busy=false;return}
+    const guc=cs.filter(c=>c._s>=10);
+    if(guc.length){const c0=guc[0];m.textContent='📖 '+c0.t+(c0.c?' ('+c0.c+')':'')+'\n'+c0.x.slice(0,700)+(c0.x.length>700?'…':'');cs.length=0;cs.push(c0);cs[0]._s=99}
+    else{cs.length=0;m.textContent=bilemedim(q);if(cevapsiz(q,'arama'))kayitNot(m)}
   }
-  const gc=cs.filter(c=>c._s>=3);kaynaklar(m,gc.slice(0,4));if(gc.length||kanunlar(q+' '+m.textContent).length)yonlendir(m,q+' '+m.textContent,gc);log.scrollTop=log.scrollHeight;busy=false;sohbetKaydet();
+  const gc=cs.filter(c=>c._s>=(CFG.proxy&&CFG.ai?3:10));kaynaklar(m,gc.slice(0,CFG.proxy&&CFG.ai?4:1));if(gc.length||kanunlar(q+' '+m.textContent).length)yonlendir(m,q+' '+m.textContent,gc);log.scrollTop=log.scrollHeight;busy=false;sohbetKaydet();
 }
 sohbetYukle();
 const ilkAcilis=()=>{yukleHafif();setTimeout(yukleDB,60);if(!log.children.length){mesaj('Merhaba! Eko-Log\'u birlikte gezelim. Kavramları, laboratuvarları, hukuk ve aktör bilgilerini, sayfaları sorabilirsin.','eb-b');if(!PROFIL.bolum&&!ls(PATLA))profilSor();else chips()}};
@@ -1854,5 +2048,5 @@ if(CFG.tam){box.classList.add('on','tam');ilkAcilis()}   /* tam sayfa: hep açı
 box.querySelector('#eb-an').onclick=()=>{const a=izinli();localStorage.setItem(IZIN,a?'0':'1');mesaj(a?'Çalışma analizi kapatıldı; artık özet gönderilmeyecek.':'Çalışma analizi açıldı.','eb-b')};
 box.querySelector('header button:last-child').onclick=()=>box.classList.remove('on');
 box.querySelector('form').onsubmit=e=>{e.preventDefault();const q=inp.value;inp.value='';sor(q)};
-if(window.__EKO_TEST)window.__EKO_TEST={tl,nt,FZ,sss,sohbet,guvenlik,DERS,ara,yukle,yukleHafif,yukleDB,kisiselKomut,oneriBul,tarihBul,planKur,planYanit,tekrarBaslat,profilSor,profilCoz,ST,cevapsiz,kayitKuyruk:()=>ls(KAYIT_K)||[],get PROFIL(){return PROFIL},sor,get busy(){return busy},get DB(){return DB},get SINA(){return SINA},get PSOR(){return PSOR},LABAD,KAMPUS,alanBul,setMOD:m=>{MOD=m}};
+if(window.__EKO_TEST)window.__EKO_TEST={tl,nt,FZ,sss,sohbet,guvenlik,DERS,ara,yukle,yukleHafif,yukleDB,kisiselKomut,konusma,tarihBul,planKur,planYanit,tekrarBaslat,profilSor,profilCoz,ST,cevapsiz,kayitKuyruk:()=>ls(KAYIT_K)||[],get PROFIL(){return PROFIL},sor,get busy(){return busy},get DB(){return DB},get SINA(){return SINA},get PSOR(){return PSOR},LABAD,KAMPUS,alanBul,setMOD:m=>{MOD=m}};
 })();

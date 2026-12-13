@@ -1753,6 +1753,23 @@ const YP_ALL=YPG.flatMap(g=>g.items.map(i=>i[0]));
 const YP_PG=YP_ALL.filter(k=>!XP_SHARED.includes(k));
 const YP_NAME=Object.fromEntries(YPG.flatMap(g=>g.items.map(i=>[i[0],i[1]])));
 const PG_IDS=EV_IDS.concat(YP_PG);
+const FTG=[
+  {g:'Ansiklopedi ve düşünürler',items:[
+    ['ay','Ayın düşünürü kartı','Ansiklopedi ana sayfasındaki ayın düşünürü kartı.'],
+    ['harita','Kavram haritası','Ekonomi Sözlüğü içindeki kavram haritası bölümü.'],
+    ['karsi','Düşünür karşılaştırma','İki düşünürü yan yana karşılaştıran tablo.'],
+    ['cagda','Çağdaşlar zaman çizelgesi','Düşünürün çağdaşlarını gösteren zaman çizelgesi.'],
+    ['dquiz','Düşünür quiz düğmesi','Sınav ekranındaki “Bu fikir kimin?” düğmesi.'],
+    ['dkart','Düşünür paylaşım kartı','Düşünür sayfasındaki paylaşım kartı düğmesi ve kart türü.']]},
+  {g:'Üyeler için araçlar',items:[
+    ['kay','Kaydet / okuma listesi','Kaydet düğmeleri ve “Kaydettiklerim” satırı.'],
+    ['cm','Haftanın kitabı / belgeseli','Kitaplıktan haftalık öneri kartı.']]},
+  {g:'Diğer',items:[
+    ['ara','Site içi arama düğmesi','Sitenin kodunda bu düğme şu an kaldırılmış durumda; anahtar etkili olmaz, kod geri açılırsa devreye girer.'],
+    ['yoneri','Fikir Muharebesi yorum / öneri kutusu','Fikir Muharebesi sayfasının altındaki yorum ve öneri kutusu.']]}
+];
+const FT_IDS=FTG.flatMap(g=>g.items.map(i=>i[0]));
+const FT_NAME=Object.fromEntries(FTG.flatMap(g=>g.items.map(i=>[i[0],i[1]])));
 const filledN=k=>COLS[k].get(S.work).filter(x=>!isBlank(k,x)).length;
 const SAMPLE_IDS=['b8','b9','b10','g1','g2','g3','g4','g5','e1','e2','e3','e4','e5','e6','a1','a2','a3','a4','a5','a6'];
 function seedSlots(d){
@@ -1826,6 +1843,7 @@ function norm(src){
   x.xt=(Array.isArray(s.xt)?s.xt:[]).filter(it=>it&&typeof it==='object').map(it=>({id:String(it.id||uid()),title:String(it.title||''),date:String(it.date||''),type:String(it.type||'diger'),link:String(it.link||''),note:String(it.note||'')}));
   x.xp={};XP_IDS.forEach(k=>{x.xp[k]=!(s.xp&&s.xp[k]===false)});
   x.pg={};PG_IDS.forEach(k=>{x.pg[k]=PG_OFF.includes(k)?!!(s.pg&&s.pg[k]===true):!(s.pg&&s.pg[k]===false)});
+  x.ft={};FT_IDS.forEach(k=>{x.ft[k]=!(s.ft&&s.ft[k]===false)});
   x.yz=(Array.isArray(s.yz)?s.yz:[]).filter(it=>it&&typeof it==='object');x.yz.forEach(it=>{if(it.id==null||it.id==='')it.id=uid();it.id=String(it.id)});
   x.xc=normXc(s.xc);
   x.b=Object.assign({on:false,text:''},s.b);x.b.on=!!x.b.on;x.b.text=String(x.b.text||'');
@@ -2034,7 +2052,7 @@ for(let n=1;n<=YY_N;n++){COLS['yy'+n]={
   label:x=>x.title,sub:x=>x.kind,img:1,imgs:1,blocks:1,hideCover:1,imgsLabel:'Yazı içi fotoğraflar',imgsHint:'Kartta görünmez; yazı açılınca içinde gösterilir. Metnin içinde “[foto 1]” yazan boş bir satır, o fotoğrafı tam o yere koyar.',
   empty:'Henüz yazı yok. Bu yayının sayfasında görünecek ilk yazıyı ekle.',
   note:'Yayın sitede kapalıysa bu yazılar ziyaretçilere görünmez. Yukarıdaki anahtarla yayını açınca kartlar sitede çıkar; karta basınca yazı tam sayfa açılır.'}}
-const SEC={banner:w=>w.b,n:w=>w.n,dg:w=>w.dg,e:w=>w.e,fme:w=>w.fme,konf:w=>w.konf,yz:w=>w.yz,sayilar:w=>w.sayi,archive:w=>w.c.archive,gallery:w=>w.c.gallery,texts:w=>w.t,blocks:w=>[w.d,w.i],sozluk:w=>w.sz,meslek:w=>w.ms,pmeslek:w=>[w.show.kt],ex:w=>[w.ex,w.show.ex],gs:w=>[w.gs,w.show.gs],hk:w=>w.hk,ka:w=>w.ka,se:w=>w.se,ansiklopedi:w=>[w.sz,w.ka,w.se,w.ki,w.kb],ki:w=>w.ki,kb:w=>w.kb,yb:w=>w.yb,kesfet:w=>w.ks,sims:w=>Object.keys(w.i).filter(k=>k.startsWith('sim-')).sort().map(k=>[k,w.i[k]]),fb:w=>w.fb,links:w=>[w.w,w.ig,w.li],xplus:w=>w.xp,etkpg:w=>[w.pg,w.yb.on],xptakvim:w=>w.xt,'xc-ulke':w=>w.xc.ulke,'xc-urun':w=>w.xc.urun,'xc-turkiye':w=>w.xc.turkiye,'xc-grafik':w=>w.xc.grafik,'xc-ceviri':w=>[w.xc.ceviri,w.xc.ceviri_t],'xc-arastirma':w=>[w.xc.arastirma,w.xc.arastirma_hide],'xc-arastirma2':w=>[w.xc.arastirma,w.xc.arastirma_hide],'xc-kalkinma':w=>w.xc.kalkinma,'xc-girisim':w=>[w.xc.gk,w.xc.gt,w.xc.gp,w.xc.gh],gborsa:w=>[],fm:w=>w.fm};
+const SEC={banner:w=>w.b,n:w=>w.n,dg:w=>w.dg,e:w=>w.e,fme:w=>w.fme,konf:w=>w.konf,yz:w=>w.yz,sayilar:w=>w.sayi,archive:w=>w.c.archive,gallery:w=>w.c.gallery,texts:w=>w.t,blocks:w=>[w.d,w.i],sozluk:w=>w.sz,meslek:w=>w.ms,pmeslek:w=>[w.show.kt],ex:w=>[w.ex,w.show.ex],gs:w=>[w.gs,w.show.gs],hk:w=>w.hk,ka:w=>w.ka,se:w=>w.se,ansiklopedi:w=>[w.sz,w.ka,w.se,w.ki,w.kb],ki:w=>w.ki,kb:w=>w.kb,yb:w=>w.yb,kesfet:w=>w.ks,sims:w=>Object.keys(w.i).filter(k=>k.startsWith('sim-')).sort().map(k=>[k,w.i[k]]),fb:w=>w.fb,links:w=>[w.w,w.ig,w.li],xplus:w=>w.xp,etkpg:w=>[w.pg,w.yb.on],ozellik:w=>w.ft,xptakvim:w=>w.xt,'xc-ulke':w=>w.xc.ulke,'xc-urun':w=>w.xc.urun,'xc-turkiye':w=>w.xc.turkiye,'xc-grafik':w=>w.xc.grafik,'xc-ceviri':w=>[w.xc.ceviri,w.xc.ceviri_t],'xc-arastirma':w=>[w.xc.arastirma,w.xc.arastirma_hide],'xc-arastirma2':w=>[w.xc.arastirma,w.xc.arastirma_hide],'xc-kalkinma':w=>w.xc.kalkinma,'xc-girisim':w=>[w.xc.gk,w.xc.gt,w.xc.gp,w.xc.gh],gborsa:w=>[],fm:w=>w.fm};
 for(let n=1;n<=YY_N;n++)SEC['yy'+n]=w=>w.yy[n-1];
 function diffList(a,b){
   const am=new Map(a.map(x=>[String(x.id),x])),bm=new Map(b.map(x=>[String(x.id),x]));
@@ -2070,6 +2088,7 @@ function summarize(){
    d.add.slice(0,5).forEach(x=>out.push('Resmî sınav tarihi eklendi: '+nm(x)));d.edit.slice(0,5).forEach(x=>out.push('Resmî sınav tarihi düzenlendi: '+nm(x)));d.del.slice(0,5).forEach(x=>out.push('Resmî sınav tarihi silindi: '+nm(x)));}
   XP_IDS.forEach(k=>{if(a.xp[k]!==b.xp[k])out.push('Eko-Plus “'+XP_NAME[k]+'” sayfası '+(b.xp[k]?'sitede açılacak':'sitede kapatılacak'))});
   PG_IDS.forEach(k=>{if(a.pg[k]!==b.pg[k])out.push((YP_PG.includes(k)?'Gazete ve Dergi “'+YP_NAME[k]:'Etkinlikler “'+EV_NAME[k])+'” sayfası '+(b.pg[k]?'sitede açılacak':'sitede kapatılacak'))});
+   FT_IDS.forEach(k=>{if((a.ft||{})[k]!==(b.ft||{})[k])out.push('Özellik “'+FT_NAME[k]+'” '+(b.ft[k]?'sitede açılacak':'sitede kapatılacak'))});
   SAYI_KEYS.forEach(k=>{if(a.sayi[k]!==b.sayi[k])out.push(sayiAd(k,b)+' sayı numarası: '+(b.sayi[k]||'otomatik'))});
   if(!same(a.yo,b.yo))out.push('Gazete ve Dergi sayfasındaki kutu sırası değişti');
   XCK.forEach(k=>{if(!same(a.xc[k],b.xc[k]))out.push('“'+XCT[k]+'” içeriği değişti')});if(a.xc.arastirma_hide!==b.xc.arastirma_hide)out.push('Ortak Araştırma örnek ilanları '+(b.xc.arastirma_hide?'gizlenecek':'gösterilecek'));
@@ -2164,7 +2183,7 @@ let NAV=[
   {g:'Kalkınma',items:[['xc-kalkinma','İl dosyaları']]},
   {g:'Girişimcilik',items:[['gborsa','Fikir Borsası ilanları'],['xc-girisim','Atölye içerikleri']]},
   {g:'Üye Alanı',items:[['teachers','Hocalar'],['xplus','Sayfa anahtarları'],['xpmentor','Mezun ve Mentor'],['xpnot','Not Paylaşımı'],['xpveri','Veri Analizi'],['xptakvim','Resmî sınav takvimi']]},
-  {g:'Site',items:[['texts','Site metinleri'],['blocks','Örnek içerikler'],['stats','İstatistikler'],['links','Bağlantılar'],['settings','Ayarlar ve yedek']]}
+  {g:'Site',items:[['sayfalar','Sayfa haritası'],['botbilgi','Eko Bot bilgisi'],['texts','Site metinleri'],['blocks','Örnek içerikler'],['stats','İstatistikler'],['links','Bağlantılar'],['ozellik','Özellik anahtarları'],['settings','Ayarlar ve yedek']]}
 ];
 const VIEWS={};
 const yyNav=(id,t)=>{const m=/^yy(\d+)$/.exec(id);if(!m||!S.work||!S.work.yy)return t;const p=S.work.yy[+m[1]-1];return yyName(p,+m[1])+(p&&p.on?'':' · kapalı')};
@@ -5770,6 +5789,193 @@ VIEWS.yayinsira=()=>{
 
 VIEWS.etkpg=pgSwitchView({word:'Etkinlikler',groups:EVG,all:EV_ALL});
 VIEWS.yayinpg=pgSwitchView({word:'Gazete ve Dergi',groups:YPG,all:YP_ALL});
+
+/* ---------- Eko Bot bilgisi: eko-bot-bilgi.json dosyasını doğrudan okur, düzenler ve kaydeder ---------- */
+const BOT={J:null,sha:'',dirty:false,q:'',kind:'',lim:40,busy:false,err:'',editing:null,adding:false};
+const BOT_K={harita:'Sayfa haritası',sayfa:'Sayfa metni',sozluk:'Sözlük',quiz:'Quiz',lab:'Lab',dusunur:'Düşünür',haber:'Haber'};
+const BOT_AUTO=['sayfa','sozluk','quiz','lab','dusunur','haber'];
+const BOT_SUG=[
+  {t:'Ticaret Yolları Haritası',u:'ticaret-yollari.html',d:'Hürmüz, Süveyş, Malakka ve diğer kritik ticaret yollarını haritada keşfet; kesinti senaryolarıyla petrol, navlun ve ticaret etkisini dene.'},
+  {t:'Futbol Veri Analizi',u:'futbol-veri-analizi.html',d:'Maç listesi ya da puan tablosunu yapıştırıp analiz et; tahmin defteri tut.'},
+  {t:'Borsa Simülasyonu',u:'borsa.html',d:'Borsa İstanbul piyasa terminali ve makro simülatörü.'},
+  {t:'Veri Analizi',u:'veri-analizi.html',d:'Veri atölyesi, SQL ve pivot, hesaplayıcılar, grafik okuma quizi, haftalık görev ve mini dersler.'},
+  {t:'BM Çalıştayı',u:'bm-calistayi.html',d:'Diplomasi Zirvesi: Birleşmiş Milletler Çalıştayı. Sayfa yönetimde kapalıysa botu bu sayfaya yönlendirmeden önce açmayı unutma.'}
+];
+async function botOku(){
+  if(!S.token||!S.cfg){BOT.err='Önce yönetim paneline bağlan.';return}
+  BOT.busy=true;BOT.err='';
+  try{
+    const br=encodeURIComponent(S.cfg.branch),path='contents/eko-bot-bilgi.json?ref='+br;
+    const m=await gh(path);
+    if(!m.ok)throw new Error('eko-bot-bilgi.json okunamadı ('+m.status+'). Dosya sitenin ana klasöründe olmalı.');
+    const sha=(await m.json()).sha;
+    const g=await gh(path,{raw:true});
+    if(!g.ok)throw new Error('eko-bot-bilgi.json okunamadı ('+g.status+').');
+    const J=JSON.parse(await g.text());
+    if(!J||!Array.isArray(J.chunks))throw new Error('Dosya beklenen biçimde değil (chunks yok).');
+    BOT.J=J;BOT.sha=sha;BOT.dirty=false;BOT.editing=null;BOT.adding=false;
+  }catch(e){BOT.err=String(e.message||e)}
+  BOT.busy=false;
+}
+async function botKaydet(){
+  BOT.busy=true;
+  try{
+    const r=await gh('contents/eko-bot-bilgi.json',{method:'PUT',body:{message:'Eko Can bilgisi: elle düzenleme (yönetim paneli)',content:enc(JSON.stringify(BOT.J)),branch:S.cfg.branch,sha:BOT.sha}});
+    if(r.status===409||r.status===422)throw new Error('Dosya başka bir yerden değişmiş (örneğin gündem haberleri eklenmiş). “Yeniden oku” ile güncel hâlini al; bu taslak kaybolur.');
+    if(!r.ok)throw new Error(httpErr(r.status,await ghMsg(r)));
+    const j=await r.json();if(j&&j.content&&j.content.sha)BOT.sha=j.content.sha;
+    BOT.dirty=false;toast('Eko Bot bilgisi kaydedildi. Sitede görünmesi 1–2 dakika sürebilir.');
+  }catch(e){toast(String(e.message||e))}
+  BOT.busy=false;
+}
+VIEWS.botbilgi=()=>{
+  const root=h('div',{class:'stack'});
+  root.append(pageHead('Eko Bot bilgisi','Botun cevap verirken kullandığı bilgi dosyasını (eko-bot-bilgi.json) düzenle. Buradaki Kaydet, üstteki “Gözden geçir ve yayınla”dan bağımsızdır ve dosyayı doğrudan günceller.'));
+  const body=h('div',{class:'stack'});root.append(body);
+  if(!BOT._bu){BOT._bu=1;addEventListener('beforeunload',e=>{if(BOT.dirty){e.preventDefault();e.returnValue=''}})}
+  let n=0;const fld=(label,inp)=>{const id='bb'+(++n);inp.id=id;return h('div',{class:'fld'},h('label',{for:id,text:label}),inp)};
+  const lab=k=>BOT_K[k]||k,low=s=>String(s||'').toLocaleLowerCase('tr');
+  const form=(c,isNew)=>{
+    const kSel=h('select',{'aria-label':'Tür'},['harita','sayfa','sozluk','quiz','lab','dusunur'].map(k=>h('option',{value:k,text:lab(k)})));
+    kSel.value='harita';
+    const t=h('input',{type:'text',maxlength:'120',value:c.t||''});
+    const x=h('textarea',{rows:'6',maxlength:'900',value:c.x||''});
+    const u=h('input',{type:'text',maxlength:'160',value:c.u||'',placeholder:'ornek.html veya #/sayfa'});
+    const k2=h('input',{type:'text',maxlength:'60',value:c.c||''});
+    const cn=h('p',{class:'hint'});const cc=()=>{cn.textContent=x.value.length+' / 900 karakter'};x.addEventListener('input',cc);cc();
+    const ok=h('button',{class:'btn solid',type:'button',text:isNew?'Ekle':'Uygula',onclick:()=>{
+      const T=t.value.trim(),X=x.value.trim(),U=u.value.trim();
+      if(!T||!X||!U){toast('Başlık, metin ve bağlantı boş olamaz.');return}
+      if(isNew){BOT.J.chunks.push({k:kSel.value,t:T,x:X,u:U,c:k2.value.trim()});BOT.adding=false;BOT.kind=kSel.value;BOT.q=T}
+      else{c.t=T;c.x=X;c.u=U;c.c=k2.value.trim();BOT.editing=null}
+      BOT.dirty=true;drawAll();
+    }});
+    const cancel=h('button',{class:'btn',type:'button',text:'Vazgeç',onclick:()=>{BOT.editing=null;BOT.adding=false;drawAll()}});
+    const warn=(!isNew&&BOT_AUTO.includes(c.k))?h('p',{class:'hint',text:'Bu türdeki kayıtlar büyük olasılıkla sitedeki içerikten otomatik üretiliyor; dosya yeniden üretilirse elle yaptığın değişiklik silinebilir.'}):null;
+    return h('div',{class:'panel'},h('h3',{text:isNew?'Yeni kayıt':'Kaydı düzenle · '+lab(c.k)}),isNew?fld('Tür',kSel):null,fld('Başlık',t),fld('Metin',x),cn,fld('Bağlantı',u),fld('Kategori (boş olabilir)',k2),warn,h('div',{class:'row'},ok,cancel));
+  };
+  const lst=h('div',{class:'stack'});
+  const drawList=()=>{
+    lst.replaceChildren();
+    const q=low(BOT.q.trim());
+    const res=BOT.J.chunks.filter(c=>(!BOT.kind||c.k===BOT.kind)&&(!q||low(c.t+' '+c.x+' '+c.u+' '+c.c).includes(q)));
+    lst.append(h('p',{class:'hint',text:res.length+' kayıt eşleşti.'}));
+    res.slice(0,BOT.lim).forEach(c=>{
+      if(BOT.editing===c){lst.append(form(c,false));return}
+      lst.append(h('div',{class:'panel'},
+        h('div',{class:'xp-txt'},h('b',{text:c.t}),h('small',{text:lab(c.k)+(c.c?' · '+c.c:'')}),h('code',{text:c.u})),
+        h('p',{class:'hint',style:'margin-top:8px',text:c.x.length>200?c.x.slice(0,200)+'…':c.x}),
+        h('div',{class:'row',style:'margin-top:10px'},
+          h('button',{class:'btn sm',type:'button',text:'Düzenle',onclick:()=>{BOT.editing=c;BOT.adding=false;drawAll()}}),
+          h('button',{class:'btn sm',type:'button',text:'Sil',onclick:()=>{
+            if(!confirm('“'+c.t+'” kaydı silinsin mi? (Kaydet’e basana kadar dosyada kalır.)'))return;
+            const i=BOT.J.chunks.indexOf(c);if(i>=0)BOT.J.chunks.splice(i,1);BOT.dirty=true;drawAll();
+          }}))));
+    });
+    if(res.length>BOT.lim)lst.append(h('button',{class:'btn',type:'button',text:'Daha fazla göster',onclick:()=>{BOT.lim+=40;drawList()}}));
+  };
+  const drawAll=()=>{
+    body.replaceChildren();
+    if(!BOT.J){
+      body.append(h('div',{class:'panel'},
+        h('p',{text:BOT.busy?'Dosya okunuyor…':'Bilgi dosyası henüz okunmadı.'}),
+        BOT.err?h('p',{class:'err',text:BOT.err}):null,
+        h('button',{class:'btn solid',type:'button',disabled:BOT.busy,text:'Dosyayı oku',onclick:async()=>{const p=botOku();drawAll();await p;drawAll()}})));
+      return;
+    }
+    const J=BOT.J,cnt={};J.chunks.forEach(c=>{cnt[c.k]=(cnt[c.k]||0)+1});
+    const chips=[['','Tümü']].concat(Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).map(k=>[k,lab(k)]));
+    const q=h('input',{type:'search',placeholder:'Kayıtlarda ara',value:BOT.q,'aria-label':'Kayıtlarda ara'});
+    q.addEventListener('input',()=>{BOT.q=q.value;BOT.lim=40;drawList()});
+    body.append(h('div',{class:'panel'},
+      h('h3',{text:J.chunks.length+' kayıt'}),
+      h('div',{class:'row'},chips.map(([k,t])=>h('button',{class:'btn sm'+(BOT.kind===k?' solid':''),type:'button',text:t+' ('+(k?cnt[k]:J.chunks.length)+')',onclick:()=>{BOT.kind=k;BOT.lim=40;drawAll()}}))),
+      h('div',{style:'margin-top:12px'},q),
+      BOT.dirty?h('p',{class:'hint',style:'margin-top:10px',text:'Kaydedilmemiş değişiklikler var. Kaydet’e basana kadar sitede görünmez.'}):null,
+      h('div',{class:'row',style:'margin-top:12px'},
+        h('button',{class:'btn solid',type:'button',disabled:BOT.busy||!BOT.dirty,text:'Kaydet (siteye yaz)',onclick:async()=>{const p=botKaydet();drawAll();await p;drawAll()}}),
+        h('button',{class:'btn',type:'button',disabled:BOT.busy,text:'Yeniden oku',onclick:async()=>{if(BOT.dirty&&!confirm('Kaydedilmemiş değişiklikler silinecek. Devam edilsin mi?'))return;const p=botOku();drawAll();await p;drawAll()}}),
+        h('button',{class:'btn',type:'button',text:'Yeni kayıt ekle',onclick:()=>{BOT.adding=true;BOT.editing=null;drawAll()}}))));
+    if(BOT.adding)body.append(form({},true));
+    const have=new Set(J.chunks.filter(c=>c.k==='harita').map(c=>c.u)),miss=BOT_SUG.filter(s=>!have.has(s.u));
+    if(miss.length){
+      const p=h('div',{class:'panel'},h('h3',{text:'Botun haritasında olmayan sayfalar'}),h('p',{class:'hint',text:'Bot bu sayfalara kullanıcıyı yönlendiremiyor. Ekle’ye basınca “Sayfa haritası” kaydı taslağa eklenir; Kaydet’e basınca yayınlanır.'}));
+      miss.forEach(s=>p.append(h('div',{class:'xp-row'},
+        h('div',{class:'xp-txt'},h('b',{text:s.t}),h('small',{text:s.d}),h('code',{text:s.u})),
+        h('button',{class:'btn sm',type:'button',text:'Ekle',onclick:()=>{J.chunks.push({k:'harita',t:s.t,x:'Eko-Log sitesindeki "'+s.t+'" sayfası: '+s.d+' Kullanıcıyı buraya yönlendirebilirsin.',u:s.u,c:''});BOT.dirty=true;drawAll()}}))));
+      body.append(p);
+    }
+    body.append(lst);drawList();
+  };
+  if(!BOT.J&&!BOT.err&&S.token&&S.cfg){const p=botOku();drawAll();p.then(drawAll)}else drawAll();
+  return root;
+};
+/* ---------- Sayfa haritası: her sayfanın yönetimde nereden düzenlendiği ve açık/kapalı durumu ---------- */
+VIEWS.sayfalar=()=>{
+  const w=S.work,pg=w.pg||{},xp=w.xp||{};
+  const P=[
+    {f:'hjindex.html',t:'Ana site',d:'Ana sayfa, gazete, dergi, etkinlikler, fikir muharebesi.',st:null,ids:['home','texts','kesfet','banner','n','dg','e','links','etkpg','yayinpg','ozellik']},
+    {f:'index.html',t:'Üye Alanı (Eko-Plus)',d:'Kariyer, topluluk, öğrenme araçları.',st:null,ids:['xplus','xpmentor','xpnot','xptakvim','members','ozellik']},
+    {f:'ansiklopedi.html',t:'İktisadi Ansiklopedi',d:'Sözlük, düşünürler, ekonomi tarihi, sektör dosyaları.',st:null,ids:['ansiklopedi','xc-tarih','xc-sektor','ozellik']},
+    {f:'simulasyon-merkezi.html',t:'Simülasyon Merkezi',d:'Simülasyon kutuları, mülakat ve meslekler.',st:null,ids:['sims','pmulakat','pmeslek','meslek','texts']},
+    {f:'veri-analizi.html',t:'Veri Analizi',d:'Veri atölyesi, SQL, hesaplayıcılar, quiz, görev, dersler.',st:xp['x-veri']!==false,ids:['xplus','xpveri']},
+    {f:'bm-calistayi.html',t:'BM Çalıştayı',d:'Diplomasi zirvesi sayfası ve başvurular.',st:pg['bm-calistayi']===true,ids:['bmbasvuru','etkpg']},
+    {f:'kalkinma.html',t:'Genel Kalkınma (81 il)',d:'İl dosyaları; yeni il sayfaları otomatik bulunur.',st:null,ids:['xc-kalkinma']},
+    {f:'borsa.html',t:'Borsa simülasyonu',d:'Piyasa terminali ve makro simülatörü.',st:null,ids:['borsa']},
+    {f:'eko-bot.html',t:'Eko Bot',d:'Sohbet sayfası. Bilgisi gündem haberleriyle güncellenir.',st:null,ids:['botbilgi','gundem']},
+    {f:'ticaret-yollari.html',t:'Ticaret Yolları ve Jeo-Ekonomi Haritası',d:'Harita, boğaz senaryoları, rota planlayıcı.',st:null,ids:[],no:'İçerik sayfanın kodunda; yönetimden değiştirilemiyor.'},
+    {f:'futbol-veri-analizi.html',t:'Futbol Veri Analizi',d:'Ziyaretçinin kendi verisiyle çalıştığı araç.',st:null,ids:[],no:'Veriler ziyaretçinin tarayıcısında tutulur; yönetilecek içerik yok.'},
+    {f:'hukuk-ekonomi-lab.html',t:'Hukuk-Ekonomi Lab',d:'Ayrı sayfa.',st:null,ids:[],no:'Sitede bağlantısı yok; içerik sayfanın kodunda.'},
+    {f:'diller-atolyesi.html',t:'Diller Atölyesi',d:'Ayrı sayfa.',st:null,ids:[],no:'Sitede bağlantısı yok; içerik sayfanın kodunda.'},
+    {f:'dijital-kultur-ve-ekonomi.html',t:'Dijital Kültür ve Ekonomi',d:'Ayrı sayfa.',st:null,ids:[],no:'Sitede bağlantısı yok; içerik sayfanın kodunda.'}
+  ];
+  const root=h('div',{class:'stack'});
+  root.append(pageHead('Sayfa haritası','Sitedeki her sayfanın yönetimde hangi bölümlerden düzenlendiğini ve açık / kapalı durumunu gösterir. Düğmeler ilgili yönetim bölümüne götürür.'));
+  const known=new Set(NAV.flatMap(g=>g.items.map(i=>i[0])));
+  const ok=P.filter(x=>x.ids.some(i=>VIEWS[i]&&known.has(i))).length;
+  root.append(h('p',{class:'hint',text:P.length+' sayfadan '+ok+' tanesi yönetimden düzenlenebiliyor, '+(P.length-ok)+' tanesi düzenlenemiyor.'}));
+  for(const x of P){
+    const links=[...new Set(x.ids)].filter(i=>VIEWS[i]&&known.has(i));
+    const stEl=x.st===null?h('span',{class:'xp-st',text:'Anahtar yok'}):h('span',{class:'xp-st '+(x.st?'on':'off'),text:x.st?'Açık':'Kapalı'});
+    const body=links.length
+      ?h('div',{class:'row',style:'gap:8px;flex-wrap:wrap;margin-top:8px'},links.map(i=>h('a',{class:'btn sm',href:'#/'+i,text:viewTitle(i)})))
+      :h('p',{class:'hint',style:'margin-top:8px',text:x.no||'Yönetimde bu sayfa için bölüm yok.'});
+    root.append(h('div',{class:'panel'},
+      h('div',{class:'xp-row'},h('div',{class:'xp-txt'},h('b',{text:x.t}),h('small',{text:x.d}),h('code',{text:x.f})),stEl),
+      body));
+  }
+  return root;
+};
+
+/* ---------- Özellik anahtarları (content.json → ft): sitedeki küçük araçları kodla uğraşmadan aç/kapa ---------- */
+VIEWS.ozellik=()=>{
+  const w=S.work;if(!w.ft)w.ft={};FT_IDS.forEach(k=>{if(typeof w.ft[k]!=='boolean')w.ft[k]=true});
+  const root=h('div',{class:'stack'});
+  root.append(pageHead('Özellik anahtarları','Sitedeki küçük araçları tek tek göster / gizle. Kapattığın özellik ziyaretçilere görünmez; içerikler ve üyelerin kayıtları silinmez, tekrar açınca geri gelir.'));
+  const sumEl=h('p',{class:'hint'});
+  const upd=()=>{const n=FT_IDS.filter(k=>w.ft[k]).length;sumEl.textContent=n+' / '+FT_IDS.length+' özellik sitede açık.'};
+  const boxes=new Map();
+  const setOne=(k,v)=>{w.ft[k]=v;const b=boxes.get(k);if(b){b.sw.checked=v;b.st.textContent=v?'Açık':'Kapalı';b.st.className='xp-st '+(v?'on':'off')}};
+  root.append(h('div',{class:'panel'},h('div',{class:'row'},
+    h('button',{class:'btn sm solid',type:'button',text:'Hepsini aç',onclick:()=>{FT_IDS.forEach(k=>setOne(k,true));upd();touch();toast('Tüm özellikler açıldı. Yayınlayınca sitede etkili olur.')}}),
+    h('button',{class:'btn sm',type:'button',text:'Hepsini kapat',onclick:()=>{FT_IDS.forEach(k=>setOne(k,false));upd();touch();toast('Tüm özellikler kapatıldı. Yayınlayınca sitede etkili olur.')}})),sumEl));
+  for(const g of FTG){
+    const p=h('div',{class:'panel'},h('h3',{text:g.g}));
+    for(const[k,t,d]of g.items){
+      const v=w.ft[k];
+      const sw=h('input',{type:'checkbox',checked:v,'aria-label':t}),st=h('span',{class:'xp-st '+(v?'on':'off'),text:v?'Açık':'Kapalı'});
+      boxes.set(k,{sw,st});
+      sw.addEventListener('change',()=>{setOne(k,sw.checked);upd();touch()});
+      p.append(h('div',{class:'xp-row'},
+        h('div',{class:'xp-txt'},h('b',{text:t}),h('small',{text:d}),h('code',{text:'ft.'+k})),
+        h('label',{class:'switch'},sw,h('span',{class:'tr'}),st)));
+    }
+    root.append(p);
+  }
+  root.append(h('p',{class:'hint',text:'Değişiklikler “Gözden geçir ve yayınla” ile content.json dosyasındaki “ft” bölümüne yazılır. Site bu bölümü okuyup ilgili aracı gizler.'}));
+  upd();return root;
+};
+
 
 /* =====================================================================
    Eko-Plus modül yönetimi: etkinlik, mentor, not onayı, veri analizi, resmî tarihler
