@@ -2346,7 +2346,7 @@
     "grafikokuma": true,
     "urun": true,
     "ceviri": true,
-    "arastirma": true,
+    "arastirma": false,
     "ikalgoritma": true,
     "x-bildirim": true
   },
@@ -2394,15 +2394,15 @@
   },
   "ft": {
     "ay": true,
-    "cm": true,
-    "kay": true,
-    "ara": true,
-    "yoneri": true,
     "harita": true,
     "karsi": true,
     "cagda": true,
     "dquiz": true,
-    "dkart": true
+    "dkart": true,
+    "kay": true,
+    "cm": true,
+    "ara": true,
+    "yoneri": true
   },
   "ks": {
     "on": true,
