@@ -1844,6 +1844,7 @@ function norm(src){
   x.xp={};XP_IDS.forEach(k=>{x.xp[k]=!(s.xp&&s.xp[k]===false)});
   x.pg={};PG_IDS.forEach(k=>{x.pg[k]=PG_OFF.includes(k)?!!(s.pg&&s.pg[k]===true):!(s.pg&&s.pg[k]===false)});
   x.ft={};FT_IDS.forEach(k=>{x.ft[k]=!(s.ft&&s.ft[k]===false)});
+  x.pw={on:!!(s.pw&&s.pw.on===true),code:String((s.pw&&s.pw.code)||'')};
   x.yz=(Array.isArray(s.yz)?s.yz:[]).filter(it=>it&&typeof it==='object');x.yz.forEach(it=>{if(it.id==null||it.id==='')it.id=uid();it.id=String(it.id)});
   x.xc=normXc(s.xc);
   x.b=Object.assign({on:false,text:''},s.b);x.b.on=!!x.b.on;x.b.text=String(x.b.text||'');
@@ -2052,7 +2053,7 @@ for(let n=1;n<=YY_N;n++){COLS['yy'+n]={
   label:x=>x.title,sub:x=>x.kind,img:1,imgs:1,blocks:1,hideCover:1,imgsLabel:'Yazı içi fotoğraflar',imgsHint:'Kartta görünmez; yazı açılınca içinde gösterilir. Metnin içinde “[foto 1]” yazan boş bir satır, o fotoğrafı tam o yere koyar.',
   empty:'Henüz yazı yok. Bu yayının sayfasında görünecek ilk yazıyı ekle.',
   note:'Yayın sitede kapalıysa bu yazılar ziyaretçilere görünmez. Yukarıdaki anahtarla yayını açınca kartlar sitede çıkar; karta basınca yazı tam sayfa açılır.'}}
-const SEC={banner:w=>w.b,n:w=>w.n,dg:w=>w.dg,e:w=>w.e,fme:w=>w.fme,konf:w=>w.konf,yz:w=>w.yz,sayilar:w=>w.sayi,archive:w=>w.c.archive,gallery:w=>w.c.gallery,texts:w=>w.t,blocks:w=>[w.d,w.i],sozluk:w=>w.sz,meslek:w=>w.ms,pmeslek:w=>[w.show.kt],ex:w=>[w.ex,w.show.ex],gs:w=>[w.gs,w.show.gs],hk:w=>w.hk,ka:w=>w.ka,se:w=>w.se,ansiklopedi:w=>[w.sz,w.ka,w.se,w.ki,w.kb],ki:w=>w.ki,kb:w=>w.kb,yb:w=>w.yb,kesfet:w=>w.ks,sims:w=>Object.keys(w.i).filter(k=>k.startsWith('sim-')).sort().map(k=>[k,w.i[k]]),fb:w=>w.fb,links:w=>[w.w,w.ig,w.li],xplus:w=>w.xp,etkpg:w=>[w.pg,w.yb.on],ozellik:w=>w.ft,xptakvim:w=>w.xt,'xc-ulke':w=>w.xc.ulke,'xc-urun':w=>w.xc.urun,'xc-turkiye':w=>w.xc.turkiye,'xc-grafik':w=>w.xc.grafik,'xc-ceviri':w=>[w.xc.ceviri,w.xc.ceviri_t],'xc-arastirma':w=>[w.xc.arastirma,w.xc.arastirma_hide],'xc-arastirma2':w=>[w.xc.arastirma,w.xc.arastirma_hide],'xc-kalkinma':w=>w.xc.kalkinma,'xc-girisim':w=>[w.xc.gk,w.xc.gt,w.xc.gp,w.xc.gh],gborsa:w=>[],fm:w=>w.fm};
+const SEC={banner:w=>w.b,n:w=>w.n,dg:w=>w.dg,e:w=>w.e,fme:w=>w.fme,konf:w=>w.konf,yz:w=>w.yz,sayilar:w=>w.sayi,archive:w=>w.c.archive,gallery:w=>w.c.gallery,texts:w=>w.t,blocks:w=>[w.d,w.i],sozluk:w=>w.sz,meslek:w=>w.ms,pmeslek:w=>[w.show.kt],ex:w=>[w.ex,w.show.ex],gs:w=>[w.gs,w.show.gs],hk:w=>w.hk,ka:w=>w.ka,se:w=>w.se,ansiklopedi:w=>[w.sz,w.ka,w.se,w.ki,w.kb],ki:w=>w.ki,kb:w=>w.kb,yb:w=>w.yb,kesfet:w=>w.ks,sims:w=>Object.keys(w.i).filter(k=>k.startsWith('sim-')).sort().map(k=>[k,w.i[k]]),fb:w=>w.fb,links:w=>[w.w,w.ig,w.li],xplus:w=>w.xp,etkpg:w=>[w.pg,w.yb.on],ozellik:w=>w.ft,labsifre:w=>w.pw,xptakvim:w=>w.xt,'xc-ulke':w=>w.xc.ulke,'xc-urun':w=>w.xc.urun,'xc-turkiye':w=>w.xc.turkiye,'xc-grafik':w=>w.xc.grafik,'xc-ceviri':w=>[w.xc.ceviri,w.xc.ceviri_t],'xc-arastirma':w=>[w.xc.arastirma,w.xc.arastirma_hide],'xc-arastirma2':w=>[w.xc.arastirma,w.xc.arastirma_hide],'xc-kalkinma':w=>w.xc.kalkinma,'xc-girisim':w=>[w.xc.gk,w.xc.gt,w.xc.gp,w.xc.gh],gborsa:w=>[],fm:w=>w.fm};
 for(let n=1;n<=YY_N;n++)SEC['yy'+n]=w=>w.yy[n-1];
 function diffList(a,b){
   const am=new Map(a.map(x=>[String(x.id),x])),bm=new Map(b.map(x=>[String(x.id),x]));
@@ -2089,6 +2090,7 @@ function summarize(){
   XP_IDS.forEach(k=>{if(a.xp[k]!==b.xp[k])out.push('Eko-Plus “'+XP_NAME[k]+'” sayfası '+(b.xp[k]?'sitede açılacak':'sitede kapatılacak'))});
   PG_IDS.forEach(k=>{if(a.pg[k]!==b.pg[k])out.push((YP_PG.includes(k)?'Gazete ve Dergi “'+YP_NAME[k]:'Etkinlikler “'+EV_NAME[k])+'” sayfası '+(b.pg[k]?'sitede açılacak':'sitede kapatılacak'))});
    FT_IDS.forEach(k=>{if((a.ft||{})[k]!==(b.ft||{})[k])out.push('Özellik “'+FT_NAME[k]+'” '+(b.ft[k]?'sitede açılacak':'sitede kapatılacak'))});
+   {const pa=a.pw||{},pb=b.pw||{};if(!!pa.on!==!!pb.on)out.push('Laboratuvar şifresi '+(pb.on?'açılacak':'kapatılacak'));else if((pa.code||'')!==(pb.code||''))out.push('Laboratuvar şifresi değiştirilecek')}
   SAYI_KEYS.forEach(k=>{if(a.sayi[k]!==b.sayi[k])out.push(sayiAd(k,b)+' sayı numarası: '+(b.sayi[k]||'otomatik'))});
   if(!same(a.yo,b.yo))out.push('Gazete ve Dergi sayfasındaki kutu sırası değişti');
   XCK.forEach(k=>{if(!same(a.xc[k],b.xc[k]))out.push('“'+XCT[k]+'” içeriği değişti')});if(a.xc.arastirma_hide!==b.xc.arastirma_hide)out.push('Ortak Araştırma örnek ilanları '+(b.xc.arastirma_hide?'gizlenecek':'gösterilecek'));
@@ -2171,7 +2173,7 @@ function validate(){
 <script>
 /* ---------- gezinme ve çerçeve ---------- */
 let NAV=[
-  {g:'Gelenler',items:[['pmakale','Gelen makaleler'],['gorus','Gelen görüşler'],['members','Üyelik başvuruları'],['comments','Yorumlar'],['itab','Gelen tablolar'],['joins','Katılımcılar']]},
+  {g:'Gelenler',items:[['pmakale','Gelen makaleler'],['bulten','Bülten aboneleri'],['gorus','Gelen görüşler'],['members','Üyelik başvuruları'],['comments','Yorumlar'],['itab','Gelen tablolar'],['joins','Katılımcılar']]},
   {g:'Ana sayfa',items:[['home','Genel bakış'],['kesfet','Keşfet sayfası'],['banner','Duyuru şeridi'],['poll','Anket']]},
   {g:'Gazete ve Dergi',items:[['n','Haberler'],['dg','Dergi yazıları'],['archive','Dijital arşiv'],['parsiv','Arşiv sayfası'],['yz','Yazarlar'],['sayilar','Sayı numaraları'],['gallery','Galeri'],['xc-ceviri','Çeviri Köşesi'],['xc-arastirma','Ortak Araştırma Projeleri'],['yayinsira','Kutu sırası'],['yayinpg','Sayfa anahtarları']]},
   {g:'Ek Yayınlar',items:[['klup','Yayın yönetimi'],['kanket','Kulüp anketleri'],...YY_KEYS.map((k,i)=>[k,'Yayın '+(i+1)])]},
@@ -2183,7 +2185,7 @@ let NAV=[
   {g:'Kalkınma',items:[['xc-kalkinma','İl dosyaları']]},
   {g:'Girişimcilik',items:[['gborsa','Fikir Borsası ilanları'],['xc-girisim','Atölye içerikleri']]},
   {g:'Üye Alanı',items:[['teachers','Hocalar'],['xplus','Sayfa anahtarları'],['xpmentor','Mezun ve Mentor'],['xpnot','Not Paylaşımı'],['xpveri','Veri Analizi'],['xptakvim','Resmî sınav takvimi']]},
-  {g:'Site',items:[['sayfalar','Sayfa haritası'],['botbilgi','Eko Bot bilgisi'],['texts','Site metinleri'],['blocks','Örnek içerikler'],['stats','İstatistikler'],['links','Bağlantılar'],['ozellik','Özellik anahtarları'],['settings','Ayarlar ve yedek']]}
+  {g:'Site',items:[['sayfalar','Sayfa haritası'],['kapat','Sayfa kapatma'],['labsifre','Laboratuvar şifresi'],['botbilgi','Eko Bot bilgisi'],['texts','Site metinleri'],['blocks','Örnek içerikler'],['stats','İstatistikler'],['links','Bağlantılar'],['ozellik','Özellik anahtarları'],['settings','Ayarlar ve yedek']]}
 ];
 const VIEWS={};
 const yyNav=(id,t)=>{const m=/^yy(\d+)$/.exec(id);if(!m||!S.work||!S.work.yy)return t;const p=S.work.yy[+m[1]-1];return yyName(p,+m[1])+(p&&p.on?'':' · kapalı')};
@@ -2965,6 +2967,11 @@ function rulesText(email){
     labsc:{'.read':true,'.write':`${A} || ${H}`,'.validate':'newData.isString() && newData.val().length <= 20000'},
     labref:{'.read':`${A} || ${H}`,'.write':`${A} || ${H}`,'.validate':'newData.isString() && newData.val().length <= 60000'},
     labcfg:{'.read':true,'.write':`${A} || ${H}`,'.validate':'newData.isString() && newData.val().length <= 2000'},
+    bulten:{'.read':A,'.write':A,'$id':{
+      '.write':`${A} || (!data.exists() && newData.exists())`,
+      '.validate':"newData.hasChildren(['e','t'])",
+      e:{'.validate':`${str(120)} && newData.val().matches(/^[^@ ]+@[^@ ]+\\.[^@ ]+$/)`},t:{'.validate':'newData.isNumber()'},
+      '$other':{'.validate':false}}},
     igraf:{'.read':true,'.write':A,'.validate':'newData.isString() && newData.val().length <= 4000'},
     parite:{'.read':true,'.write':A,'.validate':'newData.isString() && newData.val().length <= 4000'},
     yarisma:{'.read':true,'.write':A,'.validate':'newData.isString() && newData.val().length <= 30000'},
@@ -5791,7 +5798,8 @@ VIEWS.etkpg=pgSwitchView({word:'Etkinlikler',groups:EVG,all:EV_ALL});
 VIEWS.yayinpg=pgSwitchView({word:'Gazete ve Dergi',groups:YPG,all:YP_ALL});
 
 /* ---------- Eko Bot bilgisi: eko-bot-bilgi.json dosyasını doğrudan okur, düzenler ve kaydeder ---------- */
-const BOT={J:null,sha:'',dirty:false,q:'',kind:'',lim:40,busy:false,err:'',editing:null,adding:false};
+const BOT={J:null,sha:'',dirty:false,q:'',kind:'',lim:40,busy:false,err:'',editing:null,adding:false,kan:false,kedit:null,root:null,lbusy:false,lerr:''};
+const kanNorm=s=>String(s).toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g,c=>({'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u','â':'a','î':'i','û':'u'}[c])).replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
 const BOT_K={harita:'Sayfa haritası',sayfa:'Sayfa metni',sozluk:'Sözlük',quiz:'Quiz',lab:'Lab',dusunur:'Düşünür',haber:'Haber'};
 const BOT_AUTO=['sayfa','sozluk','quiz','lab','dusunur','haber'];
 const BOT_SUG=[
@@ -5827,6 +5835,30 @@ async function botKaydet(){
     BOT.dirty=false;toast('Eko Bot bilgisi kaydedildi. Sitede görünmesi 1–2 dakika sürebilir.');
   }catch(e){toast(String(e.message||e))}
   BOT.busy=false;
+}
+
+async function botKok(){
+  const r=await gh('git/trees/'+encodeURIComponent(S.cfg.branch));
+  if(!r.ok)throw new Error('Depodaki dosya listesi alınamadı ('+r.status+').');
+  const j=await r.json(),files=new Set(),dirs=new Set();
+  (j.tree||[]).forEach(e=>{(e.type==='tree'?dirs:files).add(e.path)});
+  return{files,dirs};
+}
+/* Bir bağlantı sitede var mı? #/ rotaları ve dış adresler denetlenmez; klasör içi dosyalarda yalnızca klasörün varlığına bakılır. */
+function botLinkOk(u,root){
+  const s=String(u||'').trim();
+  if(!s||s[0]==='#'||/^https?:/i.test(s))return true;
+  const b=s.split('#')[0].split('?')[0].replace(/^\.?\//,'');
+  if(!b)return true;
+  if(b.includes('/'))return root.dirs.has(b.split('/')[0]);
+  return root.files.has(b)||root.dirs.has(b);
+}
+function botBozuk(chunks,root){
+  const m=new Map();
+  chunks.forEach(c=>{if(botLinkOk(c.u,root))return;
+    const g=m.get(c.u)||{u:c.u,n:0,kinds:new Set(),titles:new Set()};
+    g.n++;g.kinds.add(c.k);if(g.titles.size<3)g.titles.add(c.t);m.set(c.u,g)});
+  return[...m.values()].sort((a,b)=>b.n-a.n);
 }
 VIEWS.botbilgi=()=>{
   const root=h('div',{class:'stack'});
@@ -5884,6 +5916,80 @@ VIEWS.botbilgi=()=>{
       return;
     }
     const J=BOT.J,cnt={};J.chunks.forEach(c=>{cnt[c.k]=(cnt[c.k]||0)+1});
+
+    const linkPanel=()=>{
+      const p=h('div',{class:'panel'},h('h3',{text:'Bağlantı denetimi'}));
+      p.append(h('p',{class:'hint',text:'Botun kullanıcıyı yönlendirdiği adreslerin sitede gerçekten var olup olmadığını depodaki dosya listesine bakarak kontrol eder. Yalnızca ana klasördeki dosya ve klasörlere bakar; #/ ile başlayan site rotaları ve dış adresler denetlenmez.'}));
+      p.append(h('div',{class:'row',style:'margin:8px 0'},h('button',{class:'btn sm',type:'button',disabled:BOT.lbusy,text:BOT.root?'Yeniden denetle':'Bağlantıları denetle',onclick:async()=>{
+        BOT.lbusy=true;BOT.lerr='';drawAll();
+        try{BOT.root=await botKok()}catch(e){BOT.lerr=String(e.message||e)}
+        BOT.lbusy=false;drawAll();
+      }})));
+      if(BOT.lbusy)p.append(h('p',{class:'hint',text:'Denetleniyor…'}));
+      if(BOT.lerr)p.append(h('p',{class:'err',text:BOT.lerr}));
+      if(!BOT.root)return p;
+      const bad=botBozuk(J.chunks,BOT.root);
+      if(!bad.length){p.append(h('p',{class:'hint',text:'Bozuk bağlantı bulunamadı.'}));return p}
+      const good=new Map();
+      J.chunks.filter(c=>c.k==='harita'&&botLinkOk(c.u,BOT.root)).forEach(c=>{if(!good.has(c.u))good.set(c.u,c.t)});
+      p.append(h('p',{style:'margin:6px 0',text:bad.length+' farklı adres sitede bulunamadı ('+bad.reduce((a,g)=>a+g.n,0)+' kayıt etkileniyor):'}));
+      bad.forEach(g=>{
+        const sel=h('select',{'aria-label':'Doğru adres'},h('option',{value:'',text:'— haritadaki bir sayfayı seç —'}),[...good].map(([u,t])=>h('option',{value:u,text:t+' → '+u})));
+        const inp=h('input',{type:'text',placeholder:'veya doğru adresi yaz (ör. kalkinma/)','aria-label':'Yeni adres'});
+        sel.addEventListener('change',()=>{if(sel.value)inp.value=sel.value});
+        p.append(h('div',{class:'panel',style:'margin-top:10px'},
+          h('div',{class:'xp-txt'},h('b',{text:g.n+' kayıt'}),h('code',{text:g.u}),h('small',{text:[...g.kinds].map(lab).join(', ')+' · '+[...g.titles].join(' · ')})),
+          h('div',{style:'margin-top:8px'},sel),h('div',{style:'margin-top:8px'},inp),
+          h('div',{class:'row',style:'margin-top:8px'},h('button',{class:'btn sm solid',type:'button',text:'Tüm kayıtlarda değiştir',onclick:()=>{
+            const v=inp.value.trim();if(!v){toast('Yeni adresi seç ya da yaz.');return}
+            if(!botLinkOk(v,BOT.root)&&!confirm('“'+v+'” adresi de depoda bulunamadı. Yine de değiştirilsin mi?'))return;
+            let n=0;J.chunks.forEach(c=>{if(c.u===g.u){c.u=v;n++}});BOT.dirty=true;toast(n+' kayıtta değiştirildi. Kaydet’e basınca siteye yazılır.');drawAll();
+          }}))));
+      });
+      return p;
+    };
+    const kanPanel=()=>{
+      if(!Array.isArray(J.kanunlar))J.kanunlar=[];
+      const kf=(k,isNew)=>{
+        const ad=h('input',{type:'text',maxlength:'60',value:k.ad||''});
+        const no=h('input',{type:'text',inputmode:'numeric',maxlength:'6',value:k.no||''});
+        const te=h('input',{type:'text',inputmode:'numeric',maxlength:'1',value:k.tertip||'5'});
+        const al=h('textarea',{rows:'3',value:(k.a||[]).join(', ')});
+        const ok=h('button',{class:'btn solid',type:'button',text:isNew?'Ekle':'Uygula',onclick:()=>{
+          const N=+no.value.trim(),T=+te.value.trim(),AD=ad.value.trim();
+          const A=[...new Set(al.value.split(/[,\n]/).map(kanNorm).filter(Boolean))];
+          if(!AD||!Number.isInteger(N)||N<1||!Number.isInteger(T)||T<1||T>9||!A.length){toast('Ad, kanun no (sayı), tertip (1–9) ve en az bir arama sözcüğü gerekli.');return}
+          if(J.kanunlar.some(z=>z!==k&&z.no===N)){toast(N+' numaralı kanun listede zaten var.');return}
+          if(isNew)J.kanunlar.push({ad:AD,no:N,tertip:T,a:A});else{k.ad=AD;k.no=N;k.tertip=T;k.a=A}
+          BOT.kedit=null;BOT.dirty=true;drawAll();
+        }});
+        return h('div',{class:'panel'},h('h3',{text:isNew?'Yeni kanun':'Kanunu düzenle'}),
+          fld('Görünen ad',ad),fld('Kanun numarası',no),fld('Tertip (Mevzuat Bilgi Sistemi; çoğu kanun 5, eski kanunlar 3)',te),
+          fld('Arama sözcükleri (virgülle ayır)',al),
+          h('p',{class:'hint',text:'Botun kullanıcı sorusunda bu kanunu tanıması için kullandığı sözcükler. Kaydederken otomatik küçük harfe ve Türkçe karaktersiz biçime çevrilir (ör. “Türk Borçlar Kanunu” → “turk borclar kanunu”).'}),
+          h('div',{class:'row'},ok,h('button',{class:'btn',type:'button',text:'Vazgeç',onclick:()=>{BOT.kedit=null;drawAll()}})));
+      };
+      const p=h('div',{class:'panel'},h('div',{class:'row',style:'justify-content:space-between'},
+        h('h3',{style:'margin:0',text:'Kanun listesi ('+J.kanunlar.length+')'}),
+        h('button',{class:'btn sm',type:'button',text:BOT.kan?'Gizle':'Göster',onclick:()=>{BOT.kan=!BOT.kan;drawAll()}})));
+      if(!BOT.kan)return p;
+      p.append(h('p',{class:'hint',style:'margin:8px 0',text:'Botun tanıdığı kanunlar. Kullanıcı bu adlardan birini yazınca bot kanunu Mevzuat Bilgi Sistemi’ndeki karşılığıyla eşleştirir.'}));
+      J.kanunlar.forEach(k=>{
+        if(BOT.kedit===k){p.append(kf(k,false));return}
+        p.append(h('div',{class:'xp-row'},
+          h('div',{class:'xp-txt'},h('b',{text:k.ad}),h('small',{text:'Kanun no '+k.no+' · tertip '+k.tertip}),h('code',{text:(k.a||[]).join(' · ')})),
+          h('div',{class:'row'},
+            h('button',{class:'btn sm',type:'button',text:'Düzenle',onclick:()=>{BOT.kedit=k;drawAll()}}),
+            h('button',{class:'btn sm',type:'button',text:'Sil',onclick:()=>{
+              if(!confirm('“'+k.ad+'” kanunu listeden silinsin mi? (Kaydet’e basana kadar dosyada kalır.)'))return;
+              const i=J.kanunlar.indexOf(k);if(i>=0)J.kanunlar.splice(i,1);BOT.dirty=true;drawAll();
+            }}))));
+      });
+      if(BOT.kedit==='new')p.append(kf({},true));
+      else p.append(h('div',{style:'margin-top:12px'},h('button',{class:'btn',type:'button',text:'Yeni kanun ekle',onclick:()=>{BOT.kedit='new';drawAll()}})));
+      return p;
+    };
+
     const chips=[['','Tümü']].concat(Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).map(k=>[k,lab(k)]));
     const q=h('input',{type:'search',placeholder:'Kayıtlarda ara',value:BOT.q,'aria-label':'Kayıtlarda ara'});
     q.addEventListener('input',()=>{BOT.q=q.value;BOT.lim=40;drawList()});
@@ -5905,45 +6011,349 @@ VIEWS.botbilgi=()=>{
         h('button',{class:'btn sm',type:'button',text:'Ekle',onclick:()=>{J.chunks.push({k:'harita',t:s.t,x:'Eko-Log sitesindeki "'+s.t+'" sayfası: '+s.d+' Kullanıcıyı buraya yönlendirebilirsin.',u:s.u,c:''});BOT.dirty=true;drawAll()}}))));
       body.append(p);
     }
+    body.append(linkPanel());
+    body.append(kanPanel());
     body.append(lst);drawList();
   };
   if(!BOT.J&&!BOT.err&&S.token&&S.cfg){const p=botOku();drawAll();p.then(drawAll)}else drawAll();
   return root;
 };
-/* ---------- Sayfa haritası: her sayfanın yönetimde nereden düzenlendiği ve açık/kapalı durumu ---------- */
-VIEWS.sayfalar=()=>{
-  const w=S.work,pg=w.pg||{},xp=w.xp||{};
-  const P=[
-    {f:'hjindex.html',t:'Ana site',d:'Ana sayfa, gazete, dergi, etkinlikler, fikir muharebesi.',st:null,ids:['home','texts','kesfet','banner','n','dg','e','links','etkpg','yayinpg','ozellik']},
-    {f:'index.html',t:'Üye Alanı (Eko-Plus)',d:'Kariyer, topluluk, öğrenme araçları.',st:null,ids:['xplus','xpmentor','xpnot','xptakvim','members','ozellik']},
-    {f:'ansiklopedi.html',t:'İktisadi Ansiklopedi',d:'Sözlük, düşünürler, ekonomi tarihi, sektör dosyaları.',st:null,ids:['ansiklopedi','xc-tarih','xc-sektor','ozellik']},
-    {f:'simulasyon-merkezi.html',t:'Simülasyon Merkezi',d:'Simülasyon kutuları, mülakat ve meslekler.',st:null,ids:['sims','pmulakat','pmeslek','meslek','texts']},
-    {f:'veri-analizi.html',t:'Veri Analizi',d:'Veri atölyesi, SQL, hesaplayıcılar, quiz, görev, dersler.',st:xp['x-veri']!==false,ids:['xplus','xpveri']},
-    {f:'bm-calistayi.html',t:'BM Çalıştayı',d:'Diplomasi zirvesi sayfası ve başvurular.',st:pg['bm-calistayi']===true,ids:['bmbasvuru','etkpg']},
-    {f:'kalkinma.html',t:'Genel Kalkınma (81 il)',d:'İl dosyaları; yeni il sayfaları otomatik bulunur.',st:null,ids:['xc-kalkinma']},
-    {f:'borsa.html',t:'Borsa simülasyonu',d:'Piyasa terminali ve makro simülatörü.',st:null,ids:['borsa']},
-    {f:'eko-bot.html',t:'Eko Bot',d:'Sohbet sayfası. Bilgisi gündem haberleriyle güncellenir.',st:null,ids:['botbilgi','gundem']},
-    {f:'ticaret-yollari.html',t:'Ticaret Yolları ve Jeo-Ekonomi Haritası',d:'Harita, boğaz senaryoları, rota planlayıcı.',st:null,ids:[],no:'İçerik sayfanın kodunda; yönetimden değiştirilemiyor.'},
-    {f:'futbol-veri-analizi.html',t:'Futbol Veri Analizi',d:'Ziyaretçinin kendi verisiyle çalıştığı araç.',st:null,ids:[],no:'Veriler ziyaretçinin tarayıcısında tutulur; yönetilecek içerik yok.'},
-    {f:'hukuk-ekonomi-lab.html',t:'Hukuk-Ekonomi Lab',d:'Ayrı sayfa.',st:null,ids:[],no:'Sitede bağlantısı yok; içerik sayfanın kodunda.'},
-    {f:'diller-atolyesi.html',t:'Diller Atölyesi',d:'Ayrı sayfa.',st:null,ids:[],no:'Sitede bağlantısı yok; içerik sayfanın kodunda.'},
-    {f:'dijital-kultur-ve-ekonomi.html',t:'Dijital Kültür ve Ekonomi',d:'Ayrı sayfa.',st:null,ids:[],no:'Sitede bağlantısı yok; içerik sayfanın kodunda.'}
-  ];
-  const root=h('div',{class:'stack'});
-  root.append(pageHead('Sayfa haritası','Sitedeki her sayfanın yönetimde hangi bölümlerden düzenlendiğini ve açık / kapalı durumunu gösterir. Düğmeler ilgili yönetim bölümüne götürür.'));
-  const known=new Set(NAV.flatMap(g=>g.items.map(i=>i[0])));
-  const ok=P.filter(x=>x.ids.some(i=>VIEWS[i]&&known.has(i))).length;
-  root.append(h('p',{class:'hint',text:P.length+' sayfadan '+ok+' tanesi yönetimden düzenlenebiliyor, '+(P.length-ok)+' tanesi düzenlenemiyor.'}));
-  for(const x of P){
-    const links=[...new Set(x.ids)].filter(i=>VIEWS[i]&&known.has(i));
-    const stEl=x.st===null?h('span',{class:'xp-st',text:'Anahtar yok'}):h('span',{class:'xp-st '+(x.st?'on':'off'),text:x.st?'Açık':'Kapalı'});
-    const body=links.length
-      ?h('div',{class:'row',style:'gap:8px;flex-wrap:wrap;margin-top:8px'},links.map(i=>h('a',{class:'btn sm',href:'#/'+i,text:viewTitle(i)})))
-      :h('p',{class:'hint',style:'margin-top:8px',text:x.no||'Yönetimde bu sayfa için bölüm yok.'});
-    root.append(h('div',{class:'panel'},
-      h('div',{class:'xp-row'},h('div',{class:'xp-txt'},h('b',{text:x.t}),h('small',{text:x.d}),h('code',{text:x.f})),stEl),
-      body));
+
+/* ---------- Bülten aboneleri: ana sayfadaki “Bültene katıl” formundan gelen e-postalar (veritabanı: bulten) ---------- */
+VIEWS.bulten=()=>fbGate('Bülten aboneleri','Ana sayfadaki “Bültene katıl” formundan gelen e-posta adresleri. Aynı adres birden çok kez gelirse tek satırda görünür.',root=>{
+  const st={rows:[],q:'',lim:100};
+  const q=h('input',{type:'search',placeholder:'E-posta ara','aria-label':'E-posta ara'});
+  const info=h('p',{class:'hint'}),box=h('div',{class:'stack'});
+  const low=s=>String(s||'').toLocaleLowerCase('tr');
+  const view=()=>{const k=low(st.q.trim());return st.rows.filter(r=>!k||low(r.e).includes(k))};
+  const csv=()=>{
+    const rows=view();if(!rows.length){toast('İndirilecek abone yok.');return}
+    const body=rows.map(r=>[r.e,r.t?fmtTs(r.t):''].map(csvCell).join(';'));
+    const blob=new Blob(['\ufeff'+[['E-posta','Katılım zamanı'].map(csvCell).join(';'),...body].join('\r\n')],{type:'text/csv;charset=utf-8'});
+    const a=h('a',{href:URL.createObjectURL(blob),download:'bulten-aboneleri-'+new Date().toISOString().slice(0,10)+'.csv'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  };
+  const copy=async()=>{
+    const rows=view();if(!rows.length){toast('Kopyalanacak abone yok.');return}
+    const t=rows.map(r=>r.e).join('; ');
+    try{await navigator.clipboard.writeText(t);toast(rows.length+' adres kopyalandı.')}catch(e){toast('Kopyalanamadı. CSV indirmeyi dene.')}
+  };
+  const del=async r=>{
+    if(!(await ask('Aboneyi sil','“'+r.e+'” bülten listesinden kalıcı olarak silinir. Geri alınamaz.','Sil',true)))return;
+    try{await Promise.all(r.ids.map(id=>FB.req('bulten/'+id,{method:'DELETE'})));st.rows=st.rows.filter(x=>x!==r);draw();toast('Abone silindi.')}
+    catch(e){if(e&&e.message==='auth'){FB.out();render();return}toast((e&&e.message)||'İşlem başarısız.')}
+  };
+  const draw=()=>{
+    const rows=view();
+    info.textContent=st.rows.length+' abone'+(rows.length!==st.rows.length?' · '+rows.length+' sonuç':'')+'.';
+    box.replaceChildren();
+    if(!st.rows.length){box.append(h('div',{class:'empty'},h('b',{text:'Henüz abone yok'}),h('span',{text:'Ana sayfadaki formdan e-posta bırakıldığında burada görünür.'})));return}
+    rows.slice(0,st.lim).forEach(r=>box.append(h('div',{class:'panel'},h('div',{class:'xp-row'},
+      h('div',{class:'xp-txt'},h('b',{text:r.e}),h('small',{text:(r.t?fmtTs(r.t):'Tarih yok')+(r.ids.length>1?' · '+r.ids.length+' kez gönderildi':'')})),
+      h('button',{class:'btn sm',type:'button',text:'Sil',onclick:()=>del(r)})))));
+    if(rows.length>st.lim)box.append(h('button',{class:'btn',type:'button',text:'Daha fazla göster',onclick:()=>{st.lim+=100;draw()}}));
+  };
+  const load=async()=>{
+    box.replaceChildren(h('div',{class:'skel'}),h('div',{class:'skel'}));
+    try{
+      const j=await FB.req('bulten')||{},by=new Map();
+      Object.entries(j).forEach(([id,x])=>{
+        if(!x||!x.e)return;const e=String(x.e).trim(),k=e.toLowerCase(),t=+x.t||0,c=by.get(k);
+        if(c){c.ids.push(id);if(t>c.t)c.t=t}else by.set(k,{e,t,ids:[id]});
+      });
+      st.rows=[...by.values()].sort((a,b)=>b.t-a.t);draw();
+    }catch(e){
+      if(e&&e.message==='perm'){
+        box.replaceChildren(h('div',{class:'panel stack'},h('h3',{text:'Veritabanı kuralları güncellenmeli'}),
+          h('p',{class:'mut',text:'Bülten kayıtları için kurallarda “bulten” bölümü gerekiyor; eski kurallarda yok. Aşağıdaki kuralları bir kez yapıştırman yeterli. Yapıştırdıktan sonra formdan gelen adresler de veritabanına yazılmaya başlar.'}),
+          rulesBox(),h('button',{class:'btn solid',type:'button',text:'Kuralları yapıştırdım, tekrar dene',onclick:load})));
+        info.textContent='';return;
+      }
+      dbFail0(box,e,load);info.textContent='';
+    }
+  };
+  q.addEventListener('input',()=>{st.q=q.value;st.lim=100;draw()});
+  root.append(h('div',{class:'panel'},
+    h('div',{class:'row'},h('div',{style:'flex:1;min-width:200px'},q)),
+    info,
+    h('div',{class:'row',style:'margin-top:10px'},
+      h('button',{class:'btn sm',type:'button',text:'E-postaları kopyala',onclick:copy}),
+      h('button',{class:'btn sm',type:'button',text:'CSV indir',onclick:csv}),
+      h('button',{class:'btn sm',type:'button',text:'Yenile',onclick:load}))),box);
+  load();
+});
+
+/* ---------- Laboratuvar şifresi (content.json → pw) ---------- */
+VIEWS.labsifre=()=>{
+  const w=S.work;if(!w.pw)w.pw={on:false,code:''};
+  const root=h('div',{class:'stack'},pageHead('Laboratuvar şifresi','İİBF Laboratuvarı açılırken üyelerden istenen ek şifre. Üye girişinden bağımsızdır; bir oturumda bir kez sorulur.'));
+  const sw=h('input',{type:'checkbox',checked:w.pw.on,'aria-label':'Şifre iste'}),st=h('span');
+  const code=h('input',{type:'text',value:w.pw.code,autocomplete:'off',spellcheck:'false',maxlength:'40',placeholder:'En az 4 karakter','aria-label':'Laboratuvar şifresi'});
+  const msg=h('p',{class:'hint'});
+  const upd=()=>{st.textContent=w.pw.on?'Şifre isteniyor':'Şifre istenmiyor';msg.textContent=(w.pw.on&&w.pw.code.length<4)?'Şifre açıkken en az 4 karakterlik bir kod yazmalısın; kod boşsa şifre istenmez.':''};
+  sw.addEventListener('change',()=>{w.pw.on=sw.checked;upd();touch()});
+  code.addEventListener('input',()=>{w.pw.code=code.value.trim();upd();touch()});
+  const gen=h('button',{class:'btn sm',type:'button',text:'Rastgele oluştur',onclick:()=>{
+    const A='abcdefghjkmnpqrstuvwxyz23456789',b=new Uint32Array(8);crypto.getRandomValues(b);
+    const c=[...b].map(v=>A[v%A.length]).join('');code.value=c;w.pw.code=c;upd();touch();
+  }});
+  root.append(h('div',{class:'panel'},
+    h('label',{class:'switch'},sw,h('span',{class:'tr'}),st),
+    h('div',{class:'fld',style:'margin-top:16px'},h('label',{for:'lsp',text:'Şifre'}),Object.assign(code,{id:'lsp'})),
+    h('div',{class:'row'},gen),msg));
+  root.append(h('div',{class:'panel'},h('h3',{text:'Bilmen gerekenler'}),
+    h('p',{class:'hint',text:'Bu şifre sitenin açık veri dosyasında (content.json) yazılı durur; teknik bilgisi olan biri görebilir. Üye girişinin yerine geçmez, yalnızca laboratuvara göz atan gelişigüzel kişileri yavaşlatır.'}),
+    h('p',{class:'hint',style:'margin-top:8px',text:'Şifre yalnızca laboratuvar giriş sayfasında (iibf-laboratuvar.html) sorulur. Bölüm laboratuvarlarının adresi doğrudan açılırsa sorulmaz.'}),
+    h('p',{class:'hint',style:'margin-top:8px',text:'Değişiklik “Gözden geçir ve yayınla” ile sitede etkili olur.'})));
+  upd();return root;
+};
+
+/* ---------- Sayfa kapatma: sayfayı “kapatılmıştır” yazısıyla değiştirir (GitHub 404 yerine), asıl dosya _kapali/ altında saklanır ---------- */
+const KP={t:null,busy:false,err:'',q:''};
+const KP_NAME={'ticaret-yollari.html':'Ticaret Yolları ve Jeo-Ekonomi Haritası','futbol-veri-analizi.html':'Futbol Veri Analizi','hukuk-ekonomi-lab.html':'Hukuk-Ekonomi Lab','diller-atolyesi.html':'Diller Atölyesi','dijital-kultur-ve-ekonomi.html':'Dijital Kültür ve Ekonomi','bm-calistayi.html':'BM Çalıştayı','simulasyon-merkezi.html':'Simülasyon Merkezi','ansiklopedi.html':'İktisadi Ansiklopedi','veri-analizi.html':'Veri Analizi','borsa.html':'Borsa Simülasyonu','kalkinma.html':'Genel Kalkınma','eko-bot.html':'Eko Bot','iibf-laboratuvar.html':'İİBF Laboratuvarı (giriş)','iibf-iktisat.html':'İktisat Laboratuvarı','iibf-isletme.html':'İşletme ve Finans Laboratuvarı','iibf-kamu.html':'Kamu Yönetimi Laboratuvarı','iibf-maliye.html':'Maliye ve Vergi Laboratuvarı','iibf-ceko.html':'ÇEKO Laboratuvarı','iibf-ekonometri.html':'Ekonometri Laboratuvarı','iibf-uluslararasi.html':'Uluslararası İlişkiler Laboratuvarı','iibf-ticaret.html':'Uluslararası Ticaret ve İşletmecilik Laboratuvarı','iibf-gelisim.html':'Gelişim ve Kariyer Laboratuvarı','iibf-muhasebe.html':'Bilgisayarlı Muhasebe Uygulama Laboratuvarı'};
+/* Güvenlik: ana sayfa, 404, yönetim sayfası ve arama motoru doğrulama dosyaları kapatılamaz */
+const KP_SKIP=f=>f==='index.html'||f==='404.html'||/^yonetim/i.test(f)||/^google[0-9a-f]+\.html$/i.test(f)||f===decodeURIComponent(location.pathname.split('/').pop());
+const IL81=['Adana','Adıyaman','Afyonkarahisar','Ağrı','Amasya','Ankara','Antalya','Artvin','Aydın','Balıkesir','Bilecik','Bingöl','Bitlis','Bolu','Burdur','Bursa','Çanakkale','Çankırı','Çorum','Denizli','Diyarbakır','Edirne','Elazığ','Erzincan','Erzurum','Eskişehir','Gaziantep','Giresun','Gümüşhane','Hakkâri','Hatay','Isparta','Mersin','İstanbul','İzmir','Kars','Kastamonu','Kayseri','Kırklareli','Kırşehir','Kocaeli','Konya','Kütahya','Malatya','Manisa','Kahramanmaraş','Mardin','Muğla','Muş','Nevşehir','Niğde','Ordu','Rize','Sakarya','Samsun','Siirt','Sinop','Sivas','Tekirdağ','Tokat','Trabzon','Tunceli','Şanlıurfa','Uşak','Van','Yozgat','Zonguldak','Aksaray','Bayburt','Karaman','Kırıkkale','Batman','Şırnak','Bartın','Ardahan','Iğdır','Yalova','Karabük','Kilis','Osmaniye','Düzce'];
+const kpFold=s=>String(s).toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g,c=>({'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u','â':'a','î':'i','û':'u'}[c])).replace(/[^a-z0-9]/g,'');
+const IL_MAP=new Map(IL81.map(n=>[kpFold(n),n]));
+const IL_RE=/^il-[a-z0-9-]+\.html$/;
+const kpIl=f=>{const b=f.split('/').pop();if(!IL_RE.test(b))return null;const s=b.replace(/^il-|\.html$/g,'');return IL_MAP.get(kpFold(s))||s};
+const kpBase=f=>f.split('/').pop();
+const kpName=f=>KP_NAME[f]||KP_NAME[kpBase(f)]&&(f.includes('/')?KP_NAME[kpBase(f)]+' ('+f.slice(0,f.lastIndexOf('/'))+'/)':KP_NAME[f])||(kpIl(f)?kpIl(f)+' il sayfası':null)||f.replace(/\.html$/i,'');
+const KP_CSS=':root{color-scheme:light dark;--bg:#f6f7fb;--ink:#14213d;--mut:#5b6478;--card:#fff;--line:#dfe3ec;--ac:#1d4ed8;--on:#fff}@media(prefers-color-scheme:dark){:root{--bg:#0b1220;--ink:#e8ecf5;--mut:#9aa6bd;--card:#121a2c;--line:#24304a;--ac:#6ea0ff;--on:#0b1220}}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}main{max-width:520px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px 26px;text-align:center}h1{font-size:22px;margin:0 0 10px}p{margin:0 0 14px;color:var(--mut)}b{color:var(--ink)}a.b{display:inline-block;margin-top:6px;padding:11px 22px;border-radius:10px;background:var(--ac);color:var(--on);text-decoration:none;font-weight:600}.i{font-size:42px;margin-bottom:6px}';
+const kpEsc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function kapaliHtml(ad,msg){
+  return '<!doctype html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="robots" content="noindex">\n<title>'+kpEsc(ad)+' · Kapalı · Eko-Log</title>\n<style>'+KP_CSS+'</style>\n</head>\n<body>\n<main>\n<div class="i" aria-hidden="true">🔒</div>\n<h1>Bu sayfa kapatılmıştır</h1>\n<p><b>'+kpEsc(ad)+'</b> sayfası yönetim tarafından kapatılmıştır.</p>\n'+(msg?'<p>'+kpEsc(msg)+'</p>\n':'')+'<a class="b" href="/">Eko-Log ana sayfa</a>\n</main>\n</body>\n</html>\n';
+}
+function html404(){
+  return '<!doctype html>\n<!-- eko-log:404 -->\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="robots" content="noindex">\n<title>Sayfa bulunamadı · Eko-Log</title>\n<style>'+KP_CSS+'</style>\n</head>\n<body>\n<main>\n<div class="i" aria-hidden="true">🧭</div>\n<h1>Sayfa bulunamadı</h1>\n<p>Aradığın sayfa taşınmış, adresi yanlış yazılmış ya da yönetim tarafından kapatılmış olabilir.</p>\n<a class="b" href="/">Eko-Log ana sayfa</a>\n</main>\n</body>\n</html>\n';
+}
+async function gitTree(){
+  let r=await gh('git/ref/heads/'+S.cfg.branch);
+  if(!r.ok)throw new Error(httpErr(r.status,await ghMsg(r)));
+  const commit=(await r.json()).object.sha;
+  r=await gh('git/commits/'+commit);
+  if(!r.ok)throw new Error(httpErr(r.status,await ghMsg(r)));
+  const tree=(await r.json()).tree.sha;
+  r=await gh('git/trees/'+tree+'?recursive=1');
+  if(!r.ok)throw new Error(httpErr(r.status,await ghMsg(r)));
+  const j=await r.json(),m=new Map();(j.tree||[]).forEach(e=>m.set(e.path,e));
+  return{commit,tree,m,truncated:!!j.truncated};
+}
+async function gitCommit(base,entries,message){
+  let r=await gh('git/trees',{method:'POST',body:{base_tree:base.tree,tree:entries}});
+  if(!r.ok)throw new Error(httpErr(r.status,await ghMsg(r)));
+  const tree=(await r.json()).sha;
+  r=await gh('git/commits',{method:'POST',body:{message,tree,parents:[base.commit]}});
+  if(!r.ok)throw new Error(httpErr(r.status,await ghMsg(r)));
+  const commit=(await r.json()).sha;
+  r=await gh('git/refs/heads/'+S.cfg.branch,{method:'PATCH',body:{sha:commit}});
+  if(r.status===422||r.status===409)throw new Error('Depo bu sırada başka yerden değişti. Listeyi yenileyip tekrar dene.');
+  if(!r.ok)throw new Error(httpErr(r.status,await ghMsg(r)));
+}
+async function kapatSayfa(f,msg){
+  const t=await gitTree(),e=t.m.get(f);
+  if(!e||e.type!=='blob')throw new Error(f+' depoda bulunamadı.');
+  if(t.m.has('_kapali/'+f))throw new Error('Bu sayfa zaten kapalı.');
+  await gitCommit(t,[{path:'_kapali/'+f,mode:e.mode,type:'blob',sha:e.sha},{path:f,mode:e.mode,type:'blob',content:kapaliHtml(kpName(f),msg)}],'Sayfa kapatıldı: '+f+' (yönetim paneli)');
+}
+async function acSayfa(f){
+  const t=await gitTree(),b=t.m.get('_kapali/'+f);
+  if(!b||b.type!=='blob')throw new Error('Kapatılmadan önceki kopya bulunamadı: _kapali/'+f);
+  await gitCommit(t,[{path:f,mode:b.mode,type:'blob',sha:b.sha},{path:'_kapali/'+f,mode:b.mode,type:'blob',sha:null}],'Sayfa yeniden açıldı: '+f+' (yönetim paneli)');
+}
+
+async function kapatCok(list,msg){
+  const t=await gitTree(),ent=[];let n=0;
+  for(const f of list){const e=t.m.get(f);if(!e||e.type!=='blob'||t.m.has('_kapali/'+f))continue;n++;
+    ent.push({path:'_kapali/'+f,mode:e.mode,type:'blob',sha:e.sha},{path:f,mode:e.mode,type:'blob',content:kapaliHtml(kpName(f),msg)})}
+  if(!n)throw new Error('Kapatılacak sayfa bulunamadı (hepsi zaten kapalı olabilir).');
+  await gitCommit(t,ent,n+' sayfa kapatıldı (yönetim paneli)');return n;
+}
+async function acCok(list){
+  const t=await gitTree(),ent=[];let n=0;
+  for(const f of list){const b=t.m.get('_kapali/'+f);if(!b||b.type!=='blob')continue;n++;
+    ent.push({path:f,mode:b.mode,type:'blob',sha:b.sha},{path:'_kapali/'+f,mode:b.mode,type:'blob',sha:null})}
+  if(!n)throw new Error('Yeniden açılacak kapalı sayfa bulunamadı.');
+  await gitCommit(t,ent,n+' sayfa yeniden açıldı (yönetim paneli)');return n;
+}
+async function yaz404(onay){
+  const br=S.cfg.branch,path='contents/404.html?ref='+encodeURIComponent(br);
+  let sha;const m=await gh(path);
+  if(m.ok){
+    sha=(await m.json()).sha;const g=await gh(path,{raw:true});const t=g.ok?await g.text():'';
+    if(!t.includes('eko-log:404')&&!(await onay()))return false;
   }
+  const r=await gh('contents/404.html',{method:'PUT',body:{message:'404 sayfası güncellendi (yönetim paneli)',content:enc(html404()),branch:br,sha}});
+  if(!r.ok)throw new Error(httpErr(r.status,await ghMsg(r)));
+  return true;
+}
+VIEWS.kapat=()=>{
+  const root=h('div',{class:'stack'},pageHead('Sayfa kapatma','Bir sayfayı kapattığında, o adrese giren ziyaretçi GitHub’ın “404” ekranı yerine “bu sayfa yönetim tarafından kapatılmıştır” yazısını görür. Sayfa silinmez; yeniden açınca olduğu gibi geri gelir. İl sayfaları gibi çok sayıda sayfayı tek seferde kapatıp açabilirsin.'));
+  const body=h('div',{class:'stack'});root.append(body);
+  const fail=e=>{if(e&&e.message==='auth'){render();return}toast((e&&e.message)||'İşlem başarısız.')};
+  const reload=async()=>{KP.busy=true;KP.err='';draw();try{KP.t=await gitTree()}catch(e){KP.err=String(e.message||e)}KP.busy=false;draw()};
+  const run=async(fn,okMsg)=>{KP.busy=true;draw();try{const n=await fn();toast(typeof okMsg==='function'?okMsg(n):okMsg);KP.t=await gitTree()}catch(e){fail(e)}KP.busy=false;draw()};
+  const SONRA='Sitede görünmesi 1–2 dakika sürebilir.';
+  const closeDlg=async(list,title)=>{
+    const ta=h('textarea',{rows:'3',maxlength:'200',placeholder:'İsteğe bağlı kısa not (ör. Yakında yeniden açılacak.)','aria-label':'Ziyaretçiye gösterilecek not'});
+    const v=await modal({title,body:h('div',{class:'stack'},
+      h('p',{text:list.length===1?'Bu adrese girenler “kapatılmıştır” yazısını görür. Sayfa silinmez; istediğin zaman yeniden açabilirsin.':list.length+' sayfa kapatılır. Bu adreslere girenler “kapatılmıştır” yazısını görür. Sayfalar silinmez; istediğin zaman yeniden açabilirsin.'}),
+      h('p',{class:'hint',text:'Bu sayfalara giden bağlantılar da yazıya gider. Ana sayfadaki kutuları ayrıca Sayfa anahtarlarından kapatabilirsin.'}),ta),
+      actions:[{label:'Vazgeç',value:'no',cls:'ghost'},{label:list.length===1?'Sayfayı kapat':list.length+' sayfayı kapat',value:'ok',cls:'danger'}]});
+    return v==='ok'?ta.value.trim():null;
+  };
+  const closeMany=async(list,title)=>{const msg=await closeDlg(list,title);if(msg===null)return;run(()=>kapatCok(list,msg),n=>n+' sayfa kapatıldı. '+SONRA)};
+  const openMany=async(list,what)=>{
+    if(!(await ask('Sayfalar yeniden açılsın mı?',what+' kapatılmadan önceki hâline döner.','Yeniden aç')))return;
+    run(()=>acCok(list),n=>n+' sayfa yeniden açıldı. '+SONRA);
+  };
+  const draw=()=>{
+    body.replaceChildren();
+    if(!KP.t){
+      body.append(h('div',{class:'panel'},
+        h('p',{text:KP.busy?'Depo okunuyor…':'Sayfa listesi henüz okunmadı.'}),
+        KP.err?h('p',{class:'err',text:KP.err}):null,
+        h('button',{class:'btn solid',type:'button',disabled:KP.busy,text:'Sayfaları listele',onclick:reload})));
+      return;
+    }
+    const T=KP.t,has404=T.m.has('404.html');
+    body.append(h('div',{class:'panel'},h('h3',{text:'“Sayfa bulunamadı” sayfası'}),
+      h('p',{class:'hint',text:has404?'Depoda 404.html var. Olmayan bir adrese girenler bu sayfayı görür.':'Depoda 404.html yok; olmayan bir adrese girenler GitHub’ın kendi 404 ekranını görür.'}),
+      h('div',{class:'row',style:'margin-top:10px'},h('button',{class:'btn sm solid',type:'button',disabled:KP.busy,text:has404?'Eko-Log 404 sayfasıyla güncelle':'404 sayfasını oluştur',onclick:()=>run(async()=>{
+        const done=await yaz404(()=>ask('Mevcut 404.html değiştirilsin mi?','Depodaki 404.html Eko-Log’a ait görünmüyor. Üzerine yazılırsa eski hâli GitHub geçmişinde durur.','Değiştir',true));
+        if(!done)throw new Error('404 sayfası değiştirilmedi.');
+      },'404 sayfası yazıldı. '+SONRA)}))));
+    const q=h('input',{type:'search',placeholder:'Sayfa ara (ör. malatya, laboratuvar)','aria-label':'Sayfa ara',value:KP.q});
+    const lst=h('div',{class:'stack'});
+    const rowEl=r=>h('div',{class:'xp-row',style:'padding:8px 0;border-top:1px solid var(--line)'},
+      h('div',{class:'xp-txt'},h('b',{text:kpName(r.f)}),h('code',{text:r.f})),
+      h('div',{class:'row'},h('span',{class:'xp-st '+(r.closed?'off':'on'),text:r.closed?'Kapalı':'Açık'}),
+        h('button',{class:'btn sm'+(r.closed?' solid':''),type:'button',disabled:KP.busy,text:r.closed?'Aç':'Kapat',onclick:()=>r.closed?openMany([r.f],'“'+kpName(r.f)+'”'):closeMany([r.f],'“'+kpName(r.f)+'” kapatılsın mı?')})));
+    const drawList=()=>{
+      lst.replaceChildren();const k=KP.q.trim().toLocaleLowerCase('tr');
+      const all=[...T.m.values()].filter(e=>e.type==='blob'&&/\.html$/i.test(e.path)&&!/^[._]/.test(e.path)&&!/(^|\/)(node_modules|\.git)\//.test(e.path)&&!KP_SKIP(e.path))
+        .map(e=>({f:e.path,closed:T.m.has('_kapali/'+e.path)}));
+      const G=new Map();
+      all.forEach(r=>{
+        const d=r.f.includes('/')?r.f.slice(0,r.f.lastIndexOf('/'))+'/':'';
+        const key=(!d&&kpIl(r.f))?'il':d||'root';
+        const name=key==='il'?'İl sayfaları (il-*.html)':key==='root'?'Ana klasördeki sayfalar':d+' klasörü';
+        if(!G.has(key))G.set(key,{key,name,rows:[]});G.get(key).rows.push(r);
+      });
+      const groups=[...G.values()].sort((a,b)=>(a.key==='root'?-1:b.key==='root'?1:0)||a.name.localeCompare(b.name,'tr'));
+      let shown=0;
+      groups.forEach(g=>{
+        g.rows.sort((a,b)=>(b.closed-a.closed)||kpName(a.f).localeCompare(kpName(b.f),'tr'));
+        const rows=g.rows.filter(r=>!k||(r.f+' '+kpName(r.f)).toLocaleLowerCase('tr').includes(k));
+        if(!rows.length)return;shown+=rows.length;
+        const nC=g.rows.filter(r=>r.closed).length,open=g.rows.filter(r=>!r.closed).map(r=>r.f),clo=g.rows.filter(r=>r.closed).map(r=>r.f);
+        const det=h('details',{class:'panel',open:(!!k||g.key==='root')?true:null},
+          h('summary',{style:'cursor:pointer;font-weight:600',text:g.name+' · '+g.rows.length+' sayfa'+(nC?' · '+nC+' kapalı':'')}),
+          h('div',{class:'row',style:'margin:10px 0'},
+            open.length?h('button',{class:'btn sm',type:'button',disabled:KP.busy,text:'Gruptaki '+open.length+' açık sayfayı kapat',onclick:()=>closeMany(open,g.name+': '+open.length+' sayfa kapatılsın mı?')}):null,
+            clo.length?h('button',{class:'btn sm solid',type:'button',disabled:KP.busy,text:'Gruptaki '+clo.length+' kapalı sayfayı aç',onclick:()=>openMany(clo,clo.length+' sayfa')}):null),
+          rows.map(rowEl));
+        lst.append(det);
+      });
+      if(!shown)lst.append(h('p',{class:'hint',text:'Eşleşen sayfa yok.'}));
+    };
+    q.addEventListener('input',()=>{KP.q=q.value;drawList()});
+    body.append(h('div',{class:'panel'},h('div',{class:'row'},h('div',{style:'flex:1;min-width:200px'},q),h('button',{class:'btn sm',type:'button',disabled:KP.busy,text:'Yenile',onclick:reload}))),lst);
+    if(T.truncated)body.append(h('p',{class:'hint',text:'Depo çok büyük olduğu için liste eksik olabilir.'}));
+    body.append(h('p',{class:'hint',text:'Ana sayfa (index.html), 404.html ve yönetim sayfası güvenlik için listede yer almaz. Kapatılan sayfanın asıl dosyası _kapali/ klasöründe, aynı alt yolla saklanır. Liste doğrudan depodan okunur.'}));
+    drawList();
+  };
+  if(!KP.t&&!KP.err&&S.token&&S.cfg)reload();else draw();
+  return root;
+};
+/* ---------- Sayfa haritası: her sayfanın yönetimde nereden düzenlendiği ve açık/kapalı durumu ---------- */
+const SM={t:null,busy:false,err:'',dates:{}};
+const smCands=x=>x.f.includes('*')?[]:[x.f].concat(x.f.endsWith('/index.html')?[]:[x.f.replace(/\.html$/,'/index.html')]);
+const smPath=x=>{if(!SM.t)return null;return smCands(x).find(c=>SM.t.m.has(c))||null};
+const smDate=d=>{try{return new Date(d).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})}catch(e){return''}};
+async function smYukle(P){
+  SM.busy=true;SM.err='';
+  try{
+    SM.t=await gitTree();SM.dates={};
+    const paths=[...new Set(P.map(smPath).filter(Boolean))];let i=0;
+    const work=async()=>{while(i<paths.length){const f=paths[i++];
+      try{const r=await gh('commits?path='+encodeURIComponent(f)+'&per_page=1&sha='+encodeURIComponent(S.cfg.branch));
+        if(r.ok){const j=await r.json();SM.dates[f]=(j[0]&&j[0].commit&&j[0].commit.committer&&j[0].commit.committer.date)||''}}catch(e){}}};
+    await Promise.all([work(),work(),work(),work()]);
+  }catch(e){SM.err=String(e.message||e)}
+  SM.busy=false;
+}
+VIEWS.sayfalar=()=>{
+  const w=S.work,pg=w.pg||{},xp=w.xp||{},xc=w.xc||{};
+  const P=[
+    {f:'index.html',t:'Ana site',d:'Ana sayfa, gazete, dergi, etkinlikler, fikir muharebesi.',st:null,ids:['home','texts','kesfet','banner','n','dg','e','links','bulten','etkpg','yayinpg','ozellik']},
+    {f:'eko-plus/index.html',t:'Üye Alanı (Eko-Plus)',d:'Kariyer, topluluk, öğrenme araçları.',st:null,ids:['xplus','xpmentor','xpnot','xptakvim','members','ozellik']},
+    {f:'ansiklopedi.html',t:'İktisadi Ansiklopedi',d:'Sözlük, düşünürler, ekonomi tarihi, sektör dosyaları.',st:null,ids:['ansiklopedi','xc-tarih','xc-sektor','ozellik','kapat']},
+    {f:'simulasyon-merkezi.html',t:'Simülasyon Merkezi',d:'Simülasyon kutuları, mülakat ve meslekler.',st:null,ids:['sims','pmulakat','pmeslek','meslek','texts','kapat']},
+    {f:'veri-analizi.html',t:'Veri Analizi',d:'Veri atölyesi, SQL, hesaplayıcılar, quiz, görev, dersler.',st:xp['x-veri']!==false,ids:['xplus','xpveri','kapat']},
+    {f:'bm-calistayi.html',t:'BM Çalıştayı',d:'Diplomasi zirvesi sayfası ve başvurular.',st:pg['bm-calistayi']===true,ids:['bmbasvuru','etkpg','kapat']},
+    {f:'kalkinma.html',t:'Genel Kalkınma (81 il)',d:'İl dosyaları; yeni il sayfaları otomatik bulunur.',st:null,ids:['xc-kalkinma','kapat']},
+    {f:'borsa.html',t:'Borsa simülasyonu',d:'Piyasa terminali ve makro simülatörü.',st:null,ids:['borsa','kapat']},
+    {f:'eko-bot.html',t:'Eko Bot',d:'Sohbet sayfası. Bilgisi gündem haberleriyle güncellenir.',st:null,ids:['botbilgi','gundem','kapat']},
+    {f:'iibf-laboratuvar.html',t:'İİBF Laboratuvarı (giriş)',d:'Bölüm laboratuvarlarının giriş sayfası. Üye girişi ve ek şifre ister.',st:null,ids:['members','teachers','labsifre','kapat']},
+    {f:'iibf-*.html',t:'Bölüm laboratuvarları (9 sayfa)',d:'İktisat, İşletme, Kamu, Maliye, ÇEKO, Ekonometri, Uluslararası İlişkiler, Ticaret, Gelişim.',st:null,ids:['members','kapat'],no:'İçerikleri sayfaların kodunda; yönetimden yalnızca üyelik ve kapatma yönetilir.'},
+    {f:'ticaret-yollari.html',t:'Ticaret Yolları ve Jeo-Ekonomi Haritası',d:'Harita, boğaz senaryoları, rota planlayıcı.',st:null,ids:['kapat'],no:'İçerik sayfanın kodunda; yönetimden değiştirilemiyor.'},
+    {f:'futbol-veri-analizi.html',t:'Futbol Veri Analizi',d:'Ziyaretçinin kendi verisiyle çalıştığı araç.',st:null,ids:['kapat'],no:'Veriler ziyaretçinin tarayıcısında tutulur; yönetilecek içerik yok.'},
+    {f:'hukuk-ekonomi-lab.html',t:'Hukuk-Ekonomi Lab',d:'Ayrı sayfa.',st:null,ids:['kapat'],no:'Sitede bağlantısı yok; içerik sayfanın kodunda.'},
+    {f:'diller-atolyesi.html',t:'Diller Atölyesi',d:'Ayrı sayfa.',st:null,ids:['kapat'],no:'Sitede bağlantısı yok; içerik sayfanın kodunda.'},
+    {f:'dijital-kultur-ve-ekonomi.html',t:'Dijital Kültür ve Ekonomi',d:'Ayrı sayfa.',st:null,ids:['kapat'],no:'Sitede bağlantısı yok; içerik sayfanın kodunda.'}
+  ];
+  const cnt=x=>{
+    const c=[],n=(a,t)=>{if(Array.isArray(a))c.push(a.length+' '+t)};
+    if(x.f==='index.html'){n(w.n,'haber');n(w.dg,'dergi / gazete yazısı');n(w.e,'etkinlik')}
+    else if(x.f==='ansiklopedi.html'){n(xc.tarih,'ekonomi tarihi olayı');n(xc.sektor,'sektör dosyası')}
+    else if(x.f==='kalkinma.html')n(xc.kalkinma,'il dosyası kaydı');
+    else if(x.f==='eko-bot.html'&&BOT.J)c.push(BOT.J.chunks.length+' bot kaydı');
+    return c;
+  };
+  const root=h('div',{class:'stack'});
+  root.append(pageHead('Sayfa haritası','Sitedeki her sayfanın yönetimde hangi bölümlerden düzenlendiğini, açık / kapalı durumunu, içerik sayısını ve son değişiklik tarihini gösterir. Düğmeler ilgili yönetim bölümüne götürür.'));
+  const known=new Set(NAV.flatMap(g=>g.items.map(i=>i[0])));
+  const ok=P.filter(x=>x.ids.some(i=>i!=='kapat'&&VIEWS[i]&&known.has(i))).length;
+  const top=h('div'),list=h('div',{class:'stack'});
+  root.append(top,list);
+  const redraw=()=>{
+    top.replaceChildren(h('div',{class:'panel'},
+      h('p',{class:'hint',text:P.length+' sayfadan '+ok+' tanesi yönetimden düzenlenebiliyor, '+(P.length-ok)+' tanesi düzenlenemiyor.'}),
+      h('div',{class:'row',style:'margin-top:10px'},h('button',{class:'btn sm solid',type:'button',disabled:SM.busy,text:SM.busy?'Depo okunuyor…':(SM.t?'Depo bilgisini yenile':'Depodan durum ve son değişiklikleri getir'),onclick:async()=>{const p=smYukle(P);redraw();await p;redraw()}})),
+      SM.err?h('p',{class:'err',text:SM.err}):null));
+    list.replaceChildren(...P.map(card));
+  };
+  const card=x=>{
+    const links=[...new Set(x.ids)].filter(i=>VIEWS[i]&&known.has(i));
+    const only=links.filter(i=>i!=='kapat');
+    let stEl=x.st===null?h('span',{class:'xp-st',text:'Anahtar yok'}):h('span',{class:'xp-st '+(x.st?'on':'off'),text:x.st?'Açık':'Kapalı'});
+    const info=[];
+    if(SM.t){
+      if(x.f.includes('*')){
+        const re=new RegExp('^'+x.f.replace(/[.]/g,'\\.').replace('*','[a-z0-9-]+')+'$'),n=[...SM.t.m.values()].filter(e=>e.type==='blob'&&re.test(e.path)&&e.path!=='iibf-laboratuvar.html').length;
+        info.push('Depoda '+n+' sayfa bulundu');
+      }else{
+        const pth=smPath(x);
+        if(!pth){info.push('Depoda bulunamadı')}
+        else{
+          const closed=SM.t.m.has('_kapali/'+pth);
+          if(closed)stEl=h('span',{class:'xp-st off',text:'Kapatıldı (yazı gösteriliyor)'});
+          info.push('Depoda: '+pth);
+          if(SM.dates[pth])info.push('Son değişiklik: '+smDate(SM.dates[pth]));
+        }
+      }
+    }
+    const c=cnt(x);
+    return h('div',{class:'panel'},
+      h('div',{class:'xp-row'},h('div',{class:'xp-txt'},h('b',{text:x.t}),h('small',{text:x.d}),h('code',{text:x.f})),stEl),
+      c.length?h('p',{class:'hint',style:'margin-top:8px',text:c.join(' · ')}):null,
+      info.length?h('p',{class:'hint',style:'margin-top:4px',text:info.join(' · ')}):null,
+      h('div',null,
+        links.length?h('div',{class:'row',style:'gap:8px;flex-wrap:wrap;margin-top:8px'},links.map(i=>h('a',{class:'btn sm',href:'#/'+i,text:i==='kapat'?'Sayfayı kapat / aç':viewTitle(i)}))):null,
+        (!only.length||x.no)?h('p',{class:'hint',style:'margin-top:8px',text:x.no||'Yönetimde bu sayfa için bölüm yok.'}):null));
+  };
+  redraw();
   return root;
 };
 
