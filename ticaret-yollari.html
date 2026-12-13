@@ -271,6 +271,7 @@ button.gp{cursor:pointer}button.gp:hover{background:rgba(255,255,255,.28)}
 #gbi .ov{border-top:1px solid rgba(255,255,255,.25);margin-top:10px;padding-top:8px}
 
 
+.lm-r{display:grid;grid-template-columns:130px 1fr 44px;align-items:center;gap:8px;margin:6px 0;font-size:14px}.lm-r i{display:block;height:14px;border-radius:99px;background:linear-gradient(90deg,var(--g1),var(--g2))}.lm-r b{text-align:right}.rk{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;background:var(--soft);white-space:nowrap}.rk.h{background:#ffe3e0;color:#7a1f26}.rk.o{background:#fff1d6;color:#7a4a00}.rk.d{background:#e2f3e6;color:#1d5a2e}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rk.h{background:#3a1b2c;color:#ffb3ba}:root:not([data-theme="light"]) .rk.o{background:#3a2d12;color:#ffd58a}:root:not([data-theme="light"]) .rk.d{background:#16301f;color:#9fe0b0}}:root[data-theme="dark"] .rk.h{background:#3a1b2c;color:#ffb3ba}:root[data-theme="dark"] .rk.o{background:#3a2d12;color:#ffd58a}:root[data-theme="dark"] .rk.d{background:#16301f;color:#9fe0b0}@media(max-width:520px){.lm-r{grid-template-columns:92px 1fr 40px}}
 </style>
 <style>
 
@@ -320,6 +321,18 @@ body.jx-lock section{animation:none!important;transform:none!important}
 .jx-dot{stroke:var(--surf);stroke-width:1.5;vector-effect:non-scaling-stroke}
 .jx-pt.ipek .jx-dot{fill:var(--j-ipek)}.jx-pt.bahar .jx-dot{fill:var(--j-bahar)}.jx-pt.hub .jx-dot{fill:var(--ink)}
 .jx-pt.sel .jx-dot{stroke:var(--g2);stroke-width:3.5}
+.jx-anc{fill:none;stroke:var(--surf);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#jx-pop{position:absolute;left:10px;bottom:10px;z-index:6;width:min(300px,calc(100% - 20px));max-height:calc(100% - 70px);overflow:auto;background:var(--surf);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 14px 34px -14px rgba(0,0,0,.55);cursor:auto;touch-action:pan-y;text-align:left}
+#jx-pop[hidden]{display:none}
+#jx-pop small{color:var(--mut);display:block;padding-right:30px}
+#jx-pop h4{margin:2px 0 6px;font-size:17px}
+#jx-pop p{margin:6px 0;font-size:13px;line-height:1.45}
+#jx-pop .px{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);cursor:pointer}
+#jx-pop .pa{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#jx-pop .pa button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:7px 11px;font:600 12.5px "Instrument Sans",system-ui,sans-serif;cursor:pointer}
+.pfs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.pf{background:var(--soft);border-radius:10px;padding:6px 10px;display:flex;flex-direction:column}
+.pf b{font-size:15px}.pf span{font-size:11px;color:var(--mut)}
 .jx-pt.dim{opacity:.25}
 .jx-dm{fill:var(--j-cut);stroke:var(--surf);stroke-width:1.6}
 .jx-cp.sel .jx-dm{stroke:var(--ink);stroke-width:3}
@@ -787,7 +800,7 @@ main{max-width:1440px;margin:0 auto;padding:0 18px}
 <div class="bm-ic">
 <nav class="bm-nav" aria-label="Sayfa menüsü">
 <a class="bm-marka" href="index.html">Eko-Log</a>
-<div class="bm-menu"><a href="#harita">Harita</a><a href="#harita" data-bm="akis">Akışlar</a><a href="#harita" data-bm="ulke">Ülkeler</a><a href="#harita" data-bm="route">Rota</a><a href="#harita" data-bm="sim">Kapatma</a><a href="#analiz" data-bmm="koridor">Koridorlar</a><a href="#analiz" data-bmm="aktor">Aktörler</a><a href="#analiz" data-bmm="bagim">Bağımlılık</a><a href="#analiz" data-bmm="donum">Dönüm noktaları</a><a href="#analiz" data-bmm="vade">Kısa/uzun vade</a><a href="#analiz" data-bmm="denge">Dengeler</a><a href="#analiz" data-bmm="kisit">Engeller</a><a href="#analiz">Analiz</a><a href="#hesap">Hesap</a><a href="index.html#/piyasa">Veri ve Pariteler</a></div>
+<div class="bm-menu"><a href="#harita">Harita</a><a href="#harita" data-bm="akis">Akışlar</a><a href="#harita" data-bm="ulke">Ülkeler</a><a href="#harita" data-bm="route">Rota</a><a href="#harita" data-bm="sim">Kapatma</a><a href="#analiz" data-bmm="koridor">Koridorlar</a><a href="#analiz" data-bmm="aktor">Aktörler</a><a href="#analiz" data-bmm="bagim">Bağımlılık</a><a href="#analiz" data-bmm="donum">Dönüm noktaları</a><a href="#analiz" data-bmm="vade">Kısa/uzun vade</a><a href="#analiz" data-bmm="denge">Dengeler</a><a href="#analiz" data-bmm="kisit">Engeller</a><a href="#analiz" data-bmm="iklim">İklim</a><a href="#analiz" data-bmm="yenil">Yenilenebilir</a><a href="#analiz" data-bmm="liman">Limanlar</a><a href="#analiz">Analiz</a><a href="#hesap">Hesap</a><a href="index.html#/piyasa">Veri ve Pariteler</a></div>
 <button class="tbtn" id="thm" type="button" aria-label="Tema değiştir">◐</button>
 </nav>
 </div>
@@ -816,6 +829,9 @@ main{max-width:1440px;margin:0 auto;padding:0 18px}
 <article class="kart rv"><span class="n">11</span><span class="ik" aria-hidden="true">⏳</span><h3>Kısa ve uzun vade</h3><p>Bir karar ya da şok ilk aylarda ne yaptı, yıllar içinde ne kalıcılaştı?</p><a class="bm-btn hafif kucuk" href="#analiz" data-bmm="vade">İki vadeyi aç</a></article>
 <article class="kart rv"><span class="n">12</span><span class="ik" aria-hidden="true">⚖️</span><h3>Denge kartları</h3><p>Büyüme ile fiyat istikrarı, esneklik ile hukuki belirlilik gibi hedefler birbirini nasıl zorlar?</p><a class="bm-btn hafif kucuk" href="#analiz" data-bmm="denge">Dengeleri aç</a></article>
 <article class="kart rv"><span class="n">13</span><span class="ik" aria-hidden="true">🚧</span><h3>Kısıt ve engeller</h3><p>Bir yatırımın ya da reformun önünde hangi hukuki, finansal, lojistik ve kapasite engelleri var?</p><a class="bm-btn hafif kucuk" href="#analiz" data-bmm="kisit">Haritayı aç</a></article>
+<article class="kart rv"><span class="n">14</span><span class="ik" aria-hidden="true">🌍</span><h3>İklim politikaları</h3><p>SKDM, AB ETS, IMO ve Türkiye ETS ticaret maliyetini nasıl değiştiriyor?</p><a class="bm-btn hafif kucuk" href="#analiz" data-bmm="iklim">İncele</a></article>
+<article class="kart rv"><span class="n">15</span><span class="ik" aria-hidden="true">☀️</span><h3>Yenilenebilir yatırım</h3><p>Türkiye’nin güneş-rüzgâr hedefleri, YEKA ve enerji güvenliği bağı.</p><a class="bm-btn hafif kucuk" href="#analiz" data-bmm="yenil">İncele</a></article>
+<article class="kart rv"><span class="n">16</span><span class="ik" aria-hidden="true">⚓</span><h3>Limanlar</h3><p>Dünyanın en yoğun limanları, grev, bekleme süresi ve ABD liman ücreti riskleri, Türkiye’nin limanları ve geçitlerle bağları.</p><a class="bm-btn hafif kucuk" href="#analiz" data-bmm="liman">Limanlara bak</a></article>
 </div>
 </div>
 
@@ -831,6 +847,7 @@ main{max-width:1440px;margin:0 auto;padding:0 18px}
 <div id="jx-stage">
 <div id="jx-map"></div>
 <div id="jx-hud" hidden></div>
+<div id="jx-pop" role="dialog" aria-label="Liman bilgisi" hidden></div>
 <div id="jx-tip" hidden></div>
 <div class="jx-zoom" role="group" aria-label="Yakınlaştırma">
 <button type="button" data-jz="in" aria-label="Yakınlaştır">+</button>
@@ -1669,6 +1686,51 @@ dzList()}
 
 /* ================= ENERJİ AKIŞLARI (veri) ================= */
 const FS={
+abn:["ABN AMRO · Karbon piyasası izleme (Aralık 2026 EUA kontratı)","https://www.abnamro.com/research/en/our-research/carbon-market-watch-carbon-prices-climb-as-policy-reforms-take-shape","2026"],
+gtm:["Grant Thornton Malta · AB karbon fiyatlaması genişliyor","https://www.legal500.com/intelligence/european-union/environment/eu-carbon-pricing-is-expanding-is-your-business-ready","9 Aralık 2026"],
+icap:["ICAP · SKDM kesin dönem ve ücretsiz tahsisat","https://icapcarbonaction.com/en/node/1126","2026"],
+oecd:["OECD · AB SKDM (CBAM) uygulama raporu","https://www.oecd.org/en/publications/advancing-the-implementation-of-the-eu-carbon-border-adjustment-mechanism_3ff6655c-en/full-report/policy-and-economic-context_358f34f7.html","2026"],
+cbomn:["EY · AB SKDM Omnibus Yönetmeliği","https://www.ey.com/en_gl/technical/tax-alerts/eu-adopts-cbam-omnibus-regulation","2026"],
+wcets:["White & Case · AB ETS gözden geçirmesi ve SKDM","https://www.whitecase.com/insight-alert/taking-stock-eu-carbon-pricing-reform-focus-ets-and-cbam","Temmuz 2026"],
+eyimo:["EY · IMO Net-Zero Çerçevesi ve MEPC 84","https://www.ey.com/en_nl/technical/tax/tax-updates/sustainability-and-green-taxes8","Mayıs 2026"],
+embr:["Ember · Türkiye Emisyon Ticaret Sistemi ne getiriyor","https://ember-energy.org/app/uploads/2026/08/Turkiye-Emisyon-Ticaret-Sistemi-ne-getiriyor.pdf","Ağustos 2026"],
+aaets:["AA · EPDK ve emisyon ticaret piyasası","https://www.aa.com.tr/tr/ekonomi/epdk-emisyon-ticaretinde-seffaf-ve-etkin-piyasa-yapisi-olusturmayi-hedefliyor/4100839","Ekim 2026"],
+bian:["bianet · COP31 ev sahibi Türkiye’ye “çok düşük” iklim notu","https://bianet.org/haber/cop31e-ev-sahipligi-yapan-turkiyeye-cok-dusuk-iklim-notu-325308","2026"],
+lsec:["LSE Grantham · COP31 ev sahibi Türkiye’de iklim politikası","https://www.lse.ac.uk/granthaminstitute/wp-content/uploads/2026/10/Tracking-climate-policy-in-the-COP31-host-country.pdf","Ekim 2026"],
+kurum:["Memleket · Bakan Kurum: yenilenebilir pay ve 2040 hedefi","https://www.memleket.com.tr/bakan-kurum-cop31in-gercek-sinavi-antalya-sonrasi-baslayacak-2367181h.htm","2026"],
+yeka:["Ekonomim · Bayraktar: COP31 öncesi yeni YEKA yarışmaları","https://www.ekonomim.com/sektorler/enerji/bakan-bayraktar-cop31-oncesi-yeni-yeka-yarismalari-tamamlanacak-haberi-892838","2026"],
+aa120:["AA · Türkiye’nin 2035 yenilenebilir hedefi","https://www.aa.com.tr/tr/ekonomi/turkiye-cop31-ile-enerji-ve-iklim-diplomasisindeki-rolunu-guclendirmeyi-hedefliyor/4096817","22 Ekim 2026"],
+dyna:["Container News · Küresel liman hacmi 1 milyar TEU’yu aştı (DynaLiners)","https://container-news.com/global-container-port-throughput-exceeds-1-billion-teu-in-2025/","Ağustos 2026"],
+ustr:["Squire Patton Boggs · Section 301 liman ücretleri ve iki aylık askı","https://www.squirepattonboggs.com/insights/publications/section-301-port-fees-on-chinese-vessels/","Ekim 2026"],
+sea301:["Seatrade Maritime · USTR Çin liman ücretlerinin kısa askısı","https://seatrade-maritime.com/ports-logistics/-positive-sign-with-short-term-suspension-of-ustr-china-port-fees","2026"],
+spgl:["S&P Global · USTR, askıyı Ocak’a uzatmayı öneriyor","https://www.spglobal.com/energy/en/news-research/latest-news/metals/102326-ustr-proposes-extending-port-fee-suspension-on-china-linked-ships-to-january","23 Ekim 2026"],
+shp:["Shapiro · Liman, demiryolu ve yük işçi hareketleri izleyicisi","https://www.shapiro.com/labor-strikes/","7 Aralık 2026"],
+evs:["Everstream · Liman sıkışıklığı raporu","https://everstream.ai/risk-centers/port-congestion-report-9-december-2026","9 Aralık 2026"],
+flx:["Flexport · Kuzey Avrupa ve Birleşik Krallık liman sıkışıklığı","https://www.flexport.com/blog/north-europe-uk-port-congestion-dec-2026/","11 Aralık 2026"],
+knok:["Kuehne+Nagel · Haftalık liman güncellemesi (7–13 Ekim)","https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-13-10-2026","13 Ekim 2026"],
+knks:["Kuehne+Nagel · Haftalık liman güncellemesi (11–17 Kasım)","https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-17-11-2026","17 Kasım 2026"],
+knar1:["Kuehne+Nagel · Haftalık liman güncellemesi (25 Kasım–1 Aralık)","https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-01-12-2026","1 Aralık 2026"],
+knar2:["Kuehne+Nagel · Haftalık liman güncellemesi (2–8 Aralık)","https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-08-12-2026","8 Aralık 2026"],
+poe:["Ports Europe · Odesa yakınında iki tahıl gemisi vuruldu","https://www.portseurope.com/two-grain-ships-hit-by-russian-drones-near-odesa-port/","27 Kasım 2026"],
+ru24:["United24 Media (Moscow Times aktarımı) · Rusya’nın Karadeniz konteyner trafiği","https://united24media.com/war-in-ukraine/ukrainian-drones-bring-russias-black-sea-container-traffic-from-11-million-to-zero-24457","17 Kasım 2026"],
+ll26:["Lloyd’s List · 43. Port Said (2025 verisi)","https://www.lloydslist.com/LL1158063/43-Port-Said-Egypt","2026"],
+ll26top:["Lloyd’s List · Dünyanın en büyük 100 konteyner limanı, 2026 tablosu","https://www.lloydslist.com/one-hundred-container-ports-2026","2026"],
+cspp:["PortNews · COSCO Shipping Ports 2026 ilk yarı (Pire, Chancay)","https://en.portnews.ru/news/396259/","Ağustos 2026"],
+cspq:["PortNews · COSCO Shipping Ports 2026 üçüncü çeyrek (Chancay)","https://en.portnews.ru/news/399022/","Ekim 2026"],
+cim:["CIMSEC · Chancay Limanı","https://cimsec.org/port-of-chancay-chinas-belt-and-road-initiative-in-peru/","2026"],
+nfk:["Naftemporiki · Pire limanı 2024 hacmi","https://www.naftemporiki.gr/?p=2000544","2025"],
+ftn:["Freight News · Afrika’nın ilk 100’deki limanları","https://www.freightnews.co.za/article/africas-top-contenders-in-a-nutshell","2025"],
+trt:["TRT Haber · Türkiye limanlarında 2025 elleçleme rekoru","https://www.trthaber.com/haber/ekonomi/turkiye-limanlarinda-cumhuriyet-tarihinin-yuk-ellecleme-rekoru-kirildi-933125.html","2026"],
+uab:["Ulaştırma ve Altyapı Bakanlığı · Denizcilik İstatistik Bülteni 2025","https://denizcilik.uab.gov.tr/uploads/pages/yayinlar/istatistik-bulteni-2025-02-02-2026.pdf","2 Şubat 2026"],
+frx:["Foreks · Türkiye limanlarında Ocak–Kasım 2026 konteyner","https://www.foreks.com/haber/detay/6b1a609b5623134edb2d9c7e/PICNEWS/tr/turkiye-nin-limanlarinda-13-milyon-teu-luk-konteyner-trafigi-ambarli-zirvede-misir-ilk-sirada-10-12-26/","10 Aralık 2026"],
+kpl:["Kpler · Hürmüz’ü aşan yeni hatlar","https://www.kpler.com/blog/new-pipelines-bypassing-the-strait-of-hormuz-could-come-online-in-1-2-years","10 Temmuz 2026"],
+argus:["Argus · BAE, Füceyre ihracat kapasitesini hızlandırıyor","https://www.argusmedia.com/en/news-and-insights/latest-market-news/2827434-uae-speeds-up-fujairah-crude-export-capacity-expansion","Mayıs 2026"],
+bnn:["BNN Bloomberg · BAE, Hürmüz’ü aşan boru hattını hızlandırıyor","https://www.bnnbloomberg.ca/business/2026/05/15/uae-to-accelerate-oil-pipeline-project-to-help-bypass-strait-of-hormuz/","15 Mayıs 2026"],
+spy:["S&P Global · Doğu–Batı hattı tam kapasiteye çıkıyor","https://www.spglobal.com/energy/en/news-research/latest-news/crude-oil/031026-aramcos-east-west-pipeline-to-hit-full-capacity-in-next-couple-of-days-ceo","10 Mart 2026"],
+vcap:["Visual Capitalist · En işlek 30 konteyner limanı, 2025 (Lloyd’s List verisi)","https://www.visualcapitalist.com/ranked-the-worlds-busiest-container-ports/","2026"],
+lloy:["PortNews · Lloyd’s List Top 100 limanları (Türkiye sıraları)","https://en.portnews.ru/news/381216","2025"],
+alph:["Maritime Executive · Ningbo-Zhoushan, Singapur’u geçti (Alphaliner)","https://maritime-executive.com/article/ningbo-zhoushan-tops-singapore-as-world-s-second-busiest-container-port","2026"],
+shg:["Maritime Executive · Şanghay 55 milyon TEU’yu aştı","https://www.maritime-executive.com/article/shanghai-exceeds-55-million-teu-in-container-throughput-for-2025","13 Ocak 2026"],
 eiaw:["EIA · Dünya petrol geçiş boğazları","https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/","3 Mart 2026"],
 eiah:["EIA · Today in Energy: Hürmüz","https://www.eia.gov/todayinenergy/detail.php?id=65504","16 Haziran 2025"],
 iea:["IEA · Orta Doğu ve küresel enerji piyasaları","https://www.iea.org/topics/the-middle-east-and-global-energy-markets","2026"],
@@ -1947,7 +2009,7 @@ return t+"</div>"}
 function dzSuf2(n){const u=n%10,o=n%100;if(u)return["","i","si","ü","ü","i","sı","si","i","u"][u];return{10:"u",20:"si",30:"u",40:"ı",50:"si",60:"ı",70:"i",80:"i",90:"ı",0:"ü"}[o]}
 
 /* ================= EK BÖLÜM (harita altı) ================= */
-const MORE=[["turkiye","Türkiye enerji"],["zaman","Fiyat ve olaylar"],["donum","Dönüm noktaları"],["karsi","Ülke karşılaştır"],["bagim","Bağımlılık ve etki"],["vade","Kısa ve uzun vade"],["denge","Denge kartları"],["kisit","Kısıt ve engeller"],["aktor","Aktör ve kurumlar"],["koridor","Koridor anlatıları"],["indir","Excel ve çıktı"]];
+const MORE=[["turkiye","Türkiye enerji"],["zaman","Fiyat ve olaylar"],["donum","Dönüm noktaları"],["karsi","Ülke karşılaştır"],["bagim","Bağımlılık ve etki"],["vade","Kısa ve uzun vade"],["denge","Denge kartları"],["kisit","Kısıt ve engeller"],["aktor","Aktör ve kurumlar"],["koridor","Koridor anlatıları"],["iklim","İklim politikaları"],["yenil","Yenilenebilir yatırım"],["liman","Limanlar"],["indir","Excel ve çıktı"]];
 const mr={tab:"turkiye",a:"TUR",b:"RUS"};
 const MRV={};
 function moreShow(k){
@@ -2862,6 +2924,38 @@ for(const[attr,key,tab]of[["data-vdv","vv","vade"],["data-dge","dg","denge"],["d
  mr[key]=b.getAttribute(attr);const inTable=!!b.closest("table");moreShow(tab);
  const n=root.querySelector((inTable?"table ":".jx-links ")+"["+attr+'="'+mr[key]+'"]');if(n)n.focus({preventScroll:true});return}});
 
+/* ===== İKLİM, YENİLENEBİLİR, LİMANLAR ===== */
+const IK=[
+["AB","SKDM (CBAM) kesin dönemde","1 Ocak 2026’da raporlama dönemi bitti; çimento, demir-çelik, alüminyum, gübre gibi mallarda ithalatçı yetkili beyan sahibi olmak zorunda (yılda 50 tona kadar muaf). Sertifika satışı Şubat 2027’de başlıyor; 2026 ithalatının ilk beyanı 30 Eylül 2027’ye kadar. Ücretsiz ETS tahsisatı 2034’e kadar kademeli kalkıyor, tam uygulama 2035’te.","Türkiye’den AB’ye bu mallar satan ihracatçılar doğrudan kapsamda; karbon maliyeti navlun gibi bir fiyat kalemine dönüşüyor (sayfanın yorumu).",["oecd","cbomn"]],
+["AB","ETS ve denizcilik","Komisyon 17 Temmuz 2026’da ETS gözden geçirmesini sundu: emisyon tavanının daralma hızını yavaşlatmak ve daha çok ücretsiz tahsisat tanımak öneriliyor. Kapsamın 400 gros tona kadar daha küçük gemileri de içerecek biçimde genişletilmesi öneriliyor.","Gemi yakıtı ve sefer maliyeti AB limanlarına uğrayan hatlarda karbon fiyatıyla birlikte hesaplanıyor.",["wcets"]],
+["IMO","Küresel denizcilik karbon fiyatı","IMO’nun MEPC 84 oturumu (Mayıs 2026) Net-Zero Çerçevesi’nde hedef bazlı yakıt standardı, “kirleten öder” sera gazı ücreti ve erken benimseyenlere teşvik önerilerinin ilerletilmesinde uzlaştı; konsensüsün yeniden kurulması gerektiği de not edildi.","Bağlayıcı küresel fiyat henüz yok; kıta ve ülke uygulamaları (AB gibi) arasındaki fark sürüyor.",["eyimo"]],
+["TR","İklim Kanunu ve Türkiye ETS","İklim Kanunu Temmuz 2025’te yürürlüğe girdi (2053 net sıfır hedefi). ETS yönetmeliği 27 Ağustos 2026’da yayımlandı: yılda 50 bin ton CO2 üzerindeki tesisler izleme, raporlama ve emisyon kadar sertifika teslimiyle yükümlü; mutlak ulusal tavan yerine ürün bazlı kıyaslama kullanılıyor. Piyasa işletim yönetmeliği 21 Ekim 2026’da yürürlüğe girdi.","Eleştiri: kanun fosil yakıtları doğrudan hedeflemiyor ve bağlayıcı sektörel hedef içermiyor; Türkiye bir iklim endeksinde iklim politikalarında “çok düşük” sınıfında kaldı.",["embr","aaets","bian"]],
+["COP31","Antalya zirvesi","COP31, 9–20 Kasım 2026’da Antalya’da toplandı; ev sahipliğini Türkiye, müzakere başkanlığını Avustralya paylaştı. Sonuç metinleri için resmi UNFCCC belgelerine bakın; bu sayfa karar içeriğini henüz özetlemiyor.","Türkiye’nin ev sahipliği, ETS ve yenilenebilir hedefleri uluslararası gündemde daha görünür kıldı.",["lsec"]]];
+const YN=[
+["TR","Kurulu güç ve hedefler","Bakan Kurum’a göre yenilenebilirin elektrik kurulu gücündeki payı %63’e ulaştı. Milli Enerji 2040 vizyonunda güneş ve rüzgârda 175 GW hedefi var; Bakan Bayraktar 2035 için 120 bin MW yenilenebilir hedefini açıkladı, 2040 için daha iddialı hedef üzerinde çalışılıyor.","Pay yüksek, ama “kurulu güç” payı üretim payıyla aynı şey değil; elektrik üretiminde fosilin ağırlığı için TEİAŞ ve EPDK verisine bakın.",["kurum","aa120"]],
+["TR","YEKA yarışmaları","Kamu alım garantisine dayalı YEKA sisteminde yılda 2 bin MW için yarışma açılması hedefleniyor; yeni yarışmaların COP31 öncesinde tamamlanması duyuruldu. Sanayi Bakanı Kacır, AB ile dış ticaret nedeniyle yenilenebilir üretimin ihracat kapasitesi için önemli olduğunu belirtti.","Bağlantı: SKDM nedeniyle düşük karbonlu elektrik, ihracatçının maliyetini doğrudan etkiliyor.",["yeka"]],
+["TR","Eleştirel okuma","Sivil toplum, yenilenebilir hedeflerin arttığını ama uygulamada fosil yakıt ve nükleerin iklim eylemini yavaşlattığını söylüyor. Aynı endekste Türkiye yenilenebilir performansında 24., iklim politikalarında 59. sırada.","Rüzgâr ve güneş yatırımı tek başına yeterli değil; kömürden çıkış takvimi tartışması sürüyor.",["bian"]],
+["Jeo-ekonomi","Enerji güvenliği bağı","Hürmüz ve Kızıldeniz kesintileri ithal petrol ve LNG’ye bağımlılığın maliyetini görünür kıldı. Yerli güneş ve rüzgâr, boğazlardan geçen yakıt hacmini azaltarak şok etkisini sınırlar; ancak şebeke, depolama ve ekipman tedariki yeni bağımlılıklar yaratır.","Bu bölümdeki yorum sayfanın analizidir; küresel yatırım toplamları için IEA World Energy Investment raporuna bakın (bu sürüme eklenmedi).",[]]];
+const LM=[
+["Şanghay","Çin",55.06,"16. yıl üst üste birinci; Yangshan derin su limanı toplamın ≈ %52’sini taşıdı."],
+["Singapur","Singapur",44.66,"Malakka’da dünyanın en büyük aktarma merkezi."],
+["Ningbo-Zhoushan","Çin",43.87,"En hızlı büyüyen büyüklerden; 2026 ilk yarıda Alphaliner’a göre Singapur’u geçti."]];
+const mcards=(a)=>`<div class="grid">${a.map(x=>`<div class="card"><span class="pill b">${h(x[0])}</span><h4>${h(x[1])}</h4><p>${h(x[2])}</p>${x[3]?`<p class="jx-m">${h(x[3])}</p>`:""}${srcOf(x[4])}</div>`).join("")}</div>`;
+const csvR=a=>[["Başlık","Bölüm","Açıklama","Yorum"]].concat(a.map(x=>[x[1],x[0],x[2],x[3]]));
+const CI=[["Çelik, yüksek fırın",2],["Çelik, elektrik ark ocağı",.4],["Birincil alüminyum",8],["Çimento",.8],["Amonyak ve gübre",2]],PH={2026:2.5,2027:5,2028:10,2029:22.5,2030:48.5,2031:61,2032:73.5,2033:86,2034:97.5,2035:100};
+function ckCalc(){const g=i=>+$(i).value,E=g("ck-e"),P=g("ck-p"),O=g("ck-o"),y=$("ck-y").value,F=PH[y],G=g("ck-g"),c=Math.max(0,E*(P-O))*F/100;
+$("ck-out").innerHTML=`<div class="card"><small>Ton mal başına SKDM maliyeti (${y})</small><div class="eo">≈ ${fm(c,1)} €</div><p>${fm(E,2)} tCO2/t × (${fm(P,0)} − ${fm(O,0)}) €/t × %${fm(F,1)} geçiş payı. Mal fiyatının ≈ %${fm(G?c/G*100:0,1)}’i (fiyat: ${fm(G,0)} €/t).</p><p class="jx-m">Tam yürürlükte (2035, %100) aynı mal için ≈ ${fm(Math.max(0,E*(P-O)),0)} €/t.</p></div>`}
+MRV.iklim=()=>{$("jx-mbody").innerHTML=cmHead("İklim politikaları ve ticaret","iklim")+`<p class="jx-m"><b>Kontrol tarihi:</b> 14 Aralık 2026. Kaynaklar her kartın altında; veriler değişebilir.</p><p class="jx-m">Karbon fiyatı, ticaret yolunun maliyetine ve mal akışının rotasına eklenen yeni bir kalemdir. Durum Kasım 2026 kaynaklarına dayanır.</p>`+mcards(IK)+`<h4>SKDM maliyet hesaplayıcı</h4><p class="jx-m">Öğretici kaba hesap: gömülü emisyon × (AB karbon fiyatı − menşede ödenen fiyat) × o yılın geçiş payı. Gerçek yükümlülük ücretsiz tahsisat kıyaslarına, doğrulanmış emisyona ve varsayılan değerlere göre değişir. Emisyon yoğunlukları örnek varsayımdır, üretici verisiyle değiştirin.</p><div class="cm-pick"><label>Mal<select id="ck-s">${CI.map((x,k)=>`<option value="${k}">${h(x[0])}</option>`).join("")}</select></label><label>Gömülü emisyon (tCO2/t)<input id="ck-e" type="number" min="0" step="0.1" value="2"></label><label>Yıl<select id="ck-y">${Object.keys(PH).map(y=>`<option>${y}</option>`).join("")}</select></label></div><div class="cm-pick"><label>AB karbon fiyatı (€/t)<input id="ck-p" type="number" min="0" step="1" value="85"></label><label>Menşede ödenen (€/t)<input id="ck-o" type="number" min="0" step="1" value="0"></label><label>Mal fiyatı (€/t)<input id="ck-g" type="number" min="1" step="10" value="700"></label></div><div id="ck-out" aria-live="polite"></div><p class="jx-m">Fiyat aralığı: Aralık 2026 EUA kontratı 2026’da kabaca 74–89 €/t arasında dolaştı; fiyat yıl içinde 25 €’dan fazla oynadı. Geçiş payı: 2026–2027 için %2,5 ve %5 kaynakta doğrulandı, sonraki yıllar AB takvimine göre yaklaşık değerlerdir.</p>`+srcOf(["abn","gtm","icap","oecd"]);
+const sl=$("ck-s");sl.addEventListener("change",()=>{$("ck-e").value=CI[+sl.value][1];ckCalc()});["ck-e","ck-y","ck-p","ck-o","ck-g"].forEach(i=>$(i).addEventListener("input",ckCalc));ckCalc()};
+MRV.yenil=()=>{$("jx-mbody").innerHTML=cmHead("Yenilenebilir enerji yatırımları","yenil")+`<p class="jx-m"><b>Kontrol tarihi:</b> 14 Aralık 2026. Kaynaklar her kartın altında; veriler değişebilir.</p><p class="jx-m">Türkiye odaklı rakamlar bakanlık açıklamalarına dayanır; bağımsız doğrulama için EPDK, TEİAŞ ve IRENA verisine bakın.</p>`+mcards(YN)};
+MRV.liman=()=>{const tp=LM.map(x=>`<tr><th>${h(x[0])}</th><td>${h(x[1])}</td><td>${fm(x[2],2)}</td><td>${h(x[3])}</td></tr>`).join("");
+$("jx-mbody").innerHTML=cmHead("Limanlar: hacim, güç ve geçitler","liman")+`<p class="jx-m">2025’te küresel liman konteyner hacmi tahminen 1,012 milyar TEU’ya (%8 artış) ulaştı; ilk 100 liman 792,2 milyon TEU işledi ve hacmin yaklaşık %68’i Asya’da.</p><div class="lm-bars" role="img" aria-label="2025 konteyner hacmi, milyon TEU">${LM.map(x=>`<div class="lm-r"><span>${h(x[0])}</span><i style="width:${(x[2]/55.06*100).toFixed(1)}%"></i><b>${fm(x[2],1)}</b></div>`).join("")}</div><div class="jx-links"><button type="button" class="st jx-l" data-bm="route">Rota planla</button><button type="button" class="st jx-l" data-bm="sim">Boğaz kapat</button></div><div class="sc card"><table><thead><tr><th>Liman</th><th>Ülke</th><th>2025, milyon TEU</th><th>Not</th></tr></thead><tbody>${tp}</tbody></table></div>`+mcards([
+["Türkiye","Konteyner limanları","Lloyd’s List Top 100 (2024 verisi) tablosunda Türkiye’den beş liman var: Ambarlı (73.), Kocaeli/İzmit (87.), Aliağa (92.), Tekirdağ (95.) ve Mersin (99.).","Ambarlı Marmara’da Türk Boğazları’nın hemen yanındadır; Mersin Doğu Akdeniz ve Orta Doğu bağlantısının kapısıdır.",["lloy"]],
+["Geçit bağı","Liman, geçide bağlıdır","Singapur Malakka’da, Port Said Süveyş’te, Cebel Ali Hürmüz’ün içinde, Ambarlı Türk Boğazları’nda yer alır. Bir geçit kapanınca limanın hacmi, bekleme süresi ve navlun payı birlikte değişir.","Harita sekmesinde Rota ve Kapatma araçlarıyla bu limanlar arasında deneyebilirsin.",[]],
+["Eğilim","Çin ve Asya ağırlığı","Çin’in 30 “milyoner” limanı 2025’te 306,4 milyon TEU işledi (%6 artış). Milyon TEU eşiğinin altındaki limanlar %21 büyüyerek 128,3 milyon TEU’ya çıktı; yani büyüme küçük ve yeni limanlara da yayılıyor.","Şanghay 2026 ilk yarıda ≈ 28,7 milyon TEU (%6,2 artış).",["dyna","alph","shg"]],
+["İklim bağı","Limanlar karbon kapısı","AB ETS ve SKDM, AB limanlarına gelen gemi ve malın karbon maliyetini belirler; IMO çerçevesi benimsenirse tüm limanlarda yakıt standardı ve ücret gündeme gelir.","İklim politikaları sekmesine bak.",["wcets","eyimo"]]])+riskSection()+`<p class="jx-m">Liman sıraları kaynağa ve yıla göre değişir (Lloyd’s List, Alphaliner, DynaLiners aynı sırayı vermeyebilir). Hacim ölçüsü konteyner (TEU); ton bazında sıra farklıdır.</p>`};
+Object.assign(CSVS,{iklim:["İklim politikaları","her kayıt bir satır","iklim-politikalari.csv",()=>csvR(IK)],yenil:["Yenilenebilir yatırım","her kayıt bir satır","yenilenebilir-yatirim.csv",()=>csvR(YN)],liman:["Limanlar","her liman bir satır","limanlar.csv",()=>[["Liman","Ülke","2025 milyon TEU","Not"]].concat(LM.map(x=>[x[0],x[1],fm(x[2],2),x[3]]))]});
+
 Object.assign(CSVS,{
 vade:["Kısa ve uzun vade","her olay bir satır","kisa-uzun-vade.csv",()=>[["Konu","Tür","İz durumu","İlk dönem","İlk aylarda ne oldu","Uzun dönem","Uzun vadeli iz","Okuma","İzlenecek işaret","Kaynak bağlantıları"]].concat(VD.map(c=>[c.t,c.tp,VDS[c.iz],c.kw,c.k.join(" | "),c.uw,c.u.join(" | "),c.ders,c.izle,srcUrls(c.src)]))],
 denge:["Denge kartları","her çift bir satır","denge-kartlari.csv",()=>[["Denge","Neden çatışır","Birinci hedef","Kazanç","Bedel","İkinci hedef","Kazanç","Bedel","Veriler","Araçlar","Göstergeler","Kaynak bağlantıları"]].concat(DG.map(c=>[c.n,c.neden,c.a.t,c.a.art,c.a.bed,c.b.t,c.b.art,c.b.bed,c.veri.join(" | "),c.arac.join(" | "),c.izle.join(" | "),srcUrls(c.src)]))],
@@ -2872,6 +2966,128 @@ const LAY=[["ipek","İpek Yolu"],["bahar","Baharat Yolu"],["sea","Deniz yolları
 const MODES=[["bugun","Bugünün koridorları",["sea","land","cp","pt"],"avrasya"],["tarih","Tarihî yollar",["ipek","bahar","pt"],"avrasya"],["ikisi","Dün ve bugün",["ipek","bahar","sea","land","cp","pt"],"avrasya"],["enerji","Enerji",["pipe","sea","cp","oil"],"ortadogu"]];
 const VIEWS={dunya:["Dünya",-130,-45,160,70],avrasya:["Avrasya",-14,-12,136,56],ortadogu:["Orta Doğu",24,6,66,44],asya:["Güneydoğu Asya",70,-14,134,32],turkiye:["Türkiye çevresi",19,31,52,48],pasifik:["Pasifik",105,-30,295,62]};
 const PORTMAP={sanghay:"sha",singapur:"sin",kolombo:"cmb",mumbai:"bom",cebelali:"jea",fuceyre:"fuj",rastanura:"rtn",yanbu:"ynb",portsait:"psd",pire:"pir",mersin:"mer",ambarli:"ist",kostence:"cnd",rotterdam:"rtm",hamburg:"ham",losangeles:"lax",durban:"dur",chancay:"cha",vladi:"vvo",primorsk:"prm",fav:"bsr"};
+/* ---- liman işaretçileri ---- */
+/* yeni limanlar: [kimlik, ad, boylam, enlem, ülke, tür, not, rota anahtarı] */
+[["hkg","Hong Kong",114.2,22.25,"Çin","Konteyner limanı","Güney Çin’in uzun süreli aktarma kapısı.","hkg"],
+["bus","Busan",129.1,35.05,"Güney Kore","Aktarma limanı","Kuzeydoğu Asya’nın başlıca aktarma merkezlerinden.","bus"],
+["tyo","Tokyo Körfezi",139.8,35,"Japonya","Liman grubu","Tokyo ve Yokohama limanlarının bulunduğu körfez.","tyo"],
+["hed","Port Hedland",118.6,-20.2,"Avustralya","Dökme yük limanı","Avustralya demir cevheri ihracatının ana kapılarından.","hed"],
+["ningbo","Ningbo-Zhoushan",121.9,29.9,"Çin","Konteyner ve dökme yük","Konteyner ve dökme yükü birlikte taşıyan dev liman sistemi.",""],
+["shenzhen","Shenzhen",113.9,22.5,"Çin","Konteyner limanı","İnci Nehri deltasının ihracat limanı.",""],
+["guangzhou","Guangzhou",113.6,22.9,"Çin","Konteyner limanı","İnci Nehri üzerinde, iç ticareti de güçlü liman.",""],
+["qingdao","Qingdao",120.3,36.05,"Çin","Konteyner limanı","Kuzey Çin’in büyük ihracat ve ham petrol kapısı.",""],
+["tianjin","Tianjin",117.75,39,"Çin","Konteyner limanı","Pekin bölgesinin deniz kapısı.",""],
+["klang","Port Klang",101.35,3,"Malezya","Konteyner limanı","Malakka Boğazı kıyısında, Kuala Lumpur’un limanı.",""],
+["khi","Karaçi",66.98,24.83,"Pakistan","Konteyner limanı","Pakistan dış ticaretinin ana limanı.","khi"],
+["rlf","Ras Laffan",51.57,25.92,"Katar","LNG terminali","Katar LNG ihracatının çıkış noktası; gemiler Hürmüz’den geçer.","rlf"],
+["jed","Cidde",39.15,21.45,"Suudi Arabistan","Konteyner limanı","Kızıldeniz’de Suudi Arabistan’ın ana konteyner kapısı.","jed"],
+["mba","Mombasa",39.62,-4.04,"Kenya","Liman","Doğu Afrika’nın iç ülkelerine açılan kapı.","mba"],
+["cpt","Cape Town",18.43,-33.9,"Güney Afrika","Liman","Ümit Burnu rotasına sapan gemilerin geçtiği bölgede.","cpt"],
+["los","Lagos",3.4,6.43,"Nijerya","Liman","Batı Afrika’nın en kalabalık pazarının limanı.","los"],
+["ods","Odessa",30.75,46.49,"Ukrayna","Karadeniz limanı","Ukrayna tahıl ihracatının ana kapılarından; savaş riski altında.","ods"],
+["nvs","Novorossiysk",37.79,44.72,"Rusya","Petrol ve tahıl limanı","Rusya’nın Karadeniz’deki en önemli ihracat limanı.","nvs"],
+["trs","Trieste",13.76,45.64,"İtalya","Liman","Orta Avrupa’ya demiryolu bağlantılı Adriyatik kapısı.","trs"],
+["gen","Cenova",8.9,44.4,"İtalya","Konteyner limanı","Kuzey İtalya sanayisinin limanı.","gen"],
+["vlc","Valensiya",-0.32,39.45,"İspanya","Konteyner limanı","Batı Akdeniz’in büyük konteyner limanlarından.","vlc"],
+["antwerp","Antwerp-Bruges",4.3,51.3,"Belçika","Konteyner ve kimya","Avrupa’nın Rotterdam’dan sonraki büyük limanlarından.",""],
+["gdn","Gdansk",18.7,54.4,"Polonya","Konteyner limanı","Baltık’ın hızlı büyüyen konteyner kapısı.","gdn"],
+["mmk","Murmansk",33.05,68.97,"Rusya","Arktik limanı","Buzsuz Arktik limanı; Kuzey Deniz Rotası’nın batı ucunda.","mmk"],
+["nyc","New York / New Jersey",-74.05,40.67,"ABD","Konteyner limanı","ABD Doğu Kıyısı’nın ana kapısı.","nyc"],
+["hou","Houston",-95,29.6,"ABD","Enerji ve konteyner","ABD petrol, ürün ve kimya ihracatının merkezlerinden.","hou"],
+["san","Santos",-46.3,-23.98,"Brezilya","Liman","Latin Amerika’nın en büyük limanlarından; tarım ihracatı ağırlıklı.","san"],
+["kocaeli","Kocaeli (İzmit Körfezi)",29.6,40.74,"Türkiye","Liman grubu","Marmara sanayisine hizmet eden çok sayıda iskele ve terminal.",""],
+["tekirdag","Tekirdağ (Asyaport)",27.55,40.95,"Türkiye","Aktarma limanı","Marmara’da aktarma yükü ağırlıklı konteyner limanı.",""],
+["aliaga","Aliağa (İzmir)",26.95,38.8,"Türkiye","Konteyner ve enerji","Nemrut Körfezi’nde konteyner terminalleri, rafineri ve LNG.",""]
+].forEach(a=>{NODES.push({id:a[0],n:a[1],c:[a[2],a[3]],lay:"hub",pr:3,today:a[4],kind:a[5],note:a[6],nowT:"",now:""});if(a[7])PORTMAP[a[0]]=a[7]});
+const NOTPORT=["kars","horgos"];
+const isPort=n=>n.lay==="hub"&&NOTPORT.indexOf(n.id)<0;
+/* 2025 konteyner: [milyon TEU, dünya sırası] · Lloyd’s List 2026 sıralaması */
+const PTEU={sanghay:[55.06,1],singapur:[44.66,2],ningbo:[43.87,3],shenzhen:[35.41,4],qingdao:[32.89,5],guangzhou:[28.05,6],bus:[24.88,7],tianjin:[24.03,8],cebelali:[15.55,9],klang:[15.14,10],rotterdam:[14.25,12],antwerp:[13.63,13],hkg:[13,14],tanca:[11.11,16],losangeles:[10.24,18],nyc:[8.9,23],hamburg:[8.32,27],kolombo:[8.29,29],mumbai:[7.94,30],portsait:[5.27,43,"ll26"],ambarli:[3.43,null,"trt"],kocaeli:[2.51,null,"trt"],tekirdag:[2.14,null,"trt"],mersin:[1.97,null,"uab"],aliaga:[1.7,null,"uab"]};
+const PTR={ambarli:73,kocaeli:87,aliaga:92,tekirdag:95,mersin:99};
+const PCHK={singapur:"mal",klang:"mal",cebelali:"hrm",rlf:"hrm",rastanura:"hrm",fav:"hrm",fuceyre:"hrm",jed:"bab",yanbu:"bab",portsait:"sue",ambarli:"bos",kocaeli:"bos",tekirdag:"bos",kostence:"bos",ods:"bos",nvs:"bos",colon:"pnm",tanca:"gib",primorsk:"dan",gdn:"dan",bus:"kor",cpt:"cap"};
+const fm=(x,n)=>Number(x).toFixed(n==null?1:n).replace(".",",");
+/* ---- liman künyesi: [[olgular], [kaynaklar]] ---- */
+const PINFO={
+portsait:[["Süveyş’in Akdeniz girişidir; liman idaresi devlet kurumu (Port Said Liman İdaresi), konteyner terminalleri özel işletmecilerdedir.","Kızıldeniz krizinin aktarma rotalarını değiştirmesiyle 2025’te konteyner hacmi %35 artarak 5,27 milyon TEU’ya çıktı."],["ll26","ftn"]],
+pire:[["COSCO Shipping Ports’un işlettiği Doğu Akdeniz aktarma limanı.","2026 ilk yarıda 1,995 milyon TEU işledi (%2,9 düşüş). 2024’te 4,79 milyon TEU’ydu; o yıl %6,1 düşüşte Husi tehditleri etkili oldu.","Lloyd’s List 2026 sıralamasında 47. sırada."],["cspp","nfk","ll26top"]],
+chancay:[["Cosco Shipping Ports işletir; limanın resmî işletmesi 1 Haziran 2025’te başladı.","2026 ilk yarıda 201.773 TEU (%68,2 artış), üçüncü çeyrekte 139.669 TEU (%24,9 artış) işledi.","İlk faz kapasitesi yılda yaklaşık 1 milyon TEU; dört rıhtım, 17,8 m draft, 18.000 TEU’ya kadar gemi kabul eder. Hacmin yaklaşık %45’i aktarma yüküdür.","Üç ana hat ve beş besleme servisi Asya, Güney Amerika’nın batı kıyısı, Orta Amerika ve Panama’yı bağlar. Peru düzenleyicisi Ositrán ile denetim anlaşmazlığı sürüyor."],["cspp","cspq","cim"]],
+ambarli:[["Rakamlar Ambarlı Bölge Liman Başkanlığı sınırındaki tüm tesisleri kapsar.","2025’te 3,43 milyon TEU ile Türkiye’de birinciydi; Ocak–Kasım 2026’da 3,19 milyon TEU işledi (Türkiye toplamının yaklaşık %24,4’ü).","Türkiye limanları 2025’te toplam 14 milyon TEU ve 553,3 milyon ton yük işleyerek rekor kırdı; konteynerin %84’ü Ambarlı, Kocaeli, Tekirdağ, Mersin ve Aliağa başkanlıklarındadır."],["trt","frx","uab"]],
+kocaeli:[["Rakamlar Kocaeli Bölge Liman Başkanlığı sınırındaki tesisleri kapsar.","2025’te 2,51 milyon TEU; Ocak–Kasım 2026’da 2,31 milyon TEU."],["trt","frx"]],
+tekirdag:[["Rakamlar Tekirdağ Bölge Liman Başkanlığı sınırındaki tesisleri kapsar.","2025’te 2,14 milyon TEU; Ocak–Kasım 2026’da 1,99 milyon TEU.","Transit konteynerde 1,07 milyon TEU ile Türkiye’nin ilk sırasındadır."],["trt","frx"]],
+mersin:[["Rakamlar Mersin Bölge Liman Başkanlığı sınırındaki tesisleri kapsar.","2025’te yaklaşık 1,97 milyon TEU; Ocak–Kasım 2026’da 1,96 milyon TEU."],["uab","frx"]],
+aliaga:[["Rakamlar Aliağa Bölge Liman Başkanlığı sınırındaki tesisleri kapsar.","2025’te yaklaşık 1,70 milyon TEU; Ocak–Kasım 2026’da 1,54 milyon TEU."],["uab","frx"]],
+yanbu:[["Doğu–Batı hattının (Abqaiq–Yanbu, yaklaşık 1.200 km) Kızıldeniz ucudur; hat 7 milyon varil/gün taşıyabilir.","Sürdürülebilir ihracat kapasitesi yaklaşık 4,5–5 milyon varil/gün; darboğaz boru hattında değil terminallerdedir (Yanbu Kuzey yaklaşık 1,5, Muajjiz yaklaşık 3,0).","Mart 2026’da saldırı hedefi oldu; Husi ve Babülmendeb riski de taşır."],["spy","kpl","bnn"]],
+fuceyre:[["Habşan–Füceyre hattının (ADCOP, yaklaşık 380 km) Umman Denizi ucudur; kapasitesi yaklaşık 1,5–1,8 milyon varil/gün.","Dünyanın üçüncü büyük ham petrol ve ürün depolama merkezidir.","BAE ikinci bir hattı (West-East, 1,5 milyon varil/gün) hızlandırıyor; tamamlanınca hat kapasitesi yaklaşık 3,3 milyon varil/gün olacak. Kpler orta 2027’yi daha olası görüyor.","Nisan 2026’daki saldırılar yüklemeyi geçici durdurdu."],["argus","kpl","bnn"]],
+nvs:[["2025’te yaklaşık 1,1 milyon TEU konteyner işledi; Ekim 2026’da Karadeniz konteyner trafiği sıfıra indi."],["ru24"]]
+};
+function pInfoBlock(o){const r=PINFO[o.id];if(!r||!isPort(o))return"";return`<h4>Liman künyesi</h4><ul>${r[0].map(x=>`<li>${h(x)}</li>`).join("")}</ul>${srcOf(r[1])}`}
+/* ---- liman riskleri: [seviye, tür, durum, tarih, kaynaklar] ---- */
+const RKL={y:["h","Yüksek"],o:["o","Orta"],d:["d","Düşük"],v:["v","Veri yok"]};
+const PRISK={
+durban:["y","Bekleme","Ortalama gemi bekleme süresi ≈ 8 gün; DGT 2. iskelede ağır sıkışıklık var, ekipman arızası, kara tarafı yoğunluğu ve kötü hava işleyişi bozuyor. Kasım başında ≈ 6 gündü.","9 Aralık 2026",["evs"]],
+nvs:["y","Savaş","Rusya’nın Karadeniz ve Azak limanlarında konteyner işleme Ekim 2026’da sıfıra indi; son hatlar Novorossiysk’i bıraktı, MSC Ağustos’ta yeni rezervasyonu durdurdu. Moscow Times aktarımına dayanır.","Ekim–Kasım 2026",["ru24"]],
+ods:["y","Savaş","26 Kasım’da Odesa açıklarında 100 bin ton tahıl taşıyan iki yabancı gemi Rus dronlarıyla vuruldu.","26 Kasım 2026",["poe"]],
+rlf:["y","Savaş, hasar","İran saldırıları Ras Laffan tesislerine zarar verdi; onarımın birkaç yıl süreceği belirtiliyor. QatarEnergy LNG teslimatlarında mücbir sebep uygulamasını uzattı (Katar ülke dosyası).","Eylül–Kasım 2026",[]],
+cebelali:["y","Geçit","Cebel Ali Hürmüz Boğazı’nın içinde; boğazdaki kesinti trafiği ve bekleme süresini doğrudan etkiler. Füceyre boğaz dışındaki alternatiftir.","Kasım 2026",[]],
+fuceyre:["o","Geçit, güvenlik","Hürmüz’ün dışında alternatif çıkış; ancak liman ve çevresi çatışma hattına yakındır ve kapasitesi boğazdan geçen hacmin yarısından azdır.","Kasım 2026",[]],
+singapur:["o","Bekleme","PSA Singapur’da rıhtım bekleme süresi 3–5 güne çıktı; büyük aktarma yükü taşıyan gemilerde gecikme daha uzun.","Ekim 2026",["knok"]],
+klang:["o","Bekleme","7 günlük ortalama gemi bekleme süresi ≈ 1,89 gün; yarda doluluğu %90–95.","25 Kas–1 Ara 2026",["knar1"]],
+mumbai:["o","Bekleme","Nhava Sheva’da ortalama bekleme ≈ 2,56 gün; terminal sıkışıklığı konteyner bekleme süresini uzatıyor, sefer programı güvenilir değil.","25 Kas–1 Ara 2026",["knar1"]],
+shenzhen:["o","Bekleme","Shekou terminalinde 7 günlük ortalama gemi bekleme süresi ≈ 1,7 gün.","2–8 Aralık 2026",["knar2"]],
+guangzhou:["o","Program aksaması","Nansha’da gemi birikmesi ve liman atlamaları Aralık’a taşan program aksamalarına yol açıyor.","2–8 Aralık 2026",["knar2"]],
+rotterdam:["o","Bekleme, kaza","Ortalama bekleme ≈ 1,81 gün. 6 Aralık’taki Maasvlakte boru hattı yangının ardından mavna ve feeder bağlantıları 24–72 saat gecikmeli.","9–11 Aralık 2026",["evs","flx"]],
+antwerp:["o","Grev, bekleme","11 Kasım’da Belçika’da 24 saatlik ulusal genel grev planlandı (liman, kamyon ve demiryolu etkilenebilirdi). Kasım ortasında ortalama bekleme ≈ 1,32 gün.","Kasım 2026",["knok","knks"]],
+gen:["o","Grev","4 Aralık’ta İtalya’da ulusal genel grev; Cenova, Livorno, Napoli ve Trieste’de liman lojistiği ve kara taşımasında gecikme bekleniyordu.","4 Aralık 2026",["evs"]],
+trs:["o","Grev","4 Aralık’ta İtalya’da ulusal genel grev; Trieste dahil limanlarda elleçleme ve kara taşımasında gecikme bekleniyordu.","4 Aralık 2026",["evs"]],
+portsait:["o","Geçit, gelir","Kızıldeniz krizi Süveyş geçişlerini baskılıyor: Ekim 2026 geçişleri kriz öncesinin yüzde 34 altında (Mısır ülke dosyası).","Ekim 2026",[]],
+jed:["o","Geçit, güvenlik","Husilerin Babülmendeb çevresine ilerlemesi ve Suudi hedeflere saldırıları Kızıldeniz limanlarını güvenlik riskine açık tutuyor (ülke dosyaları).","Kasım 2026",[]],
+losangeles:["o","Grev, ücret","ILWU ana sözleşmesi 1 Temmuz 2028’e kadar sürüyor. ILWU Yerel 26 (Los Angeles ve Long Beach, yaklaşık 250 güvenlik görevlisi) taslak anlaşmayı 10 Aralık’ta oyladı; sonuç doğrulanmadı. 7 Aralık itibarıyla büyük bir ABD limanında kargoyu durduran grev yok. Çin bağlantılı gemiler için USTR ücretleri 9 Ocak 2027’ye kadar askıda.","7 Aralık 2026",["shp","ustr"]],
+nyc:["d","Grev, ücret","ILA ana sözleşmesi 30 Eylül 2030’a kadar sürüyor; Doğu ve Körfez kıyısında toplu grev beklenmiyor. Çin bağlantılı gemiler için USTR ücretleri 9 Ocak 2027’ye kadar askıda.","Aralık 2026",["shp","ustr"]],
+hou:["d","Grev, ücret","ILA ana sözleşmesi 30 Eylül 2030’a kadar sürüyor; Körfez kıyısında toplu grev beklenmiyor. Çin bağlantılı gemiler için USTR ücretleri 9 Ocak 2027’ye kadar askıda.","Aralık 2026",["shp","ustr"]],
+cpt:["v","Yoğunluk","Kızıldeniz krizinde Süveyş’ten kaçan trafik Ümit Burnu rotasından geçer; bu yoğunluk bölge limanlarında bekleme yükünü artırabilir. Güncel bekleme verisi bulunamadı.","",[]],
+ambarli:["v","Boğaz, savaş","Karadeniz savaşı ve Boğaz trafiği yapısal risk oluşturur. Güncel grev ya da bekleme verisi bulunamadı.","",[]],
+kocaeli:["v","Boğaz, savaş","Marmara’nın Boğaz trafiğine bağlı sanayi limanı grubu. Güncel grev ya da bekleme verisi bulunamadı.","",[]],
+tekirdag:["v","Boğaz, savaş","Marmara’da aktarma yükü ağırlıklı liman. Güncel grev ya da bekleme verisi bulunamadı.","",[]],
+aliaga:["v","Veri yok","Ege kıyısında konteyner, rafineri ve LNG terminali. Güncel grev ya da bekleme verisi bulunamadı.","",[]],
+mersin:["v","Bölge","Doğu Akdeniz ve Orta Doğu bağlantısının kapısı; bölgesel çatışma riski yapısaldır. Güncel grev ya da bekleme verisi bulunamadı.","",[]]
+};
+const rkPill=l=>`<span class="rk ${RKL[l][0]}">${RKL[l][1]}</span>`;
+function pRiskPop(o){const r=PRISK[o.id];return r&&r[0]!=="v"?`<p class="pg">⚠ Risk: ${rkPill(r[0])} ${h(r[1])}</p>`:""}
+function pRiskBlock(o){
+if(!isPort(o))return"";const r=PRISK[o.id];
+return`<h4>Risk: grev, bekleme, ücret</h4>`+(r?`<p>${rkPill(r[0])} <b>${h(r[1])}</b>${r[3]?" · "+h(r[3]):""}</p><p>${h(r[2])}</p>${srcOf(r[4])}`:`<p class="jx-m">Bu liman için güncel grev, bekleme süresi ya da ABD liman ücreti kaydı bulunamadı. Liman küçük ya da yeni eklendiği için haber kaynaklarında düzenli ölçüm yok; yine de bağlı olduğu geçidin durumu limanı etkiler.</p>`)}
+function riskRows(){const ord={y:0,o:1,d:2,v:3},nm=id=>{const n=NODES.find(x=>x.id===id);return n?n.n:id};
+return Object.keys(PRISK).sort((a,b)=>ord[PRISK[a][0]]-ord[PRISK[b][0]]).map(id=>[nm(id),RKL[PRISK[id][0]][1],PRISK[id][1],PRISK[id][2],PRISK[id][3]])}
+function riskSection(){
+const rows=riskRows().map(x=>`<tr><th>${h(x[0])}</th><td>${rkPill(Object.keys(RKL).find(k=>RKL[k][1]===x[1]))}</td><td>${h(x[2])}</td><td>${h(x[3])}</td><td>${h(x[4]||"–")}</td></tr>`).join("");
+const none=NODES.filter(n=>isPort(n)&&!PRISK[n.id]).map(n=>n.n);
+const keys=[...new Set(Object.keys(PRISK).flatMap(i=>PRISK[i][4]).concat(["ustr","spgl","sea301"]))];
+return`<h4>Liman riskleri: grev, bekleme süresi, ABD liman ücretleri</h4><p class="jx-m"><b>Kontrol tarihi:</b> 14 Aralık 2026. Bekleme süreleri taşıyıcı ve lojistik şirketlerinin haftalık raporlarından alınmıştır; hızlı değişir.</p>`+mcards([
+["ABD liman ücretleri","USTR liman ücretleri 9 Ocak 2027’ye kadar askıda","Çin sahipli ya da işletmeli gemilere net ton başına 50 $ (sefer başına), Çin yapımı gemileri işleten diğer taşıyıcılara net ton başına 18 $ ya da boşaltılan konteyner başına 120 $’ın yükseği uygulanacaktı. Ücretler 14 Ekim 2025’te başladı, Kasım 2025’te bir yıl askıya alındı; askı iki ay uzatılarak 9 Ocak 2027’ye çekildi. Çin de karşı ücretlerini 10 Ocak’a kadar askıda tutuyor.","Karar yine son güne yakın verilebilir; Federal Register ve USTR duyurularını izle. Alphaliner’a göre ilk 10 hat 2026’da yaklaşık 3,2 milyar $ ödeyecekti.",["ustr","spgl","sea301"]],
+["Grev","Avrupa’da grev dalgası, ABD’de sakin tablo","Fransa’da 2–5 Aralık’taki ulusal römorkör grevi Le Havre, Marsilya-Fos, Saint-Nazaire ve La Rochelle’de gemi hareketlerini aksattı; grevler askıya alındı ama 15 Aralık’ta yeniden başlayabilir. İtalya’da 4 Aralık’ta ulusal genel grev oldu.","ABD’de ILA (2030) ve ILWU (2028) sözleşmeleri sürüyor; yakın dönem grev riski Kanada’da (yıl sonunda CN demiryolu, 2027 baharında British Columbia limanları) ve Avrupa’da.",["evs","flx","shp"]],
+["Bekleme süresi","Sıkışıklık sıralaması","Aralık başında ortalama gemi bekleme süreleri: Durban ≈ 8 gün, Tema ≈ 5,4, Nhava Sheva ≈ 2,6, Port Klang ≈ 1,9, Rotterdam ≈ 1,8, Antwerp ≈ 1,3 (Kasım ortası).","Kuzey Avrupa ve Birleşik Krallık’ta sıkışıklığın Ocak 2027’ye sürmesi bekleniyor; yüksek sezon ek ücretleri 1 Aralık’ta başladı.",["evs","flx","knar1","knks"]]
+])+`<div class="sc card"><table><thead><tr><th>Liman</th><th>Seviye</th><th>Tür</th><th>Durum</th><th>Tarih</th></tr></thead><tbody>${rows}</tbody></table></div><p class="jx-m">Seviye bu sayfanın kaba yargısıdır, ölçüm değildir. Haritada bir limana dokununca aynı bilgi o liman kartında da görünür.</p>`+(none.length?`<p class="jx-m"><b>Güncel kaydı bulunamayan limanlar:</b> ${none.map(h).join(", ")}. Bunlar için grev ya da bekleme süresi verisi eklenmedi; kayıt bulundukça tabloya girer.</p>`:"")+srcLinks(keys.filter(k=>FS[k]))+`<div class="jx-links"><button type="button" class="st" data-csv="limanrisk">Risk tablosunu CSV indir</button></div>`}
+Object.assign(CSVS,{limanrisk:["Liman riskleri","her liman bir satır","liman-riskleri.csv",()=>[["Liman","Seviye","Tür","Durum","Tarih"]].concat(riskRows())]});
+function portFacts(o){
+const t=PTEU[o.id],r=PTR[o.id];let a="";
+if(t)a+=`<div class="pf"><b>${nf(t[0],1)} mn TEU</b><span>2025 konteyner${t[1]?" · dünyada "+t[1]+".":""}</span></div>`;
+if(r)a+=`<div class="pf"><b>${r}. sıra</b><span>Lloyd’s List ilk 100 (2024 verisi)</span></div>`;
+return a?`<div class="pfs">${a}</div>`:""}
+function portBlock(o){
+if(!isPort(o))return"";const f=portFacts(o),c=PCHK[o.id];
+return`<h4>Liman bilgisi</h4>${f||'<p class="jx-m">Bu liman için doğrulanmış hacim rakamı eklenmedi.</p>'}${c?`<p class="jx-m">${c==="hrm"&&o.id==="fuceyre"?"Hürmüz’ün dışında, boğaza alternatif çıkış":"İlgili geçit"}:</p>${links([link("c:"+c)])}`:""}${f?srcOf([PTEU[o.id]?(PTEU[o.id][2]||"vcap"):"",PTR[o.id]?"lloy":""]):""}${pInfoBlock(o)}${pRiskBlock(o)}`}
+function popHide(){const e=$("jx-pop");if(e)e.hidden=true}
+function popShow(go){
+const e=$("jx-pop"),s=selObj();if(!e)return false;
+if(!s||s.type!=="node"||!isPort(s.o)||tab==="route"){e.hidden=true;return false}
+const o=s.o,k=PORTMAP[o.id],c=PCHK[o.id];
+e.innerHTML=`<button type="button" class="px" data-popx aria-label="Kartı kapat">✕</button><small>${h(o.kind)} · ${h(o.today)}</small><h4>${h(o.n)}</h4>${portFacts(o)}${pRiskPop(o)}<p>${h(o.note)}</p>${c?`<p class="pg">⚓ Geçit: <b>${h(short(CP.find(x=>x.id===c).n))}</b></p>`:""}<div class="pa">${k?`<button type="button" data-from="${k}">Buradan rota</button><button type="button" data-to="${k}">Buraya rota</button>`:""}<button type="button" data-popmore>Ayrıntı</button></div>`;
+e.hidden=false;e.scrollTop=0;
+/* seçilen liman kartın altında kalırsa haritayı yukarı al */
+const u=view.w/(stage.clientWidth||800),x=copies(o.c).find(v=>v>=view.x&&v<=view.x+view.w);
+if(!go&&x!==undefined){const px=(x-view.x)/u,py=(Y(o.c[1])-view.y)/u,l=e.offsetLeft,t=e.offsetTop;
+ if(px>l-16&&px<l+e.offsetWidth+16&&py>t-24){stopFly();view.y+=(py-Math.max(40,t-48))*u;noView();later()}}
+return true}
 const PGROUP=[["Doğu Asya ve Pasifik",["sha","hkg","bus","tyo","vvo","sin","hed"]],["Güney Asya",["cmb","bom","khi"]],["Körfez ve Kızıldeniz",["fuj","jea","rlf","rtn","bsr","jed","ynb"]],["Afrika",["psd","mba","dur","cpt","los"]],["Akdeniz ve Karadeniz",["mer","ist","cnd","ods","nvs","pir","trs","gen","vlc"]],["Kuzey Avrupa",["rtm","ham","gdn","prm","mmk"]],["Amerika",["nyc","hou","lax","san","cha"]]];
 const PRESETS=[["sha","rtm"],["rtn","tyo"],["nvs","bom"],["ist","sha"],["hou","rtm"],["san","sha"]];
 const ERAS=[
@@ -2986,7 +3202,13 @@ const end=e=>{pts.delete(e.pointerId);dist=0;if(!pts.size)stage.classList.remove
 stage.addEventListener("pointerup",end);stage.addEventListener("pointercancel",end);
 stage.addEventListener("pointerleave",()=>{$("jx-tip").hidden=true});
 stage.addEventListener("click",e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false;return}
- const t=e.target.closest("[data-pick]");if(t)pick(t.getAttribute("data-pick"))},true);
+ const t=e.target.closest("[data-pick]");if(!t)return;let id=t.getAttribute("data-pick");
+ if((t.classList.contains("jx-pt")||t.classList.contains("jx-cp"))&&e.detail){const m=toWorld(e.clientX,e.clientY),u=view.w/(stage.clientWidth||800);let best=14*u;
+  if(t.classList.contains("jx-cp")){const c=t.querySelector(".jx-hc");best=Math.min(best,Math.hypot(+c.getAttribute("cx")-m[0],+c.getAttribute("cy")-m[1]))}
+  stage.querySelectorAll(".jx-pt.port").forEach(g=>{const c=g.querySelector(".jx-dot"),d=Math.hypot(+c.getAttribute("cx")-m[0],+c.getAttribute("cy")-m[1]);if(d<best){best=d;id=g.getAttribute("data-pick")}})}
+ pick(id)},true);
+const pop=$("jx-pop");["pointerdown","dblclick","wheel"].forEach(v=>pop.addEventListener(v,e=>e.stopPropagation()));
+pop.addEventListener("click",e=>{if(e.target.closest("[data-popx]")){popHide();sel=null;$("jx-find").value="";info();render()}else if(e.target.closest("[data-popmore]")){if(full)toggleFull();setTab("info",true);$("jx-info").scrollIntoView({block:"start",behavior:reduce()?"auto":"smooth"})}else if(e.target.closest("[data-from],[data-to]"))popHide()});
 stage.addEventListener("keydown",e=>{
  const t=e.target.closest("[data-pick]"),s=view.w*.12;
  if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pick(t.getAttribute("data-pick"))}
@@ -3009,8 +3231,9 @@ const copies=c=>c[0]<WRAP?[X(c[0]),X(c[0])+W]:[X(c[0])];
 function node(n,me,dim){
 copies(n.c).forEach((x,i)=>{
  const a={class:"jx-pt "+n.lay+(me?" sel":"")+(dim?" dim":""),"data-pick":"n:"+n.id,"data-tip":n.n+" · "+n.kind};if(!i){a.tabindex="0";a.role="button";a["aria-label"]=n.n+", "+n.kind}
- const g=E("g",a,G.pts),hit=E("circle",{class:"jx-hc"},g),dot=n.lay==="hub"?E("rect",{class:"jx-dot"},g):E("circle",{class:"jx-dot"},g),y=Y(n.c[1]);
- marks.push({x,y,hit,dot,r:me?7.5:n.pr===1?5:n.pr===2?4.2:3.4,sq:n.lay==="hub"});
+ const g=E("g",a,G.pts),hit=E("circle",{class:"jx-hc"},g),port=isPort(n),dot=n.lay==="hub"&&!port?E("rect",{class:"jx-dot"},g):E("circle",{class:"jx-dot"},g),anc=port?E("path",{class:"jx-anc",d:"M0-3.6V6M-3-1.4H3M-5.6 1.6C-5 4.8-2.6 6 0 6S5 4.8 5.600000 1.6M0-3.6a1.7 1.7 0 1 0 .01 0"},g):null,y=Y(n.c[1]);
+ if(port)g.classList.add("port");
+ marks.push({x,y,hit,dot,anc,r:port?(me?11:n.pr===1?8:n.pr===2?7:6):me?7.5:n.pr===1?5:n.pr===2?4.2:3.4,sq:n.lay==="hub"&&!port});
  labels.push({x,y,t:n.n.replace(/ \(.*\)/,""),p:me?.5:n.pr+(n.lay==="hub"?.2:0),pr:n.pr,cls:n.lay,force:me})})}
 function choke(c,off,me,oil){
 const aft=flAfter()&&!(selObj()&&selObj().type==="flow"),q2=aft&&AFTER["c:"+c.id]?AFTER["c:"+c.id][flF]:null,q=aft?null:flOf("c:"+c.id,flF),qv=q2?q2.a:q&&q.v?(flF==="o"?q.v:q.v/5):0;
@@ -3029,6 +3252,7 @@ const ids=[...C].map(c=>SIMID[c]).filter((v,i,a)=>v&&a.indexOf(v)===i);
 Object.keys(w).forEach(cn=>{const m=Math.max(0,...ids.map(i=>w[cn][ORD.indexOf(i)]||0)),sum=ids.reduce((a,i)=>a+(w[cn][ORD.indexOf(i)]||0),0);if(sum)x[ISO[cn]]=m===3||sum>=5?3:sum>=2?2:1});return x}
 function render(){
 if(!inited)return;
+{const s0=selObj();if(!s0||s0.type!=="node"||tab==="route")popHide()}
 const C=closed();LAYERS.slice(2).forEach(k=>G[k].textContent="");marks=[];labels=[];ship=null;planPts=null;
 const s=selObj(),plan=tab==="route",iso=isoOf(),hl=new Set();
 if(s&&(s.type==="cp"||s.type==="route"||s.type==="pipe"))(s.o.cc||[]).forEach(c=>hl.add(c));
@@ -3069,7 +3293,7 @@ marks.forEach(m=>{
  m.hit.setAttribute("cx",m.x);m.hit.setAttribute("cy",m.y);m.hit.setAttribute("r",(m.cp?15:11)*u);
  if(m.cp){m.dot.setAttribute("d",`M${m.x} ${m.y-r}L${m.x+r} ${m.y}L${m.x} ${m.y+r}L${m.x-r} ${m.y}Z`);if(m.cross){const q=r*.38;m.cross.setAttribute("d",`M${m.x-q} ${m.y-q}L${m.x+q} ${m.y+q}M${m.x+q} ${m.y-q}L${m.x-q} ${m.y+q}`)}if(m.ring){m.ring.setAttribute("cx",m.x);m.ring.setAttribute("cy",m.y);m.ring.setAttribute("r",r*1.7)}}
  else if(m.sq){m.dot.setAttribute("x",m.x-r*.85);m.dot.setAttribute("y",m.y-r*.85);m.dot.setAttribute("width",r*1.7);m.dot.setAttribute("height",r*1.7);m.dot.setAttribute("rx",r*.35)}
- else{m.dot.setAttribute("cx",m.x);m.dot.setAttribute("cy",m.y);m.dot.setAttribute("r",r)}});
+ else{m.dot.setAttribute("cx",m.x);m.dot.setAttribute("cy",m.y);m.dot.setAttribute("r",r);if(m.anc)m.anc.setAttribute("transform",`translate(${m.x} ${m.y}) scale(${r/9})`)}});
 if(ship)ship.el.setAttribute("r",5.5*u);
 /* etiket yerleşimi: öncelik sırasıyla, çakışanlar gizlenir */
 G.lbl.textContent="";const boxes=[],sw=stage.clientWidth,sh=stage.clientHeight,maxPr=view.w>700?1:view.w>300?2:3;
@@ -3114,7 +3338,7 @@ const bx=$("jx-info"),s=selObj();bx.classList.toggle("empty",!s);
 if(!s){
  if(era>=0){const e=ERAS[era],rs=e.today?[]:HR.filter(r=>e.ids.indexOf(r.id)>-1),ms=TR.filter(r=>(e.tr||[]).indexOf(r.id)>-1);
   bx.innerHTML=`<span class="pill b">Zaman tüneli</span><span class="pill">${e.d}</span><h3>${e.y}</h3><p>${e.t}</p>${rs.length?"<h4>Bu dönemde haritadaki yollar</h4>"+links(rs.map(r=>link(r.id,hn(r)))):""}${ms.length?"<h4>Dönemin hatları</h4>"+links(ms.map(r=>link("r:"+r.id,tn(r)))):""}`;return}
- bx.innerHTML=`<h3>Nereden başlayalım?</h3><p>Haritada bir ülkeye, noktaya ya da çizgiye dokun. Daireler tarihî şehirler, kareler bugünkü limanlar, kırmızı dörtgenler boğaz ve kanallardır.</p>
+ bx.innerHTML=`<h3>Nereden başlayalım?</h3><p>Haritada bir ülkeye, noktaya ya da çizgiye dokun. Daireler tarihî şehirler, çapalar limanlar (dokununca kart açılır), kareler kara merkezleri, kırmızı dörtgenler boğaz ve kanallardır.</p>
  <div class="jx-start"><button type="button" class="st" data-tab="akis"><b>Petrol ve gaz akışları</b><span>Ne kadar geçiyor, kim gönderiyor, kim alıyor</span></button><button type="button" class="st" data-tab="route"><b>Rota planla</b><span>İki liman seç; mesafe ve süreyi gör</span></button><button type="button" class="st" data-tab="sim"><b>Boğaz kapat</b><span>Kesilen yolları ve alternatifleri gör</span></button><button type="button" class="st" data-tab="ulke"><b>Ülke dosyaları</b><span>Siyasi tarih ve güncel durum</span></button><button type="button" class="st" data-play><b>Zaman tünelini oynat</b><span>Antik Çağ’dan bugüne yolların değişimi</span></button></div>`;return}
 const o=s.o;let t="";
 if(s.type==="flow")t=flCard(o);
@@ -3124,6 +3348,7 @@ else if(s.type==="node"){
  if(pc)t+=`<div class="jx-links"><button type="button" class="st" data-from="${pc}">Buradan rota planla</button><button type="button" class="st" data-to="${pc}">Buraya rota planla</button></div>`;
  if(hist.length)t+=`<h4>Üzerinden geçen tarihî yollar</h4>${links(hist.map(r=>link(r.id,hn(r))))}`;
  if(mod.length)t+=`<h4>Yakınından geçen bugünkü yollar</h4>${links(mod.map(r=>link("r:"+r.id,tn(r))))}`;
+ t+=portBlock(o);
  if(o.nowT||o.now)t+=`<div class="jx-now"><b>Bugünkü karşılığı</b><p>${h(o.nowT||"")}</p>${o.now?links([link(idOf(o.now))]):""}</div>`}
 else if(s.type==="hist"){
  t=`<span class="pill b">${ERAN[o.era]}</span><span class="pill">${h(o.per)}</span><h3>${h(hn(o))}</h3><p>${h(o.note)}</p><p><b>Taşınanlar:</b> ${h(o.goods)}</p><h4>Duraklar</h4>${links(o.nodes.map(n=>link("n:"+n)))}<div class="jx-now"><b>Bugün benzer coğrafyada</b>${links(o.now.map(v=>link("r:"+v[0],v[1])))}</div><p class="jx-m">Güzergâh şematiktir; kervan ve gemi yolları dönemden döneme değişti.</p>`}
@@ -3180,7 +3405,7 @@ if(sel&&go)ensureLayer(id);
 if(tab!=="info")setTab("info",true);
 chips();info();render();if(sel&&go)focus(id);
 $("jx-find").value=sel&&$("jx-find").querySelector(`option[value="${sel}"]`)?sel:"";
-const pk=$("jx-peek");if(sel&&narrow()){pk.hidden=false;pk.innerHTML=`<b>${h(nameOf(sel))}</b><span>Ayrıntıyı gör ↓</span>`}else pk.hidden=true;
+const pk=$("jx-peek");if(!popShow(go)&&sel&&narrow()){pk.hidden=false;pk.innerHTML=`<b>${h(nameOf(sel))}</b><span>Ayrıntıyı gör ↓</span>`}else pk.hidden=true;
 $("jx-info").scrollTop=0}
 
 /* ================= ROTA PLANLAYICI ================= */
