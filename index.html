@@ -12414,4 +12414,117 @@ const TB=[
  build();document.addEventListener('eko:ready',build)})();
 const cp=()=>{const a=$('f-sz'),m=$('f-ms'),s=$('f-sim');if(a)$('tl-sz').textContent='('+a.textContent+')';if(m)$('tl-ms').textContent='('+m.textContent+')';if(s)$('f-sim2').textContent='('+s.textContent+')'};setTimeout(cp,800);setTimeout(cp,2500);
 })()</script>
+<script id="sponsor-js">
+/* ===== SPONSORLUK + SPONSOR TANITIM SAYFASI =====
+   İçerik content.json → sp (yönetim paneli → Sponsorluk). Sponsor kapalıyken iki sayfa da "kapalı" iletisi gösterir,
+   menü/alt bilgi bağlantıları görünmez. Yönetici modunda sayfalar önizleme olarak açılır. */
+(function(){
+'use strict';
+var T=window.EKO_T;if(!T)return;
+var D=document;
+function el(t,c,x){var e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function SP(){return (window.EKO_C&&window.EKO_C.sp)||{}}
+function okUrl(u){return /^https:\/\/\S+$/i.test(u||'')}
+function acik(){var q=SP();return q.on===true&&okUrl(q.url)}
+function adm(){return D.body&&D.body.classList.contains('adm')}
+function ad(){return String(SP().ad||'Sorbil')}
+function etiket(){return String(SP().etiket||'Sponsor')}
+function go(kaynak){var u=String(SP().url||'#'),s=u.indexOf('?')>-1?'&':'?';return okUrl(u)?u+s+'utm_source=eko-log&utm_medium=sponsor&utm_campaign=tanitim&utm_content='+encodeURIComponent(kaynak):'#'}
+T.sponsorluk='Sponsorluk';T.sorbil='Sorbil';
+
+var CSS='.sp-chip{display:inline-block;font:700 10px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;border:1px solid #a86d00;color:#a86d00;border-radius:4px;padding:3px 6px}'
++'.sp-hero{border:1px solid #f0b429;border-radius:18px;padding:22px 20px;background:var(--surf,#fff)}'
++'.sp-hero h3{margin:10px 0 4px;font-size:26px}.sp-hero .sl{margin:0 0 12px;color:var(--mut)}.sp-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}'
++'.sp-list{margin:10px 0 0;padding-left:20px}.sp-list li{margin:6px 0}'
++'.sp-note{margin-top:14px;font-size:13px;color:var(--mut)}.sp-adm{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:var(--soft);font-size:14px}'
++'.sp-card{margin:18px auto 0;max-width:1100px;display:flex;gap:14px;align-items:center;justify-content:space-between;text-decoration:none;color:inherit}.sp-card b{display:block}.sp-card small{color:var(--mut)}';
+var st=el('style');st.id='sponsor-css';st.textContent=CSS;D.head.appendChild(st);
+
+function mk(id,title,sub){
+  var p=D.getElementById('p-'+id);if(p)return p;
+  p=el('div','page');p.id='p-'+id;
+  var ban=el('div','aurora banner');ban.style.cssText='--a1:#f0b429;--a2:#c4202e;--a3:#7c3aed';
+  ban.append(el('i'),el('i'),el('i'));
+  var w=el('div','wrap'),cr=el('span','crumb'),a=el('a',null,'Ana sayfa');a.href='#/';
+  cr.append(a,D.createTextNode(' / '+title));w.append(cr,el('h2',null,title),el('p',null,sub||''));ban.append(w);
+  var c=el('div','wrap content');c.style.cssText='--g1:#f0b429;--g2:#c4202e';
+  p.append(ban,c);
+  var ref=D.getElementById('p-katil');
+  (ref&&ref.parentNode?ref.parentNode:(D.querySelector('main')||D.body)).insertBefore(p,ref?ref.nextSibling:null);
+  return p;
+}
+var P1=mk('sponsorluk','Sponsorluk','Eko-Log’a destek olan kurumlar ve sponsorluğun nasıl işlediği.');
+var P2=mk('sorbil','Sorbil','Eko-Log sponsoru Sorbil’in tanıtımı.');
+var ready=!!window.EKO_C,gecikti=false;
+
+function kapali(c){
+  var k=el('div','card');k.style.cssText='max-width:680px;margin:0 auto;text-align:center';
+  k.append(el('p',null,'Bu sayfa şu an kapalı. Daha sonra tekrar dene.'));
+  var a=el('a','btn grad','Ana sayfa');a.href='#/';k.append(a);c.replaceChildren(k);
+}
+function admNot(c){if(adm()&&!acik())c.append(Object.assign(el('div','sp-adm','Sponsor sitede KAPALI (ya da bağlantı geçersiz). Bu sayfayı yalnızca yönetici olarak, önizleme olarak görüyorsun.')))}
+function paras(t){return String(t||'').split(/\r?\n\s*\r?\n/).map(function(x){return x.trim()}).filter(Boolean)}
+function fill(P,fn){
+  var c=P.querySelector('.content'),ban=P.querySelector('.banner .wrap');
+  if(!ready&&!gecikti){c.replaceChildren();return}
+  var q=SP();
+  if(P===P2){ban.querySelector('h2').textContent=ad();ban.querySelector('p').textContent='Eko-Log sponsoru '+ad()+' tanıtımı.';T.sorbil=ad()}
+  if(!acik()&&!adm()){kapali(c);return}
+  c.replaceChildren();admNot(c);fn(c,q);
+}
+function sponsorluk(c,q){
+  var hero=el('div','sp-hero');
+  hero.append(el('span','sp-chip',etiket()),el('h3',null,ad()));
+  if(q.slogan)hero.append(el('p','sl',q.slogan));
+  var pp=paras(q.hakkinda)[0];if(pp)hero.append(el('p',null,pp));
+  var b=el('div','sp-btns'),a1=el('a','btn grad',ad()+' tanıtım sayfası');a1.href='#/sorbil';
+  var a2=el('a','btn line',ad()+'’e git ↗');a2.href=go('sponsorluk');a2.target='_blank';a2.rel='sponsored noopener';
+  b.append(a1,a2);hero.append(b);c.append(hero);
+  var k=el('div','card');k.style.marginTop='18px';k.append(el('h3',null,'Sponsorluk nasıl işliyor?'));
+  var ul=el('ul','sp-list');
+  ['Laboratuvarlarda ve simülasyonlarda, yanlış yaptığın konuların ardından “'+etiket()+'” etiketli bir öneri çıkar.',
+   'Öneri, eksik konularını '+ad()+' üzerinde kapatmanı önerir. Tıklamak zorunda değilsin; laboratuvarlar ve simülasyonlar aynen çalışır.',
+   'Laboratuvardaki “Karnem” bölümü yanlışlarını, doğru cevapları ve eksik konularını gösterir. Bu kayıt yalnızca kendi cihazında tutulur.',
+   'Öneriye tıkladığında, hangi konudan geldiğin bağlantı adresiyle sponsora iletilir. Adın veya hesabın iletilmez.'
+  ].forEach(function(t){ul.append(el('li',null,t))});
+  k.append(ul);c.append(k);
+  var k2=el('div','card');k2.style.marginTop='18px';k2.append(el('h3',null,'Sponsor olmak ister misin?'),el('p',null,'Topluluğumuza destek olmak için bizimle iletişime geç.'));
+  var a3=el('a','btn',"İletişim");a3.href='#/katil';k2.append(a3);c.append(k2);
+}
+function sorbil(c,q){
+  var hero=el('div','sp-hero');
+  hero.append(el('span','sp-chip',etiket()),el('h3',null,ad()));
+  if(q.slogan)hero.append(el('p','sl',q.slogan));
+  var ps=paras(q.hakkinda);
+  if(ps.length)ps.forEach(function(t){hero.append(el('p',null,t))});
+  else hero.append(el('p',null,ad()+', Eko-Log’un sponsorudur. Tanıtım metni yakında burada yer alacak.'));
+  var m=Array.isArray(q.maddeler)?q.maddeler.filter(Boolean):[];
+  if(m.length){hero.append(el('h4',null,'Öne çıkanlar'));var ul=el('ul','sp-list');m.forEach(function(t){ul.append(el('li',null,t))});hero.append(ul)}
+  var b=el('div','sp-btns'),a=el('a','btn grad',ad()+'’e git ↗');a.href=go('tanitim');a.target='_blank';a.rel='sponsored noopener';b.append(a);hero.append(b);
+  c.append(hero);
+  var k=el('div','card');k.style.marginTop='18px';k.append(el('h3',null,'Eko-Log’da nasıl karşına çıkar?'),
+    el('p',null,'Laboratuvarlarda ve simülasyonlarda eksik kaldığın konuları görürsün. Ardından “'+etiket()+'” etiketli bir kart, bu konuları '+ad()+' üzerinde kapatmanı önerir.'));
+  var a2=el('a','btn line','Sponsorluk sayfası');a2.href='#/sponsorluk';k.append(a2);c.append(k);
+  c.append(el('p','sp-note','Bu sayfa sponsorluk kapsamında hazırlanmıştır.'));
+}
+function surfaces(){
+  var on=acik()||adm();
+  var f=D.querySelector('footer .wrap'),l=D.getElementById('sp-flink');
+  if(f&&on&&!l){l=el('a',null,'Sponsorluk');l.id='sp-flink';l.href='#/sponsorluk';l.style.marginLeft='12px';f.append(l)}
+  if(l)l.hidden=!on;
+  var home=D.querySelector('#p-home .app'),c=D.getElementById('sp-home');
+  if(home&&on&&!c){c=el('a','card sp-card');c.id='sp-home';c.href='#/sponsorluk';
+    var t=el('div');t.append(el('span','sp-chip',etiket()),el('b',null,'Eko-Log sponsoru: '+ad()),el('small',null,'Sponsorluk ve sponsor tanıtımı'));
+    c.append(t,el('span','btn',' Gör →'));home.append(c)}
+  if(c){c.hidden=!on;var b=c.querySelector('b');if(b)b.textContent='Eko-Log sponsoru: '+ad()}
+}
+function draw(){fill(P1,sponsorluk);fill(P2,sorbil);surfaces()}
+draw();
+D.addEventListener('eko:ready',function(){ready=true;draw()});
+setTimeout(function(){gecikti=true;draw()},4000);
+addEventListener('hashchange',function(){if(/^#\/(sponsorluk|sorbil)/.test(location.hash))draw()});
+new MutationObserver(function(){draw()}).observe(D.body,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+
 </body></html>
