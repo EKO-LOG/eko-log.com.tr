@@ -1845,6 +1845,7 @@ function norm(src){
   x.pg={};PG_IDS.forEach(k=>{x.pg[k]=PG_OFF.includes(k)?!!(s.pg&&s.pg[k]===true):!(s.pg&&s.pg[k]===false)});
   x.ft={};FT_IDS.forEach(k=>{x.ft[k]=!(s.ft&&s.ft[k]===false)});
   x.pw={on:!!(s.pw&&s.pw.on===true),code:String((s.pw&&s.pw.code)||'')};
+  x.sp=(()=>{const q=(s.sp&&typeof s.sp==='object')?s.sp:{},t=(v,d)=>{v=String(v==null?'':v).trim();return v||d};return{on:q.on===true,ad:t(q.ad,'Sorbil'),url:t(q.url,''),etiket:t(q.etiket,'Sponsor'),baslik:t(q.baslik,'Eksiklerini Sorbil ile kapat'),dugme:t(q.dugme,'Sorbil’de eksiklerimi kapat'),lab:q.lab!==false,sim:q.sim!==false}})();
   x.yz=(Array.isArray(s.yz)?s.yz:[]).filter(it=>it&&typeof it==='object');x.yz.forEach(it=>{if(it.id==null||it.id==='')it.id=uid();it.id=String(it.id)});
   x.xc=normXc(s.xc);
   x.b=Object.assign({on:false,text:''},s.b);x.b.on=!!x.b.on;x.b.text=String(x.b.text||'');
@@ -2053,7 +2054,7 @@ for(let n=1;n<=YY_N;n++){COLS['yy'+n]={
   label:x=>x.title,sub:x=>x.kind,img:1,imgs:1,blocks:1,hideCover:1,imgsLabel:'Yazı içi fotoğraflar',imgsHint:'Kartta görünmez; yazı açılınca içinde gösterilir. Metnin içinde “[foto 1]” yazan boş bir satır, o fotoğrafı tam o yere koyar.',
   empty:'Henüz yazı yok. Bu yayının sayfasında görünecek ilk yazıyı ekle.',
   note:'Yayın sitede kapalıysa bu yazılar ziyaretçilere görünmez. Yukarıdaki anahtarla yayını açınca kartlar sitede çıkar; karta basınca yazı tam sayfa açılır.'}}
-const SEC={banner:w=>w.b,n:w=>w.n,dg:w=>w.dg,e:w=>w.e,fme:w=>w.fme,konf:w=>w.konf,yz:w=>w.yz,sayilar:w=>w.sayi,archive:w=>w.c.archive,gallery:w=>w.c.gallery,texts:w=>w.t,blocks:w=>[w.d,w.i],sozluk:w=>w.sz,meslek:w=>w.ms,pmeslek:w=>[w.show.kt],ex:w=>[w.ex,w.show.ex],gs:w=>[w.gs,w.show.gs],hk:w=>w.hk,ka:w=>w.ka,se:w=>w.se,ansiklopedi:w=>[w.sz,w.ka,w.se,w.ki,w.kb],ki:w=>w.ki,kb:w=>w.kb,yb:w=>w.yb,kesfet:w=>w.ks,sims:w=>Object.keys(w.i).filter(k=>k.startsWith('sim-')).sort().map(k=>[k,w.i[k]]),fb:w=>w.fb,links:w=>[w.w,w.ig,w.li],xplus:w=>w.xp,etkpg:w=>[w.pg,w.yb.on],ozellik:w=>w.ft,labsifre:w=>w.pw,xptakvim:w=>w.xt,'xc-ulke':w=>w.xc.ulke,'xc-urun':w=>w.xc.urun,'xc-turkiye':w=>w.xc.turkiye,'xc-grafik':w=>w.xc.grafik,'xc-ceviri':w=>[w.xc.ceviri,w.xc.ceviri_t],'xc-arastirma':w=>[w.xc.arastirma,w.xc.arastirma_hide],'xc-arastirma2':w=>[w.xc.arastirma,w.xc.arastirma_hide],'xc-kalkinma':w=>w.xc.kalkinma,'xc-girisim':w=>[w.xc.gk,w.xc.gt,w.xc.gp,w.xc.gh],gborsa:w=>[],fm:w=>w.fm};
+const SEC={banner:w=>w.b,n:w=>w.n,dg:w=>w.dg,e:w=>w.e,fme:w=>w.fme,konf:w=>w.konf,yz:w=>w.yz,sayilar:w=>w.sayi,archive:w=>w.c.archive,gallery:w=>w.c.gallery,texts:w=>w.t,blocks:w=>[w.d,w.i],sozluk:w=>w.sz,meslek:w=>w.ms,pmeslek:w=>[w.show.kt],ex:w=>[w.ex,w.show.ex],gs:w=>[w.gs,w.show.gs],hk:w=>w.hk,ka:w=>w.ka,se:w=>w.se,ansiklopedi:w=>[w.sz,w.ka,w.se,w.ki,w.kb],ki:w=>w.ki,kb:w=>w.kb,yb:w=>w.yb,kesfet:w=>w.ks,sims:w=>Object.keys(w.i).filter(k=>k.startsWith('sim-')).sort().map(k=>[k,w.i[k]]),fb:w=>w.fb,links:w=>[w.w,w.ig,w.li],xplus:w=>w.xp,etkpg:w=>[w.pg,w.yb.on],ozellik:w=>w.ft,labsifre:w=>w.pw,sponsor:w=>w.sp,xptakvim:w=>w.xt,'xc-ulke':w=>w.xc.ulke,'xc-urun':w=>w.xc.urun,'xc-turkiye':w=>w.xc.turkiye,'xc-grafik':w=>w.xc.grafik,'xc-ceviri':w=>[w.xc.ceviri,w.xc.ceviri_t],'xc-arastirma':w=>[w.xc.arastirma,w.xc.arastirma_hide],'xc-arastirma2':w=>[w.xc.arastirma,w.xc.arastirma_hide],'xc-kalkinma':w=>w.xc.kalkinma,'xc-girisim':w=>[w.xc.gk,w.xc.gt,w.xc.gp,w.xc.gh],gborsa:w=>[],fm:w=>w.fm};
 for(let n=1;n<=YY_N;n++)SEC['yy'+n]=w=>w.yy[n-1];
 function diffList(a,b){
   const am=new Map(a.map(x=>[String(x.id),x])),bm=new Map(b.map(x=>[String(x.id),x]));
@@ -2091,6 +2092,7 @@ function summarize(){
   PG_IDS.forEach(k=>{if(a.pg[k]!==b.pg[k])out.push((YP_PG.includes(k)?'Gazete ve Dergi “'+YP_NAME[k]:'Etkinlikler “'+EV_NAME[k])+'” sayfası '+(b.pg[k]?'sitede açılacak':'sitede kapatılacak'))});
    FT_IDS.forEach(k=>{if((a.ft||{})[k]!==(b.ft||{})[k])out.push('Özellik “'+FT_NAME[k]+'” '+(b.ft[k]?'sitede açılacak':'sitede kapatılacak'))});
    {const pa=a.pw||{},pb=b.pw||{};if(!!pa.on!==!!pb.on)out.push('Laboratuvar şifresi '+(pb.on?'açılacak':'kapatılacak'));else if((pa.code||'')!==(pb.code||''))out.push('Laboratuvar şifresi değiştirilecek')}
+   {const sa=a.sp||{},sb=b.sp||{};if(!!sa.on!==!!sb.on)out.push('Sponsorluk ('+(sb.ad||'Sorbil')+') '+(sb.on?'sitede açılacak':'sitede kapatılacak'));else if(JSON.stringify(sa)!==JSON.stringify(sb))out.push('Sponsorluk ayarları değiştirilecek')}
   SAYI_KEYS.forEach(k=>{if(a.sayi[k]!==b.sayi[k])out.push(sayiAd(k,b)+' sayı numarası: '+(b.sayi[k]||'otomatik'))});
   if(!same(a.yo,b.yo))out.push('Gazete ve Dergi sayfasındaki kutu sırası değişti');
   XCK.forEach(k=>{if(!same(a.xc[k],b.xc[k]))out.push('“'+XCT[k]+'” içeriği değişti')});if(a.xc.arastirma_hide!==b.xc.arastirma_hide)out.push('Ortak Araştırma örnek ilanları '+(b.xc.arastirma_hide?'gizlenecek':'gösterilecek'));
@@ -2185,7 +2187,7 @@ let NAV=[
   {g:'Kalkınma',items:[['xc-kalkinma','İl dosyaları']]},
   {g:'Girişimcilik',items:[['gborsa','Fikir Borsası ilanları'],['xc-girisim','Atölye içerikleri']]},
   {g:'Üye Alanı',items:[['teachers','Hocalar'],['xplus','Sayfa anahtarları'],['xpmentor','Mezun ve Mentor'],['xpnot','Not Paylaşımı'],['xpveri','Veri Analizi'],['xptakvim','Resmî sınav takvimi']]},
-  {g:'Site',items:[['sayfalar','Sayfa haritası'],['kapat','Sayfa kapatma'],['labsifre','Laboratuvar şifresi'],['botbilgi','Eko Bot bilgisi'],['texts','Site metinleri'],['blocks','Örnek içerikler'],['stats','İstatistikler'],['links','Bağlantılar'],['ozellik','Özellik anahtarları'],['settings','Ayarlar ve yedek']]}
+  {g:'Site',items:[['sayfalar','Sayfa haritası'],['kapat','Sayfa kapatma'],['labsifre','Laboratuvar şifresi'],['sponsor','Sponsorluk'],['botbilgi','Eko Bot bilgisi'],['texts','Site metinleri'],['blocks','Örnek içerikler'],['stats','İstatistikler'],['links','Bağlantılar'],['ozellik','Özellik anahtarları'],['settings','Ayarlar ve yedek']]}
 ];
 const VIEWS={};
 const yyNav=(id,t)=>{const m=/^yy(\d+)$/.exec(id);if(!m||!S.work||!S.work.yy)return t;const p=S.work.yy[+m[1]-1];return yyName(p,+m[1])+(p&&p.on?'':' · kapalı')};
@@ -6104,6 +6106,56 @@ VIEWS.labsifre=()=>{
     h('p',{class:'hint',text:'Bu şifre sitenin açık veri dosyasında (content.json) yazılı durur; teknik bilgisi olan biri görebilir. Üye girişinin yerine geçmez, yalnızca laboratuvara göz atan gelişigüzel kişileri yavaşlatır.'}),
     h('p',{class:'hint',style:'margin-top:8px',text:'Şifre yalnızca laboratuvar giriş sayfasında (iibf-laboratuvar.html) sorulur. Bölüm laboratuvarlarının adresi doğrudan açılırsa sorulmaz.'}),
     h('p',{class:'hint',style:'margin-top:8px',text:'Değişiklik “Gözden geçir ve yayınla” ile sitede etkili olur.'})));
+  upd();return root;
+};
+
+/* ---------- Sponsorluk (content.json → sp) ---------- */
+VIEWS.sponsor=()=>{
+  const w=S.work;if(!w.sp)w.sp={on:false,ad:'Sorbil',url:'',etiket:'Sponsor',baslik:'Eksiklerini Sorbil ile kapat',dugme:'Sorbil’de eksiklerimi kapat',lab:true,sim:true};
+  const q=w.sp;
+  const root=h('div',{class:'stack'},pageHead('Sponsorluk','Laboratuvarlarda ve simülasyonlarda, öğrencinin yanlış yaptığı konuların ardından “Sponsor” etiketli bir öneri kartı gösterilir. Kart, eksiklerin sponsorun sayfasında kapatılmasını önerir. Kapalıyken sitede hiçbir yerde görünmez.'));
+  const sw=h('input',{type:'checkbox',checked:q.on,'aria-label':'Sponsor kartlarını göster'}),st=h('span');
+  const msg=h('p',{class:'hint'});
+  const prev=h('div',{class:'panel'});
+  const okUrl=()=>/^https:\/\/\S+$/i.test(q.url||'');
+  const upd=()=>{
+    st.textContent=q.on?'Açık':'Kapalı';
+    msg.textContent=q.on&&!okUrl()?'Sponsor açık görünüyor ama bağlantı geçerli değil (https:// ile başlamalı). Bağlantı geçerli olana kadar kart sitede gösterilmez.':(q.on?'':'Şu an kapalı: kartlar ve laboratuvardaki “Karnem” bölümü ziyaretçilere görünmez.');
+    const tag=h('span',{text:q.etiket||'Sponsor',style:'display:inline-block;font:700 10px/1 system-ui;letter-spacing:.08em;text-transform:uppercase;border:1px solid #a86d00;border-radius:4px;padding:3px 6px;color:#a86d00'});
+    prev.replaceChildren(h('h3',{text:'Önizleme'}),
+      h('div',{style:'border:1px solid #f0b429;background:#fff6dc;color:#1b1400;border-radius:14px;padding:14px 16px 16px;max-width:460px'},
+        tag,h('div',{text:q.baslik||'',style:'font:800 17px/1.25 system-ui;margin:8px 0 4px'}),
+        h('p',{text:'3 yanlışın var; en çok zorlandığın konu Arz–Talep. Bu eksiği '+(q.ad||'Sponsor')+' üzerinde çalışarak kapatabilirsin.',style:'margin:0 0 12px;font-size:14px;line-height:1.5;color:#3a2e0a'}),
+        h('span',{text:(q.dugme||'')+' →',style:'display:inline-block;background:#f0b429;color:#1b1400;font:800 14px system-ui;border-radius:999px;padding:10px 18px'})));
+  };
+  sw.addEventListener('change',()=>{q.on=sw.checked;upd();touch();toast(q.on?'Sponsor açıldı. Yayınlayınca sitede etkili olur.':'Sponsor kapatıldı. Yayınlayınca sitede etkili olur.')});
+  root.append(h('div',{class:'panel'},h('label',{class:'switch'},sw,h('span',{class:'tr'}),st),msg));
+  const fld=(lbl,key,ph,max,id)=>{
+    const i=h('input',{type:'text',id,value:q[key]||'',placeholder:ph||'',maxlength:String(max||120),autocomplete:'off',spellcheck:'false'});
+    i.addEventListener('input',()=>{q[key]=i.value.trim();upd();touch()});
+    return h('div',{class:'fld'},h('label',{for:id,text:lbl}),i);
+  };
+  const chk=(lbl,key,id)=>{
+    const c=h('input',{type:'checkbox',id,checked:q[key]!==false});
+    c.addEventListener('change',()=>{q[key]=c.checked;upd();touch()});
+    return h('label',{for:id,class:'row',style:'gap:8px;align-items:flex-start;flex-wrap:nowrap'},c,h('span',{text:lbl}));
+  };
+  root.append(h('div',{class:'panel'},h('h3',{text:'Sponsor bilgileri'}),
+    fld('Sponsor adı','ad','Sorbil',40,'spad'),
+    fld('Bağlantı (https://…)','url','https://',300,'spurl'),
+    fld('Etiket','etiket','Sponsor',20,'spet'),
+    fld('Kart başlığı','baslik','Eksiklerini Sorbil ile kapat',80,'spbs'),
+    fld('Düğme metni','dugme','Sorbil’de eksiklerimi kapat',60,'spdg'),
+    h('div',{class:'row'},h('button',{class:'btn sm',type:'button',text:'Sorbil varsayılanlarını yükle',onclick:()=>{
+      Object.assign(q,{ad:'Sorbil',etiket:'Sponsor',baslik:'Eksiklerini Sorbil ile kapat',dugme:'Sorbil’de eksiklerimi kapat'});touch();render();toast('Varsayılan metinler yüklendi. Bağlantı değişmedi.')}}))));
+  root.append(h('div',{class:'panel'},h('h3',{text:'Nerede görünsün'}),
+    chk('Laboratuvarlar: test sonu, yanlış cevabın altı ve “Karnem” bölümü','lab','splab'),
+    chk('Simülasyonlar: sonuç ve karne ekranları','sim','spsim')));
+  root.append(prev);
+  root.append(h('div',{class:'panel'},h('h3',{text:'Bilmen gerekenler'}),
+    h('p',{class:'hint',text:'Kartlar “Sponsor” etiketiyle gösterilir ve sponsorun ne sunduğuna dair ek bir iddia içermez. Metin yalnızca öğrencinin eksik kaldığı konuyu ve sponsorun bağlantısını gösterir.'}),
+    h('p',{class:'hint',style:'margin-top:8px',text:'Bağlantıya konu ve sayfa bilgisi eklenir (utm_source=eko-log, utm_content=konu). Sponsor bu sayede hangi konudan geldiklerini görebilir.'}),
+    h('p',{class:'hint',style:'margin-top:8px',text:'Değişiklik “Gözden geçir ve yayınla” ile content.json dosyasındaki “sp” bölümüne yazılır. Sayfalar bu ayarı en fazla 5 dakikada bir yeniler.'})));
   upd();return root;
 };
 
