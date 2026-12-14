@@ -18,7 +18,6 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Ticaret Yolları ve Jeo-Ekonomi Haritası","url":"https://eko-log.com.tr/ticaret-yollari.html","inLanguage":"tr","isPartOf":{"@type":"WebSite","name":"Eko-Log","url":"https://eko-log.com.tr/"}}</script>
 <script>(function(){try{var r=document.documentElement,g=function(k){return localStorage.getItem(k)},t=g("eko-tema");if(t==="dark"||t==="light")r.setAttribute("data-theme",t);r.setAttribute("data-fs",+g("eko-fs")||0);if(g("eko-hc")==="1")r.setAttribute("data-hc","1");if(g("eko-rm")==="1")r.setAttribute("data-rm","1")}catch(e){}})();</script>
 <script>document.documentElement.classList.add("js")</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
 <style>
 :root{--red:#c4202e;--bg:#fbf6f7;--surf:#fff;--ink:#1d1526;--mut:#6a5f76;--line:#eee3e6;--soft:#f5ecef;--g1:#c4202e;--g2:#ff7a45;--glass:rgba(255,255,255,.72);--sf:var(--surf);--tx:var(--ink);--mu:var(--mut);--ln:var(--line);--gl:var(--soft);--ac:#0e9aa7;--br:#ff7a45;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -273,7 +272,61 @@ button.gp{cursor:pointer}button.gp:hover{background:rgba(255,255,255,.28)}
 
 
 .lm-r{display:grid;grid-template-columns:130px 1fr 44px;align-items:center;gap:8px;margin:6px 0;font-size:14px}.lm-r i{display:block;height:14px;border-radius:99px;background:linear-gradient(90deg,var(--g1),var(--g2))}.lm-r b{text-align:right}.rk{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;background:var(--soft);white-space:nowrap}.rk.h{background:#ffe3e0;color:#7a1f26}.rk.o{background:#fff1d6;color:#7a4a00}.rk.d{background:#e2f3e6;color:#1d5a2e}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rk.h{background:#3a1b2c;color:#ffb3ba}:root:not([data-theme="light"]) .rk.o{background:#3a2d12;color:#ffd58a}:root:not([data-theme="light"]) .rk.d{background:#16301f;color:#9fe0b0}}:root[data-theme="dark"] .rk.h{background:#3a1b2c;color:#ffb3ba}:root[data-theme="dark"] .rk.o{background:#3a2d12;color:#ffd58a}:root[data-theme="dark"] .rk.d{background:#16301f;color:#9fe0b0}@media(max-width:520px){.lm-r{grid-template-columns:92px 1fr 40px}}
-.skip-l{position:absolute;left:8px;top:-60px;z-index:999;background:#fff;color:#111;padding:10px 14px;border-radius:10px;font-weight:600}.skip-l:focus{top:8px}
+
+/* ===== Çekmeceli menü (ana sitedeki gibi): yuvarlak logo + Eko-Log; sağdan açılır ===== */
+.bm-nav .mbtn{flex:none;width:44px;height:44px;margin:-2px 0;padding:0;border:0;border-radius:50%;background:transparent;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bm-nav .mbtn img{display:block;width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(255,122,69,.6);transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .25s}
+.bm-nav .mbtn:active img{transform:scale(.9)}
+.bm-nav .mbtn[aria-expanded="true"] img{box-shadow:0 0 0 3px var(--g2)}
+.bm-nav .bm-marka{margin-left:2px;letter-spacing:.01em}
+.bm-nav .tbtn{margin-left:auto}
+body.dm-lock{overflow:hidden}
+.dm{position:fixed;inset:0;z-index:99990;visibility:hidden;pointer-events:none;transition:visibility 0s linear .38s}
+.dm.open{visibility:visible;pointer-events:auto;transition-delay:0s}
+.dm-ov{position:absolute;inset:0;background:rgba(20,8,24,.58);opacity:0;transition:opacity .3s ease;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.dm.open .dm-ov{opacity:1}
+.dm-panel{position:absolute;top:0;right:0;bottom:0;width:min(86vw,440px);display:flex;flex-direction:column;background:var(--surf);color:var(--ink);border-left:1px solid var(--line);box-shadow:-24px 0 60px -20px rgba(0,0,0,.55);transform:translateX(100%);transition:transform .38s cubic-bezier(.22,1,.36,1);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.dm.open .dm-panel{transform:none}
+.dm-top{display:flex;align-items:center;gap:12px;padding:12px 14px 12px 20px;border-bottom:1px solid var(--line)}
+.dm-top img{width:34px;height:34px;border-radius:50%;background:#fff;flex:none;box-shadow:0 0 0 1.5px var(--g2)}
+.dm-top b{flex:1;font:800 21px/1 "Bricolage Grotesque","Trebuchet MS",sans-serif;letter-spacing:-.02em;background:linear-gradient(120deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dm-top b::after{content:" · Menü";font:400 15px system-ui,sans-serif;letter-spacing:0;-webkit-text-fill-color:var(--mut);color:var(--mut)}
+.dm-x{flex:none;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:var(--soft);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.dm-x:active{transform:scale(.9)}.dm-x svg{width:18px;height:18px}
+.dm-list{list-style:none;margin:0;padding:6px 0;flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.dm-list li{margin:0;border-bottom:1px solid var(--line)}
+.dm-list a{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:10px 20px;color:var(--ink);text-decoration:none;font:500 17px/1.3 "Instrument Sans",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;transition:background-color .2s}
+.dm-list a:hover{background:var(--soft)}
+.dm-list a:focus-visible,.dm-tg:focus-visible,.dm-x:focus-visible{outline:3px solid var(--g2);outline-offset:-3px}
+.dm-list a.on{font-weight:700;color:var(--g1)}
+.dm-row:has(>a.on){background:var(--soft)}
+.dm-list a.on::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:4px;border-radius:0 4px 4px 0;background:linear-gradient(180deg,var(--g1),var(--g2))}
+.dm-list svg{width:18px;height:18px;flex:none;opacity:.7}
+.dm-row{display:flex;align-items:center}
+.dm-row>a{flex:1 1 auto;min-width:0}
+.dm-row>a:only-child{padding-right:26px}
+.dm-list .dm-tg{flex:none;width:34px;height:34px;margin:0 16px 0 4px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;transition:background-color .2s,transform .3s cubic-bezier(.22,1,.36,1)}
+.dm-list .dm-tg svg{width:15px;height:15px;opacity:1;transition:transform .32s cubic-bezier(.22,1,.36,1)}
+.dm-list .dm-tg:active{transform:scale(.9)}
+.dm-item.open>.dm-row .dm-tg{background:linear-gradient(135deg,var(--g1),var(--g2));border-color:transparent;color:#fff}
+.dm-item.open>.dm-row .dm-tg svg{transform:rotate(180deg)}
+.dm-sub-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s cubic-bezier(.22,1,.36,1)}
+.dm-item.open>.dm-sub-wrap{grid-template-rows:1fr}
+.dm-list .dm-sub{position:relative;list-style:none;margin:0;padding:0;min-height:0;overflow:hidden;visibility:hidden;background:var(--bg);transition:visibility 0s linear .32s}
+.dm-item.open>.dm-sub-wrap>.dm-sub{visibility:visible;transition-delay:0s}
+.dm-list .dm-sub::before{content:"";position:absolute;left:28px;top:8px;bottom:8px;width:2px;border-radius:2px;background:var(--line)}
+.dm-list .dm-sub li{border:0}
+.dm-list .dm-sub a{min-height:44px;padding:8px 20px 8px 48px;font-size:15.5px;font-weight:400;color:var(--mut)}
+.dm-list .dm-sub a:hover{color:var(--ink)}
+.dm-list .dm-sub a.on{font-weight:700;color:var(--g1)}
+.dm-list .dm-sub a.on::before{left:26px;top:12px;bottom:12px;width:5px}
+.dm-foot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-top:1px solid var(--line);color:var(--mut);font:600 14px system-ui,sans-serif}
+.dm-seg{display:flex;padding:3px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+.dm-seg button{border:0;background:none;color:var(--mut);font:600 14px system-ui,sans-serif;padding:7px 14px;border-radius:9px;cursor:pointer}
+.dm-seg button[aria-pressed="true"]{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff}
+.dm-seg button:focus-visible{outline:2px solid var(--g2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.dm,.dm-ov,.dm-panel,.dm-sub-wrap,.dm-list .dm-sub,.dm-list .dm-tg,.dm-list .dm-tg svg{transition:none}}
+@media print{.dm,.bm-nav .mbtn{display:none!important}}
 </style>
 <style>
 
@@ -792,7 +845,6 @@ main{max-width:1440px;margin:0 auto;padding:0 18px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/1.6.9/topojson.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/datamaps/0.5.9/datamaps.world.min.js"></script>
 </head><body>
-<a class="skip-l" href="#icerik">İçeriğe geç</a>
 <div class="bm-hero">
 <svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <rect width="1200" height="560" fill="#2a0b22"/><path d="M0 400 220 250 340 330 560 170 780 340 940 240 1200 380V560H0Z" fill="#4a1230"/><path d="M380 560 790 120 880 210 930 180 1200 440V560Z" fill="#35102a"/><path d="M790 120 722 193 766 183 790 215 818 180 858 188Z" fill="#ffd9c7"/><path d="M0 470 260 370 470 450 700 400 940 490 1200 430V560H0Z" fill="#1a0b1f"/><rect width="1200" height="560" fill="#000" opacity=".12"/>
@@ -802,10 +854,11 @@ main{max-width:1440px;margin:0 auto;padding:0 18px}
 <i class="bm-glow a"></i><i class="bm-glow b"></i>
 <div class="bm-ic">
 <nav class="bm-nav" aria-label="Sayfa menüsü">
+<button type="button" class="mbtn" id="mbtn" aria-label="Menüyü aç" title="Menü" aria-haspopup="dialog" aria-expanded="false" aria-controls="dmenu"></button>
 <a class="bm-marka" href="index.html">Eko-Log</a>
-<div class="bm-menu"><a href="#harita">Harita</a><a href="#harita" data-bm="akis">Akışlar</a><a href="#harita" data-bm="ulke">Ülkeler</a><a href="#harita" data-bm="route">Rota</a><a href="#harita" data-bm="sim">Kapatma</a><a href="#analiz" data-bmm="koridor">Koridorlar</a><a href="#analiz" data-bmm="aktor">Aktörler</a><a href="#analiz" data-bmm="bagim">Bağımlılık</a><a href="#analiz" data-bmm="donum">Dönüm noktaları</a><a href="#analiz" data-bmm="vade">Kısa/uzun vade</a><a href="#analiz" data-bmm="denge">Dengeler</a><a href="#analiz" data-bmm="kisit">Engeller</a><a href="#analiz" data-bmm="iklim">İklim ve yeşil enerji</a><a href="#analiz" data-bmm="liman">Limanlar</a><a href="#analiz">Analiz</a><a href="#hesap">Hesap</a><a href="index.html#/piyasa">Veri ve Pariteler</a></div>
 <button class="tbtn" id="thm" type="button" aria-label="Tema değiştir">◐</button>
 </nav>
+<header id="site-hd" hidden><div class="bar"><a class="brand" href="index.html"><img src="data:image/jpeg;base64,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" alt="Eko-Log logosu"><span>Eko-Log</span></a><nav aria-label="Ana menü"><a href="simulasyon-merkezi.html">Simülasyon Merkezi</a><a href="index.html#/meslekler">Meslekler</a><a href="ansiklopedi.html#/ansiklopedi">İktisadi Ansiklopedi</a><a href="index.html#/piyasa">Veri ve Pariteler</a><a href="kalkinma/">Kalkınma</a><a href="index.html#/yayin">Gazete ve Dergi</a><a href="gundem.html">Gündem</a><a href="index.html#/etkinlik">Topluluk</a><a href="eko-bot.html">Eko Can</a><a href="index.html#/katil">Katıl</a></nav></div></header>
 </div>
 <div class="bm-ic bm-giris">
 <span class="bm-pill">Eko-Log · Jeo-Ekonomi</span>
@@ -832,12 +885,13 @@ main{max-width:1440px;margin:0 auto;padding:0 18px}
 <article class="kart rv"><span class="n">11</span><span class="ik" aria-hidden="true">⏳</span><h3>Kısa ve uzun vade</h3><p>Bir karar ya da şok ilk aylarda ne yaptı, yıllar içinde ne kalıcılaştı?</p><a class="bm-btn hafif kucuk" href="#analiz" data-bmm="vade">İki vadeyi aç</a></article>
 <article class="kart rv"><span class="n">12</span><span class="ik" aria-hidden="true">⚖️</span><h3>Denge kartları</h3><p>Büyüme ile fiyat istikrarı, esneklik ile hukuki belirlilik gibi hedefler birbirini nasıl zorlar?</p><a class="bm-btn hafif kucuk" href="#analiz" data-bmm="denge">Dengeleri aç</a></article>
 <article class="kart rv"><span class="n">13</span><span class="ik" aria-hidden="true">🚧</span><h3>Kısıt ve engeller</h3><p>Bir yatırımın ya da reformun önünde hangi hukuki, finansal, lojistik ve kapasite engelleri var?</p><a class="bm-btn hafif kucuk" href="#analiz" data-bmm="kisit">Haritayı aç</a></article>
-<article class="kart rv"><span class="n">14</span><span class="ik" aria-hidden="true">🌍</span><h3>İklim ve yeşil enerji</h3><p>SKDM maliyet hesaplayıcısı, AB ve Türkiye iklim politikaları, yenilenebilir yatırımlar ve kritik mineraller tek sayfada; yeşil koridorlar ve elektrik bağlantıları da dahil.</p><a class="bm-btn hafif kucuk" href="#analiz" data-bmm="iklim">İncele</a></article>
-<article class="kart rv"><span class="n">15</span><span class="ik" aria-hidden="true">⚓</span><h3>Limanlar</h3><p>Dünyanın en yoğun limanları, grev, bekleme süresi ve ABD liman ücreti riskleri, Türkiye’nin limanları ve geçitlerle bağları.</p><a class="bm-btn hafif kucuk" href="#analiz" data-bmm="liman">Limanlara bak</a></article>
+<article class="kart rv"><span class="n">14</span><span class="ik" aria-hidden="true">🌍</span><h3>İklim politikaları</h3><p>SKDM, AB ETS, IMO ve Türkiye ETS ticaret maliyetini nasıl değiştiriyor?</p><a class="bm-btn hafif kucuk" href="#analiz" data-bmm="iklim">İncele</a></article>
+<article class="kart rv"><span class="n">15</span><span class="ik" aria-hidden="true">☀️</span><h3>Yenilenebilir yatırım</h3><p>Türkiye’nin güneş-rüzgâr hedefleri, YEKA ve enerji güvenliği bağı.</p><a class="bm-btn hafif kucuk" href="#analiz" data-bmm="yenil">İncele</a></article>
+<article class="kart rv"><span class="n">16</span><span class="ik" aria-hidden="true">⚓</span><h3>Limanlar</h3><p>Dünyanın en yoğun limanları, grev, bekleme süresi ve ABD liman ücreti riskleri, Türkiye’nin limanları ve geçitlerle bağları.</p><a class="bm-btn hafif kucuk" href="#analiz" data-bmm="liman">Limanlara bak</a></article>
 </div>
 </div>
 
-<main id="icerik" tabindex="-1">
+<main>
 <div class="bm-baslik bm-blok rv" id="harita"><span class="bm-ey">Harita</span><h2>Ticaret yolları ve jeo-ekonomi</h2><p>Bir görünüm seç; bir yola, boğaza, hatta ya da ülkeye dokun. Ayrıntılar yandaki panelde açılır.</p></div>
 <section id="s14" class="on">
 <div id="jx">
@@ -1644,18 +1698,6 @@ const dzFold=s=>s.toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g,""
 function dzRel(cc){
 const a=(cc||[]).filter((k,i,l)=>DOS[k]&&l.indexOf(k)===i);
 return a.length?`<h4>İlgili ülke dosyaları</h4>${links(a.map(k=>link("k:"+k,CN[k])))}`:""}
-const CHKD=new Date(2026,11,14);
-function freshAge(){const d=Math.floor((Date.now()-CHKD.getTime())/864e5);return d<0?"":d===0?" · bugün":" · "+d+" gün önce"+(d>30?". Rakamlar eskimiş olabilir, kaynak bağlantılarından güncelleyin":"")}
-function freshP(){const d=Math.floor((Date.now()-CHKD.getTime())/864e5);return`<p class="${d>30?"jx-note":"jx-m"}"><b>Kontrol tarihi:</b> 14 Aralık 2026${freshAge()}. Kaynaklar her kartın altında; veriler değişebilir.</p>`}
-const EUK="AUT BEL BGR HRV CYP CZE DNK EST FIN FRA DEU GRC HUN IRL ITA LVA LTU LUX NLD POL PRT ROU SVK SVN ESP SWE".split(" ");
-const CLM={
-TUR:{l:["Yenilenebilirin elektrik kurulu gücündeki payı %63 (Bakan Kurum’un açıklaması); üretim payı için TEİAŞ ve EPDK verisine bakın.","Ember, 2025’te Türkiye’de hidroelektrik üretiminde 17 TWh düşüş kaydetti.","İklim Kanunu Temmuz 2025’te yürürlüğe girdi (2053 net sıfır); ETS yönetmeliği 27 Ağustos 2026’da yayımlandı.","AB’ye çelik, alüminyum, çimento ve gübre satan ihracatçılar SKDM kapsamında."],s:["kurum","ember26","embr","oecd"]},
-CHN:{l:["2025’te elektriğin %58’i fosil, %54’ü kömürdü; rüzgâr ve güneş payı %22 ile rekor kırdı (2024’te %18).","Dünya güneş kurulumlarının %58’i, rüzgâr kurulumlarının %72’si Çin’de yapıldı (2025).","IEA’ya göre kömürün payı 2015’te %70’ten 2025’te %55’e indi."],s:["embmaj","ieages"]},
-IND:{l:["Kömür 2025’te elektriğin %71’ini sağladı (2024’te %74, 2015’te %76).","Hindistan ilk kez ABD’den daha fazla yeni güneş kapasitesi kurdu (2025)."],s:["ieages","ember26"]},
-GBR:{l:["Birleşik Krallık kendi ETS’ini işletiyor; AB–BK ETS bağlantısı gündemde, zamanlaması belirsiz.","SKDM’de BK’de ödenen karbon fiyatı, BK kaynaklı malların AB maliyetinden düşülüyor."],s:["abn","spuk"]}};
-const CLEU={l:["AB ETS kapsamında ve SKDM’yi uygulayan tarafta.","Avrupa’da kömürün payı 2005’te %25’ten 2025’te %13’e, AB-27’de %9,2’ye indi (Ember)."],s:["oecd","dte"]};
-function climBlock(k){const c=CLM[k]||(EUK.indexOf(k)>-1?CLEU:null);if(!c)return"";
-return`<div class="jx-now"><b>İklim ve elektrik</b><ul class="fl-facts">${c.l.map(x=>`<li>${h(x)}</li>`).join("")}</ul><p class="jx-m">Dünya ortalaması (2025): yenilenebilir %34, temiz kaynaklar (nükleer dahil) %43, güneş ve rüzgâr %17.</p>${srcOf(c.s.concat(["embw"]))}<div class="jx-links"><button type="button" class="st jx-l" data-bmm="iklim" data-go="ik-hes">SKDM maliyet hesabı</button><button type="button" class="st jx-l" data-bmm="iklim" data-go="ik-yen">Yenilenebilir bölümü</button></div></div>`}
 function dzCard(k,mapHtml){
 const d=DOS[k];
 if(!d)return`<p class="jx-m">Bu alan için ayrı bir siyasi dosya hazırlanmadı.</p>${mapHtml}`;
@@ -1673,7 +1715,7 @@ if(tab==="now"){
  if(d.src.length)t+=`<details class="dz-src"><summary>Kaynaklar (${d.src.length})</summary><ul>${d.src.map(s=>`<li><a href="${h(s[1])}" target="_blank" rel="noopener">${h(s[0])}</a><small>${dzDate(s[2])}</small></li>`).join("")}</ul></details>`;
 }else if(tab==="tarih"){
  t+=`<p>${h(d.hsum)}</p><ol class="dz-time">${d.hist.map(e=>`<li><b>${h(e[0])}</b><span>${h(e[1])}</span></li>`).join("")}</ol><p class="jx-m">Tarih özeti genel bilgiye dayanır; maddeler kaynaklarla tek tek doğrulanmadı. Ödevde kullanmadan önce bir başvuru kaynağından teyit et.</p>`;
-}else t+=`<div class="jx-now"><b>Ticaret ve enerji açısından</b><p>${h(d.trade)}</p></div>${climBlock(k)}${mapHtml}`;
+}else t+=`<div class="jx-now"><b>Ticaret ve enerji açısından</b><p>${h(d.trade)}</p></div>${mapHtml}`;
 return t}
 /* yıl ekine uygun ayrılma eki: 2024’ten, 2019’dan */
 function dzSuf(y){const n=+y,u=n%10,o=n%100;
@@ -1700,51 +1742,6 @@ dzList()}
 
 /* ================= ENERJİ AKIŞLARI (veri) ================= */
 const FS={
-mba25:["Port Technology · Mombasa 2025’te 2,1 milyon TEU","https://www.porttechnology.org/port-of-mombasa-hits-2-1-million-teus-in-2025/","2026"],
-san25:["Porto de Santos · 2025 yılı sonuçları (Portekizce)","https://www.portodesantos.com.br/2026/01/15/porto-de-santos-confirma-recorde-anual-e-fecha-2025-com-1864-milhoes-de-toneladas-movimentadas/","15 Ocak 2026"],
-gen25:["India Seatrade News · Cenova limanları 2025’te 3 milyon TEU","https://indiaseatradenews.com/genoa-port-record-3m-teu-container-volume-in-2025/","Şubat 2026"],
-tyo25:["Merxwire · Japonya limanları 2025 (MLIT ön verisi)","https://merxwire.com/30545/japans-container-port-throughput-rises-1-8-in-2025-tokyo-port-remains-no-1/","27 Ağustos 2026"],
-khi26:["Dawn · Karaçi Limanı’nda rekor konteyner","https://www.dawn.com/news/2009363","Haziran 2026"],
-ngr25:["TheCable · Nijerya limanları 2025 (NPA raporu)","https://www.thecable.ng/npa-cargo-throughput-rose-24-8-to-129-3m-tonnes-in-2025/","4 Mart 2026"],
-uspa25:["Ukrayna Deniz Limanları İdaresi · 2025 sonuçları","https://www.uspa.gov.ua/?p=5261","15 Ocak 2026"],
-hdn31:["Hürriyet Daily News · COP31’de 36 gündem maddesinde uzlaşı","https://www.hurriyetdailynews.com/cop31-reaches-agreement-on-36-issues-despite-final-pact-deadlock-229779","Kasım 2026"],
-wei26:["IEA · World Energy Investment 2026","https://iea.blob.core.windows.net/assets/64594543-cf6e-4fd9-8238-d3cae35daf48/WorldEnergyInvestment2026.pdf","Haziran 2026 (güncellenmiş sürüm)"],
-insa26:["Channeliam · Hindistan–Suudi Arabistan deniz altı hattı","https://en.channeliam.com/2026/10/03/india-saudi-arabia-undersea-power-link/","3 Ekim 2026"],
-week26:["The Week · Hindistan–Suudi Arabistan elektrik bağlantısı görüşmesi","https://www.theweek.in/news/middle-east/2026/10/20/india-saudi-arabia-electricity-interconnection.html","20 Ekim 2026"],
-rw26:["Renewable Watch · Hindistan’ın sınır ötesi şebeke planları","https://renewablewatch.in/2026/10/13/beyond-boundaries-indias-cross-border-grid-ambitions/","13 Ekim 2026"],
-meed26:["MEED · BAE–Hindistan bağlantısı için danışman çağrısı","https://www.meed.com/etihadwe-seeks-consultants-for-uaeindia-power-link-study","15 Ocak 2026"],
-unf31:["UNFCCC · COP31 ilerleme sağladı ama bazı konularda tıkandı (23 Kasım 2026)","https://unfccc.int/node/665908","23 Kasım 2026"],
-epr31:["Avrupa Parlamentosu EPRS · COP31 sonuçları","https://www.europarl.europa.eu/thinktank/en/document/EPRS_ATA(2026)797056","25 Kasım 2026"],
-enb31:["ENB/IISD · Antalya İklim Konferansı, 22 Kasım 2026 özeti","https://enb.iisd.org/antalya-un-climate-change-conference-cop31-22Nov2026","22 Kasım 2026"],
-bbva31:["BBVA · COP31 sonuçları: kısmi anlaşmalar","https://www.bbva.com/en/sustainability/conclusions-from-cop31-partial-agreements-and-differences-regarding-climate-goals/","25 Kasım 2026"],
-jedl:["Lloyd’s List · 52. Jeddah (2025 verisi)","https://www.lloydslist.com/LL1158066/52-Jeddah-Saudi-Arabia","2026"],
-gdns:["MarinePoland · Gdańsk Limanı 2025 sonuçları","https://www.marinepoland.com/port-of-gdansk-reports-further-increase-in-throughput-liquid-bulk-cargo-dominates-as-container-volumes-reach-record-high-2293","31 Ocak 2026"],
-ember26:["Ember · Global Electricity Review 2026","https://ember-energy.org/latest-insights/global-electricity-review-2026/","21 Nisan 2026"],
-embmaj:["Ember · Global Electricity Review 2026: büyük ülkeler (Çin)","https://ember-energy.org/latest-insights/global-electricity-review-2026/major-countries-and-regions","2026"],
-embw:["Ember · Dünya elektrik özeti (2025)","https://ember-energy.org/region/world/","27 Mayıs 2026"],
-ieages:["IEA · Global Energy Review 2026: elektrik arzı","https://www.iea.org/reports/global-energy-review-2026/electricity-supply","2026"],
-dte:["Down To Earth · Ember raporu: yenilenebilir kömürü geçti","https://www.downtoearth.org.in/energy/clean-energy-meets-entire-global-demand-growth-as-renewables-overtake-coal-ember-report","2026"],
-spuk:["S&P Global · AB karbon fiyatları, BK ETS ve SKDM indirimi","https://www.spglobal.com/energy/en/news-research/latest-news/energy-transition/121925-eu-carbon-prices-hit-new-highs-after-contract-rollover-ukas-rally-on-political-commitments","19 Aralık 2025"],
-mpa:["MPA Singapur · Rotterdam–Singapur Yeşil ve Dijital Koridoru işbirliği anlaşması","https://mpa.gov.sg/media-centre/details/rotterdam-and-singapore-strengthen-collaboration-on-green-and-digital-shipping-corridor","2025"],
-spgbk:["S&P Global · Singapur, MPA–UNCTAD ortaklığı (bunkerleme teknik referansı)","https://www.spglobal.com/energy/en/news-research/latest-news/refined-products/042226-singapore-pushes-for-global-maritime-transition-with-mpa-unctad-tie-up","22 Nisan 2026"],
-rtmpdf:["Rotterdam Limanı · Koridorda alternatif yakıt talep potansiyeli","https://portofrotterdam.com/sites/default/files/2024-09/Rotterdam%20Singapore%20Green%20Corridor%20Fuel%20Demand.pdf","Eylül 2024"],
-rtmbar:["Rotterdam Limanı · Sürdürülebilir denizcilik yakıtı yatırımının engelleri","https://www.portofrotterdam.com/en/news-and-press-releases/creating-insights-and-overcoming-barriers-sustainable-marine-fuels","5 Şubat 2026"],
-oecdbk:["OECD · Alternatif yakıt tedariki ve altyapısı (denizcilik)","https://www.oecd.org/en/publications/the-role-of-shipbuilding-in-maritime-decarbonisation_0c8362c0-en/full-report/alternative-fuel-supply-and-infrastructure_a9fc292e.html","2026"],
-argam:["Argus · ABD Körfezi yeşil amonyak ve bunkerleme (RMI çalışması)","https://www.argusmedia.com/en/news/2394288-ireland-lacks-heavy-industry-for-typical-hydrogen-hubs","2024"],
-euroc:["Euronews · Kıbrıs’a AB destekli elektrik hattı bölgesel gerilimle tıkandı","https://www.euronews.com/my-europe/2026/08/19/eu-backed-electricity-link-to-cyprus-stalls-amid-regional-tensions","19 Ağustos 2026"],
-enerd:["Enerdata · Meridiam, Yunanistan–Kıbrıs bağlantı projesinde çoğunluk hissesi aldı","https://www.enerdata.net/publications/daily-energy-news/meridiam-buys-majority-stake-greece-cyprus-power-interconnection-project.html","Ağustos 2026"],
-epgsi:["Avrupa Parlamentosu · Komisyon yanıtı E-000654/26 (GSI ve ENTSO-E planı)","https://redmapl3.europarl.europa.eu/RedmapFront/media/reds_iMaQp_Asw/E-10-2026-000654-ASW/E-10-2026-000654-ASW-FF_en.pdf","Şubat 2026"],
-pvtech:["PV Tech · Avrupa–Kuzey Afrika elektrik bağlantıları (Fas–İspanya, Xlinks)","https://www.pv-tech.org/europe-north-africa-interconnectors-could-support-24gw-of-renewable-energy-capacity","tarih kaynakta yok"],
-polit:["Politis · GSI yeni bir enerji koridoru olabilir mi? (analiz)","https://en.politis.com.cy/in-depth/1029325/could-the-gsi-become-a-new-energy-corridor-to-europe","2026"],
-iea26:["IEA · Global Critical Minerals Outlook 2026 (basın duyurusu)","https://www.iea.org/news/supply-concentration-export-restrictions-and-declining-investment-put-critical-mineral-security-at-risk","16 Temmuz 2026"],
-aaexp:["AA · IEA: kritik mineraller 6,5 trilyon $’lık güvenlik riski","https://www.aa.com.tr/en/economy/explainer-why-the-iea-says-critical-minerals-have-become-a-65-trillion-economic-security-risk/4000476","2026"],
-bofit:["BOFIT · Haftalık Değerlendirme 32/2026 (Çin’in rafinaj payları)","https://www.bofit.fi/en/monitoring/weekly/2026/vw202632_2/","2026"],
-soci:["SCI · Kritik mineral tedarik zincirinde risk gerçeğe döndü","https://www.soci.org/news/2026/7/critical-minerals-supply-chain-worries-go-from-risk-to-reality","Temmuz 2026"],
-enlit:["Enlit · İhracat kontrolleri kritik mineral zincirini tehdit ediyor","https://www.enlit.world/library/growing-export-controls-risk-critical-minerals-supply-chains","16 Temmuz 2026"],
-ll26r:["Lloyd’s List · 47. Piraeus (2025 verisi)","https://www.lloydslist.com/LL1158071/47-Piraeus-Greece","2026"],
-ll26x:["Lloyd’s List · One Hundred Ports 2026 (2025 verisi)","https://www.lloydslist.com/one-hundred-container-ports-2026","2026"],
-ldst:["The Loadstar · COSCO Ports 2025: Piraeus ve Chancay","https://theloadstar.com/?p=315146","2026"],
-ajot:["AJOT · Top 100 konteyner limanı 2026 (Valensiya, Barselona)","https://www.ajot.com/premium/ajot-ajots-top-100-container-ports-2026","2026"],
 abn:["ABN AMRO · Karbon piyasası izleme (Aralık 2026 EUA kontratı)","https://www.abnamro.com/research/en/our-research/carbon-market-watch-carbon-prices-climb-as-policy-reforms-take-shape","2026"],
 gtm:["Grant Thornton Malta · AB karbon fiyatlaması genişliyor","https://www.legal500.com/intelligence/european-union/environment/eu-carbon-pricing-is-expanding-is-your-business-ready","9 Aralık 2026"],
 icap:["ICAP · SKDM kesin dönem ve ücretsiz tahsisat","https://icapcarbonaction.com/en/node/1126","2026"],
@@ -1847,6 +1844,53 @@ qhd:["Hellenic Shipping News · Pilbara Ports 800 milyon tonu aştı","https://w
 qwa:["Batı Avustralya Hükümeti · Demir cevheri profili","https://www.wa.gov.au/system/files/2026-06/waironoreprofilemay2026.docx","Haziran 2026"],
 qbs:["PortNews · Busan 2026 Ekim hacmi","https://en.portnews.ru/news/400289/","30 Kasım 2026"],
 qtm:["Lloyd’s List · 16. Tanger Med","https://www.lloydslist.com/LL1157946/16-Tanger-Med-Morocco","2026"],
+qkl:["Lloyd’s List · 10. Port Klang (2025 verisi)","https://www.lloydslist.com/LL1157915/10-Port-Klang-Malaysia","2026"],
+qkl2:["The Star · Port Klang ve PTP 2025’te rekor kırdı","https://www.thestar.com.my/business/business-news/2026/01/02/port-klang-ptp-set-new-container-handling-records-in-2025","2 Ocak 2026"],
+qkl3:["Seatrade Maritime · Brezilya ve Malezya limanları mutabakat imzaladı (Northport verisi)","https://www.seatrade-maritime.com/ports-logistics/brazilian-and-malaysian-ports-ink-mous","26 Şubat 2026"],
+qkl4:["Malay Mail · Port Klang 2025’te 15,14 milyon TEU işledi","https://www.malaymail.com/news/malaysia/2026/03/16/loke-port-klang-hits-record-1514-million-teus-in-2025-as-new-pka-annex-opens/212867","16 Mart 2026"],
+qkn:["Kuehne+Nagel · Sıralamalar yeniden şekilleniyor","https://mykn.kuehne-nagel.com/news/article/disruption-reshapes-the-rankings-rather-than","2026"],
+qsy:["Sin Chew · Port Klang Hong Kong’u geçiyor (Hong Kong 2024 verisi)","https://mysinchew.sinchew.com.my/news/20250124/mysinchew/6243695","24 Ocak 2025"],
+qkp:["Dawn · Karaçi Limanı rekor konteyner işledi","https://www.dawn.com/news/2009363","20 Haziran 2026"],
+qkp2:["Dawn · Karaçi Limanı 138 yıllık tarihinin yük rekorunu kırdı","https://www.dawn.com/news/2011398","2026"],
+qmb:["Port Technology · Mombasa 2025’te 2,1 milyon TEU işledi","https://www.porttechnology.org/port-of-mombasa-hits-2-1-million-teus-in-2025/","2026"],
+qaf:["African Exponent · Afrika’nın en yoğun 10 limanı (2026)","https://www.africanexponent.com/top-10-busiest-ports-in-africa-in-2026/","10 Kasım 2026"],
+qap:["Africa Ports & Ships · 18–19 Ekim 2026 haberleri","https://africaports.co.za/2026/10/24/africa-ports-ships-maritime-news-18-19-october-2026/","24 Ekim 2026"],
+qdb:["Lloyd’s List · 80. Durban","https://www.lloydslist.com/LL1157985/80-Durban-South-Africa","2026"],
+qdb2:["Business Day · Dünya Bankası Durban’ı en çok gelişen liman seçti","https://www.businessday.co.za/business-times/2026-06-13-world-bank-ranks-durban-port-as-most-improved-globally/","13 Haziran 2026"],
+qdb3:["Daily Investor · Güney Afrika’nın en önemli limanı","https://dailyinvestor.com/?p=164208","2026"],
+qct:["The Citizen · Cape Town ‘dünyanın en kötü konteyner limanı’ sıralamasında","https://www.citizen.co.za/business/cape-town-wants-transnet-action-after-worlds-worst-container-port-ranking/","2026"],
+qct2:["Log Update Africa · Cape Town limanı konteyner hacmi %6,5 arttı","https://www.logupdateafrica.com/shipping/cape-town-port-container-volumes-up-65-as-terminal-tender-opens-1359988","2026"],
+qlk:["BusinessDay Nigeria · Afrika’nın ilk 100’deki konteyner limanları","https://businessday.ng/?p=1110229","2026"],
+qsn:["Lloyd’s List · 36. Santos","https://www.lloydslist.com/LL1157894/36-Santos-Brazil","2026"],
+qsn2:["Datamar · Santos Limanı 2025’te rekor yük işledi","https://datamarnews.com/noticias/brazils-port-of-santos-posts-record-cargo-volumes-in-2025/","19 Ocak 2026"],
+qcl:["Lloyd’s List · 38. Colón","https://www.lloydslist.com/LL1157808/38-Coln-Panama","2026"],
+qpn:["Seatrade Maritime · Panama limanları 2025’te %3,6 büyüdü","https://www.seatrade-maritime.com/ports-logistics/panama-ports-container-volume-grew-by-3-6-in-2025","19 Ocak 2026"],
+qvl:["Port Technology · Valenciaport 2025’te kâr ve TEU rekoru","https://www.porttechnology.org/valenciaport-records-profit-surge-and-teu-growth-in-2025/","2026"],
+qvl2:["Container Management · Valenciaport 2025’te rekor kırdı","https://container-mag.com/2026/02/12/valenciaport-2025-container-throughput-record-profit-growth/","12 Şubat 2026"],
+qgn:["Cenova Limanları · 2025’te 3 milyon TEU’ya yaklaşan rekor","https://portsofgenoa.com/en/magazine/news/three-million-teus-ports-of-genoa-hit-record-high-container-volumes-2025.html","Şubat 2026"],
+qgd:["Gdańsk Limanı · Konteynerde rekor","https://www.portgdansk.pl/?p=81344","2026"],
+qgd2:["Gdańsk Limanı · 2025 sonuçları","https://www.portgdansk.pl/?p=81800","2026"],
+qvd:["Ports Europe · Vladivostok, Rusya ve Ukrayna limanları 2025","https://www.portseurope.com/category/industries/cargo-shipping/cargo-traffic-reports/page/20/","Ocak 2026"],
+qmm:["TimesLIVE (Reuters) · Murmansk, Rus tahılına yeni yol açıyor","https://www.timeslive.co.za/news/world/2026-10-28-murmansk-port-opens-new-grain-path-for-russia-amid-black-sea-risks/","28 Ekim 2026"],
+qmm2:["PortNews · Rusya, Kuzey Deniz Yolu’nu tahıl için değerlendiriyor","https://en.portnews.ru/news/396652/","2026"],
+qks:["USM · Köstence’de 2025 yük hacmi","https://en.usm.media/cargo-turnover-at-the-port-of-constanta-fell-by-28-amid-a-decrease-in-ukrainian-transit/","2026"],
+qks2:["PortNews · Köstence’de on aylık yük %3,5 arttı","https://en.portnews.ru/news/399912/","Kasım 2026"],
+qfv:["GTAI · Irak limanları: Büyük Fav Limanı","https://www.gtai.de/de/trade/irak/branchen/haefen-2031004","2026"],
+qfv2:["Iraq Business News · Fav tüneli tamamlandı","https://www.iraq-businessnews.com/2026/11/19/al-faw-tunnel-project-reaches-completion/","19 Kasım 2026"],
+qfv3:["Iraq Business News · BAE, Fav Limanı ve Kalkınma Yolu için görüşüyor","https://www.iraq-businessnews.com/2026/11/25/uae-in-talks-on-al-faw-grand-port-and-development-road/","25 Kasım 2026"],
+qrt:["The National · Aramco, Ras Tanura’da yüklemeyi dört ay sonra yeniden başlattı","https://www.thenationalnews.com/business/energy/2026/06/26/saudi-aramco-restarts-oil-loading-at-ras-tanura-terminal-after-four-month-halt/","26 Haziran 2026"],
+qrt2:["MEED · Aramco, İHA saldırısı sonrası Ras Tanura rafinerisini kapattı","https://guest.meed.com/aramco-shuts-ras-tanura-refinery-following-drone-strike/","2 Mart 2026"],
+qfb:["AJOT · Savaşta vurulan enerji tesisleri ve gemi trafiği","https://www.ajot.com/news/factbox-energy-facilities-and-shipping-hit-during-us-israeli-war-on-iran","2026"],
+qtk:["Lloyd’s List · 45. Tokyo","https://www.lloydslist.com/LL1157798/45-Tokyo-Japan","2026"],
+qyk:["Lloyd’s List · 72. Yokohama","https://www.lloydslist.com/LL1157845/72-Yokohama-Japan","2026"],
+qym:["Energy Intelligence · Yamal LNG ihracatı 2025’te %7 düştü","https://www.energyintel.com/0000019c-04b5-d7ea-a39e-5ffddf380000","2026"],
+qxu:["Xu · LNG yakıtlı konteyner gemileri ve Sabetta (PolyU)","https://ira.lib.polyu.edu.hk/bitstream/10397/89862/1/Xu_LNG-fuelled_Container_Ship.pdf","2018"],
+qsh:["Şanghay Hükümeti · Şanghay 16. kez dünyanın en yoğun limanı","https://english.shanghai.gov.cn/en-Latest-WhatsNew/20260107/981624ec9df14b6a9810893afcf1cad8.html","7 Ocak 2026"],
+qrl1:["S&P Global · QatarEnergy, onarımın 3–5 yıl sürebileceğini söyledi","https://www.spglobal.com/energy/en/news-research/latest-news/electric-power/031926-qatarenergy-expects-3-5-years-to-repair-lng-facilities-after-strikes","19 Mart 2026"],
+qrl2:["Industrial Info · QatarEnergy uzun vadeli LNG sözleşmelerinde mücbir sebep ilan etti","https://www.industrialinfo.com/news/article/qatarenergy-declares-force-majeure-on-long-term-lng-contracts--355444","26 Mart 2026"],
+qrl3:["Enerdata · North Field East için 2027 ortası hedefi","https://www.enerdata.net/publications/daily-energy-news/qatarenergy-plans-start-north-field-east-lng-production-mid-2027.html","2026"],
+qrl4:["Energy Intelligence · Katar gazı yeniden akıtmak için kendi rotasını çiziyor","https://www.energyintel.com/000001a1-8266-d627-abf1-dfe71fce0000","Ekim 2026"],
+qtd:["Trend · QatarEnergy boru hattı alternatifini reddetti","https://www.trend.az/world/arab/4226214.html","2026"],
 vcap:["Visual Capitalist · En işlek 30 konteyner limanı, 2025 (Lloyd’s List verisi)","https://www.visualcapitalist.com/ranked-the-worlds-busiest-container-ports/","2026"],
 lloy:["PortNews · Lloyd’s List Top 100 limanları (Türkiye sıraları)","https://en.portnews.ru/news/381216","2025"],
 alph:["Maritime Executive · Ningbo-Zhoushan, Singapur’u geçti (Alphaliner)","https://maritime-executive.com/article/ningbo-zhoushan-tops-singapore-as-world-s-second-busiest-container-port","2026"],
@@ -2129,7 +2173,7 @@ return t+"</div>"}
 function dzSuf2(n){const u=n%10,o=n%100;if(u)return["","i","si","ü","ü","i","sı","si","i","u"][u];return{10:"u",20:"si",30:"u",40:"ı",50:"si",60:"ı",70:"i",80:"i",90:"ı",0:"ü"}[o]}
 
 /* ================= EK BÖLÜM (harita altı) ================= */
-const MORE=[["turkiye","Türkiye enerji"],["zaman","Fiyat ve olaylar"],["donum","Dönüm noktaları"],["karsi","Ülke karşılaştır"],["bagim","Bağımlılık ve etki"],["vade","Kısa ve uzun vade"],["denge","Denge kartları"],["kisit","Kısıt ve engeller"],["aktor","Aktör ve kurumlar"],["koridor","Koridor anlatıları"],["iklim","İklim ve yeşil enerji"],["liman","Limanlar"],["indir","Excel ve çıktı"]];
+const MORE=[["turkiye","Türkiye enerji"],["zaman","Fiyat ve olaylar"],["donum","Dönüm noktaları"],["karsi","Ülke karşılaştır"],["bagim","Bağımlılık ve etki"],["vade","Kısa ve uzun vade"],["denge","Denge kartları"],["kisit","Kısıt ve engeller"],["aktor","Aktör ve kurumlar"],["koridor","Koridor anlatıları"],["iklim","İklim politikaları"],["yenil","Yenilenebilir yatırım"],["liman","Limanlar"],["indir","Excel ve çıktı"]];
 const mr={tab:"turkiye",a:"TUR",b:"RUS"};
 const MRV={};
 function moreShow(k){
@@ -2174,7 +2218,6 @@ ${sec("Yönetim",(k,d)=>`<p>${h(d.sys)}</p>${d.lead.map(l=>`<p><b>${h(l[0])}:</b
 ${sec("Güncel siyasi durum",(k,d)=>d.now.length?`<ul class="fl-facts">${d.now.map(x=>`<li>${h(x)}</li>`).join("")}</ul>${d.next?`<p class="dz-next"><b>Sıradaki eşik</b> ${h(d.next)}</p>`:""}${d.warn?`<p class="jx-note">${h(d.warn)}</p>`:""}<div class="jx-links">${link("k:"+k,"Dosya ve kaynaklar")}</div>`:'<p class="jx-m">Güncel durum araştırılmadı; yalnız siyasi tarih var.</p>')}
 ${sec("Siyasi tarih",(k,d)=>`<p>${h(d.hsum)}</p><ol class="dz-time">${d.hist.map(e=>`<li><b>${h(e[0])}</b><span>${h(e[1])}</span></li>`).join("")}</ol>`)}
 ${sec("Ticaret ve enerji açısından",(k,d)=>`<p>${h(d.trade)}</p>`)}
-${sec("İklim ve elektrik",k=>climBlock(k))}
 ${sec("Petrol, gaz ve mallar: satan olarak",k=>list(cmpFlows(k).give))}
 ${sec("Petrol, gaz ve mallar: alan olarak",k=>list(cmpFlows(k).take))}
 ${sec("Boru hatları",k=>list(EL.filter(l=>(l.cc||[]).indexOf(k)>-1).map(l=>link("e:"+l.id,l.n))))}
@@ -3051,58 +3094,31 @@ const IK=[
 ["AB","ETS ve denizcilik","Komisyon 17 Temmuz 2026’da ETS gözden geçirmesini sundu: emisyon tavanının daralma hızını yavaşlatmak ve daha çok ücretsiz tahsisat tanımak öneriliyor. Kapsamın 400 gros tona kadar daha küçük gemileri de içerecek biçimde genişletilmesi öneriliyor.","Gemi yakıtı ve sefer maliyeti AB limanlarına uğrayan hatlarda karbon fiyatıyla birlikte hesaplanıyor.",["wcets"]],
 ["IMO","Küresel denizcilik karbon fiyatı","IMO’nun MEPC 84 oturumu (Mayıs 2026) Net-Zero Çerçevesi’nde hedef bazlı yakıt standardı, “kirleten öder” sera gazı ücreti ve erken benimseyenlere teşvik önerilerinin ilerletilmesinde uzlaştı; konsensüsün yeniden kurulması gerektiği de not edildi.","Bağlayıcı küresel fiyat henüz yok; kıta ve ülke uygulamaları (AB gibi) arasındaki fark sürüyor.",["eyimo"]],
 ["TR","İklim Kanunu ve Türkiye ETS","İklim Kanunu Temmuz 2025’te yürürlüğe girdi (2053 net sıfır hedefi). ETS yönetmeliği 27 Ağustos 2026’da yayımlandı: yılda 50 bin ton CO2 üzerindeki tesisler izleme, raporlama ve emisyon kadar sertifika teslimiyle yükümlü; mutlak ulusal tavan yerine ürün bazlı kıyaslama kullanılıyor. Piyasa işletim yönetmeliği 21 Ekim 2026’da yürürlüğe girdi.","Eleştiri: kanun fosil yakıtları doğrudan hedeflemiyor ve bağlayıcı sektörel hedef içermiyor; Türkiye bir iklim endeksinde iklim politikalarında “çok düşük” sınıfında kaldı.",["embr","aaets","bian"]],
-["COP31","Antalya: kabul edilen diğer kararlar","Toplam 36 gündem maddesinde karar çıktı. Uyum Fonu yalnızca Paris Anlaşması’na hizmet edecek biçimde taşınıyor ve 17 üyeli yeni kurulunda gelişmekte olan ülkeler çoğunlukta. Kayıp ve Hasar Fonu’na 119 gelişmekte olan ülkeden yaklaşık 2,8 milyar dolarlık 176 başvuru geldiği kaydedildi. Uluslararası karbon piyasaları (Madde 6) için rehberlik kabul edildi. Adil geçiş mekanizmasının işleyiş kuralları COP32’ye kaldı.","Başvuru tutarı, onaylanan ya da ödenen para değildir.",["hdn31"]],
-["COP31","Antalya: ana metin kabul edilmedi","COP31, 9–20 Kasım için planlanmıştı ve 22 Kasım’da, planlanan bitişten yaklaşık 50 saat sonra, en uzun COP olarak sona erdi. Başkanlığın hazırladığı “Antalya Paktı” kapak kararı kabul edilmedi: küçük bir grup fosil yakıt dilini engelledi, daha geniş bir çoğunluk ise fosil yakıttan hiç söz etmeyen, karbon yakalama ve CO2 gidermeye yer veren taslağa itiraz etti; AB heyeti de son taslağı reddetti. Azaltım çalışma programı, tepki önlemleri ve GEF kararları da düştü. Kabul edilenler: adil geçiş çalışma programı üç yıl uzatıldı, ikinci Küresel Değerlendirme başladı (2028’de COP33’te sonuçlanacak), iklim finansmanı çalışma programı 2027–2028’de sürecek.","Ayrı bir yol: dünya ekonomisinin yaklaşık yarısını temsil eden ülkeler 2035’e kadar elektrifikasyonu %35’e çıkarma hedefini (35x35) destekledi; bu hedef gönüllü Eylem Gündemi’nde, kabul edilmeyen paktta da yer alıyordu. COP32 2027’de Etiyopya’da (BBVA).",["unf31","epr31","enb31","bbva31"]]];
+["COP31","Antalya zirvesi","COP31, 9–20 Kasım 2026’da Antalya’da toplandı; ev sahipliğini Türkiye, müzakere başkanlığını Avustralya paylaştı. Sonuç metinleri için resmi UNFCCC belgelerine bakın; bu sayfa karar içeriğini henüz özetlemiyor.","Türkiye’nin ev sahipliği, ETS ve yenilenebilir hedefleri uluslararası gündemde daha görünür kıldı.",["lsec"]]];
 const YN=[
 ["TR","Kurulu güç ve hedefler","Bakan Kurum’a göre yenilenebilirin elektrik kurulu gücündeki payı %63’e ulaştı. Milli Enerji 2040 vizyonunda güneş ve rüzgârda 175 GW hedefi var; Bakan Bayraktar 2035 için 120 bin MW yenilenebilir hedefini açıkladı, 2040 için daha iddialı hedef üzerinde çalışılıyor.","Pay yüksek, ama “kurulu güç” payı üretim payıyla aynı şey değil; elektrik üretiminde fosilin ağırlığı için TEİAŞ ve EPDK verisine bakın.",["kurum","aa120"]],
 ["TR","YEKA yarışmaları","Kamu alım garantisine dayalı YEKA sisteminde yılda 2 bin MW için yarışma açılması hedefleniyor; yeni yarışmaların COP31 öncesinde tamamlanması duyuruldu. Sanayi Bakanı Kacır, AB ile dış ticaret nedeniyle yenilenebilir üretimin ihracat kapasitesi için önemli olduğunu belirtti.","Bağlantı: SKDM nedeniyle düşük karbonlu elektrik, ihracatçının maliyetini doğrudan etkiliyor.",["yeka"]],
 ["TR","Eleştirel okuma","Sivil toplum, yenilenebilir hedeflerin arttığını ama uygulamada fosil yakıt ve nükleerin iklim eylemini yavaşlattığını söylüyor. Aynı endekste Türkiye yenilenebilir performansında 24., iklim politikalarında 59. sırada.","Rüzgâr ve güneş yatırımı tek başına yeterli değil; kömürden çıkış takvimi tartışması sürüyor.",["bian"]],
-["Küresel yatırım","2026: enerjiye 3,4 trilyon dolar","IEA 2026 için toplam enerji yatırımını yaklaşık 3,4 trilyon dolar bekliyor (%5 artış). Bunun yaklaşık 2,2 trilyonu yenilenebilir, nükleer, şebeke, depolama, düşük emisyonlu yakıtlar, verimlilik ve elektrifikasyona; yaklaşık 1,2 trilyonu petrol, gaz ve kömüre gidiyor.","2,2 trilyon yalnızca yenilenebilir değildir. Rakamlar yıl tamamlanmadan yapılmış beklentidir.",["wei26"]],
-["Küresel yatırım","Yenilenebilir elektrik: yaklaşık 665 milyar dolar","Yıllık yenilenebilir elektrik yatırımı yaklaşık 665 milyar dolar: güneş 365, rüzgâr 200, hidroelektrik 75 milyar. Elektrik üretim harcamasının yaklaşık %70’i yenilenebilire gidiyor. Toplam 2024’ten bu yana geriledi.","Ayrıca şebekeye yaklaşık 550 milyar dolar (yaklaşık %20 artış), elektrik sektörü bataryalarına 100 milyar doları aşkın yatırım bekleniyor.",["wei26"]],
-["Küresel yatırım","Para eşit dağılmıyor","Çin dışındaki yükselen ve gelişmekte olan ekonomiler dünya nüfusunun yaklaşık üçte ikisini barındırıyor, ama toplam enerji yatırımının %30’undan azını, elektrik yatırımının %20’sini alıyor.","Fosil tarafı da büyüyor: IEA’ya göre gaz arzı yatırımı (yaklaşık 330 milyar dolar) on yılın, kömür (yaklaşık 180 milyar) 2012’den bu yana en yüksek düzeyinde.",["wei26"]],
-["Jeo-ekonomi","Enerji güvenliği bağı","Hürmüz ve Kızıldeniz kesintileri ithal petrol ve LNG’ye bağımlılığın maliyetini görünür kıldı. Yerli güneş ve rüzgâr, boğazlardan geçen yakıt hacmini azaltarak şok etkisini sınırlar; ancak şebeke, depolama ve ekipman tedariki yeni bağımlılıklar yaratır.","Bu bölümdeki yorum sayfanın analizidir; küresel yatırım rakamları için yukarıdaki IEA kartlarına bakın.",[]]];
+["Jeo-ekonomi","Enerji güvenliği bağı","Hürmüz ve Kızıldeniz kesintileri ithal petrol ve LNG’ye bağımlılığın maliyetini görünür kıldı. Yerli güneş ve rüzgâr, boğazlardan geçen yakıt hacmini azaltarak şok etkisini sınırlar; ancak şebeke, depolama ve ekipman tedariki yeni bağımlılıklar yaratır.","Bu bölümdeki yorum sayfanın analizidir; küresel yatırım toplamları için IEA World Energy Investment raporuna bakın (bu sürüme eklenmedi).",[]]];
 const LM=[
 ["Şanghay","Çin",55.06,"16. yıl üst üste birinci; Yangshan derin su limanı toplamın ≈ %52’sini taşıdı."],
 ["Singapur","Singapur",44.66,"Malakka’da dünyanın en büyük aktarma merkezi."],
 ["Ningbo-Zhoushan","Çin",43.87,"En hızlı büyüyen büyüklerden; 2026 ilk yarıda Alphaliner’a göre Singapur’u geçti."]];
-const KM=[
-["Mineral","IEA 2026 görünümü","IEA’nın 16 Temmuz 2026 raporuna göre madencilik ve rafinaj yatırımı geçen yıl %9 düştü; kamu finansman taahhütleri 2023–2025 arasında dört katından fazla arttı. IEA’nın izlediği 20 kritik mineralin 11’i artık ticaret kısıtına tabi.","Yenilenebilir yatırımın asıl darboğazı güneş paneli değil, batarya, şebeke ve mıknatıs gibi ara girdilerdir (sayfanın yorumu).",["iea26","enlit"]],
-["Mineral","Çin’in nadir toprak kontrolleri","Çin Nisan 2025’te yedi ağır nadir toprak elementine ihracat kontrolü koydu, Ekim’de kapsamı genişletti; bazı otomotiv üreticileri üretimi kıstı ya da durdurdu. IEA, kontroller tam uygulanırsa Çin dışında yılda 6,5 trilyon $’lık üretimin risk altına gireceğini hesaplıyor. Haziran 2026’da Çin, MP Materials dahil on ABD şirketini ihracat kontrol listesine ekledi.","Rüzgâr türbini mıknatısları ve elektrikli araç motorları bu zincirin ucunda.",["iea26","aaexp","bofit","soci"]],
-["Mineral","Diğer üreticilerin kısıtları","Kobalt, lityum ve grafitte de kısıtlar var: Kongo Demokratik Cumhuriyeti kobalt ihracat kotası getirdi, Zimbabve lityumda, Mozambik grafitte ticaret kısıtı koydu. IEA, Kongo’nun kotası nedeniyle kobalt için tedarik açığı öngörüyor.","Kısıt yalnızca Çin’e özgü değil; üretici ülkeler kaynağı pazarlık aracına çevirebiliyor.",["soci","aaexp"]],
-["Fiyat","Fiyatlar yükseldi","IEA’ya göre Ocak 2025 ile Nisan 2026 arasında alüminyum, bakır ve kalay fiyatları yaklaşık üçte bir, lityum iki kattan fazla, kobalt yaklaşık %130 arttı.","Daha pahalı mineral, güneş, rüzgâr ve batarya projelerinin maliyetine ve ihracat fiyatlarına yansır.",["aaexp"]],
-["Ticaret yolu","Kükürt ve koridorlar","IEA, kükürdü sülfürik asit üretimi ve bakır, lityum, kobalt, nikel, nadir toprak işlemede kilit girdi olarak anıyor. Körfez önemli bir kükürt kaynağı olduğundan Hürmüz kesintisi bu zincire de dokunur. Afrika’dan Çin’e giden bakır ve kobalt akışında Lobito Koridoru alternatif bir yoldur.","Bu kartın jeo-ekonomik bağlantıları sayfanın yorumudur; kaynak yalnızca kükürt girdisini doğruluyor.",["soci"]]];
-const KMR=[["Grafit (pil kalitesi)",94],["Kobalt",76],["Lityum",74],["Bakır",47],["Nikel",31]];
-const KMB=`<p class="jx-m"><b>Çin’in rafinaj payı (%)</b>: mineralin işlenmiş hâlinde Çin’in dünyadaki payı, kaynağa göre.</p><div class="lm-bars" role="img" aria-label="Çin’in rafinaj payı, yüzde">${KMR.map(x=>`<div class="lm-r"><span>${h(x[0])}</span><i style="width:${x[1]}%"></i><b>%${x[1]}</b></div>`).join("")}</div>${srcOf(["bofit"])}<p class="jx-m">Çin madenciliğin değil, işlemenin merkezidir: bakır, kobalt ve nikel cevheri üretiminde payı yalnızca %2–8, ama Çinli şirketler yurt dışında çok sayıda maden işletiyor.</p>`;
-const YK=[
-["Yeşil koridor","Rotterdam–Singapur","Ağustos 2022’de kurulan koridor, Asya–Avrupa hattında düşük ve sıfır karbonlu denizcilik için metanol ve biyometan bunkerlemesini öne alıyor; sonraki aşamada biyometan, metanol ve amonyak bunkerleme deneme ve çalışmaları planlanıyor. Rotterdam’ın 2024 yayınına göre 2028’e kadar koridorda biyo ya da e-metan veya metanol kullanabilen 200’den fazla gemi bekleniyor; amonyak ve hidrojen o dönemde ortakların sipariş defterinde yoktu.","Singapur metanol bunkerleme teknik referansını 2025’te yayımladı, amonyak için hazırlık sürüyor.",["mpa","rtmpdf","spgbk"]],
-["Yeşil koridor","Neden yavaş ilerliyor?","OECD’ye göre metanol ve amonyakta liman bunkerlemesi sınırlı ve hazırlık dünyada eşitsiz. Rotterdam Limanı, Şubat 2026 raporunda yatırım kararını kilitleyen engelleri (risk paylaşımı, talep birleştirme, düzenleme) sayıyor.","Koridor fikri çalışıyor ama yakıt arzı, fiyat farkı ve gemi siparişi aynı anda gerekiyor.",["oecdbk","rtmbar"]],
-["Yeşil yakıt","Yakıt nereden gelecek?","RMI’nin 2024 çalışmasına göre ABD Körfezi 2030’a kadar Singapur ve Rotterdam’a en ucuz yeşil amonyak kaynağı olabilir. Aynı çalışmada Rotterdam’ın 2030 denizcilik yakıtı talebinin yaklaşık %95’i hâlâ fosil kalıyor; yeşil yakıtın çoğu ithal edilecek.","Eski bir projeksiyon; AB kuralları ABD yakıtının ithalini sınırlayabilir.",["argam"]],
-["Türkiye","Türk limanları","Ambarlı, Mersin gibi limanlarda yeşil yakıt bunkerlemesi için bu sayfada doğrulanmış bir 2026 verisi yok; bu kutu bilerek boş bırakıldı.","AB’ye giden hatlarda AB ETS ve SKDM maliyeti zaten var (İklim bölümüne bakın).",[]],
-["Elektrik","Hindistan–Suudi Arabistan","Umman Denizi altından yüksek gerilim doğru akım (HVDC) hattı planı. Ekim 2026 başındaki bir habere göre fizibilite çalışması tamamlandı: 3 GW, yaklaşık 2.100 km, yaklaşık 9 milyar dolar. Aynı ay iki ülke bağlantıyı görüştü; kapasite, güzergâh, finansman ve devreye alma tarihi resmî olarak açıklanmadı.","Kaynaklar uyuşmuyor: başka yayınlar 2 GW ve 1.400–1.700 km yazıyor. Onaylanmış bir inşaat kararı bulamadım.",["insa26","week26","rw26"]],
-["Elektrik","Hindistan–BAE","Gujarat–Dubai arasında yaklaşık 1.600 km, 2 GW’lık, iki yönlü deniz altı bağlantısı planlanıyor. BAE’nin Etihad Su ve Elektrik kurumu Ocak 2026’da tekno-ekonomik fizibilite için danışman çağrısı yaptı.","Fizibilite aşamasında; ihalenin sonucuna dair haber bulamadım.",["rw26","meed26"]],
-["Elektrik","Great Sea Interconnector (Yunanistan–Kıbrıs–İsrail)","Yaklaşık 1,9 milyar € bedelli, yaklaşık 1.200 km’lik deniz altı kablo Kıbrıs’ı AB şebekesine bağlayacak. AB ortak çıkar projesi ve 657 milyon € Connecting Europe Facility hibesi var. Proje, finansman ve maliyet paylaşımı tartışmaları ile doğu Akdeniz’deki deniz yetki alanı anlaşmazlıkları yüzünden defalarca gecikti. Ağustos 2026’da Fransız yatırımcı Meridiam proje şirketinde çoğunluk hissesi aldı.","Türkiye projeye itiraz ediyor; Yunanistan ve Kıbrıs hattı enerji güvenliği için gerekli görüyor. İki tarafın tezi de kaynaklarda mevcut.",["euroc","enerd","epgsi"]],
-["Elektrik","Türkiye’nin bağlantıları","Bir analize göre Türkiye’nin Yunanistan ve Bulgaristan ile mevcut elektrik bağlantıları var; ileride Kıbrıs–Türkiye hattı GSI ile rekabet etmek yerine onu tamamlayabilir (yazarın görüşü). AB Komisyonu, Türkiye ile Kıbrıs’ın Türk toplumu arasındaki olası hattın ENTSO-E’nin 2026 on yıllık planında yer almadığını belirtti.","Politik olarak tartışmalı bir başlık; sayfa yalnızca kaynaklardaki olguları aktarır.",["polit","epgsi"]],
-["Elektrik","Kuzey Afrika–Avrupa","Fas ile İspanya arasındaki iki adet 700 MW’lık kablo iki kıta arasındaki tek bağlantı; aynı kapasitede üçüncü kablo planlı. Fas–Birleşik Krallık Xlinks projesi (yaklaşık 11,5 GW üretim, 5 GW/22,5 GWh depolama, 4.000 km HVDC) kaynaklarda proje olarak geçiyor.","Xlinks’in güncel durumu bu kaynaklarda yok; kaynaklar eski olabilir, karar öncesi teyit edin.",["pvtech"]]];
-const ZB=[["Dünya: yenilenebilir payı (%)",[["2015",23],["2024",32],["2025",34]]],["Çin: kömürün elektrikteki payı (%)",[["2015",70],["2025",55]]]];
-const ZL=[["Temmuz 2025","Türkiye İklim Kanunu yürürlüğe girdi (2053 net sıfır).",["embr"]],["1 Ocak 2026","AB SKDM kesin döneme geçti.",["oecd","cbomn"]],["17 Temmuz 2026","AB, ETS gözden geçirme önerisini sundu.",["wcets"]],["27 Ağustos 2026","Türkiye ETS yönetmeliği yayımlandı.",["embr"]],["21 Ekim 2026","Türkiye ETS piyasa işletim yönetmeliği yürürlüğe girdi.",["aaets"]],["9–22 Kasım 2026","COP31, Antalya: ana karar (Antalya Paktı) kabul edilmedi.",["unf31","enb31"]],["Şubat 2027","SKDM sertifika satışı başlıyor.",["oecd"]],["30 Eylül 2027","2026 ithalatı için ilk SKDM beyanı.",["oecd"]],["2034–2035","Ücretsiz ETS tahsisatı kalkıyor; SKDM tam uygulanıyor. Türkiye’nin 2035 yenilenebilir hedefi: 120 bin MW.",["icap","aa120"]],["2040","Güneş ve rüzgârda 175 GW hedefi (Milli Enerji 2040).",["kurum"]],["2053","Türkiye’nin net sıfır hedefi.",["embr"]]];
 const mcards=(a)=>`<div class="grid">${a.map(x=>`<div class="card"><span class="pill b">${h(x[0])}</span><h4>${h(x[1])}</h4><p>${h(x[2])}</p>${x[3]?`<p class="jx-m">${h(x[3])}</p>`:""}${srcOf(x[4])}</div>`).join("")}</div>`;
 const csvR=a=>[["Başlık","Bölüm","Açıklama","Yorum"]].concat(a.map(x=>[x[1],x[0],x[2],x[3]]));
 const CI=[["Çelik, yüksek fırın",2],["Çelik, elektrik ark ocağı",.4],["Birincil alüminyum",8],["Çimento",.8],["Amonyak ve gübre",2]],PH={2026:2.5,2027:5,2028:10,2029:22.5,2030:48.5,2031:61,2032:73.5,2033:86,2034:97.5,2035:100};
 function ckCalc(){const g=i=>+$(i).value,E=g("ck-e"),P=g("ck-p"),O=g("ck-o"),y=$("ck-y").value,F=PH[y],G=g("ck-g"),c=Math.max(0,E*(P-O))*F/100;
 $("ck-out").innerHTML=`<div class="card"><small>Ton mal başına SKDM maliyeti (${y})</small><div class="eo">≈ ${fm(c,1)} €</div><p>${fm(E,2)} tCO2/t × (${fm(P,0)} − ${fm(O,0)}) €/t × %${fm(F,1)} geçiş payı. Mal fiyatının ≈ %${fm(G?c/G*100:0,1)}’i (fiyat: ${fm(G,0)} €/t).</p><p class="jx-m">Tam yürürlükte (2035, %100) aynı mal için ≈ ${fm(Math.max(0,E*(P-O)),0)} €/t.</p></div>`}
-MRV.iklim=()=>{$("jx-mbody").innerHTML=cmHead("İklim, yeşil enerji ve kritik mineraller","iklim")+`${freshP()}<p class="jx-m">Karbon fiyatı, ticaret yolunun maliyetine ve mal akışının rotasına eklenen yeni bir kalemdir. Durum Kasım 2026 kaynaklarına dayanır.</p><div class="jx-links"><button type="button" class="st jx-l" data-sc="ik-pol">Politikalar</button><button type="button" class="st jx-l" data-sc="ik-hes">SKDM hesabı</button><button type="button" class="st jx-l" data-sc="ik-yen">Yenilenebilir</button><button type="button" class="st jx-l" data-sc="ik-min">Kritik mineraller</button><button type="button" class="st jx-l" data-sc="ik-yk">Koridorlar ve bağlantılar</button><button type="button" class="st jx-l" data-sc="ik-zc">Zaman çizgisi</button><button type="button" class="st jx-l" data-bmm="liman">Limanlar sekmesi</button><button type="button" class="st jx-l" data-bm="route">Rota planla</button></div><h3 id="ik-pol">Karbon ve iklim politikaları</h3>`+mcards(IK)+`<h3 id="ik-hes">SKDM maliyet hesaplayıcı</h3><p class="jx-m">Öğretici kaba hesap: gömülü emisyon × (AB karbon fiyatı − menşede ödenen fiyat) × o yılın geçiş payı. Gerçek yükümlülük ücretsiz tahsisat kıyaslarına, doğrulanmış emisyona ve varsayılan değerlere göre değişir. Emisyon yoğunlukları örnek varsayımdır, üretici verisiyle değiştirin.</p><div class="cm-pick"><label>Mal<select id="ck-s">${CI.map((x,k)=>`<option value="${k}">${h(x[0])}</option>`).join("")}</select></label><label>Gömülü emisyon (tCO2/t)<input id="ck-e" type="number" min="0" step="0.1" value="2"></label><label>Yıl<select id="ck-y">${Object.keys(PH).map(y=>`<option>${y}</option>`).join("")}</select></label></div><div class="cm-pick"><label>AB karbon fiyatı (€/t)<input id="ck-p" type="number" min="0" step="1" value="85"></label><label>Menşede ödenen (€/t)<input id="ck-o" type="number" min="0" step="1" value="0"></label><label>Mal fiyatı (€/t)<input id="ck-g" type="number" min="1" step="10" value="700"></label></div><div id="ck-out" aria-live="polite"></div><p class="jx-m">Fiyat aralığı: Aralık 2026 EUA kontratı 2026’da kabaca 74–89 €/t arasında dolaştı; fiyat yıl içinde 25 €’dan fazla oynadı. Geçiş payı: 2026–2027 için %2,5 ve %5 kaynakta doğrulandı, sonraki yıllar AB takvimine göre yaklaşık değerlerdir.</p>`+srcOf(["abn","gtm","icap","oecd"])+`<h3 id="ik-yen">Yenilenebilir enerji yatırımları</h3><p class="jx-m">Türkiye odaklı rakamlar bakanlık açıklamalarına dayanır; bağımsız doğrulama için EPDK, TEİAŞ ve IRENA verisine bakın.</p>`+mcards(YN)+`<h3 id="ik-min">Kritik mineraller</h3>`+KMB+mcards(KM)+`<h3 id="ik-yk">Yeşil koridorlar ve enerji bağlantıları</h3><p class="jx-m">Gemi yakıtı koridorları ve ülkeler arası elektrik kabloları, enerji ticaretinin iki yeni “yolu”dur.</p>`+mcards(YK)+`<h3 id="ik-zc">Zaman çizgisi</h3><p class="jx-m">Dünya ve Çin’de elektrik paylarının değişimi, ardından AB ve Türkiye takvimi.</p>${ZB.map(b=>`<p class="jx-m"><b>${h(b[0])}</b></p><div class="lm-bars" role="img" aria-label="${h(b[0])}">${b[1].map(x=>`<div class="lm-r"><span>${x[0]}</span><i style="width:${x[1]}%"></i><b>%${x[1]}</b></div>`).join("")}</div>`).join("")}${srcOf(["ieages","ember26"])}<ol class="dz-time">${ZL.map(x=>`<li><b>${h(x[0])}</b><span>${h(x[1])}</span></li>`).join("")}</ol><p class="jx-m">Tarihler yukarıdaki bölümlerin kaynaklarına dayanır; geleceğe ait olanlar planlanan tarihlerdir ve değişebilir.</p>`;document.querySelectorAll("[data-sc]").forEach(b=>b.addEventListener("click",()=>{const e=$(b.dataset.sc);if(e)e.scrollIntoView({block:"start",behavior:"smooth"})}));
+MRV.iklim=()=>{$("jx-mbody").innerHTML=cmHead("İklim politikaları ve ticaret","iklim")+`<p class="jx-m"><b>Kontrol tarihi:</b> 14 Aralık 2026. Kaynaklar her kartın altında; veriler değişebilir.</p><p class="jx-m">Karbon fiyatı, ticaret yolunun maliyetine ve mal akışının rotasına eklenen yeni bir kalemdir. Durum Kasım 2026 kaynaklarına dayanır.</p>`+mcards(IK)+`<h4>SKDM maliyet hesaplayıcı</h4><p class="jx-m">Öğretici kaba hesap: gömülü emisyon × (AB karbon fiyatı − menşede ödenen fiyat) × o yılın geçiş payı. Gerçek yükümlülük ücretsiz tahsisat kıyaslarına, doğrulanmış emisyona ve varsayılan değerlere göre değişir. Emisyon yoğunlukları örnek varsayımdır, üretici verisiyle değiştirin.</p><div class="cm-pick"><label>Mal<select id="ck-s">${CI.map((x,k)=>`<option value="${k}">${h(x[0])}</option>`).join("")}</select></label><label>Gömülü emisyon (tCO2/t)<input id="ck-e" type="number" min="0" step="0.1" value="2"></label><label>Yıl<select id="ck-y">${Object.keys(PH).map(y=>`<option>${y}</option>`).join("")}</select></label></div><div class="cm-pick"><label>AB karbon fiyatı (€/t)<input id="ck-p" type="number" min="0" step="1" value="85"></label><label>Menşede ödenen (€/t)<input id="ck-o" type="number" min="0" step="1" value="0"></label><label>Mal fiyatı (€/t)<input id="ck-g" type="number" min="1" step="10" value="700"></label></div><div id="ck-out" aria-live="polite"></div><p class="jx-m">Fiyat aralığı: Aralık 2026 EUA kontratı 2026’da kabaca 74–89 €/t arasında dolaştı; fiyat yıl içinde 25 €’dan fazla oynadı. Geçiş payı: 2026–2027 için %2,5 ve %5 kaynakta doğrulandı, sonraki yıllar AB takvimine göre yaklaşık değerlerdir.</p>`+srcOf(["abn","gtm","icap","oecd"]);
 const sl=$("ck-s");sl.addEventListener("change",()=>{$("ck-e").value=CI[+sl.value][1];ckCalc()});["ck-e","ck-y","ck-p","ck-o","ck-g"].forEach(i=>$(i).addEventListener("input",ckCalc));ckCalc()};
-const PCT={hou:"ABD",gen:"İtalya",mba:"Kenya",san:"Brezilya",tyo:"Japonya",khi:"Pakistan",nvs:"Rusya",jed:"Suudi Arabistan",gdn:"Polonya",colon:"Panama",sanghay:"Çin",singapur:"Singapur",ningbo:"Çin",shenzhen:"Çin",qingdao:"Çin",guangzhou:"Çin",bus:"Güney Kore",tianjin:"Çin",cebelali:"BAE",klang:"Malezya",rotterdam:"Hollanda",antwerp:"Belçika",hkg:"Çin (Hong Kong)",tanca:"Fas",losangeles:"ABD",nyc:"ABD",hamburg:"Almanya",kolombo:"Sri Lanka",mumbai:"Hindistan",portsait:"Mısır",ambarli:"Türkiye",kocaeli:"Türkiye",tekirdag:"Türkiye",mersin:"Türkiye",aliaga:"Türkiye",pire:"Yunanistan",vlc:"İspanya",chancay:"Peru"};
-const PNT={tyo:"Yalnız Tokyo limanı (MLIT ön verisi); Yokohama ayrıca 3,18 milyon TEU.",khi:"2025-26 mali yılı; yalnız Karaçi Limanı.",gen:"Cenova ve Savona birlikte, yaklaşık.",nvs:"Ekim 2026’da Karadeniz konteyner trafiği durdu.",san:"Yaklaşık; %7,7 artış.",mba:"%5,5 artış.",hou:"Rekor; %4 artış.",jed:"Kızıldeniz toparlanıyor: %15,4 artış (2024: 3,72 mn).",gdn:"Rekor; %23 artış, yaklaşık değer.",colon:"Panama Kanalı’nın Atlantik girişi; yaklaşık değer.",sanghay:LM[0][3],singapur:LM[1][3],ningbo:LM[2][3],vlc:"Yaklaşık değer (kaynak ‘yaklaşık 5,7’ diyor).",chancay:"İlk tam işletme yılı.",pire:"Hacim üst üste ikinci yıl düştü.",portsait:"Süveyş Kanalı girişinde."};
-function portRows(){return Object.keys(PTEU).filter(id=>PTEU[id][0]!=null).map(id=>{const n=NODES.find(x=>x.id===id);return{id,n:n?n.n:id,c:PCT[id]||"",teu:PTEU[id][0],r:PTEU[id][1],s:PTEU[id][2]||"vcap",note:PNT[id]||""}}).sort((a,b)=>b.teu-a.teu)}
-MRV.liman=()=>{const rows=portRows(),top=rows.slice(0,10),mx=rows[0].teu,tp=rows.map(x=>`<tr><td>${x.r||"–"}</td><th>${h(x.n)}</th><td>${h(x.c)}</td><td>${fm(x.teu,x.teu<1?2:1)}</td><td>${h(x.note)}</td></tr>`).join("");
-const ks=[...new Set(rows.map(x=>x.s).concat(["dyna","ll26x"]))];
-$("jx-mbody").innerHTML=cmHead("Limanlar: hacim, güç ve geçitler","liman")+freshP()+`<p class="jx-m">2025’te küresel liman konteyner hacmi tahminen 1,012 milyar TEU’ya (%8 artış) ulaştı; ilk 100 liman 792,2 milyon TEU işledi ve hacmin yaklaşık %68’i Asya’da.</p><p class="jx-m"><b>En yoğun 10 liman (milyon TEU, 2025)</b></p><div class="lm-bars" role="img" aria-label="2025 konteyner hacmi, en yoğun 10 liman, milyon TEU">${top.map(x=>`<div class="lm-r"><span>${h(x.n)}</span><i style="width:${(x.teu/mx*100).toFixed(1)}%"></i><b>${fm(x.teu,1)}</b></div>`).join("")}</div><div class="jx-links"><button type="button" class="st jx-l" data-bm="route">Rota planla</button><button type="button" class="st jx-l" data-bm="sim">Boğaz kapat</button><button type="button" class="st jx-l" data-bmm="iklim" data-go="ik-pol">İklim politikaları</button><button type="button" class="st jx-l" data-bmm="iklim" data-go="ik-yk">Yeşil koridorlar</button></div><p class="jx-m"><b>Sayfadaki tüm limanlar (${rows.length})</b></p><div class="sc card" style="overflow-x:auto"><table><thead><tr><th>Dünya sırası</th><th>Liman</th><th>Ülke</th><th>Milyon TEU</th><th>Not</th></tr></thead><tbody>${tp}</tbody></table></div>${srcOf(ks)}<p class="jx-m">Sıra: Lloyd’s List 2026 listesi (2025 verisi); “–” sırayı doğrulamadığım ya da listede yer almayan limandır. Türkiye limanlarının hacmi Ulaştırma Bakanlığı ve TRT Haber verisine, bazı sıralar eski listeye dayanır.</p>`+mcards([
-["Türkiye","Konteyner limanları","Lloyd’s List Top 100’de Türkiye’den beş liman var. 2024 verisiyle sıralar: Ambarlı 73., Kocaeli/İzmit 87., Aliağa 92., Tekirdağ 95., Mersin 99. 2025 listesinde Tekirdağ 97. sırada; diğer dört limanın 2025 sırasını doğrulayamadım.","Ambarlı Marmara’da Türk Boğazları’nın hemen yanındadır; Mersin Doğu Akdeniz ve Orta Doğu bağlantısının kapısıdır.",["lloy"]],
+MRV.yenil=()=>{$("jx-mbody").innerHTML=cmHead("Yenilenebilir enerji yatırımları","yenil")+`<p class="jx-m"><b>Kontrol tarihi:</b> 14 Aralık 2026. Kaynaklar her kartın altında; veriler değişebilir.</p><p class="jx-m">Türkiye odaklı rakamlar bakanlık açıklamalarına dayanır; bağımsız doğrulama için EPDK, TEİAŞ ve IRENA verisine bakın.</p>`+mcards(YN)};
+MRV.liman=()=>{const tp=LM.map(x=>`<tr><th>${h(x[0])}</th><td>${h(x[1])}</td><td>${fm(x[2],2)}</td><td>${h(x[3])}</td></tr>`).join("");
+$("jx-mbody").innerHTML=cmHead("Limanlar: hacim, güç ve geçitler","liman")+`<p class="jx-m">2025’te küresel liman konteyner hacmi tahminen 1,012 milyar TEU’ya (%8 artış) ulaştı; ilk 100 liman 792,2 milyon TEU işledi ve hacmin yaklaşık %68’i Asya’da.</p><div class="lm-bars" role="img" aria-label="2025 konteyner hacmi, milyon TEU">${LM.map(x=>`<div class="lm-r"><span>${h(x[0])}</span><i style="width:${(x[2]/55.06*100).toFixed(1)}%"></i><b>${fm(x[2],1)}</b></div>`).join("")}</div><div class="jx-links"><button type="button" class="st jx-l" data-bm="route">Rota planla</button><button type="button" class="st jx-l" data-bm="sim">Boğaz kapat</button></div><div class="sc card"><table><thead><tr><th>Liman</th><th>Ülke</th><th>2025, milyon TEU</th><th>Not</th></tr></thead><tbody>${tp}</tbody></table></div>`+mcards([
+["Türkiye","Konteyner limanları","Lloyd’s List Top 100 (2024 verisi) tablosunda Türkiye’den beş liman var: Ambarlı (73.), Kocaeli/İzmit (87.), Aliağa (92.), Tekirdağ (95.) ve Mersin (99.).","Ambarlı Marmara’da Türk Boğazları’nın hemen yanındadır; Mersin Doğu Akdeniz ve Orta Doğu bağlantısının kapısıdır.",["lloy"]],
 ["Geçit bağı","Liman, geçide bağlıdır","Singapur Malakka’da, Port Said Süveyş’te, Cebel Ali Hürmüz’ün içinde, Ambarlı Türk Boğazları’nda yer alır. Bir geçit kapanınca limanın hacmi, bekleme süresi ve navlun payı birlikte değişir.","Harita sekmesinde Rota ve Kapatma araçlarıyla bu limanlar arasında deneyebilirsin.",[]],
 ["Eğilim","Çin ve Asya ağırlığı","Çin’in 30 “milyoner” limanı 2025’te 306,4 milyon TEU işledi (%6 artış). Milyon TEU eşiğinin altındaki limanlar %21 büyüyerek 128,3 milyon TEU’ya çıktı; yani büyüme küçük ve yeni limanlara da yayılıyor.","Şanghay 2026 ilk yarıda ≈ 28,7 milyon TEU (%6,2 artış).",["dyna","alph","shg"]],
 ["İklim bağı","Limanlar karbon kapısı","AB ETS ve SKDM, AB limanlarına gelen gemi ve malın karbon maliyetini belirler; IMO çerçevesi benimsenirse tüm limanlarda yakıt standardı ve ücret gündeme gelir.","İklim politikaları sekmesine bak.",["wcets","eyimo"]]])+riskSection()+`<p class="jx-m">Liman sıraları kaynağa ve yıla göre değişir (Lloyd’s List, Alphaliner, DynaLiners aynı sırayı vermeyebilir). Hacim ölçüsü konteyner (TEU); ton bazında sıra farklıdır.</p>`};
-Object.assign(CSVS,{iklim:["İklim, yeşil enerji ve kritik mineraller","her kayıt bir satır","iklim-yesil-enerji.csv",()=>csvR(IK.concat(YN,KM,YK))],liman:["Limanlar","her liman bir satır","limanlar.csv",()=>[["Liman","Ülke","Dünya sırası","2025 milyon TEU","Not"]].concat(portRows().map(x=>[x.n,x.c,x.r||"",fm(x.teu,2),x.note]))]});
+Object.assign(CSVS,{iklim:["İklim politikaları","her kayıt bir satır","iklim-politikalari.csv",()=>csvR(IK)],yenil:["Yenilenebilir yatırım","her kayıt bir satır","yenilenebilir-yatirim.csv",()=>csvR(YN)],liman:["Limanlar","her liman bir satır","limanlar.csv",()=>[["Liman","Ülke","2025 milyon TEU","Not"]].concat(LM.map(x=>[x[0],x[1],fm(x[2],2),x[3]]))]});
 
 Object.assign(CSVS,{
 vade:["Kısa ve uzun vade","her olay bir satır","kisa-uzun-vade.csv",()=>[["Konu","Tür","İz durumu","İlk dönem","İlk aylarda ne oldu","Uzun dönem","Uzun vadeli iz","Okuma","İzlenecek işaret","Kaynak bağlantıları"]].concat(VD.map(c=>[c.t,c.tp,VDS[c.iz],c.kw,c.k.join(" | "),c.uw,c.u.join(" | "),c.ders,c.izle,srcUrls(c.src)]))],
@@ -3150,19 +3166,12 @@ const PORTMAP={sanghay:"sha",singapur:"sin",kolombo:"cmb",mumbai:"bom",cebelali:
 const NOTPORT=["kars","horgos"];
 const isPort=n=>n.lay==="hub"&&NOTPORT.indexOf(n.id)<0;
 /* 2025 konteyner: [milyon TEU, dünya sırası] · Lloyd’s List 2026 sıralaması */
-const PTEU={sanghay:[55.06,1],singapur:[44.66,2],ningbo:[43.87,3],shenzhen:[35.41,4],qingdao:[32.89,5],guangzhou:[28.05,6],bus:[24.88,7],tianjin:[24.03,8],cebelali:[15.55,9],klang:[15.14,10],rotterdam:[14.25,12],antwerp:[13.63,13],hkg:[13,14],tanca:[11.11,16],losangeles:[10.24,18],nyc:[8.9,23],hamburg:[8.32,27],kolombo:[8.29,29],mumbai:[7.94,30],portsait:[5.27,43,"ll26"],ambarli:[3.43,null,"trt"],kocaeli:[2.51,null,"trt"],tekirdag:[2.14,97,"trt"],mersin:[1.97,null,"uab"],aliaga:[1.7,null,"uab"],pire:[4.64,47,"ll26r"],jed:[4.30,52,"jedl"],gdn:[2.8,79,"gdns"],colon:[5.18,36,"ajot"],hou:[4.30,51,"qmp"],vlc:[5.7,null,"ajot"],chancay:[0.34,null,"ldst"],gen:[3.0,93,"gen25"],durban:[null,80,"ll26x"],mba:[2.11,99,"mba25"],san:[5.9,null,"san25"],tyo:[4.86,null,"tyo25"],khi:[2.65,null,"khi26"],nvs:[1.1,null,"ru24"]};
+const PTEU={sanghay:[55.06,1],singapur:[44.66,2],ningbo:[43.87,3],shenzhen:[35.41,4],qingdao:[32.89,5],guangzhou:[28.05,6],bus:[24.88,7],tianjin:[24.03,8],cebelali:[15.55,9],klang:[15.14,10],rotterdam:[14.25,12],antwerp:[13.63,13],hkg:[13,14],tanca:[11.11,16],losangeles:[10.24,18],nyc:[8.9,23],hamburg:[8.32,27],kolombo:[8.29,29],mumbai:[7.94,30],portsait:[5.27,43,"ll26"],ambarli:[3.43,null,"trt"],kocaeli:[2.51,null,"trt"],tekirdag:[2.14,null,"trt"],mersin:[1.97,null,"uab"],aliaga:[1.7,null,"uab"]};
 const PTR={ambarli:73,kocaeli:87,aliaga:92,tekirdag:95,mersin:99};
 const PCHK={singapur:"mal",klang:"mal",cebelali:"hrm",rlf:"hrm",rastanura:"hrm",fav:"hrm",fuceyre:"hrm",jed:"bab",yanbu:"bab",portsait:"sue",ambarli:"bos",kocaeli:"bos",tekirdag:"bos",kostence:"bos",ods:"bos",nvs:"bos",colon:"pnm",tanca:"gib",primorsk:"dan",gdn:"dan",bus:"kor",cpt:"cap"};
 const fm=(x,n)=>Number(x).toFixed(n==null?1:n).replace(".",",");
 /* ---- liman künyesi: [[olgular], [kaynaklar]] ---- */
 const PINFO={
-tyo:[["Tokyo limanı 2025’te 4,86 milyon TEU işledi; bunun 4,27 milyonu dış ticaret konteyneri. Yokohama 3,18 milyon TEU ile ayrı bir limandır.","Rakamlar Japonya Ulaştırma Bakanlığı’nın ön verisidir."],["tyo25"]],
-khi:[["Karaçi Limanı 2025-26 mali yılında 2,65 milyon TEU’yu aşarak rekor kırdı. Port Qasim bu rakama dahil değildir."],["khi26"]],
-mba:[["2025’te 2,11 milyon TEU işledi (2024: yaklaşık 2,0 milyon; %5,5 artış)."],["mba25"]],
-san:[["2025’te yaklaşık 5,9 milyon TEU (%7,7 artış) ve 186,4 milyon ton yük işledi."],["san25"]],
-gen:[["Cenova ve Savona limanları 2025’te birlikte yaklaşık 3 milyon TEU işledi; yalnız Cenova rakamını doğrulayamadım."],["gen25"]],
-los:[["Nijerya limanlarının toplamı 2025’te 2,1 milyon TEU’yu aştı (%25,7 artış). Yalnız Lagos için doğrulanmış bir toplam bulamadım.","Yük tonajında Lekki’nin payı %40,6, Apapa’nın %16,7."],["ngr25"]],
-ods:[["2025’te Ukrayna limanlarının tamamı 82,2 milyon ton yük ve 215.748 TEU konteyner işledi (2024: 129.902 TEU). Yalnız Odessa için rakam bulamadım."],["uspa25"]],
 portsait:[["Süveyş’in Akdeniz girişidir; liman idaresi devlet kurumu (Port Said Liman İdaresi), konteyner terminalleri özel işletmecilerdedir.","Kızıldeniz krizinin aktarma rotalarını değiştirmesiyle 2025’te konteyner hacmi %35 artarak 5,27 milyon TEU’ya çıktı."],["ll26","ftn"]],
 pire:[["COSCO Shipping Ports’un işlettiği Doğu Akdeniz aktarma limanı.","2026 ilk yarıda 1,995 milyon TEU işledi (%2,9 düşüş). 2024’te 4,79 milyon TEU’ydu; o yıl %6,1 düşüşte Husi tehditleri etkili oldu.","Lloyd’s List 2026 sıralamasında 47. sırada."],["cspp","nfk","ll26top"]],
 chancay:[["Cosco Shipping Ports işletir; limanın resmî işletmesi 1 Haziran 2025’te başladı.","2026 ilk yarıda 201.773 TEU (%68,2 artış), üçüncü çeyrekte 139.669 TEU (%24,9 artış) işledi.","İlk faz kapasitesi yılda yaklaşık 1 milyon TEU; dört rıhtım, 17,8 m draft, 18.000 TEU’ya kadar gemi kabul eder. Hacmin yaklaşık %45’i aktarma yüküdür.","Üç ana hat ve beş besleme servisi Asya, Güney Amerika’nın batı kıyısı, Orta Amerika ve Panama’yı bağlar. Peru düzenleyicisi Ositrán ile denetim anlaşmazlığı sürüyor."],["cspp","cspq","cim"]],
@@ -3173,7 +3182,7 @@ mersin:[["Rakamlar Mersin Bölge Liman Başkanlığı sınırındaki tesisleri k
 aliaga:[["Rakamlar Aliağa Bölge Liman Başkanlığı sınırındaki tesisleri kapsar.","2025’te yaklaşık 1,70 milyon TEU; Ocak–Kasım 2026’da 1,54 milyon TEU."],["uab","frx"]],
 yanbu:[["Doğu–Batı hattının (Abqaiq–Yanbu, yaklaşık 1.200 km) Kızıldeniz ucudur; hat 7 milyon varil/gün taşıyabilir.","Sürdürülebilir ihracat kapasitesi yaklaşık 4,5–5 milyon varil/gün; darboğaz boru hattında değil terminallerdedir (Yanbu Kuzey yaklaşık 1,5, Muajjiz yaklaşık 3,0).","Mart 2026’da saldırı hedefi oldu; Husi ve Babülmendeb riski de taşır."],["spy","kpl","bnn"]],
 fuceyre:[["Habşan–Füceyre hattının (ADCOP, yaklaşık 380 km) Umman Denizi ucudur; kapasitesi yaklaşık 1,5–1,8 milyon varil/gün.","Dünyanın üçüncü büyük ham petrol ve ürün depolama merkezidir.","BAE ikinci bir hattı (West-East, 1,5 milyon varil/gün) hızlandırıyor; tamamlanınca hat kapasitesi yaklaşık 3,3 milyon varil/gün olacak. Kpler orta 2027’yi daha olası görüyor.","Nisan 2026’daki saldırılar yüklemeyi geçici durdurdu."],["argus","kpl","bnn"]],
-sanghay:[["Dünyanın en yoğun konteyner limanı; 2025’te ilk kez 55 milyon TEU’yu aştı.","2026 ilk yarıda 28,74 milyon TEU işledi (%6,2 artış, Alphaliner)."],["qmi","qmr"]],
+sanghay:[["Dünyanın en yoğun konteyner limanı: 2025’te 55 milyon TEU’yu aşarak üst üste 16. yıl birinci oldu (2024’te 50 milyonu geçen ilk liman olmuştu).","Derin su limanı Yangshan 2025’te 28,71 milyon TEU işledi; bu, Şanghay toplamının %52,2’sidir.","2026 ilk yarıda 28,74 milyon TEU işledi (%6,2 artış, Alphaliner)."],["qsh","qmi","qmr"]],
 ningbo:[["Toplam yük tonajında dünyada birincidir: 2025’te 1,4 milyar tonu aşan ilk liman oldu (17 yıl üst üste birinci).","Konteyner hacmi 2025’te ilk kez 40 milyon TEU’yu aştı.","Alphaliner’a göre 2026 ilk yarıda Singapur’u 158.310 TEU farkla geçerek dünyanın ikinci en yoğun konteyner limanı oldu."],["qnb","qcd","qmx"]],
 shenzhen:[["Güney Çin’in önde gelen konteyner limanı; 2026 ilk yarıda dünyanın en yoğun ilk 10 limanı arasında kaldı.","İhracat ağırlıklı konteynerde 2025’te %6,1 büyüme bildirildi (Ocak–Ekim verisi)."],["qmx","qcd"]],
 qingdao:[["Toplam yükü 2025’te 700 milyon tonu aştı (8 Aralık’ta, 2024’e göre 15 gün erken).","İhracat ağırlıklı konteynerde 2025’te %7,2 büyüme bildirildi (Ocak–Ekim verisi); 2026 ilk yarıda toplam yükte Çin’in dördüncü büyük limanı."],["qmi","qcd","qch"]],
@@ -3193,6 +3202,27 @@ losangeles:[["2025’te 10,24 milyon TEU (%0,56 düşüş); ABD’nin en yoğun 
 nyc:[["2025’te yaklaşık 8,9 milyon TEU; Doğu Kıyısı’nın ikinci en büyük konteyner limanı. Dolu konteynerde ABD’nin ikinci en yoğun limanıydı (5.955.798 dolu TEU, %2,8 artış).","İthalat %1,7, ihracat %6,5 arttı."],["qmp","qfw"]],
 hou:[["2025’te rekor 4.303.345 TEU (%4 artış); Meksika Körfezi’nin açık farkla en büyük konteyner limanı."],["qmp"]],
 bus:[["2025’te 24,88 milyon TEU işledi, bunun 14,1 milyonu aktarma yükü.","2026 üçüncü çeyrekte 6,77 milyon TEU (%11,2 artış); Ekim 2026’da 2,35 milyon TEU (%18 artış), aktarma payı yaklaşık %60."],["qbs"]],
+klang:[["2025’te rekor 15,14 milyon TEU (%3,4 artış); Lloyd’s List ilk 10’una 2025 listesinde ilk kez girdi, 2026 listesinde de 10. sırada.","Westports yaklaşık 11,3 milyon TEU, Northport 3,8 milyon TEU işledi; hat ağlarındaki yeniden düzenlemeler aktarma hacmini artırdı.","Westports 2 genişlemesi kapasiteyi sonunda 28 milyon TEU’ya çıkaracak."],["qkl","qkl2","qkl3","qkl4"]],
+hkg:[["Lloyd’s List 2026 sıralamasında 14. sırada; 2024’te 13,69 milyon TEU işlemişti.","Kuehne+Nagel’e göre Hong Kong’un uzun vadeli düşüşü sürüyor; yük anakara Çin limanlarına ve yeni aktarma merkezlerine kayıyor."],["ll26top","qsy","qkn"]],
+khi:[["Karaçi Liman İdaresi 2025-26 mali yılında rekor 2,65 milyon TEU’nun üzerinde konteyner işledi.","Toplam yük de 138 yıllık tarihin rekorunu kırdı; önceki rekor 54,685 milyon tondu (2017-18)."],["qkp","qkp2"]],
+mba:[["2025’te 2.109.797 TEU (%5,5 artış); toplam yük rekor 45,45 milyon ton (%10 artış).","Dünya Bankası’nın CPPI 2025 sıralamasında 396. sırada, yani listenin sonlarında. Kenya, Mombasa ve Lamu için imtiyaz planlarını ilerletiyor (Ekim 2026)."],["qmb","qaf","qct","qap"]],
+cpt:[["Dünya Bankası CPPI 2025 sıralamasında 400 liman arasında 400. oldu; Durban 398. sıradaydı.","2025/26 mali yılında konteyner hacmi %6,5 arttı; konteyner terminalinde gemi dönüş süresi 103 saatten (2023/24) 74 saate indi.","Gergi üniteleriyle uzun dalga kaynaklı duruşlar 2023/24’e göre %92 azaldı."],["qct","qct2"]],
+durban:[["2025’te 2.732.192 TEU (%3,1 artış), Lloyd’s List 80.; Sahra Altı Afrika’nın en yoğun limanı, Güney Afrika konteynerinin yaklaşık %60–65’ini işler.","DCT Pier 2 limanın hacminin %65–70’ini işler; Aralık 2025’te Transnet, ICTSI ile imtiyaz anlaşması imzaladı.","Transnet 20 hektarlık genişleme önerdi: yıllık kapasite 3 milyon TEU’dan 10–11 milyon TEU’ya çıkabilir.","Dünya Bankası 2025’te Durban’ı en çok gelişen liman seçti, ancak 400 liman içinde yine 398. sıradaydı."],["qdb","qdb2","qdb3","qct"]],
+los:[["Nijerya’nın en büyük tek limanı Apapa (Lagos) 2025’te 800.943 TEU işledi; Afrika’nın ilk 10 limanına girmek için yaklaşık 1,1 milyon TEU gerekiyor.","Lekki Derin Deniz Limanı: China Harbour Engineering, Tolaram, Lagos Eyaleti ve NPA ortaklığında 1,5 milyar $’lık proje; Lagos Serbest Bölgesi içinde, tam otomatik tasarımlı."],["qaf","qlk"]],
+san:[["2025’te 5.910.952 TEU (%7,8 artış), Lloyd’s List 36.; Brezilya’nın ana konteyner limanı.","Toplam yük rekor 186,4 milyon ton (%3,6 artış); liman başkanına göre 2025’in her ayı konteynerde rekor oldu."],["qsn","qsn2"]],
+colon:[["2025’te 5.810.487 TEU (%7,7 artış), Lloyd’s List 38.; Panama’nın tüm limanları 9,9 milyon TEU (%3,6 artış) işledi.","Evergreen’in Colón Konteyner Terminali 1,73 milyon TEU (%10,2 artış) ile en hızlı büyüyen terminal oldu."],["qcl","qpn"]],
+vlc:[["2025’te rekor 5,66 milyon TEU; İspanya’nın en büyük konteyner limanı ve AB’nin dördüncü en yoğun limanı (2024’te Pire’yi geçti).","Kâr %50, ciro %9 arttı; 902 milyon €’luk genişleme planı sürüyor."],["qvl","qvl2"]],
+gen:[["Cenova limanları 2025’te rekor kırarak yaklaşık 3 milyon TEU’ya (birkaç yüz konteyner eksik) ulaştı."],["qgn"]],
+gdn:[["2025’te toplam yük 80,4 milyon ton (%4 artış); konteyner terminalleri yaklaşık 2,8 milyon TEU (%23 artış) ile rekor kırdı, bunun 2.766.475 TEU’su Baltic Hub’da.","Sıvı yakıt 39,6 milyon ton ile yükün %49,3’ünü oluşturdu."],["qgd","qgd2"]],
+vladi:[["Vladivostok Ticaret Limanı 2025’te 805.000 TEU’yu aşarak Rusya’nın en büyük konteyner limanı olarak kaldı.","Rus limanları 2025’te toplam 884,5 milyon ton yük işledi (%0,4 düşüş)."],["qvd"]],
+mmk:[["Ekim 2026’da Murmansk Ticaret Limanı, Karadeniz ve Baltık risklerinin ardından Rus tahılı için ilk kez Arktik yolu açtı.","Kuzey Deniz Yolu transit yükü 2025’te rekor 3,2 milyon tona ulaştı; Rusya ile Çin, 2030’da 20 milyon tonluk ikili trafik için yol haritası üzerinde anlaştı."],["qmm","qmm2"]],
+kostence:[["2025’te toplam yük 67 milyon ton; 2024’te 77,5 milyon tondu. Düşüşün nedeni Ukrayna tahıl transitinin azalması.","Ocak–Ekim 2026’da 59 milyon ton (%3,5 artış); tahıl ihracatı %17,1 artışla 18,5 milyon ton, Ukrayna tahılı 1,65 milyon ton (2025’te aynı dönemde 321.000 ton)."],["qks","qks2"]],
+fav:[["Irak’ın Büyük Fav Limanı: ilk faz yaklaşık 6 milyar $, %89 tamamlandı; terminal hedefi yaklaşık 3 milyon TEU.","Daewoo’nun yaptığı batık tünelin teslim sertifikası 31 Ekim 2026’da verildi. Kalan rıhtımlar için uluslararası ihale açılacak.","BAE, Fav Limanı ile Kalkınma Yolu’nun koordinasyonu için Kasım 2026’da Irak’la görüştü."],["qfv","qfv2","qfv3"]],
+rastanura:[["Aramco’nun Körfez’deki ana ham petrol terminali. 2 Mart 2026’da İHA saldırısı 550.000 varil/gün kapasiteli rafineriyi kapattı; yükleme yaklaşık dört ay durdu ve 26 Haziran 2026’da yeniden başladı.","Hürmüz kapanınca Suudi ham petrol ihracatının bir bölümü Kızıldeniz’deki Yanbu’ya kaydırıldı."],["qrt","qrt2","qfb"]],
+ods:[["Ukrayna limanları 2025’te toplam 82,2 milyon ton yük işledi (yıllık hedefin yaklaşık %95,4’ü)."],["qvd"]],
+rlf:[["18 Mart 2026’da İran füze saldırısı kompleksin LNG üretiminin yaklaşık %17’sini (12,8 milyon ton/yıl) devre dışı bıraktı; iki LNG hattı ve bir GTL tesisi etkilendi.","QatarEnergy onarımın 3–5 yıl sürebileceğini söyledi. 4. ve 6. hatlardaki mücbir sebep onarım bitene kadar sürecek; diğer mücbir sebepler Hürmüz’ün durumuna göre dönemsel uzatılıyor.","Ekim 2026’da 18 Katar LNG gemisi Hürmüz’den çıktı; Edison ve bazı Pakistanlı alıcılar için mücbir sebep Aralık sonuna uzatıldı. Polonya’nın Orlen şirketi Kasım 2026’da iki uzun vadeli sözleşmesinden birini feshetti.","North Field East’in ilk LNG hattının 2027 ortasında üretime başlaması planlanıyor."],["qrl1","qrl2","qtd","qrl3","qrl4"]],
+tyo:[["Tokyo limanı 2025’te 4.856.680 TEU (%3,3 artış), Lloyd’s List 45.; komşusu Yokohama 3.182.607 TEU (%3,5 artış), 72. Kawasaki ile birlikte Keihin liman grubunu oluştururlar."],["qtk","qyk"]],
+sabetta:[["Yamal LNG’nin kapı limanı: 2025’te yaklaşık 20,4 milyon ton LNG ihraç etti (%7 düşüş), tesisin 16,5 milyon tonluk anma kapasitesinin üzerinde.","İlk LNG kargosu Aralık 2017’de gönderildi."],["qym","qxu"]],
 hed:[["Dünyanın en büyük demir cevheri ihracat limanı; 2025-26 mali yılında Port Hedland 580,4 milyon ton işledi.","Pilbara Ports toplamı 804,1 milyon ton ile rekor kırdı; demir cevheri ihracatı 759,4 milyon ton, LNG 26 milyon ton. Dampier 178,3 milyon ton işledi.","Port Hedland, Batı Avustralya demir cevheri ihracat hacminin yaklaşık %60’ını karşılar (2025)."],["qhd","qwa"]],
 nvs:[["2025’te yaklaşık 1,1 milyon TEU konteyner işledi; Ekim 2026’da Karadeniz konteyner trafiği sıfıra indi."],["ru24"]],
 gwadar:[["Pakistan–Çin ortak projesi, ÇPEK’in (CPEC) deniz kapısı. Üç çok amaçlı rıhtımı var, karayolu bağlantısı Doğu Körfezi Otoyolu ile sağlanıyor; entegre demiryolu yük hattı yok.","Pakistan Ekonomi Anketi’ne göre Temmuz 2024–Mart 2025’te yalnızca 42.500 ton kargo işledi; stratejik vaadi kargo tabanından çok daha büyük.","Nisan 2026’da Pakistan, üçüncü ülke yükünün Pakistan limanları ve kara koridorlarından İran’a geçişine izin veren transit emri çıkardı."],["abpk","nat"]],
@@ -3252,7 +3282,7 @@ function riskSection(){
 const rows=riskRows().map(x=>`<tr><th>${h(x[0])}</th><td>${rkPill(Object.keys(RKL).find(k=>RKL[k][1]===x[1]))}</td><td>${h(x[2])}</td><td>${h(x[3])}</td><td>${h(x[4]||"–")}</td></tr>`).join("");
 const none=NODES.filter(n=>isPort(n)&&!PRISK[n.id]).map(n=>n.n);
 const keys=[...new Set(Object.keys(PRISK).flatMap(i=>PRISK[i][4]).concat(["ustr","spgl","sea301"]))];
-return`<h4>Liman riskleri: grev, bekleme süresi, ABD liman ücretleri</h4><p class="jx-m"><b>Kontrol tarihi:</b> 14 Aralık 2026${freshAge()}. Bekleme süreleri taşıyıcı ve lojistik şirketlerinin haftalık raporlarından alınmıştır; hızlı değişir.</p>`+mcards([
+return`<h4>Liman riskleri: grev, bekleme süresi, ABD liman ücretleri</h4><p class="jx-m"><b>Kontrol tarihi:</b> 14 Aralık 2026. Bekleme süreleri taşıyıcı ve lojistik şirketlerinin haftalık raporlarından alınmıştır; hızlı değişir.</p>`+mcards([
 ["ABD liman ücretleri","USTR liman ücretleri 9 Ocak 2027’ye kadar askıda","Çin sahipli ya da işletmeli gemilere net ton başına 50 $ (sefer başına), Çin yapımı gemileri işleten diğer taşıyıcılara net ton başına 18 $ ya da boşaltılan konteyner başına 120 $’ın yükseği uygulanacaktı. Ücretler 14 Ekim 2025’te başladı, Kasım 2025’te bir yıl askıya alındı; askı iki ay uzatılarak 9 Ocak 2027’ye çekildi. Çin de karşı ücretlerini 10 Ocak’a kadar askıda tutuyor.","Karar yine son güne yakın verilebilir; Federal Register ve USTR duyurularını izle. Alphaliner’a göre ilk 10 hat 2026’da yaklaşık 3,2 milyar $ ödeyecekti.",["ustr","spgl","sea301"]],
 ["Grev","Avrupa’da grev dalgası, ABD’de sakin tablo","Fransa’da 2–5 Aralık’taki ulusal römorkör grevi Le Havre, Marsilya-Fos, Saint-Nazaire ve La Rochelle’de gemi hareketlerini aksattı; grevler askıya alındı ama 15 Aralık’ta yeniden başlayabilir. İtalya’da 4 Aralık’ta ulusal genel grev oldu.","ABD’de ILA (2030) ve ILWU (2028) sözleşmeleri sürüyor; yakın dönem grev riski Kanada’da (yıl sonunda CN demiryolu, 2027 baharında British Columbia limanları) ve Avrupa’da.",["evs","flx","shp"]],
 ["Bekleme süresi","Sıkışıklık sıralaması","Aralık başında ortalama gemi bekleme süreleri: Durban ≈ 8 gün, Tema ≈ 5,4, Nhava Sheva ≈ 2,6, Port Klang ≈ 1,9, Rotterdam ≈ 1,8, Antwerp ≈ 1,3 (Kasım ortası).","Kuzey Avrupa ve Birleşik Krallık’ta sıkışıklığın Ocak 2027’ye sürmesi bekleniyor; yüksek sezon ek ücretleri 1 Aralık’ta başladı.",["evs","flx","knar1","knks"]]
@@ -3260,12 +3290,12 @@ return`<h4>Liman riskleri: grev, bekleme süresi, ABD liman ücretleri</h4><p cl
 Object.assign(CSVS,{limanrisk:["Liman riskleri","her liman bir satır","liman-riskleri.csv",()=>[["Liman","Seviye","Tür","Durum","Tarih"]].concat(riskRows())]});
 function portFacts(o){
 const t=PTEU[o.id],r=PTR[o.id];let a="";
-if(t&&t[0]==null)a+=`<div class="pf"><b>${t[1]}. sıra</b><span>Lloyd’s List ilk 100 (2025 verisi, hacim eklenmedi)</span></div>`;else if(t)a+=`<div class="pf"><b>${/^(ajot|gdns)$/.test(t[2]||"")?"≈ ":""}${nf(t[0],t[0]<1?2:1)} mn TEU</b><span>2025 konteyner${t[1]?" · dünyada "+t[1]+".":""}</span></div>`;
-if(r)a+=`<div class="pf"><b>${r}. sıra</b><span>Lloyd’s List ilk 100, bir önceki liste (2024 verisi)</span></div>`;
+if(t)a+=`<div class="pf"><b>${nf(t[0],1)} mn TEU</b><span>2025 konteyner${t[1]?" · dünyada "+t[1]+".":""}</span></div>`;
+if(r)a+=`<div class="pf"><b>${r}. sıra</b><span>Lloyd’s List ilk 100 (2024 verisi)</span></div>`;
 return a?`<div class="pfs">${a}</div>`:""}
 function portBlock(o){
 if(!isPort(o))return pInfoBlock(o);const f=portFacts(o),c=PCHK[o.id];
-return`<h4>Liman bilgisi</h4>${f||'<p class="jx-m">Bu liman için doğrulanmış hacim rakamı eklenmedi.</p>'}${c?`<p class="jx-m">${c==="hrm"&&o.id==="fuceyre"?"Hürmüz’ün dışında, boğaza alternatif çıkış":"İlgili geçit"}:</p>${links([link("c:"+c)])}`:""}${f?srcOf([PTEU[o.id]?(PTEU[o.id][2]||"vcap"):"",PTR[o.id]?"lloy":"",PTEU[o.id]&&PTEU[o.id][1]&&!/^ll26/.test(PTEU[o.id][2]||"")?"ll26x":""]):""}${pInfoBlock(o)}${pRiskBlock(o)}`}
+return`<h4>Liman bilgisi</h4>${f||'<p class="jx-m">Bu liman için doğrulanmış hacim rakamı eklenmedi.</p>'}${c?`<p class="jx-m">${c==="hrm"&&o.id==="fuceyre"?"Hürmüz’ün dışında, boğaza alternatif çıkış":"İlgili geçit"}:</p>${links([link("c:"+c)])}`:""}${f?srcOf([PTEU[o.id]?(PTEU[o.id][2]||"vcap"):"",PTR[o.id]?"lloy":""]):""}${pInfoBlock(o)}${pRiskBlock(o)}`}
 function popHide(){const e=$("jx-pop");if(e)e.hidden=true}
 function popShow(go){
 const e=$("jx-pop"),s=selObj();if(!e)return false;
@@ -3795,7 +3825,7 @@ const git=el=>el&&el.scrollIntoView({block:"start",behavior:azalt?"auto":"smooth
 document.addEventListener("click",e=>{
  const a=e.target.closest("[data-bm],[data-bmm]");if(!a)return;e.preventDefault();
  if(a.dataset.bm){$("jx-t-"+a.dataset.bm).click();git(innerWidth<=900?document.querySelector(".jx-side"):$("s14"))}
- else{const t=document.querySelector('[data-mt="'+a.dataset.bmm+'"]');if(t)t.click();git($("jx-more"));if(a.dataset.go)setTimeout(()=>git($(a.dataset.go)),120)}
+ else{const t=document.querySelector('[data-mt="'+a.dataset.bmm+'"]');if(t)t.click();git($("jx-more"))}
 });
 /* sayaçlar haritadaki listeden okunur */
 [["bm-c","c:"],["bm-f","f:"]].forEach(([id,on])=>{const n=new Set([...document.querySelectorAll("#jx-find option")].map(o=>o.value).filter(v=>v.startsWith(on))).size;if(n){$(id).querySelector("b").textContent=n;$(id).hidden=false}});
@@ -3805,8 +3835,183 @@ document.querySelectorAll(".kart").forEach(k=>k.addEventListener("pointermove",e
 })();
 </script>
 <script src="cekmece-menu.js" defer></script>
-<script>
-(function(){function fix(r){r.querySelectorAll("table").forEach(function(tb){tb.querySelectorAll("thead th:not([scope])").forEach(function(c){c.setAttribute("scope","col")});tb.querySelectorAll("tbody th:not([scope])").forEach(function(c){c.setAttribute("scope","row")})})}
-var q=0;new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=0;fix(document)},120)}).observe(document.body,{childList:true,subtree:true});fix(document)})();
+<script id="drawer-menu-js">
+
+(function(){
+var D=document,R=D.documentElement,H=D.getElementById('site-hd')||D.querySelector('header'),nav=H&&H.querySelector('nav'),btn=D.getElementById('mbtn'),logo=H&&H.querySelector('.brand img');
+if(!H||!nav||!btn)return;
+var isOpen=false,lastF=null,uidN=0,mq=matchMedia('(max-width:99999px)');
+function mk(t,c){var e=D.createElement(t);if(c)e.className=c;return e}
+var CHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5l7.5 7.5L9 19.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var DOWN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 9l6.5 6.5L18.5 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var XI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+
+/* ---- Üyelik: sitedeki mevcut kuralla aynı (giriş yapılmış VE yönetici onaylı) ---- */
+function isMember(){
+  try{var s=JSON.parse(localStorage.getItem('eko_uye')||'null');
+    if(s&&s.uid&&localStorage.getItem('eko_uye_ok')===s.uid)return true}catch(e){}
+  return !!(D.body&&D.body.classList.contains('uye-ok'));
+}
+function isPlus(a){return /^(eko[\s\-\u2010-\u2015]*plus|üye alanı)$/i.test((a.textContent||'').trim())}
+/* Eko-Plus bağlantısı üye değilse üstteki (yedek) menüde de görünmesin */
+function syncNav(){var m=isMember();[].forEach.call(nav.querySelectorAll('a'),function(a){if(isPlus(a))a.hidden=!m})}
+
+/* ---- Alt sayfalar: yalnızca sitede gerçekten var olan rotalar ----
+   Hedef = ana öğenin dosya yolu + '#/' + rota  (her dosyada kendi göreli yoluna uyar). */
+var SUB={
+ 'Simülasyon Merkezi':[['vaka','Vaka Analizi'],['ppk','Başkan Simülasyonu'],['borsa','Borsa Simülasyonu'],['bakan','Bakanlık Simülasyonu'],['girisim','Girişimci'],['kur','Dış Ticaret'],['burokrat','Kamu Bürokratı'],['muzakere','Müzakere Masası'],['ihale','Kamu İhalesi'],['hakimlik','Hâkimlik Simülasyonu'],['valilik','Kaymakamlık ve Valilik'],['smmm','Mali Müşavirlik']],
+ 'Meslekler':[['meslek','Kariyer Meslek Tanıtımı'],['kadrolar','Kariyer Kadroları'],['mulakat','Mülakat Prova Modu'],['mulakat-bilgi','Kurum Mülakatı Bilgilendirme'],['mulakat-basvuru','Mülakat Simülasyonu Başvuruları'],['quiz','Terim Quiz'],['yol','Kariyer Testi']],
+ 'İktisadi Ansiklopedi':[['sozluk','Ekonomi Sözlüğü'],['anatomi','Kavramın Anatomisi'],['efsane','İktisadi Şehir Efsaneleri'],['kisiler','İktisat Düşünürleri'],['tarih','Ekonomi Tarihi Çizelgesi'],['sektor','Sektör Dosyaları']],
+ 'Veri ve Pariteler':[['pariteler','Pariteler'],['makro','Makro Gösterge Panosu'],['korelasyon','Korelasyon ve Hareket Deneyicisi'],['ulke','Ülke Karşılaştırma'],['ticaret-yollari.html','Ticaret Yolları Haritası'],['futbol-veri-analizi.html','Futbol Veri Analizi'],['turkiye','Türkiye Ekonomisi Dosyaları'],['kaynak','Kaynaklar'],['veri','İktisat Grafikleri ve Okuma Okulu'],['urun','Bir Ürünün Hikâyesi ve Fiyat Esnekliği'],['iktisatci','İktisatçı Gözünden'],['hesap','Hesaplayıcılar'],['finans','Finansal Hesaplayıcı Paketi'],['kirilim','Döviz / Altın / Mevduat Kırılımı'],['asgari','Asgari Ücret ve Alım Gücü'],['vergidilim','Vergi Dilimi Görselleştirici'],['gano','GANO / AGNO Simülatörü'],['matris','Kaynak Dağıtım Bulmacası'],['kitlik','Kıtlık ve Stok Denge Oyunu'],['okultesti','Risk Profili ve Okul Testi']],
+ 'Gazete ve Dergi':[['gazete','Diyalog Gazetesi'],['dergi','İktisadi Kalkınma Dergisi'],['makale','Makale Yazımı'],['ceviri','Çeviri Köşesi'],['arastirma','Ortak Araştırma Projeleri'],['arsiv','Arşiv'],['yazarlar','Yazarlar']],
+ 'Topluluk':[['paylas','Paylaşım Kartı'],['fikir','Fikir Muharebesi'],['yatay','Yatay Bakış'],['konferanslar','Konferanslar'],['arastirma','Ortak Araştırma Projeleri']]
+};
+/* Kalkınma, Katıl, Ana Sayfa ve Eko-Plus: alt sayfa yok → doğrudan sayfaya gider */
+
+function norm(p){return p.replace(/index\.html$/,'').replace(/\/$/,'')}
+function seg(h){return h.replace(/^#\/?/,'').split('/')[0]}
+function childOn(href){
+  try{var u=new URL(href,location.href);
+    if(norm(u.pathname)!==norm(location.pathname))return false;
+    var a=seg(u.hash);return !!a&&a===seg(location.hash)}catch(e){return false}
+}
+
+var root=mk('div','dm');root.id='dmenu';
+root.innerHTML='<div class="dm-ov"></div><div class="dm-panel" role="dialog" aria-modal="true" aria-label="Ana menü"><div class="dm-top"><b>Eko-Log</b><button type="button" class="dm-x" aria-label="Menüyü kapat">'+XI+'</button></div><ul class="dm-list"></ul></div>';
+/* Düğmeye ve menü başlığına mevcut logoyu kopyala (dosyaya ikinci kez gömülmez) */
+if(logo){var im=logo.cloneNode(false);im.alt='';im.setAttribute('aria-hidden','true');btn.appendChild(im)}
+var top=root.querySelector('.dm-top');
+if(logo){var im2=logo.cloneNode(false);im2.alt='';im2.setAttribute('aria-hidden','true');top.insertBefore(im2,top.firstChild)}
+D.body.appendChild(root);
+var list=root.querySelector('.dm-list'),panel=root.querySelector('.dm-panel');
+
+
+/* Görünüm (koyu/açık) anahtarı: sayfanın kendi tema ayarıyla aynı */
+(function(){
+  var f=mk('div','dm-foot');
+  f.innerHTML='<span>Görünüm</span><div class="dm-seg" role="group" aria-label="Tema"><button type="button" data-t="dark">Koyu</button><button type="button" data-t="light">Açık</button></div>';
+  panel.appendChild(f);
+  function cur(){var t=R.getAttribute('data-theme');if(t==='dark'||t==='light')return t;return matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}
+  function sync(){var c=cur();[].forEach.call(f.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.dataset.t===c?'true':'false')})}
+  f.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;R.setAttribute('data-theme',b.dataset.t);try{localStorage.setItem('eko-tema',b.dataset.t)}catch(x){}sync()});
+  try{new MutationObserver(sync).observe(R,{attributes:true,attributeFilter:['data-theme']})}catch(x){}
+  sync();
+})();
+
+function setSub(li,tg,label,open){
+  li.classList.toggle('open',open);
+  tg.setAttribute('aria-expanded',open?'true':'false');
+  tg.setAttribute('aria-label',label+(open?' alt sayfalarını kapat':' alt sayfalarını aç'));
+}
+function add(href,text,on,kids,base){
+  var li=mk('li','dm-item'),row=mk('div','dm-row'),a=mk('a'),s=mk('span');
+  a.href=href;s.textContent=text;a.appendChild(s);
+  var hasKids=!!(kids&&kids.length),anyKidOn=false;
+  if(!hasKids)a.insertAdjacentHTML('beforeend',CHEV);   /* düz ok = doğrudan git */
+  row.appendChild(a);li.appendChild(row);
+  if(hasKids){
+    var id='dms'+(++uidN),tg=mk('button','dm-tg'),wrap=mk('div','dm-sub-wrap'),ul=mk('ul','dm-sub');
+    tg.type='button';tg.setAttribute('aria-controls',id);tg.innerHTML=DOWN;
+    ul.id=id;
+    kids.forEach(function(k){
+      if(k[0]==='yazarlar'&&!((window.EKO_C&&window.EKO_C.pg&&window.EKO_C.pg.yazarlar===true)||D.body.classList.contains('adm')))return; /* kapalıyken menüde yok */
+      var l=mk('li'),b=mk('a'),h=k[2]?k[2]:(/\.html$/.test(k[0])?k[0]:base+'#/'+k[0]),o=k[2]?false:(childOn(h)||(/\.html$/.test(k[0])&&norm(new URL(h,location.href).pathname)===norm(location.pathname)));
+      b.href=h;b.textContent=k[1];
+      if(k[3]){for(var an in k[3])b.setAttribute(an,k[3][an])}
+      if(o){b.className='on';b.setAttribute('aria-current','page');anyKidOn=true}
+      l.appendChild(b);ul.appendChild(l);
+    });
+    wrap.appendChild(ul);li.appendChild(wrap);row.appendChild(tg);
+    tg.addEventListener('click',function(){
+      var willOpen=!li.classList.contains('open');
+      if(willOpen)[].forEach.call(list.querySelectorAll('.dm-item.open'),function(o){
+        var ot=o.querySelector('.dm-tg');if(ot)setSub(o,ot,o.getAttribute('data-l'),false)});
+      setSub(li,tg,text,willOpen);
+    });
+    li.setAttribute('data-l',text);
+    setSub(li,tg,text,anyKidOn);                          /* bulunduğun bölüm açık gelsin */
+  }
+  if(on||anyKidOn){a.className='on';if(on)a.setAttribute('aria-current','page')}
+  list.appendChild(li);
+}
+/* Öğeler üstteki menüden (header nav) okunur; alt sayfalar SUB tablosundan eklenir */
+var xpOn=false;
+function xpPub(e){return !!e&&e.yayin!==false&&(e.yayin===true||!!e.qrImg||!!e.qrUrl)}
+function xpOld(e){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(e.tarih||'');return !!m&&Date.now()>new Date(+m[1],+m[2]-1,+m[3]).getTime()+3*864e5}
+async function xpCheck(){var on=false;
+  try{var C=window.EKO_C||{},xp=C.xp||{},adm=D.body.classList.contains('adm');
+    if(adm)on=true;
+    else if(xp['x-etkinlik']!==false){var db=String(window.EKO_DB||'').replace(/\/+$/,'');
+      if(db){var r=await fetch(db+'/ekx2/events.json',{cache:'no-store'});if(r.ok){var o=(await r.json())||{};on=Object.keys(o).some(function(k){return xpPub(o[k])&&!xpOld(o[k])})}}}
+  }catch(e){}
+  if(on!==xpOn){xpOn=on;window.EKO_XP=on;D.dispatchEvent(new Event('xp:state'));if(isOpen)build()}
+}
+var HERE=[['akis','Akışlar','#harita',{'data-bm':'akis'}],['ulke','Ülkeler','#harita',{'data-bm':'ulke'}],['route','Rota','#harita',{'data-bm':'route'}],['sim','Kapatma','#harita',{'data-bm':'sim'}],['koridor','Koridorlar','#analiz',{'data-bmm':'koridor'}],['aktor','Aktörler','#analiz',{'data-bmm':'aktor'}],['bagim','Bağımlılık','#analiz',{'data-bmm':'bagim'}],['donum','Dönüm noktaları','#analiz',{'data-bmm':'donum'}],['vade','Kısa ve uzun vade','#analiz',{'data-bmm':'vade'}],['denge','Dengeler','#analiz',{'data-bmm':'denge'}],['kisit','Engeller','#analiz',{'data-bmm':'kisit'}],['iklim','İklim','#analiz',{'data-bmm':'iklim'}],['yenil','Yenilenebilir','#analiz',{'data-bmm':'yenil'}],['liman','Limanlar','#analiz',{'data-bmm':'liman'}],['hesap','Hesap','#hesap',null]];
+function addHere(){
+  add('#harita','Ticaret Yolları Haritası',true,HERE,'');
+}
+function build(){
+  syncNav();
+  list.textContent='';
+  var member=isMember();lastM=member;var h=location.hash,hb=H.querySelector('.brand'),HOME=hb?hb.getAttribute('href'):'#/',
+      home=false;
+  add(HOME,'Ana Sayfa',home);
+  addHere();
+  [].forEach.call(nav.querySelectorAll('a'),function(a){
+    var t=a.textContent.trim(),hr=a.getAttribute('href');
+    if(!t||!hr)return;
+    if(isPlus(a)){if(!member)return;add(hr,t,a.classList.contains('on'));return}   /* Eko-Plus: yalnızca onaylı üye */
+    if(getComputedStyle(a).display==='none')return;
+    add(hr,t,a.classList.contains('on'),(t==='Topluluk'&&xpOn)?SUB[t].concat([['etkinlik/araclar','Etkinlik Araçları']]):SUB[t],hr.split('#')[0]);
+  });
+}
+function openM(){
+  if(isOpen)return;build();xpCheck();isOpen=true;lastF=D.activeElement;
+  root.classList.add('open');D.body.classList.add('dm-lock');
+  btn.setAttribute('aria-expanded','true');btn.setAttribute('aria-label','Menüyü kapat');
+  setTimeout(function(){var x=root.querySelector('.dm-x');if(x)x.focus()},60);
+}
+function closeM(restore){
+  if(!isOpen)return;isOpen=false;
+  root.classList.remove('open');D.body.classList.remove('dm-lock');
+  btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Menüyü aç');
+  if(restore&&lastF&&lastF.focus)lastF.focus();
+}
+btn.addEventListener('click',function(){isOpen?closeM(true):openM()});
+root.querySelector('.dm-ov').addEventListener('click',function(){closeM(true)});
+root.querySelector('.dm-x').addEventListener('click',function(){closeM(true)});
+/* Yalnızca bağlantılar menüyü kapatır; ok düğmesi sadece alt listeyi açıp kapatır */
+root.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.dm-list a');if(a)closeM(false)});
+D.addEventListener('keydown',function(e){
+  if(!isOpen)return;
+  if(e.key==='Escape'){e.preventDefault();closeM(true);return}
+  if(e.key==='Tab'){
+    var f=[].slice.call(root.querySelectorAll('.dm-x,.dm-list a,.dm-tg')).filter(function(x){return getComputedStyle(x).visibility!=='hidden'}),i=f.indexOf(D.activeElement);
+    if(!f.length)return;
+    if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}
+    else if(!e.shiftKey&&(i===-1||i===f.length-1)){e.preventDefault();f[0].focus()}
+  }
+});
+/* Sağa kaydırarak kapat */
+var sx=0,sy=0;
+panel.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
+panel.addEventListener('touchend',function(e){var t=e.changedTouches[0],dx=t.clientX-sx,dy=Math.abs(t.clientY-sy);if(dx>70&&dy<50)closeM(true)},{passive:true});
+addEventListener('hashchange',function(){closeM(false)});
+var onMq=function(){if(!mq.matches)closeM(false)};
+mq.addEventListener?mq.addEventListener('change',onMq):mq.addListener(onMq);
+
+/* Üyelik durumu değişince (giriş/çıkış, başka sekme, geri dönüş) menü kendini günceller */
+var lastM=isMember();
+function refresh(){syncNav();var m=isMember();if(m!==lastM){lastM=m;if(isOpen)build()}}
+addEventListener('storage',function(e){if(!e.key||e.key==='eko_uye'||e.key==='eko_uye_ok')refresh()});
+addEventListener('pageshow',refresh);
+addEventListener('focus',refresh);
+try{new MutationObserver(refresh).observe(D.body,{attributes:true,attributeFilter:['class']})}catch(e){}
+syncNav();
+/* Her şey hazırsa eski kaydırmalı menüyü gizle; betik çalışmazsa eski menü kalır */
+xpCheck();D.addEventListener('eko:ready',xpCheck);
+R.classList.add('dm-on');
+})();
+
 </script>
 </body></html>
