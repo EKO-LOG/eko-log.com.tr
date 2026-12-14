@@ -3666,5 +3666,15 @@
   "pw": {
     "on": false,
     "code": ""
+  },
+  "sp": {
+    "on": true,
+    "ad": "Sorbil",
+    "url": "",
+    "etiket": "Sponsor",
+    "baslik": "Eksiklerini Sorbil ile kapat",
+    "dugme": "Sorbil’de eksiklerimi kapat",
+    "lab": true,
+    "sim": true
   }
 }
