@@ -868,7 +868,6 @@ main{max-width:1440px;margin:0 auto;padding:0 18px}
 <div class="bm-cd"><div><b>172</b><small>ülke dosyası</small></div><div><b>83</b><small>güncel durum</small></div><div id="bm-c" hidden><b></b><small>kritik geçit</small></div><div id="bm-f" hidden><b></b><small>ticaret akışı</small></div></div>
 </div>
 </div>
-<div class="bm-serit"><b>Güncel zemin:</b> 1–22 Kasım 2026’da AIS verisine göre Hürmüz’den 13 tanker geçti; bir yıl önce bu sayı 915’ti.</div>
 <div class="bm-ic bm-blok" id="kesfet">
 <div class="bm-baslik rv"><span class="bm-ey">Keşfet</span><h2>Bu haritayla ne yapabilirsin?</h2><p>Bir karta dokun; ilgili bölüm doğrudan açılsın.</p></div>
 <div class="bm-uclu">
@@ -1691,6 +1690,33 @@ const DOS={"TUR":{"sys":"Cumhurbaşkanlığı hükümet sistemli üniter cumhuri
 const DOSDATE="29 Kasım 2026";
 const DZREG=[["avr","Avrupa","ALB AUT BEL BGR BLR CYP DEU DNK ESP FRA GBR GRC HUN ITA MDA NLD NOR POL ROU RUS SRB SVK SWE UKR BIH CHE CZE EST FIN HRV IRL ISL LTU LUX LVA MKD MNE PRT SVN GRL"],["ort","Orta Doğu ve K. Afrika","ARE DZA EGY IRN IRQ ISR JOR LBY MAR OMN QAT SAU SYR TUN TUR YEM KWT LBN MRT SDN ESH PSE"],["asy","Asya ve Pasifik","AFG AUS AZE CHN GEO IDN IND JPN KAZ KGZ KOR LAO LKA MMR MNG MYS PAK SGP THA TKM TWN UZB ARM BGD BRN BTN FJI KHM NCL NPL NZL PHL PNG PRK SLB TJK TLS VNM VUT"],["afr","Sahra Altı Afrika","AGO COD DJI ERI MDG MOZ NAM NER NGA SEN TZA UGA ZAF ZMB BDI BEN BFA BWA CAF CIV CMR COG ETH GAB GHA GIN GMB GNB GNQ KEN LBR LSO MLI MWI RWA SSD SLE SOM SWZ TCD TGO ZWE"],["ame","Amerika","BRA CAN CHL MEX PAN PER USA ARG BHS BLZ BOL COL CRI CUB DOM ECU GTM GUY HND HTI JAM NIC PRI PRY SLV SUR TTO URY VEN"]];
 const dzs={tab:"now",reg:"",q:"",cur:false};
+/* ---- ülke dosyalarına iklim ve elektrik satırı: genel yön, az rakam ---- */
+const EU27=new Set("AUT BEL BGR HRV CYP CZE DNK EST FIN FRA DEU GRC HUN IRL ITA LVA LTU LUX MLT NLD POL PRT ROU SVK SVN ESP SWE".split(" "));
+/* [metin, kaynaklar, "g" = genel bilgi, kaynakla tek tek doğrulanmadı] */
+const CLIM={
+CHN:["Rüzgâr ve güneşi çok hızlı büyütüyor. Kömür hâlâ ana kaynak, ama 2025’te fosil elektrik üretimi on yıl sonra ilk kez düştü.",["emgr"]],
+USA:["Rüzgâr ve güneş büyüyor, ancak federal destek geri çekiliyor ve kömür kullanımı 2025’te yeniden arttı.",["emgr"]],
+IND:["Güneşte hızla büyüyor ve 2030 için büyük bir fosil dışı kapasite hedefi var; elektriğin çoğu hâlâ kömürden geliyor.",["emgr"]],
+RUS:["Elektrik büyük ölçüde gaz, hidro ve nükleere dayanıyor; rüzgâr ve güneş neredeyse hiç gelişmedi.",["emgr"]],
+JPN:["Elektrik hâlâ çoğunlukla fosil kaynaklı; hükümet nükleeri geri getirmeyi ve güneşi büyütmeyi hedefliyor.",["emgr"]],
+BRA:["Elektriği neredeyse tamamen yenilenebilir, hidro ağırlıklı. Kuraklık hidroyu zayıflatınca rüzgâr ve güneş açığı kapatıyor.",["emgr"]],
+CAN:["Elektriğin büyük kısmı yenilenebilir, hidro ağırlıklı.",["emgr"]],
+GBR:["Kömürü bıraktı; elektriğin yarısından fazlası artık yenilenebilir.",["iea26"]],
+TUR:["Rüzgâr ve güneşi büyütüyor, ama kömür hâlâ en büyük tek kaynak ve büyük kısmı ithal. 2053 net sıfır ve 2030 yenilenebilir payı hedefleri var.",["emtr"]],
+EU:["AB geneli: rüzgâr ve güneş 2025’te ilk kez fosili geçti. Kömür azalıyor, gaz ithalatı ise bağımlılık sorunu olarak sürüyor. Bu satır üye ülkenin değil, AB’nin genel durumudur.",["emgr"]],
+DEU:["Kömürden çıkış 2038’e kadar yasalaştı, nükleer 2023’te kapandı; rüzgâr ve güneş hızla büyüyor.","g"],
+FRA:["Elektriğin büyük kısmı nükleerden geliyor; yenilenebilir yatırım nükleerle birlikte yürütülüyor.","g"],
+POL:["Elektrik hâlâ büyük ölçüde kömüre dayanıyor; dönüşüm yavaş ilerliyor.","g"],
+NOR:["Elektrik neredeyse tamamen hidro; petrol ve gaz ihracatçısı olsa da elektrikli araç kullanımında dünyada başta.","g"],
+SAU:["Elektrik petrol ve gazdan geliyor; Vizyon 2030 kapsamında güneş ve rüzgâr yatırımları büyütülüyor, 2060 net sıfır hedefi açıklandı.","g"],
+ARE:["2050 net sıfır hedefi açıklandı; güneş ve nükleere yatırım yapıyor, ancak ekonomi petrol ve gaza bağlı.","g"],
+KOR:["2050 karbon nötrlüğü hedefi var; elektrik kömür, gaz ve nükleerden geliyor, yenilenebilir pay düşük.","g"],
+IDN:["Elektrikte kömür ağır basıyor; kömürden çıkış için uluslararası finansmanla bir geçiş programı yürütülüyor.","g"],
+ZAF:["Elektrik kömüre dayanıyor ve arz sorunu yaşıyor; kömürden çıkış için uluslararası finansmanlı bir geçiş programı var.","g"],
+AUS:["2050 net sıfır hedefi var; kömür ve LNG ihracatı sürerken yenilenebilir hızla büyüyor.","g"]
+};
+function climHtml(k){const c=CLIM[k]||(EU27.has(k)?CLIM.EU:null);if(!c)return"";return`<p>${h(c[0])}</p>`+(c[1]==="g"?'<p class="jx-m">Genel bilgiye dayanır; kaynakla tek tek doğrulanmadı.</p>':srcOf(c[1]))}
+const CLIMNO='<p class="jx-m">Bu ülke için iklim satırı eklenmedi.</p>';
 const dzNow=k=>!!(DOS[k]&&DOS[k].now.length);
 const dzDate=d=>d?d.split("-").reverse().join("."):"tarih belirtilmemiş";
 const dzFold=s=>s.toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ı/g,"i");
@@ -1715,7 +1741,7 @@ if(tab==="now"){
  if(d.src.length)t+=`<details class="dz-src"><summary>Kaynaklar (${d.src.length})</summary><ul>${d.src.map(s=>`<li><a href="${h(s[1])}" target="_blank" rel="noopener">${h(s[0])}</a><small>${dzDate(s[2])}</small></li>`).join("")}</ul></details>`;
 }else if(tab==="tarih"){
  t+=`<p>${h(d.hsum)}</p><ol class="dz-time">${d.hist.map(e=>`<li><b>${h(e[0])}</b><span>${h(e[1])}</span></li>`).join("")}</ol><p class="jx-m">Tarih özeti genel bilgiye dayanır; maddeler kaynaklarla tek tek doğrulanmadı. Ödevde kullanmadan önce bir başvuru kaynağından teyit et.</p>`;
-}else t+=`<div class="jx-now"><b>Ticaret ve enerji açısından</b><p>${h(d.trade)}</p></div>${mapHtml}`;
+}else t+=`<div class="jx-now"><b>Ticaret ve enerji açısından</b><p>${h(d.trade)}</p></div><div class="jx-now"><b>İklim ve elektrik</b>${climHtml(k)||CLIMNO}</div>${mapHtml}`;
 return t}
 /* yıl ekine uygun ayrılma eki: 2024’ten, 2019’dan */
 function dzSuf(y){const n=+y,u=n%10,o=n%100;
@@ -1891,6 +1917,21 @@ qrl2:["Industrial Info · QatarEnergy uzun vadeli LNG sözleşmelerinde mücbir 
 qrl3:["Enerdata · North Field East için 2027 ortası hedefi","https://www.enerdata.net/publications/daily-energy-news/qatarenergy-plans-start-north-field-east-lng-production-mid-2027.html","2026"],
 qrl4:["Energy Intelligence · Katar gazı yeniden akıtmak için kendi rotasını çiziyor","https://www.energyintel.com/000001a1-8266-d627-abf1-dfe71fce0000","Ekim 2026"],
 qtd:["Trend · QatarEnergy boru hattı alternatifini reddetti","https://www.trend.az/world/arab/4226214.html","2026"],
+emgr:["Ember · Global Electricity Review 2026, 4. bölüm: büyük ülkeler","https://ember-energy.org/latest-insights/global-electricity-review-2026/major-countries-and-regions","21 Nisan 2026"],
+emtr:["Ember · Türkiye elektrik verisi","https://ember-energy.org/countries-and-regions/turkiye","30 Ekim 2026"],
+iea26:["IEA · Global Energy Review 2026, elektrik arzı","https://www.iea.org/reports/global-energy-review-2026/electricity-supply","2026"],
+gmf:["Global Maritime Forum · Yeşil denizcilik koridorları 2025 raporu","https://globalmaritimeforum.org/press/china-india-and-brazil-move-on-green-shipping-corridors/","2025"],
+wri:["WRI · IMO net sıfır çerçevesini yine erteledi","https://www.wri.org/news/statement-another-delay-imo-leaves-shipping-industry-without-certainty-it-needs","4 Aralık 2026"],
+mpa:["Singapur Ulaştırma Bakanlığı · Denizcilik ve çevre","https://www.mot.gov.sg/what-we-do/green-transport/maritime-environment-responsibility","2026"],
+emint:["Ember · Türkiye, enterkonneksiyonla 20 ayda 500 milyon dolarlık elektrik ihraç etti","https://ember-energy.org/tr/analizler/turkiye-enterkonneksiyon-sayesinde-20-ayda-500-milyon-dolarlik-elektrik-ihrac-etti/","10 Kasım 2026"],
+trdg:["Trend · Azerbaycan ve Türkiye enerjiyi Avrupa’ya taşımanın yeni yollarını arıyor","https://www.trend.az/business/energy/4223131.html","11 Eylül 2026"],
+bgn:["Balkan Green Energy News · Türkiye, GECO koridoruna katılmak istiyor","https://balkangreenenergynews.com/turkey-wants-to-join-geco-power-corridor-project-including-black-sea-submarine-interconnector/","24 Kasım 2026"],
+elm:["MEED · Elmed dönüştürücü istasyonları sözleşmesi","https://www.meed.com/contractor-wins-770m-italy-tunisia-power-link-deal","25 Haziran 2026"],
+elz:["Zawya · Elmed’in tamamlanması 2031’e kayabilir","https://www.zawya.com/projects/utilities/tunisia-italy-elmed-power-link-to-cost-12bln-completion-may-extend-to-2031-usdyv1qh","2026"],
+gsi:["Balkan Green Energy News · Meridiam, Great Sea Interconnector’da ortak oldu","https://balkangreenenergynews.com/tag/pci/","6 Ağustos 2026"],
+aef:["ADB Asia Clean Energy Forum · ASEAN Güç Şebekesi’ni hızlandırmak","https://asiacleanenergyforum.adb.org/wp-content/uploads/2026/06/Accelerating-the-ASEAN-Power-Grid.pdf","8 Haziran 2026"],
+emas:["Ember · ASEAN Güç Şebekesi: her gecikme yılı önemli","https://ember-energy.org/latest-insights/the-asean-power-grid-why-every-year-of-delay-matters","2026"],
+bsi:["Business Standard · Hindistan ve Singapur ASEAN üzerinden sınır ötesi hat planlıyor","https://www.business-standard.com/industry/news/india-singapore-plan-3-000-km-cross-border-power-link-via-asean-nations-126100801415_1.html","8 Ekim 2026"],
 vcap:["Visual Capitalist · En işlek 30 konteyner limanı, 2025 (Lloyd’s List verisi)","https://www.visualcapitalist.com/ranked-the-worlds-busiest-container-ports/","2026"],
 lloy:["PortNews · Lloyd’s List Top 100 limanları (Türkiye sıraları)","https://en.portnews.ru/news/381216","2025"],
 alph:["Maritime Executive · Ningbo-Zhoushan, Singapur’u geçti (Alphaliner)","https://maritime-executive.com/article/ningbo-zhoushan-tops-singapore-as-world-s-second-busiest-container-port","2026"],
@@ -2173,7 +2214,7 @@ return t+"</div>"}
 function dzSuf2(n){const u=n%10,o=n%100;if(u)return["","i","si","ü","ü","i","sı","si","i","u"][u];return{10:"u",20:"si",30:"u",40:"ı",50:"si",60:"ı",70:"i",80:"i",90:"ı",0:"ü"}[o]}
 
 /* ================= EK BÖLÜM (harita altı) ================= */
-const MORE=[["turkiye","Türkiye enerji"],["zaman","Fiyat ve olaylar"],["donum","Dönüm noktaları"],["karsi","Ülke karşılaştır"],["bagim","Bağımlılık ve etki"],["vade","Kısa ve uzun vade"],["denge","Denge kartları"],["kisit","Kısıt ve engeller"],["aktor","Aktör ve kurumlar"],["koridor","Koridor anlatıları"],["iklim","İklim politikaları"],["yenil","Yenilenebilir yatırım"],["liman","Limanlar"],["indir","Excel ve çıktı"]];
+const MORE=[["turkiye","Türkiye enerji"],["zaman","Fiyat ve olaylar"],["donum","Dönüm noktaları"],["karsi","Ülke karşılaştır"],["bagim","Bağımlılık ve etki"],["vade","Kısa ve uzun vade"],["denge","Denge kartları"],["kisit","Kısıt ve engeller"],["aktor","Aktör ve kurumlar"],["koridor","Koridor anlatıları"],["iklim","İklim politikaları"],["yenil","Yenilenebilir yatırım"],["yesil","Yeşil koridorlar ve bağlantılar"],["liman","Limanlar"],["indir","Excel ve çıktı"]];
 const mr={tab:"turkiye",a:"TUR",b:"RUS"};
 const MRV={};
 function moreShow(k){
@@ -2217,6 +2258,7 @@ ${A===B?'<p class="jx-warn">İki farklı ülke seç.</p>':`<div class="cm-link">
 ${sec("Yönetim",(k,d)=>`<p>${h(d.sys)}</p>${d.lead.map(l=>`<p><b>${h(l[0])}:</b> ${h(l[1])}</p>`).join("")}`)}
 ${sec("Güncel siyasi durum",(k,d)=>d.now.length?`<ul class="fl-facts">${d.now.map(x=>`<li>${h(x)}</li>`).join("")}</ul>${d.next?`<p class="dz-next"><b>Sıradaki eşik</b> ${h(d.next)}</p>`:""}${d.warn?`<p class="jx-note">${h(d.warn)}</p>`:""}<div class="jx-links">${link("k:"+k,"Dosya ve kaynaklar")}</div>`:'<p class="jx-m">Güncel durum araştırılmadı; yalnız siyasi tarih var.</p>')}
 ${sec("Siyasi tarih",(k,d)=>`<p>${h(d.hsum)}</p><ol class="dz-time">${d.hist.map(e=>`<li><b>${h(e[0])}</b><span>${h(e[1])}</span></li>`).join("")}</ol>`)}
+${sec("İklim ve elektrik",(k,d)=>climHtml(k))}
 ${sec("Ticaret ve enerji açısından",(k,d)=>`<p>${h(d.trade)}</p>`)}
 ${sec("Petrol, gaz ve mallar: satan olarak",k=>list(cmpFlows(k).give))}
 ${sec("Petrol, gaz ve mallar: alan olarak",k=>list(cmpFlows(k).take))}
@@ -3111,13 +3153,26 @@ function ckCalc(){const g=i=>+$(i).value,E=g("ck-e"),P=g("ck-p"),O=g("ck-o"),y=$
 $("ck-out").innerHTML=`<div class="card"><small>Ton mal başına SKDM maliyeti (${y})</small><div class="eo">≈ ${fm(c,1)} €</div><p>${fm(E,2)} tCO2/t × (${fm(P,0)} − ${fm(O,0)}) €/t × %${fm(F,1)} geçiş payı. Mal fiyatının ≈ %${fm(G?c/G*100:0,1)}’i (fiyat: ${fm(G,0)} €/t).</p><p class="jx-m">Tam yürürlükte (2035, %100) aynı mal için ≈ ${fm(Math.max(0,E*(P-O)),0)} €/t.</p></div>`}
 MRV.iklim=()=>{$("jx-mbody").innerHTML=cmHead("İklim politikaları ve ticaret","iklim")+`<p class="jx-m"><b>Kontrol tarihi:</b> 14 Aralık 2026. Kaynaklar her kartın altında; veriler değişebilir.</p><p class="jx-m">Karbon fiyatı, ticaret yolunun maliyetine ve mal akışının rotasına eklenen yeni bir kalemdir. Durum Kasım 2026 kaynaklarına dayanır.</p>`+mcards(IK)+`<h4>SKDM maliyet hesaplayıcı</h4><p class="jx-m">Öğretici kaba hesap: gömülü emisyon × (AB karbon fiyatı − menşede ödenen fiyat) × o yılın geçiş payı. Gerçek yükümlülük ücretsiz tahsisat kıyaslarına, doğrulanmış emisyona ve varsayılan değerlere göre değişir. Emisyon yoğunlukları örnek varsayımdır, üretici verisiyle değiştirin.</p><div class="cm-pick"><label>Mal<select id="ck-s">${CI.map((x,k)=>`<option value="${k}">${h(x[0])}</option>`).join("")}</select></label><label>Gömülü emisyon (tCO2/t)<input id="ck-e" type="number" min="0" step="0.1" value="2"></label><label>Yıl<select id="ck-y">${Object.keys(PH).map(y=>`<option>${y}</option>`).join("")}</select></label></div><div class="cm-pick"><label>AB karbon fiyatı (€/t)<input id="ck-p" type="number" min="0" step="1" value="85"></label><label>Menşede ödenen (€/t)<input id="ck-o" type="number" min="0" step="1" value="0"></label><label>Mal fiyatı (€/t)<input id="ck-g" type="number" min="1" step="10" value="700"></label></div><div id="ck-out" aria-live="polite"></div><p class="jx-m">Fiyat aralığı: Aralık 2026 EUA kontratı 2026’da kabaca 74–89 €/t arasında dolaştı; fiyat yıl içinde 25 €’dan fazla oynadı. Geçiş payı: 2026–2027 için %2,5 ve %5 kaynakta doğrulandı, sonraki yıllar AB takvimine göre yaklaşık değerlerdir.</p>`+srcOf(["abn","gtm","icap","oecd"]);
 const sl=$("ck-s");sl.addEventListener("change",()=>{$("ck-e").value=CI[+sl.value][1];ckCalc()});["ck-e","ck-y","ck-p","ck-o","ck-g"].forEach(i=>$(i).addEventListener("input",ckCalc));ckCalc()};
+const YG=[
+["Denizcilik","Yeşil denizcilik koridorları","İki liman arasında sıfır ya da düşük emisyonlu yakıt ve gemilerle çalışan hatlar. 2025’te 25 yeni koridor kuruldu ve dünya toplamı 84’e çıktı; Çin, Hindistan ve Brezilya da bu işe girdi.","Çoğu hâlâ pilot aşamasında; asıl sınav yakıt arzı ve talebin birlikte büyümesi.",["gmf"]],
+["Denizcilik","Küresel kural bekleniyor","IMO’nun denizcilik için net sıfır çerçevesi 2025’te ertelendi, 4 Aralık 2026’da ikinci kez ertelendi. Bu belirsizlik yatırım kararlarını yavaşlatıyor.","Kural çıkarsa koridorlar ilk hareket edenler için avantaja dönüşür.",["wri","gmf"]],
+["Denizcilik","Singapur’un koridor ağı","Singapur; Rotterdam, Los Angeles–Long Beach, Japonya, Avustralya, Hindistan, Güney Kore ve Çin limanlarıyla toplam dokuz yeşil ve dijital denizcilik koridoru kurdu.","Limanlar sekmesindeki Singapur ve Rotterdam bu ağın düğümleri.",["mpa"]],
+["Türkiye","Türkiye’nin elektrik bağlantıları","Türkiye’nin Gürcistan ile çift yönlü bir hattı var ve Bulgaristan’a 2024’ten beri net elektrik ihracatçısı. Karşılıklı bağlantılarla 20 ayda yaklaşık yarım milyar dolarlık elektrik sattı.","Azerbaycan şebekesiyle doğrudan hat henüz yok; Gürcistan üzerinden dolaylı akış var.",["emint"]],
+["Elektrik","Hazar’dan Avrupa’ya elektrik koridoru","Azerbaycan–Gürcistan–Türkiye–Bulgaristan hattı ve Karadeniz altından Romanya ile Macaristan’a uzanacak GECO kablosu planlanıyor. Türkiye’nin GECO’ya katılması Kasım 2026’da görüşülmeye başlandı.","Proje aşamasında; finansman ve siyasi uyum belirleyici.",["trdg","bgn"]],
+["Elektrik","Akdeniz bağlantıları","Tunus–İtalya (Elmed) kablosunun dönüştürücü istasyonu sözleşmesi 2026’da imzalandı; tamamlanma 2031’e kayabilir. Yunanistan–Kıbrıs–İsrail hattı (Great Sea Interconnector) AB’nin öncelikli projeleri arasında ve Fransız Meridiam Ağustos 2026’da ortak oldu.","Kuzey Afrika ve Doğu Akdeniz, Avrupa’ya elektrik veren yeni kapılar olmaya çalışıyor.",["elm","elz","gsi"]],
+["Elektrik","ASEAN Güç Şebekesi","Güneydoğu Asya sınır ötesi elektrik ticaretini büyütüyor; Laos’un hidroelektriği Tayland ve Malezya şebekesi üzerinden Singapur’a ulaşıyor. 18 öncelikli bağlantının yaklaşık yarısı işletmede ve Singapur büyük miktarda düşük karbonlu elektrik ithal etmeyi planlıyor.","Sınır ötesi alışveriş bölge talebinin hâlâ küçük bir kısmı.",["aef","emas"]],
+["Elektrik","Hindistan–Singapur hattı fikri","Hindistan ve Singapur, ASEAN şebekesi üzerinden uzun bir sınır ötesi elektrik hattı için çalışıyor (Ekim 2026).","Fikir aşamasında; güzergâh seçenekleri tartışılıyor.",["bsi"]],
+["Jeo-ekonomi","Neden önemli","Fosil yakıt ithalatına bağımlı bölgeler çatışmalardan daha çok etkileniyor. Elektrik ara bağlantıları ve yeşil koridorlar, bu bağımlılığı azaltan stratejik altyapı olarak görülüyor.","Hürmüz ve Kızıldeniz krizleri bu tartışmayı hızlandırdı.",["emas"]]
+];
 MRV.yenil=()=>{$("jx-mbody").innerHTML=cmHead("Yenilenebilir enerji yatırımları","yenil")+`<p class="jx-m"><b>Kontrol tarihi:</b> 14 Aralık 2026. Kaynaklar her kartın altında; veriler değişebilir.</p><p class="jx-m">Türkiye odaklı rakamlar bakanlık açıklamalarına dayanır; bağımsız doğrulama için EPDK, TEİAŞ ve IRENA verisine bakın.</p>`+mcards(YN)};
+MRV.yesil=()=>{$("jx-mbody").innerHTML=cmHead("Yeşil koridorlar ve elektrik ara bağlantıları","yesil")+`<p class="jx-m"><b>Kontrol tarihi:</b> 15 Aralık 2026. Genel resim; kaynaklar her kartın altında.</p>`+mcards(YG)};
 MRV.liman=()=>{const tp=LM.map(x=>`<tr><th>${h(x[0])}</th><td>${h(x[1])}</td><td>${fm(x[2],2)}</td><td>${h(x[3])}</td></tr>`).join("");
 $("jx-mbody").innerHTML=cmHead("Limanlar: hacim, güç ve geçitler","liman")+`<p class="jx-m">2025’te küresel liman konteyner hacmi tahminen 1,012 milyar TEU’ya (%8 artış) ulaştı; ilk 100 liman 792,2 milyon TEU işledi ve hacmin yaklaşık %68’i Asya’da.</p><div class="lm-bars" role="img" aria-label="2025 konteyner hacmi, milyon TEU">${LM.map(x=>`<div class="lm-r"><span>${h(x[0])}</span><i style="width:${(x[2]/55.06*100).toFixed(1)}%"></i><b>${fm(x[2],1)}</b></div>`).join("")}</div><div class="jx-links"><button type="button" class="st jx-l" data-bm="route">Rota planla</button><button type="button" class="st jx-l" data-bm="sim">Boğaz kapat</button></div><div class="sc card"><table><thead><tr><th>Liman</th><th>Ülke</th><th>2025, milyon TEU</th><th>Not</th></tr></thead><tbody>${tp}</tbody></table></div>`+mcards([
 ["Türkiye","Konteyner limanları","Lloyd’s List Top 100 (2024 verisi) tablosunda Türkiye’den beş liman var: Ambarlı (73.), Kocaeli/İzmit (87.), Aliağa (92.), Tekirdağ (95.) ve Mersin (99.).","Ambarlı Marmara’da Türk Boğazları’nın hemen yanındadır; Mersin Doğu Akdeniz ve Orta Doğu bağlantısının kapısıdır.",["lloy"]],
 ["Geçit bağı","Liman, geçide bağlıdır","Singapur Malakka’da, Port Said Süveyş’te, Cebel Ali Hürmüz’ün içinde, Ambarlı Türk Boğazları’nda yer alır. Bir geçit kapanınca limanın hacmi, bekleme süresi ve navlun payı birlikte değişir.","Harita sekmesinde Rota ve Kapatma araçlarıyla bu limanlar arasında deneyebilirsin.",[]],
 ["Eğilim","Çin ve Asya ağırlığı","Çin’in 30 “milyoner” limanı 2025’te 306,4 milyon TEU işledi (%6 artış). Milyon TEU eşiğinin altındaki limanlar %21 büyüyerek 128,3 milyon TEU’ya çıktı; yani büyüme küçük ve yeni limanlara da yayılıyor.","Şanghay 2026 ilk yarıda ≈ 28,7 milyon TEU (%6,2 artış).",["dyna","alph","shg"]],
 ["İklim bağı","Limanlar karbon kapısı","AB ETS ve SKDM, AB limanlarına gelen gemi ve malın karbon maliyetini belirler; IMO çerçevesi benimsenirse tüm limanlarda yakıt standardı ve ücret gündeme gelir.","İklim politikaları sekmesine bak.",["wcets","eyimo"]]])+riskSection()+`<p class="jx-m">Liman sıraları kaynağa ve yıla göre değişir (Lloyd’s List, Alphaliner, DynaLiners aynı sırayı vermeyebilir). Hacim ölçüsü konteyner (TEU); ton bazında sıra farklıdır.</p>`};
+Object.assign(CSVS,{yesil:["Yeşil koridorlar ve bağlantılar","her kayıt bir satır","yesil-koridorlar.csv",()=>csvR(YG)]});
 Object.assign(CSVS,{iklim:["İklim politikaları","her kayıt bir satır","iklim-politikalari.csv",()=>csvR(IK)],yenil:["Yenilenebilir yatırım","her kayıt bir satır","yenilenebilir-yatirim.csv",()=>csvR(YN)],liman:["Limanlar","her liman bir satır","limanlar.csv",()=>[["Liman","Ülke","2025 milyon TEU","Not"]].concat(LM.map(x=>[x[0],x[1],fm(x[2],2),x[3]]))]});
 
 Object.assign(CSVS,{
@@ -3946,7 +4001,7 @@ async function xpCheck(){var on=false;
   }catch(e){}
   if(on!==xpOn){xpOn=on;window.EKO_XP=on;D.dispatchEvent(new Event('xp:state'));if(isOpen)build()}
 }
-var HERE=[['akis','Akışlar','#harita',{'data-bm':'akis'}],['ulke','Ülkeler','#harita',{'data-bm':'ulke'}],['route','Rota','#harita',{'data-bm':'route'}],['sim','Kapatma','#harita',{'data-bm':'sim'}],['koridor','Koridorlar','#analiz',{'data-bmm':'koridor'}],['aktor','Aktörler','#analiz',{'data-bmm':'aktor'}],['bagim','Bağımlılık','#analiz',{'data-bmm':'bagim'}],['donum','Dönüm noktaları','#analiz',{'data-bmm':'donum'}],['vade','Kısa ve uzun vade','#analiz',{'data-bmm':'vade'}],['denge','Dengeler','#analiz',{'data-bmm':'denge'}],['kisit','Engeller','#analiz',{'data-bmm':'kisit'}],['iklim','İklim','#analiz',{'data-bmm':'iklim'}],['yenil','Yenilenebilir','#analiz',{'data-bmm':'yenil'}],['liman','Limanlar','#analiz',{'data-bmm':'liman'}],['hesap','Hesap','#hesap',null]];
+var HERE=[['akis','Akışlar','#harita',{'data-bm':'akis'}],['ulke','Ülkeler','#harita',{'data-bm':'ulke'}],['route','Rota','#harita',{'data-bm':'route'}],['sim','Kapatma','#harita',{'data-bm':'sim'}],['koridor','Koridorlar','#analiz',{'data-bmm':'koridor'}],['aktor','Aktörler','#analiz',{'data-bmm':'aktor'}],['bagim','Bağımlılık','#analiz',{'data-bmm':'bagim'}],['donum','Dönüm noktaları','#analiz',{'data-bmm':'donum'}],['vade','Kısa ve uzun vade','#analiz',{'data-bmm':'vade'}],['denge','Dengeler','#analiz',{'data-bmm':'denge'}],['kisit','Engeller','#analiz',{'data-bmm':'kisit'}],['iklim','İklim','#analiz',{'data-bmm':'iklim'}],['yenil','Yenilenebilir','#analiz',{'data-bmm':'yenil'}],['yesil','Yeşil koridorlar','#analiz',{'data-bmm':'yesil'}],['liman','Limanlar','#analiz',{'data-bmm':'liman'}],['hesap','Hesap','#hesap',null]];
 function addHere(){
   add('#harita','Ticaret Yolları Haritası',true,HERE,'');
 }
