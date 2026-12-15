@@ -15,6 +15,9 @@ const YOL={'iibf-':'eko-plus/','bvchiindex.html':'kalkinma/'};
 /* ai:false → sohbet soruları hiçbir yapay zekâya gönderilmez; yalnızca sitedeki içerik eşleşmeleri gösterilir. Açmak için sayfada window.EKO_BOT={ai:true,proxy:'https://...workers.dev'} tanımla ya da buradaki değerleri değiştir (Worker'da GEMINI_API_KEY tanımlı ve YAPAY_ZEKA=true olmalı). */
 const CFG=Object.assign({proxy:PROXY,turnstile:TURNSTILE,bilgi:'eko-bot-bilgi.json',lig:'superlig.json',kampus:{},kampusDosya:'kampus.json',kayit:{url:'',alan:''},ad:'Eko Can',ai:true,tam:false,host:''},window.EKO_BOT||{});
 /* Yuvarlak balon kalıcı olarak kapalı: bot yalnızca tam sayfada (eko-bot.html, çekmeceli menüden) çalışır; başka sayfaya yanlışlıkla eklenirse hiçbir şey kurmaz ve eski balonu siler. */
+/* PROXY sabiti doluysa sayfadaki window.EKO_BOT ayarını ezer (eski/boş adres kalmışsa bile Gemini Worker'ı kullanılır) */
+if(PROXY){CFG.proxy=PROXY;CFG.ai=true}
+window.__ekoBotSurum='gemini-2';
 if(!CFG.tam&&!window.__EKO_TEST){try{const o=document.getElementById('eb-fab');if(o)o.remove()}catch(e){}return}
 const tl=s=>String(s||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
 const tok=s=>tl(s).split(/[^a-z0-9]+/).filter(w=>w.length>2);
@@ -99,7 +102,16 @@ const css=document.createElement('style');css.textContent=`
 /* TAM SAYFA modu (eko-bot.html): balon yok, sohbet sayfayı doldurur */
 #eb.tam{position:relative!important;right:auto!important;bottom:auto!important;z-index:1;width:100%;max-width:920px;margin:0 auto;height:calc(100vh - 230px);height:calc(100dvh - 230px);min-height:460px;border-radius:22px;box-shadow:0 24px 60px -30px rgba(60,10,40,.45)}
 #eb.tam header button:last-child{display:none}#eb.tam .eb-m{max-width:80%;font-size:15.5px}#eb.tam #eb-log{padding:18px}
-@media(max-width:640px){#eb.tam{height:calc(100dvh - 190px);min-height:380px;border-radius:16px}#eb.tam .eb-m{max-width:92%}}`;
+@media(max-width:640px){#eb.tam{height:calc(100dvh - 190px);min-height:380px;border-radius:16px}#eb.tam .eb-m{max-width:92%}}
+/* Görünürlük düzeltmeleri: sabit parçalar küçülmesin, sohbet alanı kalan boşluğu doldursun */
+#eb header,#eb-mod,#eb small,#eb form{flex:none}
+#eb-log{min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#eb-mod{scrollbar-width:none}#eb-mod::-webkit-scrollbar{display:none}
+#eb small{line-height:1.4;color:var(--mut,#8d82a0)}
+#eb form{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+#eb input{min-width:0;font-size:16px}
+#eb .eb-chips{padding-bottom:4px}
+@media(max-width:640px){#eb small{font-size:10.5px;line-height:1.3;padding:2px 12px 6px}#eb header{padding:10px 14px}#eb.tam #eb-log{padding:12px}}`;
 document.head.appendChild(css);
 {const gs=document.createElement('style');gs.textContent='a[href$="gundem.html"]{display:none!important}';document.head.appendChild(gs)} /* Gündem kalıcı olarak kapalı: menü bağlantısı gizli */
 
@@ -1034,7 +1046,7 @@ function genel(q){
   const mini=bosluk(x,ana.t);
   L.push('\nℹ️ Bu konu için hazır ders kartı yok; sitedeki içerikten derlenmiş özet ders. Yapay zekâ kullanılmadı.'+(mini?'\n\n**❓ Mini soru**\n'+mini.s+'\n(Cevabını yaz; bilmiyorsan “pas” yaz.)':''));
   SON={s:'Önce tek cümleyle tanımı yaz, sonra en önemli özelliğini ya da unsurunu say, son olarak kısa bir örnek ver.'};
-  return{t:L.join('\n'),ara:[ana,...ilg,...du,...pr],mini}}
+  return{gen:1,t:L.join('\n'),ara:[ana,...ilg,...du,...pr],mini}}
 
 /* "X ile Y'yi karşılaştır" (hazır fark kartı yoksa): iki kavramın sözlük tanımını yan yana koy */
 function kars(q){
@@ -1044,7 +1056,7 @@ function kars(q){
   const L=['⚖️ **'+r[0].t+' ile '+r[1].t+'**','\nSitedeki tanımlara göre:'];
   r.forEach(c=>{const s=cum(c.x);L.push('\n**'+c.t+'**\n'+(s.slice(0,2).join(' ')||c.x.slice(0,300)))});
   L.push('\n**🧠 Ayırt etme yolu**\nİki tanımda ortak olanı ve yalnızca birinde geçeni ayrı ayrı yaz; sınavda “X şudur, Y şu yüzden farklıdır” kalıbıyla bitir.\n\nℹ️ Hazır fark kartı yok; sitedeki içerikten derlendi. Yapay zekâ kullanılmadı.');
-  return{t:L.join('\n'),ara:r}}
+  return{gen:1,t:L.join('\n'),ara:r}}
 
 /* Ek toleransı: “esnekliği, temerrüdü, bağımlılığı” gibi çekimli yazımlar için kelime varyantları (yalnızca ilk eşleşme başarısızsa denenir) */
 const EKLER=['lari','leri','larin','lerin','ndan','nden','dan','den','tan','ten','yla','yle','nin','nun','si','su','yi','yu','ni','nu','in','un','i','u','e','a','ye','ya','de','da','te','ta','le','la'].sort((x,y)=>y.length-x.length);
@@ -1247,7 +1259,7 @@ function modSec(k,sessiz){MOD=k;box.querySelectorAll('#eb-mod button').forEach(b
   if(sessiz)return;hist=[];mesaj(k==='ders'?(HK?'Hukuk dersi modundayım. Bir konuyu "anlat" de; kavram → kanun → örnek → sık hata → mini sınama sırasıyla işleriz.':'Ders modundayım. Bir konuyu "anlat" de; sezgi → kavram → örnek → sık hata → mini sınama sırasıyla işleriz.')+' "Beni sına" dersen kısa bir soruyla yoklarım. (Bu mod tamamen yerelde çalışır, yapay zekâ kullanmaz.)':'Genel moddayım. Sitedeki kavramları, laboratuvarları ve sayfaları sorabilir, "Çalışmamı değerlendir" diyerek laboratuvar/quiz hatalarının analizini isteyebilirsin.','eb-b');
   if(MODCHIP[k])chips(MODCHIP[k])}
 function chips(liste){const w=$('div','eb-chips');
-  (liste||MODCHIP.genel).filter(q=>DENEME_ACIK||!q.startsWith('📝')).forEach(q=>{const b=$('button','',q);b.onclick=()=>{w.remove();if(q.startsWith('📝')){denemeBaslat();return}if(q.startsWith('📊')){sor('Bu oturumdaki çalışmamı değerlendir: nerede hata yapıyorum, neyi anlamamış olabilirim, ne çalışmalıyım?')}else sor(q)};w.appendChild(b)});log.appendChild(w)}
+  (liste||MODCHIP.genel).filter(q=>DENEME_ACIK||!q.startsWith('📝')).forEach(q=>{const b=$('button','',q);b.onclick=()=>{w.remove();if(q.startsWith('📝')){denemeBaslat();return}if(q.startsWith('📊')){sor('Bu oturumdaki çalışmamı değerlendir: nerede hata yapıyorum, neyi anlamamış olabilirim, ne çalışmalıyım?')}else sor(q)};w.appendChild(b)});log.appendChild(w);log.scrollTop=log.scrollHeight}
 
 const izinli=()=>localStorage.getItem(IZIN)==='1';
 function izinIste(){if(izinli())return true;
@@ -2001,17 +2013,19 @@ async function sor(q,_ic){
     if(!izinIste())return}
   busy=true;mesaj(q,'eb-u');await yukle();
   if(MOD==='genel'){const lc=ligCevap(q);if(lc){mesaj(lc,'eb-b');log.scrollTop=log.scrollHeight;busy=false;sohbetKaydet();return}}
-  if(MOD==='genel'&&DERS_ACIK){try{const dr=DERS.cevap(q);if(dr&&dr.t&&(dr.kart||(dr.ara&&dr.ara.length&&/\b(anlat|ogret|ders)\w*/.test(tl(q)))))modSec('ders',true)}catch(e){}}
-  if(MOD==='ders'){                                   /* YEREL DERS MOTORU: sunucu/yapay zekâ yok */
-    const r=DERS.cevap(q);
-    if(r&&r.t){const m=mesaj(r.t,'eb-b');
+  if(MOD==='genel'&&DERS_ACIK){try{const dr=DERS.cevap(q);if(dr&&dr.t&&(dr.kart||(!AIVAR()&&dr.ara&&dr.ara.length&&/\b(anlat|ogret|ders)\w*/.test(tl(q)))))modSec('ders',true)}catch(e){}}
+  let dersR=null;
+  if(MOD==='ders'){                                   /* YEREL DERS MOTORU: hazır ders kartları; yapay zekâ açıksa derlenmiş/bulunamayan cevaplar Gemini'ye gider */
+    const r=DERS.cevap(q);dersR=r;
+    if(AIVAR()&&!(r&&r.t&&!r.gen)){/* hazır kart yok → aşağıda yapay zekâya geç */}
+    else if(r&&r.t){const m=mesaj(r.t,'eb-b');
       if(r.ara&&r.ara.length)kaynaklar(m,r.ara.slice(0,4));
       if(!r.konu)yonlendir(m,r.t,r.ara||[]);
       if(r.mini)SINA=r.mini;
       hist.push({role:'user',content:q},{role:'assistant',content:r.t.slice(0,600)});
       chips(r.konu?MODCHIP.ders:(r.chips||['Sınavda nasıl yazılır?','Beni bir soruyla sına','Başka bir konu']))}
     else{const mm=mesaj(DERS.liste(LABK),'eb-b');if(cevapsiz(q,'ders'))kayitNot(mm)}
-    log.scrollTop=log.scrollHeight;busy=false;sohbetKaydet();return}
+    if(!(AIVAR()&&!(r&&r.t&&!r.gen))){log.scrollTop=log.scrollHeight;busy=false;sohbetKaydet();return}}
   {const sz=sozlukCevap(q);if(sz.length){
     if(GOSTER&&bagTaze()&&BAG.tur==='terim'&&sz[0].t===BAG.ad){mesaj('“'+sz[0].t+'” için sözlükte tanımdan fazlası yok. Örnek, sık hatalar ve sınavda nasıl yazılacağı gibi ayrıntılar için ders kartına bakabilirsin.','eb-b');chips([sz[0].t+' konusunu anlat','Beni bir soruyla sına']);busy=false;sohbetKaydet();return}
     BAG={tur:'terim',ad:sz[0].t,z:Date.now()};
@@ -2033,7 +2047,7 @@ async function sor(q,_ic){
     /* API yoksa/hatalıysa: "en yakın içerik" listesi ve "şunu mu demek istedin" önerisi YOK.
        Yalnızca başlığı soruyla birebir örtüşen (çok güçlü) tek bir kayıt, düzgün bir cevap olarak verilir;
        aksi hâlde dürüst ve sohbet havasında bir cevap verilir. */
-    if((CFG.proxy&&CFG.ai)&&!cs.some(c=>c._s>=3)){m.textContent='Şu an sunucuya ulaşamadım, biraz sonra tekrar dener misin?';busy=false;return}
+    if((CFG.proxy&&CFG.ai)&&!cs.some(c=>c._s>=10)){m.textContent='Şu an yapay zekâya ulaşamadım ('+((e&&e.message)||'bağlantı yok')+'). Biraz sonra tekrar dener misin?';try{console.warn('[eko-bot] proxy hatası',e)}catch(_){}busy=false;return}
     const guc=cs.filter(c=>c._s>=10);
     if(guc.length){const c0=guc[0];m.textContent='📖 '+c0.t+(c0.c?' ('+c0.c+')':'')+'\n'+c0.x.slice(0,700)+(c0.x.length>700?'…':'');cs.length=0;cs.push(c0);cs[0]._s=99}
     else{cs.length=0;m.textContent=bilemedim(q);if(cevapsiz(q,'arama'))kayitNot(m)}
