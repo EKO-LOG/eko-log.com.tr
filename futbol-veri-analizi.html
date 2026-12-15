@@ -73,10 +73,6 @@ pre#res,#ai{background:var(--bg);border:1px solid var(--bd);border-radius:10px;p
 #sgch svg{display:block;width:100%;max-width:480px;height:auto;margin:0 auto;border:1px solid var(--bd);border-radius:12px}
 #semb{height:150px;white-space:pre;overflow:auto}
 .sdt{max-height:230px;overflow:auto}
-.pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;max-height:320px;overflow:auto;margin-top:8px}
-.pl button{text-align:left;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:7px 9px;font:inherit;font-size:12.5px;cursor:pointer}.pl button.tk{box-shadow:inset 3px 0 var(--ac2)}.pl button:disabled{opacity:.4}.pl button.on{border-color:var(--ac);background:var(--card)}
-.fm{display:grid;gap:6px;margin:8px 0}.fm .ln{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.fm .sl{min-width:92px;border:1px dashed var(--bd);border-radius:10px;padding:6px;font-size:12px;text-align:center;min-height:44px}.fm .sl.f{border-style:solid;border-color:var(--ac);cursor:pointer}
-.mt{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd);font-size:13px}.mt.me{box-shadow:inset 3px 0 var(--ac2);padding-left:8px}.champ{font-size:17px;font-weight:700;text-align:center;padding:10px;color:var(--ac)}
 </style>
 </head>
 <body>
@@ -169,16 +165,13 @@ pre#res,#ai{background:var(--bg);border:1px solid var(--bd);border-radius:10px;p
 <div class="row" style="margin:0 0 6px"><select id="tpl"></select><button class="sec b" id="codecopy" style="padding:7px 12px">Kodu kopyala</button></div><p class="note" id="tpld" style="margin:0 0 8px"></p>
 <div class="row" id="presets"></div><textarea id="code" spellcheck="false"></textarea>
 <div class="row"><button id="run" class="b">▶ Çalıştır</button></div><pre id="res">Çıktı burada görünecek.</pre></div></section>
-
-<section class="panel" id="p-canli" hidden><div class="card"><h2>Canlı veri · güncel puan durumu</h2><p class="note" style="margin:0 0 8px">Sayfadaki veriler 11 Aralık'ta sabitlendi. Bu düğme Claude'a web'de arama yaptırıp seçili ligin en güncel tablosunu ve son maçlarını getirir. İlk kullanımda izin ister.</p><div class="row"><select id="clg"><option>Süper Lig</option><option>Premier League</option><option>La Liga</option><option>Serie A</option><option>Bundesliga</option><option>Ligue 1</option><option>Şampiyonlar Ligi</option></select><button class="b" id="cgo">Güncel veriyi getir</button></div><div id="cout" class="note" style="margin-top:10px"></div></div></section>
-<section class="panel" id="p-fanta" hidden><div class="card"><h2>Fantezi turnuva · 4-4-2 kadro kur</h2><p class="note" style="margin:0 0 8px">Eski Türk yıldızlar ve dünya efsaneleriyle 11 kişilik karma kadro kur, bütçeyi aşma. 8 takımlı eleme turnuvasında 7 rakibe karşı oyna. Turuncu şeritli oyuncular Türk.</p><div class="row"><b id="fb"></b><select id="fpos"><option value="">Tüm mevkiler</option><option value="K">Kaleci</option><option value="D">Defans</option><option value="O">Orta saha</option><option value="F">Forvet</option></select><select id="fog"><option value="">Hepsi</option><option value="TR">Türk</option><option value="DN">Dünya</option></select><button class="sec b" id="fauto">Otomatik doldur</button><button class="sec b" id="fclr">Temizle</button></div><div class="fm" id="fm"></div><div class="pl" id="fpl"></div><div class="row" style="margin-top:10px"><button class="b" id="fgo" disabled>Turnuvayı başlat</button></div></div><div class="card" id="fres" hidden></div></section>
 </main>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const f2=v=>v.toFixed(2),pc=(x,n)=>(100*x/n).toFixed(0)+'%',sum=(a,k)=>a.reduce((s,r)=>s+(r[k]||0),0);
 const LG=['Süper Lig','Şampiyonlar Ligi','UEFA Avrupa Ligi','Konferans Ligi'];
-let cur=LG[0],tab=/^(ozet|tablo|comp|takim|pred|mac|ist|isi|sim|turk|studyo|lab|canli|fanta)$/.test(location.hash.slice(1))?location.hash.slice(1):'ozet',M=[],L=null,ts='rk',tdir=1;
+let cur=LG[0],tab=/^(ozet|tablo|comp|takim|pred|mac|ist|isi|sim|turk|studyo|lab)$/.test(location.hash.slice(1))?location.hash.slice(1):'ozet',M=[],L=null,ts='rk',tdir=1;
 const D={},T={},SRC={},RN={};
 const ZN={'Süper Lig':{r:15},'Şampiyonlar Ligi':{g:8,a:24,r:24},'UEFA Avrupa Ligi':{g:8,a:24,r:24},'Konferans Ligi':{g:8,a:24,r:24}};
 const mkT=a=>a.map(x=>({n:x[0],o:x[1],g:x[2],b:x[3],m:x[4],ag:x[5],yg:x[6],ho:x[7]||0,hg:x[8]||0,hb:x[9]||0,hm:x[10]||0,ha:x[11]||0,hy:x[12]||0}));
@@ -363,8 +356,8 @@ function rDef(){const el=$('def');if(!el)return;
     DEFm=DEFm.filter(e=>!(e.lig==cur&&e.h==f[0]&&e.a==f[1]));DEFm.push({lig:cur,h:f[0],a:f[1],ph:p,pa:q,mh:mp.h,ma:mp.a});defSave();rDef()};
   el.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{DEFm.splice(+b.dataset.del,1);defSave();rDef()})}
 function chips(){$('lgs').innerHTML='';LG.forEach(l=>{const b=document.createElement('button');b.textContent=l;b.className=l==cur?'on':'';b.onclick=()=>{cur=l;pick()};$('lgs').appendChild(b)})}
-const TABS=[['ozet','Özet'],['tablo','Tablo'],['comp','Karşılaştır'],['takim','Takım raporu'],['pred','Tahmin'],['mac','Maçlar'],['ist','İstatistik'],['isi','Isı haritası'],['sim','Simülasyon'],['turk','Türk takımları'],['canli','Canlı veri'],['fanta','Fantezi'],['studyo','Veri Stüdyosu'],['lab','Laboratuvar']];
-function showTab(t){tab=t;try{if(location.hash!='#'+t)history.replaceState(null,'','#'+t)}catch(e){}$('tabs').innerHTML='';TABS.forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.className=k==t?'on':'';b.onclick=()=>showTab(k);$('tabs').appendChild(b);$('p-'+k).hidden=k!=t||(!L&&!'lab,studyo,canli,fanta'.split(',').includes(k))});$('empty').hidden=!!L||'lab,studyo,canli,fanta'.split(',').includes(t);applyVis()}
+const TABS=[['ozet','Özet'],['tablo','Tablo'],['comp','Karşılaştır'],['takim','Takım raporu'],['pred','Tahmin'],['mac','Maçlar'],['ist','İstatistik'],['isi','Isı haritası'],['sim','Simülasyon'],['turk','Türk takımları'],['studyo','Veri Stüdyosu'],['lab','Laboratuvar']];
+function showTab(t){tab=t;try{if(location.hash!='#'+t)history.replaceState(null,'','#'+t)}catch(e){}$('tabs').innerHTML='';TABS.forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.className=k==t?'on':'';b.onclick=()=>showTab(k);$('tabs').appendChild(b);$('p-'+k).hidden=k!=t||(!L&&k!='lab'&&k!='studyo')});$('empty').hidden=!!L||t=='lab'||t=='studyo';applyVis()}
 
 function weeksOf(ms){const R=[];
   if(ms.length&&ms.every(m=>m.wk>0)){const g={};ms.forEach(m=>(g[m.wk]=g[m.wk]||[]).push(m));Object.keys(g).map(Number).sort((a,b)=>a-b).forEach(k=>R.push(g[k]));return R}
@@ -877,7 +870,7 @@ function runCode(src){const o=[],res=$('res'),out=(...a)=>o.push(a.map(x=>typeof
   catch(e){res.textContent=(o.length?o.join('\n')+'\n\n':'')+'Hata: '+(e&&e.message||e)}}
 $('run').onclick=()=>runCode($('code').value);
 
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!=tab&&$('p-'+h)&&(L||'studyo,canli,fanta'.split(',').includes(h)))showTab(h)});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!=tab&&$('p-'+h)&&(L||h=='studyo'))showTab(h)});
 new MutationObserver(()=>document.querySelectorAll('th[data-k]:not([tabindex]),th[data-i]:not([tabindex])').forEach(t=>{t.tabIndex=0;t.setAttribute('role','button')})).observe(document.querySelector('main'),{childList:true,subtree:true});
 document.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.matches&&e.target.matches('th[data-k],th[data-i]')){e.preventDefault();e.target.click()}});
 /* ===== Veri Stüdyosu (yalnızca spor verisi) ===== */
@@ -997,52 +990,6 @@ $('sdadd').onclick=()=>sdAdd($('sdpaste').value);
 $('sdfile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(!$('sdname').value)$('sdname').value=f.name.replace(/\.[^.]+$/,'');const r=new FileReader();r.onload=()=>sdAdd(String(r.result));r.readAsText(f);e.target.value=''};
 $('sddel').onclick=()=>{if(SDX[S.ds]){delete SDX[S.ds];sdSave();S.ds='';rStudio()}};
 
-/* ===== Canlı veri + Fantezi ===== */
-(function(){
-const LB=[['Rüştü Reçber','K',84,'TR'],['Volkan Demirel','K',80,'TR'],['Uğurcan Çakır','K',81,'TR'],['Mert Günok','K',76,'TR'],['Gianluigi Buffon','K',90,'DN'],['Iker Casillas','K',89,'DN'],['Manuel Neuer','K',92,'DN'],['Thibaut Courtois','K',91,'DN'],
-['Alpay Özalan','D',80,'TR'],['Bülent Korkmaz','D',79,'TR'],['Hakan Ünsal','D',78,'TR'],['Ömer Toprak','D',77,'TR'],['Merih Demiral','D',80,'TR'],['Çağlar Söyüncü','D',78,'TR'],['Zeki Çelik','D',77,'TR'],['Ferdi Kadıoğlu','D',80,'TR'],['Gökhan Zan','D',76,'TR'],['Roberto Carlos','D',91,'DN'],['Paolo Maldini','D',94,'DN'],['Sergio Ramos','D',91,'DN'],['Virgil van Dijk','D',90,'DN'],['Cafu','D',90,'DN'],['Philipp Lahm','D',89,'DN'],['Fabio Cannavaro','D',90,'DN'],
-['Emre Belözoğlu','O',86,'TR'],['Arda Turan','O',85,'TR'],['Hamit Altıntop','O',82,'TR'],['Mesut Özil','O',89,'TR'],['Hakan Çalhanoğlu','O',85,'TR'],['Arda Güler','O',84,'TR'],['Tugay Kerimoğlu','O',80,'TR'],['Yıldıray Baştürk','O',80,'TR'],['Alex de Souza','O',87,'DN'],['Jay-Jay Okocha','O',86,'DN'],['Wesley Sneijder','O',88,'DN'],['Xavi','O',92,'DN'],['Andrés Iniesta','O',93,'DN'],['Zinedine Zidane','O',96,'DN'],['Luka Modrić','O',91,'DN'],['Kevin De Bruyne','O',92,'DN'],['Andrea Pirlo','O',90,'DN'],['Ronaldinho','O',93,'DN'],
-['Hakan Şükür','F',88,'TR'],['Tuncay Şanlı','F',80,'TR'],['Nihat Kahveci','F',83,'TR'],['Burak Yılmaz','F',83,'TR'],['Cenk Tosun','F',78,'TR'],['Kenan Yıldız','F',83,'TR'],['Didier Drogba','F',90,'DN'],['Robin van Persie','F',88,'DN'],['Mario Gómez','F',82,'DN'],['Lionel Messi','F',97,'DN'],['Cristiano Ronaldo','F',95,'DN'],['Ronaldo Nazário','F',96,'DN'],['Erling Haaland','F',93,'DN'],['Kylian Mbappé','F',94,'DN'],['Thierry Henry','F',93,'DN'],['Zlatan Ibrahimović','F',90,'DN']]
-.map((x,i)=>({id:i,n:x[0],p:x[1],r:x[2],o:x[3],c:Math.max(2,Math.round((x[2]-62)/2))}));
-const SL={K:1,D:4,O:4,F:2},BUD=120,PN={K:'Kaleci',D:'Defans',O:'Orta saha',F:'Forvet'};
-let sq=[];const cost=a=>a.reduce((t,i)=>t+LB[i].c,0),cnt=p=>sq.filter(i=>LB[i].p==p).length;
-function rF(){const left=BUD-cost(sq);$('fb').textContent='Bütçe: '+left+' / '+BUD+' · '+sq.length+'/11';
- $('fm').innerHTML='';['F','O','D','K'].forEach(p=>{const ln=document.createElement('div');ln.className='ln';
-  for(let k=0;k<SL[p];k++){const id=sq.filter(i=>LB[i].p==p)[k],d=document.createElement('div');d.className='sl'+(id==null?'':' f');
-   if(id==null)d.textContent=PN[p];else{const q=LB[id];d.textContent=q.n+' · '+q.r;d.onclick=()=>{sq=sq.filter(i=>i!=id);rF()}}ln.appendChild(d)}$('fm').appendChild(ln)});
- const fp=$('fpos').value,fo=$('fog').value;$('fpl').innerHTML='';
- LB.filter(q=>(!fp||q.p==fp)&&(!fo||q.o==fo)).sort((a,b)=>b.r-a.r).forEach(q=>{const on=sq.includes(q.id),b=document.createElement('button');b.className=(q.o=='TR'?'tk ':'')+(on?'on':'');
-  b.disabled=!on&&(cnt(q.p)>=SL[q.p]||q.c>left);b.textContent=q.n+' · '+PN[q.p]+' · '+q.r+' · '+q.c+'₺';
-  b.onclick=()=>{sq=on?sq.filter(i=>i!=q.id):sq.concat(q.id);rF()};$('fpl').appendChild(b)});
- $('fgo').disabled=sq.length!=11}
-function auto(base){let t=base.slice();const pool=LB.slice().sort(()=>Math.random()-.5);
- ['K','D','O','F'].forEach(p=>{while(t.filter(i=>LB[i].p==p).length<SL[p]){const left=BUD-cost(t),slots=11-t.length,cap=Math.max(2,left/slots*(1.25+Math.random()*.3)),c=pool.filter(q=>q.p==p&&!t.includes(q.id)&&q.c<=cap&&q.c<=left-(slots-1)*2);const q=c.length?c[Math.floor(Math.random()*c.length)]:pool.filter(q=>q.p==p&&!t.includes(q.id)).sort((a,b)=>a.c-b.c)[0];t.push(q.id)}});return t}
-const avg=(t,p)=>{const a=t.filter(i=>LB[i].p==p).map(i=>LB[i].r);return a.reduce((x,y)=>x+y,0)/a.length};
-const pw=t=>({a:avg(t,'F')*.6+avg(t,'O')*.4,d:avg(t,'D')*.5+avg(t,'O')*.2+avg(t,'K')*.3,k:avg(t,'K')});
-const poi=l=>{let L=Math.exp(-l),k=0,p=1;do{k++;p*=Math.random()}while(p>L);return k-1};
-function play(A,B){const a=pw(A.s),b=pw(B.s);let x=poi(1.3*Math.pow(a.a/b.d,5)),y=poi(1.3*Math.pow(b.a/a.d,5)),pen=false;
- if(x==y){pen=true;const w=Math.random()<.5+(a.k-b.k)/200;w?x++:y++}return{A,B,x,y,pen,w:x>y?A:B}}
-const NM=['Galata Efsaneleri','Boğaz Yıldızları','Anadolu Kartalları','Avrupa Karması','Altın Nesil','Efsaneler Kulübü','Kuzey Rüzgarı'];
-$('fauto').onclick=()=>{sq=auto(sq);rF()};$('fclr').onclick=()=>{sq=[];rF()};$('fpos').onchange=$('fog').onchange=rF;
-$('fgo').onclick=()=>{let T=[{n:'Senin Takımın',s:sq.slice(),me:1}].concat(NM.map(n=>({n,s:auto([])}))).sort(()=>Math.random()-.5),out='';
- const rn=['Çeyrek final','Yarı final','Final'];let cur=T,r=0,champ;
- while(cur.length>1){const nx=[];out+='<h2 style="margin-top:12px">'+rn[r++]+'</h2>';
-  for(let i=0;i<cur.length;i+=2){const m=play(cur[i],cur[i+1]);nx.push(m.w);
-   out+='<div class="mt'+(m.A.me||m.B.me?' me':'')+'"><span>'+esc(m.A.n)+'</span><b>'+m.x+' – '+m.y+(m.pen?' (pen.)':'')+'</b><span>'+esc(m.B.n)+'</span></div>'}cur=nx}
- champ=cur[0];const sc=champ.s.map(i=>LB[i].n).join(', ');
- $('fres').hidden=false;$('fres').innerHTML='<div class="champ">'+(champ.me?'🏆 Şampiyon sensin!':'🏆 Şampiyon: '+esc(champ.n))+'</div><p class="note" style="text-align:center">'+esc(sc)+'</p>'+out+'<div class="row" style="margin-top:10px"><button class="sec b" id="fagain">Aynı kadroyla tekrar oyna</button></div>';
- $('fagain').onclick=$('fgo').onclick;$('fres').scrollIntoView({behavior:'smooth'})};
-rF();
-$('cgo').onclick=async()=>{const b=$('cgo'),o=$('cout'),lg=$('clg').value;b.disabled=true;o.textContent='Web\'de aranıyor, bu birkaç saniye sürebilir…';
- try{const sample=window.claude&&await claude.use('sample');if(!sample){o.textContent='Bu görünümde canlı veri alınamıyor. Sayfayı claude.ai üzerinden açıp giriş yapmış olman gerekir.';return}
-  const r=await sample.json('Bugün 15 Aralık 2026. Web\'de ara: '+lg+' en güncel puan durumu ve son oynanan maçlar. Yalnızca JSON dön, başka metin yok: {"asof":"tablonun tarihi","rows":[{"n":"takım","o":0,"g":0,"b":0,"m":0,"ag":0,"yg":0,"p":0}],"son":["Takım A 2-1 Takım B"],"kaynak":["https://..."]}. rows en fazla 20 satır, son en fazla 8 maç.',{webSearch:true});
-  const rows=(r.rows||[]).slice(0,24);if(!rows.length){o.textContent='Tablo bulunamadı, tekrar dene.';return}
-  const n=v=>esc(Number.isFinite(+v)?+v:'–');
-  o.innerHTML='<p style="margin:0 0 6px">Tarih: <b>'+esc(r.asof||'?')+'</b></p><div class="scroll"><table><tr><th>#</th><th>Takım</th><th>O</th><th>G</th><th>B</th><th>M</th><th>AG</th><th>YG</th><th>P</th></tr>'+rows.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.n)+'</td><td>'+n(x.o)+'</td><td>'+n(x.g)+'</td><td>'+n(x.b)+'</td><td>'+n(x.m)+'</td><td>'+n(x.ag)+'</td><td>'+n(x.yg)+'</td><td><b>'+n(x.p)+'</b></td></tr>').join('')+'</table></div>'+
-   ((r.son||[]).length?'<h2 style="margin:12px 0 6px">Son maçlar</h2>'+r.son.slice(0,8).map(t=>'<div class="mt">'+esc(t)+'</div>').join(''):'')+
-   '<p class="note" style="margin-top:8px">Veriler web aramasından gelir; resmi kaynakla doğrula.'+((r.kaynak||[]).filter(u=>/^https:\/\//.test(u)).slice(0,3).map(u=>' <a href="'+esc(u)+'" target="_blank" rel="noopener">kaynak</a>').join(''))+'</p>'}
- catch(e){o.textContent='Alınamadı: '+esc((e&&e.message)||e||'bilinmeyen hata')}finally{b.disabled=false}};
-})();
 pick();
 </script>
 </body>
