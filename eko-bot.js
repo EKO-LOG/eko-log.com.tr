@@ -1,6 +1,7 @@
 /* Eko-Log Asistanı · tek dosya, her sayfaya <script src="eko-bot.js" defer></script> ile eklenir.
    Ayar: sayfada window.EKO_BOT={proxy:'https://...workers.dev', bilgi:'eko-bot-bilgi.json', kampusDosya:'kampus.json', kayit:{url:'https://...'}} tanımlanabilir.
    proxy boşsa bot "arama modu"nda çalışır (sözlük/lab içinde arar, API gerekmez).
+   Yapay zekâ: istemci modelden bağımsızdır; model çağrısı worker.js'te (Google Gemini). Açmak için proxy adresini yaz ve ai:true yap.
    Ders modu tamamen yerelde (kural tabanlı, yapay zekâsız) çalışır. */
 (()=>{
 const ROOT=(()=>{try{return new URL('.',document.currentScript.src).href}catch(e){return ''}})();
@@ -8,11 +9,11 @@ if(window.__ekoBot)return;window.__ekoBot=1;
 /* ===== TEK AYAR YERİ =====
    PROXY: Cloudflare Worker adresini buraya yaz (boşsa bot "arama modu"nda çalışır).
    YOL: bilgi tabanındaki sayfa adı → sitedeki gerçek yol. Bir bağlantı 404 verirse yalnızca burayı düzelt. */
-const PROXY='';
+const PROXY='https://tight-pine-aa40.eko-log.workers.dev';
 const TURNSTILE='';   /* Cloudflare Turnstile site anahtarı (isteğe bağlı; worker'da TURNSTILE_SECRET ile eşleşmeli) */
 const YOL={'iibf-':'eko-plus/','bvchiindex.html':'kalkinma/'};
-/* ai:false → sohbet soruları hiçbir yapay zekâya gönderilmez; yalnızca sitedeki içerik eşleşmeleri gösterilir. Açmak için sayfada window.EKO_BOT={ai:true} ya da buradaki değeri true yap (Worker'daki YAPAY_ZEKA da true olmalı). */
-const CFG=Object.assign({proxy:PROXY,turnstile:TURNSTILE,bilgi:'eko-bot-bilgi.json',lig:'superlig.json',kampus:{},kampusDosya:'kampus.json',kayit:{url:'',alan:''},ad:'Eko Can',ai:false,tam:false,host:''},window.EKO_BOT||{});
+/* ai:false → sohbet soruları hiçbir yapay zekâya gönderilmez; yalnızca sitedeki içerik eşleşmeleri gösterilir. Açmak için sayfada window.EKO_BOT={ai:true,proxy:'https://...workers.dev'} tanımla ya da buradaki değerleri değiştir (Worker'da GEMINI_API_KEY tanımlı ve YAPAY_ZEKA=true olmalı). */
+const CFG=Object.assign({proxy:PROXY,turnstile:TURNSTILE,bilgi:'eko-bot-bilgi.json',lig:'superlig.json',kampus:{},kampusDosya:'kampus.json',kayit:{url:'',alan:''},ad:'Eko Can',ai:true,tam:false,host:''},window.EKO_BOT||{});
 /* Yuvarlak balon kalıcı olarak kapalı: bot yalnızca tam sayfada (eko-bot.html, çekmeceli menüden) çalışır; başka sayfaya yanlışlıkla eklenirse hiçbir şey kurmaz ve eski balonu siler. */
 if(!CFG.tam&&!window.__EKO_TEST){try{const o=document.getElementById('eb-fab');if(o)o.remove()}catch(e){}return}
 const tl=s=>String(s||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
@@ -51,7 +52,7 @@ const LABK=(location.pathname.match(/iibf-(iktisat|ekonometri|isletme|ceko|kamu|
 const HUKUKLU=['kamu','ceko','maliye'];
 const LABAD={iktisat:'İktisat',ekonometri:'Ekonometri',isletme:'İşletme & Finans',ceko:'ÇEKO',kamu:'Kamu Yönetimi',maliye:'Maliye & Vergi',uluslararasi:'Uluslararası İlişkiler'};
 const DERS_ACIK=true;    /* Ders anlatımı: AÇIK. Tamamen tarayıcıda çalışır (yerel ders motoru), sunucuya ve yapay zekâya HİÇBİR istek gitmez. */
-const DENEME_ACIK=false; /* 3 soruluk deneme sunucu/yapay zekâ gerektirir; bağımsız (yapay zekâsız) sürümde KAPALI. */
+const DENEME_ACIK=!!(CFG.proxy&&CFG.ai); /* 3 soruluk deneme Worker'daki yapay zekâyı (Gemini) kullanır: proxy tanımlı ve ai:true ise AÇIK, değilse KAPALI. */
 let MOD=DERS_ACIK&&LABK!=='genel'?'ders':'genel';
 const HK=HUKUKLU.includes(LABK);
 const MODLAR=Object.assign({genel:['💬','Genel']},DERS_ACIK?{ders:HK?['⚖️','Hukuk Dersi']:['🎓','Ders Anlat']}:{});
