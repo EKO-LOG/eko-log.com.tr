@@ -10979,4 +10979,17 @@ html body main .page:not(#p-home)>.aurora.banner{background:linear-gradient(rgba
 /* Üst şerit ile görsel arasındaki boşluk */
 html:root body main .page:not(#p-home)>.aurora.banner{margin-top:calc(var(--um-tk) + 50px + env(safe-area-inset-top,0px))!important}
 </style>
+<style id="foto-tam-kapsam">
+/* Ansiklopedi başlık fotoğrafı: üstteki yeşil şerit dahil tüm başlık bölgesini kaplar (koyu tema) */
+html:root:not([data-theme="light"]) body:not(#_) main .page:not(#p-home)>.aurora.banner{
+ margin-top:0!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ padding-top:calc(var(--um-tk) + 50px + env(safe-area-inset-top,0px) + 28px)!important}
+/* Başlıkta fotoğraf varken üstteki yeşil zemin kalkar, fotoğraf en üste kadar uzanır */
+html:root:not([data-theme="light"]) body:has(main .page.on>.aurora.banner):not(:has(#p-kisiler.ki-det.on,#p-efsane.se-det.on,.page.sim.on,#p-ppk.on)) header{background:transparent!important}
+/* Büyüteç, Eko Can düğmesinin üstüne dizilir; üst üste binmez */
+html:root body:not(#_) header .v3-search{right:35px!important;bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
+@media(max-width:760px){html:root body:not(#_) header .v3-search{right:21px!important;bottom:calc(100px + env(safe-area-inset-bottom,0px))!important}}
+</style>
+
 </body></html>
