@@ -204,9 +204,9 @@
         <!-- Macro Economic Indicators & Controls -->
         <div class="flex items-center space-x-4 text-slate-400 shrink-0 pl-4 border-l border-slate-800 text-[11px]">
             <div class="hidden md:flex items-center space-x-3">
-                <span>TCMB FAİZ: <strong class="text-amber-400" id="macroRateText">%45.0</strong></span>
+                <span>TCMB FAİZ: <strong class="text-amber-400" id="macroRateText">%37.0</strong></span>
                 <span>USD/TRY: <strong class="text-emerald-400" id="macroUsdText">38.50</strong></span>
-                <span>TÜFE: <strong class="text-slate-200" id="macroCpiText">%62.4</strong></span>
+                <span>TÜFE: <strong class="text-slate-200" id="macroCpiText">%30.9</strong></span>
                 <span>YABANCI PAYI: <strong class="text-cyan-400" id="macroForeignText">%38.2</strong></span>
             </div>
             <div class="flex items-center space-x-2 border-l border-slate-800 pl-3">
@@ -627,7 +627,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6 font-mono">
                     <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
                         <span class="text-xs text-slate-400 block mb-1">TCMB Politika Faizi</span>
-                        <span class="text-2xl font-bold text-amber-400" id="macroTabRate">%45.00</span>
+                        <span class="text-2xl font-bold text-amber-400" id="macroTabRate">%37.00</span>
                         <span class="text-[10px] text-slate-500 block mt-1">Son Değişim: 0 bps</span>
                     </div>
                     <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
@@ -637,7 +637,7 @@
                     </div>
                     <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
                         <span class="text-xs text-slate-400 block mb-1">TÜFE Yıllık Enflasyon</span>
-                        <span class="text-2xl font-bold text-slate-100" id="macroTabCpi">%62.40</span>
+                        <span class="text-2xl font-bold text-slate-100" id="macroTabCpi">%30.87</span>
                         <span class="text-[10px] text-slate-400 block mt-1">Hedef: %35.00</span>
                     </div>
                     <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
@@ -907,9 +907,9 @@
             spkRiskLevel: 12,
             
             // Macro State
-            tcmbRate: 45.00,
+            tcmbRate: 37.00,
             usdTry: 38.50,
-            cpiInflation: 62.40,
+            cpiInflation: 30.87,
             foreignRatio: 38.20
         };
 
@@ -1709,7 +1709,7 @@
             const options = [
                 { rateChange: 2.50, title: 'TCMB 250 bps Faiz Artırdı!', impactDesc: 'Borsa genelinde kâr satışı, mevduata kayış.' },
                 { rateChange: -2.00, title: 'TCMB 200 bps Faiz İndirdi!', impactDesc: 'Borsada güçlü ralli dalgası.' },
-                { rateChange: 0, title: 'TCMB Faizi Sabit Tuttu (%45.00)', impactDesc: 'Piyasa beklentilere paralel seyrediyor.' }
+                { rateChange: 0, title: 'TCMB Faizi Sabit Tuttu (%'+gameState.tcmbRate.toFixed(2)+')', impactDesc: 'Piyasa beklentilere paralel seyrediyor.' }
             ];
 
             const opt = options[Math.floor(Math.random() * options.length)];
@@ -2160,7 +2160,8 @@ function fillOrder(t,side,lots,price,o){o=o||{};const s=stocks[t],old=(gameState
  const rate=commRate(s),val=lots*price,comm=val*rate,cash0=gameState.cash;
  if(side==='SELL'&&old<lots)return{ok:false,msg:'Hesabınızda yeterli '+t+' yok.'};
  if(side==='SHORT'){if(!isEq(s))return{ok:false,msg:'Açığa satış yalnızca hisselerde.'};if(old>0)return{ok:false,msg:'Önce uzun pozisyonu kapatın.'};
-  if(s.vbts)return{ok:false,msg:t+' için VBTS ('+s.vbts+') nedeniyle açığa satış yasak.'};
+  if(window.BIST50&&!window.BIST50[t])return{ok:false,msg:t+' BIST 50 dışında: açığa satış yalnızca BIST 50 hisselerinde yapılabilir (SPK kararı).'};
+   if(s.vbts)return{ok:false,msg:t+' için VBTS ('+s.vbts+') nedeniyle açığa satış yasak.'};
   if(val*.5+comm>avail())return{ok:false,msg:'Açığa satış için %50 teminat gerekli, kullanılabilir bakiye yetersiz.'}}
  let cover=0,open=0;
  if(side==='BUY'){cover=Math.min(lots,Math.max(0,-old));open=lots-cover;
@@ -3387,7 +3388,7 @@ window.confirmRoleAndStart=function(){
  ens();if(gameState.tradeLog.some(r=>r.run===gameState.run))gameState.run++;
  const r=_crs.apply(this,arguments);
  gameState.bxOpen={};gameState.season=null;
- if(prof.plus>0){gameState.cpiInflation=+(62.4+5*Math.min(prof.plus,6)).toFixed(1);['macroCpiText','macroTabCpi'].forEach(i=>{const e=$(i);if(e)e.innerText='%'+gameState.cpiInflation.toFixed(1)})}
+ if(prof.plus>0){gameState.cpiInflation=+(30.9+5*Math.min(prof.plus,6)).toFixed(1);['macroCpiText','macroTabCpi'].forEach(i=>{const e=$(i);if(e)e.innerText='%'+gameState.cpiInflation.toFixed(1)})}
  if(gameState.roleId<=3&&!prof.tour)setTimeout(()=>bxTour(false),800);
  return r};
 syncBtns();
@@ -3642,18 +3643,28 @@ syncBtns();
 
   /* ---------- 2) Ekonomik takvim ---------- */
   const mv=(ks,pct)=>ks.forEach(k=>{const s=stocks[k];if(s)s.price=Math.max(.01,+(s.price*(1+pct/100)).toFixed(2))});
+  /* Gerçek takvim: TCMB 2026-2027 PPK tarihleri · TÜİK TÜFE (ayın 3'ü, hafta sonuna denk gelirse ilk iş günü) · KAP bilanço sezonları (yaklaşık pencereler) */
+  const PPKD=['2026-04-22','2026-06-11','2026-07-23','2026-09-10','2026-10-22','2026-12-10','2027-01-21','2027-03-18','2027-04-22','2027-06-10'];
+  const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const dayDate=x=>{const d=new Date(g.calDate);let n=Math.abs(x-g.day);const st=x<g.day?-1:1;while(n>0){d.setDate(d.getDate()+st);if(d.getDay()%6)n--}return d};
+  const cpiDay=d=>(d.getDate()===3&&d.getDay()%6!==0)||(d.getDay()===1&&(d.getDate()===4||d.getDate()===5));
+  const bilSeason=d=>{const m=d.getMonth()+1,k=d.getDate();return(m===2&&k>=20)||(m===3&&k<=15)||(m===4&&k>=25)||(m===5&&k<=12)||(m===7&&k>=25)||(m===8&&k<=20)||(m===10&&k>=25)||(m===11&&k<=12)};
+  const hs=sec=>Object.keys(stocks).filter(k=>stocks[k].sector===sec&&stocks[k].type==='Hisse'&&!stocks[k].link&&!stocks[k].dead);
   function sched(d){g.cal=g.cal||[];g.cal=g.cal.filter(c=>c.day>=d-12);
     for(let x=d+1;x<=d+10;x++){if(g.cal.some(c=>c.day===x))continue;
-      if(x%10===5)g.cal.push({day:x,t:'TÜFE',exp:+(g.cpiInflation+(Math.random()-.5)*1.2).toFixed(1)});
-      else if(x%14===0)g.cal.push({day:x,t:'PPK',exp:R([0,0,-2,2,-1])});
-      else if(x%7===3){const k=R(H());if(k)g.cal.push({day:x,t:'BİLANÇO',k:k,exp:+(Math.random()*12-2).toFixed(1)})}}}
-  function calRun(d){(g.cal||[]).forEach(c=>{if(c.day!==d||c.done)return;let m;
-    if(c.t==='TÜFE'){const sur=+((Math.random()-.5)*2.4).toFixed(1);c.act=+(c.exp+sur).toFixed(1);c.sur=sur;g.cpiInflation=c.act;mv(H(),-sur*.5);m='TÜFE %'+c.act+' (beklenti %'+c.exp+')'}
-    else if(c.t==='PPK'){const act=Math.random()<.65?c.exp:R([-1,0,1,2]);c.act=act;c.sur=act-c.exp;g.tcmbRate=+(g.tcmbRate+act).toFixed(2);
-      ['macroRateText','macroTabRate'].forEach(i=>{const e=$(i);if(e)e.innerText='%'+g.tcmbRate.toFixed(i==='macroRateText'?1:2)});mv(H(),-c.sur*1.2);m='PPK faiz kararı '+f1(act)+' puan (beklenti '+f1(c.exp)+')'}
-    else{const sur=+((Math.random()-.5)*14).toFixed(1);c.act=+(c.exp+sur).toFixed(1);c.sur=sur;mv([c.k],sur*.6);m=c.k+' bilançosu: kâr artışı %'+c.act+' (beklenti %'+c.exp+')'}
-    c.done=true;const w=c.sur===0?'Beklenti ile aynı geldi, fiyat tepkisi yok.':'Sürpriz '+f1(c.sur)+' → fiyatlar tepki verdi.';
+      const dt=dayDate(x),sd=dt.toLocaleDateString('tr-TR',{day:'numeric',month:'short'});
+      if(cpiDay(dt))g.cal.push({day:x,dt:sd,t:'TÜFE',exp:+(g.cpiInflation+(Math.random()-.5)*1.2).toFixed(1)});
+      else if(PPKD.indexOf(ymd(dt))>=0)g.cal.push({day:x,dt:sd,t:'PPK',exp:R([0,0,-2,2,-1])});
+      else if(bilSeason(dt)){const k=R(H());if(k)g.cal.push({day:x,dt:sd,t:'BİLANÇO',k:k,exp:+(Math.random()*12-2).toFixed(1)})}}}
+  function calRun(d){(g.cal||[]).forEach(c=>{if(c.day!==d||c.done)return;const F=window.__calIn||(window.__roomRole&&window.__roomRole()==='guest'?false:null);if(F===false||(F&&F.t!==c.t))return;if(F){c.exp=F.exp;if(F.k)c.k=F.k}let m;
+    if(c.t==='TÜFE'){const sur=F?F.sur:+((Math.random()-.5)*2.4).toFixed(1);c.act=+(c.exp+sur).toFixed(1);c.sur=sur;g.cpiInflation=c.act;mv(H(),-sur*.5);m='TÜİK enflasyon verisi: yıllık TÜFE %'+c.act+' (beklenti %'+c.exp+')'}
+    else if(c.t==='PPK'){const act=F?F.act:(Math.random()<.65?c.exp:R([-1,0,1,2]));c.act=act;c.sur=act-c.exp;g.tcmbRate=+(g.tcmbRate+act).toFixed(2);
+      ['macroRateText','macroTabRate'].forEach(i=>{const e=$(i);if(e)e.innerText='%'+g.tcmbRate.toFixed(i==='macroRateText'?1:2)});mv(H(),-c.sur*1.2);mv(hs('Bankacılık'),-c.sur*.8);mv(hs('GYO'),-c.sur);m='TCMB PPK kararı: politika faizi '+f1(act)+' puan (beklenti '+f1(c.exp)+')'}
+    else{const sur=F?F.sur:+((Math.random()-.5)*14).toFixed(1);c.act=+(c.exp+sur).toFixed(1);c.sur=sur;mv([c.k],sur*.6);m='KAP: '+c.k+' bilançosu, net kâr artışı %'+c.act+' (beklenti %'+c.exp+')'}
+    c.done=true;if(window.__calSend&&!F)window.__calSend(c);const w=c.sur===0?'Beklenti ile aynı geldi, fiyat tepkisi yok.':'Sürpriz '+f1(c.sur)+' → fiyatlar tepki verdi.';
     log('TAKVİM: '+m+'. '+w);try{showToast('📅 '+m+'. '+w,'info')}catch(e){}})}
+
+  window.__calRunOne=function(r){g.cal=g.cal||[];if(!g.cal.some(x=>x.day===r.day&&x.t===r.t&&!x.done))g.cal.push({day:r.day,dt:r.dt,t:r.t,exp:r.exp,k:r.k});window.__calIn=r;try{calRun(r.day)}finally{window.__calIn=null}};
 
   /* ---------- 3) Mevduat / tahvil ---------- */
   const TAX={MEV:.15,TAH:.10},YR=252;
@@ -3684,7 +3695,7 @@ syncBtns();
       +'<div style="opacity:.6;margin-top:6px">Botlar komisyonsuz ve piyasayı etkilemeden oynar; Temettücü getirisi yaklaşıktır.</div>'}
     if(tab==='cal'){const c=(g.cal||[]).slice().sort((x,y)=>x.day-y.day);if(!c.length)return'Takvim oyun başlayınca dolar.';
       return '<div style="opacity:.7">Beklenti fiyatlanmıştır; fiyatı beklenti ile sonuç arasındaki fark (sürpriz) oynatır.</div><table style="width:100%">'
-      +c.map(e=>'<tr><td>G'+e.day+'</td><td><b>'+e.t+(e.k?' '+e.k:'')+'</b></td><td>'+(e.t==='PPK'?'Bekl. '+f1(e.exp)+' puan':'Bekl. %'+e.exp)+'</td><td align=right>'+(e.done?'Sonuç '+(e.t==='PPK'?f1(e.act):'%'+e.act)+'<br>Sürpriz '+f1(e.sur):'<span style="opacity:.6">'+(e.day-g.day)+' gün sonra</span>')+'</td></tr>').join('')+'</table>'}
+      +c.map(e=>'<tr><td>'+(e.dt||'G'+e.day)+'</td><td><b>'+e.t+(e.k?' '+e.k:'')+'</b></td><td>'+(e.t==='PPK'?'Bekl. '+f1(e.exp)+' puan':'Bekl. %'+e.exp)+'</td><td align=right>'+(e.done?'Sonuç '+(e.t==='PPK'?f1(e.act):'%'+e.act)+'<br>Sürpriz '+f1(e.sur):'<span style="opacity:.6">'+(e.day-g.day)+' gün sonra</span>')+'</td></tr>').join('')+'</table>'}
     const ys=g.bpx&&g.bpx.length>1?g.bpx[0]:null,dd=ys?g.day-ys.d:0,bor=dd>0?(Math.pow(mk()/ys.m,YR/dd)-1)*100:null;
     const mev=Math.max(1,g.tcmbRate*.92)*(1-TAX.MEV),tah=(g.tcmbRate+1.5)*(1-TAX.TAH);
     return '<div>Risksiz getiri (yıllık, stopaj sonrası): <b>Mevduat %'+mev.toFixed(1)+'</b> · <b>Tahvil %'+tah.toFixed(1)+'</b><br>Borsa (son '+dd+' gün, yıllıklandırılmış): <b>'+(bor==null?'—':'%'+bor.toFixed(0))+'</b>'
@@ -4053,6 +4064,8 @@ const H=s=>{let x=2166136261;for(let i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Ma
 const PE={Bankacılık:4.5,Havacılık:5,Holding:7,Enerji:9,Savunma:22,Perakende:14,Teknoloji:20,Yazılım:25,Sanayi:8,Otomotiv:8,Kimya:12,Madencilik:15,İletişim:7,Gıda:12,İnşaat:6,GYO:5,Sigorta:7,Sağlık:18,Ulaştırma:10,Turizm:11};
 const ad=(k,n,ty,sec,p,v,mk,ex,extra)=>{if(stocks[k])return;const s=stocks[k]=Object.assign({name:n,sector:sec,market:mk,type:ty,price:p,prevClose:p,volume:4e8+Math.random()*9e8,history:[],candles:[],volatility:v,base:v,vbts:null,isExporter:!!ex},extra||{});
   if(ty==='Hisse'){const pe=(PE[sec]||10)*(.75+H(k)*.5),roe=.12+H(k+'r')*.25;s.fund={eps:s.price/pe,bvps:s.price/(pe*roe),shares:2e8+H(k+'s')*2.8e9,debtEq:+(.3+H(k+'d')*2.2).toFixed(2),margin:+(.08+H(k+'m')*.25).toFixed(2),growth:+((H(k+'g')-.3)*.6).toFixed(2)}}};
+/* BIST 50 (açığa satış yalnızca bu hisselerde; Borsa İstanbul her çeyrek günceller, liste Ekim–Aralık 2026 dönemine aittir) */
+window.BIST50=Object.fromEntries('AEFES AKBNK AKSEN ALARK ASELS ASTOR BIMAS BRSAN BTCIM CANTE CCOLA CIMSA CVKMD CWENE DOAS ECILC EKGYO ENERY ENKAI EREGL FROTO GARAN GLRMK GUBRF HALKB HEKTS ISCTR KCHOL KRDMD MAVI MGROS OYAKC PETKM PGSUS SAHOL SASA SISE TAVHL TCELL THYAO TOASO TRALT TRMET TSKB TTKOM TUPRS TURSG ULKER VAKBN YKBNK'.split(' ').map(k=>[k,1]));
 /* Hisse: KOD|Ad|Sektör|Fiyat|Volatilite|İhracatçı */
 'TSKB|TSKB Kalkınma Bankası|Bankacılık|12.8|.008;ALBRK|Albaraka Türk|Bankacılık|8.4|.010;SKBNK|Şekerbank|Bankacılık|6.2|.010;SELEC|Selçuk Ecza|Sağlık|72|.008;MPARK|MLP Sağlık|Sağlık|190|.008;LKMNH|Lokman Hekim|Sağlık|32|.012;OTKAR|Otokar|Otomotiv|410|.008|1;KARSN|Karsan|Otomotiv|9.5|.012|1;BRISA|Brisa|Otomotiv|118|.008|1;TTRAK|Türk Traktör|Otomotiv|720|.008;AGHOL|Anadolu Grubu Holding|Holding|24.8|.007;GLYHO|Global Yatırım Holding|Holding|11.6|.012;AKSA|Aksa Akrilik|Kimya|16.9|.009|1;ALKIM|Alkim Kimya|Kimya|14.7|.010;BAGFS|Bagfaş|Kimya|7.1|.012;KORDS|Kordsa|Sanayi|146|.009|1;GOODY|Goodyear|Sanayi|34|.009;TRKCM|Trakya Cam|Sanayi|34.5|.008|1;BUCIM|Bursa Çimento|Sanayi|9.8|.010;CEMTS|Çemtaş|Sanayi|9.2|.012|1;ISDMR|İskenderun Demir Çelik|Sanayi|44|.008|1;BRSAN|Borusan Boru|Sanayi|510|.008|1;AYDEM|Aydem Yenilenebilir|Enerji|13.4|.010;ZOREN|Zorlu Enerji|Enerji|3.1|.012;GWIND|Galata Wind|Enerji|9.8|.012;CWENE|CW Enerji|Enerji|68|.013;YEOTK|YEO Teknoloji|Enerji|31|.013;TATGD|Tat Gıda|Gıda|44|.008;TUKAS|Tukaş|Gıda|4.2|.012;PNSUT|Pınar Süt|Gıda|160|.009;PETUN|Pınar Et|Gıda|17|.012;BIZIM|Bizim Toptan|Perakende|34|.010;VAKKO|Vakko|Perakende|130|.010;ARDYZ|Ard Grup Bilişim|Teknoloji|56|.012;INDES|İndeks Bilgisayar|Teknoloji|7.6|.013;NETAS|Netaş|Teknoloji|72|.012;KFEIN|Kafein Yazılım|Yazılım|92|.013;SDTTR|SDT Uzay|Savunma|280|.013;CLEBI|Çelebi Hava Servisi|Havacılık|2250|.009|1;RYSAS|Reysaş Lojistik|Ulaştırma|22|.010;TRGYO|Torunlar GYO|GYO|54|.009;OZKGY|Özak GYO|GYO|27|.010;SNGYO|Sinpaş GYO|GYO|9.2|.011;AKGRT|Aksigorta|Sigorta|7.3|.008;AGESA|Agesa Hayat|Sigorta|95|.008;AYCES|Altınyunus Çeşme|Turizm|160|.010'.split(';').forEach(r=>{const a=r.split('|');ad(a[0],a[1],'Hisse',a[2],+a[3],+a[4],+a[3]<10?'Ana Pazar':'Yıldız Pazar',a[5]==='1')});
 /* Emtia (mal): KOD|Ad|Alt grup|Fiyat|Volatilite */
@@ -4282,7 +4295,7 @@ Object.keys(FN).forEach(k=>FN[k][3].forEach(l=>{if(!stocks[l[0]])console.warn('F
         if(d.t==='lb'&&Array.isArray(d.rows))lb=d.rows.slice(0,70).map(r=>({name:nm(r.name),ret:num(r.ret),real:num(r.real),day:Math.max(0,Math.floor(num(r.day))),m:cm(r.m)}));
         else if(d.t==='chat')addChat(d.n,d.text);else if(d.t==='go')mpGo(d.len,d.sp);else if(d.t==='busy'){status=d.l?'Oda kilitli; oda sahibi yeni katılımı kapattı.':'Yarışma çoktan başladı; sonradan katılınamaz.'}
         else if(d.t==='end')mpEnd();
-        else if(d.t==='ann'){const x=sstr(d.x,140);showToast('📢 '+x,'info');addChat('📢 Duyuru',x)}else if(d.t==='shk')applyShock(String(d.k),+d.p,sstr(d.m,80));else if(d.t==='geo')geoFire(+d.i);else if(d.t==='cor'&&d.o&&typeof d.o==='object')corFire(d.o);
+        else if(d.t==='ann'){const x=sstr(d.x,140);showToast('📢 '+x,'info');addChat('📢 Duyuru',x)}else if(d.t==='shk')applyShock(String(d.k),+d.p,sstr(d.m,80));else if(d.t==='geo')geoFire(+d.i);else if(d.t==='cor'&&d.o&&typeof d.o==='object')corFire(d.o);else if(d.t==='vb')vbApply(String(d.k),+d.s,+d.e);else if(d.t==='calres'&&d.r&&typeof d.r==='object')calRecv(d.r);
         else if(d.t==='kick'){alert('Oda sahibi seni odadan çıkardı.');leaveRoom();return}
         else if(d.t==='ea'){const it=cev(d.e);if(it)evToast(it)}
         else if(d.t==='fa')MP.fa=(Array.isArray(d.list)?d.list.slice(0,70).map(x=>({name:nm(x&&x.name),an:can(x&&x.an)})).filter(x=>x.an):null);
@@ -4356,8 +4369,6 @@ Object.keys(FN).forEach(k=>FN[k][3].forEach(l=>{if(!stocks[l[0]])console.warn('F
   /* ---------- 5e) Jeopolitik haber akışı: savaş, barış, yaptırım, enerji krizi… sıklık yönetim panelinden ayarlanır ---------- */
   const GEO=`ABD İran'ı bombaladı|Orta Doğu'da savaş riski petrolü ve altını yükseltir; havayolları ve risk iştahı zarar görür.|ALL:-2.5,BRENT:9,WTI:9,GAZ:5,XAUTRY:4,PALTRY:3,s:Savunma:6,s:Havacılık:-5,t:Kripto:-4,USDTRY:1.5
 İran ile ABD arasında ateşkes sağlandı|Gerilim düşünce petrol geri çekilir, risk iştahı toparlanır.|ALL:2,BRENT:-7,WTI:-7,XAUTRY:-2,s:Havacılık:4,s:Savunma:-3,t:Kripto:2,USDTRY:-0.5
-Hürmüz Boğazı'nda gemi trafiği durdu|Dünya petrolünün büyük kısmı buradan geçer; arz korkusu fiyatı sert artırır.|ALL:-3,BRENT:14,WTI:14,GAZ:7,XAUTRY:3,s:Havacılık:-7,s:Ulaştırma:-4,USDTRY:1
-Hürmüz'de seyrüsefer yeniden başladı|Arz endişesi azalır, petrol geri çekilir.|BRENT:-8,WTI:-8,ALL:2,s:Havacılık:5,s:Ulaştırma:3
 Çin–Hindistan sınır gerilimi büyüdü|İki nükleer güç arasındaki gerilim Asya tedarik zincirini bozar, güvenli limanları öne çıkarır.|ALL:-1,XAUTRY:2.5,BAKIR:-3,ALMNYM:-2,s:Savunma:4,s:Teknoloji:-2,t:Kripto:-2
 Hindistan–Pakistan savaşı çıktı|Savaş riski altını yükseltir; Hindistan şeker ve pamukta büyük üretici olduğundan tarım fiyatları oynar.|ALL:-2,XAUTRY:4,BRENT:4,PAMUK:6,SEKER:6,s:Savunma:5,t:Kripto:-3,USDTRY:0.8
 Hindistan–Pakistan ateşkesi sağlandı|Gerilim düşünce risk iştahı toparlanır, altın ve tarım fiyatları geri çekilir.|ALL:1.5,XAUTRY:-2,PAMUK:-3,SEKER:-3,s:Savunma:-2
@@ -4377,12 +4388,10 @@ ABD–Çin ticaret anlaşması imzalandı|Gümrük vergileri inince küresel tal
 ABD–Çin ticaret savaşı yeniden alevlendi|Yeni gümrük vergileri küresel talebi düşürür; altın güvenli liman olur.|ALL:-2,BAKIR:-4,ALMNYM:-3,SOYA:-5,XAUTRY:2,s:Teknoloji:-3,t:Kripto:-3
 Rusya nükleer tatbikat uyarısı yaptı|Nükleer risk korkusu piyasaları sarsar; altın yükselir, riskli varlıklar satılır.|ALL:-3,XAUTRY:5,PALTRY:3,t:Kripto:-5,USDTRY:1,s:Savunma:4
 Doğu Akdeniz'de büyük doğalgaz keşfi|Yeni arz beklentisi doğalgazı düşürür, enerji şirketlerine olumlu yansır.|s:Enerji:4,GAZ:-3,TUPRS:2,ALL:0.5
-Küresel siber saldırı bankacılığı vurdu|Ödeme sistemleri aksayınca bankalar ve fintek satış görür; altın ve kripto hareketlenir.|ALL:-1.5,s:Bankacılık:-3,s:Finans Teknolojileri:-3,XAUTRY:1.5,t:Kripto:3
 Fed faiz indirdi|Düşük faiz risk varlıklarını ve altını destekler, doları zayıflatır.|ALL:2,XAUTRY:3,t:Kripto:5,USDTRY:-0.8,s:Bankacılık:1
 Fed sürpriz faiz artırdı|Yüksek faiz gelişen piyasalardan çıkışı ve kripto satışını tetikler.|ALL:-2.5,XAUTRY:-2,t:Kripto:-6,USDTRY:1.5,s:Bankacılık:-1
 Türkiye'nin kredi notu yükseltildi|Not artışı yabancı girişini ve bankacılığı destekler, kuru rahatlatır.|ALL:3,s:Bankacılık:4,USDTRY:-1.5,s:Turizm:1.5
 Türkiye'nin kredi notu düşürüldü|Not indirimi yabancı çıkışına ve kur baskısına yol açar.|ALL:-3,s:Bankacılık:-4,USDTRY:2
-Marmara'da büyük deprem oldu|Deprem sigorta ve turizmi vurur; yeniden inşa beklentisi inşaat ve çimentoyu destekler.|ALL:-4,s:İnşaat:4,s:Sigorta:-5,s:Turizm:-3,s:Bankacılık:-2,USDTRY:1
 Tarım bölgelerinde kuraklık ilan edildi|Verim düşünce tahıl ve şeker fiyatları artar, gıda şirketlerinin maliyeti yükselir.|BUGDAY:7,MISIR:6,SOYA:4,SEKER:5,s:Gıda:-2
 Spot Bitcoin ETF'ine onay çıktı|Kurumsal talep beklentisi kripto fiyatlarını uçurur.|t:Kripto:8
 Dev kripto borsası iflas etti|Güven kaybı kriptoda panik satışı yaratır.|t:Kripto:-12,ALL:-0.5
@@ -4395,7 +4404,6 @@ Küresel çip kıtlığı derinleşti|Çip yetersizliği otomotiv ve beyaz eşya
 Havayolu pilotları greve çıktı|Grev uçuşları aksatır, gelir kaybı yaratır.|s:Havacılık:-4,s:Turizm:-1
 Dev enerji nakil hattı anlaşması imzalandı|Yeni altyapı enerji şirketlerine yarar, doğalgaz fiyatını yumuşatır.|s:Enerji:3,GAZ:-2,ALL:0.5
 Türkiye Varlık Fonu piyasaya destek alımı yaptı|Kamu fonunun alımı güven verir ve endeksi yukarı çeker.|ALL:3,s:Bankacılık:1.5,THYAO:1,GARAN:1,TUPRS:1|conf:8
-Kamu bankaları hisse alımına girdi|Kamu bankalarının alımı satış baskısını emer.|ALL:2,s:Bankacılık:2,HALKB:2.5,VAKBN:2.5|conf:4
 SPK şirketlere pay geri alım kolaylığı getirdi|Şirketler kendi hisselerini alabilir; ek talep fiyatı destekler.|ALL:2.5|conf:5
 SPK açığa satışı ve kredili işlemi geçici olarak yasakladı|Düşüş beklentili işlemler durur; fiyat rahatlar ama likidite azalır. Yasak sürerken açığa satış ve kaldıraç kapalıdır.|ALL:2|short:150,conf:5
 Açığa satış yasağı kaldırıldı|Yasak kalkınca düşüş yönlü işlemler yeniden başlar.|ALL:-0.8|short:0
@@ -4407,18 +4415,14 @@ TCMB döviz satarak kura müdahale etti|Rezervle kur yükselişi yavaşlatılır
 TCMB rezervlerindeki erime hızlandı|Rezerv azalınca kurun savunulması zorlaşır; kur ve altın yükselir.|USDTRY:3,EURTRY:2.5,XAUTRY:2,ALL:-2,s:Bankacılık:-2|fgn:-1.5,conf:-5
 Zorunlu karşılık oranları artırıldı|Bankaların kredi verme gücü azalır; bankacılık ve inşaat satış görür.|ALL:-1,s:Bankacılık:-3,s:İnşaat:-2,s:GYO:-2
 Kredi büyümesine sınır getirildi|Kredi frenlenince tüketim ve otomotiv zayıflar.|ALL:-1,s:Bankacılık:-1.5,s:Otomotiv:-2,s:Dayanıklı Tüketim:-2,s:Perakende:-1
-Borsa işlem vergisi getirildi|İşlem vergisi alım satım maliyetini artırır, hacmi ve fiyatları baskılar.|ALL:-2,s:Bankacılık:-1|conf:-3
-Borsa işlem vergisi kaldırıldı|Maliyet düşünce hacim ve fiyatlar toparlanır.|ALL:2|conf:3
-Hisse kazançlarına stopaj artırıldı|Yüksek stopaj net getiriyi azaltır, yatırımcıyı mevduata kaydırır.|ALL:-1.5,s:Bankacılık:-1
-Stopaj sıfırlandı, vergi teşviki getirildi|Vergi avantajı borsaya para çeker.|ALL:2|conf:3
-Yabancı yatırımcıya takas ve swap kısıtlaması getirildi|Yabancı çıkışı yavaşlar ama güven zedelenir.|ALL:-1.5,USDTRY:-1|fgn:-2,conf:-4
-Yabancı yatırımcıya vergi teşviki sağlandı|Teşvik yabancı girişini artırır.|ALL:2,s:Bankacılık:2|fgn:2.5
 İhracatçılara kur ve vergi destek paketi açıklandı|Destekler ihracatçıların kârlılığını yükseltir.|s:Sanayi:3,s:Otomotiv:3,s:Dayanıklı Tüketim:3,s:Kimya:2,s:Havacılık:2,s:Turizm:2
 Hükümet yatırım teşvik paketi açıkladı|Teşvik sanayi, inşaat ve enerji yatırımlarını hızlandırır.|ALL:2,s:İnşaat:3,s:Sanayi:2,s:Enerji:2|conf:5
 KDV ve ÖTV artışı yürürlüğe girdi|Vergi artışı tüketimi ve perakendeyi baskılar.|ALL:-1,s:Perakende:-3,s:Gıda:-2,s:Otomotiv:-2
 EPDK elektrik ve doğalgaz tarifelerini dondurdu|Fiyat dondurma enerji şirketlerinin kârını kısar, sanayinin maliyetini düşürür.|s:Enerji:-3,s:Sanayi:1.5,ALL:0.3
-SPK yeni halka arz onaylarını durdurdu|Halka arz furyası soğutulur, spekülatif hisseler satış görür.|s:Teknoloji:-2,ALL:-0.5
-Altın ithalatına kısıtlama getirildi|İthalat kısıtı yurt içi altın fiyatını yükseltir.|XAUTRY:2.5,PALTRY:1`.split('\n').map(r=>{const a=r.split('|');return{t:a[0],n:a[1],e:a[2].split(',').filter(Boolean).map(x=>{const i=x.lastIndexOf(':');return[x.slice(0,i),+x.slice(i+1)]}),a:a[3]?Object.assign({},...a[3].split(',').map(x=>{const y=x.split(':');return{[y[0]]:+y[1]}})):null}});
+BDDK kredi kartı limitlerini ve kredili mevduat hesaplarını sınırladı|Limit artışı sınırlanınca tüketim ve perakende yavaşlar, bankaların kart gelirleri etkilenir.|ALL:-0.8,s:Bankacılık:-1.5,s:Perakende:-1.5,s:Dayanıklı Tüketim:-1|conf:-2
+BDDK kredi kartı ve ihtiyaç kredisi borçlarına 48 aya kadar yapılandırma imkânı getirdi|Yapılandırma takipteki alacak riskini azaltır, bankalara nefes aldırır.|s:Bankacılık:2,s:Perakende:1|conf:2
+BDDK taşıt kredilerine sınırlama getirdi|Taşıt kredisi kısıtı otomotiv satışlarını baskılar.|s:Otomotiv:-3,s:Bankacılık:-0.5|conf:-1
+BDDK ikinci ve sonraki konut kredilerine sınırlama getirdi|Konut kredisi kısıtı gayrimenkul ve inşaat talebini frenler.|s:GYO:-2.5,s:İnşaat:-2,s:Bankacılık:-0.5|conf:-1`.split('\n').map(r=>{const a=r.split('|');return{t:a[0],n:a[1],e:a[2].split(',').filter(Boolean).map(x=>{const i=x.lastIndexOf(':');return[x.slice(0,i),+x.slice(i+1)]}),a:a[3]?Object.assign({},...a[3].split(',').map(x=>{const y=x.split(':');return{[y[0]]:+y[1]}})):null}});
   const GF=[['Kapalı',0],['Seyrek',300],['Normal',120],['Sık',60],['Çılgın',25]],GL=[],gRecent=[];let gl=2;
   try{const v=localStorage.getItem('ekolog-geo');if(v!==null&&+v>=0&&+v<GF.length)gl=+v}catch(e){}
   function geoFire(i){const ev=GEO[i];if(!ev)return;const E=k=>{const x=ev.e.find(y=>y[0]===k);return x?x[1]:undefined};
@@ -4469,8 +4473,8 @@ bk|İflas kararı çıktı, hisse değersizleşiyor: {S}|İflasta hissedarlar en
     const mv=(t,p)=>{const s=stocks[t];if(!s||s.type!=='Hisse'||s.link||s.dead)return;p=Math.max(-40,Math.min(40,+p||0));s.price=Math.max(.01,+(s.price*(1+p/100)).toFixed(s.price<10?3:2))};
     const peers=(t,p)=>Object.keys(stocks).forEach(u=>{if(u!==t&&stocks[u].sector===stocks[t].sector)mv(u,p)});
     if(T.k==='new'){const c=String(o.c||'').replace(/[^A-Z0-9]/g,'').slice(0,6);if(!c||stocks[c])return;const pr=Math.max(1,Math.min(200,+o.pr||10)),v=Math.max(.008,Math.min(.03,+o.v||.015)),cd=()=>({open:pr,high:pr,low:pr,close:pr}),nx=sstr(o.N,40);
-      stocks[c]={name:nx+' A.Ş.',sector:sstr(o.sec,20),market:'Ana Pazar',type:'Hisse',price:+(pr*1.1).toFixed(2),prevClose:pr,volume:3e8,history:[pr,pr],candles:[cd(),cd()],volatility:v,base:v,vbts:null,isExporter:false,newco:1,fund:{eps:pr/12,bvps:pr/2.4,shares:3e8,debtEq:.9,margin:.14,growth:.15}};
-      try{renderWatchlist()}catch(e){}msg=T.t.replace('{N}',nx).replace('{C}',c)}
+      stocks[c]={name:nx+' A.Ş. (kurgusal)',sector:sstr(o.sec,20),market:'Ana Pazar',type:'Hisse',price:+(pr*1.1).toFixed(2),prevClose:pr,volume:3e8,history:[pr,pr],candles:[cd(),cd()],volatility:v,base:v,vbts:null,isExporter:false,newco:1,fund:{eps:pr/12,bvps:pr/2.4,shares:3e8,debtEq:.9,margin:.14,growth:.15}};
+      try{renderWatchlist()}catch(e){}msg=T.t.replace('{N}',nx+' (kurgusal)').replace('{C}',c)}
     else if(T.k==='sec'){const x=sstr(o.x,30);Object.keys(stocks).forEach(t=>{if(stocks[t].sector===x)mv(t,o.p)});neg=o.p<0;msg=T.t.replace('{X}',x)}
     else{const t=String(o.k||''),s=stocks[t];if(!s||s.type!=='Hisse'||s.dead||s.link)return;msg=T.t.replace('{S}',s.name+' ('+t+')');
       if(T.k==='x'){mv(t,o.p);peers(t,o.p*.25);neg=o.p<0}
@@ -4501,6 +4505,26 @@ bk|İflas kararı çıktı, hisse değersizleşiyor: {S}|İflasta hissedarlar en
       +GF.map((f,i)=>'<button data-a="gf" data-n="'+i+'"'+(gl===i?' class="on"':'')+'>'+f[0]+(f[1]?' ~'+(f[1]>=120?Math.round(f[1]/60)+' dk':f[1]+' sn'):'')+'</button>').join('')+'</div>'
       +'<div style="margin-top:6px"><select id="admG" style="max-width:68%">'+'<optgroup label="Dış haberler">'+GEO.map((e,i)=>e.a?'':gOpt(i)).join('')+'</optgroup><optgroup label="Devlet ve düzenleyici müdahaleleri">'+GEO.map((e,i)=>e.a?gOpt(i):'').join('')+'</optgroup>'+'<optgroup label="Şirket haberleri">'+COR.map((e,i)=>'<option value="c'+i+'"'+(AP.g==='c'+i?' selected':'')+'>'+esc(e.t.replace('{S}','…').replace('{X}','sektör').replace('{N}','Yeni şirket').replace('{C}','KOD'))+'</option>').join('')+'</optgroup>'+'</select> <button data-a="gn">Şimdi yayınla</button></div>'
       +(GL.length?'<div style="margin-top:6px"><b>Son haberler</b>'+GL.map(e=>'<div style="border-top:1px solid #1e293b;padding:3px 0"><b>'+esc(e.t)+'</b><br><span style="opacity:.7">'+esc(e.n)+'</span></div>').join('')+'</div>':'')+'</div>'}
+  /* ---------- 5g) VBTS: Borsa İstanbul Volatilite Bazlı Tedbir Sistemi, aşamalı ve süreli (eşikler oyun ölçeğindedir) ---------- */
+  const VST=[null,'Açığa Satış/Kredili Yasağı','Brüt Takas','Emir Paketi','Tek Fiyat'],VMUL=[1,1,1,.7,.4],vh={};let vday=-1;
+  function vbApply(t,st,end){const s=stocks[t];if(!s||s.type!=='Hisse'||s.dead||s.link)return;st=Math.max(0,Math.min(4,st|0));const old=s.vst||0;
+    if(old!==st){const m=VMUL[st]/VMUL[old];s.volatility*=m;if(s.base)s.base*=m;if(s.vbts===VST[old])s.vbts=null;s.vst=st;if(st)s.vbts=VST[st]}
+    s.vstEnd=st?Math.max(0,+end||0):0;try{renderWatchlist()}catch(e){}}
+  function vbtsStep(){if(room&&room.role==='guest')return;const r=[],cand=[];
+    alive().forEach(t=>{const s=stocks[t],h=vh[t]=vh[t]||[];h.push(s.price);if(h.length>6)h.shift();
+      if(s.vst&&g.day>=s.vstEnd){vbApply(t,0,0);r.push([t,0,0]);try{logActivity('BORSA İSTANBUL: '+t+' için VBTS tedbirleri sona erdi.')}catch(z){}return}
+      const ch=h.length>=6&&h[0]?(s.price/h[0]-1)*100:0;
+      if(Math.abs(ch)>=25&&(s.vst||0)<4&&!(s.vstLast>g.day-5)&&(!s.vbts||s.vst))cand.push([t,ch])});
+    cand.sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,2).forEach(x=>{const t=x[0],s=stocks[t],st=(s.vst||0)+1,en=g.day+10;s.vstLast=g.day;vbApply(t,st,en);r.push([t,st,en]);
+      try{logActivity('BORSA İSTANBUL: '+t+' için VBTS tedbiri: '+VST[st]+' (5 günde %'+Math.round(x[1])+').');showToast('⚖️ VBTS: '+t+' → '+VST[st],'info')}catch(z){}});
+    r.forEach(x=>conns.forEach(c=>send(c,{t:'vb',k:x[0],s:x[1],e:x[2]})))}
+  setInterval(()=>{try{if(g.day==null||g.day===vday)return;vday=g.day;vbtsStep()}catch(e){}},1000);
+  /* Takvim sonuçları (TÜFE, PPK, bilanço) oda sahibinde üretilip herkese dağıtılır */
+  window.__roomRole=()=>room?room.role:null;
+  window.__calSend=c=>{if(room&&room.role==='host')conns.forEach(x=>send(x,{t:'calres',r:{day:c.day,t:c.t,dt:c.dt,k:c.k,exp:c.exp,act:c.act,sur:c.sur}}))};
+  function calRecv(r){if(['TÜFE','PPK','BİLANÇO'].indexOf(r.t)<0)return;const n=v=>Math.max(-100,Math.min(500,+v||0));
+    const o={day:Math.floor(+r.day),t:r.t,dt:sstr(r.dt,12),exp:n(r.exp),act:n(r.act),sur:n(r.sur),k:r.t==='BİLANÇO'?String(r.k||''):undefined};
+    if(!(o.day>=0)||(o.k!==undefined&&!stocks[o.k]))return;try{window.__calRunOne(o)}catch(e){}}
   if(hc&&!room){tab='room';draw();box.classList.add('on')}
   const list=$('fbList'),th=$('thFab');
   [['smTx','💰 Masraf dökümü','tax'],['smSo','📱 Sohbet · Tüyolar','soc'],['smRm','🏠 Oda (çok oyunculu)','room']].forEach(a=>{const b=document.createElement('button');b.id=a[0];b.textContent=a[1];
