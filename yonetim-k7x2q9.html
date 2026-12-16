@@ -2054,7 +2054,7 @@ for(let n=1;n<=YY_N;n++){COLS['yy'+n]={
   label:x=>x.title,sub:x=>x.kind,img:1,imgs:1,blocks:1,hideCover:1,imgsLabel:'Yazı içi fotoğraflar',imgsHint:'Kartta görünmez; yazı açılınca içinde gösterilir. Metnin içinde “[foto 1]” yazan boş bir satır, o fotoğrafı tam o yere koyar.',
   empty:'Henüz yazı yok. Bu yayının sayfasında görünecek ilk yazıyı ekle.',
   note:'Yayın sitede kapalıysa bu yazılar ziyaretçilere görünmez. Yukarıdaki anahtarla yayını açınca kartlar sitede çıkar; karta basınca yazı tam sayfa açılır.'}}
-const SEC={banner:w=>w.b,n:w=>w.n,dg:w=>w.dg,e:w=>w.e,fme:w=>w.fme,konf:w=>w.konf,yz:w=>w.yz,sayilar:w=>w.sayi,archive:w=>w.c.archive,gallery:w=>w.c.gallery,texts:w=>w.t,blocks:w=>[w.d,w.i],sozluk:w=>w.sz,meslek:w=>w.ms,pmeslek:w=>[w.show.kt],ex:w=>[w.ex,w.show.ex],gs:w=>[w.gs,w.show.gs],hk:w=>w.hk,ka:w=>w.ka,se:w=>w.se,ansiklopedi:w=>[w.sz,w.ka,w.se,w.ki,w.kb],ki:w=>w.ki,kb:w=>w.kb,yb:w=>w.yb,kesfet:w=>w.ks,sims:w=>Object.keys(w.i).filter(k=>k.startsWith('sim-')).sort().map(k=>[k,w.i[k]]),fb:w=>w.fb,links:w=>[w.w,w.ig,w.li],xplus:w=>w.xp,etkpg:w=>[w.pg,w.yb.on],ozellik:w=>w.ft,labsifre:w=>w.pw,sponsor:w=>w.sp,xptakvim:w=>w.xt,'xc-ulke':w=>w.xc.ulke,'xc-urun':w=>w.xc.urun,'xc-turkiye':w=>w.xc.turkiye,'xc-grafik':w=>w.xc.grafik,'xc-ceviri':w=>[w.xc.ceviri,w.xc.ceviri_t],'xc-arastirma':w=>[w.xc.arastirma,w.xc.arastirma_hide],'xc-arastirma2':w=>[w.xc.arastirma,w.xc.arastirma_hide],'xc-kalkinma':w=>w.xc.kalkinma,'xc-girisim':w=>[w.xc.gk,w.xc.gt,w.xc.gp,w.xc.gh],gborsa:w=>[],fm:w=>w.fm};
+const SEC={ustkart:w=>[w.ust||{},Object.keys(w.i).filter(k=>k.startsWith('ust-')).sort().map(k=>[k,w.i[k]])],banner:w=>w.b,n:w=>w.n,dg:w=>w.dg,e:w=>w.e,fme:w=>w.fme,konf:w=>w.konf,yz:w=>w.yz,sayilar:w=>w.sayi,archive:w=>w.c.archive,gallery:w=>w.c.gallery,texts:w=>w.t,blocks:w=>[w.d,w.i],sozluk:w=>w.sz,meslek:w=>w.ms,pmeslek:w=>[w.show.kt],ex:w=>[w.ex,w.show.ex],gs:w=>[w.gs,w.show.gs],hk:w=>w.hk,ka:w=>w.ka,se:w=>w.se,ansiklopedi:w=>[w.sz,w.ka,w.se,w.ki,w.kb],ki:w=>w.ki,kb:w=>w.kb,yb:w=>w.yb,kesfet:w=>w.ks,sims:w=>Object.keys(w.i).filter(k=>k.startsWith('sim-')).sort().map(k=>[k,w.i[k]]),fb:w=>w.fb,links:w=>[w.w,w.ig,w.li],xplus:w=>w.xp,etkpg:w=>[w.pg,w.yb.on],ozellik:w=>w.ft,labsifre:w=>w.pw,sponsor:w=>w.sp,xptakvim:w=>w.xt,'xc-ulke':w=>w.xc.ulke,'xc-urun':w=>w.xc.urun,'xc-turkiye':w=>w.xc.turkiye,'xc-grafik':w=>w.xc.grafik,'xc-ceviri':w=>[w.xc.ceviri,w.xc.ceviri_t],'xc-arastirma':w=>[w.xc.arastirma,w.xc.arastirma_hide],'xc-arastirma2':w=>[w.xc.arastirma,w.xc.arastirma_hide],'xc-kalkinma':w=>w.xc.kalkinma,'xc-girisim':w=>[w.xc.gk,w.xc.gt,w.xc.gp,w.xc.gh],gborsa:w=>[],fm:w=>w.fm};
 for(let n=1;n<=YY_N;n++)SEC['yy'+n]=w=>w.yy[n-1];
 function diffList(a,b){
   const am=new Map(a.map(x=>[String(x.id),x])),bm=new Map(b.map(x=>[String(x.id),x]));
@@ -2082,7 +2082,8 @@ function summarize(){
   [['w','WhatsApp grup bağlantısı'],['ig','Instagram bağlantısı'],['li','LinkedIn bağlantısı']].forEach(([k,n])=>{if(a[k]!==b[k])out.push(n+' değişti')});
   const hid=b.d.filter(x=>!a.d.includes(x)).length,shown=a.d.filter(x=>!b.d.includes(x)).length;
   if(hid)out.push(`${hid} örnek içerik gizlendi`);if(shown)out.push(`${shown} örnek içerik yeniden gösterilecek`);
-  const sk=o=>JSON.stringify(Object.keys(o).filter(k=>k.startsWith('sim-')).sort().map(k=>[k,o[k]])),ok=o=>JSON.stringify(Object.keys(o).filter(k=>!k.startsWith('sim-')).sort().map(k=>[k,o[k]]));
+  const sk=o=>JSON.stringify(Object.keys(o).filter(k=>k.startsWith('sim-')).sort().map(k=>[k,o[k]])),ok=o=>JSON.stringify(Object.keys(o).filter(k=>!k.startsWith('sim-')&&!k.startsWith('ust-')).sort().map(k=>[k,o[k]]));
+  if(!same(SEC.ustkart(a),SEC.ustkart(b)))out.push('Ana sayfa kayan kartları değişti');
   if(sk(a.i)!==sk(b.i))out.push('Simülasyon fotoğrafları değişti');
   if(ok(a.i)!==ok(b.i))out.push('Örnek içerik fotoğrafları değişti');
   if(!same(a.fb,b.fb))out.push('Yorum ve katılım veritabanı ayarları değişti');
@@ -2190,6 +2191,42 @@ let NAV=[
   {g:'Site',items:[['sayfalar','Sayfa haritası'],['kapat','Sayfa kapatma'],['labsifre','Laboratuvar şifresi'],['sponsor','Sponsorluk'],['botbilgi','Eko Bot bilgisi'],['texts','Site metinleri'],['blocks','Örnek içerikler'],['stats','İstatistikler'],['links','Bağlantılar'],['ozellik','Özellik anahtarları'],['settings','Ayarlar ve yedek']]}
 ];
 const VIEWS={};
+NAV[0].items.push(['ustkart','Ana sayfa kayan kartlar']);
+const UST_KART=[['Eko-Log','Ekonomi, konuştukça anlaşılır.','Eko-Log: gazete, simülasyon, veri ve topluluk tek yerde.','Keşfet','#/kesfet'],
+['Simülasyon','Kararı sen ver.','Vaka, borsa, bakanlık ve daha fazlası Simülasyon Merkezi’nde.','Simülasyonlara git','simulasyon-merkezi.html'],
+['Gazete','Diyalog Gazetesi','Topluluğun yazıları ve İktisadi Kalkınma Dergisi.','Gazeteyi oku','#/gazete'],
+['Veri','Veri ve Pariteler','Döviz kurları, ekonomik göstergeler ve grafikler.','Verilere bak','#/piyasa'],
+['Ansiklopedi','İktisadi Ansiklopedi','İktisadın kavramları ve düşünürleri tek yerde.','Ansiklopediyi aç','ansiklopedi.html#/ansiklopedi']];
+VIEWS.ustkart=()=>{
+  const root=h('div',{class:'stack'},pageHead('Ana sayfa kayan kartlar','Ana sayfanın en üstündeki kartlar. En fazla 3 yeni kart ekleyebilirsin. Boş bıraktığın alanda hazır yazı ya da fotoğraf kalır. Bitince “Yayınla”ya bas.'));
+  UST_KART.forEach(([ad,bas,metin,dugme,link],n)=>{
+    const oku=()=>((S.work.ust||{})['k'+n]||{});
+    const alan=(k,etiket,hazir)=>{const i=h('input',{type:'text',placeholder:hazir,'aria-label':ad+' '+etiket});i.value=oku()[k]||'';
+      i.addEventListener('input',()=>{const u=S.work.ust||(S.work.ust={}),o=u['k'+n]||(u['k'+n]={});
+        if(i.value.trim())o[k]=i.value;else delete o[k];if(!Object.keys(o).length)delete u['k'+n];touch()});
+      return h('div',{class:'fld'},h('span',{class:'lab',text:etiket}),i)};
+    const kart=h('div',{class:'panel'},h('h3',{text:ad+' kartı'}),alan('h','Başlık',bas),alan('p','Açıklama',metin),alan('b','Düğme yazısı',dugme),alan('l','Gideceği sayfa',link));
+    if(n){const vekil={get img(){return S.work.i['ust-'+n]||''},set img(v){if(v)S.work.i['ust-'+n]=v;else delete S.work.i['ust-'+n]}};
+      kart.append(h('div',{class:'fld'},h('span',{class:'lab',text:'Fotoğraf'}),mediaField(vekil,'img'),
+        h('span',{class:'hint',text:n===2?'Fotoğraf seçmezsen en güncel fotoğraflı gazete ya da dergi yazısının kapağı çıkar.':'Fotoğraf seçmezsen hazır fotoğraf kalır.'})));}
+    root.append(kart);
+  });
+  const ekler=(S.work.ust||{}).ek||[];
+  ekler.forEach((o,sira)=>{
+    const anahtar='ust-'+o.id;
+    const alan=(k,etiket,ornek)=>{const i=h('input',{type:'text',placeholder:ornek,'aria-label':'Yeni kart '+etiket});i.value=o[k]||'';
+      i.addEventListener('input',()=>{o[k]=i.value;touch()});return h('div',{class:'fld'},h('span',{class:'lab',text:etiket}),i)};
+    const vekil={get img(){return S.work.i[anahtar]||''},set img(v){if(v)S.work.i[anahtar]=v;else delete S.work.i[anahtar]}};
+    root.append(h('div',{class:'panel'},h('h3',{text:'Ek kart '+(sira+1)}),
+      alan('t','Alttaki bardaki kısa ad (zorunlu)','Etkinlik'),alan('h','Başlık (zorunlu)','Bahar Zirvesi'),alan('p','Açıklama','Kısa bir cümle'),
+      alan('b','Düğme yazısı','İncele'),alan('l','Gideceği sayfa','#/etkinlik'),
+      h('div',{class:'fld'},h('span',{class:'lab',text:'Fotoğraf'}),mediaField(vekil,'img')),
+      h('button',{class:'btn sm ghost',type:'button',text:'Bu kartı sil',onclick:()=>{ekler.splice(sira,1);delete S.work.i[anahtar];if(!ekler.length)delete S.work.ust.ek;touch();render()}})));
+  });
+  if(ekler.length<3)root.append(h('button',{class:'btn solid',type:'button',text:'+ Yeni kart ekle',onclick:()=>{
+    const u=S.work.ust||(S.work.ust={});(u.ek||(u.ek=[])).push({id:uid(),t:'',h:'',p:'',b:'',l:''});touch();render()}}));
+  return root;
+};
 const yyNav=(id,t)=>{const m=/^yy(\d+)$/.exec(id);if(!m||!S.work||!S.work.yy)return t;const p=S.work.yy[+m[1]-1];return yyName(p,+m[1])+(p&&p.on?'':' · kapalı')};
 const ANK=['sozluk','ka','se','ki','kb'];
 const viewTitle=k=>{if(ANK.includes(k))k='ansiklopedi';for(const g of NAV)for(const[id,t]of g.items)if(id===k)return yyNav(id,t);return'Genel bakış'};

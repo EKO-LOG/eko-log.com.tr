@@ -10959,4 +10959,24 @@ html body .dm-list a[href$="#/katil"] svg{display:inline-block}
 html body .dm-list a[href$="#/katil"]::after{content:none}
 html body .dm-list{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 </style>
+<style id="ust-menu-sabit">
+/* Referans menü: akan yazının altında kutusuz logo + Eko-Log (kaydırınca sabit), büyüteç sağ altta */
+html:root body{--um-tk:38px}
+@media(max-width:999px){html:root body{--um-tk:34px}}
+html:root body header{position:absolute!important;display:block!important;top:0!important;left:0!important;right:0!important;padding:calc(var(--um-tk) + env(safe-area-inset-top,0px)) 0 50px!important;background:#0c2a24!important;border:0!important;box-shadow:none!important;transform:none!important;filter:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;z-index:40;pointer-events:none!important}
+html:root body header .v3-tkr{position:fixed!important;top:env(safe-area-inset-top,0px)!important;left:0;right:0;height:var(--um-tk);box-sizing:border-box;z-index:42;pointer-events:auto}
+html:root body header .bar{position:fixed!important;top:calc(var(--um-tk) + env(safe-area-inset-top,0px) + 4px)!important;left:12px!important;right:auto!important;width:auto!important;height:42px!important;margin:0!important;padding:0!important;gap:8px!important;display:flex!important;align-items:center;background:none!important;border:0!important;box-shadow:none!important;pointer-events:none!important;z-index:41}
+html:root body header .brand,html:root body header nav{display:none!important}
+html:root body header .bar .mbtn{display:grid!important;place-items:center;order:0;width:38px!important;height:38px!important;margin:0!important;padding:0!important;pointer-events:auto!important}
+html:root body header .bar .mbtn::before{display:none!important}
+html:root body header .bar .mbtn img{display:block!important;width:34px!important;height:34px!important;border-radius:50%;background:#fff!important;box-shadow:0 0 0 1.5px #c9a262!important}
+html:root body header .bar .brand-txt{display:inline-flex!important;order:1;align-items:center;pointer-events:auto!important;font:800 19px/1 system-ui,sans-serif!important;letter-spacing:.02em!important;text-transform:none!important;background:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 3px #000,0 0 10px rgba(0,0,0,.8)!important;padding:6px 4px!important}
+html:root body header .bar .brand-txt::after{content:""!important;display:block!important;width:5px;height:5px;border-radius:50%;margin:6px 0 0 4px;background:#c9a262}
+html:root body header .v3-search{display:grid!important;place-items:center;position:fixed!important;right:14px;bottom:calc(82px + env(safe-area-inset-bottom,0px));width:52px!important;height:52px!important;margin:0!important;border-radius:50%;background:linear-gradient(180deg,#d4ad6d,#b88f52)!important;color:#1b1407!important;box-shadow:0 10px 24px -10px #000;pointer-events:auto!important;z-index:900}
+html:root body #sbtn{display:none!important}
+@media print{html:root body header .bar,html:root body header .v3-search{display:none!important}}
+html body main .page:not(#p-home)>.aurora.banner{background:linear-gradient(rgba(6,22,19,.55),rgba(6,22,19,.82)),url("https://images.pexels.com/photos/28238206/pexels-photo-28238206.jpeg?auto=compress&cs=tinysrgb&w=1200") center/cover no-repeat!important}
+/* Üst şerit ile görsel arasındaki boşluk */
+html:root body main .page:not(#p-home)>.aurora.banner{margin-top:calc(var(--um-tk) + 50px + env(safe-area-inset-top,0px))!important}
+</style>
 </body></html>
