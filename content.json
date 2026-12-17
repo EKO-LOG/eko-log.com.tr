@@ -2377,6 +2377,7 @@
     "imgs": []
   },
   "pg": {
+    "sponsorluk": true,
     "bm-calistayi": false,
     "girisimcilik": true,
     "etkinlik": true,
