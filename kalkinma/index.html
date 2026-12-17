@@ -1341,7 +1341,9 @@ html:root body header .bar .mbtn::before{display:none!important}
 html:root body header .bar .mbtn img{display:block!important;width:34px!important;height:34px!important;border-radius:50%;background:#fff!important;box-shadow:0 0 0 1.5px #c9a262!important}
 html:root body header .bar .brand-txt{display:inline-flex!important;order:1;align-items:center;pointer-events:auto!important;font:800 19px/1 system-ui,sans-serif!important;letter-spacing:.02em!important;text-transform:none!important;background:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 3px #000,0 0 10px rgba(0,0,0,.8)!important;padding:6px 4px!important}
 html:root body header .bar .brand-txt::after{content:""!important;display:block!important;width:5px;height:5px;border-radius:50%;margin:6px 0 0 4px;background:#c9a262}
-html:root body header .v3-search{display:grid!important;place-items:center;position:fixed!important;right:14px;bottom:calc(82px + env(safe-area-inset-bottom,0px));width:52px!important;height:52px!important;margin:0!important;border-radius:50%;background:linear-gradient(180deg,#d4ad6d,#b88f52)!important;color:#1b1407!important;box-shadow:0 10px 24px -10px #000;pointer-events:auto!important;z-index:900}
+html:root body header .v3-search{display:grid!important;place-items:center;position:fixed!important;right:21px;bottom:calc(104px + env(safe-area-inset-bottom,0px));width:52px!important;height:52px!important;margin:0!important;border-radius:50%;background:linear-gradient(180deg,#d4ad6d,#b88f52)!important;color:#1b1407!important;box-shadow:0 10px 24px -10px #000;pointer-events:auto!important;z-index:900}
+/* Büyüteç, Eko Can butonunun (mobil 66px / masaüstü 78px) tam üstünde, ortaları hizalı ve çakışmadan durur */
+@media(min-width:761px){html:root body header .v3-search{right:35px;bottom:calc(114px + env(safe-area-inset-bottom,0px))}}
 html:root body #sbtn{display:none!important}
 @media print{html:root body header .bar,html:root body header .v3-search{display:none!important}}
 /* Başlık görseli üstteki alanı kaplar; akan şerit üstte sabit kalır */

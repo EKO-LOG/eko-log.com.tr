@@ -778,22 +778,6 @@ syncNav();
 R.classList.add('dm-on');
 })();
 </script>
-<script id="ann-js">
-/* Duyuru akışı: ana sayfadakiyle aynı. Metin content.json içindeki "b" alanından gelir (yönetim panelinden değiştirilir). */
-(function(){
-var DEF='Yeni dönem çalışma grupları açılıyor | Aramıza katılmak için WhatsApp grubumuza gel | Duyurular ve etkinlikler burada';
-var URLS=['../content.json','/content.json'],B={on:true,text:DEF},an=null;
-function one(u,ms){var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort()},ms);
- return fetch(u,{cache:'no-cache',signal:ac?ac.signal:undefined}).then(function(r){clearTimeout(tm);if(!r.ok)throw 0;return r.json()}).catch(function(e){clearTimeout(tm);throw e})}
-function load(i){if(i>=URLS.length)return Promise.resolve(null);return one(URLS[i],8000).catch(function(){return null}).then(function(d){return d||load(i+1)})}
-function parts(t){return String(t||'').replace(/([.!?…])\s+/g,'$1\n').split(/\n+|\s*[|•·✦]\s*|\s{2,}/).map(function(x){return x.trim()}).filter(Boolean).map(function(x){var m=x.split(/\s*=>\s*/);return{t:m[0],h:(m[1]||'').trim()}}).filter(function(x){return x.t})}
-function mk(ps){var g=document.createElement('b');ps.forEach(function(x){var m;if(x.h&&/^(https?:|\/|#|\.\.?\/|[a-z0-9_-]+\.html)/i.test(x.h)){m=document.createElement('a');m.href=x.h;if(/^https?:/i.test(x.h)){m.target='_blank';m.rel='noopener'}m.style.cssText='color:inherit;text-decoration:underline;text-underline-offset:4px'}else m=document.createElement('b');m.textContent=x.t;var d=document.createElement('i');d.className='annsep';d.setAttribute('aria-hidden','true');g.append(m,d)});return g}
-function fill(){var sp=an.querySelector('span'),ps=parts(B.text);sp.textContent='';if(!ps.length)return;var g=mk(ps);sp.append(g);var w=g.offsetWidth||1,k=Math.max(1,Math.ceil((an.clientWidth||innerWidth)/w));sp.textContent='';for(var i=0;i<2*k;i++){var c=mk(ps);if(i){c.className='annclone';c.setAttribute('aria-hidden','true')}sp.append(c)}an.style.setProperty('--d',Math.max(12,Math.round(k*w/60))+'s')}
-function show(){if(!B||!String(B.text||'').trim())B={on:true,text:DEF};var on=!!B.on;if(!on)return;an=document.createElement('div');an.id='ann';an.setAttribute('role','region');an.setAttribute('aria-label','Duyurular');an.innerHTML='<span></span>';document.body.prepend(an);document.body.classList.add('hasann');fill();
- var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fill,200)})}
-load(0).then(function(d){if(d&&d.b)B=d.b;show()});
-})();
-</script>
 <div class="aurora banner" style="--a1:#e8590c;--a2:#ffb703;--a3:#7c3aed"><i></i><i></i><i></i><div class="wrap"><span class="crumb"><a href="index.html">Genel Kalkınma</a> › Malatya</span><h1>Malatya: Kayısının Ötesinde Bir Ekonomi</h1><p>Dünya kuru kayısı ticaretinin merkezi, Doğu Anadolu’nun en gelişmiş sanayi kentlerinden biri ve üst üste iki büyük şok (6 Şubat 2023 depremleri, Nisan 2025 zirai donu) yaşamış bir il. Bu dosya; tarım, sanayi, dış ticaret ve işgücü verileriyle Malatya’nın bugününü ve potansiyelini özetliyor.</p></div></div>
 <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C240,80 480,0 720,30 C960,60 1200,10 1440,40 L1440,70 L0,70Z"/></svg>
 <div class="w">
@@ -1510,6 +1494,22 @@ html body .dm-list a[href$="#/katil"]::after{content:none}
 html body .dm-list{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 </style>
 
+<script id="ann-js">
+/* Duyuru akışı: ana sayfadakiyle aynı. Metin content.json içindeki "b" alanından gelir (yönetim panelinden değiştirilir). */
+(function(){
+var DEF='Yeni dönem çalışma grupları açılıyor | Aramıza katılmak için WhatsApp grubumuza gel | Duyurular ve etkinlikler burada';
+var URLS=['../content.json','/content.json'],B={on:true,text:DEF},an=null;
+function one(u,ms){var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort()},ms);
+ return fetch(u,{cache:'no-cache',signal:ac?ac.signal:undefined}).then(function(r){clearTimeout(tm);if(!r.ok)throw 0;return r.json()}).catch(function(e){clearTimeout(tm);throw e})}
+function load(i){if(i>=URLS.length)return Promise.resolve(null);return one(URLS[i],8000).catch(function(){return null}).then(function(d){return d||load(i+1)})}
+function parts(t){return String(t||'').replace(/([.!?…])\s+/g,'$1\n').split(/\n+|\s*[|•·✦]\s*|\s{2,}/).map(function(x){return x.trim()}).filter(Boolean).map(function(x){var m=x.split(/\s*=>\s*/);return{t:m[0],h:(m[1]||'').trim()}}).filter(function(x){return x.t})}
+function mk(ps){var g=document.createElement('b');ps.forEach(function(x){var m;if(x.h&&/^(https?:|\/|#|\.\.?\/|[a-z0-9_-]+\.html)/i.test(x.h)){m=document.createElement('a');m.href=x.h;if(/^https?:/i.test(x.h)){m.target='_blank';m.rel='noopener'}m.style.cssText='color:inherit;text-decoration:underline;text-underline-offset:4px'}else m=document.createElement('b');m.textContent=x.t;var d=document.createElement('i');d.className='annsep';d.setAttribute('aria-hidden','true');g.append(m,d)});return g}
+function fill(){var sp=an.querySelector('span'),ps=parts(B.text);sp.textContent='';if(!ps.length)return;var g=mk(ps);sp.append(g);var w=g.offsetWidth||1,k=Math.max(1,Math.ceil((an.clientWidth||innerWidth)/w));sp.textContent='';for(var i=0;i<2*k;i++){var c=mk(ps);if(i){c.className='annclone';c.setAttribute('aria-hidden','true')}sp.append(c)}an.style.setProperty('--d',Math.max(12,Math.round(k*w/60))+'s')}
+function show(){if(!B||!String(B.text||'').trim())B={on:true,text:DEF};var on=!!B.on;if(!on)return;an=document.createElement('div');an.id='ann';an.setAttribute('role','region');an.setAttribute('aria-label','Duyurular');an.innerHTML='<span></span>';document.body.prepend(an);document.body.classList.add('hasann');fill();
+ var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fill,200)})}
+load(0).then(function(d){if(d&&d.b)B=d.b;show()});
+})();
+</script>
 <style id="kalkinma-ust">
 /* Kalkınma: Simülasyon Merkezi ile aynı üst çubuk */
 html:root body{--um-tk:38px}
@@ -1524,7 +1524,9 @@ html:root body header .bar .mbtn::before{display:none!important}
 html:root body header .bar .mbtn img{display:block!important;width:34px!important;height:34px!important;border-radius:50%;background:#fff!important;box-shadow:0 0 0 1.5px #c9a262!important}
 html:root body header .bar .brand-txt{display:inline-flex!important;order:1;align-items:center;pointer-events:auto!important;font:800 19px/1 system-ui,sans-serif!important;letter-spacing:.02em!important;text-transform:none!important;background:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 3px #000,0 0 10px rgba(0,0,0,.8)!important;padding:6px 4px!important}
 html:root body header .bar .brand-txt::after{content:""!important;display:block!important;width:5px;height:5px;border-radius:50%;margin:6px 0 0 4px;background:#c9a262}
-html:root body header .v3-search{display:grid!important;place-items:center;position:fixed!important;right:14px;bottom:calc(82px + env(safe-area-inset-bottom,0px));width:52px!important;height:52px!important;margin:0!important;border-radius:50%;background:linear-gradient(180deg,#d4ad6d,#b88f52)!important;color:#1b1407!important;box-shadow:0 10px 24px -10px #000;pointer-events:auto!important;z-index:900}
+html:root body header .v3-search{display:grid!important;place-items:center;position:fixed!important;right:21px;bottom:calc(104px + env(safe-area-inset-bottom,0px));width:52px!important;height:52px!important;margin:0!important;border-radius:50%;background:linear-gradient(180deg,#d4ad6d,#b88f52)!important;color:#1b1407!important;box-shadow:0 10px 24px -10px #000;pointer-events:auto!important;z-index:900}
+/* Büyüteç, Eko Can butonunun (mobil 66px / masaüstü 78px) tam üstünde, ortaları hizalı ve çakışmadan durur */
+@media(min-width:761px){html:root body header .v3-search{right:35px;bottom:calc(114px + env(safe-area-inset-bottom,0px))}}
 html:root body #sbtn{display:none!important}
 @media print{html:root body header .bar,html:root body header .v3-search{display:none!important}}
 /* Başlık görseli üstteki alanı kaplar; akan şerit üstte sabit kalır */
