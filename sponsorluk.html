@@ -75,7 +75,7 @@ footer .wrap{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
 <a href="index.html">Ana sayfa</a><a href="simulasyon-merkezi.html">Simülasyon Merkezi</a><a href="index.html#/meslekler">Meslekler</a><a href="ansiklopedi.html#/ansiklopedi">İktisadi Ansiklopedi</a><a href="index.html#/piyasa">Veri ve Pariteler</a><a href="kalkinma/">Kalkınma</a><a href="index.html#/yayin">Gazete ve Dergi</a><a href="gundem.html">Gündem</a><a href="index.html#/etkinlik">Topluluk</a><a href="eko-bot.html">Eko Can</a><a href="index.html#/katil">Katıl</a><a class="on" href="sponsorluk.html" aria-current="page">Sponsorlarımız</a></nav></div>
 <section class="banner"><div class="wrap"><span class="crumb"><a href="index.html">Ana sayfa</a> / Sponsorlarımız</span><h1>Sponsorlarımız</h1><p>Eko-Log’un çalışmalarına destek veren kurumlar burada yer alır. Desteklerinden dolayı teşekkür ederiz.</p></div></section>
 <main><div class="wrap content">
-<div id="sorbil" hidden>
+<div id="sorbil">
 <p class="eyebrow">Eğitim sponsorumuz</p>
 <section class="feat" aria-label="Sorbil">
 <div><span class="mark"><s>S</s>Sorbil</span><br><span class="tag">Online Eğitim Platformu</span>
@@ -131,12 +131,12 @@ b.onclick=function(){t(!d.classList.contains('open'))};document.getElementById('
 document.addEventListener('keydown',function(e){if(e.key==='Escape')t(false)});})();
 </script>
 <script>
-/* content.json: pg.sponsorluk true değilse sayfa kapalı görünür (önizleme: ?onizleme). sps listesi “Diğer sponsorlarımız” bölümüne basılır. */
+/* content.json: pg.sponsorluk false ise sayfa kapalı görünür (önizleme: ?onizleme). sps listesi “Diğer sponsorlarımız” bölümüne basılır. */
 (function(){var pv=/[?&]onizleme/.test(location.search),E=function(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
 fetch('content.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(c){if(!c)return;
-if(!(c.pg&&c.pg.sponsorluk===true)&&!pv){document.querySelector('.banner').style.display='none';
+if(c.pg&&c.pg.sponsorluk===false&&!pv){document.querySelector('.banner').style.display='none';
 document.querySelector('main').innerHTML='<div class="wrap content" style="margin-top:calc(var(--hh) + 20px)"><h2 class="sec">Bu sayfa şu an kapalı</h2><p class="sub">Daha sonra tekrar dene.</p><a class="btn p" href="index.html">Ana sayfa</a></div>';return}
-var L=(Array.isArray(c.sps)?c.sps:[]).filter(function(o){return o&&o.on!==false&&String(o.ad||'').trim()}),g=document.getElementById('dg');var so=!!(c.sorbil&&c.sorbil.on===true);document.getElementById('sorbil').hidden=!so;if(!so&&!L.length)document.getElementById('bos').hidden=false;document.getElementById('dgh').textContent=so?'Diğer sponsorlarımız':'Sponsorlarımız';if(!L.length)return;
+var L=(Array.isArray(c.sps)?c.sps:[]).filter(function(o){return o&&o.on!==false&&String(o.ad||'').trim()}),g=document.getElementById('dg');var so=!(c.sorbil&&c.sorbil.on===false);document.getElementById('sorbil').hidden=!so;if(!so&&!L.length)document.getElementById('bos').hidden=false;document.getElementById('dgh').textContent=so?'Diğer sponsorlarımız':'Sponsorlarımız';if(!L.length)return;
 L.forEach(function(o){var d=E('article','sc'),lg=String(o.logo||'');
 if(/^(images\/[\w.\-]+|https:\/\/\S+)$/i.test(lg)){var im=E('img');im.src=lg;im.alt='';d.append(im)}else d.append(E('div','lg',String(o.ad).slice(0,1).toUpperCase()));
 d.append(E('h3','',o.ad),E('span','tg',o.etiket||'Sponsor'));if(o.slogan)d.append(E('p','',o.slogan));
