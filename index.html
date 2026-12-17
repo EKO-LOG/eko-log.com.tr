@@ -13017,8 +13017,8 @@ function play(){clearInterval(t);t=setInterval(function(){go(nxt())},6000)}
 [].forEach.call(sl,function(e,i){e.style.cursor='pointer';e.addEventListener('click',function(ev){if(!ev.target.closest('a'))location.href=e.querySelector('.ub-t a').getAttribute('href')})});
 [].forEach.call(bt,function(b,i){b.onclick=function(){go(i);play()}});go(0);play();
 /* 6. kutu (Sponsorlarımız): yönetimde Etkinlikler → Sponsorlar anahtarı açılana kadar kapalı (content.json → pg.sponsorluk) */
-function spon(){var c=window.EKO_C||{},on=!!(c.pg&&c.pg.sponsorluk===true),s=sl[5],b=bt[5];if(!s||!b||s.hidden===!on)return;s.hidden=!on;b.hidden=!on;if(!on&&n===5){go(0);play()}}
-if(sl[5]){sl[5].hidden=true;bt[5].hidden=true}spon();document.addEventListener('eko:ready',spon);setTimeout(spon,800);setTimeout(spon,2500);
+function spon(){var c=window.EKO_C||{},on=true,s=sl[5],b=bt[5];if(!s||!b||s.hidden===!on)return;s.hidden=!on;b.hidden=!on;if(!on&&n===5){go(0);play()}}
+spon();document.addEventListener('eko:ready',spon);setTimeout(spon,800);setTimeout(spon,2500);
 /* Yönetimden eklenen kartlar: slayt ve bar düğmesi ekler, dönüşe katar */
 window.ubEkle=function(x){var bar=u.querySelector('.ub-n'),d=document.createElement('div'),i=S.length;S.push([x.h,x.p,x.b,x.l,x.t]);
 d.className='ub-s';d.innerHTML='<div class="ub-t"><h2></h2><p></p><a></a></div>';
@@ -13028,7 +13028,9 @@ u.insertBefore(d,bar);var b=document.createElement('button');b.type='button';b.t
 sl=u.querySelectorAll('.ub-s');bt=bar.querySelectorAll('button');go(n);play();return d};
 })();</script>
 <style id="ub-sponsor">html body .ub [hidden]{display:none!important}html body .ub .ub-s.ub-s:nth-child(6){background-image:url("https://images.pexels.com/photos/3471028/pexels-photo-3471028.jpeg?auto=compress&cs=tinysrgb&w=1200")!important;background-color:#0b0b0f}
-@media(max-width:760px){html body .ub .ub-s.ub-s:nth-child(6){background-size:auto 68%!important;background-position:center top!important}html body .ub .ub-n.ub-n{right:100px!important}}</style>
+@media(max-width:760px){html body .ub .ub-s.ub-s:nth-child(6){background-size:cover!important;background-position:center top!important;background-repeat:no-repeat!important}
+html body .ub .ub-n.ub-n{left:12px!important;right:12px!important}
+html:root body header .v3-search{right:78px!important;bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}}</style>
 <style id="fix3">html body .aurora.banner{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
 html body #p-home .v3-more .in>a.bl{display:none!important}
 html body #p-home .v3-more .in>.gs{display:none!important}</style>
