@@ -2678,7 +2678,7 @@ VIEWS.links=()=>{
 </script>
 <script>
 /* ---------- site dosyasını oku (metinler ve örnek içerikler için) ---------- */
-const PAGE_NAMES={home:'Ana sayfa',merkez:'Simülasyon Merkezi',vaka:'Vaka Analizi',ppk:'Başkan Simülasyonu',borsa:'Borsa Simülasyonu',bakan:'Bakanlık Simülasyonu',girisim:'Girişimci',kur:'Dış Ticaret',burokrat:'Kamu Bürokratı',muzakere:'Müzakere Masası',ihale:'Kamu İhalesi',hakimlik:'Hâkimlik Simülasyonu',valilik:'Kaymakamlık ve Valilik',smmm:'Mali Müşavirlik',mulakat:'Mülakat',makale:'Makale yaz',gazete:'Diyalog Gazetesi',dergi:'İktisadi Kalkınma Dergisi',yayin:'Gazete ve Dergi',etkinlik:'Etkinlikler',arsiv:'Arşiv',yazarlar:'Yazarlar',katil:'Aramıza Katıl',ansiklopedi:'İktisadi Ansiklopedi',sozluk:'Ekonomi Sözlüğü',quiz:'Terim Quiz ve Deneme',kisiler:'İktisat Düşünürleri',anatomi:'Kavramın Anatomisi',efsane:'İktisadi Şehir Efsaneleri',hesap:'Hesaplayıcılar',ulke:'Ülke Karşılaştırma',turkiye:'Türkiye Ekonomisi Dosyaları',grafikokuma:'Grafik Okuma Okulu',urun:'Bir Ürünün Hikâyesi',ceviri:'Çeviri Köşesi',arastirma:'Ortak Araştırma Projeleri',veri:'İktisat Grafikleri',parite:'Tüm Pariteler',pariteler:'Pariteler',piyasa:'Veri ve Pariteler',kesfet:'Eko-Log’u keşfet',meslekler:'Meslekler',meslek:'Meslek Tanıtımı',kadrolar:'Kariyer Kadroları',kadro:'Kariyer Kadroları',kaynak:'Resmî Kaynaklar',konferanslar:'Konferanslar',yatay:'Yatay Bakış',fikir:'Fikir Muharebesi','fikir-canli':'Canlı Muharebe','fikir-etkinlik':'Yapılan Etkinlikler','fikir-turler':'Münazara Çeşitleri','mulakat-bilgi':'Resmi / Özel Kurum Mülakatı','mulakat-basvuru':'Mülakat Simülasyonu Başvuruları','mulakat-yonetim':'Topluluk Yönetimi Mülakatı',uyeler:'Üyelere Özel',lab:'Üyelere Özel (giriş)',girisimcilik:'Girişimcilik Atölyesi',ikalgoritma:'Algoritma ve Dikkat Ekonomisi',atolye:'Çeviri ve Terminoloji Atölyesi',manipulator:'Piyasa Manipülatörleri',ahi:'Ahi Dijital Müzesi',finans:'Finansal Okuryazarlık',tarih:'Ekonomi Tarihi Çizelgesi',sektor:'Sektör Dosyaları',kitaplik:'Kitaplık',_:'Menü ve alt bilgi'};
+const PAGE_NAMES={home:'Ana sayfa',merkez:'Simülasyon Merkezi',vaka:'Vaka Analizi',ppk:'Başkan Simülasyonu',borsa:'Borsa Simülasyonu',bakan:'Bakanlık Simülasyonu',girisim:'Girişimci',kur:'Dış Ticaret',burokrat:'Kamu Bürokratı',muzakere:'Müzakere Masası',ihale:'Kamu İhalesi',hakimlik:'Hâkimlik Simülasyonu',valilik:'Kaymakamlık ve Valilik',smmm:'Mali Müşavirlik',mulakat:'Mülakat',makale:'Makale yaz',gazete:'Diyalog Gazetesi',dergi:'İktisadi Kalkınma Dergisi',yayin:'Gazete ve Dergi',etkinlik:'Etkinlikler',arsiv:'Arşiv',yazarlar:'Yazarlar',katil:'Aramıza Katıl',ansiklopedi:'İktisadi Ansiklopedi',sozluk:'Ekonomi Sözlüğü',quiz:'Terim Quiz ve Deneme',kisiler:'İktisat Düşünürleri',anatomi:'Kavramın Anatomisi',efsane:'İktisadi Şehir Efsaneleri',hesap:'Hesaplayıcılar',ulke:'Ülke Karşılaştırma',turkiye:'Türkiye Ekonomisi Dosyaları',grafikokuma:'Grafik Okuma Okulu',urun:'Bir Ürünün Hikâyesi',ceviri:'Çeviri Köşesi',arastirma:'Ortak Araştırma Projeleri',veri:'İktisat Grafikleri',parite:'Tüm Pariteler',pariteler:'Pariteler',piyasa:'Veri ve Pariteler',kesfet:'Eko-Log’u keşfet',meslekler:'Meslekler',meslek:'Meslek Tanıtımı',kadrolar:'Kariyer Kadroları',kadro:'Kariyer Kadroları',kaynak:'Resmî Kaynaklar',konferanslar:'Konferanslar',yatay:'Yatay Bakış',fikir:'Fikir Muharebesi','fikir-canli':'Canlı Muharebe','fikir-etkinlik':'Yapılan Etkinlikler','fikir-turler':'Münazara Çeşitleri','mulakat-bilgi':'Resmi / Özel Kurum Mülakatı','mulakat-basvuru':'Mülakat Simülasyonu Başvuruları','mulakat-yonetim':'Topluluk Yönetimi Mülakatı',uyeler:'Üyelere Özel',lab:'Üyelere Özel (giriş)',girisimcilik:'Girişimcilik Atölyesi',ikalgoritma:'Algoritma ve Dikkat Ekonomisi',atolye:'Çeviri ve Terminoloji Atölyesi',manipulator:'Piyasa Manipülatörleri',ahi:'Ahi Dijital Müzesi',finans:'Finansal Okuryazarlık',tarih:'Ekonomi Tarihi Çizelgesi',sektor:'Sektör Dosyaları',kitaplik:'Kitaplık',yol:'Kariyer Testi',kirilim:'Döviz / Altın / Mevduat Kırılım Hesaplayıcı',asgari:'Asgari Ücret ve Alım Gücü Kıyaslayıcı',makro:'Makroekonomi Göstergeleri Panosu',korelasyon:'Korelasyon ve Hareket Deneyicisi',gano:'GANO / AGNO Simülatörü',vergidilim:'Bütçe ve Vergi Dilimi Görselleştirici',matris:'Kaynak Dağıtım Bulmacası',kitlik:'Kıtlık ve Stok Denge Oyunu',okultesti:'Risk Profili ve İktisat Okulu Testi',mutfak:'Malatya Mutfağı Maliyet Endeksi',iktisatci:'İktisatçı Gözünden',ikreklam:'Reklam ve İkna Endüstrisi',ikkentsel:'Kentsel Dönüşüm ve Rant Ekonomisi',ikenflasyon:'Enflasyon ve Fiyat İstikrarı Tarihi',ikmoda:'Fast Fashion Ekonomisi',ikgece:'Gece Işıkları ve Gelişmişlik Haritası',ikdijital:'Dijital Kültür ve Ekonomi',paylas:'Paylaşım Kartı',_:'Menü ve alt bilgi'};
 const ENC_PAGES=['ansiklopedi','sozluk','anatomi','efsane','kisiler','kitaplik','tarih','sektor','olay','atolye','manipulator','ahi','finans'];
 const SIM_PAGES=['merkez','vaka','ppk','borsa','bakan','girisim','kur','burokrat','muzakere','ihale','hakimlik','valilik','smmm'];
 const siteUrl=p=>{const k=String(p).split('/')[0],S=window.EKO_SPLIT||{};return((ENC_PAGES.includes(k)&&S.ans)?'ansiklopedi.html':(SIM_PAGES.includes(k)&&S.sim)?(window.EKO_SIMF||'simulasyon-merkezi.html'):'index.html')+'#/'+p};
@@ -2756,7 +2756,7 @@ function withSite(build){
 
 /* ---------- site metinleri ---------- */
 VIEWS.texts=()=>withSite(site=>{
-  const root=h('div',null,pageHead('Site metinleri','Sitedeki sabit yazıları değiştir. Değiştirdiklerin turuncu çizgiyle işaretlenir; “Orijinale döndür” ile eski haline getirebilirsin.'));
+  const root=h('div',null,pageHead('Site metinleri','Ana sayfa, Simülasyon Merkezi ve Ansiklopedi dahil sitedeki sabit yazıları değiştir. Sayfa filtresiyle bir sayfaya in, kutuya yazarak tüm sitede ara. Değiştirdiklerin turuncu çizgiyle işaretlenir; “Orijinale döndür” ile eski haline getirebilirsin. Değişiklikler Yayınla düğmesine basınca sitede görünür.'));
   const q=h('input',{type:'search',placeholder:'Metinlerde ara',value:S.filter.q,'aria-label':'Metinlerde ara'});
   const counts={};site.texts.forEach(t=>counts[t.page]=(counts[t.page]||0)+1);
   const sel=h('select',{'aria-label':'Sayfa seç'},h('option',{value:'',text:`Tüm sayfalar (${site.texts.length})`}),
@@ -2773,17 +2773,32 @@ VIEWS.texts=()=>withSite(site=>{
     card.append(ta,h('div',{class:'meta'},h('span',{text:t.k}),rev));
     return card;
   };
+  const CH=120;
   const draw=()=>{
     list.replaceChildren();
-    const qq=S.filter.q.trim().toLocaleLowerCase('tr');let last=null,n=0;
+    const qq=S.filter.q.trim().toLocaleLowerCase('tr');
+    const hit=[];
     for(const t of site.texts){
       if(S.filter.page&&t.page!==S.filter.page)continue;
       const cur=S.work.t[t.k]!==undefined?S.work.t[t.k]:t.orig;
       if(qq&&!(cur.toLocaleLowerCase('tr').includes(qq)||t.orig.toLocaleLowerCase('tr').includes(qq)||t.k===qq))continue;
-      if(!S.filter.page&&t.page!==last){list.append(h('h3',{class:'grouph',text:PAGE_NAMES[t.page]||t.page}));last=t.page}
-      list.append(row(t));n++;
+      hit.push(t);
     }
-    if(!n)list.append(h('div',{class:'empty'},h('b',{text:'Eşleşen metin yok'}),h('span',{text:'Aramayı değiştir ya da sayfa filtresini “Tüm sayfalar” yap.'})));
+    if(!hit.length){list.append(h('div',{class:'empty'},h('b',{text:'Eşleşen metin yok'}),h('span',{text:'Aramayı değiştir ya da sayfa filtresini “Tüm sayfalar” yap.'})));return}
+    const info=h('p',{class:'mut',style:'margin:0 0 10px',text:hit.length+' metin bulundu'+(hit.length>CH?' · ilk '+CH+' tanesi gösteriliyor, gerisi aşağıdaki düğmeyle açılır':'')});
+    list.append(info);
+    let shown=0,last=null;const more=h('div',{style:'margin:14px 0 0;text-align:center'});
+    const next=()=>{
+      const part=hit.slice(shown,shown+CH);
+      part.forEach(t=>{
+        if(!S.filter.page&&t.page!==last){list.insertBefore(h('h3',{class:'grouph',text:PAGE_NAMES[t.page]||t.page}),more);last=t.page}
+        list.insertBefore(row(t),more);
+      });
+      shown+=part.length;
+      more.replaceChildren();
+      if(shown<hit.length)more.append(h('button',{class:'btn',type:'button',text:'Daha fazla göster ('+(hit.length-shown)+' metin kaldı)',onclick:next}));
+    };
+    list.append(more);next();
   };
   q.addEventListener('input',()=>{S.filter.q=q.value;draw()});
   sel.addEventListener('change',()=>{S.filter.page=sel.value;draw()});
