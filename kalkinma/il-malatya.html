@@ -216,6 +216,13 @@ header .brand-txt,#site-hd .brand-txt{text-shadow:0 1px 6px rgba(255,255,255,.55
 :root[data-theme="dark"] header .brand-txt{text-shadow:0 1px 6px rgba(0,0,0,.5)}
 body.eu-min header .bar{box-shadow:none!important}
 </style>
+<style id="ann-css">
+#ann{position:fixed;top:0;left:0;right:0;z-index:60;background:linear-gradient(90deg,#c4202e,#ff5f8f);color:#fff;text-align:center;font:700 15px/24px system-ui;letter-spacing:.2px;padding:11px 12px;padding-top:calc(11px + env(safe-area-inset-top,0px));box-sizing:content-box}#ann.off{opacity:.45}
+#ann{overflow:hidden;white-space:nowrap}#ann>span{display:inline-block;animation:annm var(--d,20s) linear infinite;will-change:transform}#ann:hover>span,#ann:active>span{animation-play-state:paused}@keyframes annm{to{transform:translateX(-50%)}}body.adm #ann>span{animation:none}#ann b{font-weight:inherit}#ann .annsep{display:inline-block;width:9px;height:9px;margin:0 26px;vertical-align:middle;position:relative;top:-1px;background:linear-gradient(135deg,#fff3b0,#ffc83d);transform:rotate(45deg);border-radius:2px;box-shadow:0 0 0 3px #ffffff33,0 0 10px #ffd166cc;animation:annp 1.8s ease-in-out infinite}@keyframes annp{50%{transform:rotate(225deg) scale(.8);box-shadow:0 0 0 5px #ffffff1a,0 0 14px #ffd166}}
+@media(prefers-reduced-motion:reduce){#ann{white-space:normal}#ann>span{animation:none}#ann .annclone{display:none}#ann .annsep{animation:none}}
+body.hasann header{top:calc(54px + env(safe-area-inset-top,0px))}
+body.hasann .aurora.banner{border-top:44px solid transparent}
+</style>
 <style id="navy-gold">
 /* Lacivert + altın tema (tüm sayfalar) */
 html:root:root:root{--red:#d9b26a;--bg:#08121f;--surf:#0e1b2e;--ink:#e9eef6;--mut:#8fa0b8;--line:#1e3050;--soft:#14263f;--g1:#c9a05a;--g2:#e8cb8f;--glass:rgba(10,22,38,.86);--gold:#c9a05a;--grn:#22a67a;--blu:#3b6fe0;color-scheme:dark}
@@ -654,7 +661,7 @@ var SUB={
  'İktisadi Ansiklopedi':[['sozluk','Ekonomi Sözlüğü'],['anatomi','Kavramın Anatomisi'],['efsane','İktisadi Şehir Efsaneleri'],['kisiler','İktisat Düşünürleri'],['tarih','Ekonomi Tarihi Çizelgesi'],['sektor','Sektör Dosyaları']],
  'Veri ve Pariteler':[['pariteler','Pariteler'],['veri','İktisat Grafikleri'],['hesap','Hesaplayıcılar'],['kaynak','Kaynaklar'],['ulke','Ülke Karşılaştırma'],['turkiye','Türkiye Ekonomisi Dosyaları'],['urun','Bir Ürünün Hikâyesi'],['iktisatci','İktisatçı Gözünden']],
  'Gazete ve Dergi':[['gazete','Diyalog Gazetesi'],['dergi','İktisadi Kalkınma Dergisi'],['makale','Makale Yazımı'],['ceviri','Çeviri Köşesi'],['arastirma','Ortak Araştırma Projeleri'],['arsiv','Arşiv']],
- 'Etkinlikler':[['fikir','Fikir Muharebesi'],['yatay','Yatay Bakış'],['konferanslar','Konferanslar'],['arastirma','Ortak Araştırma Projeleri']]
+ 'Topluluk':[['paylas','Paylaşım Kartı'],['fikir','Fikir Muharebesi'],['yatay','Yatay Bakış'],['konferanslar','Konferanslar'],['arastirma','Ortak Araştırma Projeleri']]
 };
 /* Kalkınma, Katıl, Ana Sayfa ve Eko-Plus: alt sayfa yok → doğrudan sayfaya gider */
 
@@ -769,6 +776,22 @@ try{new MutationObserver(refresh).observe(D.body,{attributes:true,attributeFilte
 syncNav();
 /* Her şey hazırsa eski kaydırmalı menüyü gizle; betik çalışmazsa eski menü kalır */
 R.classList.add('dm-on');
+})();
+</script>
+<script id="ann-js">
+/* Duyuru akışı: ana sayfadakiyle aynı. Metin content.json içindeki "b" alanından gelir (yönetim panelinden değiştirilir). */
+(function(){
+var DEF='Yeni dönem çalışma grupları açılıyor | Aramıza katılmak için WhatsApp grubumuza gel | Duyurular ve etkinlikler burada';
+var URLS=['../content.json','/content.json'],B={on:true,text:DEF},an=null;
+function one(u,ms){var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort()},ms);
+ return fetch(u,{cache:'no-cache',signal:ac?ac.signal:undefined}).then(function(r){clearTimeout(tm);if(!r.ok)throw 0;return r.json()}).catch(function(e){clearTimeout(tm);throw e})}
+function load(i){if(i>=URLS.length)return Promise.resolve(null);return one(URLS[i],8000).catch(function(){return null}).then(function(d){return d||load(i+1)})}
+function parts(t){return String(t||'').replace(/([.!?…])\s+/g,'$1\n').split(/\n+|\s*[|•·✦]\s*|\s{2,}/).map(function(x){return x.trim()}).filter(Boolean).map(function(x){var m=x.split(/\s*=>\s*/);return{t:m[0],h:(m[1]||'').trim()}}).filter(function(x){return x.t})}
+function mk(ps){var g=document.createElement('b');ps.forEach(function(x){var m;if(x.h&&/^(https?:|\/|#|\.\.?\/|[a-z0-9_-]+\.html)/i.test(x.h)){m=document.createElement('a');m.href=x.h;if(/^https?:/i.test(x.h)){m.target='_blank';m.rel='noopener'}m.style.cssText='color:inherit;text-decoration:underline;text-underline-offset:4px'}else m=document.createElement('b');m.textContent=x.t;var d=document.createElement('i');d.className='annsep';d.setAttribute('aria-hidden','true');g.append(m,d)});return g}
+function fill(){var sp=an.querySelector('span'),ps=parts(B.text);sp.textContent='';if(!ps.length)return;var g=mk(ps);sp.append(g);var w=g.offsetWidth||1,k=Math.max(1,Math.ceil((an.clientWidth||innerWidth)/w));sp.textContent='';for(var i=0;i<2*k;i++){var c=mk(ps);if(i){c.className='annclone';c.setAttribute('aria-hidden','true')}sp.append(c)}an.style.setProperty('--d',Math.max(12,Math.round(k*w/60))+'s')}
+function show(){if(!B||!String(B.text||'').trim())B={on:true,text:DEF};var on=!!B.on;if(!on)return;an=document.createElement('div');an.id='ann';an.setAttribute('role','region');an.setAttribute('aria-label','Duyurular');an.innerHTML='<span></span>';document.body.prepend(an);document.body.classList.add('hasann');fill();
+ var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fill,200)})}
+load(0).then(function(d){if(d&&d.b)B=d.b;show()});
 })();
 </script>
 <div class="aurora banner" style="--a1:#e8590c;--a2:#ffb703;--a3:#7c3aed"><i></i><i></i><i></i><div class="wrap"><span class="crumb"><a href="index.html">Genel Kalkınma</a> › Malatya</span><h1>Malatya: Kayısının Ötesinde Bir Ekonomi</h1><p>Dünya kuru kayısı ticaretinin merkezi, Doğu Anadolu’nun en gelişmiş sanayi kentlerinden biri ve üst üste iki büyük şok (6 Şubat 2023 depremleri, Nisan 2025 zirai donu) yaşamış bir il. Bu dosya; tarım, sanayi, dış ticaret ve işgücü verileriyle Malatya’nın bugününü ve potansiyelini özetliyor.</p></div></div>
@@ -1486,5 +1509,41 @@ html body .dm-list a[href$="#/katil"] svg{display:inline-block}
 html body .dm-list a[href$="#/katil"]::after{content:none}
 html body .dm-list{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 </style>
-</body>
+
+<style id="kalkinma-ust">
+/* Kalkınma: Simülasyon Merkezi ile aynı üst çubuk */
+html:root body{--um-tk:38px}
+@media(max-width:999px){html:root body{--um-tk:34px}}
+html:root body header{position:absolute!important;display:block!important;top:0!important;left:0!important;right:0!important;padding:calc(var(--um-tk) + env(safe-area-inset-top,0px)) 0 50px!important;background:transparent!important;border:0!important;box-shadow:none!important;transform:none!important;filter:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;z-index:40;pointer-events:none!important}
+html:root body header::before,html:root body header::after{display:none!important;content:none!important}
+html:root body header .v3-tkr{position:fixed!important;top:env(safe-area-inset-top,0px)!important;left:0;right:0;height:var(--um-tk);box-sizing:border-box;z-index:42;pointer-events:auto;background:rgba(5,22,19,.94)!important;border-top:0!important;border-bottom:1px solid rgba(214,188,132,.14)}
+html:root body header .bar{position:fixed!important;top:calc(var(--um-tk) + env(safe-area-inset-top,0px) + 4px)!important;left:12px!important;right:auto!important;width:auto!important;max-width:none!important;height:42px!important;margin:0!important;padding:0!important;gap:8px!important;display:flex!important;align-items:center;background:none!important;border:0!important;box-shadow:none!important;pointer-events:none!important;z-index:41}
+html:root body header .brand,html:root body header nav{display:none!important}
+html:root body header .bar .mbtn{display:grid!important;place-items:center;order:0;width:38px!important;height:38px!important;margin:0!important;padding:0!important;pointer-events:auto!important}
+html:root body header .bar .mbtn::before{display:none!important}
+html:root body header .bar .mbtn img{display:block!important;width:34px!important;height:34px!important;border-radius:50%;background:#fff!important;box-shadow:0 0 0 1.5px #c9a262!important}
+html:root body header .bar .brand-txt{display:inline-flex!important;order:1;align-items:center;pointer-events:auto!important;font:800 19px/1 system-ui,sans-serif!important;letter-spacing:.02em!important;text-transform:none!important;background:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 3px #000,0 0 10px rgba(0,0,0,.8)!important;padding:6px 4px!important}
+html:root body header .bar .brand-txt::after{content:""!important;display:block!important;width:5px;height:5px;border-radius:50%;margin:6px 0 0 4px;background:#c9a262}
+html:root body header .v3-search{display:grid!important;place-items:center;position:fixed!important;right:14px;bottom:calc(82px + env(safe-area-inset-bottom,0px));width:52px!important;height:52px!important;margin:0!important;border-radius:50%;background:linear-gradient(180deg,#d4ad6d,#b88f52)!important;color:#1b1407!important;box-shadow:0 10px 24px -10px #000;pointer-events:auto!important;z-index:900}
+html:root body #sbtn{display:none!important}
+@media print{html:root body header .bar,html:root body header .v3-search{display:none!important}}
+/* Başlık görseli üstteki alanı kaplar; akan şerit üstte sabit kalır */
+html:root:root body>.aurora.banner{margin-top:0!important;padding-top:calc(var(--um-tk) + 50px + env(safe-area-inset-top,0px) + clamp(28px,4vw,56px))!important}
+/* Sayfa içi sekme çubuğu akan şeridin altına yapışır */
+html:root:root body .secnav,html:root:root body.hasann .secnav{top:calc(var(--um-tk) + env(safe-area-inset-top,0px) + 54px)!important}
+html{scroll-padding-top:calc(var(--um-tk,38px) + 120px)}
+</style>
+<script id="logo-menu">
+(function(){
+var D=document;
+function sync(){var a=D.querySelector('header .brand'),b=D.getElementById('mbtn');if(!a||!b)return;
+a.setAttribute('role','button');a.setAttribute('aria-haspopup','dialog');a.setAttribute('aria-controls','dmenu');
+a.setAttribute('aria-label',b.getAttribute('aria-expanded')==='true'?'Menüyü kapat':'Menüyü aç')}
+D.addEventListener('click',function(e){
+var a=e.target.closest&&e.target.closest('header .brand'),b=D.getElementById('mbtn');
+if(!a||!b)return;
+e.preventDefault();e.stopPropagation();b.click();sync()},true);
+D.addEventListener('DOMContentLoaded',sync);sync();
+})();
+</script></body>
 </html>
