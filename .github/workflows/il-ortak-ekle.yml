@@ -1,17 +1,40 @@
-name: il-ortak.js satırını tüm il sayfalarına ekle
+name: il sayfalarını güncelle (tasarım + il-ortak.js)
+
 on:
   workflow_dispatch:
   push:
     paths:
       - 'kalkinma/il-*.html'
+      - 'kalkinma/index.html'
+      - 'kalkinma_v4_donustur.py'
+
 permissions:
   contents: write
+
+# Aynı anda iki çalışma birbirinin push'unu bozmasın
+concurrency:
+  group: il-sayfalari
+  cancel-in-progress: false
+
 jobs:
-  ekle:
+  guncelle:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Satırı ekle
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Tasarımı uygula (kalkinma_v4_donustur.py)
+        run: |
+          if [ ! -f kalkinma_v4_donustur.py ]; then
+            echo "HATA: kalkinma_v4_donustur.py deponun kök dizininde yok"; exit 1
+          fi
+          # Tek bir sayfa HATA verirse diğerleri yine de güncellensin; hata günlükte görünür
+          python3 kalkinma_v4_donustur.py kalkinma || echo "::warning::Bazı sayfalar dönüştürülemedi, yukarıdaki HATA satırlarına bak"
+
+      - name: il-ortak.js satırını ekle
         run: |
           for f in kalkinma/il-*.html; do
             if ! grep -q 'il-ortak.js' "$f"; then
@@ -19,9 +42,16 @@ jobs:
               echo "eklendi: $f"
             fi
           done
+
       - name: Değişiklik varsa kaydet
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add -A
-          git diff --cached --quiet || (git commit -m "il sayfalarına il-ortak.js eklendi" && git push)
+          if git diff --cached --quiet; then
+            echo "Değişiklik yok"
+          else
+            git commit -m "il sayfaları: güncel tasarım ve il-ortak.js"
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
