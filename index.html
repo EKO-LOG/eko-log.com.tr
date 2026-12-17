@@ -992,7 +992,7 @@ html.tm-anim,html.tm-anim *{transition:background-color .3s,color .3s,border-col
 <a class="brand-txt" href="#/">Eko-Log</a>
 <nav aria-label="Ana menü"><a href="simulasyon-merkezi.html">Simülasyon Merkezi</a><a href="#/meslekler">Meslekler</a><a href="ansiklopedi.html#/ansiklopedi">İktisadi Ansiklopedi</a><a href="#/piyasa">Veri ve Pariteler</a><a href="kalkinma/">Kalkınma</a><a href="#/yayin">Gazete ve Dergi</a><a href="gundem.html">Gündem</a><a href="#/etkinlik">Topluluk</a><a href="eko-bot.html">Eko Can</a><a href="#/katil">Katıl</a></nav>
 <a class="v3-search" id="v3-search" href="ansiklopedi.html#/sozluk" aria-label="Ara"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
-</div><div class="v3-tkr" id="v3tk" role="marquee" aria-label="Piyasa ve duyurular"><div class="v3-tkm"></div></div></header>
+</div><div class="v3-tkr" id="v3tk" role="marquee" aria-label="Piyasa ve duyurular"><div class="v3-tkm"><span>USD <b data-v="usd">—</b></span><span>EUR <b data-v="eur">—</b></span><span>Politika Faizi <b data-v="fai">—</b></span><span>Enflasyon <b data-v="enf">—</b></span><span class="ann" data-ann hidden></span><span>USD <b data-v="usd">—</b></span><span>EUR <b data-v="eur">—</b></span><span>Politika Faizi <b data-v="fai">—</b></span><span>Enflasyon <b data-v="enf">—</b></span><span class="ann" data-ann hidden></span><span>USD <b data-v="usd">—</b></span><span>EUR <b data-v="eur">—</b></span><span>Politika Faizi <b data-v="fai">—</b></span><span>Enflasyon <b data-v="enf">—</b></span><span class="ann" data-ann hidden></span><span>USD <b data-v="usd">—</b></span><span>EUR <b data-v="eur">—</b></span><span>Politika Faizi <b data-v="fai">—</b></span><span>Enflasyon <b data-v="enf">—</b></span><span class="ann" data-ann hidden></span><span>USD <b data-v="usd">—</b></span><span>EUR <b data-v="eur">—</b></span><span>Politika Faizi <b data-v="fai">—</b></span><span>Enflasyon <b data-v="enf">—</b></span><span class="ann" data-ann hidden></span><span>USD <b data-v="usd">—</b></span><span>EUR <b data-v="eur">—</b></span><span>Politika Faizi <b data-v="fai">—</b></span><span>Enflasyon <b data-v="enf">—</b></span><span class="ann" data-ann hidden></span></div></div></header>
 <script id="drawer-menu-js">
 (function(){
 var D=document,R=D.documentElement,H=D.getElementById('site-hd')||D.querySelector('header'),nav=H&&H.querySelector('nav'),btn=D.getElementById('mbtn'),logo=H&&H.querySelector('.brand img');
@@ -12512,9 +12512,6 @@ function el(t,c,x){var e=D.createElement(t);if(c)e.className=c;if(x!=null)e.text
 function SP(){return (window.EKO_C&&window.EKO_C.sp)||{}}
 function okUrl(u){return /^https:\/\/\S+$/i.test(u||'')}
 function acik(){var q=SP();return q.on===true&&okUrl(q.url)}
-/* Sayfa anahtarı (yönetim → Sponsorlar → Sponsorlarımız sayfası = pg.sponsorluk) açıksa sayfalar kapalı görünmez; sponsor kartı anahtarından (sp.on) bağımsızdır. */
-function sayfaAcik(){var c=window.EKO_C||{};return !!(c.pg&&c.pg.sponsorluk===true)}
-function gorunur(){return acik()||sayfaAcik()}
 function adm(){return D.body&&D.body.classList.contains('adm')}
 function ad(){return String(SP().ad||'Sorbil')}
 function etiket(){return String(SP().etiket||'Sponsor')}
@@ -12551,14 +12548,14 @@ function kapali(c){
   k.append(el('p',null,'Bu sayfa şu an kapalı. Daha sonra tekrar dene.'));
   var a=el('a','btn grad','Ana sayfa');a.href='#/';k.append(a);c.replaceChildren(k);
 }
-function admNot(c){if(adm()&&!gorunur())c.append(Object.assign(el('div','sp-adm','Sponsor sitede KAPALI (ya da bağlantı geçersiz). Bu sayfayı yalnızca yönetici olarak, önizleme olarak görüyorsun.')))}
+function admNot(c){if(adm()&&!acik())c.append(Object.assign(el('div','sp-adm','Sponsor sitede KAPALI (ya da bağlantı geçersiz). Bu sayfayı yalnızca yönetici olarak, önizleme olarak görüyorsun.')))}
 function paras(t){return String(t||'').split(/\r?\n\s*\r?\n/).map(function(x){return x.trim()}).filter(Boolean)}
 function fill(P,fn){
   var c=P.querySelector('.content'),ban=P.querySelector('.banner .wrap');
   if(!ready&&!gecikti){c.replaceChildren();return}
   var q=SP();
   if(P===P2){ban.querySelector('h2').textContent=ad();ban.querySelector('p').textContent='Eko-Log sponsoru '+ad()+' tanıtımı.';T.sorbil=ad()}
-  if(!gorunur()&&!adm()){kapali(c);return}
+  if(!acik()&&!adm()){kapali(c);return}
   c.replaceChildren();admNot(c);fn(c,q);
 }
 function sponsorluk(c,q){
@@ -12568,7 +12565,7 @@ function sponsorluk(c,q){
   var pp=paras(q.hakkinda)[0];if(pp)hero.append(el('p',null,pp));
   var b=el('div','sp-btns'),a1=el('a','btn grad',ad()+' tanıtım sayfası');a1.href='#/sorbil';
   var a2=el('a','btn line',ad()+'’e git ↗');a2.href=go('sponsorluk');a2.target='_blank';a2.rel='sponsored noopener';
-  b.append(a1);if(okUrl(SP().url))b.append(a2);hero.append(b);c.append(hero);
+  b.append(a1,a2);hero.append(b);c.append(hero);
   var k=el('div','card');k.style.marginTop='18px';k.append(el('h3',null,'Sponsorluk nasıl işliyor?'));
   var ul=el('ul','sp-list');
   ['Laboratuvarlarda ve simülasyonlarda, yanlış yaptığın konuların ardından “'+etiket()+'” etiketli bir öneri çıkar.',
@@ -12589,7 +12586,7 @@ function sorbil(c,q){
   else hero.append(el('p',null,ad()+', Eko-Log’un sponsorudur. Tanıtım metni yakında burada yer alacak.'));
   var m=Array.isArray(q.maddeler)?q.maddeler.filter(Boolean):[];
   if(m.length){hero.append(el('h4',null,'Öne çıkanlar'));var ul=el('ul','sp-list');m.forEach(function(t){ul.append(el('li',null,t))});hero.append(ul)}
-  var b=el('div','sp-btns'),a=el('a','btn grad',ad()+'’e git ↗');a.href=go('tanitim');a.target='_blank';a.rel='sponsored noopener';if(okUrl(SP().url)){b.append(a);hero.append(b)}
+  var b=el('div','sp-btns'),a=el('a','btn grad',ad()+'’e git ↗');a.href=go('tanitim');a.target='_blank';a.rel='sponsored noopener';b.append(a);hero.append(b);
   c.append(hero);
   var k=el('div','card');k.style.marginTop='18px';k.append(el('h3',null,'Eko-Log’da nasıl karşına çıkar?'),
     el('p',null,'Laboratuvarlarda ve simülasyonlarda eksik kaldığın konuları görürsün. Ardından “'+etiket()+'” etiketli bir kart, bu konuları '+ad()+' üzerinde kapatmanı önerir.'));
@@ -12597,7 +12594,7 @@ function sorbil(c,q){
   c.append(el('p','sp-note','Bu sayfa sponsorluk kapsamında hazırlanmıştır.'));
 }
 function surfaces(){
-  var on=gorunur()||adm();
+  var on=acik()||adm();
   var f=D.querySelector('footer .wrap'),l=D.getElementById('sp-flink');
   if(f&&on&&!l){l=el('a',null,'Sponsorluk');l.id='sp-flink';l.href='#/sponsorluk';l.style.marginLeft='12px';f.append(l)}
   if(l)l.hidden=!on;
@@ -12817,7 +12814,6 @@ html body.hasann header,html body:not(.hasann) header{top:0!important;padding-to
 .v3-tkm>span::after{content:"";width:4px;height:4px;border-radius:50%;background:#5f7d73;margin:0 26px}
 .v3-tkm b{color:#fff;font-weight:600}
 .v3-tkm>span.ann{color:var(--v3-gold)}
-.v3-tkm i{font-style:normal;font-size:12px;font-weight:600;color:#9db0a8}.v3-tkm i.pos{color:#4fd6ae}.v3-tkm i.neg{color:#ff8f8f}
 .v3-tkm>span[hidden]{display:none}
 @keyframes v3mq{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.v3-tkm{animation:none}.v3-tkr{overflow-x:auto}}
@@ -12859,42 +12855,21 @@ html body .dm-panel [class*="theme"],html body .dm-panel .dm-ft{border-top:1px s
   var tk=document.getElementById('v3tk');if(!tk)return;
   function tx(e){return e?(e.textContent||'').trim():''}
   function fx(v){var m=/^(\d[\d.]*)(?:,(\d+))?$/.exec(v);return m?(m[1]+(m[2]?','+m[2].slice(0,2):'')):v}
-  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  /* Şerit, ana sayfadaki “Veri ve Pariteler” kartından beslenir. Değeri olmayan kalem gösterilmez ("—" yok);
-     son gelen değerler 24 saat boyunca tarayıcıda saklanır, ağ yavaşken ya da yanıt gelmezken şerit boş kalmaz. */
-  var DEF=[['USD','row','USD','','',0],['EUR','row','EUR','','',0],['GBP','row','GBP','','',0],['Gram Altın','row','Gram altın','₺','',0],['Bitcoin','row','Bitcoin','$','',0],['Politika Faizi','gs','fai','','%',1],['Enflasyon','gs','enf','','%',1]];
-  var KEY='eko_tk2',TTL=864e5,cache={};try{cache=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){cache={}}
-  function rowOf(name){var out=null;[].forEach.call(document.querySelectorAll('#rows tr'),function(r){var c=r.cells;if(!c||c.length<2)return;var ic=c[0].querySelector('.ic'),n=tx(c[0]).slice(ic?tx(ic).length:0).replace(/\s*\(.*\)\s*$/,'').trim();if(n.toLowerCase()===name.toLowerCase())out=c});return out}
-  function live(d){
-    var v,c='',k='';
-    if(d[1]==='row'){var c3=rowOf(d[2]);if(!c3)return null;v=tx(c3[1]);if(!v||v==='—')return null;v=fx(v);
-      var ch=c3[2]?tx(c3[2]).replace(/\s+/g,''):'';if(ch&&ch!=='—'&&/\d/.test(ch)){var neg=/^-|−/.test(ch);c=(neg?'▼':'▲')+ch.replace(/^[+\-−]/,'');k=neg?'neg':'pos'}}
-    else{v=tx(document.querySelector('#gs .gsi[data-k="'+d[2]+'"] b'));if(!v||v==='—')return null;if(v.indexOf('%')<0)v='%'+v}
-    return {v:v,c:c,k:k}
-  }
-  var sig='',m=tk.querySelector('.v3-tkm');
-  function paint(items,ann){
-    var parts=items.map(function(x){return '<span>'+esc(x.l)+' <b>'+esc(x.p+x.v)+'</b>'+(x.c?' <i class="'+x.k+'">'+esc(x.c)+'</i>':'')+'</span>'});
-    if(ann)parts.push('<span class="ann">'+esc(ann)+'</span>');
-    if(!parts.length)parts.push('<span>Eko-Log · İnönü Üniversitesi Ekonomi ve Diyalog Topluluğu</span>');
-    var G=parts.join('');m.innerHTML=G+G;
-    var w=(m.scrollWidth/2)||1,n=Math.max(1,Math.ceil((window.innerWidth+60)/w));
-    m.innerHTML=new Array(2*n+1).join(G);
-    m.style.animationDuration=Math.max(30,Math.round(w*n/55))+'s';
-  }
+  function setAll(k,v){if(!v)return;[].forEach.call(tk.querySelectorAll('[data-v="'+k+'"]'),function(e){e.textContent=v})}
+  function pct(v){return v&&v!=='—'&&v.indexOf('%')<0?'%'+v:v}
   function upd(){
-    var now=Date.now(),items=[],dirty=false;
-    DEF.forEach(function(d){
-      var r=live(d),k=d[2];
-      if(r){var o=cache[k];if(!o||o.v!==r.v||o.c!==r.c){cache[k]={v:r.v,c:r.c,k:r.k,t:now};dirty=true}else if(now-o.t>6e4){o.t=now;dirty=true}}
-      var o2=cache[k];if(o2&&now-o2.t<TTL)items.push({l:d[0],p:d[3],v:o2.v,c:o2.c,k:o2.k});
+    var usd='—',eur='—';
+    [].forEach.call(document.querySelectorAll('#rows tr'),function(r){
+      var c=r.cells;if(!c||c.length<2)return;var n=tx(c[0]);
+      if(/^USD/.test(n))usd=fx(tx(c[1]));else if(/^EUR/.test(n))eur=fx(tx(c[1]));
     });
-    if(dirty)try{localStorage.setItem(KEY,JSON.stringify(cache))}catch(e){}
+    function g(k){return tx(document.querySelector('#gs .gsi[data-k="'+k+'"] b'))||'—'}
+    setAll('usd',usd);setAll('eur',eur);setAll('fai',pct(g('fai')));setAll('enf',pct(g('enf')));
     // duyurular
-    var a=document.getElementById('ann'),an=[];
-    if(a){[].forEach.call(a.querySelectorAll('span>b:not(.annclone)>b'),function(b){var t=tx(b);if(t)an.push(t)})}
-    var ann=an.join('  •  '),sg=items.map(function(x){return x.l+x.p+x.v+x.c}).join('|')+'#'+ann;
-    if(sg!==sig){sig=sg;paint(items,ann)}
+    var a=document.getElementById('ann'),items=[];
+    if(a){[].forEach.call(a.querySelectorAll('span>b:not(.annclone)>b'),function(b){var t=tx(b);if(t)items.push(t)})}
+    var txt=items.join('  •  ');
+    [].forEach.call(tk.querySelectorAll('[data-ann]'),function(e){if(txt){if(e.textContent!==txt)e.textContent=txt;e.hidden=false}else e.hidden=true});
   }
   upd();
   ['rows','gs','ann'].forEach(function(id){var e=document.getElementById(id);if(e)new MutationObserver(upd).observe(e,{childList:true,subtree:true,characterData:true})});
@@ -13005,7 +12980,7 @@ var S=[['Ekonomi, konuştukça anlaşılır.','Eko-Log: gazete, simülasyon, ver
 ['Diyalog Gazetesi','Topluluğun yazıları ve İktisadi Kalkınma Dergisi.','Gazeteyi oku','#/gazete','Gazete'],
 ['Veri ve Pariteler','Döviz kurları, ekonomik göstergeler ve grafikler.','Verilere bak','#/piyasa','Veri'],
 ['İktisadi Ansiklopedi','İktisadın kavramları ve düşünürleri tek yerde.','Ansiklopediyi aç','ansiklopedi.html#/ansiklopedi','Ansiklopedi'],
-['Sponsorlarımız','Eko-Log’a destek veren kurumlar. Eğitim sponsorumuz Sorbil.','Sponsorlara bak','sponsorluk.html','Sponsor']];
+['Sponsorlarımız','Eko-Log’a destek veren kurumlar.','Sponsorlara bak','sponsorluk.html','Sponsor']];
 var u=document.createElement('section');u.className='ub';u.setAttribute('aria-label','Öne çıkanlar');
 u.innerHTML=S.map(function(x,i){return '<div class="ub-s">'+(i===0&&LG?'<img class="ub-logo" src="'+LG+'" alt="Eko-Log Topluluk logosu">':'')+'<div class="ub-t"><h2>'+x[0]+'</h2><p>'+x[1]+'</p><a href="'+x[3]+'">'+x[2]+'</a></div></div>'}).join('')+'<div class="ub-n">'+S.map(function(x){return '<button type="button">'+x[4]+'</button>'}).join('')+'</div>';
 hero.parentNode.insertBefore(u,hero);
@@ -13017,8 +12992,8 @@ function play(){clearInterval(t);t=setInterval(function(){go(nxt())},6000)}
 [].forEach.call(sl,function(e,i){e.style.cursor='pointer';e.addEventListener('click',function(ev){if(!ev.target.closest('a'))location.href=e.querySelector('.ub-t a').getAttribute('href')})});
 [].forEach.call(bt,function(b,i){b.onclick=function(){go(i);play()}});go(0);play();
 /* 6. kutu (Sponsorlarımız): yönetimde Etkinlikler → Sponsorlar anahtarı açılana kadar kapalı (content.json → pg.sponsorluk) */
-function spon(){var c=window.EKO_C||{},on=true,s=sl[5],b=bt[5];if(!s||!b||s.hidden===!on)return;s.hidden=!on;b.hidden=!on;if(!on&&n===5){go(0);play()}}
-spon();document.addEventListener('eko:ready',spon);setTimeout(spon,800);setTimeout(spon,2500);
+function spon(){var c=window.EKO_C||{},on=!!(c.pg&&c.pg.sponsorluk===true),s=sl[5],b=bt[5];if(!s||!b||s.hidden===!on)return;s.hidden=!on;b.hidden=!on;if(!on&&n===5){go(0);play()}}
+if(sl[5]){sl[5].hidden=true;bt[5].hidden=true}spon();document.addEventListener('eko:ready',spon);setTimeout(spon,800);setTimeout(spon,2500);
 /* Yönetimden eklenen kartlar: slayt ve bar düğmesi ekler, dönüşe katar */
 window.ubEkle=function(x){var bar=u.querySelector('.ub-n'),d=document.createElement('div'),i=S.length;S.push([x.h,x.p,x.b,x.l,x.t]);
 d.className='ub-s';d.innerHTML='<div class="ub-t"><h2></h2><p></p><a></a></div>';
@@ -13027,10 +13002,7 @@ d.style.cursor='pointer';d.addEventListener('click',function(e){if(!e.target.clo
 u.insertBefore(d,bar);var b=document.createElement('button');b.type='button';b.textContent=x.t;b.onclick=function(){go(i);play()};bar.appendChild(b);
 sl=u.querySelectorAll('.ub-s');bt=bar.querySelectorAll('button');go(n);play();return d};
 })();</script>
-<style id="ub-sponsor">html body .ub [hidden]{display:none!important}html body .ub .ub-s.ub-s:nth-child(6){background-image:url("https://images.pexels.com/photos/3471028/pexels-photo-3471028.jpeg?auto=compress&cs=tinysrgb&w=1200")!important;background-color:#0b0b0f}
-@media(max-width:760px){html body .ub .ub-s.ub-s:nth-child(6){background-size:cover!important;background-position:center top!important;background-repeat:no-repeat!important}
-html body .ub .ub-n.ub-n{left:12px!important;right:12px!important}
-html:root body header .v3-search{right:78px!important;bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}}</style>
+<style id="ub-sponsor">html body .ub [hidden]{display:none!important}html body .ub .ub-s:nth-child(6){background-image:url("https://cdn.pixabay.com/photo/2018/01/19/07/57/shaking-hands-3091906_1280.jpg"),url("https://images.pexels.com/photos/3471028/pexels-photo-3471028.jpeg?auto=compress&cs=tinysrgb&w=1200")!important;background-color:#0c2a24}</style>
 <style id="fix3">html body .aurora.banner{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
 html body #p-home .v3-more .in>a.bl{display:none!important}
 html body #p-home .v3-more .in>.gs{display:none!important}</style>
@@ -13128,8 +13100,6 @@ html body .ub .ub-s:nth-child(5){background-image:url("https://images.pexels.com
 @media(max-width:760px){html body .ub .ub-n{left:12px;right:12px;gap:5px}html body .ub .ub-n button{font-size:11px;min-width:0}}
 html body .ub .ub-n{display:flex!important;flex-wrap:nowrap!important}
 html body .ub .ub-n button{flex:1 1 auto!important;min-width:0!important;white-space:nowrap;overflow-wrap:normal!important}
-/* Alt çubuk: yazılar kaldırıldı, yalnızca ince çubuklar kalır (sayfa adı zaten ilgili sayfada yazıyor). Metin erişilebilirlik için DOM'da durur. */
-html body .ub .ub-n button{font-size:0!important;line-height:0!important;color:transparent!important;padding:14px 0!important;min-height:0!important}
 @media(max-width:760px){html body .ub .ub-n{right:76px!important;gap:4px!important}html body .ub .ub-n button{font-size:10.5px!important;padding-left:0!important;padding-right:0!important}}
 html body .ub .ub-n button{flex:1 1 0!important;width:0!important;text-align:center!important}
 @media(max-width:760px){html body .ub .ub-n{left:12px!important;right:12px!important;gap:5px!important}html body .ub .ub-n button{font-size:11px!important;letter-spacing:-.02em}}

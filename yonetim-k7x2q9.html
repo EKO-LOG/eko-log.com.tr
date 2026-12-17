@@ -1847,6 +1847,7 @@ function norm(src){
   x.ft={};FT_IDS.forEach(k=>{x.ft[k]=!(s.ft&&s.ft[k]===false)});
   x.pw={on:!!(s.pw&&s.pw.on===true),code:String((s.pw&&s.pw.code)||'')};
   x.sp=(()=>{const q=(s.sp&&typeof s.sp==='object')?s.sp:{},t=(v,d)=>{v=String(v==null?'':v).trim();return v||d};return{on:q.on===true,ad:t(q.ad,'Sorbil'),url:t(q.url,''),etiket:t(q.etiket,'Sponsor'),baslik:t(q.baslik,'Eksiklerini Sorbil ile kapat'),dugme:t(q.dugme,'Sorbil’de eksiklerimi kapat'),lab:q.lab!==false,sim:q.sim!==false,slogan:t(q.slogan,'').slice(0,120),hakkinda:t(q.hakkinda,'').slice(0,2000),maddeler:(Array.isArray(q.maddeler)?q.maddeler:[]).map(v=>String(v==null?'':v).trim()).filter(Boolean).slice(0,10).map(v=>v.slice(0,160))}})();
+  x.sorbil={on:!!(s.sorbil&&s.sorbil.on===true)};
   x.sps=(Array.isArray(s.sps)?s.sps:[]).filter(it=>it&&typeof it==='object').slice(0,12).map(it=>{const t=(v,m)=>String(v==null?'':v).trim().slice(0,m);return{id:t(it.id,40)||uid(),on:it.on!==false,ad:t(it.ad,60),etiket:t(it.etiket,30),slogan:t(it.slogan,140),hakkinda:t(it.hakkinda,1500),url:t(it.url,300),dugme:t(it.dugme,40),logo:t(it.logo,300),maddeler:(Array.isArray(it.maddeler)?it.maddeler:[]).map(v=>t(v,160)).filter(Boolean).slice(0,8)}});
   x.yz=(Array.isArray(s.yz)?s.yz:[]).filter(it=>it&&typeof it==='object');x.yz.forEach(it=>{if(it.id==null||it.id==='')it.id=uid();it.id=String(it.id)});
   x.xc=normXc(s.xc);
@@ -2095,6 +2096,7 @@ function summarize(){
   PG_IDS.forEach(k=>{if(a.pg[k]!==b.pg[k])out.push((YP_PG.includes(k)?'Gazete ve Dergi “'+YP_NAME[k]:'Etkinlikler “'+EV_NAME[k])+'” sayfası '+(b.pg[k]?'sitede açılacak':'sitede kapatılacak'))});
    FT_IDS.forEach(k=>{if((a.ft||{})[k]!==(b.ft||{})[k])out.push('Özellik “'+FT_NAME[k]+'” '+(b.ft[k]?'sitede açılacak':'sitede kapatılacak'))});
    {const pa=a.pw||{},pb=b.pw||{};if(!!pa.on!==!!pb.on)out.push('Laboratuvar şifresi '+(pb.on?'açılacak':'kapatılacak'));else if((pa.code||'')!==(pb.code||''))out.push('Laboratuvar şifresi değiştirilecek')}
+   if(((a.sorbil||{}).on===true)!==((b.sorbil||{}).on===true))out.push('Sponsorlarımız sayfasında Sorbil bölümü '+(((b.sorbil||{}).on===true)?'açılacak':'kapatılacak'));
    if(JSON.stringify(a.sps||[])!==JSON.stringify(b.sps||[]))out.push('Sponsorlarımız sayfasındaki sponsor listesi değişti');
    {const sa=a.sp||{},sb=b.sp||{};if(!!sa.on!==!!sb.on)out.push('Sponsorluk ('+(sb.ad||'Sorbil')+') '+(sb.on?'sitede açılacak':'sitede kapatılacak'));else if(JSON.stringify(sa)!==JSON.stringify(sb))out.push('Sponsorluk ayarları değiştirilecek')}
   SAYI_KEYS.forEach(k=>{if(a.sayi[k]!==b.sayi[k])out.push(sayiAd(k,b)+' sayı numarası: '+(b.sayi[k]||'otomatik'))});
@@ -2200,7 +2202,7 @@ const UST_KART=[['Eko-Log','Ekonomi, konuştukça anlaşılır.','Eko-Log: gazet
 ['Gazete','Diyalog Gazetesi','Topluluğun yazıları ve İktisadi Kalkınma Dergisi.','Gazeteyi oku','#/gazete'],
 ['Veri','Veri ve Pariteler','Döviz kurları, ekonomik göstergeler ve grafikler.','Verilere bak','#/piyasa'],
 ['Ansiklopedi','İktisadi Ansiklopedi','İktisadın kavramları ve düşünürleri tek yerde.','Ansiklopediyi aç','ansiklopedi.html#/ansiklopedi'],
-['Sponsor','Sponsorlarımız','Eko-Log’a destek veren kurumlar. Eğitim sponsorumuz Sorbil.','Sponsorlara bak','sponsorluk.html']];
+['Sponsor','Sponsorlarımız','Eko-Log’a destek veren kurumlar.','Sponsorlara bak','sponsorluk.html']];
 VIEWS.ustkart=()=>{
   const root=h('div',{class:'stack'},pageHead('Ana sayfa kayan kartlar','Ana sayfanın en üstündeki kartlar. En fazla 3 yeni kart ekleyebilirsin. Boş bıraktığın alanda hazır yazı ya da fotoğraf kalır. 6. kart (Sponsor) kapalı gelir; Etkinlikler bölümündeki “Sponsorlar” anahtarından açılır. Bitince “Yayınla”ya bas.'));
   UST_KART.forEach(([ad,bas,metin,dugme,link],n)=>{
@@ -6169,17 +6171,20 @@ VIEWS.labsifre=()=>{
 /* ---------- Sponsorluk (content.json → sp) ---------- */
 VIEWS.sponsorlar=()=>{
   const w=S.work;if(!Array.isArray(w.sps))w.sps=[];if(!w.pg)w.pg={};
-  const root=h('div',{class:'stack'},pageHead('Sponsorlarımız sayfası','Sorbil’in bölümü sayfada sabit durur. Buradan eklediğin sponsorlar “Diğer sponsorlarımız” bölümünde kart olarak çıkar. Bitince “Yayınla”ya bas.'));
+  const root=h('div',{class:'stack'},pageHead('Sponsorlarımız sayfası','Sorbil bölümünü aşağıdaki anahtarla açıp kapatırsın (şimdilik kapalı). Buradan eklediğin sponsorlar kart olarak çıkar. Bitince “Yayınla”ya bas.'));
   const on=w.pg.sponsorluk===true,sw=h('input',{type:'checkbox',checked:on,'aria-label':'Sponsorlarımız sayfasını sitede aç'}),st=h('span',{class:'xp-st '+(on?'on':'off'),text:on?'Açık':'Kapalı'});
   sw.addEventListener('change',()=>{w.pg.sponsorluk=sw.checked;st.textContent=sw.checked?'Açık':'Kapalı';st.className='xp-st '+(sw.checked?'on':'off');touch();toast(sw.checked?'Sponsor sayfası ve ana sayfadaki 6. kutu açıldı. Yayınlayınca sitede görünür.':'Sponsor sayfası kapatıldı. Yayınlayınca sitede gizlenir.')});
   const k5=Object.assign({h:UST_KART[5][1],p:UST_KART[5][2],b:UST_KART[5][3]},(w.ust||{}).k5||{});
   root.append(h('div',{class:'panel'},h('label',{class:'switch'},sw,h('span',{class:'tr'}),st),
     h('p',{class:'hint',text:'Sayfayı ve ana sayfadaki 6. kutuyu birlikte açar ya da kapatır. Kapalıyken ikisi de ziyaretçilere görünmez.'}),
-    h('div',{class:'row'},h('a',{class:'btn sm',href:'sponsorluk.html?onizleme',target:'_blank',rel:'noopener',text:'Sayfayı sitede aç (yönetici önizlemesi) ↗'})),
     h('h3',{text:'Açıkken ana sayfada 6. kutu böyle görünür'}),
     h('div',{style:'border-radius:14px;max-width:460px;min-height:170px;padding:18px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;background:linear-gradient(0deg,#0b0b0f 5%,rgba(11,11,15,.55)),url(https://cdn.pixabay.com/photo/2018/01/19/07/57/shaking-hands-3091906_1280.jpg) center/cover'},
       h('b',{text:k5.h,style:'font:800 24px/1.1 system-ui'}),h('span',{text:k5.p,style:'font-size:14px;color:#d4d4dc'}),h('span',{text:k5.b+' →',style:'align-self:flex-start;background:#006ef5;border-radius:999px;padding:8px 16px;font:700 13px system-ui'})),
     h('p',{class:'hint',text:'Kutunun yazı ve fotoğrafını “Ana sayfa kayan kartlar” bölümünden değiştirebilirsin.'})));
+  if(!w.sorbil)w.sorbil={on:false};
+  const son=w.sorbil.on===true,sck=h('input',{type:'checkbox',checked:son,'aria-label':'Sorbil bölümünü sayfada göster'}),sst=h('span',{class:'xp-st '+(son?'on':'off'),text:son?'Açık':'Kapalı'});
+  sck.addEventListener('change',()=>{w.sorbil.on=sck.checked;sst.textContent=sck.checked?'Açık':'Kapalı';sst.className='xp-st '+(sck.checked?'on':'off');touch();toast(sck.checked?'Sorbil bölümü açıldı. Yayınlayınca sayfada görünür.':'Sorbil bölümü kapatıldı. Yayınlayınca sayfadan kalkar.')});
+  root.append(h('div',{class:'panel'},h('h3',{text:'Sorbil bölümü'}),h('label',{class:'switch'},sck,h('span',{class:'tr'}),sst),h('p',{class:'hint',text:'Kapalıyken Sorbil’in tanıtımı, fiyatları ve düğmeleri sponsor sayfasında görünmez.'})));
   const list=h('div',{class:'stack'});
   const draw=()=>{
     list.replaceChildren();
