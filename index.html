@@ -12512,6 +12512,9 @@ function el(t,c,x){var e=D.createElement(t);if(c)e.className=c;if(x!=null)e.text
 function SP(){return (window.EKO_C&&window.EKO_C.sp)||{}}
 function okUrl(u){return /^https:\/\/\S+$/i.test(u||'')}
 function acik(){var q=SP();return q.on===true&&okUrl(q.url)}
+/* Sayfa anahtarı (yönetim → Sponsorlar → Sponsorlarımız sayfası = pg.sponsorluk) açıksa sayfalar kapalı görünmez; sponsor kartı anahtarından (sp.on) bağımsızdır. */
+function sayfaAcik(){var c=window.EKO_C||{};return !!(c.pg&&c.pg.sponsorluk===true)}
+function gorunur(){return acik()||sayfaAcik()}
 function adm(){return D.body&&D.body.classList.contains('adm')}
 function ad(){return String(SP().ad||'Sorbil')}
 function etiket(){return String(SP().etiket||'Sponsor')}
@@ -12548,14 +12551,14 @@ function kapali(c){
   k.append(el('p',null,'Bu sayfa şu an kapalı. Daha sonra tekrar dene.'));
   var a=el('a','btn grad','Ana sayfa');a.href='#/';k.append(a);c.replaceChildren(k);
 }
-function admNot(c){if(adm()&&!acik())c.append(Object.assign(el('div','sp-adm','Sponsor sitede KAPALI (ya da bağlantı geçersiz). Bu sayfayı yalnızca yönetici olarak, önizleme olarak görüyorsun.')))}
+function admNot(c){if(adm()&&!gorunur())c.append(Object.assign(el('div','sp-adm','Sponsor sitede KAPALI (ya da bağlantı geçersiz). Bu sayfayı yalnızca yönetici olarak, önizleme olarak görüyorsun.')))}
 function paras(t){return String(t||'').split(/\r?\n\s*\r?\n/).map(function(x){return x.trim()}).filter(Boolean)}
 function fill(P,fn){
   var c=P.querySelector('.content'),ban=P.querySelector('.banner .wrap');
   if(!ready&&!gecikti){c.replaceChildren();return}
   var q=SP();
   if(P===P2){ban.querySelector('h2').textContent=ad();ban.querySelector('p').textContent='Eko-Log sponsoru '+ad()+' tanıtımı.';T.sorbil=ad()}
-  if(!acik()&&!adm()){kapali(c);return}
+  if(!gorunur()&&!adm()){kapali(c);return}
   c.replaceChildren();admNot(c);fn(c,q);
 }
 function sponsorluk(c,q){
@@ -12565,7 +12568,7 @@ function sponsorluk(c,q){
   var pp=paras(q.hakkinda)[0];if(pp)hero.append(el('p',null,pp));
   var b=el('div','sp-btns'),a1=el('a','btn grad',ad()+' tanıtım sayfası');a1.href='#/sorbil';
   var a2=el('a','btn line',ad()+'’e git ↗');a2.href=go('sponsorluk');a2.target='_blank';a2.rel='sponsored noopener';
-  b.append(a1,a2);hero.append(b);c.append(hero);
+  b.append(a1);if(okUrl(SP().url))b.append(a2);hero.append(b);c.append(hero);
   var k=el('div','card');k.style.marginTop='18px';k.append(el('h3',null,'Sponsorluk nasıl işliyor?'));
   var ul=el('ul','sp-list');
   ['Laboratuvarlarda ve simülasyonlarda, yanlış yaptığın konuların ardından “'+etiket()+'” etiketli bir öneri çıkar.',
@@ -12586,7 +12589,7 @@ function sorbil(c,q){
   else hero.append(el('p',null,ad()+', Eko-Log’un sponsorudur. Tanıtım metni yakında burada yer alacak.'));
   var m=Array.isArray(q.maddeler)?q.maddeler.filter(Boolean):[];
   if(m.length){hero.append(el('h4',null,'Öne çıkanlar'));var ul=el('ul','sp-list');m.forEach(function(t){ul.append(el('li',null,t))});hero.append(ul)}
-  var b=el('div','sp-btns'),a=el('a','btn grad',ad()+'’e git ↗');a.href=go('tanitim');a.target='_blank';a.rel='sponsored noopener';b.append(a);hero.append(b);
+  var b=el('div','sp-btns'),a=el('a','btn grad',ad()+'’e git ↗');a.href=go('tanitim');a.target='_blank';a.rel='sponsored noopener';if(okUrl(SP().url)){b.append(a);hero.append(b)}
   c.append(hero);
   var k=el('div','card');k.style.marginTop='18px';k.append(el('h3',null,'Eko-Log’da nasıl karşına çıkar?'),
     el('p',null,'Laboratuvarlarda ve simülasyonlarda eksik kaldığın konuları görürsün. Ardından “'+etiket()+'” etiketli bir kart, bu konuları '+ad()+' üzerinde kapatmanı önerir.'));
@@ -12594,7 +12597,7 @@ function sorbil(c,q){
   c.append(el('p','sp-note','Bu sayfa sponsorluk kapsamında hazırlanmıştır.'));
 }
 function surfaces(){
-  var on=acik()||adm();
+  var on=gorunur()||adm();
   var f=D.querySelector('footer .wrap'),l=D.getElementById('sp-flink');
   if(f&&on&&!l){l=el('a',null,'Sponsorluk');l.id='sp-flink';l.href='#/sponsorluk';l.style.marginLeft='12px';f.append(l)}
   if(l)l.hidden=!on;
