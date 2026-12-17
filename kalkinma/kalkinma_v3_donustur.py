@@ -21,11 +21,13 @@ Kullanım:
   python3 kalkinma_v3_donustur.py KLASÖR --dry-run              # yazmadan ne olacağını gösterir
   python3 kalkinma_v3_donustur.py KLASÖR --ref ../index.html    # referans ana sayfa (varsayılan: KLASÖR/../index.html)
   python3 kalkinma_v3_donustur.py KLASÖR --pattern "il-*.html"  # sadece belirli dosyalar
+  python3 kalkinma_v3_donustur.py KLASÖR --force                # eski/yarım dönüştürülmüş sayfaları temizleyip baştan uygular
 """
 import argparse, glob, os, re, sys
 
 # --------------------------------------------------------------------------- sabitler
-MARK = 'id="eko-v3"'          # dönüştürülmüş sayfa işareti
+MARK = 'id="eko-v3"'          # (eski) kısmi işaret
+FULL_MARKS = ('id="v3tk"', 'id="dm-hide-css"', 'id="kalkinma-v3-bridge"', 'id="eko-v3-js"')  # tam dönüşüm işaretleri
 
 NAV = ('<nav aria-label="Ana menü">'
        '<a href="../simulasyon-merkezi.html">Simülasyon Merkezi</a>'
@@ -123,7 +125,7 @@ def find_block(s, tag, id_):
 
 def load_reference(path):
     """Tasarım katmanlarını referans index.html'den okur."""
-    r = open(path, encoding='utf-8').read()
+    r = open(path, encoding='utf-8-sig').read()
     ref = {}
     for id_ in ('eko-v3', 'v3-alt', 'ubi', 'fix3', 'navy-gold', 'boot-css'):
         m = find_block(r, 'style', id_)
@@ -148,6 +150,8 @@ def adapt_v3(css):
        - '.page > .aurora.banner' kurallarını 'body > .aurora.banner' için de çoğaltır."""
     css = re.sub(r'\[href="(?:ansiklopedi\.html)?#/([a-z0-9-]+)"\]', r'[href$="#/\1"]', css)
     css = re.sub(r'\[href="(simulasyon-merkezi|gundem|eko-bot)\.html"\]', r'[href$="\1.html"]', css)
+    if 'html body>.aurora.banner' in css:
+        return css, 1   # referans zaten uyarlanmış
     KEY = ' main .page:not(#p-home)>.aurora.banner'
     count = [0]
 
@@ -164,10 +168,28 @@ def adapt_v3(css):
     return css, count[0]
 
 
+def is_full(s):
+    return all(m in s for m in FULL_MARKS)
+
+
+def strip_v3(s):
+    """Daha önce (eski sürümle / yarım) eklenmiş v3 katmanlarını temizler, böylece baştan uygulanabilir."""
+    for tag, id_ in (('style', 'eko-v3'), ('style', 'v3-alt'), ('style', 'ubi'), ('style', 'fix3'),
+                     ('style', 'kalkinma-v3-bridge'), ('style', 'dm-hide-css'), ('script', 'eko-v3-js'),
+                     ('style', 'boot-css')):
+        s = re.sub(r'<%s id="%s"[^>]*>.*?</%s>' % (tag, re.escape(id_), tag), '', s, flags=re.S)
+    s = re.sub(r'<script>\(function\(r\)\{r\.classList\.add\("boot"\).*?</script>', '', s, count=1, flags=re.S)
+    s = re.sub(r'<a class="v3-search".*?</svg></a>', '', s, flags=re.S)
+    s = re.sub(r'<div class="v3-tkr?"[^>]*id="v3tk".*?</div></div>', '', s, flags=re.S)
+    s = re.sub(r'<a class="v3-fab".*?</span></a>\n?', '', s, flags=re.S)
+    s = re.sub(r'<link rel="stylesheet" href="https://fonts\.googleapis\.com/css2\?family=Source\+Serif[^>]*>\n?', '', s)
+    return s
+
+
 def is_balanced(s):
     return (len(re.findall(r'<style\b', s)) == len(re.findall(r'</style>', s)) and
             len(re.findall(r'<script\b', s)) == len(re.findall(r'</script>', s)) and
-            s.count('<header>') == 1 and s.count('</header>') == 1)
+            len(re.findall(r'<header\b', s)) == 1 and s.count('</header>') == 1)
 
 
 # --------------------------------------------------------------------------- dönüşüm
@@ -199,7 +221,8 @@ def convert(s, ref, v3_css):
         log.append('UYARI: navy-gold bulunamadı')
 
     # 3) header: menü + arama + şerit
-    h0, h1 = s.find('<header>'), s.find('</header>')
+    hm = re.search(r'<header\b[^>]*>', s)
+    h0, h1 = (hm.start() if hm else -1), s.find('</header>')
     if h0 < 0 or h1 < 0:
         raise ValueError('<header> bulunamadı')
     hdr = s[h0:h1]
@@ -238,12 +261,15 @@ def main():
     ap.add_argument('--ref', help='referans ana sayfa (varsayılan: KLASÖR/../index.html)')
     ap.add_argument('--out', help='çıktı klasörü (varsayılan: dosyaları yerinde günceller)')
     ap.add_argument('--pattern', action='append', help='dosya deseni (birden fazla verilebilir). Varsayılan: il-*.html ve index.html')
+    ap.add_argument('--force', action='store_true', help='dönüştürülmüş görünen sayfaları da temizleyip yeniden uygula')
     ap.add_argument('--dry-run', action='store_true', help='dosyaya yazmadan raporla')
     a = ap.parse_args()
 
-    ref_path = a.ref or os.path.join(a.klasor, '..', 'index.html')
-    if not os.path.isfile(ref_path):
-        sys.exit('HATA: referans index.html bulunamadı: %s  (--ref ile belirt)' % ref_path)
+    cands = [a.ref] if a.ref else [os.path.join(a.klasor, '..', 'index.html'), 'index.html', os.path.join(a.klasor, 'index.html')]
+    ref_path = next((c for c in cands if c and os.path.isfile(c)), None)
+    if not ref_path:
+        sys.exit('HATA: referans index.html bulunamadı. Denenen: %s  (--ref ile belirt)' % ', '.join(c for c in cands if c))
+    print('Referans:', os.path.abspath(ref_path))
     ref = load_reference(ref_path)
     v3_css, n_dup = adapt_v3(ref['eko-v3'])
     if n_dup == 0:
@@ -260,11 +286,15 @@ def main():
     for f in files:
         name = os.path.basename(f)
         try:
-            s = open(f, encoding='utf-8').read()
-            if MARK in s:
-                print('ATLANDI  %-28s (zaten dönüştürülmüş)' % name); skip += 1; continue
+            s = open(f, encoding='utf-8-sig').read()
+            if os.path.abspath(f) == os.path.abspath(ref_path):
+                print('ATLANDI  %-28s (referans dosyanın kendisi)' % name); skip += 1; continue
+            if is_full(s) and not a.force:
+                print('ATLANDI  %-28s (zaten tam dönüştürülmüş; zorlamak için --force)' % name); skip += 1; continue
+            if MARK in s or is_full(s) or a.force:
+                s = strip_v3(s)   # eski/yarım katmanları temizle, baştan uygula
             if not is_balanced(s):
-                raise ValueError('kaynak dosyada etiketler dengesiz')
+                raise ValueError('kaynak dosyada etiketler dengesiz (style/script/header sayıları tutmuyor)')
             out, log = convert(s, ref, v3_css)
             if not is_balanced(out) or MARK not in out or 'dm-hide-css' not in out:
                 raise ValueError('doğrulama başarısız')
