@@ -1716,4 +1716,11 @@ html:root:root body main .page:not(#p-home)>.aurora.banner{margin-top:0!importan
 background-image:linear-gradient(rgba(6,22,19,.78) 0,rgba(6,22,19,0) 150px),linear-gradient(rgba(6,22,19,.55),rgba(6,22,19,.82)),url("https://images.pexels.com/photos/5833750/pexels-photo-5833750.jpeg?auto=compress&cs=tinysrgb&w=1200")!important;background-size:100% 100%,100% 100%,cover!important;background-position:center,center,center!important;background-repeat:no-repeat!important;border-radius:0!important}
 html:root:root body:has(.page.on:not(#p-home)) header{background:transparent!important}
 </style>
+
+<style id="ust-foto-kapla">
+/* Başlık fotoğrafı üstteki yeşil alanı tamamen kaplar (akan yazı üstte sabit kalır) */
+html:root body{--uf-ust:calc(var(--um-tk,38px) + 50px + env(safe-area-inset-top,0px))}
+html:root:root body:not(#_):not(#__) main .page:not(#p-home):not(#p-ppk)>.aurora.banner:first-of-type{margin-top:0!important;border-top:0!important;border-radius:0!important;padding-top:calc(var(--uf-ust) + 28px)!important}
+html:root:root body:not(#_):not(#__):has(main .page.on:not(#p-ppk)>.aurora.banner:first-of-type):not(:has(#p-kisiler.ki-det.on,#p-efsane.se-det.on,.page.sim.on)) header{background:transparent!important}
+</style>
 </body></html>

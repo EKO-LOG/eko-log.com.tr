@@ -10992,4 +10992,11 @@ html:root body:not(#_) header .v3-search{right:35px!important;bottom:calc(112px 
 @media(max-width:760px){html:root body:not(#_) header .v3-search{right:21px!important;bottom:calc(100px + env(safe-area-inset-bottom,0px))!important}}
 </style>
 
+
+<style id="ust-foto-kapla">
+/* Başlık fotoğrafı üstteki yeşil alanı tamamen kaplar (akan yazı üstte sabit kalır) */
+html:root body{--uf-ust:calc(var(--um-tk,38px) + 50px + env(safe-area-inset-top,0px))}
+html:root:root body:not(#_):not(#__) main .page:not(#p-home):not(#p-ppk)>.aurora.banner:first-of-type{margin-top:0!important;border-top:0!important;border-radius:0!important;padding-top:calc(var(--uf-ust) + 28px)!important}
+html:root:root body:not(#_):not(#__):has(main .page.on:not(#p-ppk)>.aurora.banner:first-of-type):not(:has(#p-kisiler.ki-det.on,#p-efsane.se-det.on,.page.sim.on)) header{background:transparent!important}
+</style>
 </body></html>
