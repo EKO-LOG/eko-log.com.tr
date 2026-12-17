@@ -7052,9 +7052,9 @@ if(ready)on();else setTimeout(()=>{if(!ready){ready=true;on()}},4000);
 <script id="pg-gate">
 /* Sayfa anahtarları (Yayın masası → content.json "pg" ve "xp"): kapalı sayfa menüden, kutulardan ve aramadan kalkar, doğrudan bağlantıda "kapalı" iletisi çıkar. Yatay Bakış durumu yb.on ile ortaktır. */
 (()=>{
-const EV=['etkinlik','fikir','fikir-canli','fikir-etkinlik','fikir-turler','yatay','konferanslar','projeler','girisimcilik','yazarlar','bm-calistayi'],EP=['kavram','ilanlar','cv','tahmin','profil','paylas','a-grubu','mevzuat','ulke','turkiye','grafikokuma','urun','mutfak','ceviri','arastirma','ikalgoritma'],XL={'a-grubu':'a-grubu/','mevzuat':'mevzuat/','bm-calistayi':'bm-calistayi.html'},FIK=['fikir-canli','fikir-etkinlik','fikir-turler'];
+const EV=['etkinlik','fikir','fikir-canli','fikir-etkinlik','fikir-turler','yatay','konferanslar','projeler','girisimcilik','yazarlar','bm-calistayi','sponsorluk'],EP=['kavram','ilanlar','cv','tahmin','profil','paylas','a-grubu','mevzuat','ulke','turkiye','grafikokuma','urun','mutfak','ceviri','arastirma','ikalgoritma'],XL={'a-grubu':'a-grubu/','mevzuat':'mevzuat/','bm-calistayi':'bm-calistayi.html','sponsorluk':'sponsorluk.html'},FIK=['fikir-canli','fikir-etkinlik','fikir-turler'];
 const C=()=>window.EKO_C||{},adm=()=>document.body.classList.contains('adm');
-const raw=id=>{const c=C();if(id==='yatay')return!(c.yb&&c.yb.on===false);if(id==='yazarlar'||id==='bm-calistayi')return !!(c.pg&&c.pg[id]===true);if(EV.includes(id))return!(c.pg&&c.pg[id]===false);if(EP.includes(id))return!(c.xp&&c.xp[id]===false);return true};
+const raw=id=>{const c=C();if(id==='yatay')return!(c.yb&&c.yb.on===false);if(id==='yazarlar'||id==='bm-calistayi'||id==='sponsorluk')return !!(c.pg&&c.pg[id]===true);if(EV.includes(id))return!(c.pg&&c.pg[id]===false);if(EP.includes(id))return!(c.xp&&c.xp[id]===false);return true};
 const on=id=>raw(id)&&(FIK.includes(id)?raw('fikir'):true);
 function shut(id,closed){
   const p=document.getElementById('p-'+id),c=p&&p.querySelector('.content');if(!c)return;
@@ -12481,7 +12481,7 @@ const TB=[
  let L=[],pg=0,timer=null,left=T,t0=0;
  const fd=x=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(x||'');return m?(+m[3])+' '+AY[+m[2]-1]+' '+m[1]:''};
  const closed=h=>{const c=window.EKO_C||{},id=String(h||'').replace(/^#\/?/,'').split('/')[0];if(!id||/\./.test(id))return false;
-  if(id==='yazarlar'||id==='bm-calistayi')return !(c.pg&&c.pg[id]===true);
+  if(id==='yazarlar'||id==='bm-calistayi'||id==='sponsorluk')return !(c.pg&&c.pg[id]===true);
   return (c.pg&&c.pg[id]===false)||(c.xp&&c.xp[id]===false)};
  const pages=()=>Math.max(1,Math.ceil(L.length/PER));
  function show(p){pg=p;nw.textContent='';
@@ -12979,16 +12979,21 @@ var S=[['Ekonomi, konuştukça anlaşılır.','Eko-Log: gazete, simülasyon, ver
 ['Kararı sen ver.','Vaka, borsa, bakanlık ve daha fazlası Simülasyon Merkezi’nde.','Simülasyonlara git','simulasyon-merkezi.html','Simülasyon'],
 ['Diyalog Gazetesi','Topluluğun yazıları ve İktisadi Kalkınma Dergisi.','Gazeteyi oku','#/gazete','Gazete'],
 ['Veri ve Pariteler','Döviz kurları, ekonomik göstergeler ve grafikler.','Verilere bak','#/piyasa','Veri'],
-['İktisadi Ansiklopedi','İktisadın kavramları ve düşünürleri tek yerde.','Ansiklopediyi aç','ansiklopedi.html#/ansiklopedi','Ansiklopedi']];
+['İktisadi Ansiklopedi','İktisadın kavramları ve düşünürleri tek yerde.','Ansiklopediyi aç','ansiklopedi.html#/ansiklopedi','Ansiklopedi'],
+['Sponsorlarımız','Eko-Log’a destek veren kurumlar. Eğitim sponsorumuz Sorbil.','Sponsorlara bak','sponsorluk.html','Sponsor']];
 var u=document.createElement('section');u.className='ub';u.setAttribute('aria-label','Öne çıkanlar');
 u.innerHTML=S.map(function(x,i){return '<div class="ub-s">'+(i===0&&LG?'<img class="ub-logo" src="'+LG+'" alt="Eko-Log Topluluk logosu">':'')+'<div class="ub-t"><h2>'+x[0]+'</h2><p>'+x[1]+'</p><a href="'+x[3]+'">'+x[2]+'</a></div></div>'}).join('')+'<div class="ub-n">'+S.map(function(x){return '<button type="button">'+x[4]+'</button>'}).join('')+'</div>';
 hero.parentNode.insertBefore(u,hero);
 var sl=u.querySelectorAll('.ub-s'),bt=u.querySelectorAll('button'),n=0,t;
 [].forEach.call(sl,function(e,i){e.style.backgroundImage=arts[[1,2,0,3][i]%arts.length]});
 function go(i){n=i;[].forEach.call(sl,function(e,j){e.classList.toggle('on',j===i);bt[j].setAttribute('aria-pressed',j===i)})}
-function play(){clearInterval(t);t=setInterval(function(){go((n+1)%S.length)},6000)}
+function nxt(){var k=sl.length,j=n;for(var c=0;c<k;c++){j=(j+1)%k;if(!sl[j].hidden)return j}return n}
+function play(){clearInterval(t);t=setInterval(function(){go(nxt())},6000)}
 [].forEach.call(sl,function(e,i){e.style.cursor='pointer';e.addEventListener('click',function(ev){if(!ev.target.closest('a'))location.href=e.querySelector('.ub-t a').getAttribute('href')})});
 [].forEach.call(bt,function(b,i){b.onclick=function(){go(i);play()}});go(0);play();
+/* 6. kutu (Sponsorlarımız): yönetimde Etkinlikler → Sponsorlar anahtarı açılana kadar kapalı (content.json → pg.sponsorluk) */
+function spon(){var c=window.EKO_C||{},on=!!(c.pg&&c.pg.sponsorluk===true),s=sl[5],b=bt[5];if(!s||!b||s.hidden===!on)return;s.hidden=!on;b.hidden=!on;if(!on&&n===5){go(0);play()}}
+if(sl[5]){sl[5].hidden=true;bt[5].hidden=true}spon();document.addEventListener('eko:ready',spon);setTimeout(spon,800);setTimeout(spon,2500);
 /* Yönetimden eklenen kartlar: slayt ve bar düğmesi ekler, dönüşe katar */
 window.ubEkle=function(x){var bar=u.querySelector('.ub-n'),d=document.createElement('div'),i=S.length;S.push([x.h,x.p,x.b,x.l,x.t]);
 d.className='ub-s';d.innerHTML='<div class="ub-t"><h2></h2><p></p><a></a></div>';
@@ -12997,6 +13002,7 @@ d.style.cursor='pointer';d.addEventListener('click',function(e){if(!e.target.clo
 u.insertBefore(d,bar);var b=document.createElement('button');b.type='button';b.textContent=x.t;b.onclick=function(){go(i);play()};bar.appendChild(b);
 sl=u.querySelectorAll('.ub-s');bt=bar.querySelectorAll('button');go(n);play();return d};
 })();</script>
+<style id="ub-sponsor">html body .ub [hidden]{display:none!important}html body .ub .ub-s:nth-child(6){background-image:url("https://cdn.pixabay.com/photo/2018/01/19/07/57/shaking-hands-3091906_1280.jpg"),url("https://images.pexels.com/photos/3471028/pexels-photo-3471028.jpeg?auto=compress&cs=tinysrgb&w=1200")!important;background-color:#0c2a24}</style>
 <style id="fix3">html body .aurora.banner{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
 html body #p-home .v3-more .in>a.bl{display:none!important}
 html body #p-home .v3-more .in>.gs{display:none!important}</style>
