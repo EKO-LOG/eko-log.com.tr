@@ -75,7 +75,9 @@ html:root body header .bar .mbtn::before{display:none!important}
 html:root body header .bar .mbtn img{display:block!important;width:34px!important;height:34px!important;border-radius:50%;background:#fff!important;box-shadow:0 0 0 1.5px #c9a262!important}
 html:root body header .bar .brand-txt{display:inline-flex!important;order:1;align-items:center;pointer-events:auto!important;font:800 19px/1 system-ui,sans-serif!important;letter-spacing:.02em!important;text-transform:none!important;background:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 3px #000,0 0 10px rgba(0,0,0,.8)!important;padding:6px 4px!important}
 html:root body header .bar .brand-txt::after{content:""!important;display:block!important;width:5px;height:5px;border-radius:50%;margin:6px 0 0 4px;background:#c9a262}
-html:root body header .v3-search{display:grid!important;place-items:center;position:fixed!important;right:14px;bottom:calc(82px + env(safe-area-inset-bottom,0px));width:52px!important;height:52px!important;margin:0!important;border-radius:50%;background:linear-gradient(180deg,#d4ad6d,#b88f52)!important;color:#1b1407!important;box-shadow:0 10px 24px -10px #000;pointer-events:auto!important;z-index:900}
+html:root body header .v3-search{display:grid!important;place-items:center;position:fixed!important;right:21px;bottom:calc(104px + env(safe-area-inset-bottom,0px));width:52px!important;height:52px!important;margin:0!important;border-radius:50%;background:linear-gradient(180deg,#d4ad6d,#b88f52)!important;color:#1b1407!important;box-shadow:0 10px 24px -10px #000;pointer-events:auto!important;z-index:900}
+/* Büyüteç, Eko Can butonunun (mobil 66px / masaüstü 78px) tam üstünde, ortaları hizalı ve çakışmadan durur */
+@media(min-width:761px){html:root body header .v3-search{right:35px;bottom:calc(114px + env(safe-area-inset-bottom,0px))}}
 html:root body #sbtn{display:none!important}
 @media print{html:root body header .bar,html:root body header .v3-search{display:none!important}}
 /* Başlık görseli üstteki alanı kaplar; akan şerit üstte sabit kalır */
@@ -143,6 +145,7 @@ def load_reference(path):
     hm = re.search(r'<header\b[^>]*>.*?</header>', r, re.S)
     if not hm: sys.exit('HATA: referansta <header> yok')
     h = hm.group(0)
+    ref['header'] = h
     ref['nav'] = need_in(h, r'<nav\b[^>]*>.*?</nav>', 'nav')
     ref['search'] = need_in(h, r'<a class="v3-search".*?</svg></a>', 'arama ikonu')
     ref['ticker'] = need_in(h, r'<div class="v3-tkr"[^>]*id="v3tk".*?</div></div>', 'akan şerit')
@@ -182,12 +185,14 @@ def sync_blocks(s, ref, log):
                 hm = re.search(r'<head[^>]*>', s)
                 if not hm: raise ValueError('<head> bulunamadı')
                 at = hm.end()
-            elif id_ in TAIL_IDS or pos_anchor is None:
+            elif tag == 'script' or id_ in TAIL_IDS:
+                # betikler <head>'de çalışırsa gövde/üst çubuk henüz yoktur: her zaman gövdenin sonuna
                 at = s.rfind('</body>')
                 if at < 0: raise ValueError('</body> bulunamadı')
-                if id_ not in TAIL_IDS:                 # öncül yoksa <head> sonuna
-                    he = s.find('</head>')
-                    at = he if he >= 0 else at
+            elif pos_anchor is None:
+                he = s.find('</head>')
+                if he < 0: raise ValueError('</head> bulunamadı')
+                at = he
             else:
                 at = pos_anchor
             ins = ('\n' if id_ != 'boot-css' else '') + new
@@ -222,17 +227,9 @@ def convert(s, ref):
     hm = re.search(r'<header\b[^>]*>', s)
     h0, h1 = (hm.start() if hm else -1), s.find('</header>')
     if h0 < 0 or h1 < 0: raise ValueError('<header> bulunamadı')
-    hdr = s[h0:h1]
-    hdr = re.sub(r'<a class="v3-search".*?</svg></a>\s*', '', hdr, flags=re.S)
-    hdr = re.sub(r'<div class="v3-tkr"[^>]*id="v3tk".*?</div></div>', '', hdr, flags=re.S)
-    if re.search(r'<nav\b[^>]*>.*?</nav>', hdr, re.S):
-        hdr = re.sub(r'<nav\b[^>]*>.*?</nav>', lambda _m: ref['nav'], hdr, count=1, flags=re.S)
-    else:
-        raise ValueError('header içinde <nav> yok')
-    k = hdr.rfind('</div>')
-    if k < 0: raise ValueError('header içinde .bar kapanışı yok')
-    hdr = hdr[:k] + ref['search'] + '\n</div>' + ref['ticker']
-    s = s[:h0] + hdr + s[h1:]
+    # Başlığın tamamı referanstan: menü düğmesi, logo (gömülü resim), Eko-Log yazısı, menü, arama, akan şerit.
+    # Eski sayfalarda bunların bir kısmı yok / logo bağlantısı kırık olduğu için parça parça değil bütün alınır.
+    s = s[:h0] + ref['header'] + s[h1 + len('</header>'):]
     log.append('menü + arama + akan şerit')
     # Eko Can butonu
     s = re.sub(r'<a class="v3-fab".*?</span></a>\n?', '', s, flags=re.S)
