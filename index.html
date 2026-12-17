@@ -992,7 +992,7 @@ html.tm-anim,html.tm-anim *{transition:background-color .3s,color .3s,border-col
 <a class="brand-txt" href="#/">Eko-Log</a>
 <nav aria-label="Ana menü"><a href="simulasyon-merkezi.html">Simülasyon Merkezi</a><a href="#/meslekler">Meslekler</a><a href="ansiklopedi.html#/ansiklopedi">İktisadi Ansiklopedi</a><a href="#/piyasa">Veri ve Pariteler</a><a href="kalkinma/">Kalkınma</a><a href="#/yayin">Gazete ve Dergi</a><a href="gundem.html">Gündem</a><a href="#/etkinlik">Topluluk</a><a href="eko-bot.html">Eko Can</a><a href="#/katil">Katıl</a></nav>
 <a class="v3-search" id="v3-search" href="ansiklopedi.html#/sozluk" aria-label="Ara"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
-</div><div class="v3-tkr" id="v3tk" role="marquee" aria-label="Piyasa ve duyurular"><div class="v3-tkm"><span>USD <b data-v="usd">—</b></span><span>EUR <b data-v="eur">—</b></span><span>Politika Faizi <b data-v="fai">—</b></span><span>Enflasyon <b data-v="enf">—</b></span><span class="ann" data-ann hidden></span><span>USD <b data-v="usd">—</b></span><span>EUR <b data-v="eur">—</b></span><span>Politika Faizi <b data-v="fai">—</b></span><span>Enflasyon <b data-v="enf">—</b></span><span class="ann" data-ann hidden></span><span>USD <b data-v="usd">—</b></span><span>EUR <b data-v="eur">—</b></span><span>Politika Faizi <b data-v="fai">—</b></span><span>Enflasyon <b data-v="enf">—</b></span><span class="ann" data-ann hidden></span><span>USD <b data-v="usd">—</b></span><span>EUR <b data-v="eur">—</b></span><span>Politika Faizi <b data-v="fai">—</b></span><span>Enflasyon <b data-v="enf">—</b></span><span class="ann" data-ann hidden></span><span>USD <b data-v="usd">—</b></span><span>EUR <b data-v="eur">—</b></span><span>Politika Faizi <b data-v="fai">—</b></span><span>Enflasyon <b data-v="enf">—</b></span><span class="ann" data-ann hidden></span><span>USD <b data-v="usd">—</b></span><span>EUR <b data-v="eur">—</b></span><span>Politika Faizi <b data-v="fai">—</b></span><span>Enflasyon <b data-v="enf">—</b></span><span class="ann" data-ann hidden></span></div></div></header>
+</div><div class="v3-tkr" id="v3tk" role="marquee" aria-label="Piyasa ve duyurular"><div class="v3-tkm"></div></div></header>
 <script id="drawer-menu-js">
 (function(){
 var D=document,R=D.documentElement,H=D.getElementById('site-hd')||D.querySelector('header'),nav=H&&H.querySelector('nav'),btn=D.getElementById('mbtn'),logo=H&&H.querySelector('.brand img');
@@ -12817,6 +12817,7 @@ html body.hasann header,html body:not(.hasann) header{top:0!important;padding-to
 .v3-tkm>span::after{content:"";width:4px;height:4px;border-radius:50%;background:#5f7d73;margin:0 26px}
 .v3-tkm b{color:#fff;font-weight:600}
 .v3-tkm>span.ann{color:var(--v3-gold)}
+.v3-tkm i{font-style:normal;font-size:12px;font-weight:600;color:#9db0a8}.v3-tkm i.pos{color:#4fd6ae}.v3-tkm i.neg{color:#ff8f8f}
 .v3-tkm>span[hidden]{display:none}
 @keyframes v3mq{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.v3-tkm{animation:none}.v3-tkr{overflow-x:auto}}
@@ -12858,21 +12859,42 @@ html body .dm-panel [class*="theme"],html body .dm-panel .dm-ft{border-top:1px s
   var tk=document.getElementById('v3tk');if(!tk)return;
   function tx(e){return e?(e.textContent||'').trim():''}
   function fx(v){var m=/^(\d[\d.]*)(?:,(\d+))?$/.exec(v);return m?(m[1]+(m[2]?','+m[2].slice(0,2):'')):v}
-  function setAll(k,v){if(!v)return;[].forEach.call(tk.querySelectorAll('[data-v="'+k+'"]'),function(e){e.textContent=v})}
-  function pct(v){return v&&v!=='—'&&v.indexOf('%')<0?'%'+v:v}
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  /* Şerit, ana sayfadaki “Veri ve Pariteler” kartından beslenir. Değeri olmayan kalem gösterilmez ("—" yok);
+     son gelen değerler 24 saat boyunca tarayıcıda saklanır, ağ yavaşken ya da yanıt gelmezken şerit boş kalmaz. */
+  var DEF=[['USD','row','USD','','',0],['EUR','row','EUR','','',0],['GBP','row','GBP','','',0],['Gram Altın','row','Gram altın','₺','',0],['Bitcoin','row','Bitcoin','$','',0],['Politika Faizi','gs','fai','','%',1],['Enflasyon','gs','enf','','%',1]];
+  var KEY='eko_tk2',TTL=864e5,cache={};try{cache=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){cache={}}
+  function rowOf(name){var out=null;[].forEach.call(document.querySelectorAll('#rows tr'),function(r){var c=r.cells;if(!c||c.length<2)return;var ic=c[0].querySelector('.ic'),n=tx(c[0]).slice(ic?tx(ic).length:0).replace(/\s*\(.*\)\s*$/,'').trim();if(n.toLowerCase()===name.toLowerCase())out=c});return out}
+  function live(d){
+    var v,c='',k='';
+    if(d[1]==='row'){var c3=rowOf(d[2]);if(!c3)return null;v=tx(c3[1]);if(!v||v==='—')return null;v=fx(v);
+      var ch=c3[2]?tx(c3[2]).replace(/\s+/g,''):'';if(ch&&ch!=='—'&&/\d/.test(ch)){var neg=/^-|−/.test(ch);c=(neg?'▼':'▲')+ch.replace(/^[+\-−]/,'');k=neg?'neg':'pos'}}
+    else{v=tx(document.querySelector('#gs .gsi[data-k="'+d[2]+'"] b'));if(!v||v==='—')return null;if(v.indexOf('%')<0)v='%'+v}
+    return {v:v,c:c,k:k}
+  }
+  var sig='',m=tk.querySelector('.v3-tkm');
+  function paint(items,ann){
+    var parts=items.map(function(x){return '<span>'+esc(x.l)+' <b>'+esc(x.p+x.v)+'</b>'+(x.c?' <i class="'+x.k+'">'+esc(x.c)+'</i>':'')+'</span>'});
+    if(ann)parts.push('<span class="ann">'+esc(ann)+'</span>');
+    if(!parts.length)parts.push('<span>Eko-Log · İnönü Üniversitesi Ekonomi ve Diyalog Topluluğu</span>');
+    var G=parts.join('');m.innerHTML=G+G;
+    var w=(m.scrollWidth/2)||1,n=Math.max(1,Math.ceil((window.innerWidth+60)/w));
+    m.innerHTML=new Array(2*n+1).join(G);
+    m.style.animationDuration=Math.max(30,Math.round(w*n/55))+'s';
+  }
   function upd(){
-    var usd='—',eur='—';
-    [].forEach.call(document.querySelectorAll('#rows tr'),function(r){
-      var c=r.cells;if(!c||c.length<2)return;var n=tx(c[0]);
-      if(/^USD/.test(n))usd=fx(tx(c[1]));else if(/^EUR/.test(n))eur=fx(tx(c[1]));
+    var now=Date.now(),items=[],dirty=false;
+    DEF.forEach(function(d){
+      var r=live(d),k=d[2];
+      if(r){var o=cache[k];if(!o||o.v!==r.v||o.c!==r.c){cache[k]={v:r.v,c:r.c,k:r.k,t:now};dirty=true}else if(now-o.t>6e4){o.t=now;dirty=true}}
+      var o2=cache[k];if(o2&&now-o2.t<TTL)items.push({l:d[0],p:d[3],v:o2.v,c:o2.c,k:o2.k});
     });
-    function g(k){return tx(document.querySelector('#gs .gsi[data-k="'+k+'"] b'))||'—'}
-    setAll('usd',usd);setAll('eur',eur);setAll('fai',pct(g('fai')));setAll('enf',pct(g('enf')));
+    if(dirty)try{localStorage.setItem(KEY,JSON.stringify(cache))}catch(e){}
     // duyurular
-    var a=document.getElementById('ann'),items=[];
-    if(a){[].forEach.call(a.querySelectorAll('span>b:not(.annclone)>b'),function(b){var t=tx(b);if(t)items.push(t)})}
-    var txt=items.join('  •  ');
-    [].forEach.call(tk.querySelectorAll('[data-ann]'),function(e){if(txt){if(e.textContent!==txt)e.textContent=txt;e.hidden=false}else e.hidden=true});
+    var a=document.getElementById('ann'),an=[];
+    if(a){[].forEach.call(a.querySelectorAll('span>b:not(.annclone)>b'),function(b){var t=tx(b);if(t)an.push(t)})}
+    var ann=an.join('  •  '),sg=items.map(function(x){return x.l+x.p+x.v+x.c}).join('|')+'#'+ann;
+    if(sg!==sig){sig=sg;paint(items,ann)}
   }
   upd();
   ['rows','gs','ann'].forEach(function(id){var e=document.getElementById(id);if(e)new MutationObserver(upd).observe(e,{childList:true,subtree:true,characterData:true})});
@@ -13103,6 +13125,8 @@ html body .ub .ub-s:nth-child(5){background-image:url("https://images.pexels.com
 @media(max-width:760px){html body .ub .ub-n{left:12px;right:12px;gap:5px}html body .ub .ub-n button{font-size:11px;min-width:0}}
 html body .ub .ub-n{display:flex!important;flex-wrap:nowrap!important}
 html body .ub .ub-n button{flex:1 1 auto!important;min-width:0!important;white-space:nowrap;overflow-wrap:normal!important}
+/* Alt çubuk: yazılar kaldırıldı, yalnızca ince çubuklar kalır (sayfa adı zaten ilgili sayfada yazıyor). Metin erişilebilirlik için DOM'da durur. */
+html body .ub .ub-n button{font-size:0!important;line-height:0!important;color:transparent!important;padding:14px 0!important;min-height:0!important}
 @media(max-width:760px){html body .ub .ub-n{right:76px!important;gap:4px!important}html body .ub .ub-n button{font-size:10.5px!important;padding-left:0!important;padding-right:0!important}}
 html body .ub .ub-n button{flex:1 1 0!important;width:0!important;text-align:center!important}
 @media(max-width:760px){html body .ub .ub-n{left:12px!important;right:12px!important;gap:5px!important}html body .ub .ub-n button{font-size:11px!important;letter-spacing:-.02em}}
