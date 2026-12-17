@@ -1847,7 +1847,8 @@ function norm(src){
   x.ft={};FT_IDS.forEach(k=>{x.ft[k]=!(s.ft&&s.ft[k]===false)});
   x.pw={on:!!(s.pw&&s.pw.on===true),code:String((s.pw&&s.pw.code)||'')};
   x.sp=(()=>{const q=(s.sp&&typeof s.sp==='object')?s.sp:{},t=(v,d)=>{v=String(v==null?'':v).trim();return v||d};return{on:q.on===true,ad:t(q.ad,'Sorbil'),url:t(q.url,''),etiket:t(q.etiket,'Sponsor'),baslik:t(q.baslik,'Eksiklerini Sorbil ile kapat'),dugme:t(q.dugme,'Sorbil’de eksiklerimi kapat'),lab:q.lab!==false,sim:q.sim!==false,slogan:t(q.slogan,'').slice(0,120),hakkinda:t(q.hakkinda,'').slice(0,2000),maddeler:(Array.isArray(q.maddeler)?q.maddeler:[]).map(v=>String(v==null?'':v).trim()).filter(Boolean).slice(0,10).map(v=>v.slice(0,160))}})();
-  x.sorbil={on:!(s.sorbil&&s.sorbil.on===false)};
+  x.sorbil={on:!(s.sorbil&&s.sorbil.on===false),logo:String((s.sorbil&&s.sorbil.logo)||'').trim().slice(0,300)};
+  x.spc={img:String((s.spc&&s.spc.img)||'').trim().slice(0,300)};
   x.sps=(Array.isArray(s.sps)?s.sps:[]).filter(it=>it&&typeof it==='object').slice(0,12).map(it=>{const t=(v,m)=>String(v==null?'':v).trim().slice(0,m);return{id:t(it.id,40)||uid(),on:it.on!==false,ad:t(it.ad,60),etiket:t(it.etiket,30),slogan:t(it.slogan,140),hakkinda:t(it.hakkinda,1500),url:t(it.url,300),dugme:t(it.dugme,40),logo:t(it.logo,300),maddeler:(Array.isArray(it.maddeler)?it.maddeler:[]).map(v=>t(v,160)).filter(Boolean).slice(0,8)}});
   x.yz=(Array.isArray(s.yz)?s.yz:[]).filter(it=>it&&typeof it==='object');x.yz.forEach(it=>{if(it.id==null||it.id==='')it.id=uid();it.id=String(it.id)});
   x.xc=normXc(s.xc);
@@ -2097,6 +2098,7 @@ function summarize(){
    FT_IDS.forEach(k=>{if((a.ft||{})[k]!==(b.ft||{})[k])out.push('Özellik “'+FT_NAME[k]+'” '+(b.ft[k]?'sitede açılacak':'sitede kapatılacak'))});
    {const pa=a.pw||{},pb=b.pw||{};if(!!pa.on!==!!pb.on)out.push('Laboratuvar şifresi '+(pb.on?'açılacak':'kapatılacak'));else if((pa.code||'')!==(pb.code||''))out.push('Laboratuvar şifresi değiştirilecek')}
    if(((a.sorbil||{}).on!==false)!==((b.sorbil||{}).on!==false))out.push('Sponsorlarımız sayfasında Sorbil bölümü '+(((b.sorbil||{}).on!==false)?'açılacak':'kapatılacak'));
+   if(((a.spc||{}).img||'')!==((b.spc||{}).img||'')||((a.sorbil||{}).logo||'')!==((b.sorbil||{}).logo||''))out.push('Sponsor sayfasındaki fotoğraflar değişti');
    if(JSON.stringify(a.sps||[])!==JSON.stringify(b.sps||[]))out.push('Sponsorlarımız sayfasındaki sponsor listesi değişti');
    {const sa=a.sp||{},sb=b.sp||{};if(!!sa.on!==!!sb.on)out.push('Sponsorluk ('+(sb.ad||'Sorbil')+') '+(sb.on?'sitede açılacak':'sitede kapatılacak'));else if(JSON.stringify(sa)!==JSON.stringify(sb))out.push('Sponsorluk ayarları değiştirilecek')}
   SAYI_KEYS.forEach(k=>{if(a.sayi[k]!==b.sayi[k])out.push(sayiAd(k,b)+' sayı numarası: '+(b.sayi[k]||'otomatik'))});
@@ -2213,7 +2215,7 @@ VIEWS.ustkart=()=>{
       return h('div',{class:'fld'},h('span',{class:'lab',text:etiket}),i)};
     const kart=h('div',{class:'panel'},h('h3',{text:ad+' kartı'}),alan('h','Başlık',bas),alan('p','Açıklama',metin),alan('b','Düğme yazısı',dugme),alan('l','Gideceği sayfa',link));
     if(n){const vekil={get img(){return S.work.i['ust-'+n]||''},set img(v){if(v)S.work.i['ust-'+n]=v;else delete S.work.i['ust-'+n]}};
-      kart.append(h('div',{class:'fld'},h('span',{class:'lab',text:'Fotoğraf'}),mediaField(vekil,'img'),
+      kart.append(h('div',{class:'fld'},h('span',{class:'lab',text:'Fotoğraf'}),mediaField(vekil,'img',null,{crop:{ratio:4/3,title:'Kart fotoğrafını kırp'}}),
         h('span',{class:'hint',text:n===2?'Fotoğraf seçmezsen en güncel fotoğraflı gazete ya da dergi yazısının kapağı çıkar.':'Fotoğraf seçmezsen hazır fotoğraf kalır.'})));}
     if(n===5)kart.append(h('p',{class:'hint',text:'Bu kart şu an '+(((S.work.pg||{}).sponsorluk!==false)?'AÇIK.':'KAPALI; sitede görünmez.')+' Açıp kapatmak için Etkinlikler → Sponsorlar anahtarını (ya da Sponsorlarımız sayfası ekranındaki anahtarı) kullan.'}));
     root.append(kart);
@@ -2227,7 +2229,7 @@ VIEWS.ustkart=()=>{
     root.append(h('div',{class:'panel'},h('h3',{text:'Ek kart '+(sira+1)}),
       alan('t','Alttaki bardaki kısa ad (zorunlu)','Etkinlik'),alan('h','Başlık (zorunlu)','Bahar Zirvesi'),alan('p','Açıklama','Kısa bir cümle'),
       alan('b','Düğme yazısı','İncele'),alan('l','Gideceği sayfa','#/etkinlik'),
-      h('div',{class:'fld'},h('span',{class:'lab',text:'Fotoğraf'}),mediaField(vekil,'img')),
+      h('div',{class:'fld'},h('span',{class:'lab',text:'Fotoğraf'}),mediaField(vekil,'img',null,{crop:{ratio:4/3,title:'Kart fotoğrafını kırp'}})),
       h('button',{class:'btn sm ghost',type:'button',text:'Bu kartı sil',onclick:()=>{ekler.splice(sira,1);delete S.work.i[anahtar];if(!ekler.length)delete S.work.ust.ek;touch();render()}})));
   });
   if(ekler.length<3)root.append(h('button',{class:'btn solid',type:'button',text:'+ Yeni kart ekle',onclick:()=>{
@@ -2376,13 +2378,40 @@ function addItem(key){
   if(S.view!==key){location.hash='#/'+key;S.mode[key]='detail'}else render();
   setTimeout(()=>{const f=$('.detail input[type=text],.detail textarea');if(f)f.focus()},60);
 }
-function mediaField(item,field,onPick){
+async function cropImage(file,o){
+  o=o||{};const ratio=o.ratio||1,round=!!o.round,url=URL.createObjectURL(file);
+  try{
+    const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
+    const iw=img.naturalWidth,ih=img.naturalHeight,fw=ratio>=1?300:Math.round(300*ratio),fh=ratio>=1?Math.round(300/ratio):300,base=Math.max(fw/iw,fh/ih);
+    let z=1,ox=0,oy=0,d0=0,z0=1;const P=new Map();
+    const stage=h('div',{style:'position:relative;width:'+fw+'px;height:'+fh+'px;margin:0 auto;overflow:hidden;background:#000;border-radius:8px;touch-action:none;cursor:grab;user-select:none'});
+    const im=h('img',{src:url,alt:'',draggable:'false'});
+    stage.append(im,h('div',{style:'position:absolute;inset:0;pointer-events:none;'+(round?'border-radius:50%;box-shadow:0 0 0 999px rgba(0,0,0,.6);outline:2px solid #fff;outline-offset:-2px':'box-shadow:inset 0 0 0 2px rgba(255,255,255,.85)')}));
+    const sl=h('input',{type:'range',min:'1',max:'4',step:'0.01',value:'1','aria-label':'Yakınlaştır',style:'width:100%;margin-top:14px'});
+    const paint=()=>{const sc=base*z,mx=Math.max(0,(iw*sc-fw)/2),my=Math.max(0,(ih*sc-fh)/2);ox=Math.min(mx,Math.max(-mx,ox));oy=Math.min(my,Math.max(-my,oy));
+      im.style.cssText='position:absolute;left:50%;top:50%;width:'+iw+'px;height:'+ih+'px;max-width:none;pointer-events:none;transform:translate(calc(-50% + '+ox+'px),calc(-50% + '+oy+'px)) scale('+sc+')'};
+    const dist=()=>{const a=[...P.values()];return Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])};
+    stage.addEventListener('pointerdown',e=>{stage.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===2){d0=dist();z0=z}});
+    stage.addEventListener('pointermove',e=>{const p=P.get(e.pointerId);if(!p)return;if(P.size===1){ox+=e.clientX-p[0];oy+=e.clientY-p[1]}P.set(e.pointerId,[e.clientX,e.clientY]);
+      if(P.size===2&&d0){z=Math.min(4,Math.max(1,z0*dist()/d0));sl.value=z}paint()});
+    const up=e=>{P.delete(e.pointerId);d0=0};stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+    stage.addEventListener('wheel',e=>{e.preventDefault();z=Math.min(4,Math.max(1,z*(e.deltaY<0?1.08:.93)));sl.value=z;paint()},{passive:false});
+    sl.addEventListener('input',()=>{z=+sl.value;paint()});paint();
+    const r=await modal({title:o.title||'Fotoğrafı kırp',body:h('div',{},stage,sl,h('p',{class:'hint',text:'Sürükleyerek konumlandır; parmakla, fare tekeriyle ya da çubukla yakınlaştır.'})),actions:[{label:'Vazgeç',value:'no',cls:'ghost'},{label:'Kullan',value:'ok',cls:'solid'}]});
+    if(r!=='ok')return null;
+    const sc=base*z,sx=iw/2-(fw/2+ox)/sc,sy=ih/2-(fh/2+oy)/sc,W=round?640:(ratio>=1?1200:Math.round(1200*ratio)),H=round?640:(ratio>=1?Math.round(1200/ratio):1200);
+    const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(img,sx,sy,fw/sc,fh/sc,0,0,W,H);
+    const blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.9));
+    return new File([blob],'kirpilmis.jpg',{type:'image/jpeg'});
+  }finally{URL.revokeObjectURL(url)}
+}
+function mediaField(item,field,onPick,opts){
   const box=h('div',{class:'media'});
   const draw=()=>{
     box.replaceChildren();const p=item[field];
     const pick=async()=>{
-      const f=await chooseFile('image/*');if(!f)return;
-      try{item[field]=await processImage(f);draw();touch();onPick&&onPick()}
+      const f0=await chooseFile('image/*');if(!f0)return;
+      try{let f=f0;if(opts&&opts.crop){f=await cropImage(f0,opts.crop);if(!f)return}item[field]=await processImage(f);draw();touch();onPick&&onPick()}
       catch(e){toast('Fotoğraf okunamadı. JPG, PNG ya da WebP dene.')}
     };
     if(p){box.append(h('img',{class:'mimg',src:imgSrc(p),alt:''}),
@@ -4993,6 +5022,7 @@ function collectRefs(w){
   [...w.n,...(w.dg||[]),...(w.yy||[]),...(w.yy||[]).flatMap(p=>p.yazilar||[]),...w.e,...(w.fme||[]),...(w.konf||[]),...(w.yz||[]),...w.c.gallery,...w.c.archive,...w.c.team].forEach(x=>{if(x&&x.img)s.add(x.img);if(x&&Array.isArray(x.imgs))x.imgs.forEach(q=>q&&s.add(q));if(x&&Array.isArray(x.a))x.a.forEach(y=>{if(y&&y.img)s.add(y.img);if(y&&Array.isArray(y.imgs))y.imgs.forEach(q=>q&&s.add(q))})});
   if(w.yb){if(w.yb.img)s.add(w.yb.img);(w.yb.imgs||[]).forEach(q=>q&&s.add(q))}
   Object.values(w.i).forEach(p=>p&&s.add(p));
+  (w.sps||[]).forEach(o=>{if(o&&o.logo)s.add(o.logo)});if(w.sorbil&&w.sorbil.logo)s.add(w.sorbil.logo);if(w.spc&&w.spc.img)s.add(w.spc.img);
   return[...s].filter(isSafePath);
 }
 async function startPublish(){
@@ -6178,19 +6208,22 @@ VIEWS.sponsorlar=()=>{
   root.append(h('div',{class:'panel'},h('label',{class:'switch'},sw,h('span',{class:'tr'}),st),
     h('p',{class:'hint',text:'Sayfayı ve ana sayfadaki 6. kutuyu birlikte açar ya da kapatır. Kapalıyken ikisi de ziyaretçilere görünmez.'}),
     h('h3',{text:'Açıkken ana sayfada 6. kutu böyle görünür'}),
-    h('div',{style:'border-radius:14px;max-width:460px;min-height:170px;padding:18px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;background:linear-gradient(0deg,#0b0b0f 5%,rgba(11,11,15,.55)),url(https://cdn.pixabay.com/photo/2018/01/19/07/57/shaking-hands-3091906_1280.jpg) center/cover'},
+    h('div',{style:'border-radius:14px;max-width:460px;min-height:170px;padding:18px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;background:linear-gradient(0deg,#0b0b0f 5%,rgba(11,11,15,.55)),url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201200%20900'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Cdefs%3E%3CradialGradient%20id='g'%20cx='50%25'%20cy='40%25'%20r='70%25'%3E%3Cstop%20offset='0'%20stop-color='%2314407a'/%3E%3Cstop%20offset='.55'%20stop-color='%230c2a24'/%3E%3Cstop%20offset='1'%20stop-color='%230b0b0f'/%3E%3C/radialGradient%3E%3Cfilter%20id='b'%20x='-50%25'%20y='-50%25'%20width='200%25'%20height='200%25'%3E%3CfeGaussianBlur%20stdDeviation='30'/%3E%3C/filter%3E%3Cpattern%20id='d'%20width='44'%20height='44'%20patternUnits='userSpaceOnUse'%3E%3Ccircle%20cx='2'%20cy='2'%20r='1.5'%20fill='%23fff'%20fill-opacity='.1'/%3E%3C/pattern%3E%3C/defs%3E%3Crect%20width='1200'%20height='900'%20fill='url(%23g)'/%3E%3Crect%20width='1200'%20height='900'%20fill='url(%23d)'/%3E%3Cg%20transform='translate(600%20380)%20scale(.62)%20translate(-600%20-360)'%3E%3Ccircle%20cx='500'%20cy='360'%20r='210'%20fill='%23006ef5'%20fill-opacity='.4'%20filter='url(%23b)'/%3E%3Ccircle%20cx='700'%20cy='360'%20r='210'%20fill='%23d6bc84'%20fill-opacity='.28'%20filter='url(%23b)'/%3E%3Cpath%20d='M600%20198.5A190%20190%200%200%201%20600%20521.5A190%20190%200%200%201%20600%20198.5Z'%20fill='%23fff'%20fill-opacity='.14'/%3E%3Ccircle%20cx='500'%20cy='360'%20r='190'%20fill='none'%20stroke='%234d94ff'%20stroke-width='4'/%3E%3Ccircle%20cx='700'%20cy='360'%20r='190'%20fill='none'%20stroke='%23d6bc84'%20stroke-width='4'/%3E%3Ccircle%20cx='500'%20cy='360'%20r='140'%20fill='none'%20stroke='%234d94ff'%20stroke-opacity='.35'%20stroke-width='2'/%3E%3Ccircle%20cx='700'%20cy='360'%20r='140'%20fill='none'%20stroke='%23d6bc84'%20stroke-opacity='.35'%20stroke-width='2'/%3E%3Ccircle%20cx='600'%20cy='198.5'%20r='9'%20fill='%23fff'/%3E%3Ccircle%20cx='600'%20cy='521.5'%20r='9'%20fill='%23fff'/%3E%3Ccircle%20cx='310'%20cy='360'%20r='7'%20fill='%234d94ff'/%3E%3Ccircle%20cx='890'%20cy='360'%20r='7'%20fill='%23d6bc84'/%3E%3Ccircle%20cx='1010'%20cy='190'%20r='4'%20fill='%23fff'%20fill-opacity='.6'/%3E%3Ccircle%20cx='170'%20cy='560'%20r='4'%20fill='%23fff'%20fill-opacity='.6'/%3E%3Ccircle%20cx='930'%20cy='640'%20r='3'%20fill='%23fff'%20fill-opacity='.5'/%3E%3C/g%3E%3C/svg%3E") center top/cover'},
       h('b',{text:k5.h,style:'font:800 24px/1.1 system-ui'}),h('span',{text:k5.p,style:'font-size:14px;color:#d4d4dc'}),h('span',{text:k5.b+' →',style:'align-self:flex-start;background:#006ef5;border-radius:999px;padding:8px 16px;font:700 13px system-ui'})),
     h('p',{class:'hint',text:'Kutunun yazı ve fotoğrafını “Ana sayfa kayan kartlar” bölümünden değiştirebilirsin.'})));
   if(!w.sorbil)w.sorbil={on:true};
   const son=w.sorbil.on!==false,sck=h('input',{type:'checkbox',checked:son,'aria-label':'Sorbil bölümünü sayfada göster'}),sst=h('span',{class:'xp-st '+(son?'on':'off'),text:son?'Açık':'Kapalı'});
   sck.addEventListener('change',()=>{w.sorbil.on=sck.checked;sst.textContent=sck.checked?'Açık':'Kapalı';sst.className='xp-st '+(sck.checked?'on':'off');touch();toast(sck.checked?'Sorbil bölümü açıldı. Yayınlayınca sayfada görünür.':'Sorbil bölümü kapatıldı. Yayınlayınca sayfadan kalkar.')});
   root.append(h('div',{class:'panel'},h('h3',{text:'Sorbil bölümü'}),h('label',{class:'switch'},sck,h('span',{class:'tr'}),sst),h('p',{class:'hint',text:'Kapalıyken Sorbil’in tanıtımı, fiyatları ve düğmeleri sponsor sayfasında görünmez.'})));
+  root.append(h('div',{class:'panel'},h('h3',{text:'Fotoğraflar'}),
+    h('div',{class:'fld'},h('span',{class:'lab',text:'Sorbil profil fotoğrafı'}),mediaField(w.sorbil,'logo',null,{crop:{ratio:1,round:true,title:'Profil fotoğrafını kırp'}}),h('span',{class:'hint',text:'Boşsa “S” simgesi görünür.'})),
+    (()=>{if(!w.spc)w.spc={img:''};return h('div',{class:'fld'},h('span',{class:'lab',text:'Sayfa kapak fotoğrafı'}),mediaField(w.spc,'img',null,{crop:{ratio:3/2,title:'Kapak fotoğrafını kırp'}}),h('span',{class:'hint',text:'Sponsor sayfasının en üstünde görünür. Boşsa hazır fotoğraf kalır.'}))})()));
   const list=h('div',{class:'stack'});
   const draw=()=>{
     list.replaceChildren();
     w.sps.forEach((o,i)=>{
       const prev=h('div'),redraw=()=>{
-        const logo=o.logo?h('img',{src:imgSrc(o.logo),alt:'',style:'width:56px;height:56px;object-fit:contain;background:#fff;border-radius:12px;border:1px solid #e0d8c6'}):h('div',{text:(o.ad||'?').slice(0,1).toUpperCase(),style:'width:56px;height:56px;border-radius:12px;background:#006ef5;color:#fff;display:grid;place-items:center;font:800 24px system-ui'});
+        const logo=o.logo?h('img',{src:imgSrc(o.logo),alt:'',style:'width:56px;height:56px;object-fit:cover;background:#fff;border-radius:50%;border:1px solid #e0d8c6'}):h('div',{text:(o.ad||'?').slice(0,1).toUpperCase(),style:'width:56px;height:56px;border-radius:50%;background:#006ef5;color:#fff;display:grid;place-items:center;font:800 24px system-ui'});
         prev.replaceChildren(h('div',{style:'background:#fff;color:#141d2b;border:1px solid #e0d8c6;border-radius:18px;padding:16px;max-width:420px'},
           logo,h('div',{text:o.ad||'Sponsor adı',style:'font:800 20px/1.2 system-ui;margin:10px 0 2px'}),
           h('span',{text:o.etiket||'Sponsor',style:'font:700 11px system-ui;letter-spacing:.06em;text-transform:uppercase;color:#006ef5'}),
@@ -6208,7 +6241,7 @@ VIEWS.sponsorlar=()=>{
         area('Sponsor hakkında (yalnızca sponsordan aldığın bilgilerle yaz)','hakkinda',4,1500,()=>o.hakkinda||'',v=>{o.hakkinda=v.trim()}),
         area('Öne çıkanlar (her satıra bir madde, en fazla 8)','maddeler',3,1200,()=>(o.maddeler||[]).join('\n'),v=>{o.maddeler=v.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).slice(0,8)}),
         fld('Bağlantı (https://…)','url',300,'https://'),fld('Düğme metni','dugme',40,'Ziyaret et'),
-        h('div',{class:'fld'},h('span',{class:'lab',text:'Logo'}),mediaField(o,'logo',redraw),h('span',{class:'hint',text:'Logo beyaz zeminli kutuda gösterilir.'})),
+        h('div',{class:'fld'},h('span',{class:'lab',text:'Profil fotoğrafı'}),mediaField(o,'logo',redraw,{crop:{ratio:1,round:true,title:'Profil fotoğrafını kırp'}}),h('span',{class:'hint',text:'Yuvarlak profil olarak görünür. Yüklerken kırpabilir, yakınlaştırabilirsin.'})),
         h('h3',{text:'Sayfada böyle görünür'}),prev,
         h('div',{class:'row'},h('button',{class:'btn sm',type:'button',text:'↑ Yukarı',onclick:()=>mv(-1)}),h('button',{class:'btn sm',type:'button',text:'↓ Aşağı',onclick:()=>mv(1)}),
           h('button',{class:'btn sm ghost',type:'button',text:'Sponsoru sil',onclick:async()=>{if(!await ask('Sponsoru sil','“'+(o.ad||'Bu sponsor')+'” sayfadan kalkar. Yayınlamadan sitede bir şey değişmez.','Sil',true))return;w.sps.splice(i,1);touch();draw()}}))));
