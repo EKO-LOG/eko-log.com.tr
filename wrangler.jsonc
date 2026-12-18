@@ -2,17 +2,13 @@
   "name": "eko-bot",
   "main": "worker.js",
   "compatibility_date": "2025-06-01",
-  "ai": { "binding": "AI" }
+  "ai": { "binding": "AI" },
 
-  // KV şimdilik KAPALI: "BURAYA_RL_ID" gibi sahte id ile `wrangler deploy` HATA verir ve Worker hiç yayına çıkmaz
-  // (sitedeki "Worker'a ulaşılamadı" hatasının asıl sebebi buydu). Worker KV olmadan da çalışır (RSS çekme dahil);
-  // yalnızca hız sınırı ve önbellek devre dışı kalır.
-  // KV istersen: npx wrangler kv namespace create RL   ve   npx wrangler kv namespace create LOG
-  // çıkan GERÇEK id'leri yazıp aşağıdaki bloğun yorumunu kaldır:
-  // ,"kv_namespaces": [
-  //   { "binding": "RL",  "id": "GERCEK_RL_ID" },
-  //   { "binding": "LOG", "id": "GERCEK_LOG_ID" }
-  // ]
+  // KV: hız sınırı, önbellek ve kayıt (kütüphane) için. Gerçek namespace: eko-can-kayit
+  "kv_namespaces": [
+    { "binding": "RL", "id": "0984984dff6349ba976f0db0a721d5ee" },
+    { "binding": "LOG", "id": "0984984dff6349ba976f0db0a721d5ee" }
+  ]
 
-  // Yapay zekâ: ANTHROPIC_API_KEY'i Cloudflare panelinde Secret olarak ekle, worker.js'de YAPAY_ZEKA=true yap.
+  // Gizli anahtarlar (ANTHROPIC_API_KEY vb.) dosyaya yazılmaz, Cloudflare panelinde Secret olarak eklenir.
 }
