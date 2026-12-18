@@ -7295,7 +7295,7 @@ if(ready)on();else setTimeout(()=>{if(!ready){ready=true;on()}},4000);
 (()=>{
 const EV=['etkinlik','fikir','fikir-canli','fikir-etkinlik','fikir-turler','yatay','konferanslar','projeler','girisimcilik','yazarlar','bm-calistayi','sponsorluk'],EP=['kavram','ilanlar','cv','tahmin','profil','paylas','a-grubu','mevzuat','ulke','turkiye','grafikokuma','urun','mutfak','ceviri','arastirma','ikalgoritma'],XL={'a-grubu':'a-grubu/','mevzuat':'mevzuat/','bm-calistayi':'bm-calistayi.html','sponsorluk':'sponsorluk.html'},FIK=['fikir-canli','fikir-etkinlik','fikir-turler'];
 const C=()=>window.EKO_C||{},adm=()=>document.body.classList.contains('adm');
-const raw=id=>{const c=C();if(id==='yatay')return!(c.yb&&c.yb.on===false);if(id==='yazarlar'||id==='bm-calistayi')return !!(c.pg&&c.pg[id]===true);if(EV.includes(id))return!(c.pg&&c.pg[id]===false);if(EP.includes(id))return!(c.xp&&c.xp[id]===false);return true};
+const raw=id=>{const c=C();if(id==='sponsorluk')return true;if(id==='yatay')return!(c.yb&&c.yb.on===false);if(id==='yazarlar'||id==='bm-calistayi')return !!(c.pg&&c.pg[id]===true);if(EV.includes(id))return!(c.pg&&c.pg[id]===false);if(EP.includes(id))return!(c.xp&&c.xp[id]===false);return true};
 const on=id=>raw(id)&&(FIK.includes(id)?raw('fikir'):true);
 function shut(id,closed){
   const p=document.getElementById('p-'+id),c=p&&p.querySelector('.content');if(!c)return;
@@ -12953,11 +12953,11 @@ var D=document;
 function el(t,c,x){var e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function SP(){return (window.EKO_C&&window.EKO_C.sp)||{}}
 function okUrl(u){return /^https:\/\/\S+$/i.test(u||'')}
-function acik(){var q=SP();return q.on===true&&okUrl(q.url)}
+function acik(){return true}
 function adm(){return D.body&&D.body.classList.contains('adm')}
 function ad(){return String(SP().ad||'Sorbil')}
 function etiket(){return String(SP().etiket||'Sponsor')}
-function go(kaynak){var u=String(SP().url||'#'),s=u.indexOf('?')>-1?'&':'?';return okUrl(u)?u+s+'utm_source=eko-log&utm_medium=sponsor&utm_campaign=tanitim&utm_content='+encodeURIComponent(kaynak):'#'}
+function go(kaynak){var u=String(SP().url||'');if(!okUrl(u))u='https://www.sorbil.org/';var s=u.indexOf('?')>-1?'&':'?';return okUrl(u)?u+s+'utm_source=eko-log&utm_medium=sponsor&utm_campaign=tanitim&utm_content='+encodeURIComponent(kaynak):'#'}
 T.sponsorluk='Sponsorluk';T.sorbil='Sorbil';
 
 var CSS='.sp-chip{display:inline-block;font:700 10px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;border:1px solid #a86d00;color:#a86d00;border-radius:4px;padding:3px 6px}'
@@ -13446,7 +13446,7 @@ function play(){clearInterval(t);t=setInterval(function(){go(nxt())},6000)}
 [].forEach.call(sl,function(e,i){e.style.cursor='pointer';e.addEventListener('click',function(ev){if(!ev.target.closest('a'))location.href=e.querySelector('.ub-t a').getAttribute('href')})});
 [].forEach.call(bt,function(b,i){b.onclick=function(){go(i);play()}});go(0);play();
 /* 6. kutu (Sponsorlarımız): yönetimde Etkinlikler → Sponsorlar anahtarı kapatılırsa gizlenir (content.json → pg.sponsorluk === false) */
-function spon(){var c=window.EKO_C||{},on=!(c.pg&&c.pg.sponsorluk===false),s=sl[5],b=bt[5];if(!s||!b||s.hidden===!on)return;s.hidden=!on;b.hidden=!on;if(!on&&n===5){go(0);play()}}
+function spon(){var c=window.EKO_C||{},on=true,s=sl[5],b=bt[5];if(!s||!b||s.hidden===!on)return;s.hidden=!on;b.hidden=!on;if(!on&&n===5){go(0);play()}}
 spon();document.addEventListener('eko:ready',spon);setTimeout(spon,800);setTimeout(spon,2500);
 /* Yönetimden eklenen kartlar: slayt ve bar düğmesi ekler, dönüşe katar */
 window.ubEkle=function(x){var bar=u.querySelector('.ub-n'),d=document.createElement('div'),i=S.length;S.push([x.h,x.p,x.b,x.l,x.t]);
