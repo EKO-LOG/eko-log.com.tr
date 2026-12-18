@@ -180,6 +180,20 @@
   "i": {},
   "n": [
     {
+      "id": "179761478415401",
+      "kind": "Haber",
+      "title": "AB'de 'Made in EU' Krizi: Görüşmeler Askıya Alındı, Süreç 2027'ye Ertelendi",
+      "text": "Avrupa Birliği'nin (AB) yerli sanayiyi korumak amacıyla hazırladığı \"Made in Europe\" (Made in EU) düzenlemesine ilişkin görüşmeler, üye ülkeler arasındaki anlaşmazlıklar nedeniyle askıya alındı ve süreç 2027 yılına ertelendi. Otomotiv ve yeşil enerji gibi sektörlerde teşvik almak için \"Avrupa menşeli üretim\" şartı getiren taslakta, AB dışı hangi ülkelere (İngiltere, Güney Kore, Japonya vb.) muafiyet tanınacağı konusunda uzlaşma sağlanamadı. Taslağın mevcut halinde kapsam dışında görünmesi nedeniyle rekabet dezavantajı riskiyle karşı karşıya olan Türkiye ise Gümrük Birliği hakları çerçevesinde kapsama dahil edilmek için Brüksel nezdindeki diplomatik girişimlerini sürdürüyor.",
+      "body": "Avrupa sanayisini küresel rekabete karşı korumayı amaçlayan \"Made in Europe\" (Made in EU) düzenlemesine ilişkin müzakereler, Avrupa Birliği (AB) üyesi ülkeler arasındaki görüş ayrılıkları nedeniyle askıya alındı. Brüksel'de gerçekleştirilen kritik toplantılarda ortak bir uzlaşı sağlanamaması üzerine yasal sürecin 2027 yılına ertelenmesine karar verildi.\n\nİstisna Ülkeler Krizi Müzakereleri Tıkadı\n\nResmi olarak Sanayi Hızlandırma Yasası (Industrial Accelerator Act) kapsamında hazırlanan taslak, stratejik sektörlerde kamu ihaleleri ve devlet teşviklerinden yararlanabilmek için \"Avrupa menşeli üretim\" şartı getirmeyi hedefliyor. Ancak görüşmelerin kilitlenmesindeki ana neden, AB üyesi olmayan hangi üçüncü ülkelere muafiyet tanınacağı konusunda yaşanan derin fikir ayrılıkları oldu.\n\nKulislerden yansıyan bilgilere göre; İngiltere, Norveç ve İsviçre gibi ülkelere istisna tanınması gündemdeyken, Güney Kore ve Japonya gibi ticaret ortaklarının kapsama dahil edilip edilmeyeceği üye ülkeler arasında anlaşmazlık yarattı. Ortak bir tutum belirlenememesi üzerine dönem başkanlığı müzakereleri durdurma kararı aldı.\n\n[foto 1]\n\nOtomotiv ve Yeşil Enerji Sektörleri Odakta\n\nBaşta Çin olmak üzere AB dışı üreticilerin rekabet baskısını azaltmayı hedefleyen düzenleme; elektrikli araçlar, yeşil enerji teknolojileri, çelik, alüminyum ve çimento gibi kritik alanları kapsıyor. Taslak metne göre, elektrikli araçların kamu sübvansiyonlarından yararlanabilmesi için batarya hariç parça değerinin en az yüzde 70'inin Avrupa'da üretilmesi ve montaj işleminin Avrupa sınırları içinde tamamlanması şart koşuluyor.\n\n[foto 2]\n\nTürkiye Cephesinde Diplomatik Trafik Sürüyor\n\nTaslağın mevcut halinde Türkiye'nin araç montaj listesinde yer almaması, Gümrük Birliği ortağı olan Türk sanayicileri ve ihracatçıları açısından AB kamu ihaleleri ile elektrikli araç teşviklerinin dışında kalma riski doğuruyor.\n\nErteleme kararı Türk iş dünyası tarafından süreci yeniden değerlendirmek adına bir fırsat olarak görülürken, Ankara'nın Brüksel nezdindeki girişimleri hız kesmeden devam ediyor. Ticaret Bakanlığı ve Dışişleri Bakanlığı yetkilileri, Gümrük Birliği'nden doğan haklar çerçevesinde Türkiye'de gerçekleştirilen üretim ve montaj faaliyetlerinin de \"Made in EU\" kapsamında değerlendirilmesi için AB kurumları ve üye ülke temsilcileriyle temaslarını sürdürüyor.\nYeni müzakere takviminin 2027 yılının ilk çeyreğinde netleşmesi bekleniyor.",
+      "by": "",
+      "dt": "",
+      "img": "images/179761504773504.jpg",
+      "imgs": [
+        "images/179761496151502.jpg",
+        "images/179761504061203.jpg"
+      ]
+    },
+    {
       "id": "179700603908003",
       "kind": "Haber",
       "title": "Türk Devletleri Teşkilatı, Ortak İş Arama Platformu Geliştirdi",
@@ -2377,7 +2391,6 @@
     "imgs": []
   },
   "pg": {
-    "sponsorluk": true,
     "bm-calistayi": false,
     "girisimcilik": true,
     "etkinlik": true,
@@ -3676,6 +3689,9 @@
     "baslik": "Eksiklerini Sorbil ile kapat",
     "dugme": "Sorbil’de eksiklerimi kapat",
     "lab": true,
-    "sim": true
+    "sim": true,
+    "slogan": "",
+    "hakkinda": "",
+    "maddeler": []
   }
 }
