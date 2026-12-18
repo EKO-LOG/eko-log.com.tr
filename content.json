@@ -2391,6 +2391,7 @@
     "imgs": []
   },
   "pg": {
+    "sponsorluk": true,
     "bm-calistayi": false,
     "girisimcilik": true,
     "etkinlik": true,
@@ -3682,7 +3683,7 @@
     "code": ""
   },
   "sp": {
-    "on": false,
+    "on": true,
     "ad": "Sorbil",
     "url": "https://eko-log.com.tr/ticaret-yollari.html",
     "etiket": "Sponsor",
@@ -3693,5 +3694,13 @@
     "slogan": "",
     "hakkinda": "",
     "maddeler": []
-  }
+  },
+  "sorbil": {
+    "on": true,
+    "logo": "images/179762124647601.jpg"
+  },
+  "spc": {
+    "img": "images/179762125834102.jpg"
+  },
+  "sps": []
 }
