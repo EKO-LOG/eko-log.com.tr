@@ -1,16 +1,16 @@
 /* Cloudflare Worker: eko-bot.js ile Claude API arasındaki güvenli köprü.
    Kurulum: Workers'a yapıştır → Settings > Variables: ANTHROPIC_API_KEY (Secret) ekle
             → (isteğe bağlı) KV namespace'i "RL" adıyla bağla (IP başına hız sınırı için). */
-const IZINLI=['https://eko-log.github.io'];           // sadece senin sitenden istek kabul et
+const IZINLI=['https://eko-log.com.tr','https://www.eko-log.com.tr','https://eko-log.github.io'];           // sadece senin sitenden istek kabul et
 /* YAPAY ZEKÂ ANAHTARI: false iken Claude'a (api.anthropic.com) ve Workers AI'a (Gemma) HİÇBİR istek gitmez. Açmak için true yap. */
-const YAPAY_ZEKA=false;
+const YAPAY_ZEKA=true;
 const MODEL='claude-haiku-5-5';                        // hızlı ve ucuz; derin cevap için 'claude-sonnet-5-5'
 const MODEL_DERIN='claude-sonnet-5-5';                 // hukuk anlatımı ve gündem analizi için daha güçlü model
 const DERS_ACIK=false;   /* Ders anlatımı ve deneme şimdilik kapalı (eko-bot.js'deki DERS_ACIK ile birlikte aç) */
 /* ÜCRETSİZ YAPAY ZEKÂ: wrangler.jsonc'ta "ai" bağlaması varsa genel sohbet önce Cloudflare Workers AI ile (günlük ücretsiz kota) cevaplanır.
    Başarısız olursa ve ANTHROPIC_API_KEY varsa Claude'a düşer. Gündem modu (web arama + denetçi) yalnızca Claude ile çalışır.
    Model env.AI_MODEL ile değiştirilebilir; Türkçe kalitesini deneyip seç. */
-const AI_MODEL='@cf/google/gemma-3-12b-it';
+const AI_MODEL='@cf/mistralai/mistral-small-3.1-24b-instruct';
 const GUNLUK_CLAUDE=400;                               // günlük toplam Claude çağrısı üst sınırı (env.GUNLUK_LIMIT ile değiştirilir; KV "RL" gerekir)
 const SINIR=25, SINIR_DERIN=20;                        // derin modlar daha pahalı: IP başına saatte 20                                        // IP başına saatte en fazla soru
 
@@ -241,8 +241,8 @@ const ANA=async(req,env)=>{
       if(mod==='gundem'&&!env.ANTHROPIC_API_KEY)return js({cevap:'Gündem modu şu an kapalı.',hata:true});
       /* Gündem önbelleği: geçmişsiz aynı soru 6 saat içinde tekrar gelirse Claude'a gitmeden cevapla (KV "RL" gerekir) */
       let gcKey='';
-      if(mod==='gundem'&&env.RL&&!(b.gecmis||[]).length&&!og){
-        const dz=new TextEncoder().encode(String(b.soru||'').toLocaleLowerCase('tr').replace(/\s+/g,' ').trim().slice(0,300));
+      if((mod==='gundem'||mod==='genel')&&env.RL&&!(b.gecmis||[]).length&&!og&&!hassas){
+        const dz=new TextEncoder().encode((mod==='genel'?'genel|'+kes(b.baglam?.sayfa,80)+'|':'')+String(b.soru||'').toLocaleLowerCase('tr').replace(/\s+/g,' ').trim().slice(0,300));
         gcKey='gc:'+[...new Uint8Array(await crypto.subtle.digest('SHA-256',dz))].slice(0,12).map(x=>x.toString(16).padStart(2,'0')).join('');
         try{const c=await env.RL.get(gcKey);if(c)return js(JSON.parse(c))}catch(e){}
       }
@@ -260,7 +260,10 @@ const ANA=async(req,env)=>{
         cevap=son;
         if(env.LOG)await env.LOG.put('g:'+Date.now(),JSON.stringify({soru:kes(b.soru,300),cevap,web}),{expirationTtl:2592000});   // yönetici denetim kaydı (30 gün)
       }
-      if(gcKey&&!hassas)try{await env.RL.put(gcKey,JSON.stringify({cevap,web}),{expirationTtl:21600})}catch(e){}
+      if(gcKey&&!hassas&&!(mod==='genel'&&/sitede (bu )?(yok|bulunmuyor|bulamad)|yanıt üretemedim/i.test(cevap)))try{
+        await env.RL.put(gcKey,JSON.stringify({cevap,web}),{expirationTtl:mod==='genel'?604800:21600});
+        if(mod==='genel')await kayit('kut',{soru:kes(b.soru,300),cevap:kes(cevap,1500),sayfa:kes(b.baglam?.sayfa,80)},365);   // bot kütüphanesi: cevaplar 1 yıl saklanır
+      }catch(e){}
       return js({cevap,web});
     }catch(e){
       console.error('ISTEK HATA',e&&e.message);
