@@ -4655,7 +4655,7 @@ function route(fk){if(fk===undefined&&!/^#\/?(sozluk|olay)(\/|$)/.test(location.
  O.style.display='none';V.style.display='';document.title='Ekonomi Sözlüğü · İktisadi Ansiklopedi';if(szY){window.scrollTo(0,szY);szY=0}}
 addEventListener('hashchange',()=>route());
 $('#szq').oninput=run;$('#szr').onclick=()=>{const x=D[Math.floor(Math.random()*D.length)];cat='';[...chips.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===0));$('#szq').value=x.t;run();window.scrollTo({top:0,behavior:'smooth'})};
-const szHk=()=>{if(!window.EKO_C||!window.EKO_C.sz)return;D=szMerge();szFact();run()};document.addEventListener('eko:ready',szHk);szHk();run();route()}
+const szHk=()=>{if(!window.EKO_C||!window.EKO_C.sz)return;D=szMerge();szFact();run()};document.addEventListener('eko:ready',szHk);szHk();try{var _sq=sessionStorage.getItem('eko_sz_q');if(_sq){sessionStorage.removeItem('eko_sz_q');$('#szq').value=_sq}}catch(e){}run();route()}
 /* ---------- MÜLAKAT PROVA ---------- */
 const K={mb:'Merkez Bankası',hm:'Hazine ve Maliye',tb:'Dış Ticaret',dz:'SPK / BDDK',kg:'Kamu Genel ve Etik',yk:'Eko-Log Yönetim Kurulu',gn:'Genel ve Motivasyon',hk:'Hukuk ve Mevzuat',mu:'Muhasebe ve İstatistik'};
 const Q=rows(`mb|Merkez bankasının temel amacı nedir? TCMB'nin birincil hedefi hangisidir?|Fiyat istikrarı; faiz, rezerv ve likidite araçlarını say.

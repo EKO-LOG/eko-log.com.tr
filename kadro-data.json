@@ -1,6 +1,6 @@
 {
  "v": "2026-12-19",
- "note": "Eko-Log kadro/ilan verisi. Bu dosyayı güncelleyip index.html ile aynı klasöre koyarsan site açılışta okur; sayfa içindeki veriyi geçersiz kılar.",
+ "note": "Eko-Log kadro/ilan verisi. index.html ile aynı klasöre koyulursa site açılışta okur.",
  "app": {
   "İçişleri Bakanlığı|Kaymakam Adayı": {
    "st": "Doğrulandı",
@@ -134,7 +134,7 @@
    "kpss": "İlanda belirtilir",
    "yas": "Son ilanda 1.1.1990 ve sonrası doğumlu",
    "ek": "YDS/e-YDS/TOEFL gibi dil puanı",
-   "tak": "İlanlar genelde Ağustos–Ekim arası",
+   "tak": "Son ilan: 5–22 Ekim 2026 (16 kişi, İstanbul), kapandı. Yeni ilan genelde Ağustos–Ekim arası",
    "l": [
     [
      "TCMB",
@@ -799,6 +799,42 @@
     [
      "Kariyer Kapısı",
      "https://www.kariyerkapisi.gov.tr"
+    ]
+   ]
+  },
+  "Türkiye İş Kurumu|İş ve Meslek Danışmanı / Uzman Yardımcısı": {
+   "st": "Genel bilgi",
+   "sinav": "İlanda belirtilir",
+   "kpss": "İlanda belirtilir",
+   "yas": "İlanda belirtilir",
+   "ek": "—",
+   "tak": "Aralık 2026 itibarıyla bu kadro için açık ilan doğrulanamadı. İŞKUR’un sitesindeki ilanlar çoğunlukla özel sektör iş ilanlarıdır, kurum kadrosu için Kariyer Kapısı’nı izle",
+   "l": [
+    [
+     "Kariyer Kapısı",
+     "https://www.kariyerkapisi.gov.tr"
+    ],
+    [
+     "ÖSYM",
+     "https://www.osym.gov.tr"
+    ]
+   ]
+  },
+  "Türkiye Varlık Fonu|Uzman Yardımcısı": {
+   "st": "Genel bilgi",
+   "sinav": "İlanda belirtilir",
+   "kpss": "İlanda belirtilir",
+   "yas": "İlanda belirtilir",
+   "ek": "—",
+   "tak": "Aralık 2026 itibarıyla açık ilan doğrulanamadı. Kurum kendi kariyer sayfasında ve Kariyer Kapısı’nda duyurur",
+   "l": [
+    [
+     "Kariyer Kapısı",
+     "https://www.kariyerkapisi.gov.tr"
+    ],
+    [
+     "ÖSYM",
+     "https://www.osym.gov.tr"
     ]
    ]
   }
