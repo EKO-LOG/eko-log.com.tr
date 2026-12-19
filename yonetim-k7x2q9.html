@@ -2614,6 +2614,15 @@ function collView(key){
         touch();render()});
       panel.append(h('div',{class:'fld'},h('label',{for:id,text:'Sayı numarası'}),i,h('span',{class:'hint',text:'Numarayı değiştirirsen başlıkta ve dönemde geçen eski “Sayı” numarası da güncellenir.'})));
     }
+    if(key==='archive'&&Array.isArray(item.a)&&item.a.length){
+      const bx=h('div',{class:'fld'},h('span',{class:'lab',text:'Sayıdaki yazılar ve fotoğrafları'}),h('span',{class:'hint',text:'Bu sayıya giren her yazının kapak ve yazı içi fotoğraflarını buradan ekleyebilir ya da değiştirebilirsin. Sayının kapağı boşsa, ilk eklediğin yazı kapağı sayı kapağı olur. Yayınla dedikten sonra arşivdeki sayıda görünür.'}));
+      item.a.forEach((y,k)=>{if(!y||typeof y!=='object')return;
+        bx.append(h('div',{style:'border:1px solid var(--line,#ddd);border-radius:12px;padding:12px;margin-top:10px'},
+          h('b',{text:(k+1)+'. '+((y.title||'').trim()||'(başlıksız yazı)')}),
+          h('div',{class:'fld'},h('span',{class:'lab',text:'Kapak fotoğrafı'}),mediaField(y,'img',()=>{if(!item.img&&y.img){item.img=y.img;touch();render()}})),
+          h('div',{class:'fld'},h('span',{class:'lab',text:'Yazı içi fotoğraflar'}),imgsField(y))))});
+      panel.append(bx);
+    }
     if(C.img){
       const updThumb=()=>{const b=$(`.it[data-id="${CSS.escape(item.id)}"] .thumb`);if(!b)return;b.replaceChildren();
         if(item.img)b.append(h('img',{src:imgSrc(item.img),alt:''}));else b.textContent=((C.label(item)||'·')[0]).toUpperCase();if(pv)pv.draw()};
