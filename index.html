@@ -13929,7 +13929,7 @@ function render(){
 }
 function route(){if(/^#\/planim/.test(location.hash)){setTimeout(render,30);setTimeout(render,700)}}
 addEventListener('hashchange',route);addEventListener('load',route);route();
-function link(){var p=D.getElementById('p-meslekler');if(!p||p.querySelector('#pn-link'))return;var g=p.querySelector('.wrap.content');if(!g)return;var a=D.createElement('a');a.id='pn-link';a.className='btn grad';a.href='#/planim';a.textContent='📌 Benim planım';a.style.cssText='display:inline-block;margin:0 0 16px';g.insertBefore(a,g.firstChild)}
+function link(){var p=D.getElementById('p-meslekler');if(!p||p.querySelector('#pn-link'))return;var g=p.querySelector('.wrap.content>div[style*="grid"]');if(!g)return;var a=D.createElement('a');a.id='pn-link';a.className='tile';a.href='#/planim';a.style.cssText='--bg1:#6d28d9;--bg2:#22d3ee';a.innerHTML='<span class="go">→</span><small>Takip</small><h3>Benim planım</h3><p>Hedefin, takip ettiğin kadrolar, yaklaşan başvurular ve mülakat ilerlemen tek ekranda.</p>';g.appendChild(a)}
 link();addEventListener('load',link);
 var st=D.createElement('style');st.textContent='.pn-s{margin-bottom:16px}.pn-s h3{margin:0 0 10px}.pn-big{font-size:20px;font-weight:700;margin:0 0 8px}.pn-m{color:var(--mut);font-size:14px;margin:6px 0}.pn-bar{height:10px;border-radius:6px;background:rgba(127,127,127,.2);overflow:hidden}.pn-bar i{display:block;height:100%;background:linear-gradient(90deg,#0f766e,#22d3ee)}.pn-i{display:grid;gap:1px;padding:10px 12px;margin:6px 0;border:1px solid var(--line,#ddd);border-radius:12px;text-decoration:none;color:inherit}.pn-i span,.pn-i small{font-size:13px;color:var(--mut)}';D.head.appendChild(st);
 })();
