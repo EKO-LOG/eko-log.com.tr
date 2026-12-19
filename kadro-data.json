@@ -1,0 +1,1016 @@
+{
+ "v": "2026-12-19",
+ "note": "Eko-Log kadro/ilan verisi. Bu dosyayı güncelleyip index.html ile aynı klasöre koyarsan site açılışta okur; sayfa içindeki veriyi geçersiz kılar.",
+ "app": {
+  "İçişleri Bakanlığı|Kaymakam Adayı": {
+   "st": "Doğrulandı",
+   "sinav": "Yazılı (ÖSYM) + mülakat; ilk 1.200 aday yazılıya alınır",
+   "kpss": "KPSSP32 en az 70 (2025 veya 2026 KPSS)",
+   "yas": "1 Ocak 2027 itibarıyla 35 yaşını doldurmamış olmak",
+   "ek": "Belirli lisans bölümleri; 60 kadro",
+   "tak": "2027 sınavı: nihai başvuru 16–21 Aralık 2026, yazılı 31 Ocak 2027",
+   "l": [
+    [
+     "İçişleri Bakanlığı",
+     "https://www.icisleri.gov.tr"
+    ],
+    [
+     "ÖSYM",
+     "https://www.osym.gov.tr"
+    ]
+   ]
+  },
+  "Dışişleri Bakanlığı|Aday Meslek Memuru (Diplomat)": {
+   "st": "Doğrulandı",
+   "sinav": "Yazılı → yetenek testi → sözlü",
+   "kpss": "KPSS aranmıyor",
+   "yas": "35 yaş sınırı",
+   "ek": "YDS/e-YDS ile yabancı dil kategorisi (tek kategoriden başvuru)",
+   "tak": "Son ilan: Temmuz 2026 (120 kadro); ilanlar yılda 1–2 kez açılıyor",
+   "l": [
+    [
+     "Dışişleri Bakanlığı",
+     "https://www.mfa.gov.tr"
+    ],
+    [
+     "Kariyer Kapısı",
+     "https://www.kariyerkapisi.gov.tr"
+    ]
+   ]
+  },
+  "Hazine ve Maliye Bakanlığı · Vergi Denetim Kurulu|Vergi Müfettiş Yardımcısı": {
+   "st": "Doğrulandı",
+   "sinav": "Yazılı + sözlü",
+   "kpss": "KPSS puan türü ilanda belirtilir (önceki ilanda en az 70)",
+   "yas": "35 yaş (sınav yılı başı)",
+   "ek": "En fazla 2 kez sınava katılmış olmak",
+   "tak": "AÇIK İLAN: 17 Aralık 2026, 100 kadro, son başvuru 12 Mart 2027 (başlangıç tarihini ilandan kontrol et)",
+   "l": [
+    [
+     "Hazine ve Maliye Bakanlığı",
+     "https://www.hmb.gov.tr"
+    ],
+    [
+     "Kariyer Kapısı",
+     "https://www.kariyerkapisi.gov.tr"
+    ]
+   ]
+  },
+  "Hazine ve Maliye Bakanlığı · Teftiş Başkanlığı|Hazine ve Maliye Müfettiş Yardımcısı": {
+   "st": "Kısmi",
+   "sinav": "Yazılı + sözlü",
+   "kpss": "İlanda belirtilir",
+   "yas": "İlanda belirtilir",
+   "ek": "Başvuru Kariyer Kapısı üzerinden",
+   "tak": "Bilinen son ilan: Ocak 2025",
+   "l": [
+    [
+     "Hazine ve Maliye Bakanlığı",
+     "https://www.hmb.gov.tr"
+    ],
+    [
+     "Kariyer Kapısı",
+     "https://www.kariyerkapisi.gov.tr"
+    ]
+   ]
+  },
+  "Sayıştay|Denetçi Yardımcısı": {
+   "st": "Doğrulandı",
+   "sinav": "Eleme (ÖSYM) + yazılı (ÖSYM) + mülakat",
+   "kpss": "KPSS aranmıyor",
+   "yas": "35 yaş (1 Ocak itibarıyla)",
+   "ek": "—",
+   "tak": "2026 ilanı: 25 kadro (Ağustos–Eylül 2026)",
+   "l": [
+    [
+     "Sayıştay",
+     "https://www.sayistay.gov.tr"
+    ],
+    [
+     "ÖSYM",
+     "https://www.osym.gov.tr"
+    ]
+   ]
+  },
+  "Çalışma ve Sosyal Güvenlik Bakanlığı|İş Müfettişi Yardımcısı": {
+   "st": "Doğrulandı",
+   "sinav": "Yazılı + sözlü",
+   "kpss": "KPSS P42/P48 en az 80 veya P1–P3 en az 75–80",
+   "yas": "İlan yılı 1 Ocak itibarıyla 35 yaşını doldurmamış",
+   "ek": "En fazla 2 kez sınava katılmış olmak",
+   "tak": "Son ilan: 26 Aralık 2025 (100 kadro)",
+   "l": [
+    [
+     "ÇSGB",
+     "https://www.csgb.gov.tr"
+    ],
+    [
+     "Kariyer Kapısı",
+     "https://www.kariyerkapisi.gov.tr"
+    ]
+   ]
+  },
+  "Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı|Uzman Yardımcısı (Strateji ve Planlama)": {
+   "st": "Doğrulandı",
+   "sinav": "Yazılı (70+ gerekir) + sözlü",
+   "kpss": "KPSS bölüme göre ilanda belirtilir (son ilanda en az 70)",
+   "yas": "35 yaş",
+   "ek": "YDS/e-YDS şart (YÖKDİL kabul edilmiyor)",
+   "tak": "Son ilan: 29 Aralık 2025 (20 kadro); yazılı 15 Şubat 2026",
+   "l": [
+    [
+     "Strateji ve Bütçe Başkanlığı",
+     "https://www.sbb.gov.tr"
+    ],
+    [
+     "Kariyer Kapısı",
+     "https://www.kariyerkapisi.gov.tr"
+    ]
+   ]
+  },
+  "Türkiye Cumhuriyet Merkez Bankası|Uzman Yardımcısı": {
+   "st": "Kısmi",
+   "sinav": "Kurum yazılı meslek sınavı + komisyon mülakatı",
+   "kpss": "İlanda belirtilir",
+   "yas": "Son ilanda 1.1.1990 ve sonrası doğumlu",
+   "ek": "YDS/e-YDS/TOEFL gibi dil puanı",
+   "tak": "İlanlar genelde Ağustos–Ekim arası",
+   "l": [
+    [
+     "TCMB",
+     "https://www.tcmb.gov.tr"
+    ]
+   ]
+  },
+  "Sermaye Piyasası Kurulu|Uzman Yardımcısı": {
+   "st": "Doğrulandı",
+   "sinav": "Yazılı + sözlü",
+   "kpss": "KPSS en az 75 (P1–P3, P25–P28, P45); ilk 800 aday",
+   "yas": "35 yaş (1 Ocak itibarıyla)",
+   "ek": "—",
+   "tak": "Son ilan: 17 Eylül 2026 (40 kadro); yazılı 14–15 Kasım 2026",
+   "l": [
+    [
+     "SPK",
+     "https://www.spk.gov.tr"
+    ]
+   ]
+  },
+  "Bankacılık Düzenleme ve Denetleme Kurumu|Bankacılık Uzman Yardımcısı": {
+   "st": "Kısmi",
+   "sinav": "Yazılı + sözlü",
+   "kpss": "Bankacılık için yaklaşık 80, hukuk/bilişim için 75 (basına göre; ilanı kontrol et)",
+   "yas": "35 yaş",
+   "ek": "Hukuk alanında avukatlık ruhsatı",
+   "tak": "2026 ilanı: 135 kadro; yazılı 7 Kasım 2026",
+   "l": [
+    [
+     "BDDK",
+     "https://www.bddk.org.tr"
+    ]
+   ]
+  },
+  "Hazine ve Maliye Bakanlığı · Gelir İdaresi Başkanlığı|Gelir Uzman Yardımcısı": {
+   "st": "Doğrulandı",
+   "sinav": "ÖSYM üzerinden sınav",
+   "kpss": "KPSS (A) sıralaması (önceki ilanlarda P48)",
+   "yas": "35 yaş uygulanıyor",
+   "ek": "—",
+   "tak": "Güncel: 40 kadro, son başvuru 20 Ocak 2027",
+   "l": [
+    [
+     "Gelir İdaresi",
+     "https://www.gib.gov.tr"
+    ],
+    [
+     "ÖSYM",
+     "https://www.osym.gov.tr"
+    ]
+   ]
+  },
+  "Hazine ve Maliye Bakanlığı · Hesap Uzmanları Kurulu|Hesap Uzman Yardımcısı": {
+   "st": "Kısmi",
+   "sinav": "Yazılı + sözlü",
+   "kpss": "İlanda belirtilir",
+   "yas": "İlanda belirtilir",
+   "ek": "—",
+   "tak": "İlan dönemleri için HMB duyurularını izle",
+   "l": [
+    [
+     "Hazine ve Maliye Bakanlığı",
+     "https://www.hmb.gov.tr"
+    ],
+    [
+     "Kariyer Kapısı",
+     "https://www.kariyerkapisi.gov.tr"
+    ]
+   ]
+  },
+  "Hazine ve Maliye Bakanlığı|Hazine ve Maliye Uzman Yardımcısı": {
+   "st": "Doğrulandı",
+   "sinav": "Yazılı (klasik) + sözlü",
+   "kpss": "KPSS alana göre ilanda belirtilir",
+   "yas": "35 yaş",
+   "ek": "Yabancı dil şartı; en fazla 2 kez katılmış olmak",
+   "tak": "Son ilan: 25 Aralık 2025 (104 kadro); başvuru 19–30 Ocak 2026",
+   "l": [
+    [
+     "Hazine ve Maliye Bakanlığı",
+     "https://www.hmb.gov.tr"
+    ],
+    [
+     "Kariyer Kapısı",
+     "https://www.kariyerkapisi.gov.tr"
+    ]
+   ]
+  },
+  "Adalet Bakanlığı|Hâkim / Savcı Adayı": {
+   "st": "Doğrulandı",
+   "sinav": "ÖSYM yazılı + mülakat",
+   "kpss": "HMGS başarı şartı",
+   "yas": "35 yaş (Ocak başı)",
+   "ek": "Hukuk fakültesi mezunu olmak",
+   "tak": "2025 yazılı: 20–21 Aralık; 2026 tarihleri için ÖSYM/Adalet Bakanlığı duyurusunu izle",
+   "l": [
+    [
+     "ÖSYM",
+     "https://www.osym.gov.tr"
+    ],
+    [
+     "Kariyer Kapısı",
+     "https://www.kariyerkapisi.gov.tr"
+    ]
+   ]
+  },
+  "Ticaret Bakanlığı|Ticaret Uzman Yardımcısı / Müfettiş Yardımcısı": {
+   "st": "Doğrulandı",
+   "sinav": "Yazılı + sözlü (2 aşamalı)",
+   "kpss": "KPSS bölüme göre puan türü; 2024 veya 2025 KPSS",
+   "yas": "Sınav yılı 1 Ocak itibarıyla 35 yaşını doldurmamış olmak",
+   "ek": "Önceki Ticaret Uzman Yardımcılığı sınavlarında en fazla 3 kez başarısız olmuş olmak; yabancı dil şartı ilanda",
+   "tak": "Son ilan: Kasım 2025 (60 kadro), başvuru 10–22 Aralık 2025",
+   "l": [
+    [
+     "Ticaret Bakanlığı Personel",
+     "https://personel.ticaret.gov.tr"
+    ],
+    [
+     "Kariyer Kapısı",
+     "https://www.kariyerkapisi.gov.tr"
+    ]
+   ]
+  },
+  "Rekabet Kurumu|Rekabet Uzman Yardımcısı": {
+   "st": "Doğrulandı",
+   "sinav": "Yazılı + sözlü giriş sınavı",
+   "kpss": "KPSS en az 80 (iktisat: P1, P12–P16; hukuk: P4–P7) ve başvuranlar arasında en yüksek 300 kişide olmak",
+   "yas": "İlanda belirtilir",
+   "ek": "Başvuru Kariyer Kapısı üzerinden",
+   "tak": "AÇIK İLAN: 55 kadro, başvuru 7–21 Aralık 2026, yazılı 23 Ocak 2027 (Ankara)",
+   "l": [
+    [
+     "Rekabet Kurumu",
+     "https://www.rekabet.gov.tr"
+    ],
+    [
+     "Kariyer Kapısı",
+     "https://www.kariyerkapisi.gov.tr"
+    ]
+   ]
+  },
+  "Sanayi ve Teknoloji Bakanlığı|Sanayi ve Teknoloji Uzman Yardımcısı": {
+   "st": "Doğrulandı",
+   "sinav": "Tek aşamalı sözlü sınav (Ankara)",
+   "kpss": "KPSS en az 70 (bölüme göre puan türü)",
+   "yas": "İlanda belirtilir",
+   "ek": "Bölümler ilana göre değişir (son ilanlarda ağırlıkla mühendislik ve istatistik)",
+   "tak": "Son ilan: 24 Temmuz 2026 (23 kadro), başvuru 27 Temmuz–7 Ağustos 2026",
+   "l": [
+    [
+     "Sanayi ve Teknoloji Bakanlığı",
+     "https://www.sanayi.gov.tr"
+    ],
+    [
+     "Kariyer Kapısı",
+     "https://www.kariyerkapisi.gov.tr"
+    ]
+   ]
+  },
+  "Kamu İhale Kurumu|Kamu İhale Uzman Yardımcısı": {
+   "st": "Doğrulandı",
+   "sinav": "Yazılı + sözlü",
+   "kpss": "KPSS en az 70 (hukuk P4; İİBF P18/P23/P28/P33; mühendislik P1/P2)",
+   "yas": "İlanda belirtilir",
+   "ek": "Üç grup: hukuk, iktisadi ve idari bilimler, mühendislik",
+   "tak": "Son ilan: 30 Ekim 2026 (25 kadro), başvuru 9–20 Kasım 2026",
+   "l": [
+    [
+     "Kamu İhale Kurumu",
+     "https://www.ihale.gov.tr"
+    ],
+    [
+     "Kariyer Kapısı",
+     "https://www.kariyerkapisi.gov.tr"
+    ]
+   ]
+  },
+  "Kamu Gözetimi, Muhasebe ve Denetim Standartları Kurumu|Uzman Yardımcısı": {
+   "st": "Doğrulandı",
+   "sinav": "Yazılı + sözlü",
+   "kpss": "KPSS en az 75",
+   "yas": "İlanda belirtilir",
+   "ek": "Başvuru Kariyer Kapısı üzerinden",
+   "tak": "Son ilan: 19 Ekim 2026 (13 kadro, genel alan), başvuru 19 Ekim–2 Kasım 2026",
+   "l": [
+    [
+     "KGK",
+     "https://www.kgk.gov.tr"
+    ],
+    [
+     "Kariyer Kapısı",
+     "https://www.kariyerkapisi.gov.tr"
+    ]
+   ]
+  },
+  "Türkiye İstatistik Kurumu|İstatistik Uzman Yardımcısı": {
+   "st": "Doğrulandı",
+   "sinav": "Tek aşamalı sözlü sınav",
+   "kpss": "KPSS en az 70 (P34, P1, P12, P13; 2024–2025 KPSS)",
+   "yas": "İlanda belirtilir",
+   "ek": "Yabancı dil puanı en az 60",
+   "tak": "Son ilan: 2 Haziran 2026 (9 kadro), başvuru 12 Haziran 2026’ya kadar",
+   "l": [
+    [
+     "TÜİK",
+     "https://www.tuik.gov.tr"
+    ],
+    [
+     "Kariyer Kapısı",
+     "https://www.kariyerkapisi.gov.tr"
+    ]
+   ]
+  },
+  "Kamu bankaları|Müfettiş Yardımcısı": {
+   "st": "Kısmi",
+   "sinav": "Yazılı + mülakat (bankaya göre değişir)",
+   "kpss": "Ziraat Bankası’nda KPSS aranmıyor (2025 ilanı); diğer bankalarda ilana bak",
+   "yas": "Bankaya göre ilanda belirtilir",
+   "ek": "Bankacılık mesleğine uygunluk araştırması; bölüm şartı ilanda",
+   "tak": "Ziraat: Nisan 2026 ilanı (20 müfettiş yrd.); Halkbank: 2026 ilanı (45 müfettiş yrd.)",
+   "l": [
+    [
+     "Ziraat Bankası",
+     "https://www.ziraatbank.com.tr"
+    ],
+    [
+     "Halkbank",
+     "https://www.halkbank.com.tr"
+    ]
+   ]
+  },
+  "Üniversiteler|Araştırma Görevlisi": {
+   "st": "Doğrulandı",
+   "sinav": "Üniversitenin yaptığı ön değerlendirme ve sözlü sınav",
+   "kpss": "KPSS aranmaz; ALES (sayısal/alan puanı) en az 70",
+   "yas": "Sınav yılı 1 Ocak itibarıyla 35 yaşını doldurmamış olmak",
+   "ek": "YDS/e-YDS/YÖKDİL/e-TEP en az 55; üniversite daha yüksek şart koyabilir",
+   "tak": "İlanlar yıl boyunca; YÖK’ün 550 kişilik programı 8–22 Eylül 2026’da alındı",
+   "l": [
+    [
+     "YÖK Akademik İlan",
+     "https://akademikilan.yok.gov.tr"
+    ],
+    [
+     "ÖSYM",
+     "https://www.osym.gov.tr"
+    ]
+   ]
+  },
+  "Türk İşbirliği ve Koordinasyon Ajansı (TİKA)|Program Koordinatörü / Uzman": {
+   "st": "Kısmi",
+   "sinav": "KPSS sonuçlarına göre yarışma sınavı",
+   "kpss": "İlanda belirtilir",
+   "yas": "İlanda belirtilir",
+   "ek": "Başvuru ilanda belirtilen yöntemle",
+   "tak": "Son ilan: 31 Aralık 2025 (20 kadro), başvuru 1 Ocak–16 Şubat 2026",
+   "l": [
+    [
+     "TİKA",
+     "https://tika.gov.tr"
+    ],
+    [
+     "Kariyer Kapısı",
+     "https://www.kariyerkapisi.gov.tr"
+    ]
+   ]
+  },
+  "Sosyal Güvenlik Kurumu|Sosyal Güvenlik Denetmen Yardımcısı": {
+   "st": "Doğrulandı",
+   "sinav": "Tek aşamalı sözlü sınav (Ankara)",
+   "kpss": "KPSS en az 70 (2025 veya 2026 KPSS, ilandaki puan türleri)",
+   "yas": "Sınav yılı 1 Ocak itibarıyla 35 yaşını doldurmamış olmak",
+   "ek": "Taşra teşkilatında görev",
+   "tak": "Son ilan: 6 Kasım 2026 (100 kadro), başvuru 9–22 Kasım 2026; sözlü 28 Aralık 2026–11 Ocak 2027",
+   "l": [
+    [
+     "SGK",
+     "https://www.sgk.gov.tr"
+    ],
+    [
+     "Kariyer Kapısı",
+     "https://www.kariyerkapisi.gov.tr"
+    ]
+   ]
+  },
+  "Enerji Piyasası Düzenleme Kurumu|Enerji Uzman Yardımcısı": {
+   "st": "Kısmi",
+   "sinav": "Yazılı + sözlü",
+   "kpss": "KPSS şartı var; puan türü ilanda",
+   "yas": "Önceki ilanlarda 35 yaş altı",
+   "ek": "Bölüm ve puan türü ilana göre",
+   "tak": "Son ilan: 31 Ekim 2025 (18 kadro), başvuru 17 Kasım 2025’e kadar",
+   "l": [
+    [
+     "EPDK",
+     "https://www.epdk.gov.tr"
+    ]
+   ]
+  },
+  "Bilgi Teknolojileri ve İletişim Kurumu|Uzman Yardımcısı": {
+   "st": "Kısmi",
+   "sinav": "Yazılı + sözlü",
+   "kpss": "KPSS puan türü ilanda belirtilir",
+   "yas": "İlanda belirtilir",
+   "ek": "Alan/bölüm bazlı kontenjan (hukuk, sosyal bilimler vb.)",
+   "tak": "Son ilan: Mart 2026 (120 Bilişim Uzman Yardımcısı)",
+   "l": [
+    [
+     "BTK",
+     "https://www.btk.gov.tr"
+    ],
+    [
+     "Kariyer Kapısı",
+     "https://www.kariyerkapisi.gov.tr"
+    ]
+   ]
+  },
+  "Savunma Sanayii Başkanlığı|Uzman Yardımcısı": {
+   "st": "Doğrulandı",
+   "sinav": "Sözlü sınav",
+   "kpss": "KPSS sıralaması; kontenjanın 4 katı aday sınava çağrılır (önceki ilanlarda taban 80–85 civarı)",
+   "yas": "İlanda belirtilir",
+   "ek": "Bölüm bazlı kontenjan; bazı ilanlarda İngilizce puanı",
+   "tak": "Son ilan: 9 Ekim 2026 (22 kadro), başvuru 26 Ekim 2026’ya kadar",
+   "l": [
+    [
+     "Savunma Sanayii Başkanlığı",
+     "https://www.ssb.gov.tr"
+    ],
+    [
+     "Kariyer Kapısı",
+     "https://www.kariyerkapisi.gov.tr"
+    ]
+   ]
+  },
+  "Göç İdaresi Başkanlığı|Göç Uzman Yardımcısı": {
+   "st": "Doğrulandı",
+   "sinav": "Yazılı + sözlü",
+   "kpss": "KPSS en az 70 (2024 veya 2025 KPSS; P6, P7, P16, P21 vb.)",
+   "yas": "1 Ocak 2026 itibarıyla 35 yaşını doldurmamış olmak",
+   "ek": "Hukuk, siyasal bilgiler, iktisat, işletme ve İİBF gibi fakülteler",
+   "tak": "Son ilan: 29 Ağustos 2026 (40 kadro), başvuru 1–9 Eylül 2026",
+   "l": [
+    [
+     "Göç İdaresi",
+     "https://www.goc.gov.tr"
+    ],
+    [
+     "Kariyer Kapısı",
+     "https://www.kariyerkapisi.gov.tr"
+    ]
+   ]
+  },
+  "Türkiye Büyük Millet Meclisi|Uzman Yardımcısı": {
+   "st": "Doğrulandı",
+   "sinav": "Yazılı + sözlü ya da yalnız sözlü (TBMM belirler)",
+   "kpss": "KPSS (A) sonuçları; 2024–2025 KPSS, en az 70",
+   "yas": "İlanda belirtilir",
+   "ek": "Yasama Uzman Yardımcılığı; kontenjanın 4 katı aday sözlüye çağrılır",
+   "tak": "Son ilan: Mart 2026 (20 kadro), başvuru 30 Mart–15 Nisan 2026",
+   "l": [
+    [
+     "TBMM İnsan Kaynakları",
+     "https://www5.tbmm.gov.tr"
+    ],
+    [
+     "Kariyer Kapısı",
+     "https://www.kariyerkapisi.gov.tr"
+    ]
+   ]
+  },
+  "Tarım ve Orman Bakanlığı|Uzman Yardımcısı": {
+   "st": "Doğrulandı",
+   "sinav": "Yazılı + sözlü (yazılı 21 Şubat 2027, Ankara)",
+   "kpss": "KPSS en az 70 (2025 veya 2026 KPSS, alana göre puan türü)",
+   "yas": "1 Ocak 1992 ve sonrası doğumlu (35 yaş sınırı)",
+   "ek": "YDS en az D düzeyi; her aday tek alana başvurur (ziraat, gıda, veteriner, istatistik, İİBF vb.)",
+   "tak": "AÇIK İLAN: 24 kadro, başvuru 14–31 Aralık 2026",
+   "l": [
+    [
+     "Tarım ve Orman Bakanlığı",
+     "https://www.tarimorman.gov.tr"
+    ],
+    [
+     "Kariyer Kapısı",
+     "https://www.kariyerkapisi.gov.tr"
+    ]
+   ]
+  },
+  "Kamu Denetçiliği Kurumu|Uzman Yardımcısı": {
+   "st": "Doğrulandı",
+   "sinav": "Sözlü sınav (başarı için en az 70)",
+   "kpss": "KPSS en az 80 (hukuk P4; İİBF P33/P38; 2025 veya 2026 KPSS)",
+   "yas": "1 Ocak 1991 ve sonrası doğumlu",
+   "ek": "7 kadro hukuk, 3 kadro siyasal bilgiler/İİBF/iktisat/işletme",
+   "tak": "Son ilan: 9 Kasım 2026 (10 kadro), başvuru 9–22 Kasım 2026",
+   "l": [
+    [
+     "Kamu Denetçiliği Kurumu",
+     "https://www.ombudsman.gov.tr"
+    ],
+    [
+     "Kariyer Kapısı",
+     "https://www.kariyerkapisi.gov.tr"
+    ]
+   ]
+  },
+  "Türk Patent ve Marka Kurumu|Uzman Yardımcısı": {
+   "st": "Kısmi",
+   "sinav": "Sözlü giriş sınavı",
+   "kpss": "Önceki ilanlarda KPSS taban puanı bölüme göre 70–80",
+   "yas": "Önceki ilanlarda 35 yaş şartı",
+   "ek": "Önceki ilanlarda YDS taban puanı 70",
+   "tak": "Son ilan: 27 Kasım 2025 (34 Sınai Mülkiyet Uzman Yardımcısı)",
+   "l": [
+    [
+     "Türk Patent ve Marka Kurumu",
+     "https://www.turkpatent.gov.tr"
+    ],
+    [
+     "Kariyer Kapısı",
+     "https://www.kariyerkapisi.gov.tr"
+    ]
+   ]
+  },
+  "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı|Uzman Yardımcısı": {
+   "st": "Kısmi",
+   "sinav": "Yarışma sınavı",
+   "kpss": "İlanda belirtilir",
+   "yas": "İlanda belirtilir",
+   "ek": "Son ilan coğrafi bilgi sistemi alanındaydı",
+   "tak": "Son ilan: 8 Eylül 2026 (13 kadro), son başvuru 15 Eylül 2026",
+   "l": [
+    [
+     "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı",
+     "https://csb.gov.tr"
+    ],
+    [
+     "Kariyer Kapısı",
+     "https://www.kariyerkapisi.gov.tr"
+    ]
+   ]
+  },
+  "Kültür ve Turizm Bakanlığı|Uzman Yardımcısı": {
+   "st": "Doğrulandı",
+   "sinav": "Tek aşamalı sözlü sınav (KPSS sıralamasıyla çağrılır)",
+   "kpss": "KPSS P3, P28, P29, P34 en az 80 (2025 veya 2026 KPSS)",
+   "yas": "İlan metninden kontrol et",
+   "ek": "20 kadro, Ankara; 8 farklı lisans bölümü (ör. mimarlık, şehir planlama, iktisat/işletme)",
+   "tak": "Başvuru 9–23 Aralık 2026 (e-Devlet, Kariyer Kapısı)",
+   "l": [
+    [
+     "Kültür ve Turizm Bakanlığı",
+     "https://www.ktb.gov.tr"
+    ],
+    [
+     "Kariyer Kapısı",
+     "https://www.kariyerkapisi.gov.tr"
+    ]
+   ]
+  },
+  "Borsa İstanbul|Uzman Yardımcısı": {
+   "st": "Kısmi",
+   "sinav": "BİST Yetenek: genel yetenek sınavı, teknik alan bilgisi sınavı ve mülakat",
+   "kpss": "KPSS aranmaz (özel sektör işe alımı)",
+   "yas": "İlandan kontrol et",
+   "ek": "İktisat, finans, sigortacılık, YBS gibi bölümlere açık; BT ayrı ilanla",
+   "tak": "Son ilan: son başvuru 7 Haziran 2026; yıllık döngüyle açılıyor",
+   "l": [
+    [
+     "Borsa İstanbul",
+     "https://www.borsaistanbul.com"
+    ],
+    [
+     "Borsa İstanbul Kariyer",
+     "https://kariyer.borsaistanbul.com"
+    ]
+   ]
+  },
+  "Takasbank ve Merkezi Kayıt Kuruluşu|Uzman Yardımcısı": {
+   "st": "Kısmi",
+   "sinav": "BİST Yetenek: genel yetenek sınavı, teknik alan bilgisi sınavı ve mülakat",
+   "kpss": "KPSS aranmaz (özel sektör işe alımı)",
+   "yas": "İlandan kontrol et",
+   "ek": "Borsa İstanbul Grubu ortak sınavıyla alım yapılıyor (Borsa İstanbul, Takasbank, MKK)",
+   "tak": "Son ilan: son başvuru 7 Haziran 2026; yıllık döngüyle açılıyor",
+   "l": [
+    [
+     "Takasbank / MKK",
+     "https://www.borsaistanbul.com"
+    ],
+    [
+     "Borsa İstanbul Kariyer",
+     "https://kariyer.borsaistanbul.com"
+    ]
+   ]
+  },
+  "Türk Eximbank|Uzman Yardımcısı": {
+   "st": "Kısmi",
+   "sinav": "Banka sınavı ve mülakat",
+   "kpss": "KPSS aranmaz (A.Ş. işe alımı)",
+   "yas": "İlandan kontrol et",
+   "ek": "Genel Müdürlük (İstanbul) için Uzman Yardımcısı Yetenek Kazanımı Programı",
+   "tak": "Bulabildiğim son ilan: Şubat 2024; güncel ilan bulunamadı",
+   "l": [
+    [
+     "Türk Eximbank",
+     "https://www.eximbank.gov.tr"
+    ]
+   ]
+  },
+  "Aile ve Sosyal Hizmetler Bakanlığı|Uzman Yardımcısı": {
+   "st": "Kısmi",
+   "sinav": "Sözlü sınav",
+   "kpss": "Son ilanda KPSS P3 veya P4, en az 70 (bölüme göre)",
+   "yas": "Son ilanda sınav yılının 1 Ocak'ında 35 yaşını doldurmamış olmak",
+   "ek": "Sosyal hizmet, psikoloji, hukuk, PDR gibi bölümler",
+   "tak": "Son ilan: 35 kadro, son başvuru 17 Ocak 2025; güncel ilan yok",
+   "l": [
+    [
+     "Aile ve Sosyal Hizmetler Bakanlığı",
+     "https://www.aile.gov.tr"
+    ],
+    [
+     "Kariyer Kapısı",
+     "https://www.kariyerkapisi.gov.tr"
+    ]
+   ]
+  },
+  "Gençlik ve Spor Bakanlığı|Uzman Yardımcısı": {
+   "st": "Kısmi",
+   "sinav": "Müfettiş Yardımcılığı Giriş Sınavı (hukuk, SBF, iktisat, işletme, İİBF mezunları)",
+   "kpss": "Mezun olunan fakülteye göre KPSS puan türü",
+   "yas": "İlandan kontrol et",
+   "ek": "Son ilanda 50 Müfettiş Yardımcısı alındı (uzman yardımcısı ilanı değil)",
+   "tak": "Son ilan: son başvuru 23 Şubat 2026",
+   "l": [
+    [
+     "Gençlik ve Spor Bakanlığı",
+     "https://www.gsb.gov.tr"
+    ],
+    [
+     "Kariyer Kapısı",
+     "https://www.kariyerkapisi.gov.tr"
+    ]
+   ]
+  },
+  "Enerji ve Tabii Kaynaklar Bakanlığı|Uzman Yardımcısı": {
+   "st": "Kısmi",
+   "sinav": "Yarışma sınavı (sözlü; bazı ilanlarda yazılı + sözlü)",
+   "kpss": "İlan metninden kontrol et",
+   "yas": "İlan metninden kontrol et",
+   "ek": "Son duyurulan alım: Ankara merkez teşkilatı, 15 kadro",
+   "tak": "Son ilanın tarihini doğrulayamadım; ilanlar düzensiz aralıklarla açılıyor",
+   "l": [
+    [
+     "Enerji ve Tabii Kaynaklar Bakanlığı",
+     "https://enerji.gov.tr"
+    ],
+    [
+     "Kariyer Kapısı",
+     "https://www.kariyerkapisi.gov.tr"
+    ]
+   ]
+  },
+  "Ulaştırma ve Altyapı Bakanlığı|Uzman Yardımcısı": {
+   "st": "Kısmi",
+   "sinav": "Sözlü giriş sınavı (Ulaştırma ve Haberleşme / Denizcilik Uzman Yardımcılığı)",
+   "kpss": "KPSS puan türü ve taban puan bölüme göre ilanda belirtilir",
+   "yas": "İlan metninden kontrol et",
+   "ek": "Son duyurulan alım: 15 Ulaştırma ve Haberleşme Uzman Yardımcısı, merkez teşkilatı",
+   "tak": "Güncel (2026) uzman yardımcısı ilanı bulamadım; ilanlar düzensiz",
+   "l": [
+    [
+     "Ulaştırma ve Altyapı Bakanlığı",
+     "https://www.uab.gov.tr"
+    ],
+    [
+     "Kariyer Kapısı",
+     "https://www.kariyerkapisi.gov.tr"
+    ]
+   ]
+  },
+  "Çalışma ve Sosyal Güvenlik Bakanlığı|Çalışma ve Sosyal Güvenlik Uzman Yardımcısı": {
+   "st": "Kısmi",
+   "sinav": "Sözlü giriş sınavı (Çalışma Uzman Yardımcılığı)",
+   "kpss": "İlan metninden kontrol et",
+   "yas": "İlan metninden kontrol et",
+   "ek": "Son ilanda 10 kadro, Dış İlişkiler ve AB Genel Müdürlüğü; 8. derece",
+   "tak": "Son ilan: son başvuru 10 Şubat 2026 (süre uzatıldı); sözlü sınav 30 Mart–3 Nisan 2026",
+   "l": [
+    [
+     "Çalışma ve Sosyal Güvenlik Bakanlığı",
+     "https://www.csgb.gov.tr"
+    ],
+    [
+     "Kariyer Kapısı",
+     "https://www.kariyerkapisi.gov.tr"
+    ]
+   ]
+  },
+  "Kalkınma ajansları|Uzman Personel": {
+   "st": "Kısmi",
+   "sinav": "Puan sıralaması + sözlü sınav (her ajans kendi ilanını açar)",
+   "kpss": "Çoğu ilanda KPSS puanı aranır; sözlüde başarı için en az 70",
+   "yas": "İlandan kontrol et",
+   "ek": "Sözleşmeli \"uzman personel\" (memur değil); ajansa göre 1–7 kişilik küçük ilanlar",
+   "tak": "2026'da çok sayıda ajans ilan açtı; en son İstanbul Kalkınma Ajansı (5 uzman, son başvuru 22 Kasım 2026, kapandı)",
+   "l": [
+    [
+     "Kalkınma Ajansları",
+     "https://www.sbb.gov.tr"
+    ],
+    [
+     "Kariyer Kapısı",
+     "https://www.kariyerkapisi.gov.tr"
+    ]
+   ]
+  },
+  "Türkiye Kalkınma ve Yatırım Bankası|Uzman Yardımcısı": {
+   "st": "Kısmi",
+   "sinav": "Banka işe alımı: başvuru, değerlendirme ve mülakat",
+   "kpss": "KPSS aranmaz (A.Ş. işe alımı)",
+   "yas": "İlandan kontrol et",
+   "ek": "\"Geleceğe Yatırım MT (Uzman Yardımcısı) Programı\", İstanbul ve Ankara",
+   "tak": "Son program ilanının başvurusu kapandı; yeni dönem için banka kariyer sayfasını izle",
+   "l": [
+    [
+     "Kalkınma Yatırım Bankası",
+     "https://www.kalkinma.com.tr"
+    ]
+   ]
+  },
+  "Büyükşehir belediyeleri|Mali Hizmetler / Denetçi Yardımcısı": {
+   "st": "Kısmi",
+   "sinav": "Müfettiş yardımcılığı için yazılı + sözlü giriş sınavı",
+   "kpss": "İBB ilanında KPSS P48 en az 80",
+   "yas": "İlandan kontrol et",
+   "ek": "İlanlar belediyeye göre değişir; çoğu zaman müfettiş yardımcısı alımı (İBB 8, Ankara 5 kadro)",
+   "tak": "Ankara Büyükşehir 5 müfettiş yardımcısı: başvuru 4 Aralık 2026'da kapandı, yazılı sınav 26 Aralık 2026; İBB ilanı Ağustos 2026'da kapandı",
+   "l": [
+    [
+     "Kariyer Kapısı",
+     "https://www.kariyerkapisi.gov.tr"
+    ]
+   ]
+  },
+  "Sigortacılık ve Özel Emeklilik Düzenleme ve Denetleme Kurumu|Sigortacılık Uzman Yardımcısı": {
+   "st": "Kısmi",
+   "sinav": "Yazılı + sözlü giriş sınavı",
+   "kpss": "İlan metninden kontrol et",
+   "yas": "İlan metninden kontrol et",
+   "ek": "Son ilanda 20 Sigortacılık Uzman Yardımcısı alındı",
+   "tak": "Son ilan: başvuru 5–21 Haziran 2026, yazılı sınav 11 Temmuz 2026; yeni ilan için kurum sitesini izle",
+   "l": [
+    [
+     "SEDDK",
+     "https://www.seddk.gov.tr"
+    ],
+    [
+     "Kariyer Kapısı",
+     "https://www.kariyerkapisi.gov.tr"
+    ]
+   ]
+  }
+ },
+ "all": [
+  [
+   "İçişleri Bakanlığı",
+   "Kaymakam Adayı"
+  ],
+  [
+   "Dışişleri Bakanlığı",
+   "Aday Meslek Memuru (Diplomat)"
+  ],
+  [
+   "Hazine ve Maliye Bakanlığı · Vergi Denetim Kurulu",
+   "Vergi Müfettiş Yardımcısı"
+  ],
+  [
+   "Hazine ve Maliye Bakanlığı · Teftiş Başkanlığı",
+   "Hazine ve Maliye Müfettiş Yardımcısı"
+  ],
+  [
+   "Sayıştay",
+   "Denetçi Yardımcısı"
+  ],
+  [
+   "Çalışma ve Sosyal Güvenlik Bakanlığı",
+   "İş Müfettişi Yardımcısı"
+  ],
+  [
+   "Sosyal Güvenlik Kurumu",
+   "Sosyal Güvenlik Denetmen Yardımcısı"
+  ],
+  [
+   "Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı",
+   "Uzman Yardımcısı (Strateji ve Planlama)"
+  ],
+  [
+   "Ticaret Bakanlığı",
+   "Ticaret Uzman Yardımcısı / Müfettiş Yardımcısı"
+  ],
+  [
+   "Türkiye Cumhuriyet Merkez Bankası",
+   "Uzman Yardımcısı"
+  ],
+  [
+   "Sermaye Piyasası Kurulu",
+   "Uzman Yardımcısı"
+  ],
+  [
+   "Bankacılık Düzenleme ve Denetleme Kurumu",
+   "Bankacılık Uzman Yardımcısı"
+  ],
+  [
+   "Rekabet Kurumu",
+   "Rekabet Uzman Yardımcısı"
+  ],
+  [
+   "Hazine ve Maliye Bakanlığı · Gelir İdaresi Başkanlığı",
+   "Gelir Uzman Yardımcısı"
+  ],
+  [
+   "Hazine ve Maliye Bakanlığı · Hesap Uzmanları Kurulu",
+   "Hesap Uzman Yardımcısı"
+  ],
+  [
+   "Hazine ve Maliye Bakanlığı",
+   "Hazine ve Maliye Uzman Yardımcısı"
+  ],
+  [
+   "Sanayi ve Teknoloji Bakanlığı",
+   "Sanayi ve Teknoloji Uzman Yardımcısı"
+  ],
+  [
+   "Enerji Piyasası Düzenleme Kurumu",
+   "Enerji Uzman Yardımcısı"
+  ],
+  [
+   "Kamu İhale Kurumu",
+   "Kamu İhale Uzman Yardımcısı"
+  ],
+  [
+   "Kamu Gözetimi, Muhasebe ve Denetim Standartları Kurumu",
+   "Uzman Yardımcısı"
+  ],
+  [
+   "Türkiye İstatistik Kurumu",
+   "İstatistik Uzman Yardımcısı"
+  ],
+  [
+   "Çalışma ve Sosyal Güvenlik Bakanlığı",
+   "Çalışma ve Sosyal Güvenlik Uzman Yardımcısı"
+  ],
+  [
+   "Türkiye İş Kurumu",
+   "İş ve Meslek Danışmanı / Uzman Yardımcısı"
+  ],
+  [
+   "Kamu bankaları",
+   "Müfettiş Yardımcısı"
+  ],
+  [
+   "Kalkınma ajansları",
+   "Uzman Personel"
+  ],
+  [
+   "Türkiye Büyük Millet Meclisi",
+   "Uzman Yardımcısı"
+  ],
+  [
+   "Kamu Denetçiliği Kurumu",
+   "Uzman Yardımcısı"
+  ],
+  [
+   "Bilgi Teknolojileri ve İletişim Kurumu",
+   "Uzman Yardımcısı"
+  ],
+  [
+   "Savunma Sanayii Başkanlığı",
+   "Uzman Yardımcısı"
+  ],
+  [
+   "Göç İdaresi Başkanlığı",
+   "Göç Uzman Yardımcısı"
+  ],
+  [
+   "Uluslararası kuruluşlar",
+   "Genç Profesyonel Programları"
+  ],
+  [
+   "Üniversiteler",
+   "Araştırma Görevlisi"
+  ],
+  [
+   "Adalet Bakanlığı",
+   "Hâkim / Savcı Adayı"
+  ],
+  [
+   "Sigortacılık ve Özel Emeklilik Düzenleme ve Denetleme Kurumu",
+   "Sigortacılık Uzman Yardımcısı"
+  ],
+  [
+   "Türkiye Varlık Fonu",
+   "Uzman Yardımcısı"
+  ],
+  [
+   "Borsa İstanbul",
+   "Uzman Yardımcısı"
+  ],
+  [
+   "Takasbank ve Merkezi Kayıt Kuruluşu",
+   "Uzman Yardımcısı"
+  ],
+  [
+   "Türk Eximbank",
+   "Uzman Yardımcısı"
+  ],
+  [
+   "Türkiye Kalkınma ve Yatırım Bankası",
+   "Uzman Yardımcısı"
+  ],
+  [
+   "Türk Patent ve Marka Kurumu",
+   "Uzman Yardımcısı"
+  ],
+  [
+   "Enerji ve Tabii Kaynaklar Bakanlığı",
+   "Uzman Yardımcısı"
+  ],
+  [
+   "Tarım ve Orman Bakanlığı",
+   "Uzman Yardımcısı"
+  ],
+  [
+   "Kültür ve Turizm Bakanlığı",
+   "Uzman Yardımcısı"
+  ],
+  [
+   "Aile ve Sosyal Hizmetler Bakanlığı",
+   "Uzman Yardımcısı"
+  ],
+  [
+   "Gençlik ve Spor Bakanlığı",
+   "Uzman Yardımcısı"
+  ],
+  [
+   "Ulaştırma ve Altyapı Bakanlığı",
+   "Uzman Yardımcısı"
+  ],
+  [
+   "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı",
+   "Uzman Yardımcısı"
+  ],
+  [
+   "Büyükşehir belediyeleri",
+   "Mali Hizmetler / Denetçi Yardımcısı"
+  ],
+  [
+   "Türk İşbirliği ve Koordinasyon Ajansı (TİKA)",
+   "Program Koordinatörü / Uzman"
+  ],
+  [
+   "İşçi ve işveren konfederasyonları",
+   "Araştırma Uzmanı"
+  ],
+  [
+   "Oda ve borsalar (TOBB ve ticaret odaları)",
+   "Uzman"
+  ],
+  [
+   "Düşünce kuruluşları ve araştırma merkezleri",
+   "Araştırmacı"
+  ]
+ ]
+}

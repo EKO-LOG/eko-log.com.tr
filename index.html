@@ -1571,7 +1571,10 @@ window.EKO_KADRO={slug,norm,DEPTS,
  forCareer(cid,dept){return (D.car[cid]||[]).filter(([o,t])=>{if(!dept)return true;const c=cardOf(o,t);return !c||(c.dataset.t||'').split(' ').includes(dept)}).map(([o,t])=>({org:o,title:t,slug:norm(o,t),chip:chip(o,t)}))},
  info(o,t){const a=D.app[o+'|'+t];if(a)return a;const c=cardOf(o,t),m=c&&c.querySelector('.ms-meta');
   return{st:'Genel bilgi',sinav:m?m.textContent.replace(/^\s*Süreç:\s*/,''):'İlanda belirtilir',kpss:'İlanda belirtilir',yas:'İlanda belirtilir',ek:'—',tak:'Başvuru dönemleri ilanla duyurulur; kurum sitesini ve Kariyer Kapısı\u2019nı izle',l:[['Kariyer Kapısı','https://www.kariyerkapisi.gov.tr'],['ÖSYM','https://www.osym.gov.tr']]}},
- all:D.all};
+ all:D.all,D,
+ merge(j){if(!j||typeof j!=='object')return 0;let n=0;if(j.app&&typeof j.app==='object')Object.keys(j.app).forEach(k=>{const v=j.app[k];if(v&&typeof v==='object'&&v.st){D.app[k]=v;n++}});
+  if(Array.isArray(j.all)){const have=new Set(D.all.map(a=>a[0]+'|'+a[1]));j.all.forEach(a=>{if(Array.isArray(a)&&a[0]&&a[1]&&!have.has(a[0]+'|'+a[1])){D.all.push([a[0],a[1]]);n++}})}
+  window.EKO_KADRO.updated=j.v||'';return n}};
 })();</script>
 <script id="yol-js">(()=>{
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1738,7 +1741,7 @@ dan:[['09:00','Müşteri brifingi ve proje durumu kontrolü'],['11:00','Araştı
 risk:[['09:00','Risk göstergeleri ve limit aşımı kontrolleri'],['11:00','Senaryo ve stres testi çalışması'],['14:00','Uyum ve iç denetim birimleriyle toplantı'],['16:30','Risk raporu hazırlama ve üst yönetime iletme']]};
 const MEZUN_ON=false; // Mezun hikâyeleri: açmak için true yap
 const MEZUN=[]; // {c:'kamu',ad:'Ad Soyad',kurum:'Kurum',yil:'2024',b:'Bölüm',h:'Hikâye metni'} — yalnızca onaylı, gerçek hikâyeler
-function mezunCard(cur){if(!MEZUN_ON)return'';const L=MEZUN.filter(x=>x.c===cur.id);let h='<div class="card" id="yl-mz" style="margin-top:18px"><h3 style="margin:0 0 6px">Mezun hikâyeleri</h3>';if(!L.length)h+='<p class="yl-m">Bu meslekte henüz hikâye yok. İlk paylaşan sen ol.</p>';L.forEach(x=>{h+='<div class="yl-kd" style="display:block"><b>'+esc(x.ad)+'</b><small>'+esc((x.b||'')+' · '+(x.kurum||'')+(x.yil?' · '+x.yil:''))+'</small><p style="margin:8px 0 0;font-size:14.5px">'+esc(x.h)+'</p></div>'});return h+'<p style="margin:12px 0 0"><a class="btn" href="#/iletisim">Hikâyeni paylaş</a></p></div>'}
+function mezunCard(cur){if(!MEZUN_ON)return'';const L=MEZUN.filter(x=>x.c===cur.id);let h='<div class="card" id="yl-mz" style="margin-top:18px"><h3 style="margin:0 0 6px">Mezun hikâyeleri</h3>';if(!L.length)h+='<p class="yl-m">Bu meslekte henüz hikâye yok. İlk paylaşan sen ol.</p>';L.forEach(x=>{h+='<div class="yl-kd" style="display:block"><b>'+esc(x.ad)+'</b><small>'+esc((x.b||'')+' · '+(x.kurum||'')+(x.yil?' · '+x.yil:''))+'</small><p style="margin:8px 0 0;font-size:14.5px">'+esc(x.h)+'</p></div>'});return h+'<p style="margin:12px 0 0"><a class="btn" href="#/katil">Hikâyeni paylaş</a></p></div>'}
 function wkKey(){const d=new Date(),t=new Date(d.getFullYear(),d.getMonth(),d.getDate());t.setDate(t.getDate()-((t.getDay()+6)%7));return t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate()}
 function planCard(cur){const done=(st.road||{})[cur.id]||{},rem=cur.steps.map((x,i)=>({i,t:x[1]})).filter(x=>!done[x.i]);if(!rem.length)return'';
  const gd=(st.goal||{})[cur.id]||'';let W=Math.max(4,Math.min(rem.length,12));if(gd){const n=Math.ceil((new Date(gd+'T00:00:00')-new Date(new Date().toDateString()))/864e5);if(n>0)W=Math.max(1,Math.ceil(n/7))}
@@ -13782,4 +13785,39 @@ html:root:root body:not(#_):not(#__) #p-home .ub-logo{top:calc(var(--uf-ust) + 1
 html:root:root body:not(#_):not(#__):has(#p-home.on .ub) header{background:transparent!important}
 #p-home .ub::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:calc(var(--uf-ust) + 30px);background:linear-gradient(rgba(6,18,16,.7),rgba(6,18,16,0));pointer-events:none}
 </style>
-</body></html>
+<script id="kadro-export">
+(function(){
+var D=document;
+function E(){return window.EKO_KADRO}
+function rows(){var K=E();if(!K||!K.D)return[];var seen={},o=[];
+ (K.D.all||[]).concat(Object.keys(K.D.app).map(function(k){var p=k.split('|');return[p[0],p.slice(1).join('|')]})).forEach(function(a){var id=a[0]+'|'+a[1];if(seen[id])return;seen[id]=1;
+  var f=K.info(a[0],a[1])||{};o.push({kurum:a[0],kadro:a[1],durum:f.st||'',sinav:f.sinav||'',kpss:f.kpss||'',yas:f.yas||'',ek:f.ek||'',takvim:f.tak||'',baglantilar:(f.l||[]).map(function(x){return x[0]+': '+x[1]}).join(' | ')})});return o}
+function dl(name,mime,txt){var b=new Blob([txt],{type:mime}),u=URL.createObjectURL(b),a=D.createElement('a');a.href=u;a.download=name;D.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},500)}
+function csv(){var r=rows(),h=['kurum','kadro','durum','sinav','kpss','yas','ek','takvim','baglantilar'];
+ var q=function(v){v=String(v==null?'':v).replace(/\r?\n/g,' ');return '"'+v.replace(/"/g,'""')+'"'};
+ return '\ufeff'+['Kurum','Kadro','Durum','Sınav','KPSS','Yaş','Ek şart','Takvim','Bağlantılar'].map(q).join(';')+'\r\n'+r.map(function(x){return h.map(function(k){return q(x[k])}).join(';')}).join('\r\n')}
+function stamp(){return new Date().toISOString().slice(0,10)}
+function mount(){
+ var pg=D.getElementById('p-kadrolar');if(!pg||pg.querySelector('#kx-bar'))return;
+ var host=pg.querySelector('.ms-tools');if(!host||!E())return;
+ var d=D.createElement('div');d.id='kx-bar';d.className='kx-bar';
+ d.innerHTML='<span class="kx-t">İlan verisi</span><button type="button" class="btn" id="kx-csv">⬇ Excel (CSV)</button><button type="button" class="btn" id="kx-json">⬇ JSON</button><small id="kx-u"></small>';
+ host.parentNode.insertBefore(d,host.nextSibling);
+ d.querySelector('#kx-csv').onclick=function(){dl('eko-log-kadrolar-'+stamp()+'.csv','text/csv;charset=utf-8',csv())};
+ d.querySelector('#kx-json').onclick=function(){var K=E();dl('kadro-data.json','application/json',JSON.stringify({v:stamp(),app:K.D.app,all:K.D.all},null,1))};
+ upd();
+}
+function upd(){var u=D.getElementById('kx-u'),K=E();if(u&&K)u.textContent=K.updated?'Veri tarihi: '+K.updated:''}
+function load(){
+ if(!/^https?:/.test(location.protocol)||!E())return;
+ fetch('kadro-data.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+  var n=E().merge(j);if(n){upd();try{dispatchEvent(new Event('hashchange'))}catch(e){}}
+ }).catch(function(){});
+}
+var st=D.createElement('style');st.textContent='.kx-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.kx-bar .kx-t{font-weight:700;font-size:14px}.kx-bar .btn{padding:6px 12px;font-size:13px}.kx-bar small{color:var(--mut);font-size:12px}';D.head.appendChild(st);
+function run(){mount()}
+addEventListener('hashchange',function(){setTimeout(run,300);setTimeout(run,1000)});
+addEventListener('load',function(){run();setTimeout(run,800);load()});
+try{new MutationObserver(function(){setTimeout(run,200)}).observe(D.querySelector('main')||D.body,{childList:true,subtree:true})}catch(e){}
+})();
+</script></body></html>
