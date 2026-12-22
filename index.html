@@ -6414,17 +6414,10 @@ function tabsUI(){const box=$('#pr-ct');if(!box)return;box.textContent='';const 
  [['all','Tümü',null],['borsa','Borsa','borsa'],['doviz','Döviz','fx'],['maden','Madenler','metal'],['enerji','Enerji','enerji'],['sanayi','Sanayi metalleri','sanayi'],['tarim','Tarım','tarim'],['kripto','Kripto','kripto']].filter(x=>!x[2]||on(x[2])||x[0]===cur).forEach(([k,t])=>{const a=el('button','pr-c',t);a.type='button';a.setAttribute('aria-pressed',String(k===cur));a.onclick=()=>{if(curKey===k)return;curKey=k;try{history.replaceState(null,'',k==='all'?'#/parite':'#/parite-'+k)}catch(e){}apply()};box.append(a)})}
 let last=null;
 function draw(){const g=$('#pr-g'),n=$('#pr-n');if(!last)return;const{ok,bad,R}=last;g.textContent='';
- const S=ok,sel=(location.hash.split('/')[2]||''),base='#/parite-'+pageKey();
+ const S=ok;
  const lastD=S.map(s=>s.pts[s.pts.length-1][0]).sort().pop();
- n.textContent='Son veri: '+trD(lastD)+' · '+S.length+' parite'+(R.stale?' · Kayıtlı eski veri gösteriliyor.':'')+(bad.length?' · Veri alınamayan: '+bad.join(', '):'');
- const link=(h,t,c)=>{const a=el('a',c||'btn',t);a.href=h;return a};
- if(sel&&!sel.startsWith('r-')){const nav=el('div','pr-bar wide');nav.style.gridColumn='1/-1';nav.append(link(base,'← Listeye dön'));
-  if(sel==='karsilastir'){g.append(nav,cmpCard(S))}else{const i=S.findIndex(x=>x.p.replace('/','-')===sel);
-   if(i<0){g.append(nav,el('p','hs-n','Bu paritenin verisi henüz gelmedi.'))}else{const c=card(i,S[i]);c.style.gridColumn='1/-1';g.append(nav,c)}}}
- else if(!sel){if(cfg.cmp&&S.length>1)g.append(link(base+'/karsilastir','Karşılaştırma sayfası →','btn grad'));
-  S.forEach(x=>{const p=x.pts,l=p[p.length-1],ch=(l[1]/p[0][1]-1)*100,a=link(base+'/'+x.p.replace('/','-'),'','card pr-k');a.style.cssText='display:block;text-decoration:none;color:inherit';
-   a.append(el('h3','',x.p),el('span','pr-d',PE.NM(x.p.split('/')[0])),el('div','pr-v',fm(l[1],dec(l[1]))),el('span','pr-ch '+(ch>=0?'up':'dn'),(ch>=0?'▲ %':'▼ %')+fm(Math.abs(ch),2)));g.append(a)})}
- g.style.minHeight=''}
+ n.textContent='Son veri: '+trD(lastD)+' · '+S.length+' parite'+(R.stale?' · Veri servisine ulaşılamadı, kayıtlı eski veri gösteriliyor.':'')+(bad.length?' · Veri alınamayan: '+bad.join(', '):'');
+ if(cfg.cmp&&S.length>1)g.append(cmpCard(S));S.forEach((s,i)=>g.append(card(i,s)));g.style.minHeight=''}
 async function render(){
  const my=++tok,g=$('#pr-g'),n=$('#pr-n');g.style.minHeight=g.offsetHeight+'px';g.textContent='';n.textContent='Yükleniyor…';
  const PR=allPairs();let R;
@@ -14006,11 +13999,11 @@ var st=D.createElement('style');st.textContent='.pn-s{margin-bottom:16px}.pn-s h
 </script><script id="reel-kur-js">
 (()=>{const host=document.getElementById('pr-g');if(!host)return;
 const C={TR:'Türk lirası (TRY)',US:'ABD doları (USD)',XM:'Euro (EUR)',GB:'İngiliz sterlini (GBP)',JP:'Japon yeni (JPY)',CH:'İsviçre frangı (CHF)',CN:'Çin yuanı (CNY)',CA:'Kanada doları (CAD)',AU:'Avustralya doları (AUD)',NZ:'Yeni Zelanda doları (NZD)',SE:'İsveç kronu (SEK)',NO:'Norveç kronu (NOK)',DK:'Danimarka kronu (DKK)',PL:'Polonya zlotisi (PLN)',CZ:'Çek korunası (CZK)',HU:'Macar forinti (HUF)',RO:'Rumen leyi (RON)',IS:'İzlanda kronu (ISK)',BR:'Brezilya reali (BRL)',MX:'Meksika pesosu (MXN)',ZA:'Güney Afrika randı (ZAR)',IN:'Hint rupisi (INR)',KR:'Güney Kore wonu (KRW)',SG:'Singapur doları (SGD)',HK:'Hong Kong doları (HKD)',IL:'İsrail şekeli (ILS)',ID:'Endonezya rupisi (IDR)',MY:'Malezya ringgiti (MYR)',PH:'Filipin pesosu (PHP)',TH:'Tayland bahtı (THB)',BG:'Bulgaristan (BGN / euro)',RU:'Rus rublesi (RUB)',SA:'Suudi riyali (SAR)',AE:'BAE dirhemi (AED)',AR:'Arjantin pesosu (ARS)',CL:'Şili pesosu (CLP)',CO:'Kolombiya pesosu (COP)',PE:'Peru solü (PEN)',DZ:'Cezayir dinarı (DZD)',TW:'Tayvan doları (TWD)'};
-const st=document.createElement('style');st.textContent='#rr{margin:0 0 24px}#rr .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}#rr article{padding:14px}#rr svg{width:100%;height:auto;display:block;touch-action:pan-y}#rr h4{margin:0}#rr .rr-seg{display:flex;max-width:340px;margin:10px 0 14px;padding:4px;gap:4px;border:1px solid var(--line);border-radius:999px;background:var(--surf)}#rr .rr-seg button{flex:1;margin:0;border:0;border-radius:999px;box-shadow:none;padding:9px 0;text-align:center}';document.head.append(st);
+const st=document.createElement('style');st.textContent='#rr{margin:0 0 24px}#rr .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}#rr article{padding:14px}#rr svg,.rr-ek svg{width:100%;height:auto;display:block;touch-action:pan-y}#rr h4,.rr-ek h4{margin:0}#rr .rr-seg{display:flex;max-width:340px;margin:10px 0 14px;padding:4px;gap:4px;border:1px solid var(--line);border-radius:999px;background:var(--surf)}#rr .rr-seg button{flex:1;margin:0;border:0;border-radius:999px;box-shadow:none;padding:9px 0;text-align:center}';document.head.append(st);
 const box=document.createElement('section');box.id='rr';box.hidden=true;
-box.innerHTML='<h3 style="margin:0 0 4px">Reel grafik (reel efektif kur)</h3><p class="hs-n">Gerçek veri: BIS, aylık, enflasyondan arındırılmış, ticaret ortakları sepetine karşı, 2020 = 100. Çizgi yükselirse para reel olarak değer kazanmış, düşerse kaybetmiştir. Kesikli çizgi seçili dönemin ortalamasıdır.</p><div class="rr-seg" role="group" aria-label="Dönem"></div><p class="hs-n" aria-live="polite"></p><div class="g"></div>';
-host.after(box);
-const bar=box.querySelector('.rr-seg'),msg=box.querySelector('p[aria-live]'),g=box.querySelector('.g');
+box.innerHTML='<h3 style="margin:0 0 4px">Reel grafik (reel efektif kur)</h3><p class="hs-n">Gerçek veri: BIS, aylık, enflasyondan arındırılmış, ticaret ortakları sepetine karşı, 2020 = 100. Çizgi yükselirse para reel olarak değer kazanmış, düşerse kaybetmiştir. Kesikli çizgi seçili dönemin ortalamasıdır.</p><div class="rr-seg" role="group" aria-label="Dönem"></div><p class="hs-n" aria-live="polite"></p>';
+host.before(box);
+const bar=box.querySelector('.rr-seg'),msg=box.querySelector('p[aria-live]');
 let D=null,yil=10,busy=false;
 const get=async u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw 0;return r}finally{clearTimeout(t)}};
 async function load(){
@@ -14034,14 +14027,17 @@ function card(k){
  const move=e=>{const b=s.getBoundingClientRect(),i=Math.max(0,Math.min(p.length-1,Math.round(((e.clientX-b.left)/b.width*400-40)/352*(p.length-1))));dot.setAttribute('cx',X(i));dot.setAttribute('cy',Y(p[i][1]));info.textContent=ay(p[i][0])+': '+f(p[i][1])};
  s.onpointermove=s.onpointerdown=move;return a}
 const kod=()=>{const m=location.hash.match(/^#\/?parite(?:-doviz|-all)?\/([A-Z]{3})-([A-Z]{3})$/);return m?[m[1],m[2]].map(c=>c==='EUR'?'XM':c.slice(0,2)).filter(k=>C[k]):[]};
-const draw=()=>{g.textContent='';const K=kod();K.filter(k=>D[k]).forEach(k=>g.append(card(k)));const yok=K.filter(k=>!D[k]).map(k=>C[k]);msg.textContent=yok.length?'Veri gelmeyen: '+yok.join(', '):''};
-[[5,'5 yıl'],[10,'10 yıl'],[0,'Tümü']].forEach(([n,t])=>{const b=document.createElement('button');b.type='button';b.className='pr-c';b.textContent=t;b.setAttribute('aria-pressed',n===yil);b.onclick=()=>{yil=n;[...bar.children].forEach(x=>x.setAttribute('aria-pressed',x===b));if(D)draw()};bar.append(b)});
+const draw=()=>{host.querySelectorAll('.rr-ek').forEach(x=>x.remove());if(!D||box.hidden)return;
+ host.querySelectorAll('article').forEach(a=>{const m=(a.querySelector('h3')?.textContent||'').match(/^([A-Z]{3})\/([A-Z]{3})$/);if(!m)return;
+  const K=[m[1]];if(m[1]==='USD'&&m[2]==='TRY')K.push('TRY');
+  K.map(c=>c==='EUR'?'XM':c.slice(0,2)).filter(k=>C[k]&&D[k]).forEach(k=>{const r=card(k);r.className='rr-ek';r.style.cssText='border-top:1px solid var(--line);margin-top:14px;padding-top:12px';r.querySelector('h4').textContent='Reel: '+C[k];a.append(r)})})};
+new MutationObserver(draw).observe(host,{childList:true});
+[[5,'5 yıl'],[10,'10 yıl'],[0,'Tümü']].forEach(([n,t])=>{const b=document.createElement('button');b.type='button';b.className='pr-c';b.textContent=t;b.setAttribute('aria-pressed',n===yil);b.onclick=()=>{yil=n;[...bar.children].forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};bar.append(b)});
 async function show(){
- const on=kod().length>0;box.hidden=!on;
+ const on=/^#\/?parite(-doviz|-all)?(\/|$)/.test(location.hash);box.hidden=!on;
  const eski=document.getElementById('pr-reel');if(eski)eski.style.display=/^#\/?parite-doviz/.test(location.hash)?'none':'';
- if(on&&D)draw();
- if(!on||D||busy)return;busy=true;msg.textContent='Reel veriler yükleniyor…';
- try{D=await load();draw()}catch(e){msg.textContent='Reel veri alınamadı. ';const b=document.createElement('button');b.type='button';b.className='pr-c';b.textContent='Tekrar dene';b.onclick=show;msg.append(b)}
+ if(D){draw();return}if(!on||busy)return;busy=true;msg.textContent='Reel veriler yükleniyor…';
+ try{D=await load();msg.textContent='';draw()}catch(e){msg.textContent='Reel veri alınamadı. ';const b=document.createElement('button');b.type='button';b.className='pr-c';b.textContent='Tekrar dene';b.onclick=show;msg.append(b)}
  busy=false}
 addEventListener('hashchange',show);document.getElementById('pr-ct')?.addEventListener('click',()=>setTimeout(show,0));show();
 })();
