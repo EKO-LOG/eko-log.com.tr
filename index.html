@@ -14008,8 +14008,8 @@ var st=D.createElement('style');st.textContent='.pn-s{margin-bottom:16px}.pn-s h
 const C={TR:'Türk lirası (TRY)',US:'ABD doları (USD)',XM:'Euro (EUR)',GB:'İngiliz sterlini (GBP)',JP:'Japon yeni (JPY)',CH:'İsviçre frangı (CHF)',CN:'Çin yuanı (CNY)',CA:'Kanada doları (CAD)',AU:'Avustralya doları (AUD)',NZ:'Yeni Zelanda doları (NZD)',SE:'İsveç kronu (SEK)',NO:'Norveç kronu (NOK)',DK:'Danimarka kronu (DKK)',PL:'Polonya zlotisi (PLN)',CZ:'Çek korunası (CZK)',HU:'Macar forinti (HUF)',RO:'Rumen leyi (RON)',IS:'İzlanda kronu (ISK)',BR:'Brezilya reali (BRL)',MX:'Meksika pesosu (MXN)',ZA:'Güney Afrika randı (ZAR)',IN:'Hint rupisi (INR)',KR:'Güney Kore wonu (KRW)',SG:'Singapur doları (SGD)',HK:'Hong Kong doları (HKD)',IL:'İsrail şekeli (ILS)',ID:'Endonezya rupisi (IDR)',MY:'Malezya ringgiti (MYR)',PH:'Filipin pesosu (PHP)',TH:'Tayland bahtı (THB)',BG:'Bulgaristan (BGN / euro)',RU:'Rus rublesi (RUB)',SA:'Suudi riyali (SAR)',AE:'BAE dirhemi (AED)',AR:'Arjantin pesosu (ARS)',CL:'Şili pesosu (CLP)',CO:'Kolombiya pesosu (COP)',PE:'Peru solü (PEN)',DZ:'Cezayir dinarı (DZD)',TW:'Tayvan doları (TWD)'};
 const st=document.createElement('style');st.textContent='#rr{margin:0 0 24px}#rr .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}#rr article{padding:14px}#rr svg{width:100%;height:auto;display:block;touch-action:pan-y}#rr h4{margin:0}#rr .rr-seg{display:flex;max-width:340px;margin:10px 0 14px;padding:4px;gap:4px;border:1px solid var(--line);border-radius:999px;background:var(--surf)}#rr .rr-seg button{flex:1;margin:0;border:0;border-radius:999px;box-shadow:none;padding:9px 0;text-align:center}';document.head.append(st);
 const box=document.createElement('section');box.id='rr';box.hidden=true;
-box.innerHTML='<h3 style="margin:0 0 4px">Paraların reel grafikleri (reel efektif kur)</h3><p class="hs-n">Gerçek veri: BIS, aylık, enflasyondan arındırılmış, ticaret ortakları sepetine karşı, 2020 = 100. Çizgi yükselirse para reel olarak değer kazanmış, düşerse kaybetmiştir. Kesikli çizgi seçili dönemin ortalamasıdır.</p><div class="rr-seg" role="group" aria-label="Dönem"></div><p class="hs-n" aria-live="polite"></p><div class="g"></div>';
-host.before(box);
+box.innerHTML='<h3 style="margin:0 0 4px">Reel grafik (reel efektif kur)</h3><p class="hs-n">Gerçek veri: BIS, aylık, enflasyondan arındırılmış, ticaret ortakları sepetine karşı, 2020 = 100. Çizgi yükselirse para reel olarak değer kazanmış, düşerse kaybetmiştir. Kesikli çizgi seçili dönemin ortalamasıdır.</p><div class="rr-seg" role="group" aria-label="Dönem"></div><p class="hs-n" aria-live="polite"></p><div class="g"></div>';
+host.after(box);
 const bar=box.querySelector('.rr-seg'),msg=box.querySelector('p[aria-live]'),g=box.querySelector('.g');
 let D=null,yil=10,busy=false;
 const get=async u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw 0;return r}finally{clearTimeout(t)}};
@@ -14033,13 +14033,13 @@ function card(k){
  info.textContent=dflt;const s=a.querySelector('svg'),dot=s.querySelector('circle');
  const move=e=>{const b=s.getBoundingClientRect(),i=Math.max(0,Math.min(p.length-1,Math.round(((e.clientX-b.left)/b.width*400-40)/352*(p.length-1))));dot.setAttribute('cx',X(i));dot.setAttribute('cy',Y(p[i][1]));info.textContent=ay(p[i][0])+': '+f(p[i][1])};
  s.onpointermove=s.onpointerdown=move;return a}
-const draw=()=>{g.textContent='';const h=location.hash.split('/')[2]||'',k0=h.slice(2),link=(u,t,c)=>{const a=document.createElement('a');a.href=u;a.className=c;a.textContent=t;return a};
-if(h.startsWith('r-')&&D[k0])g.append(link('#/parite-doviz','← Listeye dön','btn'),card(k0));else Object.keys(C).filter(k=>D[k]).forEach(k=>{const a=link('#/parite-doviz/r-'+k,C[k]+' →','card');a.style.cssText='display:block;padding:14px;text-decoration:none;color:inherit';g.append(a)});const yok=Object.keys(C).filter(k=>!D[k]).map(k=>C[k]);msg.textContent=yok.length?'Veri gelmeyen: '+yok.join(', '):''};
+const kod=()=>{const m=location.hash.match(/^#\/?parite(?:-doviz|-all)?\/([A-Z]{3})-([A-Z]{3})$/);return m?[m[1],m[2]].map(c=>c==='EUR'?'XM':c.slice(0,2)).filter(k=>C[k]):[]};
+const draw=()=>{g.textContent='';const K=kod();K.filter(k=>D[k]).forEach(k=>g.append(card(k)));const yok=K.filter(k=>!D[k]).map(k=>C[k]);msg.textContent=yok.length?'Veri gelmeyen: '+yok.join(', '):''};
 [[5,'5 yıl'],[10,'10 yıl'],[0,'Tümü']].forEach(([n,t])=>{const b=document.createElement('button');b.type='button';b.className='pr-c';b.textContent=t;b.setAttribute('aria-pressed',n===yil);b.onclick=()=>{yil=n;[...bar.children].forEach(x=>x.setAttribute('aria-pressed',x===b));if(D)draw()};bar.append(b)});
 async function show(){
- const h=location.hash.split('/')[2]||'',on=/^#\/?parite-doviz/.test(location.hash)&&(!h||h.startsWith('r-'));box.hidden=!on;
- const tek=on&&!!h;['pr-g','pr-n','pr-pick'].forEach(i=>{const e=document.getElementById(i);if(e)e.style.display=tek?'none':''});if(on&&D)draw();
- const eski=document.getElementById('pr-reel');if(eski)eski.style.display=on?'none':'';
+ const on=kod().length>0;box.hidden=!on;
+ const eski=document.getElementById('pr-reel');if(eski)eski.style.display=/^#\/?parite-doviz/.test(location.hash)?'none':'';
+ if(on&&D)draw();
  if(!on||D||busy)return;busy=true;msg.textContent='Reel veriler yükleniyor…';
  try{D=await load();draw()}catch(e){msg.textContent='Reel veri alınamadı. ';const b=document.createElement('button');b.type='button';b.className='pr-c';b.textContent='Tekrar dene';b.onclick=show;msg.append(b)}
  busy=false}
