@@ -1,0 +1,44 @@
+name: Borsa verisi
+on:
+  schedule:
+    - cron: "30 16,22 * * 1-5"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  borsa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verileri indir
+        run: |
+          python3 - <<'PY'
+          import json, os, time, datetime as dt, urllib.request, urllib.parse
+          S = {'BIST100': 'XU100.IS', 'BIST30': 'XU030.IS', 'XBANK': 'XBANK.IS', 'SP500': '^GSPC', 'NASDAQ': '^IXIC', 'DOW': '^DJI', 'DAX': '^GDAXI', 'FTSE': '^FTSE', 'NIKKEI': '^N225', 'CAC40': '^FCHI', 'STOXX50': '^STOXX50E', 'IBEX': '^IBEX', 'FTSEMIB': 'FTSEMIB.MI', 'SMI': '^SSMI', 'RUSSELL': '^RUT', 'TSX': '^GSPTSE', 'BOVESPA': '^BVSP', 'HSI': '^HSI', 'SSEC': '000001.SS', 'KOSPI': '^KS11', 'SENSEX': '^BSESN', 'ASX200': '^AXJO'}
+          F = "data/borsa-veri.json"
+          try: out = json.load(open(F))["series"]
+          except Exception: out = {}
+          ok = 0
+          for code, sym in S.items():
+              url = "https://query1.finance.yahoo.com/v8/finance/chart/" + urllib.parse.quote(sym) + "?range=5y&interval=1d"
+              for n in range(3):
+                  try:
+                      req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+                      r = json.load(urllib.request.urlopen(req, timeout=30))["chart"]["result"][0]
+                      q = r["indicators"]["quote"][0]["close"]
+                      p = [[dt.datetime.utcfromtimestamp(t).strftime("%Y-%m-%d"), round(v, 2)] for t, v in zip(r["timestamp"], q) if v]
+                      if len(p) > 1: out[code] = p; ok += 1
+                      print(code, len(p)); break
+                  except Exception as e:
+                      print(code, "HATA", e); time.sleep(5 * (n + 1))
+              time.sleep(1)
+          if not ok: raise SystemExit("Hic veri alinamadi")
+          os.makedirs("data", exist_ok=True)
+          json.dump({"updated": dt.datetime.utcnow().isoformat() + "Z", "series": out}, open(F, "w"))
+          PY
+      - name: Kaydet
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/borsa-veri.json
+          git diff --cached --quiet || (git commit -m "Borsa verisi" && git pull --rebase && git push)
