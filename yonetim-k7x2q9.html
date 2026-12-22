@@ -7557,5 +7557,188 @@ try{if(S.work&&S.remote&&!$('#app').hidden)memInit()}catch(e){}
   };
 })();
 </script>
+<script id="adm-yz">
+(function(){
+  const i=NAV.findIndex(g=>g.g==='Gazete ve Dergi');
+  const item=['yzy','Yazım ve resmî dil kontrolü'];
+  if(i>=0)NAV[i].items.unshift(item);else NAV.push({g:'Yapay zekâ',items:[item]});
+  const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('eko_yz_'+k))??d}catch(e){return d}};
+  const set=(k,v)=>{try{localStorage.setItem('eko_yz_'+k,JSON.stringify(v))}catch(e){}};
+  const SYS='Sen Türkçe düzeltmensin. Yalnızca yazım ve noktalama hatalarını düzelt, anlatımı resmî dile çevir. Anlamı değiştirme, bilgi ekleme ya da çıkarma. Özel işaretleri, bağlantıları, fotoğraf ve video satırlarını aynen koru. Boş alanı boş bırak. Yalnızca JSON döndür: {"title":"...","text":"...","body":"..."}';
+  async function ask(prompt){
+    const key=get('key','');if(!key)throw new Error('Önce API anahtarını gir.');
+    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(get('model','gemini-3.8-flash'))+':generateContent',{method:'POST',
+      headers:{'Content-Type':'application/json','x-goog-api-key':key},
+      body:JSON.stringify({systemInstruction:{parts:[{text:SYS}]},contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json'}})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error((j.error&&j.error.message)||'Hata '+r.status);
+    const t=((((j.candidates||[])[0]||{}).content||{}).parts||[]).map(p=>p.text||'').join('');
+    if(!t)throw new Error('Yapay zekâ boş yanıt verdi, tekrar dene.');
+    return JSON.parse(t);
+  }
+  let busy=false,result=null;
+  const redraw=()=>{if(S.view==='yzy')render()};
+  async function run(fn){
+    if(busy)return;busy=true;redraw();
+    try{await fn()}catch(e){toast(e.message)}
+    busy=false;redraw();
+  }
+  VIEWS.yzy=()=>{
+    const root=h('div',{class:'stack'});
+    root.append(pageHead('Yazım ve resmî dil kontrolü','Yazım, noktalama ve resmî dili düzeltir. Sen uygulamadan yazı değişmez.'));
+    const field=(label,el)=>h('label',{class:'stack'},h('span',{text:label}),el);
+    const saved=(tag,k,d,props)=>{const e=h(tag,props);e.value=get(k,d);e.addEventListener('input',()=>set(k,e.value.trim&&tag==='input'?e.value.trim():e.value));return e};
+    const btn=(t,fn)=>h('button',{class:'btn solid',type:'button',disabled:busy,onclick:fn},t);
+    root.append(h('details',{open:!get('key','')},h('summary',{text:'Ayarlar'}),
+      field('Gemini API anahtarı (aistudio.google.com/api-keys)',saved('input','key','',{type:'password',autocomplete:'off'})),
+      field('Model',saved('input','model','gemini-3.8-flash',{type:'text'}))));
+    if(busy)root.append(h('p',{role:'status',text:'Yapay zekâ yazıyor…'}));
+    const col=saved('select','col','n');
+    col.replaceChildren(h('option',{value:'n',text:'Haber'}),h('option',{value:'dg',text:'Dergi yazısı'}));col.value=get('col','n');
+    col.addEventListener('change',()=>{set('col',col.value);redraw()});
+    root.append(field('Tür',col));
+    const list=COLS[col.value].get(S.work);
+    const pick=h('select',null,...list.map(x=>h('option',{value:x.id,text:x.title||'(başlıksız)'})));
+    root.append(field('Yazı',pick),btn('Kontrol et',()=>{
+      const c=col.value,it=list.find(x=>String(x.id)===pick.value);
+      if(!it)return toast('Bu türde henüz yazı yok.');
+      run(async()=>{result={it,d:await ask(JSON.stringify({title:it.title,text:it.text,body:it.body}))}});
+    }));
+    if(result){
+      const d=result.d,box=h('div',{class:'stack'},h('h3',{text:'Öneri'}));
+      const title=h('input',{type:'text'}),text=h('textarea',{rows:3}),body=h('textarea',{rows:10});
+      title.value=d.title||'';text.value=d.text||'';body.value=d.body||'';
+      const k=['title','text','body'],els={title,text,body},names={title:'Başlık',text:'Özet',body:'Metin'};
+      k.forEach(n=>box.append(field(names[n],els[n])));
+      box.append(btn('Yazıya uygula',()=>{
+        const r=result;result=null;const old={},v={};
+        k.forEach(n=>{if(els[n].value.trim()){old[n]=r.it[n];v[n]=els[n].value}});
+        Object.assign(r.it,v);touch();redraw();
+        toast('Uygulandı.',{label:'Geri al',fn:()=>{Object.assign(r.it,old);touch();redraw()}});
+      }));
+      root.append(box);
+    }
+    return root;
+  };
+  drawNav();if(location.hash==='#/yzy')route();
+})();
+</script>
+<script id="adm-araclar">
+(function(){
+  NAV.push({g:'Araçlar',items:[['yedek','Yedekle ve geri yükle'],['kontrol','Site kontrolü'],['belge','Katılım belgesi']]});
+  const btn=(t,fn)=>h('button',{class:'btn solid',type:'button',onclick:fn},t);
+  const page=(t,p,...k)=>{const r=h('div',{class:'stack'});r.append(pageHead(t,p),...k);return r};
+  VIEWS.yedek=()=>{
+    const file=h('input',{type:'file',accept:'.json'});
+    file.addEventListener('change',async()=>{
+      try{
+        const d=JSON.parse(await file.files[0].text());
+        if(!d||!Array.isArray(d.n)||!Array.isArray(d.dg)||!d.c)throw 0;
+        if(!S.work)return toast('Önce panele bağlan.');
+        if(!confirm('Paneldeki içerik bu yedekle değiştirilecek. Devam edilsin mi?'))return;
+        const old=S.work;S.work=norm(d);touch();
+        toast('Yedek yüklendi. Siteye yansıması için yayınla.',{label:'Geri al',fn:()=>{S.work=old;touch();render()}});
+      }catch(e){toast('Bu dosya geçerli bir yedek değil.')}
+    });
+    return page('Yedekle ve geri yükle','Paneldeki metin içeriğini dosyaya indirir. Fotoğraf ve PDF dosyaları yedeğe girmez. Büyük değişikliklerden önce yedek al.',
+      btn('Yedeği indir',()=>{
+        const a=h('a',{href:URL.createObjectURL(new Blob([JSON.stringify(S.work)],{type:'application/json'})),download:'yedek-'+new Date().toISOString().slice(0,10)+'.json'});
+        a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+      }),h('label',{class:'stack'},h('span',{text:'Yedekten geri yükle'}),file));
+  };
+  VIEWS.kontrol=()=>{
+    const out=h('div',{class:'stack'});
+    const scan=()=>{
+      out.replaceChildren();
+      [['n','Haber'],['dg','Dergi yazısı'],['e','Etkinlik']].forEach(([k,ad])=>(S.work[k]||[]).forEach(x=>{
+        const eksik=[];
+        if(!String(x.title||x.t||'').trim())eksik.push('başlık');
+        if(!x.img)eksik.push('fotoğraf');
+        if(k!=='e'&&!String(x.text||'').trim()&&!String(x.body||'').trim())eksik.push('metin');
+        if(eksik.length)out.append(h('p',null,ad+' “'+(x.title||x.t||'başlıksız')+'”: '+eksik.join(', ')+' eksik. ',h('a',{href:'#/'+k,text:'Bölüme git'})));
+      }));
+      if(!out.children.length)out.append(h('p',{text:'Haber, dergi yazısı ve etkinliklerde eksik bulunmadı.'}));
+    };
+    return page('Site kontrolü','Eksik başlık, fotoğraf, metin ve sitede bulunamayan dosyaları listeler.',btn('Kontrol et',scan),out,btn('Eksik dosyaları tara',async()=>{
+      if(location.protocol==='file:')return toast('Bu tarama yalnızca sitedeki panelde çalışır.');
+      const paths=[...new Set(JSON.stringify(S.work).match(/(?<![\w\/.-])(images|pdf)\/[\w.\-]+/g)||[])].filter(x=>!S.pending.has(x));
+      const res=h('div',{class:'stack'},h('p',{text:paths.length+' dosya taranıyor…'}));out.replaceChildren(res);
+      const bad=[];let unknown=0;
+      for(const x of paths){
+        try{const r=await fetch(x,{method:'HEAD',cache:'no-store'});if(r.status===404)bad.push(x);else if(!r.ok)unknown++}catch(e){unknown++}
+      }
+      res.replaceChildren(h('p',{text:bad.length+' dosya bulunamadı'+(unknown?', '+unknown+' dosya kontrol edilemedi':'')+'.'}),...bad.map(x=>h('p',{text:x})));
+    }));
+  };
+  VIEWS.belge=()=>{
+    const ad=h('input',{type:'text',placeholder:'Etkinliğin adı'}),tarih=h('input',{type:'text',placeholder:'Tarih'}),list=h('textarea',{rows:8,placeholder:'Her satıra bir ad soyad'});
+    const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+    return page('Katılım belgesi','Her kişi için bir sayfa hazırlar. Açılan pencerede yazdır ya da PDF olarak kaydet.',ad,tarih,list,
+      btn('Belgeleri hazırla',()=>{
+        const names=list.value.split('\n').map(x=>x.trim()).filter(Boolean);
+        if(!ad.value.trim()||!names.length)return toast('Etkinlik adını ve isimleri yaz.');
+        const w=window.open('','_blank');if(!w)return toast('Açılır pencereye izin ver.');
+        w.document.write('<meta charset="utf-8"><title>Katılım belgeleri</title><style>@page{size:A4 landscape;margin:0}body{margin:0;font-family:Georgia,serif;text-align:center}section{box-sizing:border-box;height:100vh;padding:60px;border:12px double #333;page-break-after:always;display:flex;flex-direction:column;justify-content:center}h2{font-size:40px}</style>'+
+          names.map(n=>'<section><h1>KATILIM BELGESİ</h1><h2>'+esc(n)+'</h2><p>“'+esc(ad.value.trim())+'” etkinliğine katılmıştır.</p><p>'+esc(tarih.value)+'</p></section>').join(''));
+        w.document.close();w.focus();w.print();
+      }));
+  };
+  drawNav();if(['#/yedek','#/kontrol','#/belge'].includes(location.hash))route();
+})();
+</script>
+<script id="adm-gorev">
+(function(){
+  const g=NAV.find(x=>x.g==='Araçlar');g.items.unshift(['gorev','Görev ve takvim']);
+  let list=null,busy=false,err='';
+  const redraw=()=>{if(S.view==='gorev')render()};
+  /* her işlemde dosyanın son hâli okunur, değişiklik onun üzerine yazılır */
+  async function sync(change){
+    if(busy)return;busy=true;err='';redraw();
+    try{
+      if(!S.token||!S.cfg)throw new Error('Önce panele bağlan.');
+      const url='contents/gorevler.json',ref='?ref='+encodeURIComponent(S.cfg.branch);
+      const r=await gh(url+ref);let sha,data=[];
+      if(r.ok){
+        sha=(await r.json()).sha;
+        const t=await gh(url+ref,{raw:true});if(!t.ok)throw new Error('Görevler okunamadı.');
+        data=JSON.parse(await t.text());
+      }else if(r.status!==404)throw new Error(httpErr(r.status,await ghMsg(r)));
+      if(change){
+        data=change(data);
+        const body={message:'Görev panosu güncellendi',content:enc(JSON.stringify(data)),branch:S.cfg.branch};
+        if(sha)body.sha=sha;
+        const w=await gh(url,{method:'PUT',body});
+        if(!w.ok)throw new Error(httpErr(w.status,await ghMsg(w)));
+      }
+      list=data;
+    }catch(e){err=e.message;toast(e.message)}
+    busy=false;redraw();
+  }
+  VIEWS.gorev=()=>{
+    const root=h('div',{class:'stack'});
+    root.append(pageHead('Görev ve takvim','Kim, neyi, ne zamana kadar yapacak. Liste gorevler.json dosyasında tutulur. Depo herkese açıksa başkaları da okuyabilir; özel bilgi yazma.'));
+    const is=h('input',{type:'text',placeholder:'Görev'}),kim=h('input',{type:'text',placeholder:'Kim (ad ya da takma ad)'}),gun=h('input',{type:'date'});
+    root.append(is,kim,gun,h('button',{class:'btn solid',type:'button',disabled:busy,onclick:()=>{
+      if(!is.value.trim())return toast('Görevi yaz.');
+      const t={id:uid(),is:is.value.trim(),kim:kim.value.trim(),gun:gun.value,ok:false};
+      sync(d=>[...d,t]);
+    }},'Ekle'));
+    if(busy)root.append(h('p',{role:'status',text:'Bekleyin…'}));
+    if(err)root.append(h('button',{class:'btn',type:'button',onclick:()=>sync()},'Tekrar dene'));
+    const d=new Date(),today=new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+    [...(list||[])].sort((a,b)=>a.ok-b.ok||String(a.gun||'9999').localeCompare(b.gun||'9999')).forEach(t=>{
+      const late=!t.ok&&t.gun&&t.gun<today;
+      root.append(h('div',{class:'row'},
+        h('span',{text:(t.ok?'✓ ':'')+t.is+(t.kim?' · '+t.kim:'')+(t.gun?' · '+t.gun.split('-').reverse().join('.'):'')+(late?' · GECİKTİ':'')}),
+        h('button',{class:'btn sm',type:'button',disabled:busy,onclick:()=>sync(a=>a.map(x=>x.id===t.id?{...x,ok:!t.ok}:x))},t.ok?'Geri aç':'Bitti'),
+        h('button',{class:'btn sm',type:'button',disabled:busy,onclick:()=>{if(confirm('Görev silinsin mi?'))sync(a=>a.filter(x=>x.id!==t.id))}},'Sil')));
+    });
+    if(list&&!list.length)root.append(h('p',{text:'Henüz görev yok.'}));
+    if(!list&&!busy&&!err)setTimeout(()=>sync(),0);
+    return root;
+  };
+  drawNav();if(location.hash==='#/gorev')route();
+})();
+</script>
 </body>
 </html>
