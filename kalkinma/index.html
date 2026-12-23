@@ -1472,53 +1472,15 @@ b.insertAdjacentHTML('beforeend','<span>Eko-Log</span><i></i>');
 b.onclick=function(e){e.stopPropagation();var m=document.getElementById('mbtn');if(m)m.click()};u.appendChild(b);
 function f(){var h=document.querySelector('header');if(h){h.style.setProperty('position','absolute','important');h.style.setProperty('transform','none','important')}}
 f();addEventListener('load',f);addEventListener('scroll',f,{passive:true})})();</script>
-<style id="kl-kay">
-html:root:root body:not(#_):not(#__) #kl-logo{position:fixed!important;top:44px!important;z-index:40!important;transition:transform .28s ease,top .28s ease!important}
-html:root:root body:not(#_):not(#__) #kl-logo.yukarida{top:10px!important}
-html:root:root body:not(#_):not(#__) #kl-logo.gizli{transform:translateY(-110px)!important}
+
+<style id="kl-takip">
+html:root:root body:not(#_):not(#__) #kl-logo{position:fixed!important;top:44px;left:8px!important;z-index:40!important;padding:4px!important;border-radius:99px!important;transition:background .2s!important;will-change:transform}
+html:root:root body:not(#_):not(#__) #kl-logo.yolda{background:transparent!important}
 </style>
 <script>(function(){var b=document.getElementById('kl-logo'),u=document.querySelector('section.ub');if(!b||!u)return;
-document.body.appendChild(b);var son=u.getBoundingClientRect().top;
-function k(){var y=u.getBoundingClientRect().top,f=y-son;if(Math.abs(f)<4&&y<-4)return;
- b.classList.toggle('gizli',f<0&&y<-30);b.classList.toggle('yukarida',y<-34);son=y}
-document.addEventListener('scroll',k,{capture:true,passive:true})})();</script>
-
-<style id="kalkinma-ust">
-/* Kalkınma: Simülasyon Merkezi ile aynı üst çubuk */
-html:root body{--um-tk:38px}
-@media(max-width:999px){html:root body{--um-tk:34px}}
-html:root body header{position:absolute!important;display:block!important;top:0!important;left:0!important;right:0!important;padding:calc(var(--um-tk) + env(safe-area-inset-top,0px)) 0 50px!important;background:transparent!important;border:0!important;box-shadow:none!important;transform:none!important;filter:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;z-index:40;pointer-events:none!important}
-html:root body header::before,html:root body header::after{display:none!important;content:none!important}
-html:root body header .v3-tkr{position:fixed!important;top:env(safe-area-inset-top,0px)!important;left:0;right:0;height:var(--um-tk);box-sizing:border-box;z-index:42;pointer-events:auto;background:rgba(5,22,19,.94)!important;border-top:0!important;border-bottom:1px solid rgba(214,188,132,.14)}
-html:root body header .bar{position:fixed!important;top:calc(var(--um-tk) + env(safe-area-inset-top,0px) + 4px)!important;left:12px!important;right:auto!important;width:auto!important;max-width:none!important;height:42px!important;margin:0!important;padding:0!important;gap:8px!important;display:flex!important;align-items:center;background:none!important;border:0!important;box-shadow:none!important;pointer-events:none!important;z-index:41}
-html:root body header .brand,html:root body header nav{display:none!important}
-html:root body header .bar .mbtn{display:grid!important;place-items:center;order:0;width:38px!important;height:38px!important;margin:0!important;padding:0!important;pointer-events:auto!important}
-html:root body header .bar .mbtn::before{display:none!important}
-html:root body header .bar .mbtn img{display:block!important;width:34px!important;height:34px!important;border-radius:50%;background:#fff!important;box-shadow:0 0 0 1.5px #c9a262!important}
-html:root body header .bar .brand-txt{display:inline-flex!important;order:1;align-items:center;pointer-events:auto!important;font:800 19px/1 system-ui,sans-serif!important;letter-spacing:.02em!important;text-transform:none!important;background:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 3px #000,0 0 10px rgba(0,0,0,.8)!important;padding:6px 4px!important}
-html:root body header .bar .brand-txt::after{content:""!important;display:block!important;width:5px;height:5px;border-radius:50%;margin:6px 0 0 4px;background:#c9a262}
-html:root body header .v3-search{display:grid!important;place-items:center;position:fixed!important;right:21px;bottom:calc(104px + env(safe-area-inset-bottom,0px));width:52px!important;height:52px!important;margin:0!important;border-radius:50%;background:linear-gradient(180deg,#d4ad6d,#b88f52)!important;color:#1b1407!important;box-shadow:0 10px 24px -10px #000;pointer-events:auto!important;z-index:900}
-/* Büyüteç, Eko Can butonunun (mobil 66px / masaüstü 78px) tam üstünde, ortaları hizalı ve çakışmadan durur */
-@media(min-width:761px){html:root body header .v3-search{right:35px;bottom:calc(114px + env(safe-area-inset-bottom,0px))}}
-html:root body #sbtn{display:none!important}
-@media print{html:root body header .bar,html:root body header .v3-search{display:none!important}}
-/* Başlık görseli üstteki alanı kaplar; akan şerit üstte sabit kalır */
-html:root:root body>.aurora.banner{margin-top:0!important;padding-top:calc(var(--um-tk) + 50px + env(safe-area-inset-top,0px) + clamp(28px,4vw,56px))!important}
-/* Sayfa içi sekme çubuğu akan şeridin altına yapışır */
-html:root:root body .secnav,html:root:root body.hasann .secnav{top:calc(var(--um-tk) + env(safe-area-inset-top,0px) + 54px)!important}
-html{scroll-padding-top:calc(var(--um-tk,38px) + 120px)}
-</style>
-<script id="logo-menu">
-(function(){
-var D=document;
-function sync(){var a=D.querySelector('header .brand'),b=D.getElementById('mbtn');if(!a||!b)return;
-a.setAttribute('role','button');a.setAttribute('aria-haspopup','dialog');a.setAttribute('aria-controls','dmenu');
-a.setAttribute('aria-label',b.getAttribute('aria-expanded')==='true'?'Menüyü kapat':'Menüyü aç')}
-D.addEventListener('click',function(e){
-var a=e.target.closest&&e.target.closest('header .brand'),b=D.getElementById('mbtn');
-if(!a||!b)return;
-e.preventDefault();e.stopPropagation();b.click();sync()},true);
-D.addEventListener('DOMContentLoaded',sync);sync();
-})();
-</script></body>
+document.body.appendChild(b);var son=u.getBoundingClientRect().top,p=0;
+function k(){var y=u.getBoundingClientRect().top;
+ b.style.setProperty('top',Math.max(8,44+y)+'px','important');b.classList.toggle('yolda',y<-40)}
+document.addEventListener('scroll',k,{capture:true,passive:true});addEventListener('resize',k)})();</script>
+</body>
 </html>
