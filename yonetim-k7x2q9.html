@@ -2183,7 +2183,7 @@ function validate(){
 <script>
 /* ---------- gezinme ve çerçeve ---------- */
 let NAV=[
-  {g:'Gelenler',items:[['pmakale','Gelen makaleler'],['bulten','Bülten aboneleri'],['gorus','Gelen görüşler'],['members','Üyelik başvuruları'],['comments','Yorumlar'],['itab','Gelen tablolar'],['joins','Katılımcılar']]},
+  {g:'Gelenler',items:[['pmakale','Gelen makaleler'],['bulten','Bülten aboneleri'],['gorus','Gelen görüşler'],['members','Üyeler'],['comments','Yorumlar'],['itab','Gelen tablolar'],['joins','Katılımcılar']]},
   {g:'Ana sayfa',items:[['home','Genel bakış'],['kesfet','Keşfet sayfası'],['banner','Duyuru şeridi'],['poll','Anket']]},
   {g:'Gazete ve Dergi',items:[['n','Haberler'],['dg','Dergi yazıları'],['archive','Dijital arşiv'],['parsiv','Arşiv sayfası'],['yz','Yazarlar'],['sayilar','Sayı numaraları'],['gallery','Galeri'],['xc-ceviri','Çeviri Köşesi'],['xc-arastirma','Ortak Araştırma Projeleri'],['yayinsira','Kutu sırası'],['yayinpg','Sayfa anahtarları']]},
   {g:'Ek Yayınlar',items:[['klup','Yayın yönetimi'],['kanket','Kulüp anketleri'],...YY_KEYS.map((k,i)=>[k,'Yayın '+(i+1)])]},
@@ -2972,7 +2972,11 @@ function rulesText(email){
   const H=`(auth != null && auth.token.email_verified === true && root.child('hoca').child(auth.token.email.replace('.', ',')).exists())`;
   const INC='newData.isNumber() && newData.val() === (data.exists() ? data.val() : 0) + 1';
   const opt=(n)=>`newData.isString() && newData.val().length <= ${n}`;
+  const M="root.child('uyeler').child(auth.uid)";
+  const LB={isletme:'İşletme & Finans',iktisat:'İktisat',ekonometri:'Ekonometri',maliye:'Maliye & Vergi',kamu:'Kamu Yönetimi',uluslararasi:'Uluslararası İlişkiler',ticaret:'Uluslararası Ticaret ve İşletmecilik',ceko:'Çalışma Ekonomisi'};
+  const LR=["$lab === 'hub'","$lab === 'gelisim'","$lab === 'diller'",`${M}.child('ll').child($lab).val() === true`,`${M}.child('l').val() === $lab`,...Object.keys(LB).map(k=>`($lab === '${k}' && ${M}.child('b').val() === '${LB[k]}')`)].join(' || ');
   const rules={rules:{
+    icerik:{'$lab':{'.read':`${A} || ${H} || (${ST} && ${M}.child('s').val() === 'onay' && (${LR}))`,'.write':A}},
     comments:{'.read':true,'$id':{
       '.write':`${A} || (!data.exists() && newData.exists()) || ${KL}`,
       '.validate':"newData.hasChildren(['p','n','t','d'])",
@@ -3053,7 +3057,7 @@ function rulesText(email){
       n:{'.validate':str(80)},m:{'.validate':'newData.isNumber()'},s:{'.validate':'newData.isNumber()'},ti:{'.validate':opt(200)},a:{'.validate':opt(3000)},r:{'.validate':opt(600)},d:{'.validate':'newData.isNumber()'},lv:{'.validate':'newData.isNumber()'},
       '$other':{'.validate':false}}}},
     uyeler:{'.read':A,'$uid':{'.read':`auth != null && auth.uid === $uid`,
-      '.write':`${A} || (!data.exists() && newData.exists() && auth.uid === $uid && ${STE} && newData.child('s').val() === 'bekliyor' && newData.child('e').val() === auth.token.email) || (data.exists() && newData.exists() && auth.uid === $uid && ${STE} && newData.child('s').val() === data.child('s').val() && newData.child('e').val() === data.child('e').val() && newData.child('d').val() === data.child('d').val() && newData.child('o').val() === data.child('o').val())`,
+      '.write':`${A} || (!data.exists() && newData.exists() && auth.uid === $uid && ${STE} && newData.child('s').val() === 'bekliyor' && newData.child('e').val() === auth.token.email) || (data.exists() && newData.exists() && auth.uid === $uid && ${STE} && (newData.child('s').val() === data.child('s').val() || (data.child('s').val() === 'bekliyor' && newData.child('s').val() === 'onay' && ${ST})) && newData.child('e').val() === data.child('e').val() && newData.child('d').val() === data.child('d').val() && newData.child('o').val() === data.child('o').val())`,
       '.validate':"newData.hasChildren(['n','e','s','d'])",
       n:{'.validate':str(80)},e:{'.validate':str(80)},b:{'.validate':opt(80)},c:{'.validate':opt(40)},
       l:{'.validate':"newData.val() === 'isletme' || newData.val() === 'iktisat' || newData.val() === 'ekonometri' || newData.val() === 'maliye' || newData.val() === 'kamu' || newData.val() === 'uluslararasi' || newData.val() === 'ticaret' || newData.val() === 'ceko' || newData.val() === 'gelisim'"},
@@ -3234,13 +3238,13 @@ function downloadCsv(name,rows){
 /* ---- Üyelik başvuruları: yeni üyelik sistemine (uye.js) göre ---- */
 const MEM={rows:[],loaded:false,err:null};
 const memPend=()=>MEM.rows.filter(r=>(r.s||'bekliyor')==='bekliyor').length;
-function memNav(){const g=NAV.find(x=>x.g==='Gelenler'),it=g&&g.items.find(x=>x[0]==='members');if(it){const n=memPend();it[1]='Üyelik başvuruları'+(n?' ('+n+')':'')}}
+function memNav(){const g=NAV.find(x=>x.g==='Gelenler'),it=g&&g.items.find(x=>x[0]==='members');if(it){const n=memPend();it[1]='Üyeler'+(n?' ('+n+' bekliyor)':'')}}
 async function memRefresh(){
   try{const j=await FB.req('uyeler')||{};MEM.rows=Object.entries(j).filter(([,x])=>x&&x.n).map(([id,x])=>Object.assign({id},x));MEM.err=null}
   catch(e){MEM.err=e&&e.message||'Okunamadı.'}
   MEM.loaded=true;memNav();
 }
-VIEWS.members=()=>fbGate('Üyelik başvuruları','“Üye ol” diyenler burada listelenir. Üyelik için artık her e-posta adresi (Gmail, Outlook vb.) kabul edilir, inonu.edu.tr zorunlu değildir; kişi e-postasını doğrulayıp sen onaylayınca Üye Alanı’na girer (Laboratuvar, Mevzuat, Veri Analizi, Soru-Cevap). Üye olurken seçtiği bölüm laboratuvarını, seçtiği sınıf ise İktisat Laboratuvarı’nda hangi derslerin ve modüllerin görüneceğini belirler; istersen aşağıdan değiştirebilirsin. Bekleyen ve reddedilen kişiler giremez. Kaydet dediğin anda uygulanır, “Yayınla” gerekmez.',root=>{
+VIEWS.members=()=>fbGate('Üyeler','“Üye ol” diyenler burada listelenir. Her adresle üye olunabilir; e-postasını doğrulayıp laboratuvara giren onay beklemeden üye olur. Herkese Gelişim Laboratuvarı, İİBF bölümünden kayıt olana ayrıca bölümünün laboratuvarı açılır. Reddettiğin kişi giremez.',root=>{
   const st={q:'',f:'bekliyor',l:'',a:'',b:'',y:'',o:'yeni',sel:new Set()};
   const CLS=['Hazırlık','1. sınıf','2. sınıf','3. sınıf','4. sınıf','Yüksek lisans'];
   const clsOf=r=>{const c=String(r.c||'').toLocaleLowerCase('tr');if(!c.trim())return'';if(/hazırlık|hazirlik/.test(c))return'Hazırlık';if(/yüksek|lisansüstü|lisansustu|doktora/.test(c))return'Yüksek lisans';const m=c.match(/[1-4]/);return m?m[0]+'. sınıf':''};
@@ -6342,7 +6346,7 @@ VIEWS.sponsor=()=>{
 
 /* ---------- Sayfa kapatma: sayfayı “kapatılmıştır” yazısıyla değiştirir (GitHub 404 yerine), asıl dosya _kapali/ altında saklanır ---------- */
 const KP={t:null,busy:false,err:'',q:''};
-const KP_NAME={'gundem.html':'Gündem','kulup.html':'Kulüp paneli','sim/vaka.html':'Vaka Analizi','sim/ppk.html':'Başkan Simülasyonu','sim/borsa.html':'Borsa Simülasyonu','sim/bakan.html':'Bakanlık Simülasyonu','sim/girisim.html':'Girişimci','sim/kur.html':'Dış Ticaret','sim/burokrat.html':'Kamu Bürokratı','sim/muzakere.html':'Müzakere Masası','sim/ihale.html':'Kamu İhalesi','sim/hakimlik.html':'Hâkimlik Simülasyonu','sim/valilik.html':'Kaymakamlık ve Valilik','sim/smmm.html':'Mali Müşavirlik','a-grubu/index.html':'A Grubu Makam Simülasyonu','mevzuat/index.html':'Mevzuat','ticaret-yollari.html':'Ticaret Yolları ve Jeo-Ekonomi Haritası','futbol-veri-analizi.html':'Futbol Veri Analizi','hukuk-ekonomi-lab.html':'Hukuk-Ekonomi Lab','diller-atolyesi.html':'Diller Atölyesi','dijital-kultur-ve-ekonomi.html':'Dijital Kültür ve Ekonomi','bm-calistayi.html':'BM Çalıştayı','simulasyon-merkezi.html':'Simülasyon Merkezi','ansiklopedi.html':'İktisadi Ansiklopedi','veri-analizi.html':'Veri Analizi','borsa.html':'Borsa Simülasyonu','kalkinma.html':'Genel Kalkınma','eko-bot.html':'Eko Bot','iibf-laboratuvar.html':'İİBF Laboratuvarı (giriş)','iibf-iktisat.html':'İktisat Laboratuvarı','iibf-isletme.html':'İşletme ve Finans Laboratuvarı','iibf-kamu.html':'Kamu Yönetimi Laboratuvarı','iibf-maliye.html':'Maliye ve Vergi Laboratuvarı','iibf-ceko.html':'ÇEKO Laboratuvarı','iibf-ekonometri.html':'Ekonometri Laboratuvarı','iibf-uluslararasi.html':'Uluslararası İlişkiler Laboratuvarı','iibf-ticaret.html':'Uluslararası Ticaret ve İşletmecilik Laboratuvarı','iibf-gelisim.html':'Gelişim ve Kariyer Laboratuvarı','iibf-muhasebe.html':'Bilgisayarlı Muhasebe Uygulama Laboratuvarı'};
+const KP_NAME={'gundem.html':'Gündem','kulup.html':'Kulüp paneli','sim/vaka.html':'Vaka Analizi','sim/ppk.html':'Başkan Simülasyonu','sim/borsa.html':'Borsa Simülasyonu','sim/bakan.html':'Bakanlık Simülasyonu','sim/girisim.html':'Girişimci','sim/kur.html':'Dış Ticaret','sim/burokrat.html':'Kamu Bürokratı','sim/muzakere.html':'Müzakere Masası','sim/ihale.html':'Kamu İhalesi','sim/hakimlik.html':'Hâkimlik Simülasyonu','sim/valilik.html':'Kaymakamlık ve Valilik','sim/smmm.html':'Mali Müşavirlik','a-grubu/index.html':'A Grubu Makam Simülasyonu','mevzuat/index.html':'Mevzuat','ticaret-yollari.html':'Ticaret Yolları ve Jeo-Ekonomi Haritası','futbol-veri-analizi.html':'Futbol Veri Analizi','hukuk-ekonomi-lab.html':'Hukuk-Ekonomi Lab','diller-atolyesi.html':'Diller Atölyesi','dijital-kultur-ve-ekonomi.html':'Dijital Kültür ve Ekonomi','bm-calistayi.html':'BM Çalıştayı','simulasyon-merkezi.html':'Simülasyon Merkezi','ansiklopedi.html':'İktisadi Ansiklopedi','veri-analizi.html':'Veri Analizi','borsa.html':'Borsa Simülasyonu','kalkinma.html':'Genel Kalkınma','eko-bot.html':'Eko Bot','iibf-laboratuvar.html':'İİBF Laboratuvarı (giriş)','iibf-iktisat.html':'İktisat Laboratuvarı','iibf-isletme.html':'İşletme ve Finans Laboratuvarı','iibf-kamu.html':'Kamu Yönetimi Laboratuvarı','iibf-maliye.html':'Maliye ve Vergi Laboratuvarı','iibf-ceko.html':'ÇEKO Laboratuvarı','iibf-ekonometri.html':'Ekonometri Laboratuvarı','iibf-uluslararasi.html':'Uluslararası İlişkiler Laboratuvarı','iibf-ticaret.html':'Uluslararası Ticaret ve İşletmecilik Laboratuvarı','iibf-gelisim.html':'Gelişim ve Kariyer Laboratuvarı'};
 /* Güvenlik: ana sayfa, 404, yönetim sayfası ve arama motoru doğrulama dosyaları kapatılamaz */
 const KP_SKIP=f=>f==='index.html'||f==='404.html'||/^yonetim/i.test(f)||/^google[0-9a-f]+\.html$/i.test(f)||f===decodeURIComponent(location.pathname.split('/').pop());
 const IL81=['Adana','Adıyaman','Afyonkarahisar','Ağrı','Amasya','Ankara','Antalya','Artvin','Aydın','Balıkesir','Bilecik','Bingöl','Bitlis','Bolu','Burdur','Bursa','Çanakkale','Çankırı','Çorum','Denizli','Diyarbakır','Edirne','Elazığ','Erzincan','Erzurum','Eskişehir','Gaziantep','Giresun','Gümüşhane','Hakkâri','Hatay','Isparta','Mersin','İstanbul','İzmir','Kars','Kastamonu','Kayseri','Kırklareli','Kırşehir','Kocaeli','Konya','Kütahya','Malatya','Manisa','Kahramanmaraş','Mardin','Muğla','Muş','Nevşehir','Niğde','Ordu','Rize','Sakarya','Samsun','Siirt','Sinop','Sivas','Tekirdağ','Tokat','Trabzon','Tunceli','Şanlıurfa','Uşak','Van','Yozgat','Zonguldak','Aksaray','Bayburt','Karaman','Kırıkkale','Batman','Şırnak','Bartın','Ardahan','Iğdır','Yalova','Karabük','Kilis','Osmaniye','Düzce'];
@@ -7505,10 +7509,7 @@ if(S.work&&S.remote&&!$('#app').hidden)aqInit();
 
 /* ---- Üyelik başvuruları: ana sayfada uyarı, menüde bekleyen sayısı ---- */
 {const f=VIEWS.home;VIEWS.home=()=>{const v=f(),n=memPend();
-  if(n){const p=h('div',{class:'panel row',style:'justify-content:space-between'},
-    h('div',null,h('h3',{style:'margin:0',text:n+' üyelik başvurusu onay bekliyor'}),h('p',{class:'mut',text:'Onayladığın kişi e-postasını doğrulayınca Üye Alanı’na girer.'})),
-    h('button',{class:'btn solid',type:'button',text:'Başvurulara git',onclick:()=>go('members')}));
-    const hd=v.firstElementChild;if(hd&&hd.classList.contains('pagehead'))hd.after(p);else v.prepend(p)}
+
   return v}}
 function memInit(){try{if(!(FB.ok()&&FB.sess()))return;memRefresh().then(()=>{drawNav();if(S.view==='home')render()})}catch(e){}}
 {const _e=enterApp;enterApp=function(){_e();memInit()}}
@@ -7739,6 +7740,29 @@ try{if(S.work&&S.remote&&!$('#app').hidden)memInit()}catch(e){}
   };
   drawNav();if(location.hash==='#/gorev')route();
 })();
+</script>
+<script id="adm-labicerik">
+/* Laboratuvar içeriğini icerik.json dosyasından veritabanına yükler. Yalnızca icerik/<ad> düğümlerine yazar. */
+{const ADLAR=['hub','gelisim','diller','isletme','iktisat','ekonometri','maliye','kamu','uluslararasi','ticaret','ceko'];
+const g=NAV.find(x=>x.g==='Gelenler');if(g)g.items.push(['labicerik','Laboratuvar içeriği']);
+VIEWS.labicerik=()=>fbGate('Laboratuvar içeriği','icerik.json dosyasını seç ve yükle. Yalnızca laboratuvar içerikleri değişir; üyelere ve diğer kayıtlara dokunulmaz. Bu dosyayı GitHub’a koyma.',root=>{
+  const file=h('input',{type:'file',accept:'.json,application/json','aria-label':'icerik.json dosyası'}),info=h('p',{class:'hint',role:'status'});
+  let data=null;
+  const btn=h('button',{class:'btn solid',type:'button',text:'Firebase’e yükle',disabled:true,onclick:async()=>{
+    btn.disabled=file.disabled=true;let n=0;const keys=Object.keys(data);
+    try{for(const k of keys){info.textContent='Yükleniyor: '+k+' ('+(n+1)+'/'+keys.length+')';await FB.req('icerik/'+k,{method:'PUT',body:data[k]});n++}
+      info.textContent=n+' içerik yüklendi.';toast('İçerik yüklendi.')}
+    catch(e){info.textContent=n+'/'+keys.length+' yüklendi. '+(e.message==='perm'?'Yazma izni yok: güncel kuralları Firebase’de yayınla, sonra tekrar dene.':e.message==='auth'?'Oturum süresi doldu, yeniden giriş yap.':e.message)}
+    btn.disabled=file.disabled=false}});
+  file.addEventListener('change',async()=>{data=null;btn.disabled=true;info.textContent='';const f=file.files[0];if(!f)return;
+    try{const j=JSON.parse(await f.text()),keys=Object.keys(j);
+      if(!keys.length||!keys.every(k=>ADLAR.includes(k)&&typeof j[k]==='string'&&j[k]))throw 0;
+      data=j;btn.disabled=false;info.textContent='Hazır: '+keys.join(', ')}
+    catch(e){info.textContent='Bu dosya icerik.json değil.'}});
+  root.append(h('div',{class:'panel stack'},file,h('div',null,btn),info));
+  root.append(rulesBox());
+});
+drawNav();}
 </script>
 </body>
 </html>
