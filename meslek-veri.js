@@ -21,3 +21,32 @@ document.currentScript.insertAdjacentHTML("afterend","<div class=\"page\" id=\"p
 [].forEach.call(ol.children,function(li){li.setAttribute('role','button');li.setAttribute('tabindex','0');li.setAttribute('aria-expanded','false');
 function t(){var o=!li.classList.contains('open');li.classList.toggle('open',o);li.setAttribute('aria-expanded',o);if(o&&navigator.vibrate){try{navigator.vibrate(6)}catch(_){}}}
 li.addEventListener('click',t);li.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})})})();
+/* Meslek sayfası: ana sayfa tarzı kaydırmalı fotoğraflı kartlar */
+;(function(){
+var P=document.getElementById('p-meslek'),J=document.querySelectorAll('#ms-jobs .ms-job');if(!P||!J.length)return;
+var U=function(id){return 'https://images.pexels.com/photos/'+id+'/pexels-photo-'+id+'.jpeg?auto=compress&cs=tinysrgb&w=640'};
+/* Mesleğe özel fotoğraf: 'Kadro adı':'fotoğraf linki' */
+var FOTO={};
+var TEMA=[[/banka|hazine|finans|sermaye|borsa|sigorta|takas|kredi|fon/i,['5833757','3856440']],
+ [/kaymakam|bakanlığı|meclis|diplomat|kurum|hâkim|savcı/i,['2935909','33009099']],
+ [/.*/,['9034242','7376']]];
+var el=function(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+var st=el('style');st.textContent='#p-meslek .aurora.banner,#p-meslek>svg.wave{display:none!important}'+
+'#p-meslek .mk{padding:96px 16px 24px;max-width:1100px;margin:0 auto}#p-meslek .mk h2{font:700 32px/1.15 "Instrument Sans",system-ui,sans-serif;margin:28px 0 14px}'+
+'.mk-r{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}'+
+'.mk-c{position:relative;flex:0 0 min(72vw,320px);aspect-ratio:3/4;border-radius:14px;overflow:hidden;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:18px;box-sizing:border-box;background:#16324a;color:#fff!important;text-decoration:none}'+
+'.mk-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.mk-c::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(6,12,20,.96) 10%,rgba(6,12,20,.7) 45%,transparent 75%)}'+
+'.mk-c b,.mk-c span,.mk-c small{position:relative;z-index:1}.mk-c b{font-size:19px;line-height:1.2}.mk-c span{font-size:13.5px;line-height:1.45;color:#d9d9e2}.mk-c small{color:#d6bc84;font-size:12.5px}';
+document.head.appendChild(st);
+var G=[['Bakanlıklar',[]],['Finans ve bankacılık',[]],['Diğer kurumlar ve kariyer yolları',[]]];
+[].forEach.call(J,function(j,i){
+ var o=j.querySelector('.ms-org').textContent,t=j.querySelector('h4').textContent,p=j.querySelector('p').textContent;
+ var f=TEMA.find(function(x){return x[0].test(o+' '+t)})[1];
+ var a=el('a','mk-c');a.href='#/kadro/'+window.EKO_KADRO.norm(o,t);
+ var im=el('img');im.loading='lazy';im.alt='';im.src=FOTO[t]||U(f[i%f.length]);im.onerror=function(){im.remove()};
+ a.append(im,el('small','',o),el('b','',t),el('span','',p));
+ G[TEMA[0][0].test(o+' '+t)?1:/bakanlığı/i.test(o)?0:2][1].push(a)});
+var w=el('div','mk');
+G.forEach(function(g){if(!g[1].length)return;var r=el('div','mk-r');g[1].forEach(function(a){r.appendChild(a)});w.append(el('h2','',g[0]),r)});
+P.insertBefore(w,P.firstChild);
+})();
