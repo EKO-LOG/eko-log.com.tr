@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="tr"><head><style id="boot-css">html.boot{background:#08121f}html.boot body{visibility:hidden;background:#08121f!important}html.boot::after{content:"Eko-Log";position:fixed;inset:0;display:grid;place-items:center;color:#d6bc84;font:700 30px Georgia,serif}</style><script>(function(r){r.classList.add("boot");function a(){r.classList.remove("boot")}document.addEventListener("DOMContentLoaded",function(){setTimeout(a,30)});setTimeout(a,12000)})(document.documentElement)</script><script>window.__dbo=function(f,ms){var t;return function(){clearTimeout(t);t=setTimeout(f,ms||120)}};(function(){try{var r=document.documentElement,g=function(k){return localStorage.getItem(k)},t=g('eko-tema');r.setAttribute('data-theme',t==='light'?'light':'dark');r.setAttribute('data-fs',+g('eko-fs')||0);if(g('eko-hc')==='1')r.setAttribute('data-hc','1');if(g('eko-rm')==='1')r.setAttribute('data-rm','1')}catch(e){}})();</script>
+<html lang="tr"><head>
+<script>(function(){var M=['meslekler','yol','meslek','kadro','kadrolar','mulakat','mulakat-bilgi','mulakat-basvuru','mulakat-yonetim','planim'];function g(){if(location.hash.indexOf("#/")!==0)return;var r=location.hash.slice(2).split(/[\/?]/)[0];if(M.indexOf(r)>=0)location.replace("meslek.html"+location.hash)}g();addEventListener("hashchange",g)})();</script><style id="boot-css">html.boot{background:#08121f}html.boot body{visibility:hidden;background:#08121f!important}html.boot::after{content:"Eko-Log";position:fixed;inset:0;display:grid;place-items:center;color:#d6bc84;font:700 30px Georgia,serif}</style><script>(function(r){r.classList.add("boot");function a(){r.classList.remove("boot")}document.addEventListener("DOMContentLoaded",function(){setTimeout(a,30)});setTimeout(a,12000)})(document.documentElement)</script><script>window.__dbo=function(f,ms){var t;return function(){clearTimeout(t);t=setTimeout(f,ms||120)}};(function(){try{var r=document.documentElement,g=function(k){return localStorage.getItem(k)},t=g('eko-tema');r.setAttribute('data-theme',t==='light'?'light':'dark');r.setAttribute('data-fs',+g('eko-fs')||0);if(g('eko-hc')==='1')r.setAttribute('data-hc','1');if(g('eko-rm')==='1')r.setAttribute('data-rm','1')}catch(e){}})();</script>
 <meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://eko-log-b902a-default-rtdb.europe-west1.firebasedatabase.app">
@@ -1397,157 +1398,18 @@ draw();document.addEventListener('eko:ready',draw);document.addEventListener('DO
 <div class="big" id="fres" style="font-size:46px;margin:8px 0">—</div>
 <p style="color:var(--mut);font-size:14px;margin:0" data-k="k608">Tahmin = mevcut faiz + katsayı × toplam [ağırlık/100 × (değer − hedef)]. Etmenin hedefinden sapması ağırlığıyla çarpılır, toplam katsayıyla ölçeklenip mevcut faize eklenir.</p></div>
 </div>
-<div class="page" id="p-mulakat">
-<div class="aurora banner" style="--a1:#831843;--a2:#ec4899;--a3:#7c3aed"><i></i><i></i><i></i><div class="wrap"><span class="crumb"><a href="#/" data-k="k1328">Ana sayfa</a> / <a href="#/meslekler">Meslekler</a> / Mülakat</span><h2 data-k="k1329">Mülakat</h2><p data-k="k1330">Resmi kurum ve yönetim kurulu mülakatlarına hazırlan.</p></div></div>
-<svg class="wave" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V30C150 0 300 60 480 35S800 0 1000 30 1150 55 1200 40V70Z"/></svg>
-<div class="wrap content" style="--g1:#831843;--g2:#ec4899">
-<h3 data-k="pg_mulakat_1" class="sec" style="margin-top:0">Mülakat Prova Modu</h3><p data-k="pg_mulakat_2" class="sub">Kurumunu seç, sorular tek tek gelsin. Her soru yalnızca bir kez sorulur.</p><div class="card" id="pv"></div>
-<style id="mk-css">.mk-boxes .tile h3{font-size:clamp(22px,3vw,30px)}.mk-boxes .tile p{max-width:38ch}.mk-note{font-size:14px;color:var(--mut);margin:14px 0 0}.mk-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:560px){.mk-grid2{grid-template-columns:1fr}}.mk-ok{margin-top:16px;padding:14px 18px;border-radius:16px;background:rgba(37,211,102,.14);border:1px solid rgba(37,211,102,.5);font-weight:600}.mk-list p{margin:8px 0!important}</style>
-<style id="gb-css">.gb{margin-top:22px}.gb h3{margin:0 0 4px}.gb .gb-r{margin-top:14px}.gb .gb-r b{display:block;font-size:15px}.gb .gb-r small{color:var(--mut);font-size:12.5px}.gb .gb-s{display:flex;gap:6px;margin-top:6px}.gb .gb-s button{flex:1;font:inherit;font-weight:700;padding:9px 0;border-radius:12px;border:1px solid var(--soft,#0003);background:var(--soft,#0001);color:inherit;cursor:pointer}.gb .gb-s button[aria-pressed=true]{background:var(--g1,#831843);color:#fff;border-color:var(--g1,#831843)}.gb input[type=text],.gb textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--soft,#0003);background:var(--bg,#fff);color:inherit;margin-top:6px}.gb .gb-a{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.gb .gb-h{padding:10px 12px;border-radius:12px;background:var(--soft,#0001);margin-top:8px;font-size:14px}.gb .gb-tip{padding:10px 12px;border-radius:12px;background:#fff3d6;color:#6b4500;margin-top:8px;font-size:14px}</style>
-<div class="card gb" id="gb"></div>
-<script id="gb-js">(()=>{
-const R=document.getElementById('gb');if(!R)return;const KEY='eko_mlk_gb';
-const C=[['icerik','İçerik ve doğruluk','Cevabın bilgi olarak doğru ve yeterli miydi?','Soruyu cevaplamadan önce 2 sn dur; ana fikri tek cümleyle ver, sonra 1–2 örnekle destekle.'],['yapi','Yapı ve akış','Girişi, gelişmesi ve sonucu belli miydi?','Cevabı "önce sonuç, sonra gerekçe, sonra örnek" sırasıyla kur.'],['ornek','Örnek ve somutluk','Kendi deneyimin ya da gerçek bir örnek verdin mi?','Her cevap için bir staj, proje, ders ya da topluluk örneği hazırla.'],['ifade','Sesli ifade ve hız','Net, akıcı ve uygun hızda mı konuştun?','Telefonla kayıt al, dinle; "yani, şey" gibi dolguları say ve azalt.'],['beden','Beden dili ve göz teması','Dik, sakin ve kamera/jüriye bakar mıydın?','Aynada ya da kamerada prova yap; ellerini sabit tut, jüri üyelerine sırayla bak.'],['kurum','Kuruma ve mesleğe hakimiyet','Kurumu ve kadroyu tanıdığını gösterdin mi?','Kurumun son faaliyet raporunu ve güncel gündemini 15 dakika oku.']];
-const ld=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}},sv=a=>{try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}};
-const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let cur={s:{},q:'',n:''};
-function draw(){const H=ld();let h='<h3>Mülakat geri bildirimi</h3><p class="sub" style="margin:0">Provadan sonra kendini ya da bir arkadaşını 1–5 arası puanla. Zayıf yönlerine kısa öneriler gelir.</p><input type="text" id="gb-q" placeholder="Soru ya da konu (isteğe bağlı)" value="'+esc(cur.q)+'">';
- C.forEach(([k,t,d])=>{h+='<div class="gb-r"><b>'+t+'</b><small>'+d+'</small><div class="gb-s">'+[1,2,3,4,5].map(n=>'<button type="button" data-k="'+k+'" data-n="'+n+'" aria-pressed="'+(cur.s[k]===n)+'">'+n+'</button>').join('')+'</div></div>'});
- h+='<textarea id="gb-n" rows="2" placeholder="Not: ne iyi gitti, neyi değiştirirsin?">'+esc(cur.n)+'</textarea><div class="gb-a"><button class="btn" type="button" id="gb-sv">Kaydet</button></div>';
- const done=C.filter(c=>cur.s[c[0]]);if(done.length){const w=done.filter(c=>cur.s[c[0]]<=2);if(w.length)h+=w.map(c=>'<div class="gb-tip"><b>'+c[1]+':</b> '+c[3]+'</div>').join('');else if(done.length===C.length)h+='<div class="gb-tip" style="background:#e6f4ea;color:#17703a">Zayıf alan yok. Sonraki provada zorluk seviyesini artır.</div>'}
- if(H.length){const avg=a=>(Object.values(a.s).reduce((x,y)=>x+y,0)/Object.values(a.s).length)||0;h+='<h4 style="margin:22px 0 0">Geçmiş provalar ('+H.length+')</h4>';H.slice(-5).reverse().forEach(a=>{h+='<div class="gb-h"><b>'+esc(a.d)+'</b> · ortalama '+avg(a).toFixed(1)+'/5'+(a.q?' · '+esc(a.q):'')+'</div>'});
-  if(H.length>=2){const d=avg(H[H.length-1])-avg(H[H.length-2]);h+='<p class="sub" style="margin:8px 0 0">Son prova bir öncekine göre '+(d>0?'+'+d.toFixed(1)+' yükseldi':d<0?d.toFixed(1)+' düştü':'aynı kaldı')+'.</p>'}
-  const al=C.map(c=>{const v=H.filter(a=>a.s[c[0]]).map(a=>a.s[c[0]]);return[c[1],v.length?v.reduce((x,y)=>x+y,0)/v.length:9]}).sort((a,b)=>a[1]-b[1])[0];if(al[1]<9)h+='<p class="sub" style="margin:4px 0 0">En çok çalışman gereken alan: <b>'+al[0]+'</b> (ort. '+al[1].toFixed(1)+')</p>';
-  h+='<div class="gb-a"><button class="btn" type="button" id="gb-cl" style="background:transparent;color:inherit;border:1px solid var(--soft,#0003)">Geçmişi sil</button></div>'}
- R.innerHTML=h;
- R.querySelectorAll('.gb-s button').forEach(b=>b.onclick=()=>{cur.q=R.querySelector('#gb-q').value;cur.n=R.querySelector('#gb-n').value;cur.s[b.dataset.k]=+b.dataset.n;draw()});
- R.querySelector('#gb-sv').onclick=()=>{cur.q=R.querySelector('#gb-q').value;cur.n=R.querySelector('#gb-n').value;if(!Object.keys(cur.s).length){alert('En az bir kriteri puanla');return}const a=ld();a.push({d:new Date().toLocaleDateString('tr-TR'),s:cur.s,q:cur.q,n:cur.n});sv(a.slice(-30));cur={s:{},q:'',n:''};draw()};
- const cl=R.querySelector('#gb-cl');if(cl)cl.onclick=()=>{if(confirm('Tüm geçmiş silinsin mi?')){sv([]);draw()}}}
-draw();})();</script>
-<div class="mk-boxes" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:30px 0 4px">
-<a class="tile" href="#/mulakat-bilgi" style="--bg1:#831843;--bg2:#ec4899"><span class="go">→</span><small data-k="pg_mulakat_3">Bilgilendirme</small><h3 data-k="pg_mulakat_4">Resmi / Özel Kurum Mülakatı</h3><p data-k="pg_mulakat_5">Kurum mülakatı nasıl işler, nelere hazırlanmalısın? Tüm bilgiler tek sayfada.</p></a>
-<a class="tile" href="#/mulakat-basvuru" style="--bg1:#4c1d95;--bg2:#7c3aed"><span class="go">→</span><small data-k="pg_mulakat_6">Başvuru</small><h3 data-k="pg_mulakat_7">Mülakat Simülasyonu Başvuruları</h3><p data-k="pg_mulakat_8">Simülasyona katılmak isteyenler buradan başvurur.</p></a>
-<a class="tile" href="#/mulakat-yonetim" style="--bg1:#9a3412;--bg2:#f59e0b"><span class="go">→</span><small data-k="pg_mulakat_9">Topluluk</small><h3 data-k="pg_mulakat_10">Topluluk Yönetimi Mülakatı</h3><p data-k="pg_mulakat_11">Yönetim kurulu mülakatı nasıl işler, nelere hazırlanmalısın?</p></a>
-<a class="tile" href="#/quiz" style="--bg1:#0e7490;--bg2:#34d399"><span class="go">→</span><small data-k="pg_mulakat_12">Çalışma</small><h3 data-k="pg_mulakat_13">Terim Quiz ve Deneme</h3><p data-k="pg_mulakat_14">Sözlükteki tanımlardan otomatik sorular. Hızlı çöz ya da süreli deneme yap.</p></a>
-</div>
-<div class="next"><a class="btn" href="simulasyon-merkezi.html#/ppk" data-k="k1331">← Başkan Simülasyonu</a><a class="btn grad" href="#/makale" data-k="k1332">Makale →</a></div>
-</div></div>
+
 <div class="page" id="p-quiz">
 <div class="aurora banner" style="--a1:#0e7490;--a2:#34d399;--a3:#6d3fd8"><i></i><i></i><i></i><div class="wrap"><span class="crumb"><a href="#/">Ana sayfa</a> / <a href="#/meslekler">Meslekler</a> / <a href="#/mulakat">Mülakat</a> / Terim Quiz</span><h2>Terim Quiz ve Deneme</h2><p>Mülakata hazırlanırken terimlerini sına. Sözlükteki tanımlardan otomatik sorular: hızlı çöz ya da süreli deneme yap.</p></div></div>
 <svg class="wave" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V30C150 0 300 60 480 35S800 0 1000 30 1150 55 1200 40V70Z"/></svg>
 <div class="wrap content" style="--g1:#0e7490;--g2:#34d399"><div id="qz"></div>
 <div class="next"><a class="btn" href="#/mulakat">← Mülakat</a><a class="btn grad" href="ansiklopedi.html#/sozluk">Sözlük →</a></div></div></div>
-<div class="page" id="p-mulakat-bilgi">
-<div class="aurora banner" style="--a1:#831843;--a2:#ec4899;--a3:#7c3aed"><i></i><i></i><i></i><div class="wrap"><span class="crumb"><a href="#/">Ana sayfa</a> / <a href="#/mulakat">Mülakat</a> / Kurum Mülakatı</span><h2 data-k="pg_mulakat_bilgi_1">Resmi / Özel Kurum Mülakatı</h2><p data-k="pg_mulakat_bilgi_2">Kurum mülakatının nasıl işlediğini öğren, hazırlığını planla.</p></div></div>
-<svg class="wave" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V30C150 0 300 60 480 35S800 0 1000 30 1150 55 1200 40V70Z"/></svg>
-<div class="wrap content" style="--g1:#831843;--g2:#ec4899">
-<h3 data-k="pg_mulakat_bilgi_3" class="sec" style="margin-top:0">Resmi ve özel kurum mülakatı: fark nedir?</h3><p data-k="pg_mulakat_bilgi_4" class="sub">Her kurumun usulü farklıdır; aşağıdakiler genel çerçevedir. Kesin bilgi için başvurduğun kurumun ilan ve duyurularına bak.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
-<div class="card mk-list"><h4 data-k="pg_mulakat_bilgi_5" style="margin:0 0 8px">Resmi (kamu) kurum mülakatı</h4>
-<p data-k="pg_mulakat_bilgi_6">Genellikle yazılı sınav veya ilan şartlarının ardından, bir kurul önünde sözlü olarak yapılır.</p>
-<p data-k="pg_mulakat_bilgi_7">Alan bilgisi, ilgili mevzuat, kurumun görev alanı ve güncel gündem öne çıkar.</p>
-<p data-k="pg_mulakat_bilgi_8">Etik, sorumluluk ve baskı altında karar verme gibi durum soruları sık sorulur.</p>
-<p data-k="pg_mulakat_bilgi_9">Süreci ve değerlendirme şeklini kurumun ilanı ve ilgili mevzuat belirler.</p></div>
-<div class="card mk-list"><h4 data-k="pg_mulakat_bilgi_10" style="margin:0 0 8px">Özel kurum (şirket) mülakatı</h4>
-<p data-k="pg_mulakat_bilgi_11">Çoğunlukla İK ön görüşmesiyle başlar, ardından yönetici veya teknik görüşmeyle sürer.</p>
-<p data-k="pg_mulakat_bilgi_12">CV'ndeki deneyimler, staj ve projeler üzerinden davranışsal sorular gelir.</p>
-<p data-k="pg_mulakat_bilgi_13">Vaka, Excel veya analiz gibi kısa bir uygulama istenebilir.</p>
-<p data-k="pg_mulakat_bilgi_14">Şirketi, sektörü ve pozisyonu bilmen; neden orada olmak istediğini net anlatman beklenir.</p></div>
-</div>
-<h3 class="sec" data-k="k76">Resmi kurum mülakatlarına hazırlık</h3><p class="sub" data-k="k77">Kamu kurumu mülakatlarına dört adımda hazırlan.</p>
-<ol class="steps">
-<li><b data-k="mb1">Kurumu tanı</b><span data-k="k78">Kurumun görevlerini, dayandığı mevzuatı ve güncel çalışmalarını araştır.</span></li>
-<li><b data-k="mb2">Gündemi takip et</b><span data-k="k79">Güncel ekonomi haberlerini, kurumun yayımladığı raporları ve kararları oku.</span></li>
-<li><b data-k="mb3">Soru çalışması yap</b><span data-k="k80">Alan bilgisi, güncel gündem ve motivasyon sorularını sesli cevapla.</span></li>
-<li><b data-k="mb4">Prova mülakat yap</b><span data-k="k81">Topluluktan arkadaşlarından oluşan bir kurulla gerçek mülakat gibi dene, geri bildirim al.</span></li>
-</ol>
-<h3 class="sec" style="margin-top:34px" data-k="k1101">Sık karşılaşılan soru türleri</h3><p class="sub" data-k="k1102">Her kurumun usulü farklıdır; bunlar çalışma için örnek sorulardır.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px">
-<div class="card"><h4 style="margin:0 0 8px" data-k="k1103">Alan bilgisi</h4><p style="margin:6px 0" data-k="k1104">Enflasyon nasıl ölçülür?</p><p style="margin:6px 0" data-k="k1105">Faiz artışı kura nasıl yansır?</p><p style="margin:6px 0" data-k="k1106">GSYH ile GSMH arasındaki fark nedir?</p></div>
-<div class="card"><h4 style="margin:0 0 8px" data-k="k1107">Güncel gündem</h4><p style="margin:6px 0" data-k="k1108">Son faiz kararını nasıl değerlendiriyorsun?</p><p style="margin:6px 0" data-k="k1109">Açıklanan son enflasyon verisi sence neyi gösteriyor?</p></div>
-<div class="card"><h4 style="margin:0 0 8px" data-k="k1110">Kurum ve motivasyon</h4><p style="margin:6px 0" data-k="k1111">Neden bu kurumda çalışmak istiyorsun?</p><p style="margin:6px 0" data-k="k1112">Kurumun son bir yıldaki önemli kararlarından biri neydi?</p></div>
-<div class="card"><h4 style="margin:0 0 8px" data-k="k1113">Durum ve etik</h4><p style="margin:6px 0" data-k="k1114">Amirin hatalı bir veri sundu, ne yaparsın?</p><p style="margin:6px 0" data-k="k1115">Baskı altında nasıl karar verirsin?</p></div>
-</div>
-<h3 data-k="pg_mulakat_bilgi_15" class="sec" style="margin-top:46px">Özel kurum mülakatlarına hazırlık</h3><p data-k="pg_mulakat_bilgi_16" class="sub">Şirket mülakatlarına dört adımda hazırlan.</p>
-<ol class="steps">
-<li><b>Şirketi ve pozisyonu tanı</b><span>Şirketin ürün ve hizmetlerini, sektördeki yerini ve ilan metnindeki istekleri incele.</span></li>
-<li><b>CV'ni hikâyeye çevir</b><span>Her deneyimi durum, görev, eylem ve sonuç sırasıyla (STAR) anlatabilecek şekilde hazırla.</span></li>
-<li><b>Vaka ve analiz çalış</b><span>Kısa vaka, Excel veya veri yorumlama sorularını süre tutarak çöz.</span></li>
-<li><b>Karşı soru hazırla</b><span>Ekip, görev ve gelişim hakkında mülakatçıya sorabileceğin iki üç soru bul.</span></li>
-</ol>
-<h3 data-k="pg_mulakat_bilgi_17" class="sec" style="margin-top:34px">Özel kurumda sık karşılaşılan soru türleri</h3><p data-k="pg_mulakat_bilgi_18" class="sub">Çalışma için örnek sorulardır, mülakat soruları değişebilir.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px">
-<div class="card"><h4 data-k="pg_mulakat_bilgi_19" style="margin:0 0 8px">Kendini tanıt</h4><p data-k="pg_mulakat_bilgi_20" style="margin:6px 0">Kendinden kısaca bahseder misin?</p><p data-k="pg_mulakat_bilgi_21" style="margin:6px 0">Seni bu pozisyona uygun yapan nedir?</p></div>
-<div class="card"><h4 data-k="pg_mulakat_bilgi_22" style="margin:0 0 8px">Deneyim</h4><p data-k="pg_mulakat_bilgi_23" style="margin:6px 0">En çok gurur duyduğun proje hangisi?</p><p data-k="pg_mulakat_bilgi_24" style="margin:6px 0">Zorlandığın bir durumu nasıl çözdün?</p></div>
-<div class="card"><h4 data-k="pg_mulakat_bilgi_25" style="margin:0 0 8px">Motivasyon</h4><p data-k="pg_mulakat_bilgi_26" style="margin:6px 0">Neden bu şirket, neden bu pozisyon?</p><p data-k="pg_mulakat_bilgi_27" style="margin:6px 0">Beş yıl sonra kendini nerede görüyorsun?</p></div>
-<div class="card"><h4 data-k="pg_mulakat_bilgi_28" style="margin:0 0 8px">Beklenti</h4><p data-k="pg_mulakat_bilgi_29" style="margin:6px 0">Çalışma koşulları ve ücret beklentin nedir?</p><p data-k="pg_mulakat_bilgi_30" style="margin:6px 0">Ne zaman başlayabilirsin?</p></div>
-</div>
-<div class="card" style="margin-top:16px"><h4 style="margin:0 0 8px" data-k="k1116">Mülakatta işe yarayan ipuçları</h4><p style="margin:6px 0" data-k="k1117">Cevabı kısa ve net ver, bir örnekle destekle.</p><p style="margin:6px 0" data-k="k1118">Bilmediğin bir soruda bunu açıkça söyle, nasıl düşündüğünü anlat.</p><p style="margin:6px 0" data-k="k1119">Başvurduğun kurumun ilan metnini ve resmi duyurularını mutlaka kontrol et; usul kurumdan kuruma değişir.</p></div>
-<div class="card mk-list" style="margin-top:16px"><h4 data-k="pg_mulakat_bilgi_31" style="margin:0 0 8px">Mülakat günü kontrol listesi</h4>
-<p data-k="pg_mulakat_bilgi_32">✓ Kimliğin ve istenen belgeler yanında olsun.</p>
-<p data-k="pg_mulakat_bilgi_33">✓ Yere erken ulaş; çevrim içiyse bağlantını, kameranı ve mikrofonunu önceden dene.</p>
-<p data-k="pg_mulakat_bilgi_34">✓ Sade ve düzgün bir görünüm tercih et.</p>
-<p data-k="pg_mulakat_bilgi_35">✓ Başvuru metninin ve CV'nin bir kopyasını yanına al.</p>
-<p data-k="pg_mulakat_bilgi_36">✓ Kendini bir dakikada tanıtacak kısa bir konuşma hazırla.</p></div>
-<div class="card" style="margin-top:28px;text-align:center"><h3 data-k="pg_mulakat_bilgi_37" style="margin-bottom:8px">Mülakatı gerçek kurul havasında denemek ister misin?</h3><p data-k="pg_mulakat_bilgi_38" style="margin-bottom:18px">Mülakat simülasyonuna katılmak için başvuru formunu doldur.</p><a class="btn grad" href="#/mulakat-basvuru">Simülasyon başvurusu yap</a></div>
-<div class="next"><a class="btn" href="#/mulakat">← Mülakat</a><a class="btn grad" href="#/mulakat-basvuru">Simülasyon başvurusu →</a></div>
-</div></div>
-<div class="page" id="p-mulakat-basvuru">
-<div class="aurora banner" style="--a1:#4c1d95;--a2:#7c3aed;--a3:#ec4899"><i></i><i></i><i></i><div class="wrap"><span class="crumb"><a href="#/">Ana sayfa</a> / <a href="#/mulakat">Mülakat</a> / Başvuru</span><h2 data-k="pg_mulakat_basvuru_1">Mülakat Simülasyonu Başvuruları</h2><p data-k="pg_mulakat_basvuru_2">Gerçek kurul havasında mülakat denemesine katılmak için formu doldur.</p></div></div>
-<svg class="wave" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V30C150 0 300 60 480 35S800 0 1000 30 1150 55 1200 40V70Z"/></svg>
-<div class="wrap content" style="--g1:#4c1d95;--g2:#7c3aed">
-<div class="card" style="max-width:680px;margin:0 auto">
-<h3 data-k="pg_mulakat_basvuru_3" style="margin-bottom:4px">Başvuru formu</h3><p data-k="pg_mulakat_basvuru_4" style="margin-bottom:6px">Yıldızlı alanlar zorunludur.</p>
-<label data-k="pg_mulakat_basvuru_5" for="mk-n">Ad soyad *</label><input id="mk-n" type="text" autocomplete="name" maxlength="80">
-<label data-k="pg_mulakat_basvuru_6" for="mk-c">İletişim (e-posta veya telefon) *</label><input id="mk-c" type="text" autocomplete="email" maxlength="120">
-<div class="mk-grid2"><div><label data-k="pg_mulakat_basvuru_7" for="mk-b">Bölüm</label><input id="mk-b" type="text" maxlength="80"></div><div><label data-k="pg_mulakat_basvuru_8" for="mk-s">Sınıf</label><input id="mk-s" type="text" maxlength="30"></div></div>
-<label data-k="pg_mulakat_basvuru_9" for="mk-k">Hangi mülakata hazırlanıyorsun?</label>
-<select id="mk-k"><option>Merkez Bankası</option><option>Hazine ve Maliye</option><option>Dış Ticaret</option><option>SPK / BDDK</option><option>Kamu genel ve etik</option><option>Özel kurum / şirket</option><option>Eko-Log Yönetim Kurulu</option><option>Henüz karar vermedim</option></select>
-<label data-k="pg_mulakat_basvuru_10" for="mk-m">Uygun olduğun gün ve saatler</label><input id="mk-m" type="text" maxlength="200" placeholder="Örn. hafta içi 17.00 sonrası">
-<label data-k="pg_mulakat_basvuru_11" for="mk-t">Eklemek istediklerin</label><textarea id="mk-t" maxlength="3000" style="min-height:110px" placeholder="Neden katılmak istiyorsun, hangi konuda destek bekliyorsun?"></textarea>
-<div style="margin-top:20px"><button class="btn grad" id="mk-send" type="button">Başvuruyu gönder</button></div>
-<div class="mk-ok" id="mk-ok" hidden>✓ Başvurun alındı, teşekkürler! Başvurular topluluk yönetimine iletilir.</div>
-<p data-k="pg_mulakat_basvuru_12" class="mk-note">Başvurun yalnızca mülakat simülasyonunun planlanması için kullanılır.</p>
-</div>
-<h3 data-k="pg_mulakat_basvuru_13" class="sec" style="margin-top:46px">Nasıl işler?</h3>
-<ol class="steps">
-<li><b>Formu doldur</b><span>Bilgilerini ve hazırlandığın mülakat türünü seç.</span></li>
-<li><b>Başvuru yönetime iletilir</b><span>Başvurular topluluk yönetiminin başvuru ekranına düşer.</span></li>
-<li><b>Simülasyona katıl</b><span>Planlama yapıldığında verdiğin iletişim bilgisi üzerinden bilgilendirilirsin.</span></li>
-</ol>
-<div class="next"><a class="btn" href="#/mulakat">← Mülakat</a><a class="btn grad" href="#/mulakat-bilgi">Kurum mülakatı bilgileri →</a></div>
-</div></div>
-<div class="page" id="p-mulakat-yonetim">
-<div class="aurora banner" style="--a1:#9a3412;--a2:#f59e0b;--a3:#ec4899"><i></i><i></i><i></i><div class="wrap"><span class="crumb"><a href="#/">Ana sayfa</a> / <a href="#/mulakat">Mülakat</a> / Topluluk Yönetimi</span><h2 data-k="pg_mulakat_yonetim_1">Topluluk Yönetimi Mülakatı</h2><p data-k="pg_mulakat_yonetim_2">Yönetim kurulu mülakatına nasıl hazırlanacağını öğren.</p></div></div>
-<svg class="wave" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V30C150 0 300 60 480 35S800 0 1000 30 1150 55 1200 40V70Z"/></svg>
-<div class="wrap content" style="--g1:#9a3412;--g2:#f59e0b">
-<h3 class="sec" style="margin-top:0" data-k="k1307">Yönetim kurulu mülakatları</h3><p class="sub" data-k="k1308">Topluluğun yönetim kurulu için yapılan mülakatlara hazırlan.</p>
-<ol class="steps">
-<li><b data-k="mb5">Başvuru</b><span data-k="k1309">Kısa tanıtım yazını ve ilgi alanlarını e-postayla gönder.</span></li>
-<li><b data-k="mb6">Ön değerlendirme</b><span data-k="k1310">Yönetim başvuruları inceler, uygun adayları mülakata davet eder.</span></li>
-<li><b data-k="mb7">Mülakat</b><span data-k="k1311">Yaklaşık 15 dakika: motivasyon, takım çalışması ve kısa bir vaka sorusu.</span></li>
-<li><b data-k="mb8">Sonuç</b><span data-k="k1312">Sonuçlar adaylara e-postayla bildirilir.</span></li>
-</ol>
-<h3 class="sec" style="margin-top:34px" data-k="k1313">Sık karşılaşılan soru türleri</h3><p class="sub" data-k="k1314">Çalışma için örnek sorulardır, mülakat soruları değişebilir.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px">
-<div class="card"><h4 style="margin:0 0 8px" data-k="k1315">Motivasyon</h4><p style="margin:6px 0" data-k="k1316">Neden yönetim kurulunda yer almak istiyorsun?</p><p style="margin:6px 0" data-k="k1317">Topluluğa neler katabilirsin?</p></div>
-<div class="card"><h4 style="margin:0 0 8px" data-k="k1318">Takım çalışması</h4><p style="margin:6px 0" data-k="k1319">Ekipte anlaşmazlık çıkarsa ne yaparsın?</p><p style="margin:6px 0" data-k="k1320">Gönüllü üyeleri nasıl motive edersin?</p></div>
-<div class="card"><h4 style="margin:0 0 8px" data-k="k1321">Organizasyon</h4><p style="margin:6px 0" data-k="k1322">Bir etkinliği baştan sona nasıl planlarsın?</p><p style="margin:6px 0" data-k="k1323">Bütçe sınırlıysa neleri önceliklendirirsin?</p></div>
-<div class="card"><h4 style="margin:0 0 8px" data-k="k1324">Liderlik ve sorumluluk</h4><p style="margin:6px 0" data-k="k1325">Görev dağılımını nasıl yaparsın?</p><p style="margin:6px 0" data-k="k1326">Hata yapan bir arkadaşına nasıl geri bildirim verirsin?</p></div>
-</div>
-<div style="margin-top:28px"><a class="btn grad" href="mailto:ekologtopluluk0@gmail.com?subject=Eko-Log%20Y%C3%B6netim%20Kurulu%20Ba%C5%9Fvurusu" data-k="k1327">Yönetim kurulu başvurusu</a></div>
 
-<div class="next"><a class="btn" href="#/mulakat">← Mülakat</a><a class="btn grad" href="#/">Ana sayfa</a></div>
-</div></div>
-<style id="ms-css">.ms-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}.ms-job{display:flex;flex-direction:column;gap:6px}.ms-job h4{margin:0}.ms-job p{margin:0}.ms-org{font-weight:600;font-size:13px;color:var(--g1);letter-spacing:.02em}.ms-meta{font-size:14.5px;color:var(--mut)}.ms-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ms-tag{font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--mut)}.ms-ul{margin:0;padding-left:18px;color:var(--ink);font-size:15.5px}.ms-ul li{margin:5px 0}.ms-o{color:var(--mut);font-size:13.5px}.ms-intl{border-radius:30px;padding:30px;color:#fff;background:linear-gradient(135deg,#1e3a8a,#7c3aed);margin-bottom:18px}.ms-intl h3{font-size:clamp(26px,4vw,38px);margin:0 0 10px;color:#fff}.ms-intl p{color:rgba(255,255,255,.92);margin:8px 0}.ms-intl .ms-tags{margin-top:14px}.ms-intl .ms-tag{background:rgba(255,255,255,.2);color:#fff}#ms-n{color:var(--mut);margin:0 0 14px;font-size:15px}.ms-more{margin-top:8px;border-top:1px solid var(--soft,#0001);padding-top:8px}.ms-more summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--g1)}.ms-more dl{margin:8px 0 0}.ms-more dt{font-weight:700;font-size:13px;color:var(--mut);margin-top:8px;text-transform:uppercase;letter-spacing:.03em}.ms-more dd{margin:2px 0 0;font-size:14.5px}.ms-pg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}.ms-pg.bt{margin:20px 0 0;justify-content:center}.ms-pg button{font:inherit;font-weight:600;font-size:14px;padding:8px 16px;border-radius:999px;border:1px solid var(--soft,#0002);background:var(--soft,#0001);color:inherit;cursor:pointer}.ms-pg button[aria-pressed=true]{background:var(--g1);color:#fff;border-color:var(--g1)}.ms-pg button:disabled{opacity:.4;cursor:default}.ms-job{position:relative}.ms-job h4{padding-right:34px}.ms-fav{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;border:1px solid var(--soft,#0002);background:var(--soft,#0001);color:var(--mut);font-size:17px;line-height:1;cursor:pointer;padding:0}.ms-fav[aria-pressed=true]{color:#f5a300;border-color:#f5a300}.ms-sart{font-size:14px;padding:6px 10px;border-radius:10px;background:var(--soft);color:var(--ink)}.ms-link{font-weight:700;font-size:14px;color:var(--g1);text-decoration:none;margin-top:6px}.ms-link:hover{text-decoration:underline}.ms-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}.ms-tools input[type=search],.ms-tools select{font:inherit;font-size:15px;padding:9px 14px;border-radius:12px;border:1px solid var(--soft,#0002);background:var(--bg,#fff);color:inherit;min-width:0}.ms-tools input[type=search]{flex:1 1 240px}.ms-tools button{font:inherit;font-weight:600;font-size:14px;padding:9px 16px;border-radius:999px;border:1px solid var(--soft,#0002);background:var(--soft,#0001);color:inherit;cursor:pointer}.ms-tools button[aria-pressed=true]{background:var(--g1);color:#fff;border-color:var(--g1)}.ms-empty{padding:26px;text-align:center;color:var(--mut)}</style>
-<div class="page" id="p-planim"> <div class="aurora banner" style="--a1:#0f766e;--a2:#22d3ee;--a3:#6d28d9"><i></i><i></i><i></i><div class="wrap"><span class="crumb"><a href="#/">Ana sayfa</a> / <a href="#/meslekler">Meslekler</a> / Benim planım</span><h2>Benim planım</h2><p>Hedefin, takip ettiğin kadrolar, yaklaşan başvurular ve mülakat ilerlemen tek ekranda.</p></div></div> <svg class="wave" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V30C150 0 300 60 480 35S800 0 1000 30 1150 55 1200 40V70Z"/></svg> <div class="wrap content"><div id="pn-root"></div></div></div> <div class="page" id="p-meslekler">
-<div class="aurora banner" style="--a1:#0f766e;--a2:#22d3ee;--a3:#6d28d9"><i></i><i></i><i></i><div class="wrap"><span class="crumb"><a href="#/">Ana sayfa</a> / Meslekler</span><h2 data-k="ym30">Meslekler</h2><p data-k="ym31">Kariyer kadrolarını keşfet ya da mülakata hazırlan. Birini seç.</p></div></div>
-<svg class="wave" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V30C150 0 300 60 480 35S800 0 1000 30 1150 55 1200 40V70Z"/></svg>
-<div class="wrap content"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:30px"><a class="tile" href="#/meslek" style="--bg1:#0f766e;--bg2:#06b6d4"><span class="go">→</span><small data-k="ym33">Kariyer</small><h3 data-k="ym34">Meslek Tanıtımı</h3><p data-k="ym35">İİBF ve SBF mezunlarının başvurabileceği kariyer ve uzmanlık kadroları, hukukçular için kariyer alanları.</p></a><a class="tile" href="#/mulakat" style="--bg1:#831843;--bg2:#ec4899"><span class="go">→</span><small data-k="ym36">Hazırlık</small><h3 data-k="ym37">Mülakat</h3><p data-k="ym38">Resmi kurum ve yönetim kurulu mülakatlarına hazırlan: Prova Modu, bilgilendirme ve simülasyon başvurusu.</p></a><a class="tile" href="#/yol" style="--bg1:#a3162a;--bg2:#ff8a3d"><span class="go">→</span><small>Keşif</small><h3>Kariyer Testi</h3><p>40 soruluk testle sana yakın meslekleri bul, hedefine göre adım adım yol haritası çıkar.</p></a></div></div></div>
-<div class="page" id="p-yol">
-<div class="aurora banner" style="--a1:#a3162a;--a2:#ff8a3d;--a3:#7c3aed"><i></i><i></i><i></i><div class="wrap"><span class="crumb"><a href="#/">Ana sayfa</a> / <a href="#/meslekler">Meslekler</a> / Kariyer Testi</span><h2>Kariyer Testi</h2><p>40 soruluk testle sana yakın meslekleri bul, hedefine göre adım adım ilerle.</p></div></div>
-<svg class="wave" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V30C150 0 300 60 480 35S800 0 1000 30 1150 55 1200 40V70Z"/></svg>
-<div class="wrap content" style="--g1:#a3162a;--g2:#ff8a3d"><div id="yol-root" class="yl"></div><div class="next"><a class="btn" href="#/meslekler">← Meslekler</a><a class="btn grad" href="#/">Ana sayfa</a></div></div></div>
+
+
+
+ 
+
 <style id="yol-css">.yl-kd{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:11px 13px;margin-top:8px;border-radius:14px;background:var(--soft,#0001);color:inherit;text-decoration:none}.yl-kd b{display:block;font-size:15px}.yl-kd small{color:var(--mut);font-size:12.5px}.yl-kd:hover{outline:1.5px solid var(--g1)}.yl-chip,.kb-chip{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#e6f4ea;color:#17703a;white-space:nowrap}.yl-chip.k,.kb-chip.k{background:#fff3d6;color:#8a5a00}.yl-chip.g,.kb-chip.g{background:#e9edf5;color:#44506a}#yl-dp{font:inherit;font-size:14px;padding:7px 12px;border-radius:12px;border:1px solid var(--soft,#0002);background:var(--bg,#fff);color:inherit;max-width:100%}.yl-kh{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .yl{display:grid;gap:14px}.yl .card{margin:0}.yl-row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.yl-m{color:var(--mut);font-size:14px;margin:6px 0 0}
 .yl-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}.yl-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g1),var(--g2));transition:width .3s}
@@ -1559,222 +1421,10 @@ draw();})();</script>
 .yl-st{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-top:8px;color:var(--ink)}.yl-st.done{opacity:.6;text-decoration:line-through}.yl-st a{color:inherit;font-weight:700}
 @media(max-width:520px){.yl-lk{grid-template-columns:repeat(2,1fr)}}
 </style>
-<script src="meslek-veri.js"></script>
-<script id="yol-js">(()=>{
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const KK='https://kariyerkapisi.gov.tr',OSYM='https://www.osym.gov.tr',TURMOB='https://www.turmob.org.tr';
-const CAR=[
- {id:'kamu',e:'🏛️',n:'Kamu Yöneticisi / Uzmanı',d:'Bakanlık, kurum ve belediyelerde uzman, müfettiş veya yönetici kadroları.',steps:[
-  ['Bu dönem','Not ortalamanı yüksek tut; maliye, kamu ekonomisi ve hukuk derslerine ağırlık ver.'],
-  ['Bu dönem','Kariyer Kapısı\'nda kamu ilanlarını ve uzman yardımcılığı duyurularını takip etmeye başla.',KK],
-  ['Önümüzdeki 1 yıl','KPSS konu dağılımını ve sınav kılavuzunu ÖSYM\'den incele, çalışma planı çıkar.',OSYM],
-  ['Önümüzdeki 1 yıl','Belediye, valilik veya bakanlık il müdürlüğünde kısa dönem staj için başvur.'],
-  ['Mezuniyete doğru','Yabancı dil belgesi (YDS/YÖKDİL) puanını yükselt.'],
-  ['Mezuniyete doğru','Hedef kurumun güncel sınav şartlarını resmî duyurudan doğrula.']]},
- {id:'banka',e:'🏦',n:'Bankacı / Finans Uzmanı',d:'Bankalar, aracı kurumlar, portföy ve yatırım şirketleri.',steps:[
-  ['Bu dönem','Excel\'de finansal tablo ve basit değerleme (NPV, IRR) çalışmaları yap.'],
-  ['Bu dönem','Borsa simülasyonu ve piyasa haberleriyle piyasa takibini alışkanlık haline getir.'],
-  ['Önümüzdeki 1 yıl','Bir banka veya aracı kurumda yaz stajı için başvur.'],
-  ['Önümüzdeki 1 yıl','Sermaye piyasası lisanslarının (temel düzey) kapsamını ve sınav şartlarını araştır.'],
-  ['Mezuniyete doğru','Bankaların yönetmen yardımcılığı / giriş programlarını takip et.'],
-  ['Mezuniyete doğru','CFA, FRM gibi uluslararası sertifikaların şartlarını değerlendir.']]},
- {id:'smmm',e:'🧾',n:'Mali Müşavir (SMMM) / Denetçi',d:'Muhasebe, vergi ve denetim odaklı serbest veya kurumsal meslek.',steps:[
-  ['Bu dönem','Muhasebe, vergi ve maliye derslerinde derinleş; vergi mevzuatını güncel takip et.'],
-  ['Bu dönem','Bir ön muhasebe / muhasebe programının temel kullanımını öğren.'],
-  ['Önümüzdeki 1 yıl','SMMM adaylığı için staj ve sınav şartlarını TÜRMOB\'dan doğrula.',TURMOB],
-  ['Önümüzdeki 1 yıl','Bir mali müşavirlik bürosunda gönüllü veya yarı zamanlı çalış.'],
-  ['Mezuniyete doğru','Yeterlilik sınavı için konu listesi ve deneme planı hazırla.'],
-  ['Mezuniyete doğru','Bağımsız denetim şirketlerinin yeni mezun programlarını araştır.']]},
- {id:'ekon',e:'📊',n:'Ekonomist / Araştırma Analisti',d:'Merkez bankası, düşünce kuruluşu, araştırma departmanı ve danışmanlık.',steps:[
-  ['Bu dönem','Mikro, makro ve ekonometri temelini sağlamlaştır; Excel ve bir istatistik aracı (R/Python) öğren.'],
-  ['Bu dönem','TÜİK ve TCMB veri portallarından bir seri indir, kendi grafiğini çiz.','https://www.tuik.gov.tr'],
-  ['Önümüzdeki 1 yıl','Kısa bir ekonomi analizi yaz ve Eko-Log Gazete ve Dergi\'de yayınla.'],
-  ['Önümüzdeki 1 yıl','Araştırma kuruluşları ve kamu kurumlarının staj programlarını incele.'],
-  ['Mezuniyete doğru','Yüksek lisans programlarını ve ALES/dil şartlarını karşılaştır.'],
-  ['Mezuniyete doğru','Analiz örneklerinden oluşan bir portföy dosyası hazırla.']]},
- {id:'giris',e:'🚀',n:'Girişimci',d:'Kendi işini kur: fikir, ürün, müşteri, finansman.',steps:[
-  ['Bu dönem','Çevrendeki üç gerçek problemi yaz; kimin için çözmek istediğini netleştir.'],
-  ['Bu dönem','Girişimci simülasyonunu çöz; temel iş modeli kavramlarını öğren.'],
-  ['Önümüzdeki 1 yıl','Fikrini en küçük çalışan ürüne (MVP) indirge ve 10 potansiyel müşteriyle konuş.'],
-  ['Önümüzdeki 1 yıl','Üniversite girişimcilik kulüpleri ve yarışmalarına katıl; bir etkinlik organize et.'],
-  ['Mezuniyete doğru','Güncel girişimci destek ve hibe programlarını resmî kaynaklardan incele.'],
-  ['Mezuniyete doğru','Bir mentor bul; mezunlarla görüşme fırsatlarını değerlendir.']]},
- {id:'akad',e:'🎓',n:'Akademisyen',d:'Araştırma görevlisi, doktora ve öğretim üyeliği yolu.',steps:[
-  ['Bu dönem','İlgi duyduğun alt alanı (örn. para, kalkınma, davranışsal) belirle; bir hocayla konuş.'],
-  ['Bu dönem','Akademik İngilizce okuma alışkanlığı edin; haftada bir makale özetle.'],
-  ['Önümüzdeki 1 yıl','ALES ve dil sınavı takvimini izle (ÖSYM duyurularından).',OSYM],
-  ['Önümüzdeki 1 yıl','Üniversite öğrencileri için araştırma proje destek çağrılarını (TÜBİTAK 2209-A gibi) kontrol et.'],
-  ['Mezuniyete doğru','Yüksek lisans programlarının başvuru şartlarını ve tarihlerini listele.'],
-  ['Mezuniyete doğru','Bir bildiri veya makale taslağı hazırla.']]},
- {id:'dis',e:'🌍',n:'Dış Ticaret / Uluslararası İlişkiler',d:'İhracat-ithalat, ticaret müşavirliği, uluslararası kuruluşlar.',steps:[
-  ['Bu dönem','Uluslararası iktisat ve dış ticaret derslerini güçlendir; İngilizcene ikinci bir dil ekle.'],
-  ['Bu dönem','Dış ticaret terimlerini (Incoterms, akreditif, gümrük rejimleri) çalış.'],
-  ['Önümüzdeki 1 yıl','Bir ihracatçı firma veya ihracatçı birliğinde staj için başvur.'],
-  ['Önümüzdeki 1 yıl','Erasmus+ ve uluslararası staj / değişim programlarını araştır.'],
-  ['Mezuniyete doğru','Bakanlık ve uluslararası kuruluşların güncel uzman / staj ilanlarını takip et.',KK],
-  ['Mezuniyete doğru','Dış ticaret konulu bir proje veya vaka çalışması hazırla.']]},
- {id:'veri',e:'🧠',n:'Veri Analisti',d:'Veriden karar üreten ekipler: bankalar, perakende, teknoloji, kamu.',steps:[
-  ['Bu dönem','Excel\'de pivot ve formüller → ardından temel SQL öğren.'],
-  ['Bu dönem','İstatistik ve ekonometri derslerinde gerçek veriyle ödev yap.'],
-  ['Önümüzdeki 1 yıl','Python (pandas) veya R ile TÜİK verisi üzerinde küçük bir proje yap.'],
-  ['Önümüzdeki 1 yıl','Projeni GitHub\'a yükle ve kısa bir README yaz.'],
-  ['Mezuniyete doğru','Veri analisti stajı için başvur; iş ilanlarındaki ortak becerileri listele.'],
-  ['Mezuniyete doğru','Bir panel (dashboard) örneği hazırla ve portföyüne ekle.']]},
- {id:'dan',e:'🧩',n:'Yönetim Danışmanı',d:'Şirketlere strateji, verimlilik ve dönüşüm danışmanlığı veren proje ekipleri.',steps:[
-  ['Bu dönem','Vaka analizi yöntemini öğren; Vaka Analizi simülasyonlarını çöz.'],
-  ['Bu dönem','Excel ve sunum (slayt) becerini güçlendir; bir konuyu tek sayfada özetlemeyi alıştır.'],
-  ['Önümüzdeki 1 yıl','Üniversite vaka yarışmalarına katıl; ekip içinde sunum rolü üstlen.'],
-  ['Önümüzdeki 1 yıl','Danışmanlık ve denetim firmalarının staj programlarının başvuru takvimini takip et.'],
-  ['Mezuniyete doğru','İngilizce mülakat ve vaka mülakatı pratiği yap; mentorlarla prova yap.'],
-  ['Mezuniyete doğru','Bir sektörde (finans, perakende, enerji…) derinleşip uzmanlık alanını belirle.']]},
- {id:'risk',e:'🛡️',n:'Sigorta / Risk Yönetimi',d:'Sigorta, emeklilik, aktüerya ve kurumsal risk yönetimi.',steps:[
-  ['Bu dönem','Olasılık, istatistik ve matematik derslerini güçlendir.'],
-  ['Bu dönem','Sigortacılığın temel kavramlarını (prim, tazminat, hasar oranı) öğren.'],
-  ['Önümüzdeki 1 yıl','Sigorta, emeklilik veya banka risk birimlerinde staj için başvur.'],
-  ['Önümüzdeki 1 yıl','Aktüerya ve risk sertifikalarının (ör. FRM, aktüerya sınavları) kapsamını araştır.'],
-  ['Mezuniyete doğru','Excel/VBA veya Python ile basit bir risk (VaR) hesaplama projesi yap.'],
-  ['Mezuniyete doğru','Sektördeki güncel mevzuat ve düzenleyici kurum duyurularını takip et.']]}
-];
-const L=(q,w)=>({q,w}),C=(q,...o)=>({q,o});
-const QS=[
- /* — Eğilimlerin (Likert) — */
- L('Kuralları, mevzuatı ve prosedürleri öğrenmeyi severim.',{kamu:3,smmm:2,dis:1}),
- L('Sayılarla ve tablolarla uzun süre çalışabilirim.',{smmm:2,banka:2,veri:2,ekon:1}),
- L('Piyasaları, borsayı ve ekonomi haberlerini düzenli takip ederim.',{banka:3,ekon:2,giris:1}),
- L('Kendi işimi kurma fikri beni heyecanlandırıyor.',{giris:3,dis:1}),
- L('Bir konuyu derinlemesine araştırıp yazmaktan keyif alırım.',{akad:3,ekon:2}),
- L('Kod yazmak veya veriden hikâye çıkarmak ilgimi çeker.',{veri:3,ekon:1,akad:1}),
- L('İş güvencesi ve düzenli kariyer basamakları benim için önemli.',{kamu:3,smmm:1,banka:1}),
- L('Yabancı dil ve farklı kültürlerle çalışmak istiyorum.',{dis:3,banka:1,akad:1}),
- L('İkna etmek, pazarlık yapmak ve ekip yönetmek beni motive eder.',{giris:2,banka:1,dis:1,kamu:1}),
- L('Detaylı, hatasız ve düzenli işlerde kendimi rahat hissederim.',{smmm:3,kamu:1,veri:1,banka:1}),
- L('Ekonomi teorilerini ve modelleri tartışmak bana keyif verir.',{akad:2,ekon:3}),
- L('Belirsizlik ve riskle çalışmak beni korkutmaz, hatta çeker.',{giris:2,banka:2}),
- L('Karmaşık bir sorunu parçalara ayırıp mantıklı bir çözüm sunmak hoşuma gider.',{dan:3,ekon:1,veri:1}),
- L('Sunum yapmak veya topluluk önünde konuşmak beni heyecanlandırır.',{dan:2,giris:2,dis:1}),
- L('Olasılık, risk ve belirsizlik hesapları ilgimi çeker.',{risk:3,banka:1,veri:1,ekon:1}),
- L('Toplumsal sorunlara politika önerisi geliştirmek isterim.',{kamu:2,ekon:2,akad:1}),
- L('Her gün farklı bir müşteri veya projeyle uğraşmak bana enerji verir.',{dan:3,giris:1}),
- L('Bir işin başında uzun süre tek başıma derinleşebilirim.',{akad:2,veri:2,smmm:1}),
- L('Şirketlerin ve kurumların nasıl yönetildiğini merak ederim.',{dan:2,banka:1,kamu:1}),
- L('Sigorta, emeklilik ve felaket senaryolarının matematiği ilginç gelir.',{risk:3}),
- L('Başkalarına bir şeyi öğretmek ve anlatmak bana keyif verir.',{akad:2,dan:1}),
- L('Yasal düzenlemelerin ekonomiyi nasıl şekillendirdiğini takip ederim.',{kamu:2,smmm:1,dis:1}),
- L('Yeni teknolojileri ve dijital araçları hızla denemeyi severim.',{veri:2,giris:2}),
- L('İhracat, ithalat ve uluslararası ticaret haberleri ilgimi çeker.',{dis:3,ekon:1}),
- /* — Senaryolar — */
- C('Hafta sonu 3 saatin boş. En çok hangisini yapardın?',['Bir ekonomi raporu veya makale okurum.',{ekon:2,akad:2}],['Borsa ve kur grafiklerini incelerim.',{banka:3,risk:1}],['Bir fikir için küçük bir plan veya prototip hazırlarım.',{giris:3,dan:1}],['Bir veri setini Excel/Python ile kurcalarım.',{veri:3,ekon:1}]),
- C('Kulüpte bir etkinlik düzenleniyor. Hangi görevi alırdın?',['Bütçeyi ve harcamaları takip ederim.',{smmm:3,banka:1}],['Sponsor ve konuk bulurum.',{giris:2,dan:2,dis:1}],['Program akışı ve resmî izinlerle ilgilenirim.',{kamu:3,smmm:1}],['Konuşmacı seçer, içerik hazırlarım.',{akad:2,ekon:2,dan:1}]),
- C('Enflasyon yükseldi. İlk merak ettiğin ne olur?',['Nedenleri ve model tahminleri.',{ekon:3,akad:1}],['Şirketler ve bankalar nasıl etkilenir, hangi varlık kazanır?',{banka:3,risk:1}],['Hangi kamu politikası uygulanmalı?',{kamu:3,ekon:1}],['Bunun içinden hangi yeni iş fırsatı çıkar?',{giris:3,dan:1}]),
- C('Zarar eden bir şirket sana danışsa ilk adımın ne olur?',['Defterleri ve vergi yükünü inceletirim.',{smmm:3}],['Süreçleri ve pazarı analiz edip yeniden yapılandırma öneririm.',{dan:3,giris:1}],['Risk ve finansman yapısına bakarım.',{banka:2,risk:2}],['Veriden zararın kaynağını bulurum.',{veri:3,dan:1}]),
- C('Mezun olunca seni en çok ne çekerdi?',['Güvenceli bir kamu kadrosu.',{kamu:3}],['Hızlı terfi ve primli bir finans kurumu.',{banka:3,dan:1}],['Kendi şirketim.',{giris:3}],['Akademide kalıp araştırma yapmak.',{akad:3}]),
- C('Yurt dışında 6 aylık bir çalışma teklifi gelse?',['Hemen kabul ederim.',{dis:3,banka:1,dan:1}],['Araştırma veya burs kapsamındaysa evet.',{akad:2,ekon:1}],['Uzaktan çalışabileceğim bir yapı olsun.',{veri:2,giris:1}],['Ülkemde kalmayı tercih ederim.',{kamu:1,smmm:1}]),
- C('Bir sorunla karşılaştığında önce ne yaparsın?',['Mevzuata ve kurallara bakarım.',{kamu:2,smmm:2}],['Veri toplayıp analiz ederim.',{veri:2,ekon:2}],['İnsanlarla konuşup fikir alırım.',{dan:2,giris:1,dis:1}],['Hızlıca bir şey deneyip sonucu görürüm.',{giris:3}]),
- C('Bir yatırım fonunun yöneticisisin. Seni en çok ne heyecanlandırır?',['Getiriyi artırmak.',{banka:3}],['Kayıp riskini ölçüp sınırlamak.',{risk:3,banka:1}],['Yasal uyumu ve raporlamayı eksiksiz yapmak.',{smmm:2,kamu:1,risk:1}],['Piyasa verisinden model kurmak.',{veri:2,ekon:2}]),
- C('Hangi yazı türü sana daha yakın?',['Akademik makale.',{akad:3}],['Politika notu veya mevzuat yorumu.',{kamu:2,ekon:1,smmm:1}],['Yönetici özeti ve sunum.',{dan:3}],['İş planı.',{giris:3}]),
- C('Grup çalışmalarında rolün genelde hangisi?',['Planlayıcı: işleri düzenler, takvimi tutarım.',{smmm:1,kamu:2,dan:1}],['Analist: sayıları ve kanıtı getiririm.',{veri:2,ekon:2,risk:1}],['Lider: yön gösterir, ikna ederim.',{giris:2,dan:2}],['Köprü: farklı taraflar arasında iletişim kurarım.',{dis:3,dan:1}]),
- /* — Çalışma tarzı ve ortamı — */
- C('İdeal çalışma ortamın hangisi?',['Ofis, net saatler ve düzen.',{kamu:3,smmm:2}],['Hızlı tempolu, hedef odaklı.',{banka:3,dan:2}],['Esnek, belirsiz ama özgür.',{giris:3,veri:1}],['Sessiz, derinlemesine çalışmaya uygun.',{akad:3,ekon:1,risk:1}]),
- C('Kazanç yapısında tercihin?',['Sabit ve güvenceli maaş.',{kamu:3,smmm:1,risk:1}],['Sabit maaş + performans primi.',{banka:2,dan:2}],['Kazancım işimin başarısına bağlı olsun.',{giris:3,smmm:1}],['Daha düşük ama bilimsel olarak anlamlı bir yol.',{akad:3}]),
- C('Günün büyük kısmını nasıl geçirmek istersin?',['Bilgisayar başında analiz yaparak.',{veri:3,ekon:2,risk:1}],['Toplantılarda ve insanlarla görüşerek.',{dan:3,dis:2,giris:1}],['Dosya, belge ve mevzuat inceleyerek.',{smmm:3,kamu:2}],['Okuyup yazarak ve ders anlatarak.',{akad:3}]),
- C('Seyahat konusunda ne düşünüyorsun?',['Sık seyahat edebilirim.',{dis:3,dan:2}],['Ara sıra yeter.',{banka:1,giris:1}],['Tek şehirde yaşamak isterim.',{kamu:2,smmm:2}],['Fark etmez.',{}]),
- C('Hata yaptığında genelde nasıl tepki verirsin?',['Çok rahatsız olurum, hatasız olmak isterim.',{smmm:3,risk:2,kamu:1}],['Öğrenir, hemen yeniden denerim.',{giris:3,veri:1}],['Nedenini analiz edip süreci düzeltirim.',{veri:2,dan:2,ekon:1}],['Başkalarıyla konuşup birlikte çözerim.',{kamu:1,dis:1,dan:1}]),
- C('Beş yıl sonra kendini nerede görmek istersin?',['Bir kurumda uzman veya müdür kadrosunda.',{kamu:3}],['Üst düzey bir finans veya yönetim pozisyonunda.',{banka:3,dan:2,risk:1}],['Kendi markamı büyütürken.',{giris:3}],['Doktora veya araştırma kariyerinde.',{akad:3,ekon:1}])
-];
-const PG=[['Eğilimlerin · 1/2',0,12],['Eğilimlerin · 2/2',12,24],['Gerçek hayat senaryoları',24,34],['Çalışma tarzın ve ortamın',34,40]];
-const LIK=['Hiç uymuyor','Az uyuyor','Uyuyor','Çok uyuyor'];
-const QV=2;  /* test sürümü: değişince eski sonuçlar yeniden test ister */
-function carScores(ans){
-  const s={},m={};CAR.forEach(c=>{s[c.id]=0;m[c.id]=0});
-  QS.forEach((q,i)=>{
-    if(q.w){for(const[k,v]of Object.entries(q.w)){m[k]+=v*3;s[k]+=v*(ans[i]??0)}}
-    else{CAR.forEach(c=>{m[c.id]+=3*Math.max(0,...q.o.map(o=>o[1][c.id]||0))});const o=q.o[ans[i]];if(o)for(const[k,v]of Object.entries(o[1]))s[k]+=v*3}
-  });
-  return CAR.map(c=>({c,p:m[c.id]?Math.round(100*s[c.id]/m[c.id]):0})).sort((a,b)=>b.p-a.p);
-}
-const SK='eko_yol_v2';
-const ld=()=>{try{return JSON.parse(localStorage.getItem(SK))||{}}catch(e){return{}}},sv=o=>{try{localStorage.setItem(SK,JSON.stringify(o))}catch(e){}};
-let st=ld(),draft={ans:{},step:0,retake:false};window.EKO_YOL={get CAR(){return CAR}};
-const root=()=>document.getElementById('yol-root');
-function render(){const r=root();if(!r)return;(!st.sc||st.v!==QV||draft.retake)?quiz(r):result(r)}
-function quiz(r){
- const[pt,a,b]=PG[draft.step],ans=draft.ans,last=draft.step===PG.length-1;
- let h='<div class="card"><div class="yl-row"><h3>'+pt+'</h3><span class="yl-m" id="yl-n"></span></div><div class="yl-bar"><i id="yl-b"></i></div><p class="yl-m">'+(draft.step<2?'Her ifadenin sana ne kadar uyduğunu seç. Doğru-yanlış yok; sonuç yalnızca yönlendirme amaçlıdır.':'Sana en yakın seçeneği işaretle.')+'</p></div>';
- QS.slice(a,b).forEach((q,j)=>{const i=a+j;h+='<div class="card yl-q"><p><b>'+(i+1)+'.</b> '+esc(q.q)+'</p><div class="'+(q.w?'yl-lk':'yl-op')+'" data-q="'+i+'">';
-  if(q.w)LIK.forEach((l,v)=>h+='<button type="button" data-v="'+v+'" aria-pressed="'+(ans[i]===v)+'">'+l+'</button>');
-  else q.o.forEach(([t],v)=>h+='<button type="button" data-v="'+v+'" aria-pressed="'+(ans[i]===v)+'">'+esc(t)+'</button>');
-  h+='</div></div>'});
- h+='<div class="yl-row"><button class="btn" type="button" id="yl-back"'+(draft.step?'':' disabled')+'>← Geri</button><button class="btn grad" type="button" id="yl-next">'+(last?'Sonucu göster':'Devam →')+'</button></div>';
- r.innerHTML=h;
- const upd=()=>{const n=Object.keys(ans).length;r.querySelector('#yl-n').textContent=n+' / '+QS.length+' cevaplandı';r.querySelector('#yl-b').style.width=(100*n/QS.length)+'%';let ok=true;for(let i=a;i<b;i++)if(ans[i]==null)ok=false;r.querySelector('#yl-next').disabled=!ok};
- r.querySelectorAll('.yl-q [data-v]').forEach(btn=>btn.onclick=()=>{const g=btn.parentNode;ans[+g.dataset.q]=+btn.dataset.v;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===btn));upd()});
- r.querySelector('#yl-back').onclick=()=>{draft.step--;render();scrollTo(0,0)};
- r.querySelector('#yl-next').onclick=()=>{if(!last){draft.step++;render();scrollTo(0,0);return}const sc=carScores(ans);st=Object.assign(ld(),{v:QV,sc:sc.map(x=>[x.c.id,x.p]),car:sc[0].c.id});sv(st);draft={ans:{},step:0,retake:false};render();scrollTo(0,0)};
- upd();
-}
-const DAY={
-kamu:[['08:30','Mevzuat ve gelen yazılar: günün evrakı, kurum içi görüş talepleri'],['10:30','Toplantı: birim müdürüyle iş planı, kurumlar arası koordinasyon'],['13:30','Rapor ya da politika notu yazımı, veri ve mevzuat taraması'],['16:00','Amir onayı, imza süreci ve ertesi günün planı']],
-banka:[['09:00','Piyasa özetleri: kur, faiz, haber akışı ve risk göstergeleri'],['11:00','Analiz: müşteri, portföy ya da bilanço verisi üzerinde çalışma'],['14:00','İç toplantı: kredi, risk ya da uyum birimleriyle görüşme'],['16:30','Rapor ve sunum hazırlığı, günlük kapanış kontrolleri']],
-smmm:[['09:00','Defter, fatura ve belge kontrolü'],['11:00','Beyanname ve vergi hesaplamaları, mevzuat takibi'],['14:00','Müşteri ya da mükellef görüşmesi, açıklama ve uzlaşma'],['16:30','Raporlama, dosya kapanışları ve ertesi gün planı']],
-ekon:[['09:00','Veri toplama: TÜİK, TCMB ve sektör verilerini güncelleme'],['11:00','Model ya da tablo çalışması: analiz ve görselleştirme'],['14:00','Ekip toplantısı: bulguların yorumlanması'],['16:00','Kısa rapor ya da bülten yazımı']],
-giris:[['09:00','Müşteri ve ürün geri bildirimlerini inceleme, öncelik belirleme'],['11:00','Satış, pazarlama ya da yatırımcı görüşmesi'],['14:00','Maliyet ve nakit akışı kontrolü, bütçe güncelleme'],['16:30','Ekiple haftalık hedef ve sonraki adımlar']],
-akad:[['09:00','Literatür okuma ve not alma'],['11:00','Ders hazırlığı ya da öğrenci görüşmesi'],['14:00','Veri analizi, yazım ve makale çalışması'],['16:30','Bölüm işleri, toplantı ya da seminer']],
-dis:[['09:00','Dış politika ve ekonomi haberleri: günlük bülten taraması'],['11:00','Yabancı muhatap ya da kurumlarla yazışma ve toplantı'],['14:00','Brifing ya da rapor hazırlığı'],['16:30','Protokol, organizasyon ve takip işleri']],
-veri:[['09:00','Veri temizleme ve kontrol'],['11:00','Analiz: Excel, SQL, Python ya da R ile çalışma'],['14:00','Görselleştirme ve dashboard güncelleme'],['16:00','Bulguları paydaşlara anlatma, yeni talepleri alma']],
-dan:[['09:00','Müşteri brifingi ve proje durumu kontrolü'],['11:00','Araştırma ve analiz: pazar, rakip, finansal model'],['14:00','Sunum slaytları ve öneri taslağı'],['17:00','Müşteri toplantısı, geri bildirim ve revizyonlar']],
-risk:[['09:00','Risk göstergeleri ve limit aşımı kontrolleri'],['11:00','Senaryo ve stres testi çalışması'],['14:00','Uyum ve iç denetim birimleriyle toplantı'],['16:30','Risk raporu hazırlama ve üst yönetime iletme']]};
-const MEZUN_ON=false; // Mezun hikâyeleri: açmak için true yap
-const MEZUN=[]; // {c:'kamu',ad:'Ad Soyad',kurum:'Kurum',yil:'2024',b:'Bölüm',h:'Hikâye metni'} — yalnızca onaylı, gerçek hikâyeler
-function mezunCard(cur){if(!MEZUN_ON)return'';const L=MEZUN.filter(x=>x.c===cur.id);let h='<div class="card" id="yl-mz" style="margin-top:18px"><h3 style="margin:0 0 6px">Mezun hikâyeleri</h3>';if(!L.length)h+='<p class="yl-m">Bu meslekte henüz hikâye yok. İlk paylaşan sen ol.</p>';L.forEach(x=>{h+='<div class="yl-kd" style="display:block"><b>'+esc(x.ad)+'</b><small>'+esc((x.b||'')+' · '+(x.kurum||'')+(x.yil?' · '+x.yil:''))+'</small><p style="margin:8px 0 0;font-size:14.5px">'+esc(x.h)+'</p></div>'});return h+'<p style="margin:12px 0 0"><a class="btn" href="#/katil">Hikâyeni paylaş</a></p></div>'}
-function wkKey(){const d=new Date(),t=new Date(d.getFullYear(),d.getMonth(),d.getDate());t.setDate(t.getDate()-((t.getDay()+6)%7));return t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate()}
-function planCard(cur){const done=(st.road||{})[cur.id]||{},rem=cur.steps.map((x,i)=>({i,t:x[1]})).filter(x=>!done[x.i]);if(!rem.length)return'';
- const gd=(st.goal||{})[cur.id]||'';let W=Math.max(4,Math.min(rem.length,12));if(gd){const n=Math.ceil((new Date(gd+'T00:00:00')-new Date(new Date().toDateString()))/864e5);if(n>0)W=Math.max(1,Math.ceil(n/7))}
- const per=Math.ceil(rem.length/W),wk=[];for(let k=0;k<W&&k*per<rem.length;k++)wk.push(rem.slice(k*per,k*per+per));
- const key=wkKey(),hr=((st.hrs||{})[cur.id]||{})[key]||0;
- let h='<div class="card" id="yl-plan" style="margin-top:18px"><b>📅 Haftalık hazırlık planı</b><p class="yl-m" style="margin:4px 0 10px">'+(gd?'Hedef tarihine kadar yaklaşık '+W+' hafta var.':'Hedef tarih seçmediğin için '+W+' haftalık örnek plan gösteriyorum.')+' Kalan adımlar haftalara eşit dağıtıldı.</p>';
- h+='<div class="yl-kd" style="display:block"><small>Bu hafta</small>'+wk[0].map(x=>'<div style="margin-top:6px">• '+esc(x.t)+'</div>').join('')+'<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px"><span style="font-size:13px">Bu hafta çalıştığın süre:</span><button class="btn" type="button" data-h="-1" style="padding:2px 12px">−</button><b>'+hr+' saat</b><button class="btn" type="button" data-h="1" style="padding:2px 12px">+</button></div></div>';
- if(wk[1])h+='<p class="yl-m" style="margin:10px 0 0"><b>Gelecek hafta:</b> '+wk[1].map(x=>esc(x.t)).join(' · ')+'</p>';
- if(wk.length>2)h+='<details style="margin-top:8px"><summary class="yl-m">Sonraki haftalar ('+(wk.length-2)+')</summary>'+wk.slice(2).map((w,j)=>'<p class="yl-m" style="margin:6px 0 0"><b>'+(j+3)+'. hafta:</b> '+w.map(x=>esc(x.t)).join(' · ')+'</p>').join('')+'</details>';
- return h+'</div>'}
-function deptCard(cur){const K=window.EKO_KADRO;if(!K||!K.forDept||!st.dept)return'';const L=K.forDept(st.dept);if(!L.length)return'';
- const rk=x=>x.chip==='Doğrulandı'?0:x.chip==='Kısmi'?1:2,S=L.slice().sort((a,b)=>rk(a)-rk(b)),nv=L.filter(x=>x.chip==='Doğrulandı').length,nm=K.DEPTS[st.dept];
- let h='<div class="card" id="yl-dept" style="margin-top:18px"><h3 style="margin:0">'+esc(nm)+' mezunu için yol</h3><p class="yl-m" style="margin:6px 0 10px">Sitede '+L.length+' kadro '+esc(nm)+' bölümüne açık görünüyor; '+nv+' tanesinde güncel ilan bilgisi var. Önce güncel bilgisi olanlardan başla, şartları resmî ilandan doğrula.</p>';
- S.slice(0,6).forEach(x=>{const k=x.chip==='Doğrulandı'?'':x.chip==='Kısmi'?' k':' g';h+='<a class="yl-kd" href="#/kadro/'+x.slug+'"><span><b>'+esc(x.title)+'</b><small>'+esc(x.org)+'</small></span>'+(x.chip?'<span class="yl-chip'+k+'">'+(x.chip==='Doğrulandı'?'Güncel bilgi':x.chip)+'</span>':'')+'</a>'});
- if(L.length>6)h+='<p class="yl-m" style="margin:8px 0 0">Diğer '+(L.length-6)+' kadro için <a href="#/kadrolar">Tüm kadrolar</a> sayfasına bak.</p>';
- return h+'</div>'}
-function dayCard(cur){const d=DAY[cur.id];if(!d)return'';return '<details class="card" id="yl-day" style="margin-top:18px"><summary style="cursor:pointer;font-weight:800;font-size:18px">Bir gününü gör: '+esc(cur.n)+'</summary><p class="yl-m">Örnek bir iş günü. Kuruma ve göreve göre değişir; genel fikir vermek için hazırlandı.</p>'+d.map(x=>'<div class="yl-kd" style="align-items:flex-start"><b style="min-width:52px;color:var(--g1)">'+x[0]+'</b><span style="flex:1;font-size:14.5px">'+esc(x[1])+'</span></div>').join('')+'</details>'}
-function kadroCard(cur){const K=window.EKO_KADRO;if(!K)return'';const nm={giris:'Girişimcilik yolunda genelde kamu kadrosu yoktur; aşağıdakiler destek ve finansman sağlayan kurumlardır.',dan:'Danışmanlık çoğunlukla özel sektörde ilerler; aşağıdakiler en yakın kamu/kurum kadrolarıdır.'}[cur.id]||'';
- const dp=st.dept||'',L=K.forCareer(cur.id,dp);
- let h='<div class="card" id="yl-kd" style="margin-top:18px"><div class="yl-kh"><h3 style="margin:0">Bu mesleğe yakın kadrolar</h3><select id="yl-dp" aria-label="Bölümün"><option value="">Tüm bölümler</option>'+Object.entries(K.DEPTS).map(([k,v])=>'<option value="'+k+'"'+(k===dp?' selected':'')+'>'+v+'</option>').join('')+'</select></div>';
- if(nm)h+='<p class="yl-m">'+nm+'</p>';
- if(!L.length)h+='<p class="yl-m">Bu bölüm için bu meslekte listelenen kadro yok; bölüm filtresini değiştir.</p>';
- L.forEach(x=>{const c=x.chip==='Doğrulandı'?'':x.chip==='Kısmi'?' k':' g';h+='<a class="yl-kd" href="#/kadro/'+x.slug+'"><span><b>'+esc(x.title)+'</b><small>'+esc(x.org)+'</small></span>'+(x.chip?'<span class="yl-chip'+c+'">'+(x.chip==='Doğrulandı'?'Güncel bilgi':x.chip)+'</span>':'')+'</a>'});
- return h+'<p style="margin:12px 0 0"><a href="#/kadrolar" class="btn">Tüm kadrolar →</a></p></div>'}
-function result(r){
- const scs=st.sc.map(([id,p])=>({c:CAR.find(x=>x.id===id),p})).filter(x=>x.c),cur=CAR.find(x=>x.id===st.car)||scs[0].c,prog=(st.road||{})[cur.id]||{};
- const nd=cur.steps.filter((_,i)=>prog[i]).length,pct=Math.round(100*nd/cur.steps.length),stages=[...new Set(cur.steps.map(x=>x[0]))];
- let h='<div class="yl-two"><div class="card"><div class="yl-row"><h3>Sana yakın meslekler</h3><button class="btn" type="button" id="yl-re">Testi yenile</button></div><p class="yl-m">Hedef seçmek için bir mesleğe dokun. Yüzdeler cevaplarınla uyumu gösterir.</p>';
- scs.forEach(({c,p})=>h+='<button type="button" class="yl-car" data-id="'+c.id+'"><span class="em">'+c.e+'</span><span><b>'+esc(c.n)+(c.id===cur.id?'  ✓':'')+'</b><span class="yl-bar" style="display:block"><i style="width:'+p+'%"></i></span></span><b>%'+p+'</b></button>');
- h+='</div><div class="card"><div class="yl-row" style="justify-content:flex-start"><span style="font-size:40px">'+cur.e+'</span><div><h3>'+esc(cur.n)+'</h3><p class="yl-m" style="margin:0">'+esc(cur.d)+'</p></div></div><div class="yl-row" style="margin-top:16px"><b>Yol haritası ilerlemen</b><b>'+nd+'/'+cur.steps.length+' · %'+pct+'</b></div><div class="yl-bar"><i style="width:'+pct+'%"></i></div>';
- {const ni=cur.steps.findIndex((_,i)=>!prog[i]),gd=(st.goal||{})[cur.id]||'';let dl='';if(gd){const n=Math.ceil((new Date(gd+'T00:00:00')-new Date(new Date().toDateString()))/864e5);dl=n>0?n+' gün kaldı':n===0?'Bugün hedef günün':Math.abs(n)+' gün geçti'}
-  h+='<div class="yl-kd" style="display:block;margin-top:14px">'+(ni>=0?'<small>Sıradaki adım</small><b>'+esc(cur.steps[ni][1])+'</b>':'<b>🎉 Tüm adımları tamamladın!</b>')+'<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px"><label style="font-size:13px">Hedef tarih <input type="date" id="yl-goal" value="'+gd+'" style="font:inherit;padding:4px 8px;border-radius:10px;border:1px solid var(--soft,#0003);background:var(--bg,#fff);color:inherit"></label>'+(dl?'<span class="yl-chip g">'+dl+'</span>':'')+'</div></div>'}
- stages.forEach(g=>{h+='<h4 style="margin:18px 0 0">'+g+'</h4>';cur.steps.forEach((x,i)=>{if(x[0]!==g)return;h+='<label class="yl-st'+(prog[i]?' done':'')+'"><input type="checkbox" data-s="'+i+'"'+(prog[i]?' checked':'')+'><span>'+esc(x[1])+(x[2]?' <a href="'+x[2]+'" target="_blank" rel="noopener">↗ resmî kaynak</a>':'')+'</span></label>'})});
- h+='<p class="yl-m" style="margin-top:16px">Sınav ve başvuru şartları değişebilir; karar vermeden önce her zaman resmî kurum duyurusunu kontrol et.</p></div></div>';
 
- h+='<div class="card" style="margin-top:18px"><b>Sonucunu paylaş</b><p class="yl-m">En yakın 3 mesleğini Paylaşım Kartı olarak hazırla.</p><button class="btn" type="button" id="yl-share">Sonucumu kart yap →</button></div>'; h+=planCard(cur);h+=dayCard(cur);h+=mezunCard(cur);h+=kadroCard(cur);h+=deptCard(cur);
- r.innerHTML=h;
- r.querySelector('#yl-re').onclick=()=>{draft={ans:{},step:0,retake:true};render();scrollTo(0,0)};
- r.querySelectorAll('.yl-car').forEach(b=>b.onclick=()=>{st.car=b.dataset.id;sv(st);render()});
- {const sb=r.querySelector('#yl-share');if(sb)sb.onclick=()=>{const t3=scs.slice(0,3);try{sessionStorage.setItem('eko_pl_pre',JSON.stringify({t:'Kariyer Testi',a:'Bana en yakın meslek: '+t3[0].c.n,b:t3.map((x,i)=>(i+1)+'. '+x.c.n+' (%'+x.p+')').join('\n')}))}catch(e){}location.hash='#/paylas'}}
- {const gg=r.querySelector('#yl-goal');if(gg)gg.onchange=()=>{st.goal=st.goal||{};st.goal[cur.id]=gg.value;sv(st);render()}}
- {const dd=r.querySelector('#yl-dp');if(dd)dd.onchange=()=>{st.dept=dd.value;sv(st);render()}}
- r.querySelectorAll('#yl-plan [data-h]').forEach(b=>b.onclick=()=>{st.hrs=st.hrs||{};const o=st.hrs[cur.id]=st.hrs[cur.id]||{},k=wkKey();o[k]=Math.max(0,(o[k]||0)+Number(b.dataset.h));sv(st);render()});
- r.querySelectorAll('input[data-s]').forEach(c=>c.onchange=()=>{st.road=st.road||{};st.road[cur.id]=st.road[cur.id]||{};if(c.checked)st.road[cur.id][c.dataset.s]=Date.now();else delete st.road[cur.id][c.dataset.s];sv(st);render()});
-}
-render();
-document.addEventListener('DOMContentLoaded',()=>{if(st.sc&&st.v===QV&&!draft.retake)render()});})()</script>
 
-<div class="page" id="p-kadro"></div>
+
+
 
 <div class="page" id="p-hesap">
 <style>
@@ -5442,61 +5092,8 @@ $('#hwgo').onclick=()=>{pend=W;if(location.hash==='#/mulakat')go();else location
 function go(){if(!pend||!P)return;const w=pend;pend=null;show(w,false);setTimeout(()=>P.scrollIntoView({behavior:'smooth',block:'center'}),60)}
 addEventListener('hashchange',()=>{if(pend&&location.hash==='#/mulakat')setTimeout(go,150)});
 })()</script>
-<script id="mk-apply-js">(()=>{const g=i=>document.getElementById(i),v=i=>g(i)?g(i).value.trim():'',say=m=>{try{toast(m)}catch(e){alert(m)}};const b=g('mk-send');if(!b)return;
-b.onclick=async()=>{if(document.body.classList.contains('adm'))return;const n=v('mk-n'),c=v('mk-c');if(!n||!c){say('Ad soyad ve iletişim bilgisini yaz');return}
-const k=v('mk-k'),no=['Bölüm: '+(v('mk-b')||'-'),'Sınıf: '+(v('mk-s')||'-'),'Hazırlandığı mülakat: '+k,'Müsaitlik: '+(v('mk-m')||'-')].join('\n'),tx=v('mk-t')||'-';
-const body={g:'mulakat',n:n.slice(0,80),c:c.slice(0,120),t:('Mülakat simülasyonu: '+k).slice(0,200),st:'Yeni',dt:new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}),no:no.slice(0,2000),tx:tx.slice(0,5000),d:Date.now()};
-const db=String(window.EKO_DB||'').replace(/\/+$/,'');b.disabled=true;let ok=false;
-try{if(db){const r=await fetch(db+'/apps.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});ok=r.ok}}catch(e){}
-b.disabled=false;
-if(ok){['mk-n','mk-c','mk-b','mk-s','mk-m','mk-t'].forEach(i=>g(i).value='');g('mk-ok').hidden=false;say('Başvurun alındı, teşekkürler!')}
-else{say('Başvuru kaydedilemedi, e-posta taslağı açılıyor.');setTimeout(()=>{location.href='mailto:ekologtopluluk0@gmail.com?subject='+encodeURIComponent('Eko-Log Mülakat Simülasyonu Başvurusu')+'&body='+encodeURIComponent('Ad soyad: '+n+'\nİletişim: '+c+'\n'+no+'\n\n'+tx)},400)}};
-})()</script>
-<script id="ms-js">(()=>{const c=document.getElementById('ms-chips');if(!c)return;const cs=()=>[...document.querySelectorAll('#ms-jobs .ms-job')],n=document.getElementById('ms-n');
-const TL={iktisat:'İktisat',isletme:'İşletme',maliye:'Maliye',ky:'Kamu Yönetimi',ui:'Uluslararası İlişkiler',sb:'Siyaset Bilimi',calisma:'Çalışma Ekonomisi ve Endüstri İlişkileri',ekonometri:'Ekonometri',finans:'Finans / Bankacılık',hukuk:'Hukuk'},NT=Object.keys(TL).length;
-const el=(t,k,x)=>{const e=document.createElement(t);if(k)e.className=k;if(x!=null)e.textContent=x;return e};
-const key=e=>(e.querySelector('.ms-org')||{}).textContent+' · '+(e.querySelector('h4')||{}).textContent;
-const safe=u=>{u=String(u||'').trim();return /^https:\/\/\S+$/i.test(u)?u:''};
-const PS=20;let CK='',PG=0,Q='',SX='',DL=false,FV=false,FAV=new Set();
-const ST='eko_ms_st',FK='eko_ms_fav';
-try{FAV=new Set(JSON.parse(localStorage.getItem(FK)||'[]'))}catch(x){}
-const saveFav=()=>{try{localStorage.setItem(FK,JSON.stringify([...FAV]))}catch(x){}};
-const saveSt=()=>{try{sessionStorage.setItem(ST,JSON.stringify({k:CK,p:PG,q:Q,s:SX,d:DL,f:FV}))}catch(x){}};
-const tagsEl=tg=>{const t=el('div','ms-tags');if(tg.length>=NT)t.append(el('span','ms-tag','Tüm bölümler'));else tg.forEach(k=>t.append(el('span','ms-tag',TL[k]||k)));return t};
-function moreEl(x){if(!(x.gorev||x.yol||x.nitelik))return null;const d=el('details','ms-more'),dl=el('dl');d.append(el('summary','','Meslek hakkında'),dl);[['gorev','Ne iş yapar?'],['yol','Kariyer yolu'],['nitelik','Aranan nitelikler']].forEach(a=>{if(!x[a[0]])return;dl.append(el('dt','',a[1]));const dd=el('dd','',x[a[0]]);dd.dataset.f=a[0];dl.append(dd)});return d}
-function fill(e,x){const tg=x.tags||[];e.dataset.t=tg.join(' ');e.textContent='';e.append(el('small','ms-org',x.org||''),el('h4','',x.title||''),el('p','',x.desc||''));if(x.proc){const m=el('p','ms-meta'),b=el('b','','Süreç:');m.append(b,' '+x.proc);e.append(m)}
-if(x.sart){const q=el('div','ms-sart',x.sart);q.dataset.f='sart';e.append(q)}
-e.append(tagsEl(tg));const mo=moreEl(x);if(mo)e.append(mo);const u=safe(x.url);if(u){const a=el('a','ms-link','Resmî duyuru / başvuru sayfası →');a.href=u;a.target='_blank';a.rel='noopener noreferrer';a.dataset.f='url';e.append(a)}}
-const kuru=/kendi|giriş sınavı|kurum sınavı|Kurumun|Ajansın|Bankanın|Belediyenin/i;
-const pred=e=>{if(CK&&!e.dataset.t.split(' ').includes(CK))return false;if(FV&&!FAV.has(key(e)))return false;
-const pr=((e.querySelector('.ms-meta')||{}).textContent||'');if(SX==='kpss'&&!/KPSS|ÖSYM/.test(pr))return false;if(SX==='kurum'&&!kuru.test(pr))return false;
-const tx=e.textContent.toLocaleLowerCase('tr');if(DL&&!/yabancı dil|ingilizce/.test(tx))return false;
-if(Q&&!tx.includes(Q.toLocaleLowerCase('tr')))return false;return true};
-const fl=()=>cs().filter(pred);
-function favBtn(e){let b=e.querySelector(':scope>.ms-fav');if(b)return;b=el('button','ms-fav','★');b.type='button';const sync=()=>{const on=FAV.has(key(e));b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',(on?'Favorilerden çıkar: ':'Favorilere ekle: ')+((e.querySelector('h4')||{}).textContent||''));b.title=on?'Favorilerden çıkar':'Favorilere ekle'};sync();b.onclick=()=>{const k=key(e);FAV.has(k)?FAV.delete(k):FAV.add(k);saveFav();sync();favCount();if(FV)rp()};e.append(b)}
-function favCount(){const b=document.getElementById('ms-fv');if(b){const ks=new Set(cs().map(key));b.textContent='★ Favorilerim ('+[...FAV].filter(k=>ks.has(k)).length+')';b.setAttribute('aria-pressed',FV)}}
-function rp(){cs().forEach(favBtn);const L=fl(),np=Math.max(1,Math.ceil(L.length/PS));if(PG>=np)PG=np-1;if(PG<0)PG=0;const a=PG*PS,b=a+PS;cs().forEach(e=>e.hidden=true);L.forEach((e,i)=>{e.hidden=!(i>=a&&i<b)});
-n.textContent=L.length?(L.length+' kadro · Grup '+(PG+1)+'/'+np+' ('+(a+1)+'–'+Math.min(b,L.length)+' arası gösteriliyor)'):'Bu seçimle eşleşen kadro yok. Aramayı ya da filtreleri gevşetmeyi dene.';
-const g=document.getElementById('ms-jobs');let em=document.getElementById('ms-empty');if(!L.length){if(!em){em=el('div','card ms-empty','Eşleşen kadro bulunamadı.');em.id='ms-empty';g.after(em)}em.hidden=false}else if(em)em.hidden=true;
-[document.getElementById('ms-pgt'),document.getElementById('ms-pgb')].forEach(h=>{if(!h)return;h.textContent='';h.hidden=np<2;if(np<2)return;const bt=h.id==='ms-pgb';const mk=(t,fn,dis,on,al)=>{const x=document.createElement('button');x.type='button';x.textContent=t;if(al)x.setAttribute('aria-label',al);if(dis)x.disabled=true;if(on!=null){x.setAttribute('aria-pressed',on);if(on)x.setAttribute('aria-current','page')}x.onclick=fn;return x};
-if(bt)h.append(mk('← Önceki',()=>go(PG-1),PG===0,null,'Önceki grup'));for(let p=0;p<np;p++)h.append(mk((p*PS+1)+'–'+Math.min((p+1)*PS,L.length),()=>go(p),false,p===PG,(p+1)+'. grup: '+(p*PS+1)+' ile '+Math.min((p+1)*PS,L.length)+' arası kadrolar'));if(bt)h.append(mk('Sonraki →',()=>go(PG+1),PG===np-1,null,'Sonraki grup'))});favCount();saveSt()}
-function go(p,sc){PG=p;rp();const t=document.getElementById('ms-q');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}
-function syncUI(){const q=document.getElementById('ms-q'),s=document.getElementById('ms-sx'),d=document.getElementById('ms-dl');if(q)q.value=Q;if(s)s.value=SX;if(d)d.checked=DL;[...c.children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===CK))}
-function reset(){CK='';Q='';SX='';DL=false;FV=false;PG=0;syncUI()}
-window.msGo=e=>{if(fl().indexOf(e)<0){reset();rp()}const i=fl().indexOf(e);if(i<0)return;PG=Math.floor(i/PS);rp()};
-function counts(){const fm=document.getElementById('f-ms');if(fm)fm.textContent=cs().length;const tn=document.getElementById('ms-tile-n');if(tn)tn.textContent=cs().length}
-function f(k){counts();CK=k||'';PG=0;rp();depts()}
-function depts(){document.querySelectorAll('details.ms-dept').forEach(d=>{const dn=d.querySelector('.ms-dn'),dt=d.querySelector('.ms-dt');if(!dn||!dt)return;const k=Object.keys(TL).find(x=>TL[x]===dt.textContent.trim());if(!k)return;const L=cs().filter(e=>e.dataset.t.split(' ').includes(k));dn.textContent=L.length+' kadro';const ul=d.querySelector('.ms-ul');if(ul){ul.textContent='';L.forEach(e=>{const li=el('li','',(e.querySelector('h4')||{}).textContent+' ');li.append(el('span','ms-o','· '+((e.querySelector('.ms-org')||{}).textContent||'')));ul.append(li)})}})}
-function collapse(){cs().forEach(e=>{const t=e.querySelector('.ms-tags');if(t&&!t.dataset.c&&t.children.length>=NT){t.dataset.c=1;t.textContent='';t.append(el('span','ms-tag','Tüm bölümler'))}})}
-c.addEventListener('click',e=>{const b=e.target.closest('.sz-chip');if(!b)return;[...c.children].forEach(x=>x.setAttribute('aria-pressed',x===b));CK=b.dataset.f||'';PG=0;rp()});
-const qi=document.getElementById('ms-q'),sx=document.getElementById('ms-sx'),dl=document.getElementById('ms-dl'),fv=document.getElementById('ms-fv'),rs=document.getElementById('ms-rs');
-if(qi)qi.addEventListener('input',()=>{Q=qi.value.trim();PG=0;rp()});if(sx)sx.addEventListener('change',()=>{SX=sx.value;PG=0;rp()});if(dl)dl.addEventListener('change',()=>{DL=dl.checked;PG=0;rp()});
-if(fv)fv.addEventListener('click',()=>{FV=!FV;PG=0;rp()});if(rs)rs.addEventListener('click',()=>{reset();rp()});
-let done=0;function ap(){const o=window.EKO_C&&window.EKO_C.ms;if(!o||done)return;done=1;const del=new Set(o.del||[]),ed=o.edit||{};cs().forEach(e=>{const k=key(e);if(del.has(k))e.remove();else if(ed[k])fill(e,ed[k])});const g=document.getElementById('ms-jobs');(o.add||[]).forEach(x=>{if(x&&String(x.title||'').trim()){const e=el('div','card ms-job');fill(e,x);g.append(e)}});collapse();counts();rp();depts()}
-document.addEventListener('eko:ready',ap);
-try{const r=JSON.parse(sessionStorage.getItem(ST)||'null');if(r){CK=TL[r.k]?r.k:'';Q=String(r.q||'');SX=r.s==='kpss'||r.s==='kurum'?r.s:'';DL=!!r.d;FV=!!r.f;PG=+r.p||0}}catch(x){}
-collapse();syncUI();counts();rp();depts();ap();
-try{const fs=document.getElementById('f-sim');if(fs&&typeof SIMK!=='undefined')fs.textContent=SIMK.length}catch(x){}})()</script>
+
+
 <script id="ek3-data">
 /* ===== VARSAYILAN VERİLER (JSON) =====
    Bunları admin.html > "Sınav takvimi" ve "Ekonomi göstergeleri" sayfalarından yönetebilirsin;
@@ -6324,7 +5921,7 @@ async function chk(){const hub=/^#\/pariteler/.test(location.hash);if(!hub&&!/^#
 addEventListener('hashchange',chk);chk();
 })()
 </script>
-<script id="kt-js">(()=>{const f=document.getElementById("ms-find");if(!f)return;const ap=()=>{f.hidden=!(((window.EKO_C||{}).show||{}).kt===true)};ap();document.addEventListener("eko:ready",ap)})()</script>
+
 <script id="ig-js">
 (()=>{
 const NS='http://www.w3.org/2000/svg',el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},sv=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e};
@@ -7830,151 +7427,14 @@ addEventListener('hashchange',()=>{if(/^#\/(mezun|meslekler)/.test(location.hash
 setTimeout(refresh,1200);
 })();
 </script>
-<style id="kadro-css">
-#ms-jobs.ms-grid{grid-template-columns:1fr;gap:10px}
-#ms-jobs .ms-job{display:grid;grid-template-columns:1fr;row-gap:2px;padding:12px 112px 12px 16px;border-radius:16px;cursor:pointer;position:relative;min-height:0}
-#ms-jobs .ms-job[hidden]{display:none!important}
-#ms-jobs .ms-job>.ms-meta,#ms-jobs .ms-job>.ms-tags,#ms-jobs .ms-job>.ms-more,#ms-jobs .ms-job>.ms-link,#ms-jobs .ms-job>.ms-sart{display:none}
-#ms-jobs .ms-job>p{font-size:13.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#ms-jobs .ms-job>.ms-org{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}
-#ms-jobs .ms-job h4{padding-right:0;font-size:1rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#ms-jobs .ms-job .ms-fav{top:50%;right:40px;transform:translateY(-50%);width:30px;height:30px}
-#ms-jobs .ms-job .ms-cmp-l{position:absolute;top:50%;right:76px;transform:translateY(-50%);margin:0;padding:0;font-size:0;line-height:0;width:auto;gap:0}
-#ms-jobs .ms-job .ms-cmp-l input{width:20px;height:20px;margin:0}
-#ms-jobs .ms-job::after{content:"›";position:absolute;top:50%;right:14px;transform:translateY(-50%);font-size:28px;line-height:1;color:var(--mut)}
-@media(min-width:900px){#ms-jobs.ms-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:700px){#ms-jobs .ms-job>p{display:none}}
-#ms-jobs .ms-job:hover{border-color:var(--g1,#0f766e)}#ms-jobs .ms-job:focus-visible{outline:3px solid var(--g1,#0f766e);outline-offset:2px}
-.ms-ul li{cursor:pointer}.ms-ul li:hover{text-decoration:underline}
-#p-kadro .kd-card{margin-top:16px}#p-kadro .kd-card h4{margin:0 0 6px}#p-kadro .kd-card p{margin:0}#p-kadro .kd-meta{color:var(--mut);margin-top:8px!important}
-#p-kadro .kd-act{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}#p-kadro h3.kd-h{margin:26px 0 0}
-</style>
-<script id="kadro-js">(()=>{
-const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
-const P=$('#p-kadro'),G=$('#ms-jobs');if(!P||!G)return;
-const TR={'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u','İ':'i','â':'a','î':'i','û':'u'};
-const slug=t=>String(t||'').replace(/[çğıöşüİâîû]/g,c=>TR[c]).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const txt=(e,q)=>((q?$(q,e):e)||{}).textContent||'';
-const jobs=()=>$$('.ms-job',G),sOf=e=>slug(txt(e,'.ms-org')+' '+txt(e,'h4'));
-const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const open=e=>{location.hash='#/kadro/'+sOf(e)};
-G.addEventListener('click',ev=>{const c=ev.target.closest('.ms-job');if(!c||ev.target.closest('.ms-fav,.ms-cmp-l,input,label,button,a,summary'))return;open(c)});
-G.addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.classList.contains('ms-job')){ev.preventDefault();open(ev.target)}});
-const prep=()=>jobs().forEach(e=>{if(!e.hasAttribute('tabindex')){e.tabIndex=0;e.setAttribute('role','link')}const c=$('.ms-cmp-l',e);if(c&&!c.title)c.title='Karşılaştırmaya ekle'});
-new MutationObserver(prep).observe(G,{childList:true});prep();
-document.addEventListener('click',ev=>{const li=ev.target.closest('.ms-ul li');if(!li)return;const t=(li.childNodes[0]||{}).textContent;const o=txt(li,'.ms-o').replace(/^[^\p{L}\p{N}]+/u,'').trim();const c=jobs().find(e=>txt(e,'h4').trim()===String(t).trim()&&(!o||txt(e,'.ms-org').trim()===o))||jobs().find(e=>txt(e,'h4').trim()===String(t).trim());if(c)open(c)});
-const A=(h,x,c)=>{const a=el('a',c==null?'btn':c,x);a.href=h;return a};
-function render(){
- const h=location.hash.replace(/^#\/?/,'').split('/');if(h[0]!=='kadro')return;
- const sl=decodeURIComponent(h[1]||''),L=jobs(),i=L.findIndex(e=>sOf(e)===sl);P.textContent='';
- const ban=el('div','aurora banner');ban.style.cssText='--a1:#0f766e;--a2:#22d3ee;--a3:#6d28d9';ban.innerHTML='<i></i><i></i><i></i>';
- const w=el('div','wrap'),cr=el('span','crumb');
- [['#/','Ana sayfa'],['#/meslekler','Meslekler'],['#/meslek','Meslek Tanıtımı'],['#/kadrolar','Kariyer Kadroları']].forEach(a=>{cr.append(A(a[0],a[1],''),' / ')});
- const e=i>=0?L[i]:null,title=e?txt(e,'h4'):'Kadro bulunamadı';
- cr.append(title);w.append(cr,el('h2','',title),el('p','',e?txt(e,'.ms-org'):'Bu kadro listede yok ya da kaldırılmış olabilir.'));ban.append(w);
- const wave=document.createElementNS('http://www.w3.org/2000/svg','svg');wave.setAttribute('class','wave');wave.setAttribute('viewBox','0 0 1200 70');wave.setAttribute('preserveAspectRatio','none');wave.setAttribute('aria-hidden','true');wave.innerHTML='<path d="M0 70V30C150 0 300 60 480 35S800 0 1000 30 1150 55 1200 40V70Z"/>';
- const c=el('div','wrap content');c.style.cssText='--g1:#0f766e;--g2:#06b6d4';
- if(!e){c.append(A('#/kadrolar','← Kadro listesi','btn grad'))}
- else{
-  const d=$(':scope>p:not(.ms-meta)',e),m=$(':scope>.ms-meta',e),s=$(':scope>.ms-sart',e),t=$(':scope>.ms-tags',e),mo=$(':scope>.ms-more',e),lk=$(':scope>.ms-link',e);
-  const k1=el('div','card kd-card');k1.style.borderLeft='6px solid var(--g2)';k1.append(el('h4','','Kadro özeti'));
-  if(d)k1.append(el('p','',d.textContent));if(m)k1.append(el('p','kd-meta',m.textContent));if(s)k1.append(el('p','kd-meta',s.textContent));c.append(k1);
-  if(t&&t.children.length){const k2=el('div','card kd-card');k2.append(el('h4','','Başvurabilecek bölümler'),t.cloneNode(true));c.append(k2)}
-  const dl=mo&&$('dl',mo);if(dl){c.append(el('h3','kd-h','Meslek hakkında'));const dts=$$('dt',dl);dts.forEach(dt=>{const dd=dt.nextElementSibling;if(!dd)return;const k=el('div','card kd-card');k.append(el('h4','',dt.textContent),el('p','',dd.textContent));c.append(k)})}
-  if(lk){const k=el('div','card kd-card'),a=lk.cloneNode(true);k.append(a);c.append(k)}
-  const act=el('div','kd-act');act.append(A('#/kadrolar','← Kadro listesi','btn'));
-  const fv=$(':scope>.ms-fav',e);if(fv){const b=el('button','btn');b.type='button';const sy=()=>{b.textContent=fv.getAttribute('aria-pressed')==='true'?'★ Favorilerden çıkar':'☆ Favorilere ekle'};sy();b.onclick=()=>{fv.click();sy()};act.append(b)}
-  const pv=L[i-1],nx=L[i+1];if(pv)act.append(A('#/kadro/'+sOf(pv),'‹ Önceki kadro'));if(nx)act.append(A('#/kadro/'+sOf(nx),'Sonraki kadro ›','btn grad'));
-  c.append(act);
- }
- P.append(ban,wave,c);document.title='Eko-Log · '+title;
-}
-addEventListener('hashchange',render);document.addEventListener('eko:ready',()=>setTimeout(render,60));render();
-})();</script>
+
+
 <style id="kadro-basvuru-css">.kb-app dl{display:grid;grid-template-columns:110px 1fr;gap:8px 12px;margin:12px 0 0}.kb-app dt{font-weight:700;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}.kb-app dd{margin:0;font-size:15px}.kb-app .kb-h{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.kb-app .kb-l{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.kb-app .kb-l a{font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;background:var(--g1);color:#fff;text-decoration:none}.kb-app .kb-n{font-size:12.5px;color:var(--mut);margin:12px 0 0}@media(max-width:520px){.kb-app dl{grid-template-columns:1fr}}</style>
-<script id="kadro-basvuru">(()=>{
-const P=document.getElementById('p-kadro');if(!P)return;
-const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function run(){const K=window.EKO_KADRO;if(!K||!/^#\/kadro\//.test(location.hash))return;
- const first=P.querySelector('.kd-card');if(!first||P.querySelector('.kb-app'))return;
- const hit=K.all.find(([o,t])=>location.hash==='#/kadro/'+K.norm(o,t));if(!hit)return;
- const a=K.info(hit[0],hit[1]),cl=a.st==='Doğrulandı'?'':a.st==='Kısmi'?' k':' g';
- const d=document.createElement('div');d.className='card kd-card kb-app';
- d.innerHTML='<div class="kb-h"><h3 style="margin:0">Başvuru bilgisi</h3><span class="kb-chip'+cl+'">'+(a.st==='Doğrulandı'?'Güncel · Aralık 2026':esc(a.st))+'</span></div><dl><dt>Sınav</dt><dd>'+esc(a.sinav)+'</dd><dt>KPSS</dt><dd>'+esc(a.kpss)+'</dd><dt>Yaş</dt><dd>'+esc(a.yas)+'</dd><dt>Ek şart</dt><dd>'+esc(a.ek)+'</dd><dt>Dönem</dt><dd>'+esc(a.tak)+'</dd></dl><div class="kb-l">'+a.l.map(x=>'<a href="'+x[1]+'" target="_blank" rel="noopener">'+esc(x[0])+' ↗</a>').join('')+'</div><p class="kb-n">Şartlar her ilanda değişebilir; başvurmadan önce resmî ilan metnini kontrol et.</p>';
- {const b=document.createElement('button');b.type='button';b.className='btn';b.style.marginTop='12px';b.textContent='Paylaşım kartı yap →';
-  b.onclick=()=>{const ln=[];if(a.sinav)ln.push('Sınav: '+a.sinav);if(a.kpss)ln.push('KPSS: '+a.kpss);if(a.yas)ln.push('Yaş: '+a.yas);if(a.tak)ln.push('Dönem: '+a.tak);
-   try{sessionStorage.setItem('eko_pl_pre',JSON.stringify({t:'Kadro Bilgisi',a:hit[1]+' · '+hit[0],b:ln.join('\n')+(a.st==='Doğrulandı'?'':'\n(Genel bilgi; resmî ilanı kontrol et)')}))}catch(e){}location.hash='#/paylas'};
-  d.insertBefore(b,d.querySelector('.kb-n'))}
- {const MAP=[[/Merkez Bankası/,'mb'],[/SPK|Sermaye Piyasası|Bankacılık Düzenleme/,'dz'],[/İçişleri/,'ic'],[/Dışişleri/,'dd'],[/Vergi|Gelir İdaresi/,'vm'],[/Sayıştay/,'sd'],[/Rekabet/,'rk'],[/Üniversite/,'ak'],[/Sosyal Güvenlik|Çalışma/,'sg'],[/anka|Eximbank/,'bk'],[/Hazine/,'hm'],[/Ticaret/,'tb']],x=hit[0]+' '+hit[1],f=MAP.find(r=>r[0].test(x)),key=f?f[1]:'kg',
-  mb=document.createElement('button');mb.type='button';mb.className='btn';mb.style.cssText='margin-top:12px;margin-left:8px';mb.textContent='Mülakat provası →';
-  mb.onclick=()=>{try{sessionStorage.setItem('eko_pv_pre',key)}catch(e){}location.hash='#/mulakat'};d.insertBefore(mb,d.querySelector('.kb-n'))}
- first.after(d)}
-new MutationObserver(run).observe(P,{childList:true});addEventListener('hashchange',()=>setTimeout(run,50));setTimeout(run,0);
-})();</script>
+
 <style id="takvim-css">.tk-box{margin:0 0 18px}.tk-box h3{margin:0 0 4px}.tk-r{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;margin-top:8px;border-radius:14px;background:var(--soft,#0001)}.tk-r b{display:block;font-size:15px}.tk-r small{color:var(--mut);font-size:12.5px}.tk-r a{color:inherit;text-decoration:none}.tk-b{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#e6f4ea;color:#17703a;white-space:nowrap}.tk-b.t{background:#fff3d6;color:#8a5a00}.tk-b.p{background:#e9edf5;color:#44506a}.tk-ics{font:inherit;font-size:12.5px;font-weight:700;border:1px solid var(--soft,#0003);background:transparent;color:inherit;border-radius:999px;padding:5px 10px;cursor:pointer;margin-top:4px}.tk-n{font-size:12.5px;color:var(--mut);margin:10px 0 0}</style>
-<script id="takvim-js">(()=>{
-const G=document.getElementById('ms-jobs');if(!G||!window.EKO_KADRO)return;
-const K=window.EKO_KADRO,sl=(o,t)=>K.norm(o,t);
-// d: kesin tarih (ISO), t: tahmini dönem metni
-const E=[
-['Rekabet Kurumu','Rekabet Uzman Yardımcısı','Başvuru 7–21 Aralık 2026; yazılı 23 Ocak 2027 (Ankara)','2026-12-07','2026-12-21'],
-['İçişleri Bakanlığı','Kaymakam Adayı','Nihai başvuru 16–21 Aralık 2026 (geç başvuru 29 Aralık); yazılı 31 Ocak 2027','2026-12-16','2026-12-29'],
-['Hazine ve Maliye Bakanlığı · Gelir İdaresi Başkanlığı','Gelir Uzman Yardımcısı','40 kadro; son başvuru 20 Ocak 2027','2026-12-01','2027-01-20'],
-['Hazine ve Maliye Bakanlığı','Hazine ve Maliye Uzman Yardımcısı','Tahmini: Aralık–Ocak ilanı (son ilan 25 Aralık 2025)'],
-['Hazine ve Maliye Bakanlığı · Vergi Denetim Kurulu','Vergi Müfettiş Yardımcısı','İlan 17 Aralık 2026 (100 kadro); son başvuru 12 Mart 2027','2026-12-17','2027-03-12'],
-['Tarım ve Orman Bakanlığı','Uzman Yardımcısı','Başvuru 14–31 Aralık 2026 (24 kadro); yazılı 21 Şubat 2027','2026-12-14','2026-12-31'],
-['Kamu Denetçiliği Kurumu','Uzman Yardımcısı','Tahmini: Kasım (son ilan 9 Kasım 2026)'],
-['Kültür ve Turizm Bakanlığı','Uzman Yardımcısı','9–23 Aralık 2026 (sözlü sınav, 20 kadro)','2026-12-09','2026-12-23'],
-['Çalışma ve Sosyal Güvenlik Bakanlığı','İş Müfettişi Yardımcısı','Tahmini: Aralık (son ilan 26 Aralık 2025)'],
-['Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı','Uzman Yardımcısı (Strateji ve Planlama)','Tahmini: Aralık–Ocak (son ilan 29 Aralık 2025)'],
-['Dışişleri Bakanlığı','Aday Meslek Memuru (Diplomat)','Tahmini: yılda 1–2 ilan (son ilan Temmuz 2026)'],
-['Sayıştay','Denetçi Yardımcısı','Tahmini: Ağustos–Eylül (2026 ilanı geçti)'],
-['SPK','Uzman Yardımcısı','Tahmini: Eylül–Ekim (2026 ilanı geçti)'],
-['BDDK','Bankacılık Uzman Yardımcısı','Tahmini: yıl içinde; yazılı 2026’da 7 Kasım’dı'],
-['Kamu İhale Kurumu','Kamu İhale Uzman Yardımcısı','Tahmini: Ekim–Kasım (son ilan 30 Ekim 2026)'],
-['KGK','Uzman Yardımcısı','Tahmini: Ekim (son ilan 19 Ekim 2026)'],
-['Sanayi ve Teknoloji Bakanlığı','Uzman Yardımcısı','Tahmini: Temmuz–Ağustos (son ilan 24 Temmuz 2026)'],
-['TÜİK','Uzman Yardımcısı','Tahmini: Mayıs–Haziran (son ilan 2 Haziran 2026)'],
-['SGK','Sosyal Güvenlik Denetmen Yardımcısı','Tahmini: Nisan ve Kasım (2026\u2019da iki ilan oldu)'],
-['Göç İdaresi Başkanlığı','Göç Uzman Yardımcısı','Tahmini: Mayıs–Eylül (son ilan 29 Ağustos 2026)'],
-['Savunma Sanayii Başkanlığı','Uzman Yardımcısı','Tahmini: yılda 2–3 ilan (son ilan 9 Ekim 2026)'],
-['TBMM','Yasama Uzman Yardımcısı','Tahmini: Mart–Nisan (son ilan Mart 2026)'],
-['TCMB','Uzman Yardımcısı','Tahmini: Ağustos–Ekim']
-];
-const all=K.all,find=(o,t)=>all.find(a=>a[0]===o&&a[1]===t)||all.find(a=>a[1]===t);
-const dt=x=>x.replace(/-/g,'');
-function ics(e){const a=find(e[0],e[1]),u=sl(a[0],a[1]);const end=new Date(e[4]+'T00:00:00Z');end.setUTCDate(end.getUTCDate()+1);
- const body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Eko-Log//TR','BEGIN:VEVENT','UID:'+u+'@eko-log','DTSTAMP:20260101T000000Z','DTSTART;VALUE=DATE:'+dt(e[3]),'DTEND;VALUE=DATE:'+end.toISOString().slice(0,10).replace(/-/g,''),'SUMMARY:Başvuru: '+e[1]+' ('+e[0]+')','DESCRIPTION:'+e[2]+' - Resmî ilanı kontrol et.','END:VEVENT','END:VCALENDAR'].join('\r\n');
- const b=new Blob([body],{type:'text/calendar'}),l=document.createElement('a');l.href=URL.createObjectURL(b);l.download=u+'.ics';document.body.appendChild(l);l.click();l.remove()}
-const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function build(){if(document.getElementById('tk-box'))return;const now=new Date().toISOString().slice(0,10);
- const box=document.createElement('div');box.className='card tk-box';box.id='tk-box';
- let h='<h3>Başvuru takvimi</h3><p class="ms-meta" style="margin:0">Açık ve yaklaşan ilanlar önce. Tahminler son ilan dönemlerine dayanır.</p>';
- const rows=E.map(e=>{const a=find(e[0],e[1]);if(!a)return null;const hasD=!!e[3];let b,c;if(hasD&&e[4]>=now){b=e[3]<=now?'Başvuru açık':'Yaklaşıyor';c=''}else if(hasD){b='Sona erdi';c=' p'}else{b='Tahmini';c=' t'}return{e,a,hasD,b,c,o:hasD&&e[4]>=now?0:hasD?2:1}}).filter(Boolean).sort((x,y)=>x.o-y.o);
- rows.forEach(r=>{h+='<div class="tk-r"><a href="#/kadro/'+sl(r.a[0],r.a[1])+'"><b>'+esc(r.e[1])+'</b><small>'+esc(r.e[0])+'</small><small style="display:block">'+esc(r.e[2])+'</small></a><span style="text-align:right"><span class="tk-b'+r.c+'">'+r.b+'</span>'+(r.hasD&&r.o===0?'<br><button class="tk-ics" type="button" data-i="'+E.indexOf(r.e)+'">Takvime ekle</button>':'')+'</span></div>'});
- h+='<p class="tk-n">Tarihler Aralık 2026 itibarıyla derlendi; kesin bilgi için resmî ilanı kontrol et.</p>';
- box.innerHTML=h;box.addEventListener('click',ev=>{const b=ev.target.closest('.tk-ics');if(b)ics(E[+b.dataset.i])});G.parentNode.insertBefore(box,G)}
-window.EKO_TK={E,ics};
-build();
-})();</script>
+
 <style id="kt-css">.kt{margin-top:0}.kt select,.kt textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--soft,#0003);background:var(--bg,#fff);color:inherit;margin-top:8px}.kt-l a{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 12px;margin-top:8px;border-radius:14px;background:var(--soft,#0001);color:inherit;text-decoration:none}.kt-l b{font-size:15px}.kt-l small{color:var(--mut);display:block;font-size:12.5px}</style>
-<script id="kadro-takip">(()=>{
-const KEY='eko_kd_track',ST=['Takip yok','Hazırlanıyorum','Başvurdum','Sonuç bekliyorum','Kazandım','Olmadı'];
-const ld=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}},sv=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
-const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const P=document.getElementById('p-kadro');
-function dec(){const K=window.EKO_KADRO;if(!P||!K||!/^#\/kadro\//.test(location.hash))return;const first=P.querySelector('.kd-card');if(!first||P.querySelector('.kt'))return;
- const hit=K.all.find(([o,t])=>location.hash==='#/kadro/'+K.norm(o,t));if(!hit)return;const id=K.norm(hit[0],hit[1]),cur=ld()[id]||{s:0,n:''};
- const d=document.createElement('div');d.className='card kd-card kt';d.innerHTML='<h3 style="margin:0">Takibim</h3><select aria-label="Durum">'+ST.map((x,i)=>'<option value="'+i+'"'+(i===cur.s?' selected':'')+'>'+x+'</option>').join('')+'</select><textarea rows="2" placeholder="Kişisel not (sınav tarihi, eksik belge...)">'+esc(cur.n||'')+'</textarea><p class="yl-m" style="font-size:12.5px;margin:6px 0 0;color:var(--mut)">Yalnızca bu cihazda saklanır.</p>';
- {const T=window.EKO_TK,now=new Date().toISOString().slice(0,10),e=T&&T.E.find(x=>x[3]&&x[4]>=now&&x[0]===hit[0]&&x[1]===hit[1]);if(e){const b=document.createElement('button');b.type='button';b.className='btn';b.style.marginTop='10px';b.textContent='📅 Başvuru tarihini takvime ekle';b.onclick=()=>T.ics(e);d.appendChild(b);const p=document.createElement('p');p.className='yl-m';p.style.cssText='font-size:12.5px;margin:6px 0 0;color:var(--mut)';p.textContent=e[2];d.appendChild(p)}}
- const save=()=>{const o=ld(),v={s:+d.querySelector('select').value,n:d.querySelector('textarea').value};if(!v.s&&!v.n)delete o[id];else o[id]=v;sv(o)};d.querySelector('select').onchange=save;d.querySelector('textarea').oninput=save;
- const after=P.querySelector('.kb-app')||first;after.after(d)}
-function list(){const G=document.getElementById('ms-jobs'),K=window.EKO_KADRO;if(!G||!K)return;let b=document.getElementById('kt-box');const o=ld(),ids=Object.keys(o).filter(k=>o[k].s);
- if(!ids.length){if(b)b.remove();return}
- if(!b){b=document.createElement('div');b.id='kt-box';b.className='card kt kt-l';G.parentNode.insertBefore(b,document.getElementById('tk-box')||G)}
- b.innerHTML='<h3 style="margin:0">Takip ettiklerim</h3>'+ids.map(k=>{const h=K.all.find(([a,t])=>K.norm(a,t)===k);return h?'<a href="#/kadro/'+k+'"><span><b>'+esc(h[1])+'</b><small>'+esc(h[0])+(o[k].n?' · '+esc(o[k].n.slice(0,40)):'')+'</small></span><span class="yl-chip g">'+ST[o[k].s]+'</span></a>':''}).join('')}
-new MutationObserver(dec).observe(P,{childList:true});addEventListener('hashchange',()=>{setTimeout(dec,80);setTimeout(list,80)});setTimeout(dec,0);list();
-})();</script>
+
 
 
 
@@ -13722,42 +13182,7 @@ html:root:root body:not(#_):not(#__) #p-home .ub-logo{top:calc(var(--uf-ust) + 1
 html:root:root body:not(#_):not(#__):has(#p-home.on .ub) header{background:transparent!important}
 #p-home .ub::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:calc(var(--uf-ust) + 30px);background:linear-gradient(rgba(6,18,16,.7),rgba(6,18,16,0));pointer-events:none}
 </style>
-<script id="kadro-export">
-(function(){
-var D=document;
-function E(){return window.EKO_KADRO}
-function rows(){var K=E();if(!K||!K.D)return[];var seen={},o=[];
- (K.D.all||[]).concat(Object.keys(K.D.app).map(function(k){var p=k.split('|');return[p[0],p.slice(1).join('|')]})).forEach(function(a){var id=a[0]+'|'+a[1];if(seen[id])return;seen[id]=1;
-  var f=K.info(a[0],a[1])||{};o.push({kurum:a[0],kadro:a[1],durum:f.st||'',sinav:f.sinav||'',kpss:f.kpss||'',yas:f.yas||'',ek:f.ek||'',takvim:f.tak||'',baglantilar:(f.l||[]).map(function(x){return x[0]+': '+x[1]}).join(' | ')})});return o}
-function dl(name,mime,txt){var b=new Blob([txt],{type:mime}),u=URL.createObjectURL(b),a=D.createElement('a');a.href=u;a.download=name;D.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},500)}
-function csv(){var r=rows(),h=['kurum','kadro','durum','sinav','kpss','yas','ek','takvim','baglantilar'];
- var q=function(v){v=String(v==null?'':v).replace(/\r?\n/g,' ');return '"'+v.replace(/"/g,'""')+'"'};
- return '\ufeff'+['Kurum','Kadro','Durum','Sınav','KPSS','Yaş','Ek şart','Takvim','Bağlantılar'].map(q).join(';')+'\r\n'+r.map(function(x){return h.map(function(k){return q(x[k])}).join(';')}).join('\r\n')}
-function stamp(){return new Date().toISOString().slice(0,10)}
-function mount(){
- var pg=D.getElementById('p-kadrolar');if(!pg||pg.querySelector('#kx-bar'))return;
- var host=pg.querySelector('.ms-tools');if(!host||!E())return;
- var d=D.createElement('div');d.id='kx-bar';d.className='kx-bar';
- d.innerHTML='<span class="kx-t">İlan verisi</span><button type="button" class="btn" id="kx-csv">⬇ Excel (CSV)</button><button type="button" class="btn" id="kx-json">⬇ JSON</button><small id="kx-u"></small>';
- host.parentNode.insertBefore(d,host.nextSibling);
- d.querySelector('#kx-csv').onclick=function(){dl('eko-log-kadrolar-'+stamp()+'.csv','text/csv;charset=utf-8',csv())};
- d.querySelector('#kx-json').onclick=function(){var K=E();dl('kadro-data.json','application/json',JSON.stringify({v:stamp(),app:K.D.app,all:K.D.all},null,1))};
- upd();
-}
-function upd(){var u=D.getElementById('kx-u'),K=E();if(u&&K)u.textContent=K.updated?'Veri tarihi: '+K.updated:''}
-function load(){
- if(!/^https?:/.test(location.protocol)||!E())return;
- fetch('kadro-data.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
-  var n=E().merge(j);if(n){upd();try{dispatchEvent(new Event('hashchange'))}catch(e){}}
- }).catch(function(){});
-}
-var st=D.createElement('style');st.textContent='.kx-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.kx-bar .kx-t{font-weight:700;font-size:14px}.kx-bar .btn{padding:6px 12px;font-size:13px}.kx-bar small{color:var(--mut);font-size:12px}';D.head.appendChild(st);
-function run(){mount()}
-addEventListener('hashchange',function(){setTimeout(run,300);setTimeout(run,1000)});
-addEventListener('load',function(){run();setTimeout(run,800);load()});
-try{new MutationObserver(function(){setTimeout(run,200)}).observe(D.querySelector('main')||D.body,{childList:true,subtree:true})}catch(e){}
-})();
-</script><script id="seo-js">
+<script id="seo-js">
 (function(){
 var O='https://eko-log.com.tr/';
 try{var m=/[?&]s=([a-z0-9\-\/]+)/i.exec(location.search);
@@ -13836,44 +13261,6 @@ D.addEventListener('keydown',function(e){if(e.key==='Escape')close();else if(e.k
 addEventListener('hashchange',close);
 var st=D.createElement('style');st.textContent='#sr-ov{position:fixed;inset:0;z-index:100000;background:rgba(8,6,14,.72);backdrop-filter:blur(4px);display:flex;justify-content:center;align-items:flex-start;padding:calc(env(safe-area-inset-top,0px) + 12px) 12px 12px}#sr-ov[hidden]{display:none}.sr-p{width:100%;max-width:640px;max-height:calc(100dvh - 40px);display:flex;flex-direction:column;background:var(--bg,#fff);color:var(--ink,#111);border:1px solid var(--line,#ddd);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.4);overflow:hidden}.sr-t{display:flex;gap:8px;padding:12px;border-bottom:1px solid var(--line,#ddd)}#sr-q{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line,#ccc);background:transparent;color:inherit}#sr-x{flex:none;width:44px;border:0;border-radius:10px;background:rgba(127,127,127,.15);color:inherit;font-size:16px;cursor:pointer}#sr-r{overflow:auto;padding:6px}.sr-i{display:grid;gap:2px;padding:10px 12px;border-radius:10px;text-decoration:none;color:inherit}.sr-i:hover,.sr-i:focus{background:rgba(127,127,127,.14)}.sr-i em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.6}.sr-i b{font-size:15.5px}.sr-i span{font-size:13px;opacity:.72;line-height:1.4}.sr-h{margin:10px 12px;font-size:14px;opacity:.7}.sr-s{display:block;padding:12px;text-align:center;font-weight:700;border-top:1px solid var(--line,#ddd);color:inherit}html.sr-on{overflow:hidden}';D.head.appendChild(st);
 window.EKO_SEARCH={open:open,close:close};
-})();
-</script><script id="planim-js">
-(function(){
-var D=document,TK='eko_kd_track',FV='eko_ms_fav',ST=['Takip yok','Hazırlanıyorum','Başvurdum','Sonuç bekliyorum','Kazandım','Olmadı'],KEYS=['eko_yol_v2','eko_kd_track','eko_ms_fav','eko_pv_log','eko_pv_seen','eko_pv_own','eko_pv_dur'];
-function J(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
-function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function today(){return new Date().toISOString().slice(0,10)}
-function fd(i){var p=i.split('-');return p[2]+'.'+p[1]+'.'+p[0]}
-function days(i){return Math.ceil((new Date(i+'T00:00:00')-new Date(new Date().toDateString()))/864e5)}
-function deadline(o,t){var T=window.EKO_TK;if(!T)return null;var n=today(),e=T.E.filter(function(x){return x[0]===o&&x[1]===t&&x[3]&&x[4]>=n}).sort(function(a,b){return a[4]<b[4]?-1:1})[0];return e?{s:e[3],e:e[4],t:e[2]}:null}
-function sec(t,b){return '<div class="card pn-s"><h3>'+t+'</h3>'+b+'</div>'}
-function render(){
- var r=D.getElementById('pn-root');if(!r)return;var K=window.EKO_KADRO,h='',ys=J('eko_yol_v2',{}),Y=window.EKO_YOL;
- var car=Y&&ys.car&&Y.CAR.find(function(c){return c.id===ys.car});
- if(car){var done=(ys.road||{})[car.id]||{},nd=car.steps.filter(function(_,i){return done[i]}).length,pct=Math.round(100*nd/car.steps.length),gd=(ys.goal||{})[car.id]||'',hr=0;try{var hh=(ys.hrs||{})[car.id]||{};Object.keys(hh).forEach(function(k){hr+=+hh[k]||0})}catch(e){}
-  h+=sec('Hedefim','<p class="pn-big">'+car.e+' '+esc(car.n)+'</p><div class="pn-bar"><i style="width:'+pct+'%"></i></div><p class="pn-m">Yol haritası: '+nd+' / '+car.steps.length+' adım (%'+pct+')'+(hr?' · toplam '+hr+' saat çalışma':'')+'</p>'+(gd?'<p class="pn-m">Hedef tarih: <b>'+fd(gd)+'</b> · '+(days(gd)>0?days(gd)+' gün kaldı':'tarih geçti')+'</p>':'<p class="pn-m">Hedef tarih seçmedin. Yol sayfasından seçersen haftalık plan buna göre kurulur.</p>')+'<p><a class="btn grad" href="#/yol">Yol haritama git →</a></p>')}
- else h+=sec('Hedefim','<p class="pn-m">Henüz kariyer testini çözmedin. Test sana yakın kariyer yolunu ve adım adım haritayı çıkarır.</p><p><a class="btn grad" href="#/yol">Kariyer testini çöz →</a></p>');
- var tr=J(TK,{}),fav=J(FV,[]),list=[],seen={};
- if(K){Object.keys(tr).forEach(function(id){var x=tr[id];if(!x||!x.s)return;var c=K.all.find(function(a){return K.norm(a[0],a[1])===id});if(c){seen[id]=1;list.push({o:c[0],t:c[1],id:id,s:x.s,n:x.n||''})}});
-  fav.forEach(function(f){var c=K.all.find(function(a){return a[0]+' · '+a[1]===f});if(c){var id=K.norm(c[0],c[1]);if(!seen[id]){seen[id]=1;list.push({o:c[0],t:c[1],id:id,s:0,n:''})}}})}
- list.forEach(function(x){x.d=deadline(x.o,x.t)});
- var up=list.filter(function(x){return x.d&&x.s<3}).sort(function(a,b){return a.d.e<b.d.e?-1:1});
- h+=sec('Yaklaşan başvurular',up.length?up.map(function(x){var n=days(x.d.e);return '<a class="pn-i" href="#/kadro/'+x.id+'"><b>'+esc(x.t)+'</b><span>'+esc(x.o)+'</span><small>'+fd(x.d.s)+' – '+fd(x.d.e)+' · '+(n<=0?'bugün son gün':n+' gün kaldı')+'</small></a>'}).join(''):'<p class="pn-m">Takip ettiğin veya favorilediğin kadrolardan açık başvurusu olan yok. Kadrolarda ★ ile favorile ya da Takibim kutusundan durum seç.</p><p><a class="btn" href="#/kadrolar">Kadrolara bak →</a></p>');
- var tl=list.filter(function(x){return x.s});
- h+=sec('Takip ettiklerim ('+tl.length+')',tl.length?tl.map(function(x){return '<a class="pn-i" href="#/kadro/'+x.id+'"><b>'+esc(x.t)+'</b><span>'+esc(x.o)+'</span><small>'+ST[x.s]+(x.n?' · '+esc(x.n.slice(0,60)):'')+'</small></a>'}).join(''):'<p class="pn-m">Kadro sayfasındaki "Takibim" kutusundan durum seçince burada görünür.</p>');
- var fl=list.filter(function(x){return !x.s});
- if(fl.length)h+=sec('Favorilerim ('+fl.length+')',fl.map(function(x){return '<a class="pn-i" href="#/kadro/'+x.id+'"><b>'+esc(x.t)+'</b><span>'+esc(x.o)+'</span></a>'}).join(''));
- var lg=J('eko_pv_log',[]),sn=J('eko_pv_seen',[]).length,ow=J('eko_pv_own',[]).length,l=lg[lg.length-1];
- h+=sec('Mülakat provası','<p class="pn-m">'+(l?'Son prova: <b>'+l.n+' soru</b> · öz değerlendirme <b>'+l.a+'/5</b> · '+esc(l.dt)+(lg.length>1?' · toplam '+lg.length+' prova':''):'Henüz prova yapmadın.')+'</p><p class="pn-m">Çözdüğün soru: '+sn+' · Kendi sorun: '+ow+'</p><p><a class="btn grad" href="#/mulakat">Provaya başla →</a></p>');
- h+=sec('Verilerim','<p class="pn-m">Planın yalnızca bu cihazda saklanır. Telefon değiştirirsen veya tarayıcı verisi silinirse kaybolur. Yedekle, sonra başka cihazda yükle.</p><p><button type="button" class="btn" id="pn-ex">⬇ Yedeği indir</button> <label class="btn" style="cursor:pointer">⬆ Yedeği yükle<input type="file" id="pn-im" accept="application/json" hidden></label></p><p class="pn-m" id="pn-msg" aria-live="polite"></p>');
- r.innerHTML=h;
- r.querySelector('#pn-ex').onclick=function(){var o={v:1,t:new Date().toISOString()};KEYS.forEach(function(k){var v=localStorage.getItem(k);if(v!=null)o[k]=v});var b=new Blob([JSON.stringify(o)],{type:'application/json'}),u=URL.createObjectURL(b),a=D.createElement('a');a.href=u;a.download='eko-log-planim-'+today()+'.json';D.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},500)};
- r.querySelector('#pn-im').onchange=function(e){var f=e.target.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){var m=r.querySelector('#pn-msg');try{var o=JSON.parse(rd.result);if(!o||o.v!==1)throw 0;var n=0;KEYS.forEach(function(k){if(typeof o[k]==='string'){JSON.parse(o[k]);localStorage.setItem(k,o[k]);n++}});m.textContent=n+' bölüm yüklendi.';setTimeout(render,700)}catch(x){m.textContent='Bu dosya Eko-Log yedeği gibi görünmüyor.'}};rd.readAsText(f)};
-}
-function route(){if(/^#\/planim/.test(location.hash)){setTimeout(render,30);setTimeout(render,700)}}
-addEventListener('hashchange',route);addEventListener('load',route);route();
-
-var st=D.createElement('style');st.textContent='.pn-s{margin-bottom:16px}.pn-s h3{margin:0 0 10px}.pn-big{font-size:20px;font-weight:700;margin:0 0 8px}.pn-m{color:var(--mut);font-size:14px;margin:6px 0}.pn-bar{height:10px;border-radius:6px;background:rgba(127,127,127,.2);overflow:hidden}.pn-bar i{display:block;height:100%;background:linear-gradient(90deg,#0f766e,#22d3ee)}.pn-i{display:grid;gap:1px;padding:10px 12px;margin:6px 0;border:1px solid var(--line,#ddd);border-radius:12px;text-decoration:none;color:inherit}.pn-i span,.pn-i small{font-size:13px;color:var(--mut)}';D.head.appendChild(st);
 })();
 </script><script id="reel-kur-js">
 (()=>{const host=document.getElementById('pr-g');if(!host)return;
