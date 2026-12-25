@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "tr.com.ekolog.app",
+      "sha256_cert_fingerprints": [
+        "DE:24:BD:2A:91:3A:5F:16:90:41:C7:8C:48:66:06:0D:9E:73:58:E4:97:06:BA:52:D5:CE:E0:F2:B5:FC:11:8F"
+      ]
+    }
+  }
+]
