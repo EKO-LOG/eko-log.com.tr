@@ -10,7 +10,8 @@ android {
         versionName '1.1.0'
     }
     buildTypes {
-        debug { applicationIdSuffix '.test' }
+        // Dağıtım APK'sı bu çıktıdan üretilir: indirildikten sonra kalıcı anahtarla yeniden imzalanır.
+        debug { debuggable false }
         release { minifyEnabled false }
     }
     compileOptions {
