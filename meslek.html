@@ -1447,14 +1447,22 @@ var FOTO={}; /* anahtar: 'Kurum|Kadro' */
 var ISLER=[];
 /* Konuya göre Wikimedia Commons araması: [kurum/kadro deseni, arama] */
 var ARA=[[/kaymakam/i,'Turkey government house'],[/dışişleri/i,'diplomatic conference flags'],[/vergi/i,'tax forms calculator'],[/hazine/i,'banknotes coins'],[/sayıştay/i,'accounting ledger'],[/iş müfettiş/i,'construction site inspection'],[/sosyal güvenlik/i,'elderly people pension'],[/strateji/i,'strategy planning meeting'],[/ticaret/i,'container port Turkey'],[/merkez bankası/i,'Central Bank of Turkey'],[/sermaye|borsa/i,'stock exchange trading'],[/sanayi/i,'factory production line'],[/enerji/i,'wind turbines Turkey'],[/ihale/i,'contract signing'],[/muhasebe/i,'audit documents office'],[/istatistik/i,'statistics charts'],[/iş kurumu/i,'job interview'],[/banka/i,'bank branch interior'],[/kalkınma/i,'Turkey city development'],[/meclis/i,'Grand National Assembly of Turkey'],[/denetçiliği/i,'ombudsman office'],[/iletişim/i,'telecommunication tower'],[/savunma/i,'Turkish Aerospace aircraft'],[/göç/i,'passport control'],[/uluslararası/i,'United Nations assembly'],[/üniversite/i,'university lecture hall'],[/adalet|hâkim/i,'courthouse Turkey'],[/sigorta/i,'insurance document'],[/varlık/i,'Istanbul financial center'],[/takas/i,'server room data center'],[/eximbank/i,'cargo ship Istanbul'],[/patent/i,'patent drawing invention'],[/tarım/i,'wheat field Turkey'],[/kültür/i,'Ephesus'],[/aile/i,'family park'],[/gençlik/i,'stadium athletics'],[/ulaştırma/i,'high speed train Turkey'],[/çevre/i,'forest lake Turkey'],[/belediye/i,'city hall Turkey'],[/tika|işbirliği/i,'humanitarian aid project'],[/konfederasyon/i,'workers meeting'],[/.*/,'office work team']];
-var yukle=function(){var kul={};
- Promise.all(ISLER.map(function(x){var q=ARA.find(function(r){return r[0].test(x.k.toLocaleLowerCase('tr'))})[1];
-  return fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=50&gsrsearch='+encodeURIComponent(q+' filetype:bitmap')+'&prop=imageinfo&iiprop=url|mime|size|extmetadata&iiurlwidth=640').then(function(r){return r.json()}).then(function(d){return Object.values((d.query||{}).pages||{}).sort(function(a,b){return a.index-b.index})}).catch(function(){return[]})}))
- .then(function(L){ISLER.forEach(function(x,i){
-  var p=L[i].find(function(p){var v=p.imageinfo&&p.imageinfo[0];return v&&!kul[p.title]&&v.mime==='image/jpeg'&&v.width>=640});
-  if(!p)return;kul[p.title]=1;var v=p.imageinfo[0],m=v.extmetadata||{},yazar=((m.Artist||{}).value||'').replace(/<[^>]*>/g,'').trim().slice(0,40);
-  x.im.onerror=function(){x.im.onerror=null;x.im.src=x.kp};x.im.src=v.thumburl;
-  var c=document.createElement('small');c.textContent='Foto: '+(yazar||'Wikimedia Commons')+' · '+((m.LicenseShortName||{}).value||'');c.style.cssText='font-size:9px;opacity:.6';x.a.appendChild(c)})})};
+var yukle=function(){var kul={},bellek={},hata='',eksik=0,i=0;
+ var bekle=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+ var ara=function(q,deneme){return fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=50&gsrsearch='+encodeURIComponent(q+' filetype:bitmap')+'&prop=imageinfo&iiprop=url|mime|size|extmetadata&iiurlwidth=640')
+  .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
+  .then(function(d){if(d.error)throw new Error(d.error.code);return Object.values((d.query||{}).pages||{}).sort(function(a,b){return a.index-b.index})})
+  .catch(function(e){if(deneme<2)return bekle(2000*(deneme+1)).then(function(){return ara(q,deneme+1)});hata=e.message;return null})};
+ var sonraki=function(){var x=ISLER[i++];
+  if(!x){if(eksik){var n=document.createElement('p');n.textContent=eksik+' kartta fotoğraf yüklenemedi'+(hata?' ('+hata+')':'');document.querySelector('#p-meslek .mk').appendChild(n)}return}
+  var q=ARA.find(function(r){return r[0].test(x.k.toLocaleLowerCase('tr'))})[1];
+  (bellek[q]?Promise.resolve(bellek[q]):ara(q,0).then(function(l){if(l)bellek[q]=l;return bekle(300).then(function(){return l||[]})})).then(function(l){
+   var f=l.find(function(f){var v=f.imageinfo&&f.imageinfo[0];return v&&!kul[f.title]&&v.mime==='image/jpeg'&&v.width>=640});
+   if(!f){eksik++;return sonraki()}
+   kul[f.title]=1;var v=f.imageinfo[0],m=v.extmetadata||{},yazar=((m.Artist||{}).value||'').replace(/<[^>]*>/g,'').trim().slice(0,40);
+   x.im.loading='eager';x.im.onerror=function(){x.im.onerror=null;x.im.src=x.kp};x.im.src=v.thumburl;
+   var c=document.createElement('small');c.textContent='Foto: '+(yazar||'Wikimedia Commons')+' · '+((m.LicenseShortName||{}).value||'');c.style.cssText='font-size:9px;opacity:.6';x.a.appendChild(c);sonraki()})};
+ sonraki()};
 /* Fotoğrafı olmayan kadroya kendine özel kapak: ayrı renk + kurum baş harfleri */
 var KAPAK=function(o,i){var h=Math.round(i*137.508)%360,k=o.split(/[\s·,()]+/).filter(function(w){return w&&w!=='ve'}).slice(0,3).map(function(w){return w.charAt(0).toLocaleUpperCase('tr')}).join('');
  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><rect width="300" height="400" fill="hsl('+h+',45%,24%)"/><circle cx="'+(60+i*47%190)+'" cy="'+(50+i*29%110)+'" r="'+(70+i*13%60)+'" fill="hsl('+(h+40)%360+',55%,38%)"/><text x="150" y="170" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="72" fill="#fff" fill-opacity=".9">'+k+'</text></svg>')};
