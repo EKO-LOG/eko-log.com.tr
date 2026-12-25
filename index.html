@@ -13372,9 +13372,9 @@ setTimeout(function(){var d=document.querySelector('#np-nav button[data-k="'+c+'
 var IDS=["piyasa", "pariteler", "parite", "makro", "korelasyon", "ulke", "turkiye", "kaynak", "veri", "urun", "iktisatci", "hesap", "gano", "matris", "kitlik", "okultesti", "mutfak", "ikreklam", "ikkentsel", "ikenflasyon", "ikmoda", "ikgece", "ikdijital", "ikalgoritma", "yayin", "etkinlik"],PH=["1595385", "4485492", "4960438", "1296000", "3182746", "7376", "9034242", "33009099", "5833757", "2935909", "3856440", "3688761", "669621", "1666471", "3471028", "15141493", "240223", "7947707", "5833750", "7947741", "1398431", "5831511", "6950207", "3057960", "16823695", "4427499", "2445320", "6077326", "11819894", "6694535", "1544372", "259251", "3943746", "159888", "7691715", "12960362", "669615", "1095814", "13930482"];
 function url(k,w){var p=k=='16823695'?k+'/free-photo-of-man-hands-over-documents-and-calculator':k+'/pexels-photo-'+k;return 'url("https://images.pexels.com/photos/'+p+'.jpeg?auto=compress&cs=tinysrgb&w='+w+'")'}
 var G=[['Veri','hub-g1','pariteler parite makro korelasyon ulke turkiye kaynak'],['Öğren','hub-g2','veri urun iktisatci mutfak ikreklam ikkentsel ikenflasyon ikmoda ikgece ikdijital ikalgoritma'],['Hesapla','hub-g3','hesap gano'],['Oyun','hub-g4','matris kitlik okultesti']];
-var M={"yayin": 4485492, "etkinlik": 3182746, "gazete": 3856440, "dergi": 5833757, "arsiv": 2935909, "yazarlar": 6550111, "makale": 4912789, "ceviri": 346885, "arastirma": 7376, "yatay": 1595385, "konferanslar": 9034242, "bm-calistayi": 36652829, "etkinlik/araclar": 6694535, "fikir": 1296000, "paylas": 1544372, "piyasa": 5833750, "pariteler": 12960362, "parite": 12955791, "makro": 12955791, "korelasyon": 38933569, "ulke": 346885, "ticaret-yollari": 36652829, "futbol-veri-analizi": 46798, "turkiye": 8336416, "kaynak": 2553427, "veri": 8292880, "urun": 4971916, "iktisatci": 1296000, "hesap": 4912789, "gano": 6550111, "matris": 6595779, "kitlik": 6097886, "okultesti": 210574, "parite-doviz": 12960362, "parite-maden": 16055836, "parite-sanayi": 36652829, "parite-tarim": 4971916, "parite-kripto": 38933569, "parite-borsa": 12955791, "mutfak": 6097886, "ikkentsel": 8336416, "ikenflasyon": 210574, "ikgece": 2776897, "ikalgoritma": 38933569},S={38933569:'free-photo-of-cryptocurrency-market-graph-on-digital-display'};
+var M={"yayin": 4485492, "etkinlik": 1709003, "gazete": 3856440, "dergi": 5833757, "arsiv": 2935909, "yazarlar": 6550111, "makale": 4912789, "ceviri": 346885, "arastirma": 3688761, "yatay": 1708912, "konferanslar": 1708936, "bm-calistayi": 7014124, "etkinlik/araclar": 6205512, "fikir": 5676678, "paylas": 933964, "piyasa": 5833750, "pariteler": 12960362, "parite": 12955791, "makro": 12955791, "korelasyon": 38933569, "ulke": 346885, "ticaret-yollari": 36652829, "futbol-veri-analizi": 46798, "turkiye": 8336416, "kaynak": 2553427, "veri": 8292880, "urun": 4971916, "iktisatci": 1296000, "hesap": 4912789, "gano": 6550111, "matris": 6595779, "kitlik": 6097886, "okultesti": 210574, "parite-doviz": 12960362, "parite-maden": 16055836, "parite-sanayi": 36652829, "parite-tarim": 4971916, "parite-kripto": 38933569, "parite-borsa": 12955791, "mutfak": 6097886, "ikkentsel": 8336416, "ikenflasyon": 210574, "ikgece": 2776897, "ikalgoritma": 38933569},S={38933569:'free-photo-of-cryptocurrency-market-graph-on-digital-display'};
 var HG={yayin:[['Gazete','yd-g1'],['Dergi','yd-g2'],['Çeviri ve araştırma','yd-g3']],etkinlik:[['Buluşmalar','tp-g1'],['Tartış ve üret','tp-g2'],['Takvim','tp-g3']]};
-function bg(n,w,g){var k=/^ph/.test(n)?+n.slice(2):M[n];if(!k)return g+',linear-gradient(160deg,#1b2d48,#0b1220)';return g+',url("https://images.pexels.com/photos/'+k+'/'+(S[k]||'pexels-photo-'+k)+'.jpeg?auto=compress&cs=tinysrgb&w='+w+'")'}
+function bg(n,w,g){var k=/^ph/.test(n)?+n.slice(2):M[n];if(!k)return g+',linear-gradient(160deg,#1b2d48,#0b1220)';if(/^https:/.test(k))return g+',url("'+k+'")';return g+',url("https://images.pexels.com/photos/'+k+'/'+(S[k]||'pexels-photo-'+k)+'.jpeg?auto=compress&cs=tinysrgb&w='+w+'")'}
 function go(id){var e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth'})}
 function run(){IDS.forEach(function(n,i){var pg=document.getElementById('p-'+n);if(!pg)return;
 var b=pg.querySelector('.aurora.banner'),w=b&&b.querySelector('.wrap');
@@ -13389,4 +13389,29 @@ a.parentElement.classList.add('vp-row');
 a.style.setProperty('background-image',bg(a.dataset.ph?'ph'+a.dataset.ph:(a.getAttribute('href')||'').replace('#/','').replace('.html',''),640,'linear-gradient(0deg,rgba(8,14,24,.96) 0,rgba(8,14,24,.7) 30%,rgba(8,14,24,0) 58%)'),'important')});
 if(HG[n])[].forEach.call(pg.querySelectorAll('.hub-sec'),function(h){var c=h.querySelector('.hub-ct');if(c)c.textContent=[].filter.call(h.querySelectorAll('.tile'),function(t){return getComputedStyle(t).display!='none'}).length})})}
 run();addEventListener('hashchange',function(){setTimeout(run,150)});addEventListener('load',function(){setTimeout(run,600)})})();</script>
+<style id="tp-slayt-css">
+#p-etkinlik .aurora.banner{position:relative;overflow:hidden;isolation:isolate;touch-action:pan-y}
+#p-etkinlik .aurora.banner>.wrap{position:relative;z-index:1}
+#p-etkinlik .tp-slayt{position:absolute!important;inset:0;z-index:0;display:flex!important;margin:0!important;transition:transform .7s ease;opacity:1!important;filter:none!important;animation:none!important}
+#p-etkinlik .tp-slayt span{flex:0 0 100%;height:100%;background:#0c2a24 center/cover no-repeat}
+#p-etkinlik .tp-golge{position:absolute!important;inset:0;z-index:0;pointer-events:none;background:linear-gradient(0deg,#0b0b0f 0,rgba(11,11,15,.7) 28%,rgba(11,11,15,.08) 62%,rgba(11,11,15,.25))}
+</style>
+<script id="tp-slayt-js">(function(){
+var b=document.querySelector('#p-etkinlik .aurora.banner');if(!b)return;
+var tr=document.createElement('div');tr.className='tp-slayt';tr.setAttribute('aria-hidden','true');
+[1708936,5676678,1709003].forEach(function(id){var s=document.createElement('span');
+s.style.backgroundImage='url("https://images.pexels.com/photos/'+id+'/pexels-photo-'+id+'.jpeg?auto=compress&cs=tinysrgb&w=1200")';tr.appendChild(s)});
+var g=document.createElement('div');g.className='tp-golge';b.prepend(tr,g);
+var n=tr.children.length,i=0,x=null,y=0,timer;
+var M=['Söyleşiler, konferanslar, çalıştaylar ve etkinlik araçları.','Fikrini söyle, görselini hazırla, araştırma projelerine katıl.','Yaklaşan söyleşiler, kurul oturumları ve topluluk buluşmaları.'];
+function show(k){i=(k+n)%n;tr.style.transform='translateX('+(-100*i)+'%)';
+var p=b.querySelector('.wrap p');if(p)p.textContent=M[i];
+[].forEach.call(b.querySelectorAll('.vp-tabs a'),function(a,j){a.classList.toggle('on',j===i)});
+var bt=b.querySelector('.vp-btn');if(bt)bt.onclick=function(){var el=document.getElementById('tp-g'+(i+1));if(el)el.scrollIntoView({behavior:'smooth'})}}
+function auto(){clearInterval(timer);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(function(){if(!document.hidden)show(i+1)},4500)}
+b.addEventListener('touchstart',function(e){x=e.touches[0].clientX;y=e.touches[0].clientY;clearInterval(timer)},{passive:true});
+b.addEventListener('touchend',function(e){if(x===null)return;var dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;x=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))show(i+(dx<0?1:-1));auto()},{passive:true});
+b.addEventListener('touchcancel',function(){x=null;auto()});
+show(0);addEventListener('load',function(){setTimeout(function(){show(i)},700)});addEventListener('hashchange',function(){setTimeout(function(){show(i)},250)});
+auto()})();</script>
 </body></html>
