@@ -5057,7 +5057,7 @@ function wp(x){
  return WC[k]=pr}
 function photo(x,big){
  const p=el('div','ki-ph',ini(x.ad));p.setAttribute('role','img');p.setAttribute('aria-label',x.ad);
- const put=(src,n)=>{n=n||0;const i=document.createElement('img');i.alt=x.ad;i.loading=big?'eager':'lazy';i.referrerPolicy='no-referrer';i.onload=()=>{p.textContent='';p.append(i)};i.onerror=()=>{if(n<2)setTimeout(()=>put(src,n+1),1200*(n+1))};i.src=src};
+ const put=(src,n)=>{n=n||0;const i=document.createElement('img');i.alt=x.ad;i.loading='eager';i.referrerPolicy='no-referrer';i.onload=()=>{p.textContent='';p.append(i)};i.onerror=()=>{if(n<2)setTimeout(()=>put(src,n+1),1200*(n+1))};i.src=src};
  if(own(x.foto))put(String(x.foto).trim());
  else{let tries=0;const go=()=>wp(x).then(d=>{if(d.img)put(d.img);else if(++tries<3)setTimeout(go,2500*tries)});
   if('IntersectionObserver'in window&&!big){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go()}},{rootMargin:'600px'});io.observe(p)}else go()}
@@ -6431,7 +6431,7 @@ function mount(){document.querySelectorAll('.page.on [data-xp]').forEach(functio
 addEventListener('hashchange',function(){setTimeout(mount,0)});
 new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 if(window.matchMedia)try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sync)}catch(e){}
-mount();setTimeout(mount,60);})();</script>
+addEventListener('ak-modul',mount);mount();setTimeout(mount,60);})();</script>
 <script id="eko-ui-js">(function(){
 if(window.__EU)return;window.__EU=1;
 var D=document,R=D.documentElement,FILE=(location.pathname.split('/').pop()||'index.html');
@@ -11009,7 +11009,7 @@ var S=[['İktisadi Ansiklopedi','Terimleri ara ya da bir kavramı parçalarına 
 var p='html body #p-ansiklopedi ',st=document.createElement('style');
 st.textContent=p+'>section.mh:not(#x){display:block!important;position:relative;overflow:hidden;background:#0b0b0f;height:calc(min(78vh,680px) + 88px);min-height:520px;touch-action:pan-y}'+
 '.mh-s{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}.mh-s.on{opacity:1;visibility:visible}'+
-'.mh-s::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b0b0f 6%,rgba(11,11,15,.65) 45%,rgba(11,11,15,.15))}'+
+'.mh-s::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b0b0f 6%,rgba(11,11,15,.7) 30%,rgba(11,11,15,0) 60%)}'+
 '.mh-t{position:absolute;z-index:1;left:max(22px,calc((100% - 1120px)/2));right:22px;bottom:92px;max-width:640px}'+
 p+'.mh-t h2{font:800 clamp(34px,6vw,72px)/1.08 "Instrument Sans",system-ui,sans-serif!important;margin:0 0 12px!important;color:#fff!important}'+
 p+'.mh-t p{margin:0 0 18px;color:#d4d4dc!important;font-size:16px;line-height:1.45}'+
@@ -11046,9 +11046,10 @@ r+' .mh-sira a.tile *{color:#fff!important}'+r+' .mh-sira a.tile::before,'+r+' .
 'html:root:root:root body:not(#_):not(#__) #p-ansiklopedi .wrap.content.content{box-shadow:none!important}';
 document.head.appendChild(st);
 var tiles=[].slice.call(c.querySelectorAll('a.tile')),old=tiles.length&&tiles[0].parentNode,rows=[];
+var ilk=c.firstChild; /* satırlar en başa: öneri kutusu altta kalsın */
 G.forEach(function(g){
 var h=document.createElement('h2');h.className='mh-bas';h.textContent=g[0];
-var row=document.createElement('div');row.className='mh-sira';rows.push(row);c.appendChild(h);c.appendChild(row);
+var row=document.createElement('div');row.className='mh-sira';rows.push(row);c.insertBefore(h,ilk);c.insertBefore(row,ilk);
 g[1].forEach(function(k){var a=c.querySelector('a.tile[href="#/'+k[0]+'"]');if(a){row.appendChild(a);paint(a,k[1])}})});
 function paint(a,i){a.style.setProperty('background-image','linear-gradient(to top,rgba(6,12,20,.95) 12%,rgba(6,12,20,.55) 55%,rgba(6,12,20,.1)),url("https://images.pexels.com/photos/'+i+'/pexels-photo-'+i+'.jpeg?auto=compress&cs=tinysrgb&w=640"),linear-gradient(135deg,#0c2a24,#14263f 55%,#4a3714)','important')}
 tiles.forEach(function(a){if(a.parentNode===old){rows[rows.length-1].appendChild(a);paint(a,'13061422')}});
@@ -11061,5 +11062,121 @@ var tm;function temiz(){clearTimeout(tm);if(!/(^|\.)eko-log\.com\.tr$/.test(loca
   if(/^#\/ansiklopedi\/?$/.test(h))history.replaceState(history.state,'','/ansiklopedi');
   else if(p==='/ansiklopedi'&&h)history.replaceState(history.state,'','/ansiklopedi.html'+h)},1200)}
 temiz();addEventListener('hashchange',temiz);
+})();</script>
+<script id="ansiklopedi-ic">(function(){
+/* İç sayfalar: ana sayfayla aynı koyu görünüm + fotoğraflı kapak */
+var F={sozluk:'13061431',anatomi:'3806756',efsane:'29626802',atolye:'9572540',kisiler:'37847502',tarih:'37441911',ahi:'39923653',kitaplik:'35113958',sektor:'5833762',finans:'7947707',manipulator:'12955791'};
+var R='html:root:root:root:root body:not(#_):not(#__) ',
+V='--bg:#0b0b0f;--surf:#16161c;--ink:#f1f1f5;--mut:#a7a7b3;--line:#2a2a33;--soft:#20202a;--g1:#006ef5;--g2:#3b8ff7;--red:#d9b26a;--gold:#d9b26a;--grn:#35c28c;--blu:#5aa2ff;--glass:rgba(22,22,28,.9);color-scheme:dark',
+P=R+'main .page:not(#p-home):not(#p-ansiklopedi)',css='';
+css+=R+'{'+V+'}'+R+'main,'+R+'{background:#0b0b0f!important}'+P+'{'+V+';background:#0b0b0f!important;color:#f1f1f5;min-height:100vh}'+
+P+' .content.content,'+R+'main .page:not(#p-home)>.wrap.content.content{'+V+';background:#0b0b0f!important;color:#f1f1f5!important;box-shadow:none!important;clip-path:none!important}'+
+P+'>svg.wave{display:none!important}'+
+P+'>.aurora.banner>i{display:none!important}'+
+P+'>.aurora.banner.banner:not(#___):not(#____){--fy:400px;display:block!important;min-height:0!important;padding:var(--fy) 0 22px!important;background-color:#0b0b0f!important;background-repeat:no-repeat!important;background-position:center top!important;background-size:100% var(--fy)!important}'+
+'@media(min-width:800px){'+P+'>.aurora.banner.banner:not(#___):not(#____){--fy:500px}}'+
+P+'>.aurora.banner>.wrap{width:100%}'+
+P+'>.aurora.banner h2{font-family:"Instrument Sans",system-ui,sans-serif!important;font-weight:800!important;color:#fff!important}'+
+P+' :is(h1,h2,h3,h4):not(#_):not(#__){color:#f1f1f5!important}'+
+P+' :is(.btn:not(.grad),.chip:not([aria-pressed=true]):not(.on):not([aria-selected=true])):not(#_):not(#__){background:#20202a!important;color:#f1f1f5!important;border-color:#34343f!important}'+
+R+'#p-finans b:not(#_){color:#4fd1c5!important}'+
+R+'.eu-rel h3{color:#fff!important}'+
+P+'>.aurora.banner .crumb{font-size:11.5px!important;letter-spacing:.3px!important;line-height:1.5!important;padding:6px 12px!important}'+
+P+'>.aurora.banner .crumb a{font-size:inherit!important}'+
+R+'.eu-rel .eu-rl{background:#16161c!important;border:1px solid #2a2a33!important}'+R+'.eu-rel .eu-rl b{color:#fff!important}'+R+'.eu-rel .eu-rl span{color:#a7a7b3!important}'+'';
+for(var k in F)css+=R+'#p-'+k+'>.aurora.banner{background-image:linear-gradient(0deg,#0b0b0f 0,rgba(11,11,15,0) 30%,rgba(11,11,15,0) 75%,rgba(11,11,15,.45)),url("https://images.pexels.com/photos/'+F[k]+'/pexels-photo-'+F[k]+'.jpeg?auto=compress&cs=tinysrgb&w=1600"),linear-gradient(135deg,#0c2a24,#14263f 55%,#4a3714)!important}';
+var st=document.createElement('style');st.id='ansiklopedi-ic-css';st.textContent=css;document.head.appendChild(st);
+/* Tarih Çizelgesi ve Sektör Dosyaları: sayfaya sonradan geçilince de yüklensin (sayfa açıldıktan sonra modülü tetikle) */
+['tarih','sektor'].forEach(function(k){var p=document.getElementById('p-'+k);if(!p)return;new MutationObserver(function(){if(p.classList.contains('on'))dispatchEvent(new Event('ak-modul'))}).observe(p,{attributes:true,attributeFilter:['class']})});
+})();</script>
+<script id="ansiklopedi-sira">(function(){
+/* Kavramın Anatomisi ve Düşünürler: ansiklopedi sayfası gibi başlıklı, yana kayan fotoğraflı sıralar */
+var E=document.getElementById('p-efsane'),A=document.getElementById('p-anatomi'),K=document.getElementById('p-kisiler');
+/* Konuya göre fotoğraf (Pexels no). Sıra önemli: ilk eşleşen konu kullanılır. */
+var KONU=[
+[/altın/,[8442352,33539235,8442328,33539242,342950]],
+[/konut|kira|emlak|inşaat|gayrimenkul|(^| )ev( |i |in )|rant/,[18093637,33258708,27953061,16234539,35402056]],
+[/tarım|gıda|çiftçi|hasat|kuraklık/,[9952172,37263274,11635787,37263275]],
+[/enerji|petrol|doğal ?gaz|akaryakıt|karbon|iklim|yeşil|çevre/,[15970027,31403876,41151145,15970026]],
+[/teknoloji|dijital|yapay zek|otomasyon|robot|kripto|inovasyon|internet|veri /,[4373997,31177212,7688549,6913311]],
+[/vergi|bütçe|maliye|mali |harcama|teşvik|sübvansiyon|tasarruf tedbir/,[7111547,7111556,6863246,7111557,6927335,7111582]],
+[/ihracat|ithalat|dış ticaret|cari (açık|denge|işlem)|gümrük|tarife|ticaret|küresel/,[6392045,11155557,38422417,6585817,7947853,3806756]],
+[/işsiz|istihdam|emek|ücret|maaş|sendika|çalış|işgücü|göç/,[31212947,6913227,4047288]],
+[/enflasyon|fiyat|pahalı|alım gücü|(^| )zam( |lar|$)|hayat paha|tüket/,[4047288,7385387,39725744,38968336,28699442,4199071]],
+[/faiz|merkez bankası|para|döviz|dolar|(^| )kur( |u |$)|likidite|kredi|banka|borç|tahvil|rezerv|finansman/,[3806749,38700436,34002434,5277965,39010335,7542862]],
+[/borsa|hisse|finans|yatırım|sermaye|balon|kriz|piyasa|spekül|risk/,[5833757,7947742,5833762,12955791,7947707]],
+[/sanayi|üretim|verim|büyü|kalkınma|fabrika|sektör|şirket|girişim/,[15866139,32955243,28572048,36794532,31884496,37125625,31212947]],
+[/kamu|devlet|özelleştir|sosyal|emekli|sağlık|eğitim|yoksul|gelir/,[35402056,39725744,3806756,6927335]]];
+var sayac={};
+function foto(baslik,etiket){var t=[baslik,etiket||''].map(function(x){return x.toLocaleLowerCase('tr')}),h=null,n=0,i,j;
+for(j=0;j<t.length&&!h;j++)for(i=0;i<KONU.length;i++)if(KONU[i][0].test(t[j])){h=KONU[i][1];n=i;break}
+if(!h){n=KONU.length-1;h=KONU[n][1]}sayac[n]=(sayac[n]||0)+1;return h[(sayac[n]-1)%h.length]}
+function boya(a,i){a.style.setProperty('background-image','linear-gradient(to top,rgba(6,12,20,.96) 18%,rgba(6,12,20,.6) 52%,rgba(6,12,20,.05)),url("https://images.pexels.com/photos/'+i+'/pexels-photo-'+i+'.jpeg?auto=compress&cs=tinysrgb&w=640"),linear-gradient(135deg,#0c2a24,#14263f 55%,#4a3714)','important')}
+var R='html:root:root:root:root body:not(#_):not(#__) ',st=document.createElement('style');
+st.textContent=
+R+'.sr-bas{font:800 30px/1.15 "Instrument Sans",system-ui,sans-serif!important;color:#fff!important;margin:28px 0 14px!important}'+
+R+'.sr-sira{display:flex!important;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 0 12px;margin:0}'+
+R+'.sr-kart{flex:0 0 min(72vw,300px)!important;width:auto!important;aspect-ratio:3/4;scroll-snap-align:start;position:relative!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important;box-sizing:border-box;overflow:hidden;border:0!important;border-radius:14px!important;padding:18px!important;margin:0!important;text-align:left;cursor:pointer;text-decoration:none;color:#fff!important;background:#16161c;background-size:cover!important;background-position:center!important}'+
+R+'.sr-kart b{display:block;font:700 21px/1.2 "Instrument Sans",system-ui,sans-serif;color:#fff!important;margin:0 0 6px}'+
+R+'.sr-kart span,'+R+'.sr-kart small,'+R+'.sr-kart p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;color:#d4d4dc!important;font-size:14px;line-height:1.45;margin:0 0 4px}'+
+R+'#p-kisiler .sr-kart .ki-ph{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important;font-size:56px}'+
+R+'#p-kisiler .sr-kart .ki-ph img{width:100%!important;height:100%!important;object-fit:cover;object-position:top center}'+
+R+'#p-kisiler .sr-kart::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,12,20,.96) 14%,rgba(6,12,20,.6) 42%,transparent 70%)}'+
+R+'#p-kisiler .sr-kart .ki-cb{position:relative;z-index:1;padding:0!important;background:none!important}'+
+'#sr-pen{position:fixed;inset:0;z-index:100001;background:#0b0b0f;overflow-y:auto;overscroll-behavior:contain;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 60px}'+
+R+'#p-efsane .sr-kart .se-ph{display:none!important}'+
+R+'#p-efsane .sr-kart .ki-cb{padding:0!important;background:none!important}'+
+R+'#sr-pen .ic{max-width:760px;margin:0 auto}'+
+R+'#sr-pen button{position:sticky;top:0;z-index:1;border:1px solid #34343f;background:#20202a;color:#fff;border-radius:999px;padding:11px 20px;font:700 15px system-ui,sans-serif;cursor:pointer}'+
+R+'#sr-pen h2{font:800 34px/1.15 "Instrument Sans",system-ui,sans-serif!important;color:#fff!important;margin:22px 0 16px!important}'+
+R+'#sr-pen .ka-b{padding:0!important}';
+document.head.appendChild(st);
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+/* öğeleri etikete göre grupla; 3'ten az üyesi olanlar "Diğer" sırasında toplanır */
+function grupla(L,ad,diger){var m=new Map();L.forEach(function(x){var k=ad(x)||diger;if(!m.has(k))m.set(k,[]);m.get(k).push(x)});
+var son=[];m.forEach(function(v,k){if(k!==diger&&v.length<3&&m.size>1){son=son.concat(v);m.delete(k)}});
+if(son.length){var d=(m.get(diger)||[]).concat(son);m.delete(diger);m.set(diger,d)}return m}
+function sirala(kutu,m,kart){var n=0;m.forEach(function(v,k){kutu.appendChild(el('h2','sr-bas',k));var r=el('div','sr-sira');v.forEach(function(x){r.appendChild(kart(x,n))});kutu.appendChild(r);n++})}
+
+/* --- Kavramın Anatomisi --- */
+var pen=null;
+function kapat(){if(pen){pen.remove();pen=null;document.body.style.overflow=''}}
+function ac(d){kapat();pen=el('div');pen.id='sr-pen';pen.setAttribute('role','dialog');pen.setAttribute('aria-modal','true');
+var ic=el('div','ic'),geri=el('button','','← Geri');geri.type='button';geri.onclick=function(){history.back()};
+var b=d.querySelector('.ka-b');ic.appendChild(geri);ic.appendChild(el('h2','',d.querySelector('.ka-t').textContent));if(b)ic.appendChild(b.cloneNode(true));
+pen.appendChild(ic);document.body.appendChild(pen);document.body.style.overflow='hidden';history.pushState({srPen:1},'');geri.focus()}
+addEventListener('popstate',kapat);addEventListener('hashchange',kapat);
+addEventListener('keydown',function(e){if(e.key==='Escape'&&pen)history.back()});
+function anatomi(){sayac={};var ilkD=A&&A.querySelector('details.ka-c'),kok=ilkD?ilkD.parentNode:A&&A.__kok;if(!kok)return;A.__kok=kok;
+var kutu=A.querySelector('.sr-kutu');if(!kutu){kutu=el('div','sr-kutu');kok.parentNode.insertBefore(kutu,kok)}
+var L=[].slice.call(kok.querySelectorAll('details.ka-c'));kutu.textContent='';
+kok.style.display=L.length?'none':'';
+sirala(kutu,grupla(L,function(d){var t=d.querySelector('.ka-tag');return t&&t.textContent},'Diğer kavramlar'),function(d,n){
+var a=el('button','sr-kart');a.type='button';a.appendChild(el('b','',d.querySelector('.ka-t').textContent));
+var p=d.querySelector('.ka-m p, .ka-d p');if(p)a.appendChild(el('span','',p.textContent));
+var tg=d.querySelector('.ka-tag');boya(a,foto(d.querySelector('.ka-t').textContent,tg&&tg.textContent));
+a.onclick=function(){ac(d)};return a})}
+
+/* --- İktisat Düşünürleri --- */
+function dusunur(){var L=K&&K.querySelector('#ki-list'),g=L&&L.querySelector(':scope>.ki-grid');if(!g)return;
+var C=[].slice.call(g.querySelectorAll(':scope>a.ki-card'));if(!C.length)return;
+var kutu=el('div','sr-kutu');
+sirala(kutu,grupla(C,function(a){var s=a.querySelector('.ki-cb small'),p=s?s.textContent.split(' · '):[];return p.length>1?p[p.length-1]:''},'Diğer düşünürler'),function(a){a.classList.add('sr-kart');return a});
+L.replaceChild(kutu,g)}
+
+/* --- İktisadi Şehir Efsaneleri --- */
+function efsane(){var c=E&&E.querySelector('.wrap.content');if(!c)return;
+var g=[].slice.call(c.querySelectorAll('.ki-grid')).filter(function(x){return x.querySelector(':scope>a.ki-card')&&!x.closest('.sr-kutu')})[0];if(!g)return;
+var C=[].slice.call(g.querySelectorAll(':scope>a.ki-card')),kutu=el('div','sr-kutu');sayac={};
+sirala(kutu,grupla(C,function(a){var s=a.querySelector('.ki-cb small');return s&&s.textContent},'Diğer efsaneler'),function(a){a.classList.add('sr-kart');
+var b=a.querySelector('.ki-cb b'),s=a.querySelector('.ki-cb small');boya(a,foto(b?b.textContent:'',s&&s.textContent));return a});
+g.parentNode.replaceChild(kutu,g)}
+
+function izle(kok,fn){if(!kok)return;var o={childList:true,subtree:true},t,m=new MutationObserver(function(x){
+if(x.every(function(r){var e=r.target.nodeType===1?r.target:r.target.parentNode;return e.closest('.sr-kutu,.ki-ph')}))return;
+clearTimeout(t);t=setTimeout(function(){m.disconnect();fn();m.observe(kok,o)},30)});fn();m.observe(kok,o)}
+izle(A&&A.querySelector('.wrap.content'),anatomi);
+izle(E&&E.querySelector('.wrap.content'),efsane);
+izle(K&&K.querySelector('#ki-list'),dusunur);
 })();</script>
 </body></html>
