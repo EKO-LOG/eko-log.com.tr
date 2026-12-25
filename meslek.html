@@ -5145,7 +5145,7 @@ const open=e=>{location.hash='#/kadro/'+sOf(e)};
 G.addEventListener('click',ev=>{const c=ev.target.closest('.ms-job');if(!c||ev.target.closest('.ms-fav,.ms-cmp-l,input,label,button,a,summary'))return;open(c)});
 G.addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.classList.contains('ms-job')){ev.preventDefault();open(ev.target)}});
 const prep=()=>jobs().forEach(e=>{if(!e.hasAttribute('tabindex')){e.tabIndex=0;e.setAttribute('role','link')}const c=$('.ms-cmp-l',e);if(c&&!c.title)c.title='Karşılaştırmaya ekle'});
-new MutationObserver(prep).observe(G,{childList:true});prep();
+new MutationObserver(()=>{prep();const h=P.querySelector('h2');if(h&&h.textContent==='Kadro bulunamadı')render()}).observe(G,{childList:true,subtree:true,characterData:true});prep();
 document.addEventListener('click',ev=>{const li=ev.target.closest('.ms-ul li');if(!li)return;const t=(li.childNodes[0]||{}).textContent;const o=txt(li,'.ms-o').replace(/^[^\p{L}\p{N}]+/u,'').trim();const c=jobs().find(e=>txt(e,'h4').trim()===String(t).trim()&&(!o||txt(e,'.ms-org').trim()===o))||jobs().find(e=>txt(e,'h4').trim()===String(t).trim());if(c)open(c)});
 const A=(h,x,c)=>{const a=el('a',c==null?'btn':c,x);a.href=h;return a};
 function render(){
