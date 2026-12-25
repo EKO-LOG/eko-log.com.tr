@@ -1529,14 +1529,14 @@
         ]
       },
       "Enerji Piyasası Düzenleme Kurumu · Enerji Uzman Yardımcısı": {
-        "org": "Enerji ve Tabii Kaynaklar Bakanlığı",
+        "org": "Enerji Piyasası Düzenleme Kurumu (EPDK)",
         "title": "Enerji Uzman Yardımcısı",
-        "desc": "Ülkenin enerji ve tabii kaynaklar politikalarını belirlemek, enerji arz güvenliğini sağlamak, madencilik, petrol, doğalgaz, elektrik ve yenilenebilir enerji kaynaklarının etkin yönetimini planlamak amacıyla bakanlık bünyesinde istihdam edilen kariyer mesleğin ilk basamağıdır. Yetiştirme eğitimi, uzmanlık tezi ve yeterlik sınavı süreçlerinin ardından Enerji Uzmanı unvanı kazanılır.",
-        "proc": "KPSS puan barajı, kurum tarafından gerçekleştirilen yazılı yarışma sınavı ve mülakat aşamalarından oluşur.",
-        "sart": "Giriş sınavının yapıldığı yılın Ocak ayının ilk günü itibarıyla 35 yaşını doldurmamış olmak ve ÖSYM Kamu Personel Seçme Sınavı'nda (KPSS) belirlenen ilgili puan türünden taban puanı almış olmak şarttır.",
-        "gorev": "Ulusal enerji stratejilerini ve arz-talep projeksiyonlarını hazırlar; uluslararası enerji projelerini, boru hatlarını ve enerji ticaretini izler; maden, petrol ve elektrik piyasalarına yönelik düzenleme ve denetleme faaliyetlerine altlık oluşturacak politikalar geliştirir.",
-        "yol": "Enerji Uzman Yardımcısı -> Enerji Uzmanı -> Kıdemli Uzman / Daire Başkanı. Bakanlık merkez teşkilatında (Ankara) görev yapılır.",
-        "nitelik": "Enerji ekonomisi, uluslararası ilişkiler ve enerji jeopolitiği, idare hukuku, kamu maliyesi bilgisi; güçlü analitik düşünme, piyasa analizi, stratejik planlama ve raporlama yeteneği.",
+        "desc": "Elektrik, doğal gaz, petrol ve sıvılaştırılmış petrol gazları (LPG) piyasalarının rekabet ortamında, şeffaf ve istikrarlı bir şekilde gelişmesini sağlamak; piyasa faaliyetlerini düzenlemek, denetlemek, fiyat ve tarife düzenlemelerini yapmak amacıyla EPDK bünyesinde istihdam edilen üst düzey prestijli kariyer mesleğin ilk basamağıdır. Yetiştirme eğitimi, uzmanlık tezi ve yeterlik sınavı süreçlerinin ardından Enerji Uzmanı unvanı kazanılır.",
+        "proc": "ÖSYM Kamu Personel Seçme Sınavı (KPSS) taban puanı, Kurum tarafından gerçekleştirilen yazılı yarışma sınavı ve mülakat aşamalarından oluşur.",
+        "sart": "Giriş sınavının yapıldığı yılın Ocak ayının ilk günü itibarıyla 35 yaşını doldurmamış olmak ve ÖSYM Kamu Personel Seçme Sınavı'nda (KPSS) Kurum tarafından belirlenen ilgili puan türünden taban puanı almış olmak şarttır. Kontenjanlar Kurumun teknik, ekonomik ve hukuki düzenleme birimlerinin dönemsel ihtiyaçlarına göre belirlenir.",
+        "gorev": "Enerji piyasalarındaki lisans işlemlerini yürütür; tarifeleri, fiyatlandırma mekanizmalarını ve piyasa denetimlerini inceler; enerji arz güvenliği, yenilenebilir enerji entegrasyonu ve piyasa takip sistemlerini geliştirir; enerji şirketlerinin mevzuata uygunluğunu denetler ve sektörel düzenleme taslakları hazırlar.",
+        "yol": "Enerji Uzman Yardımcısı -> Enerji Uzmanı -> Kıdemli Uzman / Grup Başkanı / Daire Başkanı / Kurul Danışmanı. Kurumun Ankara merkez teşkilatında görev yapılır.",
+        "nitelik": "Enerji piyasası mevzuatı, idare hukuku, rekabet hukuku, enerji iktisadı ve teknik altyapı bilgisi; yüksek analitik düşünme, veri modelleme, piyasa analizi yapabilme ve akıcı düzeyde yabancı dil (İngilizce) becerisi.",
         "url": "",
         "tags": [
           "iktisat",
@@ -1893,7 +1893,7 @@
         ]
       },
       "Hazine ve Maliye Bakanlığı · Sigorta ve Emeklilik · Sigorta Denetmen Yardımcısı": {
-        "org": "T.C. Hazine ve Maliye Bakanlığı (Sigortacılık ve Özel Emeklilik Düzenleme ve Denetleme Kurumu - SEDDK / ya da ilgili denetim birimleri)",
+        "org": "Sigortacılık ve Özel Emeklilik Düzenleme ve Denetleme Kurumu (SEDDK)",
         "title": "Sigorta Denetmen Yardımcısı",
         "desc": "Sigortacılık sektörünün ve özel emeklilik sisteminin güvenli, istikrarlı ve şeffaf bir şekilde gelişmesini sağlamak; sigorta şirketlerinin, reasürans şirketlerinin ve aracı kurumların mali bünyelerini, teknik karşılıklarını ve işlemlerini denetlemek amacıyla istihdam edilen kariyer mesleğin ilk basamağıdır. Yetiştirme eğitimi, yetki sınavı, teftiş stajı ve yeterlik sınavı süreçlerinin ardından Sigorta Denetmeni unvanı kazanılır.",
         "proc": "ÖSYM Kamu Personel Seçme Sınavı (KPSS) taban puanı, kurum tarafından gerçekleştirilen yazılı yarışma sınavı ve mülakat aşamalarından oluşur.",
@@ -1917,8 +1917,8 @@
       },
       "Türkiye Varlık Fonu · Uzman Yardımcısı": {
         "org": "Türkiye Varlık Fonu (TVF)",
-        "title": "Uzman Yardımcısı (Yatırım / Finans / Portföy Yönetimi Uzman Yardımcısı)",
-        "desc": "Türkiye’nin stratejik yatırımlarına kaynak sağlamak, kamu varlıklarının değerini artırmak, ulusal ve uluslararası büyük ölçekli projeleri finanse etmek ve ülke ekonomisinin büyümesine stratejik ortaklıklarla katkı sunmak amacıyla kurulan Türkiye Varlık Fonu bünyesinde istihdam edilen üst düzey prestijli kariyer mesleğin ilk basamağıdır. Geleneksel devlet memurluğu statüsünden ziyade, özel sektör dinamikleriyle kamu vizyonunu birleştiren profesyonel kurumsal çalışma düzenine sahiptir.",
+        "title": "Uzman Yardımcısı",
+        "desc": "Türkiye’nin stratejik yatırımlarına kaynak sağlamak, kamu varlıklarının değerini artırmak, ulusal ve uluslararası büyük ölçekli projeleri finanse etmek ve ülke ekonomisinin büyümesine stratejik ortaklıklarla katkı sunmak amacıyla kurulan Türkiye Varlık Fonu bünyesinde istihdam edilen üst düzey prestijli kariyer mesleğin ilk basamağıdır. Geleneksel devlet memurluğu statüsünden ziyade, özel sektör dinamikleriyle kamu vizyonunu birleştiren profesyonel kurumsal çalışma düzenine sahiptir. Alım alanları: yatırım, finans, portföy yönetimi.",
         "proc": "Genellikle KPSS şartı aranmaksızın veya özel bir barajla birlikte; kurumun veya insan kaynakları partnerlerinin yürüttüğü kapsamlı özgeçmiş taraması, analitik yetenek ve vaka (case study) sınavları, yabancı dil yeterlilik testleri ve çok aşamalı mülakat süreçlerinden oluşur.",
         "sart": "Genç ve dinamik bir profesyonel kadro yapısı hedeflendiğinden genellikle yaş sınırları esnek olmakla birlikte özel mülakat kriterleri uygulanır. KPSS şartı yerine kurumun kendi açtığı özel giriş sınavları veya küresel standartlardaki mülakat süreçleri esas alınır. Kontenjanlar fonun portföy büyümesine ve stratejik yatırımlarına göre dönemsel olarak belirlenir.",
         "gorev": "Büyük ölçekli şirket alımlarını, birleşme ve devralmaları (M&A) inceler; stratejik sektörlerdeki (enerji, telekom, madencilik, finans, ulaşım vb.) portföy şirketlerinin performansını finansal ve operasyonel açıdan izler; uluslararası yatırım fırsatlarını analiz eder ve yatırım fizibilite raporları hazırlar.",
@@ -1962,9 +1962,9 @@
         ]
       },
       "Takasbank ve Merkezi Kayıt Kuruluşu · Uzman Yardımcısı": {
-        "org": "Takasbank (İstanbul Takas ve Saklama Bankası A.Ş.) ve Merkezi Kayıt Kuruluşu (MKK) — Türkiye'nin sermaye piyasası altyapı kuruluşları.",
-        "title": "Uzman Yardımcısı (Operasyon, Risk Yönetimi, Bilgi Teknolojileri, Araştırma ve İş Geliştirme Uzman Yardımcısı)",
-        "desc": "Sermaye piyasalarının güvenli, etkin ve kesintisiz işleyişini sağlamak; Takasbank özelinde takas, saklama, merkezi karşı taraf hizmetleri ile para piyasası operasyonlarını yürütmek; MKK özelinde ise sermaye piyasası araçlarının merkezi saklamasını yapmak, kaydileştirme süreçlerini yönetmek ve Veri Analitiği / KAP (Kamuyu Aydınlatma Platformu) operasyonlarını koordine etmek amacıyla istihdam edilen üst düzey kurumsal kariyer meslekleridir. Geleneksel 657 sayılı devlet memurluğu statüsünden farklı olarak özel hukuk hükümlerine tabi, kurumsal ve rekabetçi bir özel sektör/kamu ortaklığı çalışma modeline sahiptirler.",
+        "org": "Takasbank ve Merkezi Kayıt Kuruluşu (MKK)",
+        "title": "Uzman Yardımcısı",
+        "desc": "Sermaye piyasalarının güvenli, etkin ve kesintisiz işleyişini sağlamak; Takasbank özelinde takas, saklama, merkezi karşı taraf hizmetleri ile para piyasası operasyonlarını yürütmek; MKK özelinde ise sermaye piyasası araçlarının merkezi saklamasını yapmak, kaydileştirme süreçlerini yönetmek ve Veri Analitiği / KAP (Kamuyu Aydınlatma Platformu) operasyonlarını koordine etmek amacıyla istihdam edilen üst düzey kurumsal kariyer meslekleridir. Geleneksel 657 sayılı devlet memurluğu statüsünden farklı olarak özel hukuk hükümlerine tabi, kurumsal ve rekabetçi bir özel sektör/kamu ortaklığı çalışma modeline sahiptirler. Bu iki kurum Türkiye'nin sermaye piyasası altyapı kuruluşlarıdır. Alım alanları: operasyon, risk yönetimi, bilgi teknolojileri, araştırma ve iş geliştirme.",
         "proc": "Genellikle KPSS şartı aranmaksızın veya kurumun belirlediği taban puanlar çerçevesinde; kurumların kendi düzenledikleri yazılı yarışma sınavları (Genel Yetenek, İngilizce, Alan Bilgisi / Finans / Muhasebe / Bilişim testleri), değerlendirme merkezi (assessment center) uygulamaları, vaka çalışmaları ve çok aşamalı mülakat süreçlerinden oluşur.",
         "sart": "Sınavın yapıldığı yıl itibarıyla genellikle 30 veya 35 yaşını doldurmamış olmak, üniversitelerin dört yıllık ilgili fakültelerinden mezun olmak ve kurumun yaptığı yazılı/sözlü sınavlarda başarılı olmak şarttır. Kontenjanlar piyasanın hacmine, teknolojik dönüşüm projelerine ve departmanların dönemsel insan kaynağı ihtiyaçlarına göre belirlenir.",
         "gorev": "Takasbank: Sermaye piyasası işlemlerinin takas ve tasfiyesini gerçekleştirir, para piyasası fonlamalarını ve kıymetli madenler işlemlerini yönetir, risk yönetimi ve teminat temin süreçlerini denetler.\n\n​Merkezi Kayıt Kuruluşu (MKK): Sermaye piyasası araçlarının kaydileştirilmesini sağlar, hak kullanım işlemlerini izler, yatırımcı hesaplarını merkezi olarak saklar ve veri analitiği ile finansal teknolojiler (FinTech) üzerine geliştirme faaliyetleri yürütür.",
@@ -1985,9 +1985,9 @@
         ]
       },
       "Türk Eximbank · Uzman Yardımcısı": {
-        "org": "Türkiye İhracat Kredi Bankası A.Ş. (Türk Eximbank) — Türkiye'nin resmi ihracat destek kurumu.",
-        "title": "Uzman Yardımcısı (Krediler, Sigorta, Uluslararası İlişkiler, Hazine, Ekonomik Araştırmalar veya Bilgi Teknolojileri Uzman Yardımcısı)",
-        "desc": "Ülke ihracatının artırılması, ihraç edilen mal ve hizmetlerin çeşitlendirilmesi, ihracatçılara uluslararası pazarlarda rekabet gücü kazandırılması, ihracat yatırımlarının ve dış açılımların finansman yoluyla desteklenmesi amacıyla faaliyet gösteren Türk Eximbank bünyesinde istihdam edilen prestijli kariyer mesleğin ilk basamağıdır. Özel hukuk hükümlerine tabi, bankacılık dinamikleri ile kamu vizyonunu harmanlayan kurumsal bir çalışma modeline sahiptir.",
+        "org": "Türk Eximbank",
+        "title": "Uzman Yardımcısı",
+        "desc": "Ülke ihracatının artırılması, ihraç edilen mal ve hizmetlerin çeşitlendirilmesi, ihracatçılara uluslararası pazarlarda rekabet gücü kazandırılması, ihracat yatırımlarının ve dış açılımların finansman yoluyla desteklenmesi amacıyla faaliyet gösteren Türk Eximbank bünyesinde istihdam edilen prestijli kariyer mesleğin ilk basamağıdır. Özel hukuk hükümlerine tabi, bankacılık dinamikleri ile kamu vizyonunu harmanlayan kurumsal bir çalışma modeline sahiptir. Türkiye İhracat Kredi Bankası A.Ş. resmî ihracat destek kurumudur. Alım alanları: krediler, sigorta, uluslararası ilişkiler, hazine, ekonomik araştırmalar, bilgi teknolojileri.",
         "proc": "Genellikle KPSS şartı aranmaksızın veya bankanın kendi belirlediği kriterler çerçevesinde; kurum tarafından gerçekleştirilen yazılı yarışma sınavı (genel yetenek, alan bilgisi/iktisat/finans ve yabancı dil testleri), grup mülakatları veya vaka analizleri ile son aşamada kurul mülakatlarından oluşur.",
         "sart": "Sınavın yapıldığı yılın Ocak ayının ilk günü itibarıyla genellikle 30 veya 35 yaşını doldurmamış olmak, üniversitelerin dört yıllık ilgili bölümlerinden mezun olmak ve bankanın aradığı yabancı dil (İngilizce vb.) barajını sağlamak şarttır. Kontenjanlar bankanın dış ticaret hacmine, kredi portföyüne ve dönemsel stratejik hedeflerine göre belirlenir.",
         "gorev": "İhracatçılara kullandırılacak kısa, orta ve uzun vadeli kredilerin tahsis, analiz ve değerlendirme süreçlerini yürütür; ihracat alacak sigortası ve garanti programlarına ilişkin risk analizleri yapar; uluslararası finans piyasalarından kaynak temini ve dış borçlanma operasyonlarına destek olur; dış ticaret ve ülke riskleri üzerine ekonomik araştırmalar gerçekleştirir.",
@@ -2009,8 +2009,8 @@
       },
       "Türkiye Kalkınma ve Yatırım Bankası · Uzman Yardımcısı": {
         "org": "Türkiye Kalkınma ve Yatırım Bankası A.Ş. (TKYB)",
-        "title": "Uzman Yardımcısı (Proje Finansmanı, Krediler, Hazine, Ekonomik Araştırmalar, Sürdürülebilirlik veya Bilgi Teknolojileri Uzman Yardımcısı)",
-        "desc": "Ülkenin kalkınma planları ve stratejik hedefleri doğrultusunda sanayi, altyapı, enerji, turizm ve yenilikçi sektörlerdeki yatırımları uzun vadeli kaynaklarla finanse etmek, sürdürülebilir kalkınmayı desteklemek ve sermaye piyasalarının gelişimine katkı sunmak amacıyla banka bünyesinde istihdam edilen prestijli kariyer mesleğin ilk basamağıdır. Özel hukuk hükümlerine tabi olmakla birlikte kamu kalkınma vizyonunu benimseyen köklü bir kurumsal yapıya sahiptir.",
+        "title": "Uzman Yardımcısı",
+        "desc": "Ülkenin kalkınma planları ve stratejik hedefleri doğrultusunda sanayi, altyapı, enerji, turizm ve yenilikçi sektörlerdeki yatırımları uzun vadeli kaynaklarla finanse etmek, sürdürülebilir kalkınmayı desteklemek ve sermaye piyasalarının gelişimine katkı sunmak amacıyla banka bünyesinde istihdam edilen prestijli kariyer mesleğin ilk basamağıdır. Özel hukuk hükümlerine tabi olmakla birlikte kamu kalkınma vizyonunu benimseyen köklü bir kurumsal yapıya sahiptir. Alım alanları: proje finansmanı, krediler, hazine, ekonomik araştırmalar, sürdürülebilirlik, bilgi teknolojileri.",
         "proc": "Genellikle KPSS şartı aranmaksızın veya bankanın kendi belirlediği kriterler çerçevesinde; kurum tarafından düzenlenen yazılı sınav (genel yetenek, alan bilgisi, finans/iktisat testleri ve İngilizce), vaka analizi (case study) ve çok aşamalı mülakat süreçlerinden oluşur.",
         "sart": "Sınavın yapıldığı yıl itibarıyla genellikle 30 veya 35 yaşını doldurmamış olmak, üniversitelerin dört yıllık ilgili bölümlerinden mezun olmak ve bankanın ilan ettiği yabancı dil yeterlilik şartını sağlamak gerekir. Kontenjanlar bankanın stratejik kredi portföyüne, uluslararası fon ortaklıklarına ve dönemsel projelerine göre belirlenir.",
         "gorev": "Büyük ölçekli yatırım projelerinin (enerji, altyapı, imalat sanayi vb.) teknik, mali ve hukuki fizibilitelerini inceler; proje finansmanı ve sendikasyon kredisi süreçlerini yönetir; uluslararası kalkınma kuruluşlarından (Dünya Bankası, EIB, AIIB vb.) sağlanan fonların ve yeşil finansman / sürdürülebilirlik projelerinin koordinasyonunu yürütür; makroekonomik araştırmalar ve sektörel analizler hazırlar.",
@@ -2031,9 +2031,9 @@
         ]
       },
       "Türk Patent ve Marka Kurumu · Uzman Yardımcısı": {
-        "org": "T.C. Sanayi ve Teknoloji Bakanlığı Türk Patent ve Marka Kurumu (TÜRKPATENT)",
-        "title": "Sınai Mülkiyet Uzman Yardımcısı (Patent, Marka, Coğrafi İşaretler ve Tasarım Uzman Yardımcısı)",
-        "desc": "Ülkenin teknolojik, ekonomik ve sosyal ilerlemesine katkı sağlamak amacıyla patent, marka, tasarım ve coğrafi işaret gibi sınai mülkiyet haklarının tescilini yapmak, korumak, bu alandaki farkındalığı artırmak ve uluslararası anlaşmaları uygulamak üzere kurum bünyesinde istihdam edilen kariyer mesleğin ilk basamağıdır. Yetiştirme eğitimi, uzmanlık tezi ve yeterlik sınavı süreçlerinin ardından Sınai Mülkiyet Uzmanı unvanı kazanılır.",
+        "org": "Türk Patent ve Marka Kurumu (TÜRKPATENT)",
+        "title": "Sınai Mülkiyet Uzman Yardımcısı",
+        "desc": "Ülkenin teknolojik, ekonomik ve sosyal ilerlemesine katkı sağlamak amacıyla patent, marka, tasarım ve coğrafi işaret gibi sınai mülkiyet haklarının tescilini yapmak, korumak, bu alandaki farkındalığı artırmak ve uluslararası anlaşmaları uygulamak üzere kurum bünyesinde istihdam edilen kariyer mesleğin ilk basamağıdır. Yetiştirme eğitimi, uzmanlık tezi ve yeterlik sınavı süreçlerinin ardından Sınai Mülkiyet Uzmanı unvanı kazanılır. Alanlar: patent, marka, coğrafi işaretler ve tasarım.",
         "proc": "ÖSYM Kamu Personel Seçme Sınavı (KPSS) taban puanı, Kurum tarafından gerçekleştirilen yazılı yarışma sınavı ve mülakat aşamalarından oluşur.",
         "sart": "Giriş sınavının yapıldığı yılın Ocak ayının ilk günü itibarıyla 35 yaşını doldurmamış olmak ve ÖSYM Kamu Personel Seçme Sınavı'nda (KPSS) Kurum tarafından belirlenen ilgili puan türünden taban puanı almış olmak şarttır. Kontenjanlar Kurumun teknik, hukuki ve idari inceleme birimlerinin dönemsel ihtiyaçlarına göre belirlenir.",
         "gorev": "Ulusal ve uluslararası patent, faydalı model, marka ve endüstriyel tasarım başvurularını hukuki, teknik ve şekli kriterlere göre inceler; tescil kararlarını verir; sınai mülkiyet ihlallerine ve itirazlara karşı inceleme yürütür; uluslararası kuruluşlarla (WIPO, EPO vb.) yürütülen projeleri ve mevzuat uyum çalışmalarını koordine eder.",
@@ -2054,14 +2054,14 @@
         ]
       },
       "Enerji ve Tabii Kaynaklar Bakanlığı · Uzman Yardımcısı": {
-        "org": "Enerji Piyasası Düzenleme Kurumu (EPDK)",
-        "title": "Uzman Yardımcısı",
-        "desc": "Elektrik, doğal gaz, petrol ve sıvılaştırılmış petrol gazları (LPG) piyasalarının rekabet ortamında, şeffaf ve istikrarlı bir şekilde gelişmesini sağlamak; piyasa faaliyetlerini düzenlemek, denetlemek, fiyat ve tarife düzenlemelerini yapmak amacıyla EPDK bünyesinde istihdam edilen üst düzey prestijli kariyer mesleğin ilk basamağıdır. Yetiştirme eğitimi, uzmanlık tezi ve yeterlik sınavı süreçlerinin ardından Enerji Uzmanı unvanı kazanılır.",
-        "proc": "ÖSYM Kamu Personel Seçme Sınavı (KPSS) taban puanı, Kurum tarafından gerçekleştirilen yazılı yarışma sınavı ve mülakat aşamalarından oluşur.",
-        "sart": "Giriş sınavının yapıldığı yılın Ocak ayının ilk günü itibarıyla 35 yaşını doldurmamış olmak ve ÖSYM Kamu Personel Seçme Sınavı'nda (KPSS) Kurum tarafından belirlenen ilgili puan türünden taban puanı almış olmak şarttır. Kontenjanlar Kurumun teknik, ekonomik ve hukuki düzenleme birimlerinin dönemsel ihtiyaçlarına göre belirlenir.",
-        "gorev": "Enerji piyasalarındaki lisans işlemlerini yürütür; tarifeleri, fiyatlandırma mekanizmalarını ve piyasa denetimlerini inceler; enerji arz güvenliği, yenilenebilir enerji entegrasyonu ve piyasa takip sistemlerini geliştirir; enerji şirketlerinin mevzuata uygunluğunu denetler ve sektörel düzenleme taslakları hazırlar.",
-        "yol": "Enerji Uzman Yardımcısı -> Enerji Uzmanı -> Kıdemli Uzman / Grup Başkanı / Daire Başkanı / Kurul Danışmanı. Kurumun Ankara merkez teşkilatında görev yapılır.",
-        "nitelik": "Enerji piyasası mevzuatı, idare hukuku, rekabet hukuku, enerji iktisadı ve teknik altyapı bilgisi; yüksek analitik düşünme, veri modelleme, piyasa analizi yapabilme ve akıcı düzeyde yabancı dil (İngilizce) becerisi.",
+        "org": "Enerji ve Tabii Kaynaklar Bakanlığı",
+        "title": "Enerji ve Tabii Kaynaklar Uzman Yardımcısı",
+        "desc": "Ülkenin enerji ve tabii kaynaklar politikalarını belirlemek, enerji arz güvenliğini sağlamak, madencilik, petrol, doğalgaz, elektrik ve yenilenebilir enerji kaynaklarının etkin yönetimini planlamak amacıyla bakanlık bünyesinde istihdam edilen kariyer mesleğin ilk basamağıdır. Yetiştirme eğitimi, uzmanlık tezi ve yeterlik sınavı süreçlerinin ardından Enerji Uzmanı unvanı kazanılır.",
+        "proc": "KPSS puan barajı, kurum tarafından gerçekleştirilen yazılı yarışma sınavı ve mülakat aşamalarından oluşur.",
+        "sart": "Giriş sınavının yapıldığı yılın Ocak ayının ilk günü itibarıyla 35 yaşını doldurmamış olmak ve ÖSYM Kamu Personel Seçme Sınavı'nda (KPSS) belirlenen ilgili puan türünden taban puanı almış olmak şarttır.",
+        "gorev": "Ulusal enerji stratejilerini ve arz-talep projeksiyonlarını hazırlar; uluslararası enerji projelerini, boru hatlarını ve enerji ticaretini izler; maden, petrol ve elektrik piyasalarına yönelik düzenleme ve denetleme faaliyetlerine altlık oluşturacak politikalar geliştirir.",
+        "yol": "Enerji Uzman Yardımcısı -> Enerji Uzmanı -> Kıdemli Uzman / Daire Başkanı. Bakanlık merkez teşkilatında (Ankara) görev yapılır.",
+        "nitelik": "Enerji ekonomisi, uluslararası ilişkiler ve enerji jeopolitiği, idare hukuku, kamu maliyesi bilgisi; güçlü analitik düşünme, piyasa analizi, stratejik planlama ve raporlama yeteneği.",
         "url": "",
         "tags": [
           "iktisat",
@@ -2146,9 +2146,9 @@
         ]
       },
       "Düşünce kuruluşları ve araştırma merkezleri · Araştırmacı": {
-        "org": "Düşünce Kuruluşları ve Araştırma Merkezleri (Think Tanks — Örn. SETA, TEPAV, EDAM, ORSAM, İRAM, TASAM vb. veya kamu/vakıf bünyesindeki stratejik araştırma merkezleri)",
-        "title": "Araştırmacı / Uzman Araştırmacı (Researcher / Policy Analyst)",
-        "desc": "Dış politika, güvenlik, ekonomi, enerji, teknoloji, hukuk ve toplumsal politikalar gibi kritik alanlarda akademik derinliğe sahip analizler üretmek, karar alıcılara (kamu kurumları, meclis, bakanlıklar) politika önerileri sunmak, raporlar, makaleler ve stratejik notlar hazırlamak amacıyla düşünce kuruluşları bünyesinde istihdam edilen nitelikli entelektüel kariyer mesleğidir. Klasik 657 sayılı devlet memurluğu statüsünden ziyade, özel hukuk hükümlerine tabi, proje bazlı veya sözleşmeli bir beyin takımı çalışma modeline sahiptir.",
+        "org": "Düşünce kuruluşları ve araştırma merkezleri",
+        "title": "Araştırmacı / Uzman Araştırmacı",
+        "desc": "Dış politika, güvenlik, ekonomi, enerji, teknoloji, hukuk ve toplumsal politikalar gibi kritik alanlarda akademik derinliğe sahip analizler üretmek, karar alıcılara (kamu kurumları, meclis, bakanlıklar) politika önerileri sunmak, raporlar, makaleler ve stratejik notlar hazırlamak amacıyla düşünce kuruluşları bünyesinde istihdam edilen nitelikli entelektüel kariyer mesleğidir. Klasik 657 sayılı devlet memurluğu statüsünden ziyade, özel hukuk hükümlerine tabi, proje bazlı veya sözleşmeli bir beyin takımı çalışma modeline sahiptir. Örnekler: SETA, TEPAV, EDAM, ORSAM, İRAM, TASAM ve kamu ya da vakıf bünyesindeki stratejik araştırma merkezleri.",
         "proc": "Genellikle merkezi bir KPSS şartı aranmaz. Kurumların dönemsel açık pozisyon ilanları üzerinden; kapsamlı özgeçmiş (CV) ve niyet mektubu taraması, akademik yayın/makale incelemesi, yazılı analiz/rapor yazma sınavı, yabancı dil yeterlilik testleri ve çok aşamalı mülakat/sunum aşamalarından oluşur.",
         "sart": "Yaş sınırları kurumların yapısına göre esneklik gösterir (genellikle dinamik ve genç araştırmacılar tercih edilir). KPSS puanı aranmaz; bunun yerine adayın akademik geçmişi, yüksek lisans/doktora derecesi, yayınlanmış makaleleri, analitik yazım yeteneği ve yabancı dil belgesi (YDS, YÖKDİL, TOEFL vb.) temel kriterdir. Kontenjanlar kuruluşların bütçesine, proje fonlarına ve araştırma masalarının (desk) ihtiyaçlarına göre belirlenir.",
         "gorev": "Dünya ve Türkiye gündemindeki stratejik gelişmeleri yakından takip eder; belirli bir coğrafya veya tema (örneğin Ortadoğu, Enerji Güvenliği, Makroekonomik Trendler) üzerine derinlemesine araştırmalar yapar; politika notları (policy brief), analizler, kitap bölümleri ve raporlar kaleme alır; panel, çalıştay ve konferans gibi akademik/stratejik etkinliklerin organizasyonuna ve içeriğine katkı sunar.",
@@ -2169,9 +2169,9 @@
         ]
       },
       "Oda ve borsalar (TOBB ve ticaret odaları) · Uzman": {
-        "org": "Türkiye Odalar ve Borsalar Birliği (TOBB) ve bağlı Odalar / Borsalar (Örn. Ankara Ticaret Odası - ATO, İstanbul Ticaret Odası - İTO vb.)",
-        "title": "Uzman Yardımcısı / Uzman (Ticaret / Sanayi Uzman Yardımcısı)",
-        "desc": "Özel sektörün çatı kuruluşu olan TOBB ve yerel ticaret/sanayi odaları bünyesinde; Türk iş dünyasının sorunlarını tespit etmek, ticari ve sınai politikalar geliştirmek, dış ticaretin gelişimini desteklemek, üyelerin sektörel sorunlarına çözüm üretmek ve mevzuat hazırlıklarına görüş bildirmek amacıyla istihdam edilen prestijli kurumsal kariyer mesleğidir. Geleneksel 657 sayılı memurluk statüsünden bağımsız olarak, 5174 sayılı Kanun hükümlerine tabi özel hukuk statülü kurumsal bir çalışma düzenine sahiptir.",
+        "org": "TOBB, ticaret odaları ve borsalar",
+        "title": "Uzman Yardımcısı / Uzman",
+        "desc": "Özel sektörün çatı kuruluşu olan TOBB ve yerel ticaret/sanayi odaları bünyesinde; Türk iş dünyasının sorunlarını tespit etmek, ticari ve sınai politikalar geliştirmek, dış ticaretin gelişimini desteklemek, üyelerin sektörel sorunlarına çözüm üretmek ve mevzuat hazırlıklarına görüş bildirmek amacıyla istihdam edilen prestijli kurumsal kariyer mesleğidir. Geleneksel 657 sayılı memurluk statüsünden bağımsız olarak, 5174 sayılı Kanun hükümlerine tabi özel hukuk statülü kurumsal bir çalışma düzenine sahiptir. Örnekler: Ankara Ticaret Odası (ATO), İstanbul Ticaret Odası (İTO).",
         "proc": "Genellikle merkezi bir KPSS şartı aranmaz (ancak bazı dönemlerde kurumlar kendi inisiyatifleriyle KPSS taban puanı isteyebilir). Süreç; TOBB veya ilgili odanın açtığı ilan üzerinden özgeçmiş incelemesi, kurum tarafından yapılan yazılı yarışma sınavı (genel yetenek, alan bilgisi/iktisat/hukuk ve yabancı dil), vaka analizi ve kurul mülakatlarından oluşur.",
         "sart": "Sınavın yapıldığı yıl itibarıyla genellikle 30 veya 35 yaşını doldurmamış olmak, üniversitelerin dört yıllık ilgili bölümlerinden mezun olmak ve kurumun aradığı yabancı dil (İngilizce vb.) şartını sağlamak gerekir. Kontenjanlar odaların ekonomik hacmine, üye sayılarına ve departmanların dönemsel projelerine göre belirlenir.",
         "gorev": "İş dünyasının çatı örgütü olarak sektör meclislerinin çalışmalarını koordine eder; dış ticaret, yatırım teşvikleri, KOBİ politikaları ve gümrük işlemleri üzerine raporlar hazırlar; üyelerden gelen hukuki, ticari ve idari sorunları ilgili bakanlıklar nezdinde takip eder; fuarlar, ticaret heyetleri ve uluslararası iş forumları gibi organizasyonları yönetir.",
@@ -2192,9 +2192,9 @@
         ]
       },
       "İşçi ve işveren konfederasyonları · Araştırma Uzmanı": {
-        "org": "İşçi ve İşveren Konfederasyonları (Örn. TÜRK-İŞ, HAK-İŞ, DİSK gibi işçi konfederasyonları; TİSK gibi işveren konfederasyonları ve bunlara bağlı büyük sendikalar)",
-        "title": "Araştırma Uzmanı / Toplu Sözleşme Uzmanı / Sosyal Politikalar Uzmanı",
-        "desc": "Çalışma hayatının en temel aktörleri olan konfederasyonlar ve üst düzey sendikalar bünyesinde; çalışma ilişkilerini izlemek, toplu iş sözleşmesi (TİS) süreçlerine ekonomik ve hukuki veri desteği sunmak, asgari ücret, iş güvencesi, sosyal güvenlik ve sendikal haklar üzerine araştırma ve raporlar hazırlamak amacıyla istihdam edilen kritik kariyer mesleğidir. 6356 sayılı Sendikalar ve Toplu İş Sözleşmesi Kanunu çerçevesinde özel hukuk statüsüne sahiptir.",
+        "org": "İşçi ve işveren konfederasyonları",
+        "title": "Araştırma Uzmanı",
+        "desc": "Çalışma hayatının en temel aktörleri olan konfederasyonlar ve üst düzey sendikalar bünyesinde; çalışma ilişkilerini izlemek, toplu iş sözleşmesi (TİS) süreçlerine ekonomik ve hukuki veri desteği sunmak, asgari ücret, iş güvencesi, sosyal güvenlik ve sendikal haklar üzerine araştırma ve raporlar hazırlamak amacıyla istihdam edilen kritik kariyer mesleğidir. 6356 sayılı Sendikalar ve Toplu İş Sözleşmesi Kanunu çerçevesinde özel hukuk statüsüne sahiptir. Örnekler: TÜRK-İŞ, HAK-İŞ, DİSK, TİSK ve bağlı büyük sendikalar. Toplu sözleşme ve sosyal politika uzmanlığı da bu alandadır.",
         "proc": "Genellikle merkezi bir KPSS şartı aranmaz. Konfederasyonların veya büyük sendikaların insan kaynakları birimleri tarafından yürütülen ilan ve başvuru süreçleri; özgeçmiş incelemesi, yazılı araştırma/makale sınavı, mülakat ve bazen komisyon sunumlarından oluşur.",
         "sart": "Yaş sınırları kurumsal tercihlere göre esneklik gösterir (genellikle dinamik, saha araştırmalarına ve analitik okumalara yatkın adaylar tercih edilir). KPSS şartı aranmaz; adayın üniversite başarısı, bitirme tezleri, iktisat/hukuk/sosyoloji alanındaki yayınları ve akademik yazım yeteneği temel kriterdir. Kontenjanlar konfederasyonların bütçesine, toplu iş sözleşmesi takvimine ve araştırma dairelerinin ihtiyaçlarına göre belirlenir.",
         "gorev": "Veri ve Raporlama: Enflasyon, geçim endeksleri, yasırlık sınırı, işsizlik verileri ve yaşam maliyeti üzerine ekonomik araştırmalar yapar, toplu iş sözleşmeleri için ekonomik tablolama ve veri analizi hazırlar.\n\n​Mevzuat Takibi: İş Kanunu, Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu ile sendikal mevzuattaki değişiklikleri izler, konfederasyon yönetimine hukuki ve teknik mütalaalar sunar.\n\n​Uluslararası Temsil: Uluslararası Çalışma Örgütü (ILO) ve uluslararası işçi/işveren sendikaları federasyonları nezdindeki raporları takip eder, ortak çalışmalara katılır.",
@@ -2215,9 +2215,9 @@
         ]
       },
       "Türk İşbirliği ve Koordinasyon Ajansı (TİKA) · Program Koordinatörü / Uzman": {
-        "org": "T.C. Kültür ve Turizm Bakanlığı İlgili Kuruluşu — Türk İşbirliği ve Koordinasyon Ajansı Başkanlığı (TİKA)",
-        "title": "TİKA Uzman Yardımcısı (Proje ve Program Koordinatörü / Uzman)",
-        "desc": "Türkiye’nin kalkınma yardımlarını koordine etmek, gelişmekte olan ülkelerle başta eğitim, sağlık, tarım, altyapı, idari ve sivil kapasitenin güçlendirilmesi olmak üzere kalkınma iş birliği projeleri yürütmek, dost ve akraba topluluklarla tarihi ve kültürel bağları pekiştirmek amacıyla Başkanlık merkez ve yurt dışı teşkilatında istihdam edilen üst düzey prestijli kariyer mesleğin ilk basamağıdır. Yetiştirme eğitimi, uzmanlık tezi ve yeterlik sınavı süreçlerinin ardından TİKA Uzmanı unvanı kazanılır.",
+        "org": "Türk İşbirliği ve Koordinasyon Ajansı (TİKA)",
+        "title": "TİKA Uzman Yardımcısı",
+        "desc": "Türkiye’nin kalkınma yardımlarını koordine etmek, gelişmekte olan ülkelerle başta eğitim, sağlık, tarım, altyapı, idari ve sivil kapasitenin güçlendirilmesi olmak üzere kalkınma iş birliği projeleri yürütmek, dost ve akraba topluluklarla tarihi ve kültürel bağları pekiştirmek amacıyla Başkanlık merkez ve yurt dışı teşkilatında istihdam edilen üst düzey prestijli kariyer mesleğin ilk basamağıdır. Yetiştirme eğitimi, uzmanlık tezi ve yeterlik sınavı süreçlerinin ardından TİKA Uzmanı unvanı kazanılır. Görev alanı: proje ve program koordinasyonu.",
         "proc": "ÖSYM Kamu Personel Seçme Sınavı (KPSS) taban puanı, Kurum tarafından gerçekleştirilen yazılı yarışma sınavı (genel yetenek, alan bilgisi) ve mülakat aşamalarından oluşur.",
         "sart": "Giriş sınavının yapıldığı yılın Ocak ayının ilk günü itibarıyla 35 yaşını doldurmamış olmak ve ÖSYM Kamu Personel Seçme Sınavı'nda (KPSS) Kurum tarafından belirlenen ilgili puan türünden taban puanı almış olmak şarttır. Kontenjanlar Kurumun Ankara merkez teşkilatı ile dünyadaki kalkınma coğrafyalarına yayılan program koordinasyon ofislerinin dönemsel operasyonel ihtiyaçlarına göre belirlenir.",
         "gorev": "Kalkınma yardımı projelerinin (okul, hastane, tarımsal tesis inşaatı, mesleki eğitim kursları, restorasyon projeleri vb.) fizibilite, planlama, bütçeleme ve ihale süreçlerini yönetir; yurt dışı program koordinasyon ofislerinde görev alarak projelerin sahadaki uygulamasını ve denetimini koordine eder; uluslararası kuruluşlar (UNICEF, TİKA-UN iş birlikleri vb.) ile ortak projeler geliştirir.",
@@ -2239,7 +2239,7 @@
       },
       "Büyükşehir belediyeleri · Mali Hizmetler / Denetçi Yardımcısı": {
         "org": "Büyükşehir Belediyeleri",
-        "title": "Mali Hizmetler Uzman Yardımcısı / Büyükşehir Belediyeseti Müfettiş Yardımcısı / İç Denetçi Adayı",
+        "title": "Mali Hizmetler Uzman Yardımcısı / Müfettiş Yardımcısı / İç Denetçi Adayı",
         "desc": "Mahalli idarelerin (büyükşehir belediyeleri ve bağlı kuruluşları) mali işlemlerini, bütçe yönetimini, gelir tahsilatını, harcama süreçlerini, ihale usullerini ve taşınmaz varlık yönetimini teftiş etmek, denetlemek, mali danışmanlık yapmak ve hukuka uygunluğunu sağlamak amacıyla belediye bünyesinde istihdam edilen prestijli yerel yönetim kariyer mesleğidir. 657 sayılı Devlet Memurluğu Kanunu ile Belediye Mevzuatına tabi olarak çalışılır.",
         "proc": "ÖSYM Kamu Personel Seçme Sınavı (KPSS) taban puanı, ilgili büyükşehir belediyesinin kendi bünyesinde gerçekleştirdiği yazılı yarışma sınavı (genel yetenek, alan bilgisi/iktisat/maliye/muhasebe/hukuk) ve mülakat aşamalarından oluşur.",
         "sart": "Giriş sınavının yapıldığı yılın Ocak ayının ilk günü itibarıyla genellikle 35 yaşını doldurmamış olmak ve ÖSYM Kamu Personel Seçme Sınavı'nda (KPSS) ilgili puan türünden taban puanı almış olmak şarttır. Kontenjanlar her büyükşehir belediyesinin norm kadro izinlerine, mali denetim ve teftiş kurulu ihtiyaçlarına göre dönemsel olarak belirlenir.",

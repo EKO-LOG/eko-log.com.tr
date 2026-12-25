@@ -5141,7 +5141,8 @@ const slug=t=>String(t||'').replace(/[çğıöşüİâîû]/g,c=>TR[c]).toLowerC
 const txt=(e,q)=>((q?$(q,e):e)||{}).textContent||'';
 const jobs=()=>$$('.ms-job',G),sOf=e=>slug(txt(e,'.ms-org')+' '+txt(e,'h4'));
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const open=e=>{location.hash='#/kadro/'+sOf(e)};
+const open=e=>{location.hash='#/kadro/'+(e.dataset.slug||sOf(e))};
+$$('.ms-job',G).forEach(e=>{e.dataset.slug=sOf(e)});
 G.addEventListener('click',ev=>{const c=ev.target.closest('.ms-job');if(!c||ev.target.closest('.ms-fav,.ms-cmp-l,input,label,button,a,summary'))return;open(c)});
 G.addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.classList.contains('ms-job')){ev.preventDefault();open(ev.target)}});
 const prep=()=>jobs().forEach(e=>{if(!e.hasAttribute('tabindex')){e.tabIndex=0;e.setAttribute('role','link')}const c=$('.ms-cmp-l',e);if(c&&!c.title)c.title='Karşılaştırmaya ekle'});
@@ -5152,14 +5153,15 @@ function render(){
  const h=location.hash.replace(/^#\/?/,'').split('/');if(h[0]!=='kadro')return;
  let sl=(h[1]||'').split('?')[0];try{sl=decodeURIComponent(sl)}catch(x){}sl=slug(sl);
   if(!sl){location.replace('#/kadrolar');return}
-  const L=jobs();let i=L.findIndex(e=>sOf(e)===sl);
-  if(i<0){const m=L.filter(e=>{const t=slug(txt(e,'h4'));return t&&('-'+sl+'-').includes('-'+t+'-')});if(m.length===1)i=L.indexOf(m[0])}
+  const L=jobs();let i=L.findIndex(e=>e.dataset.slug===sl);if(i<0)i=L.findIndex(e=>sOf(e)===sl);
+  if(i<0){const m=L.filter(e=>{const o=slug(txt(e,'.ms-org'));return o&&sl.startsWith(o+'-')});if(m.length===1)i=L.indexOf(m[0])}
+  const cs=i>=0&&L[i].dataset.slug;if(cs&&cs!==(h[1]||'')){location.replace('#/kadro/'+cs);return}
   P.textContent='';
  const ban=el('div','aurora banner');ban.style.cssText='--a1:#0f766e;--a2:#22d3ee;--a3:#6d28d9';ban.innerHTML='<i></i><i></i><i></i>';
  const w=el('div','wrap'),cr=el('span','crumb');
  [['#/','Ana sayfa'],['#/meslekler','Meslekler'],['#/meslek','Meslek Tanıtımı'],['#/kadrolar','Kariyer Kadroları']].forEach(a=>{cr.append(A(a[0],a[1],''),' / ')});
  const e=i>=0?L[i]:null,title=e?txt(e,'h4'):'Kadro bulunamadı';
- cr.append(title);w.append(cr,el('h2','',title),el('p','',e?txt(e,'.ms-org'):'Bu kadro listede yok ya da kaldırılmış olabilir. (Aranan: '+sl+' · Listede '+L.length+' kadro · s2)'));ban.append(w);
+ cr.append(title);w.append(cr,el('h2','',title),el('p','',e?txt(e,'.ms-org'):'Bu kadro listede yok ya da kaldırılmış olabilir.'));ban.append(w);
  const wave=document.createElementNS('http://www.w3.org/2000/svg','svg');wave.setAttribute('class','wave');wave.setAttribute('viewBox','0 0 1200 70');wave.setAttribute('preserveAspectRatio','none');wave.setAttribute('aria-hidden','true');wave.innerHTML='<path d="M0 70V30C150 0 300 60 480 35S800 0 1000 30 1150 55 1200 40V70Z"/>';
  const c=el('div','wrap content');c.style.cssText='--g1:#0f766e;--g2:#06b6d4';
  if(!e){c.append(A('#/kadrolar','← Kadro listesi','btn grad'))}
@@ -5172,7 +5174,7 @@ function render(){
   if(lk){const k=el('div','card kd-card'),a=lk.cloneNode(true);k.append(a);c.append(k)}
   const act=el('div','kd-act');act.append(A('#/kadrolar','← Kadro listesi','btn'));
   const fv=$(':scope>.ms-fav',e);if(fv){const b=el('button','btn');b.type='button';const sy=()=>{b.textContent=fv.getAttribute('aria-pressed')==='true'?'★ Favorilerden çıkar':'☆ Favorilere ekle'};sy();b.onclick=()=>{fv.click();sy()};act.append(b)}
-  const pv=L[i-1],nx=L[i+1];if(pv)act.append(A('#/kadro/'+sOf(pv),'‹ Önceki kadro'));if(nx)act.append(A('#/kadro/'+sOf(nx),'Sonraki kadro ›','btn grad'));
+  const pv=L[i-1],nx=L[i+1];if(pv)act.append(A('#/kadro/'+(pv.dataset.slug||sOf(pv)),'‹ Önceki kadro'));if(nx)act.append(A('#/kadro/'+(nx.dataset.slug||sOf(nx)),'Sonraki kadro ›','btn grad'));
   c.append(act);
  }
  P.append(ban,wave,c);document.title='Eko-Log · '+title;
