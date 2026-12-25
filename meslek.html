@@ -6777,12 +6777,18 @@ html:root:root:root body:not(#_):not(#__) #p-meslek .ms-dept li :is(small,span:n
 /* Her kadroya tek görsel; aynı fotoğraf iki kartta kullanılmaz. Fotoğraf eklemek için: 'Kurum adında geçen kelime':pexels numarası */
 /* Sıra kadro listesiyle aynı. Fotoğraf değiştirmek için numarayı değiştir. */
 var F="2935909 15434151 8297030 8296970 6077447 15141493 8296990 15488844 6595779 16055829 5833757 33009099 3182746 8297220 8296977 8442322 29585425 422217 7947707 3856440 17489163 32266769 8199595 4960438 35440924 32008337 32266781 4508751 5408005 9034242 7376 9572688 34817075 240223 5831251 8442330 8442352 3471028 669621 5480781 6117547 16643625 1296000 8199762 16420458 18366301 3881308 3688761 1666471 6684506 4903651 8199659".split(" ");window.EKO_F=F;
+/* Kadronun fotoğrafı açılmazsa alanına uygun yedek görünür (ilk eşleşen kural geçerli) */
+var ALAN=[[/aile|göç/i,'7977936'],[/tarım/i,'12982186'],[/enerji|çevre/i,'6876536'],[/ulaştırma/i,'13976369'],[/kültür/i,'21758979'],
+[/adalet|hâkim|içişleri|dışişleri|meclis|denetçiliği/i,'2935909'],[/merkez bankası/i,'33009099'],[/borsa|sermaye|takas|fon|banka|eximbank|sigorta/i,'5833757'],
+[/vergi|gelir|hesap|maliye|sayıştay|muhasebe|istatistik|ihale/i,'3856440'],[/.*/,'3182746']];
+window.EKO_URL=function(id,w){var ad=id==='7376'?'startup-photos.jpg':id==='21758979'?'free-photo-of-ancient-ruins-of-the-library-of-celsus-ephesus-modern-turkey.jpeg':'pexels-photo-'+id+'.jpeg';return 'url("https://images.pexels.com/photos/'+id+'/'+ad+'?auto=compress&cs=tinysrgb&w='+w+'")'};
+window.EKO_FOTO=function(j,ad,w){var y=ALAN.find(function(x){return x[0].test(ad)})[1];return (F[j]?window.EKO_URL(F[j],w)+',':'')+window.EKO_URL(y,w)};
 function kapak(ad,i){var h=Math.round(i*137.5)%360,k=ad.split('·').pop().replace(/\(.*?\)/g,'').split(/\s+/).filter(function(w){return w&&!/^(ve|ile)$/i.test(w)}).map(function(w){return w[0]}).join('').slice(0,4).toLocaleUpperCase('tr');
 var s="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'><rect width='300' height='400' fill='hsl("+h+",45%,24%)'/><circle cx='"+(40+i*47%220)+"' cy='"+(40+i*29%120)+"' r='"+(70+i*13%70)+"' fill='hsl("+((h+40)%360)+",55%,38%)' opacity='.55'/><text x='150' y='150' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='68' fill='#fff' opacity='.9'>"+k+"</text></svg>";
 return 'url("data:image/svg+xml,'+encodeURIComponent(s)+'")'}
 function boya(){[].forEach.call(document.querySelectorAll('#p-meslek .mk a.mk-c'),function(a,i){var o=(a.querySelector('small')||{}).textContent||'',im=a.querySelector('img');if(im)im.remove();
-var t=(a.querySelector('b')||{}).textContent||'',K=window.EKO_KADRO,j=[].findIndex.call(document.querySelectorAll('#ms-jobs .ms-job'),function(e){return K.norm(e.querySelector('.ms-org').textContent,e.querySelector('h4').textContent)===K.norm(o,t)}),f=F[j],g='linear-gradient(to top,rgba(6,12,20,.95) 14%,rgba(6,12,20,.5) 52%,rgba(6,12,20,0))';
-a.style.setProperty('background-image',g+(f?',url("https://images.pexels.com/photos/'+f+'/'+(f==='7376'?'startup-photos.jpg':'pexels-photo-'+f+'.jpeg')+'?auto=compress&cs=tinysrgb&w=640")':'')+','+kapak(o,i),'important');
+var t=(a.querySelector('b')||{}).textContent||'',K=window.EKO_KADRO,j=[].findIndex.call(document.querySelectorAll('#ms-jobs .ms-job'),function(e){return K.norm(e.querySelector('.ms-org').textContent,e.querySelector('h4').textContent)===K.norm(o,t)}),g='linear-gradient(to top,rgba(6,12,20,.95) 14%,rgba(6,12,20,.5) 52%,rgba(6,12,20,0))';
+a.style.setProperty('background-image',g+','+window.EKO_FOTO(j,o+' '+t,640)+','+kapak(o,i),'important');
 a.style.setProperty('background-size','cover','important');a.style.setProperty('background-position','center','important')})}
 boya();addEventListener('load',function(){setTimeout(boya,900)});
 })();</script>
@@ -6815,25 +6821,13 @@ html body #p-kadro .kd-act{display:grid!important;grid-template-columns:1fr 1fr;
 html body #p-kadro .kd-act>*{justify-content:center;text-align:center}
 </style>
 <script id="kadro-foto-yedek">(function(){
-var F=window.EKO_F||[],YEDEK="5439157 7644144 3862127 7654408 35730225 7792770 7988214 36733327 5466238 13416582 12584847 12383746 32163108 20792106 5439152 20364036 7793133 6683673".split(' '),durum={},secim={},alinan={},P=document.getElementById('p-kadro');
-function U(id,w){return 'https://images.pexels.com/photos/'+id+'/'+(id==='7376'?'startup-photos.jpg':'pexels-photo-'+id+'.jpeg')+'?auto=compress&cs=tinysrgb&w='+w}
-function dene(id){return durum[id]||(durum[id]=new Promise(function(ok){var i=new Image();i.onload=function(){ok(true)};i.onerror=function(){delete durum[id];ok(false)};i.src=U(id,640)}))}
-/* Kadronun kendi fotoğrafı; açılmazsa kullanılmayan bir yedek */
-function sec(j){if(secim[j])return secim[j];var l=(F[j]?[F[j]]:[]).concat(YEDEK,F);
-return secim[j]=(function sira(k){if(k>=l.length){delete secim[j];return Promise.resolve(null)}var id=l[k];if(k>0&&alinan[id]!==undefined)return sira(k+1);alinan[id]=j;
-return dene(id).then(function(ok){if(ok)return id;delete alinan[id];return sira(k+1)})})(0)}
-F.forEach(function(id,j){alinan[id]=j});
-function jobs(){return [].slice.call(document.querySelectorAll('#ms-jobs .ms-job'))}
-function no(o,t){var K=window.EKO_KADRO;return jobs().findIndex(function(e){return K.norm(e.querySelector('.ms-org').textContent,e.querySelector('h4').textContent)===K.norm(o,t)})}
-function kartlar(){if(!window.EKO_KADRO)return;[].forEach.call(document.querySelectorAll('#p-meslek .mk a.mk-c'),function(a){var j=no((a.querySelector('small')||{}).textContent||'',(a.querySelector('b')||{}).textContent||'');if(j<0)return;
-sec(j).then(function(id){if(!id)return;var b=a.style.backgroundImage,k=b.indexOf('url(');if(k<0)return;a.style.setProperty('background-image',b.slice(0,k)+'url("'+U(id,640)+'")','important')})})}
-function sayfa(){var m=location.hash.match(/^#\/kadro\/([^\/?]+)/),K=window.EKO_KADRO;if(!m||!K||!P)return;var ban=P.querySelector('.aurora.banner');if(!ban)return;
-var j=jobs().findIndex(function(e){return location.hash==='#/kadro/'+K.norm(e.querySelector('.ms-org').textContent,e.querySelector('h4').textContent)});if(j<0)return;
-var h=location.hash;sec(j).then(function(id){if(id&&location.hash===h&&ban.isConnected)ban.style.setProperty('--kf','url("'+U(id,1600)+'")')})}
-if(P)new MutationObserver(sayfa).observe(P,{childList:true});
+var P=document.getElementById('p-kadro');if(!P)return;
+function sayfa(){var K=window.EKO_KADRO,ban=P.querySelector('.aurora.banner');if(!K||!ban||!/^#\/kadro\//.test(location.hash))return;
+var J=[].slice.call(document.querySelectorAll('#ms-jobs .ms-job')),o,t,j=J.findIndex(function(e){o=e.querySelector('.ms-org').textContent;t=e.querySelector('h4').textContent;return location.hash==='#/kadro/'+K.norm(o,t)});
+if(j<0)return;ban.style.setProperty('--kf',window.EKO_FOTO(j,o+' '+t,1600))}
+new MutationObserver(sayfa).observe(P,{childList:true});
 addEventListener('hashchange',function(){setTimeout(sayfa,50)});
-function hepsi(){kartlar();sayfa()}
-hepsi();addEventListener('load',function(){setTimeout(hepsi,1200);setTimeout(hepsi,4000)});
+sayfa();addEventListener('load',function(){setTimeout(sayfa,1200)});
 })();</script><style id="kadro-ek">
 html body #p-kadro .kb-h{justify-content:flex-start!important}
 html body #p-kadro .kt-can{margin-left:auto;order:3;width:44px;height:44px;flex:none;border-radius:50%;border:1px solid #3a3a46;background:#202028;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
