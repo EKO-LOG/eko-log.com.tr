@@ -2625,7 +2625,7 @@
         "t": "Eko-Plus",
         "d": "Laboratuvar, simülasyonlar, mevzuat, öğrenme, kariyer ve topluluk araçları tek yerde.",
         "b": "Eko-Plus’a git",
-        "h": "#/ekstra",
+        "h": "eko-plus/",
         "c": 7
       },
       {
@@ -2635,7 +2635,7 @@
         "t": "Soru-Cevap",
         "d": "Bir şey mi takıldı? Sor, bilen yanıtlasın.",
         "b": "Soru sor",
-        "h": "#/forum",
+        "h": "eko-plus/#/forum",
         "c": 8
       },
       {
