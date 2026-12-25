@@ -1808,7 +1808,7 @@ o.secs=Array.isArray(s.secs)?s.secs.filter(x=>x&&typeof x==='object').map((x,i)=
 o.cards=Array.isArray(s.cards)?s.cards.filter(x=>x&&typeof x==='object').map((x,i)=>({id:String(x.id||mkid(i)),on:x.on!==false,k:ksStr(x.k,''),t:ksStr(x.t,''),d:ksStr(x.d,''),b:ksStr(x.b,''),h:ksStr(x.h,'#/'),c:Math.max(0,Math.min(KS_PAL.length-1,parseInt(x.c,10)||0))})):d.cards;
 const c=s.cta&&typeof s.cta==='object'?s.cta:{};o.cta={};['h','p','b1t','b1h','b2t','b2h'].forEach(k=>o.cta[k]=ksStr(c[k],d.cta[k]));
 return o}
-const ksHrefOK=u=>{u=String(u||'').trim();return /^#\/[a-z0-9\-]*$/i.test(u)||/^https:\/\/\S+$/i.test(u)};
+const ksHrefOK=u=>{u=String(u||'').trim();return /^#\/[a-z0-9\-]*$/i.test(u)||/^https:\/\/\S+$/i.test(u)||/^(?=.*[\/.])([a-z0-9_\-]+\/)*([a-z0-9_\-]+\.html)?(#\/[a-z0-9\-\/]*)?$/i.test(u)};
 const DEF=()=>({fb:{db:'https://eko-log-b902a-default-rtdb.europe-west1.firebasedatabase.app',key:'AIzaSyDNwfakrjOuMx0YlonGfOBvk1_hAWiUyk0'},f:{cur:'40',k:'0.25',rows:[]},w:'',ig:'',li:'',t:{},i:{},n:[],dg:[],d:[],e:[],fme:[],konf:[],yz:[],sayi:{},c:{team:[],gallery:[],archive:[]},b:{on:false,text:''}});
 const YY_N=30,YY_KEYS=Array.from({length:YY_N},(_,i)=>'yy'+(i+1));
 const YY_RENK=[['Mavi · mor','#1d4ed8','#7c3aed','#0e9aa7'],['Kırmızı · pembe','#c4202e','#ff5f8f','#1d4ed8'],['Yeşil · mavi','#0e7490','#10b981','#1d4ed8'],['Turuncu · kırmızı','#c2410c','#f59e0b','#c4202e'],['Mor · pembe','#6d3fd8','#e23fa5','#2a2d8f'],['Lacivert · turkuaz','#1e3a8a','#0e9aa7','#7c3aed']];
