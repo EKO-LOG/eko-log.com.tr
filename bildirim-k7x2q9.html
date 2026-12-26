@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Eko-Log Bildirim Gönder</title>
+<style>
+body{margin:0;background:#08131F;color:#fff;font:16px system-ui,sans-serif}
+form{max-width:420px;margin:0 auto;padding:24px}
+label{display:block;margin:14px 0 4px}
+input,textarea{box-sizing:border-box;width:100%;padding:12px;border-radius:10px;border:1px solid #345;background:#0f1f30;color:#fff;font:inherit}
+button{width:100%;margin-top:20px;padding:14px;border:0;border-radius:24px;background:#C9A35F;font:600 16px system-ui}
+#durum{margin-top:14px;text-align:center}
+</style>
+</head>
+<body>
+<form id="f">
+  <h2>Bildirim Gönder</h2>
+  <label for="sunucu">Bildirim sunucusu adresi</label><input id="sunucu" type="url" required value="https://eko-bildirim.eko-log.workers.dev">
+  <label for="eposta">Yönetici e-postası</label><input id="eposta" type="email" required>
+  <label for="parola">Parola</label><input id="parola" type="password" required>
+  <label for="baslik">Başlık</label><input id="baslik" maxlength="80" required>
+  <label for="metin">Metin</label><textarea id="metin" rows="3" maxlength="240" required></textarea>
+  <label for="url">Açılacak sayfa (isteğe bağlı)</label><input id="url" type="url" placeholder="https://eko-log.com.tr/...">
+  <button id="btn">Herkese gönder</button>
+  <div id="durum" role="status"></div>
+</form>
+<script>
+const $ = id => document.getElementById(id);
+const KEY = 'AIzaSyDNwfakrjOuMx0YlonGfOBvk1_hAWiUyk0';
+for (const id of ['sunucu', 'eposta']) { try { $(id).value = localStorage.getItem("eko_b_" + id) || $(id).value; } catch (e) {} }
+$('f').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  if (!confirm('Bu bildirim tüm üyelere gidecek. Gönderilsin mi?')) return;
+  $('btn').disabled = true; $('durum').textContent = 'Gönderiliyor…';
+  try {
+    for (const id of ['sunucu', 'eposta']) { try { localStorage.setItem('eko_b_' + id, $(id).value); } catch (e) {} }
+    const g = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=' + KEY, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: $('eposta').value, password: $('parola').value, returnSecureToken: true })
+    });
+    if (!g.ok) throw new Error('E-posta ya da parola hatalı.');
+    const { idToken } = await g.json();
+    const r = await fetch($('sunucu').value, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + idToken },
+      body: JSON.stringify({ baslik: $('baslik').value, metin: $('metin').value, url: $('url').value })
+    });
+    const j = await r.json();
+    $('durum').textContent = j.mesaj;
+    if (r.ok) { $('baslik').value = $('metin').value = $('url').value = ''; }
+  } catch (e) {
+    $('durum').textContent = e.message;
+  }
+  $('btn').disabled = false;
+});
+</script>
+</body>
+</html>
