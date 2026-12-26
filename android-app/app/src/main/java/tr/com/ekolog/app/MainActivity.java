@@ -13,10 +13,11 @@ import android.os.Bundle;
 import android.view.WindowInsets;
 import android.webkit.*;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.util.Base64;
 import android.view.View;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 import org.json.JSONObject;
+import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
@@ -28,6 +29,8 @@ public class MainActivity extends Activity {
     private ValueCallback<Uri[]> fileCallback;
     private SwipeRefreshLayout refresh;
     private View splash;
+    private boolean animationDone;
+    private boolean pageReady;
     private volatile boolean pageAtTop = true;
     private String failedUrl;
 
@@ -54,14 +57,8 @@ public class MainActivity extends Activity {
         });
         root.addView(refresh);
 
-        ImageView logo = new ImageView(this);
-        logo.setImageResource(R.drawable.logo);
-        logo.setBackgroundColor(0xFFFFFFFF);
-        int pad = (int) (64 * getResources().getDisplayMetrics().density);
-        logo.setPadding(pad, pad, pad, pad);
-        splash = logo;
-        root.addView(splash);
-        splash.postDelayed(this::hideSplash, 6000);
+        if (state == null) showSplash(root);
+
         setContentView(root);
 
         // Android 15+ draws edge to edge: keep the page clear of the system bars and keyboard.
@@ -85,7 +82,8 @@ public class MainActivity extends Activity {
             public void onPageFinished(WebView v, String url) {
                 if (failedUrl == null) v.evaluateJavascript(BRIDGE_JS, null);
                 refresh.setRefreshing(false);
-                hideSplash();
+                pageReady = true;
+                hideSplashWhenReady();
             }
 
             @Override
@@ -161,11 +159,42 @@ public class MainActivity extends Activity {
         web.loadUrl(url);
     }
 
-    private void hideSplash() {
-        if (splash != null) {
-            splash.setVisibility(View.GONE);
-            splash = null;
+    // The animated opening screen lives in assets, so it plays without waiting for the network.
+    private void showSplash(FrameLayout root) {
+        WebView view = new WebView(this);
+        view.setBackgroundColor(0xFF0B1220);
+        view.getSettings().setJavaScriptEnabled(true);
+        try (InputStream page = getAssets().open("acilis.html");
+             InputStream logo = getResources().openRawResource(R.drawable.logo)) {
+            String html = new Scanner(page, "UTF-8").useDelimiter("\\A").next();
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            byte[] buffer = new byte[8192];
+            for (int n; (n = logo.read(buffer)) > 0; ) bytes.write(buffer, 0, n);
+            html = html.replace("__LOGO__",
+                    "data:image/png;base64," + Base64.encodeToString(bytes.toByteArray(), Base64.NO_WRAP));
+            view.loadDataWithBaseURL(null, html, "text/html", "utf-8", null);
+        } catch (Exception e) {
+            return;
         }
+        view.setOnTouchListener((v, event) -> true);
+        splash = view;
+        root.addView(view);
+        view.postDelayed(() -> {
+            animationDone = true;
+            hideSplashWhenReady();
+        }, 2300);
+        view.postDelayed(this::hideSplash, 6000);
+    }
+
+    private void hideSplashWhenReady() {
+        if (animationDone && pageReady) hideSplash();
+    }
+
+    private void hideSplash() {
+        if (splash == null) return;
+        View view = splash;
+        splash = null;
+        view.animate().alpha(0f).setDuration(450).withEndAction(() -> view.setVisibility(View.GONE));
     }
 
     // Reads {"versionCode": 4, "url": "https://..."} from the site. A missing file means no update.
