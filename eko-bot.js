@@ -1120,14 +1120,17 @@ return{
 }})();
 /*DERS-BITIS*/
 
+/* Kanun maddeleri yalnızca hukuk sorusunda aranır; kurgu senaryo ve dil alıştırmaları geriye düşer */
+const HUKUK=/\b(kanun|madde|hukuk|yasa|ceza|dava|tazminat|izin|izni|isci|isveren|memur|vergi|sozlesme|fesih|emekli|sigorta|ihale|belediye|anonim|limited|miras|bosan|velayet|kira|borc|alacak|itiraz|zamanasimi|disiplin|ihbar|kidem|mahkeme|sendika|grev|imar|mesai|fazla calisma|deneme sure)/;
 function ara(q,k=6){
   const qs=tok(q).filter(w=>!STOP.has(w)).map(w=>(w.length<5||IDX.df[w])?w:(FZ.yakin(w,IDX.keys)||w)),N=DB.length,r=[],qc=qs.join(' ');
+  const hk=HUKUK.test(tl(q));
   const tc=(TERCIH[MOD]||[]).concat(PROFIL.bolum&&LABAD[PROFIL.bolum]?[LABAD[PROFIL.bolum]]:[]);
   if(!qs.length)return[];
-  DB.forEach((c,i)=>{const d=IDX[i];let s=0;
+  DB.forEach((c,i)=>{if(c.c==='Mevzuat'&&!hk)return;const d=IDX[i];let s=0;
     qs.forEach(w=>{const f=d.f[w];if(f)s+=Math.log(1+N/(IDX.df[w]||1))*f/(f+1.2)});
     if(d.tt===qc)s+=20;else if(qs.every(w=>d.tt.includes(w)))s+=10;else if(qs.some(w=>d.tt.includes(w)))s+=1.5;
-    if(s>0)r.push([s*(tc.includes(c.c)?1.6:1),c])});
+    if(s>0)r.push([s*(tc.includes(c.c)?1.6:1)*(/^(Simülasyon senaryosu|Dil alıştırması)/.test(c.x)?.4:1),c])});
   return r.sort((a,b)=>b[0]-a[0]).slice(0,k).map(x=>Object.assign({_s:x[0]},x[1]));
 }
 
