@@ -2,6 +2,10 @@ package tr.com.ekolog.app;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.content.pm.PackageManager;
+import com.google.firebase.messaging.FirebaseMessaging;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
@@ -122,6 +126,7 @@ public class MainActivity extends Activity {
 
         if (state == null || web.restoreState(state) == null) load(getIntent());
         if (state == null) checkForUpdate();
+        setUpNotifications();
     }
 
     private static final String OFFLINE_HTML = "<meta name=viewport content='width=device-width,initial-scale=1'>"
@@ -191,12 +196,26 @@ public class MainActivity extends Activity {
         }).start();
     }
 
+    private void setUpNotifications() {
+        if (Build.VERSION.SDK_INT >= 26) {
+            getSystemService(NotificationManager.class).createNotificationChannel(
+                    new NotificationChannel("duyurular", "Duyurular", NotificationManager.IMPORTANCE_DEFAULT));
+        }
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS")
+                != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 2);
+        }
+        FirebaseMessaging.getInstance().subscribeToTopic("duyurular");
+    }
+
     private boolean isOurs(Uri u) {
         return "https".equals(u.getScheme()) && "eko-log.com.tr".equals(u.getHost());
     }
 
     private void load(Intent intent) {
         Uri u = intent.getData();
+        String extra = intent.getStringExtra("url");
+        if (u == null && extra != null) u = Uri.parse(extra);
         web.loadUrl(u != null && isOurs(u) ? u.toString() : HOME);
     }
 
@@ -212,7 +231,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        if (intent.getData() != null) load(intent);
+        if (intent.getData() != null || intent.getStringExtra("url") != null) load(intent);
     }
 
     @Override

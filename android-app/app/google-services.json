@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "107018774577",
+    "project_id": "ekolog-a317b",
+    "storage_bucket": "ekolog-a317b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:107018774577:android:a9bbb32003b95d1b3fcd10",
+        "android_client_info": {
+          "package_name": "tr.com.ekolog.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCh0z2rzgBf1ajw4tZwJj7th551P9ixj54"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
