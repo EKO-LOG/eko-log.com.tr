@@ -182,7 +182,7 @@ public class MainActivity extends Activity {
         view.postDelayed(() -> {
             animationDone = true;
             hideSplashWhenReady();
-        }, 2300);
+        }, 3000);
         view.postDelayed(this::hideSplash, 6000);
     }
 

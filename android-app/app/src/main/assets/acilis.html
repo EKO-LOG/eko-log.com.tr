@@ -1,22 +1,50 @@
-<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="margin:0;background:#0b1220"><script>
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(circle at 50% 24%,#4a0a12,#0b1220 55%) #0b1220;color:#fff;font-family:system-ui,sans-serif;text-align:center}
+.orta{position:absolute;left:0;right:0;top:13%}
+.logo{position:relative;width:184px;height:184px;margin:0 auto;animation:ekoL .7s cubic-bezier(.2,1.5,.4,1) both}
+.isik{position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,rgba(212,170,98,.9) 64%,rgba(212,170,98,.35) 71%,rgba(212,170,98,0) 100%);animation:ekoI 1.6s .7s ease-in-out infinite alternate}
+.daire{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#fff}
+.daire img{display:block;width:100%;height:100%;border-radius:50%}
+h1{margin:36px 0 4px;font-size:36px;animation:ekoY .6s .35s both}
+p{margin:0;font-size:14px;letter-spacing:.04em;color:#d4aa62;animation:ekoY .6s .5s both}
+svg{position:absolute;left:0;bottom:3%;width:100%;height:42%}
+.cizgi{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;animation:ekoC 2.2s cubic-bezier(.4,.1,.3,1) both}
+.mum{transform-box:fill-box;transform-origin:bottom;animation:ekoG .5s both}
+@keyframes ekoL{from{transform:scale(.4);opacity:0}}
+@keyframes ekoI{to{transform:scale(1.07);opacity:.8}}
+@keyframes ekoY{from{transform:translateY(16px);opacity:0}}
+@keyframes ekoC{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes ekoG{from{transform:scaleY(0);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<body>
+<svg viewBox="0 0 360 300" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div class="orta">
+  <div class="logo"><div class="isik"></div><div class="daire"><img src="__LOGO__" alt=""></div></div>
+  <h1>Eko-Log</h1>
+  <p>Ekonomi ve Diyalog Topluluğu</p>
+</div>
+<script>
 (function(){
-  'use strict';
-  var d=document.createElement('div');
-  d.id='eko-acilis';
-  d.innerHTML='<style>'+
-   '#eko-acilis{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 38%,#4a0a12,#0b1220 70%);color:#fff;font-family:system-ui,sans-serif;text-align:center}'+
-   '#eko-acilis .l{width:168px;height:168px;border-radius:50%;background:#fff;box-shadow:0 0 0 8px rgba(212,170,98,.25),0 18px 50px rgba(0,0,0,.5);animation:ekoL .7s cubic-bezier(.2,1.5,.4,1) both}'+
-   '#eko-acilis .l img{width:100%;height:100%}'+
-   '#eko-acilis h1{margin:26px 0 4px;font-size:36px;color:#fff;animation:ekoY .6s .35s both}'+
-   '#eko-acilis p{margin:0;font-size:14px;letter-spacing:.04em;color:#d4aa62;animation:ekoY .6s .5s both}'+
-   '#eko-acilis .g{display:flex;align-items:flex-end;gap:8px;height:52px;margin-top:34px}'+
-   '#eko-acilis .g i{width:10px;border-radius:4px 4px 0 0;background:#d4aa62;transform-origin:bottom;animation:ekoG .6s both}'+
-   '@keyframes ekoL{from{transform:scale(.4);opacity:0}}'+
-   '@keyframes ekoY{from{transform:translateY(16px);opacity:0}}'+
-   '@keyframes ekoG{from{transform:scaleY(0)}}'+
-   '@media (prefers-reduced-motion:reduce){#eko-acilis *{animation:none!important}}'+
-   '</style><div class="l"><img src="__LOGO__" alt=""></div><h1>Eko-Log</h1><p>Ekonomi ve Diyalog Topluluğu</p>'+
-   '<div class="g">'+[18,28,23,38,33,52].map(function(h,i){return '<i style="height:'+h+'px;animation-delay:'+(0.6+i*0.12)+'s"></i>'}).join('')+'</div>';
-  (document.body||document.documentElement).appendChild(d);
+  var s=document.querySelector('svg'),h='';
+  for(var y=40;y<300;y+=52) h+='<path d="M0 '+y+'H360" stroke="rgba(120,160,255,.12)"/>';
+  for(var x=36;x<360;x+=48) h+='<path d="M'+x+' 0V300" stroke="rgba(120,160,255,.08)"/>';
+  // Yükselen sütunlar, soldan sağa sırayla belirir
+  for(var i=0;i<18;i++){
+    var boy=28+i*7+(i%3)*14;
+    h+='<rect class="mum" x="'+(6+i*20)+'" y="'+(300-boy)+'" width="9" height="'+boy+'" rx="2" fill="rgba(90,140,255,.22)" style="animation-delay:'+(i*0.09)+'s"/>';
+  }
+  // Dört grafik çizgisi, soldan sağa akar
+  [['M0 250L30 232L55 240L85 205L110 218L140 180L170 196L200 150L232 165L262 118L292 130L325 80L360 55','#d4aa62',3.5,0],
+   ['M0 275L40 262L70 270L100 240L135 248L165 222L195 232L228 195L258 206L295 165L325 172L360 130','#ffffff',2,.2],
+   ['M0 215L28 224L60 190L92 200L122 160L155 172L188 132L215 148L248 105L280 112L315 68L360 90','#5aa0ff',2,.35],
+   ['M0 292L25 270L50 288L80 262L105 282L135 255L165 276L195 250L225 270L255 238L285 260L320 225L360 240','#e0556a',1.8,.5]
+  ].forEach(function(c){
+    h+='<path class="cizgi" pathLength="1" d="'+c[0]+'" stroke="'+c[1]+'" stroke-width="'+c[2]+'" style="animation-delay:'+c[3]+'s"/>';
+  });
+  s.innerHTML=h;
 })();
 </script>
