@@ -38,18 +38,16 @@ svg{position:absolute;left:0;bottom:3%;width:100%;height:36%}
   var s=document.querySelector('svg'),h='';
   for(var y=40;y<300;y+=52) h+='<path d="M0 '+y+'H360" stroke="rgba(120,160,255,.12)"/>';
   for(var x=36;x<360;x+=48) h+='<path d="M'+x+' 0V300" stroke="rgba(120,160,255,.08)"/>';
-  // Yükselen sütunlar, soldan sağa sırayla belirir
-  for(var i=0;i<18;i++){
-    var boy=28+i*7+(i%3)*14;
-    h+='<rect class="mum" x="'+(6+i*20)+'" y="'+(300-boy)+'" width="9" height="'+boy+'" rx="2" fill="rgba(90,140,255,.22)" style="animation-delay:'+(i*0.09)+'s"/>';
+  // Eşit aralıklı sütunlar
+  for(var i=0;i<12;i++){
+    var boy=24+i*7;
+    h+='<rect class="mum" x="'+(9+i*30)+'" y="'+(300-boy)+'" width="12" height="'+boy+'" rx="2" fill="rgba(90,140,255,.2)" style="animation-delay:'+(i*0.12)+'s"/>';
   }
-  // Dört grafik çizgisi, soldan sağa akar
-  [['M0 250L30 232L55 240L85 205L110 218L140 180L170 196L200 150L232 165L262 118L292 130L325 80L360 55','#d4aa62',3.5,0],
-   ['M0 275L40 262L70 270L100 240L135 248L165 222L195 232L228 195L258 206L295 165L325 172L360 130','#ffffff',2,.2],
-   ['M0 215L28 224L60 190L92 200L122 160L155 172L188 132L215 148L248 105L280 112L315 68L360 90','#5aa0ff',2,.35],
-   ['M0 292L25 270L50 288L80 262L105 282L135 255L165 276L195 250L225 270L255 238L285 260L320 225L360 240','#e0556a',1.8,.5]
-  ].forEach(function(c){
-    h+='<path class="cizgi" pathLength="1" d="'+c[0]+'" stroke="'+c[1]+'" stroke-width="'+c[2]+'" style="animation-delay:'+c[3]+'s"/>';
+  // Dört çizgi: her biri kendi şeridinde, birbirini kesmeden soldan sağa akar
+  [['#d4aa62',3],['#5aa0ff',2.4],['#ffffff',2.2],['#e0556a',2.2]].forEach(function(c,k){
+    var d='',dalga=[0,-10,4,-8,6,-10,3,-9,5,-8,4,-10,0];
+    for(var j=0;j<13;j++) d+=(j?'L':'M')+(j*30)+' '+(108+k*56-j*6+dalga[(j+k*2)%13]);
+    h+='<path class="cizgi" pathLength="1" d="'+d+'" stroke="'+c[0]+'" stroke-width="'+c[1]+'" style="animation-delay:'+(k*0.18)+'s"/>';
   });
   s.innerHTML=h;
 })();
