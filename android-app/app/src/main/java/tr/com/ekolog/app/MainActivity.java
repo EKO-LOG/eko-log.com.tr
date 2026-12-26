@@ -9,18 +9,55 @@ import android.os.Bundle;
 import android.view.WindowInsets;
 import android.webkit.*;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.view.View;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
+import org.json.JSONObject;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.Scanner;
 
 public class MainActivity extends Activity {
     private static final String HOME = "https://eko-log.com.tr/";
     private WebView web;
     private ValueCallback<Uri[]> fileCallback;
+    private SwipeRefreshLayout refresh;
+    private View splash;
+    private volatile boolean pageAtTop = true;
+    private String failedUrl;
+
+    // Adds navigator.share and reports whether the touched area is scrolled to its top.
+    private static final String BRIDGE_JS = "(function(){if(window.__eko)return;window.__eko=1;"
+            + "if(!navigator.share){navigator.canShare=function(d){return !!d&&!d.files};"
+            + "navigator.share=function(d){d=d||{};if(d.files)return Promise.reject(new TypeError('files'));"
+            + "EkoApp.share([d.title,d.text,d.url].filter(Boolean).join('\\n'));return Promise.resolve()};}"
+            + "document.addEventListener('touchstart',function(e){var n=e.target,top=true;"
+            + "while(n&&n.nodeType===1){if(n.scrollTop>0){top=false;break}n=n.parentNode}"
+            + "EkoApp.atTop(top)},{capture:true,passive:true});})()";
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         FrameLayout root = new FrameLayout(this);
         web = new WebView(this);
-        root.addView(web);
+        refresh = new SwipeRefreshLayout(this);
+        refresh.addView(web);
+        refresh.setOnChildScrollUpCallback((parent, child) -> !pageAtTop || web.getScrollY() > 0);
+        refresh.setOnRefreshListener(() -> {
+            if (failedUrl != null) retryPage();
+            else web.reload();
+        });
+        root.addView(refresh);
+
+        ImageView logo = new ImageView(this);
+        logo.setImageResource(R.drawable.logo);
+        logo.setBackgroundColor(0xFFFFFFFF);
+        int pad = (int) (64 * getResources().getDisplayMetrics().density);
+        logo.setPadding(pad, pad, pad, pad);
+        splash = logo;
+        root.addView(splash);
+        splash.postDelayed(this::hideSplash, 6000);
         setContentView(root);
 
         // Android 15+ draws edge to edge: keep the page clear of the system bars and keyboard.
@@ -37,11 +74,23 @@ public class MainActivity extends Activity {
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
 
+        web.addJavascriptInterface(new Bridge(), "EkoApp");
+
         web.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageFinished(WebView v, String url) {
+                if (failedUrl == null) v.evaluateJavascript(BRIDGE_JS, null);
+                refresh.setRefreshing(false);
+                hideSplash();
+            }
+
             @Override
             public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
                 Uri u = r.getUrl();
-                if (isOurs(u)) return false;
+                if (isOurs(u)) {
+                    failedUrl = null;
+                    return false;
+                }
                 openOutside(u);
                 return true;
             }
@@ -49,12 +98,8 @@ public class MainActivity extends Activity {
             @Override
             public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
                 if (!r.isForMainFrame()) return;
-                String url = r.getUrl().toString();
-                new AlertDialog.Builder(MainActivity.this)
-                        .setMessage("Bağlantı kurulamadı.")
-                        .setPositiveButton("Tekrar dene", (d, w) -> web.loadUrl(url))
-                        .setNegativeButton("Kapat", (d, w) -> finish())
-                        .show();
+                failedUrl = r.getUrl().toString();
+                v.loadDataWithBaseURL(null, OFFLINE_HTML, "text/html", "utf-8", null);
             }
         });
 
@@ -76,6 +121,74 @@ public class MainActivity extends Activity {
         web.setDownloadListener((url, ua, cd, type, len) -> openOutside(Uri.parse(url)));
 
         if (state == null || web.restoreState(state) == null) load(getIntent());
+        if (state == null) checkForUpdate();
+    }
+
+    private static final String OFFLINE_HTML = "<meta name=viewport content='width=device-width,initial-scale=1'>"
+            + "<body style='background:#08131F;color:#fff;font-family:sans-serif;text-align:center;padding:30vh 24px 0'>"
+            + "<h2>İnternet bağlantısı yok</h2><p>Bağlantınızı kontrol edip tekrar deneyin.</p>"
+            + "<button onclick='EkoApp.retry()' style='padding:14px 32px;border:0;border-radius:24px;"
+            + "background:#C9A35F;font-size:16px'>Tekrar dene</button></body>";
+
+    private class Bridge {
+        @JavascriptInterface
+        public void share(String text) {
+            runOnUiThread(() -> startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND)
+                    .setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), "Paylaş")));
+        }
+
+        @JavascriptInterface
+        public void atTop(boolean top) {
+            pageAtTop = top;
+        }
+
+        @JavascriptInterface
+        public void retry() {
+            runOnUiThread(MainActivity.this::retryPage);
+        }
+    }
+
+    private void retryPage() {
+        if (failedUrl == null) return;
+        String url = failedUrl;
+        failedUrl = null;
+        pageAtTop = true;
+        web.loadUrl(url);
+    }
+
+    private void hideSplash() {
+        if (splash != null) {
+            splash.setVisibility(View.GONE);
+            splash = null;
+        }
+    }
+
+    // Reads {"versionCode": 4, "url": "https://..."} from the site. A missing file means no update.
+    private void checkForUpdate() {
+        new Thread(() -> {
+            try {
+                HttpURLConnection c = (HttpURLConnection) new URL(HOME + "app-version.json").openConnection();
+                c.setConnectTimeout(5000);
+                c.setReadTimeout(5000);
+                c.setUseCaches(false);
+                if (c.getResponseCode() != 200) return;
+                JSONObject o;
+                try (InputStream in = c.getInputStream()) {
+                    o = new JSONObject(new Scanner(in, "UTF-8").useDelimiter("\\A").next());
+                }
+                long mine = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode;
+                Uri link = Uri.parse(o.getString("url"));
+                if (o.getInt("versionCode") <= mine || !"https".equals(link.getScheme())) return;
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    new AlertDialog.Builder(this)
+                            .setMessage("Uygulamanın yeni sürümü hazır.")
+                            .setPositiveButton("İndir", (d, w) -> openOutside(link))
+                            .setNegativeButton("Sonra", null)
+                            .show();
+                });
+            } catch (Exception ignored) { }
+        }).start();
     }
 
     private boolean isOurs(Uri u) {
@@ -118,7 +231,8 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (web.canGoBack()) web.goBack();
+        if (failedUrl != null) super.onBackPressed();
+        else if (web.canGoBack()) web.goBack();
         else super.onBackPressed();
     }
 }
