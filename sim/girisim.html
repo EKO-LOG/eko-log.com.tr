@@ -63,18 +63,11 @@
             background: #334155;
             border-radius: 4px;
         }
+        body.consult #view-operations, body.consult #view-logistics { display: none; }
         @media print { body > *:not(#modal) { display: none !important; } #modal { position: static; } #modal * { color: #000 !important; background: #fff !important; } .no-print { display: none; } }
     </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
-
-    <div id="menu" class="fixed inset-0 bg-slate-950 flex items-center justify-center p-6 text-center" style="z-index:60">
-        <div class="max-w-sm space-y-4">
-            <h1 class="text-3xl font-extrabold">Eko Log Simülasyon Merkezi</h1>
-            <p class="text-slate-400 text-sm">Kendi işletmenizi kurun; tedarikten teslimata her kararı siz verin.</p>
-            <button onclick="document.getElementById('menu').remove()" class="w-full bg-emerald-600 hover:bg-emerald-500 py-4 rounded-2xl font-bold">Girişim ve Lojistik Simülasyonu</button>
-        </div>
-    </div>
 
     <!-- ZENGİN İLK GİRİŞ MODALI / KURULUM EKRANI -->
     <div id="setup-modal" class="fixed inset-0 bg-slate-950/95 backdrop-blur-md z-50 flex items-center justify-center p-4 overflow-y-auto">
@@ -236,6 +229,7 @@
                     <button onclick="game.nextDay()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1">
                         <span>+1 Gün</span>
                     </button>
+                    <button onclick="game.passWeek()" class="bg-slate-800 text-slate-200 px-3 py-2 rounded-xl text-xs font-bold">7 Gün</button>
                     <button onclick="game.passMonth()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-2 rounded-xl text-xs font-bold transition">
                         <span>30 Gün</span>
                     </button>
@@ -243,7 +237,7 @@
             </div>
 
             <!-- Live KPI Counters -->
-            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center font-mono text-xs">
+            <div class="grid grid-cols-4 sm:grid-cols-6 gap-2 text-center font-mono text-xs">
                 <div class="bg-slate-950 p-2 rounded-xl border border-slate-800">
                     <span class="text-[9px] text-slate-500 uppercase block font-sans">Kasa (TL)</span>
                     <span id="kpi-cash" class="text-emerald-400 font-bold">₺0</span>
@@ -260,11 +254,11 @@
                     <span class="text-[9px] text-slate-500 uppercase block font-sans">Prestij</span>
                     <span id="kpi-reputation" class="text-amber-400 font-bold">50</span>
                 </div>
-                <div class="bg-slate-950 p-2 rounded-xl border border-slate-800">
+                <div class="hidden sm:block bg-slate-950 p-2 rounded-xl border border-slate-800">
                     <span class="text-[9px] text-slate-500 uppercase block font-sans">Enflasyon</span>
                     <span id="kpi-inflation" class="text-rose-400 font-bold">%38</span>
                 </div>
-                <div class="bg-slate-950 p-2 rounded-xl border border-slate-800">
+                <div class="hidden sm:block bg-slate-950 p-2 rounded-xl border border-slate-800">
                     <span class="text-[9px] text-slate-500 uppercase block font-sans">USD/TRY</span>
                     <span id="kpi-usd" class="text-sky-400 font-bold">₺34.5</span>
                 </div>
@@ -276,7 +270,8 @@
                     <span>1 Gün İlerle</span>
                     <i data-lucide="chevron-right" class="w-4 h-4"></i>
                 </button>
-                <button onclick="game.passMonth()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-2.5 rounded-xl text-xs font-semibold transition" title="30 Gün Hızlı İlerle">
+                <button onclick="game.passWeek()" class="bg-slate-800 text-slate-200 px-3 py-2 rounded-xl text-xs font-bold">7 Gün</button>
+                    <button onclick="game.passMonth()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-2.5 rounded-xl text-xs font-semibold transition" title="30 Gün Hızlı İlerle">
                     <span>Ay Sonu Yap (30 Gün)</span>
                 </button>
             </div>
@@ -290,20 +285,14 @@
                 <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Genel Bakış
             </button>
             <button onclick="ui.switchTab('operations')" id="tab-btn-operations" class="px-4 py-2 rounded-xl text-slate-300 hover:bg-slate-800 transition flex items-center gap-2 shrink-0">
-                <i data-lucide="store" class="w-4 h-4"></i> Dükkan & Operasyon
+                <i data-lucide="store" class="w-4 h-4"></i> <span id="ops-label">Operasyon</span>
             </button>
-<button onclick="ui.switchTab('logistics')" id="tab-btn-logistics" class="px-4 py-2 rounded-xl text-slate-300 hover:bg-slate-800 transition flex items-center gap-2 shrink-0">
-                <i data-lucide="truck" class="w-4 h-4"></i> Lojistik
-            </button>
-<button onclick="ui.switchTab('factory')" id="tab-btn-factory" class="hidden px-4 py-2 rounded-xl text-slate-300 hover:bg-slate-800 transition flex items-center gap-2 shrink-0">
-                <i data-lucide="factory" class="w-4 h-4"></i> Fabrika
-            </button>
+
+
             <button onclick="ui.switchTab('hr')" id="tab-btn-hr" class="px-4 py-2 rounded-xl text-slate-300 hover:bg-slate-800 transition flex items-center gap-2 shrink-0">
-                <i data-lucide="users" class="w-4 h-4"></i> İnsan Kaynakları
+                <i data-lucide="users" class="w-4 h-4"></i> Ekip & Destek
             </button>
-            <button onclick="ui.switchTab('grants')" id="tab-btn-grants" class="px-4 py-2 rounded-xl text-slate-300 hover:bg-slate-800 transition flex items-center gap-2 shrink-0">
-                <i data-lucide="landmark" class="w-4 h-4"></i> Devlet Destekleri
-            </button>
+            
             <button onclick="ui.switchTab('financials')" id="tab-btn-financials" class="px-4 py-2 rounded-xl text-slate-300 hover:bg-slate-800 transition flex items-center gap-2 shrink-0">
                 <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Finans & Bilanço
             </button>
@@ -316,8 +305,8 @@
     <!-- DYNAMIC MAIN WORKSPACE -->
     <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 space-y-6">
         
-        <!-- TAB 1: GENEL BAKIŞ -->
         <div id="view-general" class="space-y-6">
+            <div id="cash-warn" role="alert" class="hidden bg-rose-950 border border-rose-700 rounded-xl p-3 text-sm"></div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div class="custom-card p-4">
                     <div class="text-xs text-slate-400 mb-1">Günlük Satış Ciro</div>
@@ -359,7 +348,7 @@
                             <div>
                                 <label class="text-xs text-slate-400 block mb-1">Birim Satış Fiyatı (₺)</label>
                                 <div class="flex gap-2">
-                                    <input type="number" id="quick-price" value="120" class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs font-mono w-full focus:outline-none focus:border-emerald-500">
+                                    <input type="number" id="quick-price" value="120" oninput="preview()" class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs font-mono w-full focus:outline-none focus:border-emerald-500">
                                     <button onclick="game.updatePrice()" class="bg-slate-800 hover:bg-slate-700 text-xs px-3 py-2 rounded-xl font-semibold">Güncelle</button>
                                 </div>
                             </div>
@@ -372,6 +361,7 @@
                                     <span id="quick-ad-val" class="text-emerald-400 font-bold">₺10,000</span>
                                     <span>₺150k</span>
                                 </div>
+                                <div id="preview" class="mt-3 text-xs space-y-1"></div>
                             </div>
                         </div>
                     </div>
@@ -643,6 +633,7 @@
                 </div>
             </div>
 
+            <details class="custom-card p-5 text-xs"><summary class="font-bold cursor-pointer">Terim sözlüğü</summary><p class="mt-2"><b>Başabaş noktası:</b> Kâr da zarar da etmediğiniz satış miktarı.</p><p class="mt-2"><b>SMM:</b> Sattığınız malların size maliyeti.</p><p class="mt-2"><b>Brüt kâr:</b> Satış gelirinden SMM çıkınca kalan.</p><p class="mt-2"><b>Nakit akışı:</b> Kasaya giren ve çıkan para; kârlı işletme de nakitsiz kalabilir.</p><p class="mt-2"><b>Cari oran:</b> Kısa vadeli borçları ödeme gücü; 1’in altı risklidir.</p><p class="mt-2"><b>Amortisman:</b> Makinenin değer kaybının aylara yayılan gideri.</p><p class="mt-2"><b>KDV:</b> Satışta tahsil edip alışta ödediğinizi düşerek devlete aktardığınız vergi.</p></details>
             <!-- Bank Loans -->
             <div class="custom-card p-5 space-y-3">
                 <h3 class="font-bold text-xs text-slate-200 uppercase tracking-wider">Ticari Banka Kredisi Kullanımı</h3>
@@ -733,7 +724,7 @@
             dailyLastCogs: 0,
             dailyLastProfit: 0,
 
-            history: [],
+            history: [], exempt: 75000,
             invValue: 0, retained: 0, paidCapital: 0, installment: 0,
             accSalaries: 0, accAds: 0, priceIndex: 1, shortDays: 0,
             negativeMonths: 0, done: [], product: 'aksesuar', field: 'finans', channel: 'market', studio: false, seo: 0, campaign: 0, cooldown: 0, jobs: [], bids: [], bidWeek: 0, machines: [], mDebt: 0, order: 0, offer: null, deal: null, level: 'normal', supplier: 'std', own: false, branch: false, expSea: true, premium: false, stake: 0, insured: false, mHome: 0, mAbroad: 0, summary: null, auto: false, mode: 'kara', transit: [], depot: 2000, bought: false, code: "", onCredit: false, recNew: 0, recOld: 0, vat: 0, rivals: [0.92, 1.08], fin: 0, inv: 0, monthStart: null, flows: [], months: [], pending: null, report: false, lastShort: 0, youthMonths: 0, relocated: false, over: false
@@ -743,15 +734,15 @@
             kafe: { title: "Kitap-Kafe", rent: 25000, rawCost: 30, price: 110, cap: 40, demand: 1.5 },
             eticaret: { title: "E-Ticaret Markası", rent: 8000, rawCost: 25, price: 130, cap: 40, demand: 1.3 },
             danismanlik: { title: "Danışmanlık Bürosu", rent: 15000, rawCost: 10, price: 250, cap: 15, demand: 0.45 },
-            uretim: { title: "İmalat & İhracat Tesisi", rent: 30000, rawCost: 40, price: 160, cap: 80, demand: 1.8 }
+            uretim: { title: "İmalat & İhracat Tesisi", rent: 22000, rawCost: 40, price: 160, cap: 80, demand: 1.8 }
         };
 
         const tl = v => `₺${Math.round(v).toLocaleString('tr-TR')}`;
         const notify = m => { document.getElementById('footer-status-log').innerText = m; };
         const badge = (id, text) => { document.getElementById(id).innerText = text; };
 
-        const share = () => {
-            const rel = state.unitPrice / (SECTORS[state.secKey].price * state.priceIndex);
+        const share = (p = state.unitPrice) => {
+            const rel = p / (SECTORS[state.secKey].price * state.priceIndex);
             const pull = (price, rep) => (rep + 50) / Math.max(0.2, price) ** 2;
             const me = pull(rel, state.reputation);
             return me / (me + state.rivals.reduce((t, r) => t + pull(r, 50), 0));
@@ -774,7 +765,7 @@
             ["İlk hammaddenizi alın veya ilk projenizi kazanın", () => state.bought || state.jobs.length > 0],
             ["Kadroyu 2 kişiye çıkarın (İnsan Kaynakları)", () => state.staff.sales + state.staff.prod + state.staff.rd >= 2],
             ["Bir ayı kârla kapatın", () => state.months.some(m => m.net > 0)],
-            ["İhracata başlayın (Pazar & İhracat)", () => state.exportUnlocked],
+            ["İhracata başlayın (danışmanlıkta: aynı anda 3 proje)", () => isConsult() ? state.jobs.length >= 3 : state.exportUnlocked],
             ["Pazar payında %40'a ulaşın", () => share() >= 0.4],
             ["Kasada ₺500.000 biriktirin", () => state.cash >= 500000]
         ];
@@ -788,7 +779,7 @@
             });
             panel('view-general', 'goals', `<h3 class="font-bold">Görevler (${state.done.length}/${GOALS.length})</h3>` +
                 GOALS.map(([text], i) => `<div class="${state.done.includes(i) ? 'text-emerald-400' : 'text-slate-300'}">${state.done.includes(i) ? '✓' : '○'} ${text}</div>`).join('') +
-                `<p class="text-xs text-slate-400">Her görev prestije +2 ekler.</p>`);
+                `<p class="text-xs text-slate-400">Her görev prestije +2 ekler.</p><h3 class="font-bold pt-2">Rozetler</h3>` + badges().map(([t, won]) => `<div class="${won ? 'text-amber-400' : 'text-slate-500'}">${won ? '★' : '☆'} ${t}</div>`).join(''));
         }
 
         const MODES = {
@@ -839,8 +830,38 @@
         function showSummary() {
             const m = state.summary;
             openModal(`<h2 class="text-lg font-bold">${m.month}. ay özeti</h2>` + m.rows.map(([a, b]) => row(a, tl(b))).join('') +
-                trend() + m.notes.map(n => `<p class="text-amber-400">${n}</p>`).join('') + button('closeSummary()', 'Devam'));
+                trend() + why(m) + m.notes.map(n => `<p class="text-amber-400">${n}</p>`).join('') + quiz(m) + button('closeSummary()', 'Devam'));
         }
+        const QUIZ = [
+            ['Başabaş noktasında kâr ne kadardır?', ['Sıfır', 'En yüksek', 'Sabit gidere eşit'], 0],
+            ['Kârlı bir işletme nakitsiz kalabilir mi?', ['Hayır', 'Evet, tahsilat gecikirse', 'Yalnızca zarar ederse'], 1],
+            ['SMM neyi gösterir?', ['Reklam giderini', 'Vergi borcunu', 'Satılan malların maliyetini'], 2],
+            ['Fiyat 100, birim değişken maliyet 60, sabit gider 8.000 ise başabaş kaç adet?', ['80', '200', '133'], 1],
+            ['Cari oran 0,8 ise ne anlaşılır?', ['Kısa vadeli borç ödeme riski var', 'Kârlılık yüksek', 'Stok yok'], 0],
+            ['Brüt kâr nasıl bulunur?', ['Satış eksi vergi', 'Kasa eksi borç', 'Satış eksi SMM'], 2],
+            ['Amortisman nedir?', ['Kredi faizi', 'Varlık değer kaybının giderleştirilmesi', 'Nakit ödeme'], 1],
+            ['Enflasyon yüksekken fiyatı sabit tutarsanız ne olur?', ['Kâr marjı erir', 'Maliyet düşer', 'Vergi artar'], 0]
+        ];
+        function quiz(m) {
+            const [q, options, right] = QUIZ[(m.month - 1) % QUIZ.length];
+            return `<div class="border-t border-slate-700 pt-3 space-y-2"><p class="font-bold">Ayın sorusu: ${q}</p>` + (m.answer === undefined
+                ? options.map((o, i) => button(`answer(${i})`, o)).join('')
+                : `<p>${m.answer === right ? 'Doğru, prestij +3.' : 'Yanlış. Doğru cevap: ' + options[right]}</p>`) + '</div>';
+        }
+        function answer(i) {
+            const m = state.summary;
+            if (!m || m.answer !== undefined) return;
+            m.answer = i;
+            if (i === QUIZ[(m.month - 1) % QUIZ.length][2]) { rep(3); state.correct = (state.correct || 0) + 1; }
+            game.updateUI();
+            showSummary();
+        }
+        const badges = () => [
+            ['Bilgi ustası (5 doğru cevap)', (state.correct || 0) >= 5],
+            ['Borçsuz girişimci (3. aydan sonra kredi borcu yok)', state.months.length >= 3 && !state.bankLoan],
+            ['İstikrar (3 ay üst üste kâr)', state.months.some((x, i, a) => i >= 2 && a.slice(i - 2, i + 1).every(y => y.net > 0))],
+            ['Sevilen marka (prestij 80)', state.reputation >= 80]
+        ];
         function trend() {
             const [now, before] = state.months.slice(-2).reverse();
             if (!before) return '';
@@ -912,7 +933,7 @@
                 const d = state.deal, units = state.rawStock + state.finishedStock;
                 const cost = d.qty * state.invValue / units, r = d.qty * d.price;
                 state.finishedStock -= d.qty; state.invValue -= cost;
-                state.recNew += r * 1.2; state.vat += r * 0.2; state.retained += r - cost;
+                state.cash += r * 0.6; state.recNew += r * 0.6; state.vat += r * 0.2; state.retained += r - cost;
                 state.accruedGrossSales += r; state.accruedCogs += cost;
                 state.deal = null;
             } else if (state.deal && state.day > state.deal.due) {
@@ -922,7 +943,7 @@
             }
             if (!state.deal && (!state.offer || state.day % 10 === 1)) {
                 const size = 500 + Math.floor(roll('adet' + state.day) * 8) * 100;
-                state.offer = { qty: size, price: Math.round(SECTORS.uretim.price * (state.bgKey === 'iktisat' ? 1.05 : 1) * state.priceIndex * (0.85 + roll('fiyat' + state.day) * 0.25)), days: 15 + Math.floor(roll('sure' + state.day) * 4) * 5 };
+                state.offer = { qty: size, price: Math.round(SECTORS.uretim.price * (state.bgKey === 'iktisat' ? 1.05 : 1) * state.priceIndex * (0.95 + roll('fiyat' + state.day) * 0.25)), days: 15 + Math.floor(roll('sure' + state.day) * 4) * 5 };
             }
         }
         function factoryMonth() {
@@ -952,11 +973,11 @@
             game.updateUI(); save();
         }
         function factory() {
-            ['operations', 'logistics', 'export'].forEach(v => document.getElementById('tab-btn-' + v).classList[isConsult() ? 'add' : 'remove']('hidden'));
-            const tab = document.getElementById('tab-btn-factory');
-            tab.classList[isFactory() || isShop() || isConsult() ? 'remove' : 'add']('hidden');
-            if (isShop()) { tab.textContent = 'E-Ticaret'; return shopPanel(); }
-            if (isConsult()) { tab.textContent = 'Projeler'; return consultPanel(); }
+            document.body.classList.toggle('consult', isConsult());
+            document.getElementById('tab-btn-export').classList.toggle('hidden', isConsult());
+            document.getElementById('ops-label').textContent = isConsult() ? 'Projeler' : 'Operasyon';
+            if (isShop()) return shopPanel();
+            if (isConsult()) return consultPanel();
             if (!isFactory()) return;
             const o = state.offer, d = state.deal;
             panel('view-factory', 'machines', `<h3 class="font-bold">1. Makine parkı</h3>` +
@@ -965,7 +986,7 @@
             panel('view-factory', 'work', `<h3 class="font-bold">2. Üretim emri</h3>` + row('Hammadde', `${state.rawStock} birim`) + row('Bekleyen emir', `${state.order} birim`) + row('Bugünkü kapasite', `${capacity()} birim`) +
                 `<p class="text-xs text-slate-400">Her hat için 1 üretim elemanı gerekir. Hammaddeyi Dükkan & Operasyon sekmesinden alın.</p>` + button('produce(300)', '300 birim üretime al') + button('produce(1000)', '1.000 birim üretime al') + button('produce(0)', 'Emri iptal et'));
             panel('view-factory', 'b2b', `<h3 class="font-bold">3. Toptan sipariş</h3>` + row('Mamul stok', `${state.finishedStock} birim`) +
-                (d ? row('Aktif sipariş', `${d.qty} birim, ${Math.max(0, d.due - state.day)} gün kaldı`) + '<p class="text-xs">Stok yetince kendiliğinden sevk edilir, parası vadeli gelir. Gecikirse %10 ceza.</p>'
+                (d ? row('Aktif sipariş', `${d.qty} birim, ${Math.max(0, d.due - state.day)} gün kaldı`) + '<p class="text-xs">Stok yetince kendiliğinden sevk edilir, yarısı peşin, yarısı vadeli ödenir. Gecikirse %10 ceza.</p>'
                 : o ? row('Teklif', `${o.qty} × ${tl(o.price)}`) + row('Teslim süresi', `${o.days} gün`) + button('acceptOffer()', 'Siparişi kabul et') : '<p>Teklif ilk gün geçince gelir.</p>'));
         }
 
@@ -1149,7 +1170,7 @@
                 ["Ekibi gönder (₺18.000)", "Günlük kapasite +5.", () => { money(-18000 * k()); state.dailyCapacity += 5; }],
                 ["Ertele", "Bir değişiklik olmadı.", () => {}]],
             ["Kira yenileme", "Mal sahibi %15 zam istiyor.",
-                ["Pazarlık et", "", () => { if (Math.random() < 0.6) { state.rentCost *= 1.05; return "Zam %5’te kaldı."; } state.rentCost *= 1.15; return "Pazarlık tutmadı, zam %15."; }],
+                ["Pazarlık et", "", () => { if (roll('kira') < 0.6) { state.rentCost *= 1.05; return "Zam %5’te kaldı."; } state.rentCost *= 1.15; return "Pazarlık tutmadı, zam %15."; }],
                 ["Kabul et, iki yıl sabitle", "Kira %10 arttı.", () => { state.rentCost *= 1.1; }]]
         ];
 
@@ -1161,7 +1182,62 @@
         const button = (action, text) => `<button onclick="${action}" class="w-full bg-slate-800 hover:bg-emerald-600 py-3 px-3 rounded-xl">${text}</button>`;
 
         // Oyun koduna göre karılmış deste: tüm kartlar bitmeden hiçbiri tekrar etmez
-        const deck = () => EVENTS.map((_, i) => i).sort((a, b) => roll('deste' + a, 0) - roll('deste' + b, 0));
+        const BASE = EVENTS.length;
+        const gain = (cost, income, r, text) => () => { money((income - cost) * k()); rep(r); return text; };
+        [['kafe', 'Sınav haftası', 'Öğrenciler geç saate kadar yer arıyor.', 'Gece de açık kal (₺8.000 gider)', gain(8000, 22000, 5, 'Salon doldu: net +₺14.000, prestij +5.')],
+         ['eticaret', 'Pazaryeri uyarısı', 'Geç kargo yüzünden mağaza puanınız düşüyor.', 'Ek paketleme desteği al (₺9.000)', gain(9000, 0, 4, 'Puan toparlandı, prestij +4.')],
+         ['danismanlik', 'Referans fırsatı', 'Bir müşteri sektör zirvesinde sunum istiyor.', 'Hazırlan ve katıl (₺7.000)', gain(7000, 0, 9, 'Sunum beğenildi, prestij +9.')],
+         ['uretim', 'Kalite belgesi', 'Alıcılar kalite belgesi soruyor.', 'Belgelendirme yaptır (₺25.000)', gain(25000, 0, 12, 'Belge alındı, prestij +12.')]
+        ].forEach(([sec, title, text, yes, fx]) => EVENTS.push([title, text, [yes, '', fx], ['Bu kez geç', 'Fırsat kaçtı, prestij -3.', () => rep(-3)]]));
+        const deck = () => {
+            const d = [...Array(BASE).keys()].sort((a, b) => roll('deste' + a, 0) - roll('deste' + b, 0));
+            d.splice(2, 0, BASE + Object.keys(SECTORS).indexOf(state.secKey));
+            return d;
+        };
+
+        function demandFor(p) {
+            const sec = SECTORS[state.secKey];
+            const ad = Math.sqrt(state.adBudget / 30) * (state.bgKey === 'iktisat' ? 1.38 : 1.2);
+            return Math.floor((5 + state.staff.sales * 6 + ad) * Math.max(0, 2 - p / (sec.price * state.priceIndex)) * sec.demand * (0.5 + state.reputation / 100) * Math.max(0.6, Math.min(1.4, 3 * share(p))) * (state.onCredit ? 1.2 : 1) * season(state.month) * (isFactory() ? 0.35 : 1) * (isConsult() ? 0 : 1) * (isShop() ? (state.channel === 'market' ? 1.2 : 0.7 + state.seo) * (state.day < state.campaign ? 1.8 : 1) : 1) * { kolay: 1.15, normal: 1, zor: 0.85 }[state.level] * (state.branch ? 1.5 : 1));
+        }
+        const monthlyFixed = () => game.salaries() + game.rent() + 6000 * state.priceIndex + state.adBudget + state.bankLoan * 0.028;
+        function estimate(p) {
+            const sales = Math.min(demandFor(p), capacity());
+            const unit = state.unitRawCost;
+            const cut = isShop() ? returnRate() + (state.channel === 'market' ? 0.12 : 0) : 0;
+            return { sales, net: sales * 30 * (p * (1 - cut) - unit - (state.own ? 0 : 8 * state.priceIndex)) - monthlyFixed() };
+        }
+        function preview() {
+            const box = document.getElementById('preview');
+            if (isConsult()) return box.textContent = 'Danışmanlıkta gelir, verdiğiniz proje tekliflerinden gelir.';
+            const p = parseFloat(document.getElementById('quick-price').value) || state.unitPrice;
+            const e = estimate(p);
+            box.innerHTML = row(`${tl(p)} fiyatla günlük satış`, `~${e.sales} adet`) + row('Aylık kâr (vergi öncesi)', `~${tl(e.net)}`) + '<p class="text-slate-500">Kaba tahmindir; stok yeterli sayılır.</p>';
+        }
+        function cashWarn() {
+            const left = 30 - (state.day - 1) % 30;
+            const sales = isConsult() ? 0 : estimate(state.unitPrice).sales;
+            const end = state.cash + state.recOld * 0.97 + sales * state.unitPrice * 1.2 * left - (monthlyFixed() + Math.min(state.bankLoan, state.installment) + Math.max(0, state.vat));
+            const box = document.getElementById('cash-warn');
+            box.classList.toggle('hidden', end >= 0);
+            box.textContent = `Nakit uyarısı: bu gidişle ay sonunda kasa yaklaşık ${tl(-end)} açık verebilir. Gideri azaltın veya finansman bulun.`;
+        }
+        function why(m) {
+            if (m.rows[7][1] >= 0) return '';
+            const tips = { 'Satılan malın maliyeti': 'tedarikçiyi ve satış fiyatını gözden geçirin', 'Maaş, kira, reklam, depo, faiz': 'kadro ve reklam bütçesini satışa göre ayarlayın', 'Teslimat, şube ve sigorta': 'teslimat ve şube maliyetini kontrol edin', 'Batık alacak ve hasar': 'vadeli satışı ve sigortayı değerlendirin', 'Makine bakım, faiz, amortisman': 'makine kapasitesini daha çok kullanın' };
+            const top = m.rows.filter(([a, b]) => tips[a] && b < 0).sort((a, b) => a[1] - b[1]).slice(0, 2);
+            return '<p class="font-bold">Neden zarar ettiniz?</p>' + top.map(([a, b]) => `<p>${a} (${tl(-b)}): ${tips[a]}.</p>`).join('');
+        }
+        const sign = t => Math.floor(roll(t, 0) * 1e6).toString(36);
+        function resultCode(score) {
+            const body = `${state.founderName.replace(/[~<>&"]/g, '')}~${score}~${state.secKey}`;
+            return `${body}~${sign(body)}`;
+        }
+        function rank() {
+            const lines = document.getElementById('codes').value.split('\n').map(x => x.trim()).filter(Boolean);
+            const good = lines.map(x => x.split('~')).filter(x => x.length === 4 && !/[<>&]/.test(x.join('')) && sign(x.slice(0, 3).join('~')) === x[3]).sort((a, b) => b[1] - a[1]);
+            document.getElementById('ranking').innerHTML = good.map((x, i) => row(`${i + 1}. ${x[0]} (${SECTORS[x[2]]?.title || x[2]})`, x[1])).join('') + (lines.length > good.length ? `<p class="text-amber-400">${lines.length - good.length} kod geçersiz veya farklı oyun koduna ait.</p>` : '');
+        }
 
         function showEvent() {
             const [title, text, ...options] = EVENTS[state.pending];
@@ -1189,8 +1265,9 @@
             if (growth < 0) tips.push("Özkaynağınız eridi: fiyat ve gider dengesini gözden geçirin.");
             openModal(`<h2 class="text-lg font-bold">${state.over ? 'İflas karnesi' : '12 aylık karne'}</h2><p id="who"></p><p id="setup-info" class="text-xs"></p>
                 <p class="text-3xl font-bold text-emerald-400">${score}/100</p>
-                <p>Görevler: ${state.done.length}/${GOALS.length}<br>Özkaynak: ${tl(equity)} (%${Math.round(growth * 100)})<br>Kârlı ay: ${good}/${m.length}<br>Kredi notu: ${state.creditScore}, prestij: ${state.reputation}</p>
+                <p>Görevler: ${state.done.length}/${GOALS.length}<br>Özkaynak: ${tl(equity)} (%${Math.round(growth * 100)})<br>Doğru cevap: ${state.correct || 0}, rozet: ${badges().filter(b => b[1]).length}/4<br>Kârlı ay: ${good}/${m.length}<br>Kredi notu: ${state.creditScore}, prestij: ${state.reputation}</p>
                 <ul class="list-disc pl-5">${(tips.length ? tips : ["Dengeli bir yönetim gösterdiniz."]).map(t => `<li>${t}</li>`).join('')}</ul>
+                <p class="text-xs">Sınıf sonuç kodunuz:</p><input readonly value="${resultCode(score)}" class="w-full bg-slate-950 p-2 rounded"><textarea id="codes" placeholder="Arkadaşlarınızın kodlarını satır satır yapıştırın" class="w-full bg-slate-950 p-2 rounded"></textarea>${button('rank()', 'Sıralamayı göster')}<div id="ranking"></div>
                 <div class="no-print space-y-2">${button('window.print()', 'Yazdır / PDF kaydet')}${state.over ? '' : button('closeModal()', 'Oynamaya devam et')}${button('newGame()', 'Yeni oyun')}</div>`);
             document.getElementById('who').textContent = `${state.founderName}, ${state.companyName}`;
             document.getElementById('setup-info').textContent = `Oyun kodu: ${state.code}. ${SECTORS[state.secKey].title}, bölüm: ${state.bgKey}, başlangıç: ${tl(state.initialCapital)}. ${state.months.length} ay oynandı.`;
@@ -1205,6 +1282,7 @@
             if (!data?.started) return;
             Object.assign(state, data);
             applyProduct();
+            state.exportPriceUSD = SECTORS[state.secKey].price * 1.25 / 34.5;
             document.getElementById('setup-modal').classList.add('hidden');
             ui.initChart();
             ui.updateChart();
@@ -1298,6 +1376,7 @@
                 state.unitRawCost = sec.rawCost;
                 state.unitPrice = sec.price;
                 state.dailyCapacity = sec.cap;
+                state.exportPriceUSD = sec.price * 1.25 / 34.5;
                 if (state.secKey === 'danismanlik') state.rawStock = state.finishedStock = 0;
                 state.invValue = (state.rawStock + state.finishedStock) * sec.rawCost;
                 state.paidCapital = state.cash - state.bankLoan + state.invValue;
@@ -1334,9 +1413,7 @@
                 state.finishedStock += made - waste;
 
                 const sec = SECTORS[state.secKey];
-                const ad = Math.sqrt(state.adBudget / 30) * (state.bgKey === 'iktisat' ? 1.38 : 1.2);
-                const price = Math.max(0, 2 - state.unitPrice / (sec.price * state.priceIndex));
-                const demand = Math.floor((5 + state.staff.sales * 6 + ad) * price * sec.demand * (0.5 + state.reputation / 100) * Math.max(0.6, Math.min(1.4, 3 * share())) * (state.onCredit ? 1.2 : 1) * season(state.month) * (isFactory() ? 0.35 : 1) * (isConsult() ? 0 : 1) * (isShop() ? (state.channel === 'market' ? 1.2 : 0.7 + state.seo) * (state.day < state.campaign ? 1.8 : 1) : 1) * { kolay: 1.15, normal: 1, zor: 0.85 }[state.level] * (state.branch ? 1.5 : 1));
+                const demand = demandFor(state.unitPrice);
                 const home = Math.min(state.finishedStock, demand);
                 const abroad = state.exportUnlocked ? Math.min(state.finishedStock - home, 5 + state.staff.sales * 3) : 0;
                 if (demand > home) state.shortDays++;
@@ -1352,12 +1429,11 @@
                 state.cash += extra;
                 state.retained += extra;
                 state.accruedGrossSales += extra;
-                state.dailyLastRevenue += extra;
-                state.dailyLastProfit += extra;
+                
                 state.mHome += home;
                 state.mAbroad += abroad;
                 const vat = (home * state.unitPrice + extra) * 0.2;
-                state.cash += extra * 0.2;
+                
                 const later = state.onCredit ? home * state.unitPrice * 0.6 : 0;
                 state.cash += revenue + vat - later;
                 state.recNew += later;
@@ -1367,9 +1443,9 @@
                 state.accruedCogs += cogs;
                 state.accSalaries += this.salaries() / 30;
                 state.accAds += state.adBudget / 30;
-                state.dailyLastRevenue = revenue;
+                state.dailyLastRevenue = revenue + extra;
                 state.dailyLastCogs = cogs;
-                state.dailyLastProfit = revenue - cogs;
+                state.dailyLastProfit = revenue + extra - cogs;
 
                 if (isShop() && home) shopDay(home);
                 if (isConsult()) consultDay();
@@ -1384,6 +1460,10 @@
                 save();
                 document.getElementById('footer-status-log').innerText = log ||
                     `${state.day - 1}. Gün: Hasılat ${tl(revenue)}, brüt kâr ${tl(revenue - cogs)}` + (qty === 0 ? " (satış yok: stok veya fiyatı kontrol edin)" : "");
+            },
+
+            passWeek() {
+                for (let i = 0; i < 7 && !state.over && state.pending === null && !state.summary; i++) this.nextDay();
             },
 
             passMonth() {
@@ -1440,7 +1520,9 @@
                 const support = state.grants.youthActive && state.youthMonths < 12 ? 7500 : 0;
                 if (support) { state.youthMonths++; state.cash += support; state.retained += support; }
                 const profit = state.accruedGrossSales - state.accruedCogs - fixed;
-                const tax = Math.max(0, profit) * this.taxRate();
+                const exempt = support ? Math.min(Math.max(0, profit), state.exempt) : 0;
+                state.exempt -= exempt;
+                const tax = (Math.max(0, profit) - exempt) * this.taxRate();
                 const principal = Math.min(state.bankLoan, state.installment);
                 state.cash -= costs + tax + principal + f.paid;
                 state.retained -= fixed + tax;
@@ -1464,7 +1546,7 @@
                 state.negativeMonths = state.cash < 0 ? state.negativeMonths + 1 : 0;
                 if (state.negativeMonths >= 2) {
                     state.over = true;
-                    msg = "İFLAS: Kasa iki ay üst üste eksiye düştü. Yeni girişim için sayfayı yenileyin. " + msg;
+                    msg = "İFLAS: Kasa iki ay üst üste eksiye düştü. Alttaki “Yeni oyun” ile yeniden başlayın. " + msg;
                 } else if (state.cash < 0) {
                     msg += " UYARI: Kasa ekside. Gelecek ay da kapatamazsanız iflas edersiniz.";
                 }
@@ -1546,7 +1628,7 @@
                 if (state.over || state.grants.kosgebApplied) return notify("KOSGEB başvurusu yalnızca bir kez yapılabilir.");
                 state.grants.kosgebApplied = true;
                 badge('grant-badge-kosgeb', "Değerlendiriliyor");
-                notify("Başvuru alındı. Sonuç ay sonunda açıklanacak.");
+                notify("Başvuru alındı. Sonuç ay sonunda açıklanacak."); save();
             },
 
             applyYouth() {
@@ -1651,6 +1733,8 @@
                 document.getElementById('loan-current-balance').innerText = `₺${Math.round(state.bankLoan).toLocaleString()}`;
                 document.getElementById('bs-capital').innerText = `₺${Math.round(state.paidCapital + state.retained).toLocaleString()}`;
                 document.getElementById('bs-total-liabilities').innerText = `₺${Math.round(state.bankLoan + state.mDebt + state.vat + state.paidCapital + state.retained).toLocaleString()}`;
+                preview(); cashWarn();
+                if (state.started) save();
             }
         };
 
@@ -1659,14 +1743,11 @@
             chartInstance: null,
 
             switchTab(tabKey) {
-                const tabs = ['general', 'operations', 'logistics', 'factory', 'hr', 'grants', 'financials', 'export'];
-                tabs.forEach(t => {
-                    document.getElementById(`view-${t}`).classList.add('hidden');
-                    const btn = document.getElementById(`tab-btn-${t}`);
-                    if (btn) btn.classList.remove('tab-btn-active');
+                const groups = { general: ['general'], operations: ['factory', 'logistics', 'operations'], hr: ['hr', 'grants'], financials: ['financials'], export: ['export'] };
+                Object.entries(groups).forEach(([key, views]) => {
+                    views.forEach(v => document.getElementById('view-' + v).classList.toggle('hidden', key !== tabKey));
+                    document.getElementById('tab-btn-' + key).classList.toggle('tab-btn-active', key === tabKey);
                 });
-                document.getElementById(`view-${tabKey}`).classList.remove('hidden');
-                document.getElementById(`tab-btn-${tabKey}`).classList.add('tab-btn-active');
             },
 
             toggleStatement(type) {
@@ -1706,9 +1787,9 @@
             updateChart() {
                 if (!this.chartInstance) return;
                 const lastDays = state.history.slice(-15);
-                this.chartInstance.data.labels = ['1. Gün', ...lastDays.map(h => h.day)];
-                this.chartInstance.data.datasets[0].data = [state.initialCapital, ...lastDays.map(h => h.cash)];
-                this.chartInstance.data.datasets[1].data = [0, ...lastDays.map(h => h.profit)];
+                this.chartInstance.data.labels = [...(state.history.length < 15 ? ['Başlangıç'] : []), ...lastDays.map(h => h.day)];
+                this.chartInstance.data.datasets[0].data = [...(state.history.length < 15 ? [state.initialCapital] : []), ...lastDays.map(h => h.cash)];
+                this.chartInstance.data.datasets[1].data = [...(state.history.length < 15 ? [0] : []), ...lastDays.map(h => h.profit)];
                 this.chartInstance.update();
             }
         };
