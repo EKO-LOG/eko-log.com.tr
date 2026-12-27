@@ -104,7 +104,7 @@ canvas{width:100%;height:230px;border-radius:12px;display:block;background:#0810
 <body>
 <header class="top"><div class="top-in">
  <div class="brand">
-  <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#7d1420" stroke="#d4a94c" stroke-width="3"/><circle cx="50" cy="50" r="38" fill="none" stroke="#d4a94c" stroke-width="1" stroke-dasharray="2 3"/><path d="M52 30a20 20 0 1 0 0 40a15 15 0 1 1 0-40z" fill="#fff"/><polygon points="64,42 66,48 72,48 67,52 69,58 64,54 59,58 61,52 56,48 62,48" fill="#fff"/></svg>
+  <svg viewBox="0 0 100 100" role="img" aria-label="Türk bayrağı ay yıldız"><circle cx="50" cy="50" r="46" fill="#E30A17" stroke="#d4a94c" stroke-width="3"/><g transform="translate(50 50) scale(.11) translate(-495 -400)"><circle cx="425" cy="400" r="200" fill="#fff"/><circle cx="475" cy="400" r="160" fill="#E30A17"/><path fill="#fff" d="M583.334 400 764.235 458.779 652.431 304.894v190.212l111.804-153.885z"/></g></svg>
   <div><small>T.C. İÇİŞLERİ BAKANLIĞI</small><b id="loc">—</b><span class="rank" id="rank">—</span></div>
  </div>
  <div class="hud">
@@ -723,7 +723,7 @@ canvas{width:100%;height:230px;border-radius:12px;display:block;background:#0810
             const g0 = gameState, rk0 = g0.rankLevel, sk = g0.year * 100 + g0.month;
             if (g0.slot === 0 && g0.lastSched !== sk) {
                 const pool = g0.month % 3 === 0 ? KURULS : ([2, 8].includes(g0.month) ? BRIFINGS : null);
-                if (pool) { g0.lastSched = sk; const ev = pool[Math.floor(Math.random() * pool.length)]; lastEventId = ev.id; return rk0 < 3 ? { ...ev, source: ev.source.replace(/^İl /, 'İlçe ') } : ev; }
+                if (pool) { g0.lastSched = sk; const ev = pool[Math.floor(Math.random() * pool.length)]; lastEventId = ev.id; return rk0 < 2 ? { ...ev, source: ev.source.replace(/^İl /, 'İlçe ') } : ev; }
             }
             const gi = gameState.promises.findIndex(p => p.due <= totalMonths());
             if (gi >= 0) { const p = gameState.promises.splice(gi, 1)[0]; const ge = grudgeEvent(p.t); lastEventId = ge.id; return ge; }
@@ -1150,8 +1150,8 @@ function openPress() {
   const g = gameState; if (g.pressUsed) return toast('Bu ay basın toplantısı zaten yapıldı.');
   const R = ['Anadolu Ajansı', 'Yerel Gazete', 'TV Muhabiri'][Math.floor(Math.random() * 3)];
   modal({ tag: 'Basın Odası', title: R + ' Muhabiri', body: '“Efendim, ilçedeki iddialar ve kriz bütçesi hakkında kamuoyuna ne açıklamak istersiniz?”', buttons: [
-    { label: '“Tüm birimler görevinin başında, iddialar asılsızdır.” <small style="color:var(--mut)">Devlet +5 · Medya −4</small>', fn: () => { g.pressUsed = true; applyFx({ devlet: 5, medya: -4 }); addNews('[BASIN] Mülki amir iddiaları reddetti.'); updateUI(); } },
-    { label: '“Soruşturmayı bizzat yürütüyorum, şeffaflıktan taviz yok.” <small style="color:var(--mut)">Medya +8 · Halk +5</small>', fn: () => { g.pressUsed = true; applyFx({ medya: 8, halk: 5 }); addNews('[BASIN] Mülki amir şeffaflık sözü verdi.'); updateUI(); } },
+    { label: '“Tüm birimler görevinin başında, iddialar asılsızdır.”', fn: () => { g.pressUsed = true; applyFx({ devlet: 5, medya: -4 }); addNews('[BASIN] Mülki amir iddiaları reddetti.'); updateUI(); } },
+    { label: '“Soruşturmayı bizzat yürütüyorum, şeffaflıktan taviz yok.”', fn: () => { g.pressUsed = true; applyFx({ medya: 8, halk: 5 }); addNews('[BASIN] Mülki amir şeffaflık sözü verdi.'); updateUI(); } },
     { label: 'Vazgeç', fn: () => {} }] });
 }
 function nightCall() {
@@ -1162,8 +1162,8 @@ function nightCall() {
 function inspector() {
   playSound('siren');
   modal({ tag: 'Teftiş Kurulu Başkanlığı', title: 'Mülki İdare Müfettişi Geldi!', body: '“Sayın Âmirim, yüksek Sayıştay riski üzerine makamınızı teftişe geldik. Tüm evrak ve kayıt defterlerini masaya çıkarın.”', buttons: [
-    { label: 'Tüm hesapları şeffafça aç <small style="color:var(--mut)">Sayıştay −30 · Siyasi denge −10</small>', fn: () => { applyFx({ sayistay: -30, siyaset: -10 }); addNews('[TEFTİŞ] Teftiş tamamlandı, Sayıştay riski temizlendi.'); updateUI(); } },
-    { label: 'Ek süre iste, siyasi bağlantıları ara <small style="color:var(--mut)">Sayıştay +15</small>', cost: 50000, fn: () => { gameState.butce -= 50000; applyFx({ sayistay: 15 }); addNews('[TEFTİŞ] Müfettişten ek süre istendi.'); updateUI(); } }] });
+    { label: 'Tüm hesapları şeffafça aç', fn: () => { applyFx({ sayistay: -30, siyaset: -10 }); addNews('[TEFTİŞ] Teftiş tamamlandı, Sayıştay riski temizlendi.'); updateUI(); } },
+    { label: 'Ek süre iste, siyasi bağlantıları ara', cost: 50000, fn: () => { gameState.butce -= 50000; applyFx({ sayistay: 15 }); addNews('[TEFTİŞ] Müfettişten ek süre istendi.'); updateUI(); } }] });
 }
 function showInstant() {
   if (gameState.isGameOver || cur || mq.length) return;
@@ -1250,4 +1250,354 @@ function startGame(mode) {
 }
 window.addEventListener('load', showStart);
 window.addEventListener('resize', () => { if (tab === 'harita') drawMap(); });
-</script></body></html>
+</script><style>.cz{position:fixed;inset:0;z-index:40;background:#050a1cee;overflow:auto;padding:16px}.cz .box{max-width:560px;margin:auto}.cz .split{margin:8px 0}.ek select{width:100%;margin:4px 0;padding:6px;background:#0b1430;color:#fff;border:1px solid #2a3a6e}</style>
+<script>
+/* ===== 1) Bağlantılar ve denge ===== */
+const R=()=>CAREER_KADEMELER[gameState.rankLevel];
+scaleCost=b=>Math.round(b*R().baseIncome/350000/1000)*1000;
+const YER=['Merkez Mahalle','Yukarı Köy','Dere Mahallesi','Sanayi Bölgesi','Ova Köyü','Yayla Köyü'];
+const DERT=['Kanalizasyon','Köy yolu','Taşkın riski','Yangın riski','Sulama','Ulaşım ve sağlık'];
+function ensure(){const g=gameState;g.alloc=g.alloc||{yol:34,sosyal:33,guvenlik:33};g.yer=g.yer||YER.map((n,i)=>({n,d:DERT[i],v:20+i*7}));g.isler=g.isler||[]}
+const head=id=>gameState.departmentHeads.find(h=>h.id===id);
+const ALAN={asayis:'emniyet',halk:'sydv',personel:'egitim',kriz:'saglik'};
+const pick0=pickNextEvent;
+pickNextEvent=()=>{const e=pick0();const r=e&&{...e,options:e.options.map(o=>{const fx={...o.effects};let zayif;
+ for(const k in ALAN){const h=head(ALAN[k]),iyi=k==='kriz'?fx[k]<0:fx[k]>0;if(iyi&&h.liyakat<60){fx[k]=Math.trunc(fx[k]*.6);zayif=h}}
+ return{...o,cost:scaleCost(o.cost),effects:fx,press:zayif&&o.press?o.press+' ('+zayif.title+' işi ağırdan aldı.)':o.press}})};
+ if(r&&r.options.every(o=>o.cost>gameState.butce))r.options.push({text:'Ödenek yok, dosyayı ertele',cost:0,effects:{halk:-4,devlet:-2}});return r};
+const net0=calcNet;
+calcNet=()=>{const g=gameState,b=R().baseIncome*DIFFS[g.diff].inc;return Math.round(net0()+b*((g.ekonomi-50)/250-.8))};
+const tick0=monthTick;
+monthTick=()=>{ensure();const g=gameState,a=g.alloc,fx={};const ek=(k,v)=>fx[k]=(fx[k]||0)+v;
+ if(g.personel<35)ek('devlet',-3);if(g.siyaset<25)ek('rel_mv',-5);if(g.siyaset>75)ek('rel_bakanlik',3);
+ if(g.asayis<35){ek('kriz',4);ek('halk',-2)}if(g.asayis>80)ek('kriz',-2);
+ if(head('sydv').liyakat<60)ek('sayistay',2);g.departmentHeads.forEach(h=>{if(h.siyaset>70)ek('sayistay',.5)});
+ if(g.policies.tasarruf){ek('halk',-3);ek('personel',-2)}
+ ek('ekonomi',(a.yol-33)/8);ek('halk',(a.sosyal-33)/8);ek('asayis',(a.guvenlik-33)/8);
+ applyFx(fx);
+ g.isler=g.isler.filter(j=>{if(--j.kalan>0)return true;bitir(j);return false});
+ g.yer.forEach(y=>{y.v=Math.min(100,y.v+4+Math.random()*7-(a.yol>45?2:0))});
+ const y=g.yer.find(y=>y.v>=100);if(y){y.v=55;applyFx({halk:-6,kriz:8});addNews('[HARİTA] '+y.n+': ihmal krize dönüştü.');setTimeout(()=>masa(y.d==='Yangın riski'?1:y.d==='Taşkın riski'?0:2),900)}
+ const r=g.rankLevel;tick0();
+ if(g.rankLevel!==r){g.megaProjects.forEach(p=>p.built=false);g.isler=[];g.yer.forEach(y=>y.v=25+Math.random()*30);if(g.rankLevel>=3)g.departmentHeads.forEach(h=>h.title=h.title.replace('İlçe','İl'))}};
+/* ===== 2) Adım adım kriz masası ===== */
+const EKIP=['AFAD','İtfaiye','Sağlık','Kolluk'];
+const KRIZ=[['Sel baskını',[['Dere taştı, bodrumlarda mahsur kalanlar var.',[3,2,0,1]],['Köprü çatladı, trafik kilitlendi.',[2,0,1,3]],['Sular çekiliyor, salgın riski başladı.',[1,1,3,1]]]],
+['Fabrika yangını',[['Alevler depoya yaklaşıyor.',[1,4,1,0]],['Zehirli duman mahalleye iniyor.',[1,2,2,1]],['Yangın sönüyor, kalabalık kapıya yığıldı.',[0,2,1,3]]]],
+['Heyelan',[['Üç ev toprak altında.',[4,0,1,1]],['Yağış sürüyor, yamaç yeniden kayabilir.',[2,0,1,3]],['Tahliye edilenler barınak bekliyor.',[3,0,2,1]]]]];
+let kr=null;
+function masa(t){if(gameState.isGameOver||document.querySelector('.cz'))return;const el=document.createElement('div');el.className='cz';document.body.appendChild(el);kr={t,s:0,puan:0,k:[0,0,0,0],el,rapor:''};ciz()}
+function ciz(){const[ad,a]=KRIZ[kr.t],kalan=6-kr.k.reduce((x,y)=>x+y);
+ kr.el.innerHTML=`<div class="box"><b>Kriz masası: ${ad}</b><small>Saat ${['02:00','02:30','03:00'][kr.s]} (aşama ${kr.s+1}/3)</small><p>${kr.rapor}</p><p><b>${a[kr.s][0]}</b></p>`+EKIP.map((e,i)=>`<div class="split"><span>${e}</span><span><button class="btn" aria-label="${e} azalt" onclick="ekip(${i},-1)">−</button> <b>${kr.k[i]}</b> <button class="btn" id="arti${i}" aria-label="${e} artır" onclick="ekip(${i},1)">+</button></span></div>`).join('')+`<small>Boşta ekip: ${kalan}</small><button class="btn on" id="ilerlet" onclick="ilerlet()">30 dakika ilerlet</button></div>`}
+function ekip(i,d){const top=kr.k.reduce((x,y)=>x+y);if(kr.k[i]+d<0||top+d>6)return;kr.k[i]+=d;ciz()}
+function ilerlet(){const need=KRIZ[kr.t][1][kr.s][1],top=need.reduce((x,y)=>x+y),kars=need.reduce((x,n,i)=>x+Math.min(n,kr.k[i]),0)/top;kr.puan+=kars/3;
+ const eksik=EKIP.filter((e,i)=>kr.k[i]<need[i]);kr.rapor=eksik.length?'Sahadan: '+eksik.join(', ')+' yetersiz kaldı.':'Sahadan: durum kontrol altında.';
+ if(++kr.s<3)return ciz();const p=kr.puan,m=scaleCost(30000);gameState.butce=Math.max(0,gameState.butce-m);
+ applyFx(p>.8?{halk:6,devlet:5,kriz:-10,medya:4}:p>.55?{halk:1,kriz:-3}:{halk:-8,devlet:-6,kriz:10,medya:-8});
+ const s=`${KRIZ[kr.t][0]}: ihtiyacın %${Math.round(p*100)} kadarı karşılandı. Harcama ${fmt(m)}.`;kr.el.remove();kr=null;addNews('[KRİZ MASASI] '+s);info('Kriz raporu',s,'Kriz masası');updateUI();saveGame()}
+/* ===== 3) Canlı harita ve 4) bütçe, ihale ===== */
+function cozum(i){const g=gameState,y=g.yer[i],c=scaleCost(60000);if(g.butce<c)return toast('Yetersiz bütçe!');g.butce-=c;y.v=Math.max(0,y.v-45);applyFx({halk:2});addNews('[HARİTA] '+y.n+': ekip gönderildi.');updateUI();renderPanel();saveGame()}
+function pay(k){const a=gameState.alloc,o=Object.keys(a).filter(x=>x!==k).sort((x,y)=>a[y]-a[x])[0];if(a[o]<10)return;a[k]+=10;a[o]-=10;renderPanel();saveGame()}
+const USUL=[['Açık ihale',5,0],['Belli istekliler arası',3,6],['Pazarlık (21/b)',1,20]];
+const FIRMA=[['Köklü Yapı (pahalı, sağlam)',1.2,.05],['Orta Ölçek A.Ş.',1,.2],['Yakın Çevre İnşaat (ucuz)',.75,.6]];
+function ihale(id){const g=gameState,p=g.megaProjects.find(x=>x.id===id),u=+$('u-'+id).value,f=+$('f-'+id).value,c=Math.round(scaleCost(p.cost)*FIRMA[f][1]);
+ if(p.built||g.isler.some(j=>j.id===id))return;if(g.butce<c)return toast('Yetersiz bütçe!');g.butce-=c;g.isler.push({id,u,f,kalan:USUL[u][1]});applyFx({sayistay:f===2?6:0,rel_mv:f===2?8:0});addNews('[İHALE] '+p.title+' sözleşmesi imzalandı.');updateUI();renderPanel();saveGame()}
+function bitir(j){const p=gameState.megaProjects.find(x=>x.id===j.id),kotu=Math.random()<FIRMA[j.f][2];p.built=true;
+ if(kotu)applyFx({halk:-8,kriz:8,sayistay:15,medya:-8});else applyFx(PROJ_FX[j.id]);applyFx({sayistay:USUL[j.u][2]});
+ const s=p.title+(kotu?': işçilik kusurlu çıktı, teftiş dosyası açıldı.':': teslim edildi.')+(j.u===2?' Sayıştay pazarlık usulünün gerekçesini sorguluyor.':'');addNews('[TEFTİŞ] '+s);setTimeout(()=>info('İhale sonucu',s,'Teftiş'),300)}
+TABS.splice(1,0,['butce','Bütçe']);
+const panel0=renderPanel;
+renderPanel=()=>{ensure();panel0();const g=gameState,p=$('panel');
+ if(tab==='butce')p.innerHTML='<div class="box"><b>Aylık ödenek dağılımı</b>'+[['yol','Yol ve altyapı'],['sosyal','Sosyal yardım'],['guvenlik','Güvenlik']].map(([k,n])=>`<div class="split"><span>${n} %${g.alloc[k]}</span><button class="btn" id="pay-${k}" onclick="pay('${k}')">10 puan artır</button></div>`).join('')+'</div>';
+ if(tab==='ihale')p.innerHTML='<div class="grid2 ek">'+g.megaProjects.map(j=>{const is=g.isler.find(x=>x.id===j.id);return`<div class="box"><b>${j.title}</b><small>Yaklaşık maliyet ${fmt(scaleCost(j.cost))}</small>`+(j.built?'<small>Tamamlandı</small>':is?`<small>Yapımda, ${is.kalan} ay kaldı</small>`:`<select id="u-${j.id}" aria-label="İhale usulü">${USUL.map((u,i)=>`<option value="${i}">${u[0]}, ${u[1]} ay</option>`).join('')}</select><select id="f-${j.id}" aria-label="Firma">${FIRMA.map((f,i)=>`<option value="${i}">${f[0]}</option>`).join('')}</select><button class="btn" id="ih-${j.id}" onclick="ihale('${j.id}')">İhaleyi sonuçlandır</button>`)+'</div>'}).join('')+'</div>';
+ if(tab==='harita'){p.insertAdjacentHTML('beforeend',g.yer.map((y,i)=>`<div class="split"><span>${y.n}: ${y.d}, ihmal %${Math.round(y.v)}</span><button class="btn" id="yer${i}" onclick="cozum(${i})">Çöz ${fmt(scaleCost(60000))}</button></div>`).join(''))}};
+dispatchUnit=()=>{const g=gameState;if(!g.map)return toast('Aktif harita olayı yok.');const t=/Yangın|Gaz/.test(g.map.type)?1:/Su/.test(g.map.type)?0:2;g.map=null;renderPanel();masa(t)};
+const over0=gameOver;gameOver=(a,b)=>{document.querySelector(".cz")?.remove();over0(a,b)};
+const start0=startGame;startGame=m=>{start0(m);ensure();renderPanel()};
+</script>
+<script>
+/* ===== Tekrarsız havuzlar ===== */
+function cek(key,n,uygun){const g=gameState;g.kese=g.kese||{};let k=(g.kese[key]||[]).filter(uygun);
+ if(!k.length){k=shuffle([...Array(n).keys()].filter(uygun));if(k.length>1&&k[k.length-1]===g.kese[key+'s'])k.reverse()}
+ const i=k.pop();g.kese[key]=k;g.kese[key+'s']=i;return i}
+newPetition=()=>{const p=PETITIONS[cek('halk',PETITIONS.length,i=>(PETITIONS[i].minRank||0)<=gameState.rankLevel)];currentPetition={...p,cost:scaleCost(p.cost)};petitionHandled=false};
+showInstant=()=>{if(gameState.isGameOver||cur||mq.length)return;const e=INSTANTS[cek('anlik',INSTANTS.length,()=>true)];
+ const run=i=>()=>{gameState.butce-=scaleCost(i?e.cb:e.ca);applyFx(i?e.eb:e.ea);addNews(`[ANLIK] ${e.t}: ${i?e.b:e.a}`);updateUI()};
+ modal({tag:'Anlık olay',title:e.t,body:e.d,buttons:[{label:e.a,cost:scaleCost(e.ca),fn:run(0)},{label:e.b,cost:scaleCost(e.cb),fn:run(1)}]})};
+/* ===== Gece krizleri ===== */
+[['Barajda Kapak Arızası','Kapak kapanmıyor, aşağı köylere su iniyor.','Köyleri boşalttır'],['Huzurevinde Yangın','Üst katta yürüyemeyen sakinler var.','İtfaiye ve ambulansı yığ'],['Kar Altında Kalan Araçlar','Geçitte onlarca araç mahsur.','Karla mücadele ekiplerini çıkar'],['Yurtta Gıda Zehirlenmesi','40 öğrenci acile taşındı.','Sağlık ekibi ve numune'],['Kuyuya Düşen Çocuk','Dar bir su kuyusundan ses geliyor.','AFAD ile olay yerine git'],['Trafo Patlaması','İlçenin yarısı karanlıkta.','Dağıtım şirketini seferber et'],['Maden Ocağında Göçük','İçeride işçiler var.','Tüm kurtarma ekiplerini topla'],['Kimyasal Tanker Devrildi','Sızıntı dereye yaklaşıyor.','Yolu kapat, bariyer kurdur']]
+.forEach(([title,desc,t])=>NIGHT_INCIDENTS.push({title,desc,news:title+' olayı yönetildi.',good:{text:t,cost:40000,effects:{kriz:-6,halk:5}},bad:{text:'Sabah rapor istenmesini söyle',cost:0,effects:{kriz:8,halk:-7,medya:-5}}}));
+nightCall=()=>{const n=NIGHT_INCIDENTS[cek('gece',NIGHT_INCIDENTS.length,()=>true)];playSound('siren');
+ const run=(fx,c)=>()=>{gameState.butce-=Math.min(c,gameState.butce);applyFx(fx);addNews('[GECE] '+n.title);updateUI()};
+ const c=scaleCost(n.good.cost||0);
+ modal({tag:'Gece nöbeti',title:n.title,body:n.desc,buttons:[{label:n.good.text,cost:c,fn:run(n.good.effects,c)},{label:'Yardımcını gönder, telefonla izle',fn:run(head('emniyet').liyakat>=70?{kriz:-2}:{kriz:4,medya:-4},0)},{label:n.bad.text,fn:run(n.bad.effects,0)}]})};
+/* ===== Basın odası: gündeme bağlı sorular ===== */
+const hd0=handleDecision;handleDecision=o=>{const t=currentEvent&&currentEvent.title,d=gameState.stats.decisions;hd0(o);if(gameState.stats.decisions>d)gameState.son=t};
+const CEVAP=[['Belgeleriyle anlatayım, dosya herkese açık.',{medya:6,halk:3,rel_mv:-3}],['Çalışma sürüyor, sonuçlanınca paylaşacağız.',{devlet:3,medya:-2}],['Bu iddialar maksatlı, gündeme almıyoruz.',{devlet:1,medya:-7,halk:-3}],['Sorumluluk bende, eksik varsa gidereceğim.',{halk:5,medya:4,devlet:-2}],['Bakanlığımızla eşgüdüm içinde yürütüyoruz.',{rel_bakanlik:5,medya:-1}]];
+function sorular(){const g=gameState,s=[],y=[...g.yer].sort((a,b)=>b.v-a.v)[0];
+ if(g.son)s.push(['son'+g.son,`“${g.son}” dosyasındaki kararınız tartışılıyor. Gerekçeniz ne?`]);
+ if(y.v>50)s.push(['yer'+y.n,`${y.n} sakinleri “${y.d.toLowerCase()} unutuldu” diyor. Ne zaman çözülecek?`]);
+ g.isler.forEach(j=>s.push(['ih'+g.rankLevel+j.id,`${g.megaProjects.find(p=>p.id===j.id).title} ihalesinde firma nasıl seçildi?`]));
+ if(g.sayistay>40)s.push(['say'+g.year,'Harcamalarda usulsüzlük iddiası var. Ne diyorsunuz?']);
+ if(g.kriz>50)s.push(['kriz'+g.year,'Üst üste olaylar yaşanıyor. Kontrol kaybedildi mi?']);
+ if(g.policies.tasarruf)s.push(['tas'+g.rankLevel,'Tasarruf rejimi hizmetleri aksatmıyor mu?']);
+ if(g.butce<scaleCost(200000))s.push(['but'+g.year,'Kasada para kalmadığı doğru mu?']);
+ ['Göreve geldiğinizden beri en zorlandığınız konu ne?','Gençlerin göçünü durduracak bir planınız var mı?','Kışa hazırlıklar ne durumda?','Muhtarlar size ulaşamadıklarını söylüyor, doğru mu?','Esnaf için somut ne yapıldı?','Okullardaki eksikler ne zaman bitecek?','Afet toplanma alanları yeterli mi?','Milletvekiliyle aranızın açık olduğu konuşuluyor, doğru mu?'].forEach((q,i)=>s.push(['g'+g.rankLevel+i,q]));
+ return s}
+openPress=()=>{const g=gameState;ensure();if(g.pressUsed)return toast('Bu ay basın toplantısı zaten yapıldı.');g.sorulan=g.sorulan||[];
+ const q=sorular().find(x=>!g.sorulan.includes(x[0]));if(!q)return toast('Basının yeni sorusu yok.');g.sorulan.push(q[0]);g.pressUsed=true;
+ modal({tag:'Basın odası',title:['Ajans muhabiri','Yerel gazete','TV muhabiri'][g.month%3],body:q[1],buttons:shuffle([...CEVAP]).slice(0,3).map(([label,fx])=>({label,fn:()=>{applyFx(fx);addNews('[BASIN] '+q[1]);updateUI();saveGame()}}))})};
+/* ===== Kriz masası: değişen ihtiyaç, 6 senaryo, sevk seçimi ===== */
+KRIZ.push(['Zincirleme trafik kazası',[['Sıkışan yolcular var.',[2,2,2,0]],['Yaralılar hastaneye taşınıyor.',[0,0,4,2]],['Yol açılacak, yakınlar toplandı.',[1,1,0,3]]]],
+['Orman yangını',[['Rüzgâr alevi köye itiyor.',[1,4,0,1]],['Köy boşaltılıyor.',[3,1,1,2]],['Soğutma ve barınma sırası.',[2,3,1,0]]]],
+['Toplu gıda zehirlenmesi',[['Acil servis doldu.',[0,0,5,1]],['Kaynak araştırılıyor.',[1,0,3,2]],['Söylenti ve panik yayılıyor.',[0,0,2,4]]]]);
+const masa0=masa;masa=(t,u)=>{if(document.querySelector('.cz'))return;KRIZ.orj=KRIZ.orj||JSON.stringify([...KRIZ]);
+ const a=JSON.parse(KRIZ.orj)[t];a[1].forEach(st=>{const m=Math.max(...st[1]);st[1]=st[1].map(n=>n===m?n:Math.max(0,n+Math.floor(Math.random()*3)-1));let top;while((top=st[1].reduce((x,y)=>x+y))>7){const i=st[1].findIndex(n=>n&&n<m);st[1][i<0?st[1].indexOf(m):i]--}});
+ KRIZ[t]=a;masa0(t);if(kr&&u){kr.u=u;kr.k[u==='AFAD'?0:3]=u==='Jandarma'?2:1;kr.rapor=u+' ekibi yola çıktı.';ciz()}};
+dispatchUnit=u=>{const g=gameState;if(!g.map)return toast('Aktif harita olayı yok.');const y=g.map.type;const t=/Fabrika/.test(y)?1:/Su/.test(y)?0:/Trafik/.test(y)?3:/Heyelan|Kayıp/.test(y)?2:/Gaz/.test(y)?1:/Gösteri|Kavga/.test(y)?5:4;
+ const c=scaleCost(u==='Jandarma'?30000:15000);if(g.butce<c)return toast('Yetersiz bütçe!');g.butce-=c;g.map=null;renderPanel();masa(t,u)};
+/* ===== Her görev yerinin kendi kadrosu, yerleri ve projeleri ===== */
+const IL=[null,
+{k:['Selim Aksoy','Hatice Güneş','Dr. Kerem Uslu','Nermin Acar'],y:['Harmanlar','Bağlar Köyü','Irmak Boyu','Küçük Sanayi','Ova Köyleri','Tepe Köyü'],p:['Gıda İhtisas OSB','İlçe Devlet Hastanesi Yenileme','Sulama Göleti']},
+{k:['Burak Şen','Elif Korkmaz','Dr. Onur Tekin','Sevgi Arslan'],y:['Moda','Fikirtepe','Kurbağalıdere','Hasanpaşa','Erenköy','Kozyatağı'],p:['Teknoloji ve Girişim Merkezi','Aile Sağlığı Kampüsü','Dere Islahı ve Yağmur Suyu Hattı']},
+{k:['Cemal Polat','Zeynep Er','Dr. Hakan Doğan','Ayten Yıldız'],y:['Battalgazi','Arapgir','Darende','Yeşilyurt','Akçadağ','Doğanşehir'],p:['Kayısı İşleme OSB','Bölge Hastanesi Ek Bloku','İçme Suyu Barajı']},
+{k:['Volkan Kaplan','Derya Özkan','Dr. Pınar Aydın','Levent Koç'],y:['Fatih','Esenyurt','Kağıthane','Tuzla','Silivri','Şile'],p:['Lojistik ve Sanayi Üssü','Şehir Hastanesi','Deprem Dönüşümü ve Toplanma Alanları']}];
+function ilUygula(){const g=gameState,x=IL[g.rankLevel];if(g.ilSet===g.rankLevel)return;g.ilSet=g.rankLevel;if(!x)return;
+ g.departmentHeads.forEach((h,i)=>{h.name=x.k[i];h.liyakat=35+Math.floor(Math.random()*60);h.siyaset=20+Math.floor(Math.random()*70);if(g.rankLevel>=3)h.title=h.title.replace('İlçe','İl')});
+ g.yer.forEach((y,i)=>y.n=x.y[i]);g.megaProjects.forEach((p,i)=>p.title=x.p[i])}
+const en0=ensure;ensure=()=>{en0();ilUygula()};
+</script>
+<script>
+const yeniK=(ad,...s)=>KRIZ.push([ad,s.map(x=>{const[t,n]=x.split('|');return[t,[...n].map(Number)]})]);
+yeniK('Deprem','Binalar hasarlı, enkaz ihbarları var.|4021','Artçılar sürüyor, hastane doldu.|3031','Çadır kentte düzen bozuluyor.|3013');
+yeniK('Çığ','Yol ekibi çığ altında.|4021','Yeni çığ riski var.|3013','Köye ulaşım kesik.|4111');
+yeniK('Baraj taşması','Seviye kritik, köyler uyarılmalı.|3004','Su tarlalara yayıldı.|4102','İçme suyu kirlendi.|1141');
+yeniK('Doğalgaz patlaması','Apartman çöktü.|2320','Sızıntı sürüyor.|0412','Aileler olay yerine akıyor.|1023');
+yeniK('Maden göçüğü','İçeride işçiler var.|4120','Metan yükseliyor.|3220','Yakınlar ocağa yürüyor.|2023');
+yeniK('Salgın','Vakalar hızla artıyor.|0061','Okullar için karar bekleniyor.|1042','Aşı kuyruğunda gerginlik.|0034');
+yeniK('Hastane yangını','Yoğun bakım dumanda.|1330','Hastalar taşınıyor.|1051','Bölge kapatılmalı.|0214');
+yeniK('Stadyum olayları','Tribünde arbede.|0025','Kalabalık dışarı taşıyor.|0016','Yaralılar sevk ediliyor.|0042');
+yeniK('Kar fırtınası','Araçlar yolda mahsur.|4012','Köylerde hasta var.|3031','Elektrik hatları koptu.|4111');
+yeniK('Kimyasal sızıntı','Fabrikadan gaz yayılıyor.|2320','Mahalle tahliye ediliyor.|3022','Dere suyu kirlendi.|2131');
+yeniK('Tren kazası','Vagonlar devrildi.|3220','Yaralılar ayrıştırılıyor.|1150','Hat ve çevre güvenliği.|2104');
+yeniK('Kuraklık ve su kesintisi','Mahalleler susuz.|3022','Tanker kuyruğunda kavga.|1015','Sudan hastalananlar var.|1051');
+const GRUP=[[/Fabrika|Gaz/,[1,9,12,15]],[/Su/,[0,8,17]],[/Trafik/,[3,16]],[/Heyelan|Kayıp/,[2,6,7,10]],[/Gösteri|Kavga/,[13]],[/./,[4,5,11,14]]];
+dispatchUnit=u=>{const g=gameState;if(!g.map)return toast('Aktif harita olayı yok.');const l=GRUP.find(x=>x[0].test(g.map.type))[1];
+ const c=scaleCost(u==='Jandarma'?30000:15000);if(g.butce<c)return toast('Yetersiz bütçe!');g.butce-=c;g.map=null;renderPanel();masa(l[cek('kriz'+l[0],l.length,()=>true)],u)};
+/* ===== Yeni basın soruları, her biri kendi cevaplarıyla ===== */
+const CIYI={medya:5,halk:4},CORTA={devlet:3,medya:-1},CKOTU={medya:-6,halk:-3};
+const SORU=`Deprem toplanma alanları imara mı açıldı?|Alanların listesini ve haritasını yayımlıyoruz.|Envanter çıkarılıyor.|Böyle bir şey yok, spekülasyon.
+Sağlık ocağında doktor ne zaman olacak?|Geçici görevlendirme bu hafta yapılacak.|Bakanlıktan atama istedik.|Atama benim yetkimde değil.
+Sokak hayvanları için ne yapacaksınız?|Belediyeyle barınak kapasitesini artırıyoruz.|Mevzuat çerçevesinde takip ediyoruz.|Daha önemli işlerimiz var.
+Pazar fiyatları denetleniyor mu?|Denetim sonuçlarını her ay açıklayacağız.|Ekipler rutin denetimde.|Fiyatlar serbest piyasanın işi.
+Köy okulları neden kapanıyor?|Taşımalı eğitimi yerinde inceleyip raporlayacağım.|Öğrenci sayısına göre planlanıyor.|Bu soru siyasi.
+Makam harcamalarınız ne kadar?|Kalem kalem yayımlanacak.|Mevzuata uygundur, denetime açıktır.|Bunu sorgulamak size düşmez.
+Kadın sığınma evi talebine ne diyorsunuz?|Yer tahsisi için hemen çalışma başlatıyorum.|İl müdürlüğüyle değerlendiriyoruz.|Bizde böyle bir ihtiyaç yok.
+Madende iş güvenliği denetimi yapıldı mı?|Tarihleri ve bulguları paylaşacağız.|Yetkili kurumlar takip ediyor.|Ocaklar özel işletme, bizi ilgilendirmez.
+Dere yatağındaki yapılara neden izin verildi?|Ruhsatları inceletip yıkım takvimi vereceğim.|Geçmiş dönem dosyaları inceleniyor.|Benden önce yapılmış.
+Öğrenciler yurt bulamıyor, çözümünüz ne?|Atıl kamu binalarını yurda çevireceğiz.|Kurumlarla görüşüyoruz.|Aileler önlem almalıydı.
+Protestoculara müdahale orantılı mıydı?|Görüntüler incelenecek, gerekirse soruşturma açılacak.|Kolluk yetkisi içinde davrandı.|Provokatörlere acımayız.
+Tarım desteği neden gecikti?|Ödeme tarihini takip edip duyuracağım.|Süreç Bakanlıkta.|Çiftçi her yıl şikâyet eder.
+Engelli erişimi için adım atılacak mı?|Kamu binalarına takvimli erişim planı hazırlıyoruz.|Ödenek oldukça yapılacak.|Şu an öncelik değil.
+Hava kirliliği değerleri neden açıklanmıyor?|Ölçümleri günlük yayımlatacağım.|Teknik ekip bakıyor.|Kirlilik abartılıyor.
+Selde zarar görenlere ödeme yapılacak mı?|Hasar tespiti bitti mi bitmedi mi her hafta açıklayacağım.|Komisyon çalışıyor.|Sigortası olan başvursun.`.split('\n').map(x=>x.split('|'));
+const s0=sorular;sorular=()=>{const l=s0();SORU.forEach((s,i)=>l.push(['y'+gameState.rankLevel+i,s[0],s.slice(1)]));return l};
+openPress=()=>{const g=gameState;ensure();if(g.pressUsed)return toast('Bu ay basın toplantısı zaten yapıldı.');g.sorulan=g.sorulan||[];
+ const bos=sorular().filter(x=>!g.sorulan.includes(x[0]));if(!bos.length)return toast('Basının yeni sorusu yok.');
+ const q=bos.find(x=>!x[2]&&!/^g/.test(x[0])&&g.month%2)||bos[Math.floor(Math.random()*bos.length)];g.sorulan.push(q[0]);g.pressUsed=true;
+ const c=q[2]?q[2].map((t,i)=>[t,[CIYI,CORTA,CKOTU][i]]):shuffle([...CEVAP]).slice(0,3);
+ modal({tag:'Basın odası',title:['Ajans muhabiri','Yerel gazete','TV muhabiri'][g.month%3],body:q[1],buttons:shuffle([...c]).map(([label,fx])=>({label,fn:()=>{applyFx(fx);addNews('[BASIN] '+q[1]);updateUI();saveGame()}}))})};
+</script>
+<style>.cub{height:8px;background:#13204a;border-radius:4px;margin:4px 0}.cub i{display:block;height:100%;border-radius:4px;background:#d4a94c;transition:width .3s}.cz .split b{min-width:20px;display:inline-block;text-align:center}.oneri{font-size:12px;color:#d4a94c;margin-top:8px}</style>
+<script>
+/* ===== Zorluk dengesi ===== */
+Object.assign(DIFFS.zor,{inc:.95,kriz:1,budget:1000000});
+const fx0=applyFx;applyFx=e=>{const f={...e},g=gameState;['halk','medya'].forEach(k=>{if(f[k]>0&&g[k]>65)f[k]=Math.round(f[k]*Math.max(.15,(100-g[k])/35))});
+ if(g.diff==='zor'&&f.kriz>0)f.kriz=Math.round(f.kriz*.85);fx0(f)};
+/* ===== Uzayan krizler ===== */
+const il0=ilerlet;ilerlet=()=>{const son=kr.s===2,need=KRIZ[kr.t][1][kr.s][1],top=need.reduce((a,b)=>a+b),p=kr.puan+need.reduce((a,n,i)=>a+Math.min(n,kr.k[i]),0)/top/3,ad=KRIZ[kr.t][0];il0();
+ if(son&&p<=.55){const g=gameState;(g.artci=g.artci||[]).push({ad,ay:2,asama:0});saveGame()}};
+const ARTCI=[['Soruşturma','Müfettiş, müdahaledeki gecikmenin hesabını soruyor.'],['Dava','Zarar gören aileler idare aleyhine dava açtı.'],['Eylem','Mağdurlar Hükümet Konağı önünde toplandı.']];
+function artciAc(a){const[tur,metin]=ARTCI[a.asama],c=scaleCost(90000);const sec=(label,fx,cost=0,devam)=>({label,cost,fn:()=>{gameState.butce-=cost;applyFx(fx);if(devam&&a.asama<2)(gameState.artci=gameState.artci||[]).push({ad:a.ad,ay:2,asama:a.asama+1});addNews(`[${tur.toUpperCase()}] ${a.ad}`);updateUI();saveGame()}});
+ modal({tag:tur,title:a.ad+' geri döndü',body:metin,buttons:[sec('Zararı karşıla ve dosyayı kapat',{halk:4,sayistay:3},c),sec('Kusurlu birim hakkında işlem başlat',{devlet:3,personel:-6,medya:3}),sec('Zamana bırak',{medya:-6,halk:-4},0,true)]})}
+/* ===== Kadro karakterleri ===== */
+const skor=(o,w)=>Object.entries(o.effects).reduce((s,[k,v])=>s+v*(w[k]||0),0);
+const le0=loadNextEvent;loadNextEvent=()=>{le0();if(gameState.isGameOver||!currentEvent)return;$('oneri')?.remove();const h=gameState.departmentHeads[gameState.stats.decisions%4],siyasi=h.siyaset>h.liyakat;
+ const w=siyasi?{siyaset:2,rel_mv:2,rel_belediye:1}:{halk:1,devlet:1,asayis:1,kriz:-1,sayistay:-1},o=[...currentEvent.options].sort((a,b)=>skor(b,w)-skor(a,w))[0];
+ $('opts').insertAdjacentHTML('beforeend',`<div class="oneri" id="oneri">${h.name} (${h.title}${siyasi?', siyasi bağı güçlü':''}): “Ben olsam şunu seçerdim: ${o.text}”</div>`)};
+const ADAY=['Aslı Karaca','Tuncay Bozkurt','Gülşen Ateş','Emre Sönmez','Nihal Duman','Orhan Kılıç','Funda Yavuz','Serkan Toprak'];
+function degistir(id){const h=head(id),c=scaleCost(30000);if(gameState.butce<c)return toast('Yetersiz bütçe!');
+ modal({tag:'Atama',title:h.title+' için adaylar',body:'Yerine kimi atayacaksınız?',buttons:shuffle([...ADAY]).slice(0,3).map((n,i)=>{const l=[88,65,40][i]+Math.floor(Math.random()*10),s=[20,50,85][i];return{label:`${n}: liyakat %${l}, siyasi bağ %${s}`,cost:c,fn:()=>{gameState.butce-=c;Object.assign(h,{name:n,liyakat:l,siyaset:s});applyFx({rel_mv:(s-50)/6,personel:-3});updateUI();renderPanel();saveGame()}}}).concat({label:'Vazgeç',fn:()=>{}})})}
+function catisma(){const[a,b]=shuffle([...gameState.departmentHeads]);const sec=(x,y)=>({label:x.name+' haklı',fn:()=>{x.liyakat=Math.min(100,x.liyakat+5);y.liyakat=Math.max(0,y.liyakat-8);applyFx({rel_mv:x.siyaset>60?5:-2,personel:-2});updateUI()}});
+ modal({tag:'Kadro',title:'Müdürler birbirine girdi',body:`${a.name} (${a.title}) ile ${b.name} (${b.title}) yetki tartışması yaşıyor.`,buttons:[sec(a,b),sec(b,a),{label:'İkisini aynı masaya oturt',cost:scaleCost(10000),fn:()=>{gameState.butce-=scaleCost(10000);applyFx({personel:4});updateUI()}}]})}
+/* ===== Yıl sonu karnesi ===== */
+const hd1=handleDecision;handleDecision=o=>{const g=gameState,t=currentEvent&&currentEvent.title,d=g.stats.decisions;g.yil=g.yil||[];g.yilBas=g.yilBas||Object.fromEntries(METRICS.map(m=>[m[0],g[m[0]]]));
+ hd1(o);if(g.stats.decisions>d)g.yil.push({t,p:skor(o,{halk:1,devlet:1,medya:1,asayis:1,kriz:-1,sayistay:-1})})};
+function karne(){const g=gameState,b=g.yilBas||{},f=METRICS.map(([k,n])=>[n,(k==='kriz'||k==='sayistay'?-1:1)*Math.round(g[k]-(b[k]??g[k]))]).sort((a,c)=>c[1]-a[1]),top=f.reduce((a,x)=>a+x[1],0),not=top>40?'Pekiyi':top>0?'İyi':top>-40?'Orta':'Zayıf',y=[...(g.yil||[])].sort((a,c)=>a.p-c.p)[0];
+ applyFx({rel_bakanlik:top>0?8:-8});g.yil=[];g.yilBas=null;
+ info('Bakanlık yıl sonu karnesi: '+not,`En iyi gelişme: ${f[0][0]} (${f[0][1]})\nEn büyük kayıp: ${f.at(-1)[0]} (${f.at(-1)[1]})${y&&y.p<0?`\nSize en pahalıya patlayan karar: ${y.t}`:''}`,'Karne')}
+const tick1=monthTick;monthTick=()=>{const g=gameState;tick1();if(g.isGameOver)return;
+ g.artci=g.artci||[];const due=g.artci.filter(a=>--a.ay<=0);g.artci=g.artci.filter(a=>a.ay>0);due.forEach(artciAc);
+ if(g.month===1)karne();else if(g.month%5===0)catisma()};
+/* ===== Görünüm ===== */
+const bar=(v,r)=>`<div class="cub"><i style="width:${v}%${r?';background:'+r:''}"></i></div>`,renk=v=>v>70?'#e5484d':v>40?'#d9a400':'#3fb57d';
+const rp=renderPanel;renderPanel=()=>{rp();const g=gameState,p=$('panel');
+ if(tab==='butce')p.querySelectorAll('[id^=pay-]').forEach(b=>b.parentNode.insertAdjacentHTML('afterend',bar(g.alloc[b.id.slice(4)])));
+ if(tab==='ihale')p.querySelectorAll('.box').forEach((el,i)=>{const j=g.megaProjects[i],is=g.isler.find(x=>x.id===j.id);el.insertAdjacentHTML('beforeend',bar(j.built?100:is?100*(1-is.kalan/USUL[is.u][1]):0,j.built?'#3fb57d':''))});
+ if(tab==='harita')g.yer.forEach((y,i)=>$('yer'+i)?.parentNode.insertAdjacentHTML('afterend',bar(y.v,renk(y.v))));
+ if(tab==='kadro')p.querySelectorAll('.box').forEach((el,i)=>el.insertAdjacentHTML('beforeend',`<button class="btn" onclick="degistir('${g.departmentHeads[i].id}')">Görevden al, yenisini ata</button>`))};
+const dm=drawMap;drawMap=()=>{dm();const cv=$('cv');if(!cv)return;const x=cv.getContext('2d'),r=cv.getBoundingClientRect();
+ gameState.yer.forEach((y,i)=>{const px=r.width*[.18,.8,.3,.72,.14,.86][i],py=r.height*[.22,.2,.72,.74,.5,.48][i];x.fillStyle=renk(y.v);x.beginPath();x.arc(px,py,4+y.v/18,0,7);x.fill();x.fillStyle='#cbd3ea';x.font='10px sans-serif';x.textAlign='center';x.fillText(y.n,px,py+20);x.textAlign='left'})};
+const cz0=ciz;ciz=()=>{cz0();const b=kr.el.querySelector('.box');b.querySelector('p').insertAdjacentHTML('beforebegin',bar((kr.s+1)*100/3,'#e5484d'));
+ b.querySelectorAll('.split').forEach((s,i)=>{s.firstElementChild.textContent=['⛑️','🚒','🚑','🚓'][i]+' '+EKIP[i];s.insertAdjacentHTML('afterend',bar(kr.k[i]*100/6))})};
+</script>
+<script>
+const dgm=(label,fx={},cost=0,ek)=>({label,cost,fn:()=>{gameState.butce-=cost;applyFx(fx);ek&&ek();updateUI();saveGame()}});
+const sor=(tag,title,body,buttons)=>modal({tag,title,body,buttons});
+/* ===== Seçim dönemi ===== */
+const SECIM=[['Miting güvenliği','İki parti aynı gün, aynı meydanı istiyor.',[['Saatleri ayırıp ikisine de eşit izin ver',{asayis:4,devlet:4}],['İktidara yakın partiye öncelik tanı',{rel_mv:8,medya:-9,sayistay:4}],['İkisini de ertele',{halk:-5,asayis:-3}]]],
+['Seçim yasakları','Milletvekili, devlet imkânıyla açılış töreni istiyor.',[['Yasağı hatırlatıp reddet',{devlet:6,rel_mv:-10}],['Töreni “bilgilendirme” adıyla yap',{rel_mv:8,medya:-8,devlet:-6}]]],
+['Sandık günü','Bir köyde sandık başında gerginlik var.',[['Seçim kuruluyla eşgüdüm kur, kolluk gönder',{asayis:6,devlet:3,kriz:-4}],['Muhtarın halletmesini bekle',{kriz:9,asayis:-6}]]]];
+/* ===== Telefon trafiği ===== */
+const TEL=[['Bakan','Gelecek aya kadar il raporunu istiyorum.','rel_bakanlik',30000],['Milletvekili','Seçmenlerimin köyüne asfalt sözü ver.','rel_mv',90000],['Belediye Başkanı','Ortak park projesine katkı sözü istiyorum.','rel_belediye',60000],['Emniyet Müdürü','Devriye araçları için ödenek lazım.','rel_emniyet',50000]];
+function telefon(){const g=gameState,[kim,istek,rel,m]=TEL[cek('tel',TEL.length,()=>true)],c=scaleCost(m);
+ sor('📞 Telefon, 30 saniyeniz var',kim+' arıyor',istek,[dgm('Söz veriyorum',{[rel]:5},0,()=>{g.soz=g.soz||[];g.soz.push({kim,rel,c,ay:3})}),dgm('Açıkça reddet',{[rel]:-6,devlet:2}),dgm('Notunuzu aldım, döneceğim',{[rel]:-2})]);
+ const benim=()=>cur&&cur.title===kim+' arıyor';let s=30;const t=()=>{if(!benim())return;if(--s>0){$('m-tag').textContent=`📞 Telefon, ${s} saniyeniz var`;return setTimeout(t,1000)}cur=null;applyFx({[rel]:-8});addNews('[TELEFON] '+kim+' cevapsız kaldı.');nextModal();updateUI()};if(benim())setTimeout(t,1000)}
+const sozSor=s=>sor('Verilen söz',s.kim+' sözünüzü hatırlatıyor','Üç ay doldu.',[dgm('Sözü yerine getir',{[s.rel]:8,devlet:2},s.c),dgm('Tutamayacağımı bildir',{[s.rel]:-14,medya:-4})]);
+/* ===== Mevzuat danışmanı ve yetki dosyaları ===== */
+const MEVZ=[[/İhale|Yatırım|Proje/i,'4734 Kamu İhale Kanunu: açık ihale ve belli istekliler arası temel usullerdir. 21/b pazarlık; afet, salgın, can veya mal kaybı tehlikesi gibi ani ve öngörülemeyen hâllere özgüdür.'],[/Asayiş|Güvenlik|Gösteri|Eylem/i,'5442 İl İdaresi Kanunu mülki amire kamu düzeni için tedbir alma yetkisi verir. Toplantı ve gösterilerde 2911 sayılı Kanun uygulanır; müdahale ölçülü olmalıdır.'],[/Afet|Sel|Deprem|Kriz/i,'7269 sayılı Kanun afetlerde mülki amire olağanüstü tedbir ve görevlendirme yetkileri tanır.'],[/./,'5442 İl İdaresi Kanunu: vali ilde, kaymakam ilçede idarenin başıdır; yetki kanunla sınırlıdır, yargı görevine ve belediyenin kendi yetki alanına giren işlere karışılmaz.']];
+const le1=loadNextEvent;loadNextEvent=()=>{le1();const e=currentEvent;if(!e||gameState.isGameOver)return;$('mevz')?.remove();$('opts').insertAdjacentHTML('beforeend','<button class="btn" id="mevz">📖 İlgili mevzuat (özet)</button>');$('mevz').onclick=()=>info('Mevzuat özeti',MEVZ.find(m=>m[0].test(e.tag+' '+e.title))[1]+'\n\nKesin metin için mevzuat.gov.tr’ye bakın.','Danışman')};
+const YETKI=[['Belediye ruhsatı','Vatandaş, belediyenin vermediği iş yeri ruhsatını sizden istiyor.','Başvuruyu yetkili belediyeye yönlendir','Ruhsatı makamdan talimatla verdir'],['Mahkeme kararı','Bir aile, mahkeme kararının uygulanmasını durdurmanızı istiyor.','Kararın yargı yoluyla itiraz edilebileceğini anlat','Uygulamayı sözlü talimatla durdur'],['Doğrudan iş verme','Müdür, acil olmayan büyük bir işi ihalesiz vermeyi öneriyor.','İhale usulüne uyulmasını iste','Pazarlıkla hemen verdir']];
+function yetki(){const[ad,d,dogru,yanlis]=YETKI[cek('yetki',YETKI.length,()=>true)];sor('Yetki sorusu',ad,d,shuffle([dgm(dogru,{devlet:5,halk:-2}),dgm(yanlis,{halk:4,devlet:-9,sayistay:8},0,()=>(gameState.artci=gameState.artci||[]).push({ad:ad+' (iptal davası)',ay:3,asama:1}))]))}
+const tick2=monthTick;monthTick=()=>{const g=gameState;tick2();if(g.isGameOver)return;const t=totalMonths(),f=t%30;
+ if(t>25&&f<3){const[a,b,s]=SECIM[f];addNews('[SEÇİM] '+a);sor('Seçim dönemi',a,b,s.map(x=>dgm(...x)))}
+ (g.soz||[]).forEach(s=>s.ay--);(g.soz||[]).filter(s=>s.ay<=0).forEach(sozSor);g.soz=(g.soz||[]).filter(s=>s.ay>0);
+ if(t%4===2)telefon();if(t%7===4)yetki()};
+/* ===== Müfettişlik görevi ===== */
+const DOSYA=[['Yol ihalesinde şikâyet',[['İhale onay belgesi','Pazarlık usulü seçilmiş, aciliyet gerekçesi yazılmamış.'],['Hakediş','Ödenen asfalt miktarı ölçülenden fazla.'],['Saha ölçümü','Kaplama projeden ince.'],['Şikâyetçi ifadesi','Firmaya kızgın, ama olayı görmemiş.'],['Personel izin çizelgesi','Konuyla ilgisiz.']],2],
+['Sosyal yardım dağıtımı iddiası',[['Başvuru listesi','Bazı hanelerde inceleme formu yok.'],['Gelir kayıtları','Listedekilerin çoğu şartları taşıyor.'],['Ev ziyareti','İki hanede eksik belge, kasıt izi yok.'],['Sosyal medya paylaşımı','Kaynağı belirsiz iddia.'],['Kasa defteri','Hesaplar tutuyor.']],1],
+['Personel hakkında rüşvet ihbarı',[['İmzasız mektup','Tarih ve yer belirtilmiyor.'],['Banka kayıtları (yetkili talep)','Olağandışı hareket yok.'],['Tanık ifadeleri','Kimse para istendiğini duymamış.'],['İş süreleri','Başvurular sırayla sonuçlanmış.'],['Dedikodu','Kanıt değeri yok.']],0]];
+const KANAAT=['İşlem gerekmez, iddia kanıtlanamadı','İdari eksiklik: uyarı ve düzeltme önerilir','Soruşturma açılmalı, dosya yetkili mercie'];
+function teftisGorevi(){if(document.querySelector('.cz'))return;const[ad,delil,dogru]=DOSYA[cek('dosya',DOSYA.length,()=>true)],el=document.createElement('div');el.className='cz';document.body.appendChild(el);const acik=new Set();
+ const yaz=()=>{el.innerHTML=`<div class="box"><b>Müfettiş dosyası: ${ad}</b><small>En çok 3 delil inceleyin (${acik.size}/3), sonra kanaatinizi yazın.</small>`+delil.map((d,i)=>`<button class="btn" data-d="${i}">${d[0]}</button>${acik.has(i)?`<p>${d[1]}</p>`:''}`).join('')+'<p><b>Rapor kanaati</b></p>'+KANAAT.map((k,i)=>`<button class="btn on" data-k="${i}">${k}</button>`).join('')+'</div>';
+  el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(acik.size<3)acik.add(+b.dataset.d);yaz()});
+  el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(acik.size<2)return toast('Rapor için en az 2 delil inceleyin.');const ok=+b.dataset.k===dogru;el.remove();applyFx(ok?{devlet:6,rel_bakanlik:6,sayistay:-5}:{devlet:-5,rel_bakanlik:-4});info(ok?'Rapor onaylandı':'Rapor geri çevrildi',ok?'Kanaatiniz delillerle uyumlu.':'Delillere göre kanaat: '+KANAAT[dogru],'Teftiş');updateUI();saveGame()})};yaz()}
+const rp2=renderPanel;renderPanel=()=>{rp2();if(tab==='ajanda')$('panel').insertAdjacentHTML('beforeend','<button class="btn on" onclick="teftisGorevi()">🔎 Müfettiş görevi al</button>')};
+/* ===== Kariyer sonları ===== */
+const md0=modal;modal=(o,u)=>{if(o.title==='Emeklilik'){const g=gameState,p=(g.halk+g.devlet+g.medya+g.rel.bakanlik+(100-g.sayistay))/5;
+ const[t,m]=p>=80?['Bakan Yardımcılığı','Sicilin Ankara’da dikkat çekti.']:p>=60?['Merkez Valiliği','Bakanlık merkezinde göreve çağrıldın.']:['Sade bir emeklilik','Görev bitti, tartışmalar arkanda kaldı.'];o={...o,title:t,body:m+'\n\n'+summaryText()}}md0(o,u)};
+/* ===== Açılış eğitimi ===== */
+const st1=startGame;startGame=m=>{st1(m);if(m!=='load')[['Gününüz','Her ay 3 evrak gelir. Müdür önerisine ve mevzuat özetine bakabilirsiniz.'],['Sekmeler','Bütçe, ihale, kadro ve harita ay sonunda sonuç doğurur.'],['Dikkat','Devlet Saygınlığı terfi, Sayıştay ve Kriz görevden alınma demektir.'],['Basın ve teftiş','📣 ile basın toplantısı yapın; müfettiş görevi Ajanda sekmesinde.']].forEach(([a,b])=>info(a,b,'Kısa eğitim'))};
+</script>
+<style>.cz .btn{margin:3px 0;width:100%;text-align:left}.cz .split .btn{width:auto}.cz .btn.sec{outline:2px solid #d4a94c}.cz .kanit{border-left:3px solid #d4a94c;padding:4px 8px;margin:6px 0;font-size:13px}</style>
+<script>
+/* dosya: ad, ihbar, deliller[ad, bulgu, gün, ifade mi], çelişen ikili, sorumlular, doğru sorumlu, kanaat */
+const SOR=[
+['Yol ihalesi','Asfalt işinde fazla ödeme yapıldığı ihbar edildi.',[['İhale onay belgesi','Pazarlık usulü seçilmiş, aciliyet gerekçesi boş.',2],['Hakediş raporu','4 km asfalt yapıldığı yazıyor.',2],['Saha ölçümü','Dökülen asfalt 2,6 km.',4],['Kontrol mühendisi','“Ölçmeden imzaladım.”',2,1],['Şikâyetçi firma','“İhaleye çağrılmadık.”',2,1],['İzin çizelgesi','Olayla bağı yok.',1]],[1,2],['Kontrol teşkilatı ve yüklenici','İhaleye çağrılmayan firma','Muhasebe memuru'],0,2],
+['Sosyal yardım','Yardımların yakınlara dağıtıldığı söyleniyor.',[['Hane inceleme formları','İki formda aynı gün 40 hane ziyareti yazılı.',2],['Araç görev kayıtları','O gün araç garajdan çıkmamış.',2],['Gelir kayıtları','Hanelerin çoğu şartları taşıyor.',3],['İnceleme görevlisi','“Yoğunluktan telefonla sordum.”',2,1],['Sosyal medya iddiası','Kaynağı belirsiz.',1],['Kasa defteri','Ödemeler tutuyor.',2]],[0,1],['İnceleme görevlisi','Vakfın muhasebecisi','Yardım alan haneler'],0,1],
+['Rüşvet ihbarı','Ruhsat için para istendiği yazılmış.',[['İmzasız mektup','“15 Mart günü memur para istedi.”',1],['Devam çizelgesi','Memur 15 Mart’ta raporlu.',1],['Başvuru sırası','Dosyalar sırayla sonuçlanmış.',3],['Memur ifadesi','“O gün evdeydim.”',2,1],['Başvuran esnaf','“Benden kimse bir şey istemedi.”',2,1],['Banka kayıtları','Olağandışı hareket yok.',4]],[0,1],['Kimse: iddia kanıtlanmadı','İhbar edilen memur','Başvuran esnaf'],0,0],
+['Okul inşaatı','Yeni okulda ilk kışta çatlaklar oluştu.',[['Beton teslim fişleri','Projedeki sınıfın altında beton gelmiş.',2],['Yapı denetim raporu','Beton dayanımı “uygun” yazıyor.',2],['Karot testi','Dayanım sınırın çok altında.',4],['Denetçi ifadesi','“Numune sonucunu görmeden onayladım.”',2,1],['Okul müdürü','“Çatlakları ocakta bildirdim.”',2,1],['Hava kayıtları','Kış olağan geçmiş.',1]],[1,2],['Yapı denetimi ve yüklenici','Okul müdürü','Hava koşulları'],0,2],
+['Maden denetimi','Göçük riski bildirildiği hâlde ocak çalışıyor.',[['Denetim tutanağı','“Tahkimat tamdır” imzalı.',2],['Vardiya fotoğrafları','Aynı hafta direkler eksik.',2],['Gaz ölçüm defteri','Günlerce aynı değer yazılmış.',3],['İşçi ifadesi','“Ölçüm cihazı bozuktu.”',2,1],['İşveren ifadesi','“Her şey mevzuata uygun.”',2,1],['Üretim kayıtları','Üretim artmış.',2]],[0,1],['İşveren ve tutanağı imzalayan denetçi','İşçiler','Muhtar'],0,2],
+['Personel alımı','Sınavsız ve kayırmayla alım yapıldığı iddiası.',[['İlan metni','İlan 3 gün yerine hiç askıya çıkmamış görünüyor.',2],['İlan tutanağı','“İlan askıda kaldı” diye imzalı.',1],['Aday dosyaları','Atananların belgeleri tam.',3],['Yazı işleri memuru','“Tutanağı sonradan düzenledik.”',2,1],['Kaybeden aday','“Duyuru görmedim.”',2,1],['Bütçe cetveli','Kadro ödeneği var.',2]],[0,1],['Tutanağı düzenleyenler','Atanan personel','Kaybeden aday'],0,1]];
+const UNVAN=n=>n>=3500?'Teftiş Kurulu Başkanı':n>=2200?'Kurul Başkan Yardımcısı':n>=1200?'Başmüfettiş':n>=400?'Müfettiş':'Müfettiş Yardımcısı';
+teftisGorevi=()=>{if(document.querySelector('.cz'))return;const g=gameState;g.mf=g.mf||{puan:0,n:0};
+ const id=cek('sorusturma',SOR.length,()=>true),[ad,ihbar,D,cift,kim,dk,kn]=SOR[id],el=document.createElement('div');el.className='cz';document.body.appendChild(el);
+ let adim=0,gun=12,sikayet=0,kanit=null,secim=[],sorumlu=null;const acik=new Map();
+ const B=(a,t,c='')=>`<button class="btn ${c}" data-a="${a}">${t}</button>`;
+ const ciz=()=>{let h=`<div class="box"><b>${ad} soruşturması</b><small>${UNVAN(g.mf.puan)}. Adım ${adim+1}/5. Kalan süre ${gun} gün.</small><p>${ihbar}</p>`;
+  const bulgular=[...acik].map(([i,m])=>`<div class="kanit"><b>${D[i][0]}</b><br>${m}</div>`).join('');
+  if(adim===0){h+='<p>Delil toplayın. Her işlem gün harcar.</p>'+D.map((d,i)=>acik.has(i)?'':d[3]?B('s'+i,`${d[0]}: sakin dinle (${d[2]} gün)`)+B('b'+i,`${d[0]}: sıkıştır (1 gün, şikâyet riski)`):B('s'+i,`${d[0]} incele (${d[2]} gün)`)).join('')+bulgular+B('ileri','Delilleri değerlendir','on')}
+  if(adim===1)h+='<p>İki delil çelişiyorsa ikisini seçin. Uyumluysa “çelişki yok” deyin.</p>'+B('yok','Çelişki yok, deliller birbirini doğruluyor',secim[0]===-1?'sec':'')+[...acik].map(([i,m])=>B('c'+i,`<b>${D[i][0]}</b>: ${m}`,secim.includes(i)?'sec':'')).join('')+B('ileri','Çelişkiyi tutanağa geçir','on');
+  if(adim===2)h+=`<p><b>Savunma:</b> “${SAVUNMA[id]}”</p><p>Bu savunmayı hangi delille sınarsınız?</p>`+[...acik].map(([i])=>B('m'+i,D[i][0])).join('');
+  if(adim===3)h+='<p>Sorumlu kim?</p>'+kim.map((k,i)=>[k,i]).sort((a,b)=>a[0].localeCompare(b[0],'tr')).map(([k,i])=>B('k'+i,k)).join('');
+  if(adim===4)h+='<p>Rapor kanaatiniz?</p>'+KANAAT.map((k,i)=>B('r'+i,k)).join('');
+  el.innerHTML=h+B('birak','Dosyayı bırak')+'</div>';el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>yap(b.dataset.a))};
+ const yap=a=>{const t=a[0],i=+a.slice(1);
+  if(a==='birak'){el.remove();return applyFx({rel_bakanlik:-3})}
+  if(a==='ileri'){if(adim===0&&acik.size<2)return toast('En az 2 delil gerekli.');if(adim===1&&secim.length!==2&&secim[0]!==-1)return toast('İki delil seçin.');adim++;return ciz()}
+  if(t==='s'||t==='b'){const c=t==='b'?1:D[i][2];if(c>gun)return toast('Süre yetmiyor.');gun-=c;if(t==='b'&&Math.random()<.5){sikayet++;toast('İfade sahibi baskıdan şikâyetçi oldu.')}acik.set(i,D[i][1])}
+  if(a==='yok')secim=[-1];if(t==='c')secim=secim.includes(i)?secim.filter(x=>x!==i):[...secim.filter(x=>x>=0),i].slice(-2);
+  if(t==='m'){kanit=i;adim=3}
+  if(t==='k'){sorumlu=i;adim=4}
+  if(t==='r')return bitir2(i);ciz()};
+ const bitir2=r=>{const uyum=kn===0&&ad!=='Rüşvet ihbarı',c=uyum?secim[0]===-1:cift.every(x=>secim.includes(x)),m=cift.includes(kanit),s=sorumlu===dk,k=r===kn,p=Math.max(0,(c?30:0)+(m?20:0)+(s?25:0)+(k?25:0)-sikayet*10),once=UNVAN(g.mf.puan);el.remove();g.mf.puan+=p;g.mf.n++;
+  applyFx(p>=70?{devlet:6,rel_bakanlik:6,sayistay:-5,medya:3}:p>=35?{devlet:1}:{devlet:-6,rel_bakanlik:-5,medya:-4});
+  if(!s&&r===2)(g.artci=g.artci||[]).push({ad:ad+' raporu (haksız isnat)',ay:2,asama:1});
+  const y=UNVAN(g.mf.puan);info(`Rapor puanı: ${p}/100`,`Çelişki: ${c?'doğru':uyum?'yanlış (deliller uyumluydu)':'kaçırıldı ('+D[cift[0]][0]+' ile '+D[cift[1]][0]+')'}\nSavunma: ${m?'doğru delille sınandı':'zayıf delil seçildi ('+D[cift[1]][0]+' gerekirdi)'}\nSorumlu: ${s?'doğru':'yanlış ('+kim[dk]+')'}\nKanaat: ${k?'doğru':'yanlış ('+KANAAT[kn]+')'}${sikayet?'\nŞikâyet kesintisi: '+sikayet*10:''}\n\nToplam ${g.mf.puan} puan, ${g.mf.n} dosya.${y!==once?'\nYeni unvan: '+y:''}`,'Teftiş Kurulu');updateUI();renderPanel();saveGame()};
+ ciz()};
+/* ===== Diğer son eklenenler ===== */
+SECIM.push(['Afiş kavgası','Parti afişleri sökülüyor, taraflar birbirini suçluyor.',[['Eşit asma alanı belirle',{asayis:4,devlet:3}],['Görmezden gel',{asayis:-5,kriz:5}]]]);
+TEL.push(['Vali Yardımcısı','Yarınki protokol için onayınız lazım.','rel_bakanlik',15000],['Ticaret Odası Başkanı','Fuar için destek sözü istiyoruz.','rel_mv',40000],['Jandarma Komutanı','Karakol onarımı için ödenek gerekiyor.','rel_emniyet',45000]);
+YETKI.push(['Basın yasağı','Aleyhinizde haber yapan gazetenin dağıtımını durdurmanız öneriliyor.','Yanlışsa tekzip ve yargı yolunu kullan','Dağıtımı talimatla durdur'],['Gözaltı talebi','Bir heyet, tartıştıkları kişinin gözaltına alınmasını istiyor.','Adli makamlara başvurmalarını söyle','Kolluğa talimat verip aldır']);
+</script>
+<script>
+/* ad|ihbar|delil A:bulgu|delil B:bulgu (A ile çelişir)|tanık1:söz|tanık2:söz|ek1:bulgu|ek2:bulgu|sorumlu|yanlış1|yanlış2|kanaat */
+`Akaryakıt harcaması|Kurum araçlarında yakıt fazlası ihbarı.|Yakıt fişleri:Bir araca ayda 900 litre alınmış.|Kilometre kayıtları:Araç ay boyunca 300 km yapmış.|Şoför:“Fişleri toplu imzaladım.”|Akaryakıtçı:“Kart kimdeyse o aldı.”|Bakım defteri:Bakımlar zamanında.|Sigorta poliçesi:Geçerli.|Yakıt kartını kullanan sorumlu|Bakım ustası|Sigorta şirketi|2
+Ambar sayımı|Afet deposunda malzeme eksik deniyor.|Giriş kayıtları:500 battaniye teslim alınmış.|Sayım tutanağı:Rafta 320 var, çıkış fişi yok.|Ambar memuru:“Acil verdik, fiş kesmedik.”|Muhtar:“Köye 180 battaniye geldi.”|Depo kirası:Ödenmiş.|Yangın tüpleri:Güncel.|Çıkış fişi düzenlemeyen ambar memuru|Muhtar|Nakliyeci|1
+Yurt yangın güvenliği|Özel yurtta kaçış kapısı kilitli ihbarı.|Denetim raporu:“Kaçış yolları açık.”|Ani kontrol:Kapı zincirli, tüpler boş.|Öğrenci:“Kapı hep kilitli.”|Müdür:“Bugüne özel kapattık.”|Kayıt listesi:Kapasiteye uygun.|Yemek menüsü:Olağan.|Yurt işletmesi ve raporu imzalayan denetçi|Öğrenciler|Aşçı|2
+Kayıp dilekçe|Başvurunun yok edildiği öne sürülüyor.|Evrak kayıt defteri:Dilekçe kayda girmiş.|Sistem kaydı:Aynı numara başka evraka verilmiş.|Memur:“Numarayı elle değiştirdim.”|Başvuran:“Alındı belgem var.”|Arşiv düzeni:Dağınık.|Mesai çizelgesi:Tam.|Numarayı değiştiren memur|Başvuran|Arşiv görevlisi|2
+Hayvan barınağı|Barınakta mama parasının boşa gittiği söyleniyor.|Mama faturaları:Ayda 4 ton alınmış.|Tartı kayıtları:Gelen mama 4 tona yakın.|Veteriner:“Hayvanlar düzenli besleniyor.”|Gönüllü:“Bir gün mama geç geldi.”|Fotoğraflar:Kaplar dolu.|Elektrik faturası:Olağan.|Kimse: iddia kanıtlanmadı|Veteriner|Mama firması|0
+Taşımalı eğitim|Servislerin güvensiz olduğu şikâyeti.|Araç listesi:Sözleşmede 3 araç, hepsi muayeneli.|Yol kontrolü:Listede olmayan muayenesiz araç çalışıyor.|Servis şoförü:“Patron bunu gönderdi.”|Veli:“Çocuklar ayakta gidiyor.”|Ders programı:Olağan.|Okul kantini:Sorunsuz.|Aracı değiştiren taşımacı firma|Okul kantincisi|Veliler|2
+Sulama birliği|Su sırasının kayırmayla verildiği iddiası.|Sıra cetveli:Parseller numara sırasında.|Sayaç kayıtları:Sondaki parsel ilk hafta su almış.|Bekçi:“Başkan aradı, açtım.”|Çiftçi:“Ürünüm kurudu.”|Yağış verisi:Kurak ay.|Aidat listesi:Tam.|Sırayı bozduran birlik başkanı|Bekçi dışındaki çiftçiler|Meteoroloji|2
+Hastane nöbeti|Acilde hekim bulunmadığı yazılmış.|Nöbet listesi:İki hekim yazılı.|Hasta kayıtları:İkisi de gece boyunca işlem yapmış.|Hemşire:“Doktorlar buradaydı.”|Hasta yakını:“Bir saat bekledik.”|Kamera:Hekimler koridorda.|Eczane stoku:Yeterli.|Kimse: yoğunluktan bekleme olmuş|Nöbetçi hekimler|Hemşire|0
+Atık döküm|Dereye sanayi atığı bırakıldığı ihbarı.|Atık beyanı:Tüm atık bertarafa gönderilmiş.|Bertaraf makbuzları:Beyanın yalnız yarısı teslim.|İşçi:“Gece tankerle götürdük.”|İşletmeci:“Arıtmamız çalışıyor.”|Ruhsat:Geçerli.|Personel sayısı:Değişmemiş.|Atığı döktüren işletme yönetimi|Komşu köylüler|Bertaraf tesisi|2
+Lojman tahsisi|Sıra atlanarak lojman verildiği söyleniyor.|Puan cetveli:En yüksek puan ikinci sırada bekliyor.|Tahsis kararı:Düşük puanlıya verilmiş, gerekçe yok.|Komisyon üyesi:“Kararı hazır getirdiler.”|Bekleyen memur:“İtirazım cevapsız.”|Kira kesintisi:Doğru.|Boya faturası:Uygun.|Gerekçesiz karar alan komisyon|Lojmana yerleşen çocuklar|Bakım ekibi|1
+Pazar yeri tahsisi|Tezgâhların parayla dağıtıldığı iddiası.|Kura tutanağı:Kura noter huzurunda yapılmış.|Tezgâh planı:Yerleşim kura sonucuyla aynı.|Esnaf:“Yerimi beğenmedim.”|Zabıta:“Para alan görmedim.”|Ciro beyanı:Olağan.|Temizlik planı:Uygun.|Kimse: iddia kanıtlanmadı|Zabıta|Kura kazanan esnaf|0
+Köy içme suyu|Yeni hattan su gelmediği bildirildi.|Kabul tutanağı:“Hat çalışır teslim alındı.”|Basınç testi:Hattın bir bölümü hiç döşenmemiş.|Kabul üyesi:“Sahaya gitmedim.”|Köylü:“Kazı yarım kaldı.”|Su analizi:Kaynak temiz.|Nüfus kaydı:Güncel.|Kabul komisyonu ve yüklenici|Köylüler|Analiz laboratuvarı|2
+Mesai ödemesi|Yapılmayan fazla mesai ödendiği söyleniyor.|Mesai çizelgesi:Her gece 4 saat yazılmış.|Kapı geçiş kaydı:Bina akşam 6'da boşalmış.|Birim amiri:“Listeyi alışkanlıkla imzaladım.”|Personel:“Evden çalıştım.”|Bordro:Hesap doğru.|Yıllık izin:Kayıtlı.|Çizelgeyi onaylayan birim amiri|Bordro memuru|Güvenlik görevlisi|2
+Gıda denetimi|Denetimin kâğıt üstünde kaldığı şikâyeti.|Denetim formu:Fırın 12 Mayıs'ta denetlenmiş.|Ruhsat kaydı:Fırın nisandan beri kapalı.|Denetçi:“Eski formu kopyaladım.”|Komşu esnaf:“Kepenk aylardır inik.”|Araç planı:Yoğun.|Numune dolabı:Çalışıyor.|Formu sahte düzenleyen denetçi|Fırın komşuları|Numune görevlisi|2`.split('\n').forEach((satir,n)=>{const p=satir.split('|'),D=p.slice(2,8).map((x,i)=>{const k=x.indexOf(':');return[x.slice(0,k),x.slice(k+1),[2,3,2,2,1,1][i],i===2||i===3?1:0]}),r=n%6,don=D.slice(r).concat(D.slice(0,r));
+ SOR.push([p[0],p[1],don,[(6-r)%6,(7-r)%6],p.slice(8,11),0,+p[11]])});
+</script>
+<script>
+/* ad|ihbar|delil A|delil B|tanık1|tanık2|sorumlu|yanlış1|yanlış2|kanaat */
+(()=>{const EK=[['Bina bakım defteri','Kayıtlar olağan.'],['Telefon rehberi','Konuyla ilgisi yok.'],['Demirbaş listesi','Güncel.'],['Temizlik çizelgesi','Eksiksiz.'],['Kırtasiye talebi','Olağan miktarda.'],['Toplantı davetiyesi','Konuya değinmiyor.']];
+`Mezarlık ihalesi|Duvar işinde eksik imalat ihbarı.|Hakediş:300 metre duvar ödenmiş.|Ölçüm:Duvar 190 metre.|Kontrol elemanı:“Yerine gitmedim.”|Usta:“Malzeme bu kadar geldi.”|Kontrol ekibi ve yüklenici|Usta|Mezarlık bekçisi|2
+Kütüphane alımı|Kitap alımında şişirme iddiası.|Fatura:2000 kitap.|Raf sayımı:2000'e yakın kitap var.|Kütüphaneci:“Hepsi teslim edildi.”|Okur:“Aradığım kitap yoktu.”|Kimse: iddia kanıtlanmadı|Kütüphaneci|Yayınevi|0
+Kaçak yapı|Yıkım kararının uygulanmadığı şikâyeti.|Yazışma:“Yapı yıkıldı” bildirilmiş.|Güncel fotoğraf:Yapı duruyor, kat eklenmiş.|Teknik personel:“Gitmeden yazdım.”|Komşu:“Hiç ekip gelmedi.”|Yazıyı düzenleyen teknik personel|Komşular|Yazı işleri|2
+Aşı soğuk zinciri|Aşıların bozulduğu ihbarı.|Sıcaklık çizelgesi:Her gün 4 derece yazılı.|Cihaz hafızası:Hafta sonu 15 dereceye çıkmış.|Görevli:“Çizelgeyi pazartesi doldurdum.”|Elektrikçi:“Cumartesi kesinti vardı.”|Çizelgeyi sonradan dolduran görevli|Elektrikçi|Aşı bekleyenler|2
+Kurban satış yeri|Yer ücretinin fazla alındığı söyleniyor.|Ücret tarifesi:Yer başı tek fiyat.|Makbuzlar:Tutarlar tarifeyle aynı.|Tahsildar:“Her ödemeye makbuz kestim.”|Satıcı:“Geçen yıl ucuzdu.”|Kimse: tarife uygulanmış|Tahsildar|Satıcılar|0
+Kar küreme|Çalışmayan iş makinesine ödeme iddiası.|Puantaj:Greyder 120 saat çalışmış.|Takip cihazı:Makine 35 saat hareket etmiş.|Operatör:“Saatleri amir yazdı.”|Köylü:“Yol iki gün kapalı kaldı.”|Puantajı yazan amir|Operatör|Köylüler|2
+Yetim aylığı başvurusu|Başvurunun kasten bekletildiği şikâyeti.|Kayıt tarihi:Dosya ocakta gelmiş.|İşlem geçmişi:Mayısa kadar hiç işlem yok.|Memur:“Dolapta unutmuşum.”|Başvuran:“Üç kez sordum.”|Dosyayı bekleten memur|Başvuran|Posta görevlisi|1
+Spor salonu kiralama|Salonun bir kulübe bedava verildiği iddiası.|Tahsis cetveli:Salon akşamları boş.|Güvenlik defteri:Her akşam aynı kulüp girmiş.|Salon sorumlusu:“Sözlü izin verdim.”|Diğer kulüp:“Bize yer yok dendi.”|Kayıtsız izin veren salon sorumlusu|Güvenlik görevlisi|Diğer kulüp|1
+Orman emvali|Kayıttan fazla ağaç kesildiği ihbarı.|Damga tutanağı:80 ağaç işaretlenmiş.|Saha sayımı:140 kütük var.|Muhafaza memuru:“Fazlasına göz yumdum.”|Nakliyeci:“Ne yüklendiyse taşıdım.”|Muhafaza memuru ve kesimi yapanlar|Nakliyeci|Köy muhtarı|2
+Vakıf kirası|Vakıf dükkânının ucuza kiralandığı iddiası.|İhale tutanağı:Açık artırma yapılmış.|Rayiç raporu:Bedel rayice uygun.|Komisyon üyesi:“Üç istekli yarıştı.”|Eski kiracı:“Bana haksızlık oldu.”|Kimse: iddia kanıtlanmadı|Komisyon|Yeni kiracı|0
+Ek ders ödemesi|Yapılmayan derslere ücret ödendiği ihbarı.|Ek ders çizelgesi:Haftada 20 saat.|Sınıf defteri:Derslerin yarısı imzasız ve boş.|Müdür yardımcısı:“Programdan kopyaladım.”|Öğrenci:“O derste boştuk.”|Çizelgeyi onaylayan okul yönetimi|Öğrenciler|Saymanlık|2
+Park oyuncakları|Kırık oyuncakla çocuk yaralanmış.|Bakım formu:“Geçen hafta kontrol edildi.”|Fotoğraf arşivi:Kırık iki aydır görünüyor.|Bakım işçisi:“Parka uğramadım.”|Veli:“Defalarca aradım.”|Formu gerçeğe aykırı dolduran ekip|Veli|Oyuncak satıcısı|2
+Muhtarlık mührü|Ölmüş kişi adına belge düzenlendiği iddiası.|Belge:Kişi ikamet ediyor yazılı.|Nüfus kaydı:Bir yıl önce ölmüş.|Muhtar:“Oğlu istedi, bakmadan bastım.”|Komşu:“Cenazesine katıldık.”|Muhtar ve belgeyi kullanan yakını|Komşu|Nüfus memuru|2
+Makam aracı|Aracın özel işte kullanıldığı ihbarı.|Görev emri:Hafta sonu görev yok.|Geçiş kaydı:Araç pazar günü il dışında.|Şoför:“Müdürün ailesini götürdüm.”|Müdür:“Resmî işti.”|Aracı özel işte kullandıran müdür|Şoför|Garaj bekçisi|2
+Halk eğitim kursu|Hayalî kursiyer iddiası.|Yoklama:25 kişi her gün tam.|Ani ziyaret:Sınıfta 6 kişi var.|Usta öğretici:“Sınıf kapanmasın diye yazdım.”|Kursiyer:“Çoğu hiç gelmedi.”|Yoklamayı şişiren öğretici|Kursiyerler|Hizmetli|2
+Cenaze aracı gecikmesi|Hizmetin kasten verilmediği şikâyeti.|Çağrı kaydı:Talep saat 09.00'da.|Araç takibi:Araç 09.40'ta adreste.|Şoför:“Başka cenazeden döndüm.”|Yakını:“Bize saatler gibi geldi.”|Kimse: gecikme makul|Şoför|Santral görevlisi|0
+Jeneratör alımı|Yeni jeneratörün çalışmadığı bildirildi.|Muayene kabul:“Yük testi yapıldı.”|Seri numarası:Cihaz on yıllık, boyanmış.|Komisyon üyesi:“Testi görmedim.”|Teknisyen:“Parçalar eski.”|Kabul komisyonu ve satıcı|Teknisyen|Hastane müdürü|2
+Sınav görevi|Görevlerin hep aynı kişilere verildiği iddiası.|Başvuru listesi:120 istekli var.|Görev listesi:Aynı 10 kişi her sınavda.|Şube memuru:“Listeyi elle seçtim.”|Öğretmen:“Hiç görev çıkmadı.”|Listeyi elle düzenleyen şube|Öğretmenler|Sınav merkezi|1
+Dere ıslahı|Taş duvarın ilk yağışta yıkıldığı ihbarı.|Proje:Temel 1,5 metre.|Kazı incelemesi:Temel 40 santim.|Kontrol mühendisi:“Temeli kapanınca gördüm.”|İşçi:“Derin kazma dediler.”|Yüklenici ve kontrol mühendisi|İşçiler|Yağış|2
+Evde bakım ödemesi|Bakılmayan hasta için ödeme alındığı söyleniyor.|İnceleme raporu:Bakıcı evde yaşıyor.|Adres kaydı:Bakıcı başka şehirde çalışıyor.|Komşu:“Hasta yalnız.”|İncelemeci:“Telefonda teyit ettim.”|Bakıcı ve yerinde gitmeyen incelemeci|Hasta|Komşu|2
+Arşiv imhası|Süresi dolmamış evrakın yok edildiği ihbarı.|İmha listesi:Yalnız eski evrak yazılı.|Dosya araması:Geçen yılın ihale dosyası yok.|Arşivci:“Kutuları ayırmadan verdim.”|Hizmetli:“Hepsini yükledik.”|İmhayı denetlemeyen komisyon ve arşivci|Hizmetli|Hurdacı|1
+Kantin işletmesi|Fahiş fiyat şikâyeti.|Onaylı tarife:Tost 30 lira.|Fiş örnekleri:Tost 30 lira.|Kantinci:“Listeyi astım.”|Öğrenci:“Dışarıda daha ucuz.”|Kimse: tarifeye uyulmuş|Kantinci|Okul müdürü|0
+Trafik cezası silme|Bazı cezaların kayıttan kaldırıldığı iddiası.|Tutanak koçanı:Seri numaraları sıralı.|Sistem:Aradaki 12 tutanak girilmemiş.|Kayıt memuru:“Tanıdık rica etti.”|Sürücü:“Arayıp hallettim.”|Kayda girmeyen memur ve aracılar|Sürücüler|Yazılım firması|2
+Seyyar sağlık taraması|Köylere gidilmeden rapor yazıldığı ihbarı.|Ekip raporu:Beş köyde tarama yapılmış.|Muhtar defterleri:Üç köye kimse gelmemiş.|Ekip üyesi:“Sayıları tahmin ettik.”|Köylü:“Bekledik, gelen olmadı.”|Raporu uyduran tarama ekibi|Muhtarlar|Şoför|2
+Bağış makbuzu|Toplanan bağışın kayda geçmediği söyleniyor.|Makbuz koçanı:50 makbuz kesilmiş.|Banka dökümü:Yalnız 31 tutar yatmış.|Görevli:“Kalanı elden harcadım.”|Bağışçı:“Makbuzum burada.”|Parayı yatırmayan görevli|Bağışçılar|Banka|2
+Yol kamulaştırma|Bedelin yanlış kişiye ödendiği iddiası.|Tapu kaydı:Parsel iki kardeşin.|Ödeme emri:Tamamı tek kardeşe.|Memur:“Vekâlet var sandım.”|Kardeş:“Vekâlet vermedim.”|Belgeyi aramadan ödeme yapan memur|Kardeş|Tapu müdürlüğü|2
+Huzurevi yemekleri|Yemeklerin yetersiz olduğu şikâyeti.|Menü:Haftada üç gün et.|Ambar çıkışı:Et menüyle uyumlu.|Aşçı:“Porsiyonlar tartılıyor.”|Sakin:“Tuzsuz, beğenmiyorum.”|Kimse: diyet yemeği sunuluyor|Aşçı|Tedarikçi|0
+İş güvenliği eğitimi|Eğitim verilmeden belge dağıtıldığı ihbarı.|Katılım listesi:40 imza.|Kimlik eşleştirme:12 kişi o gün izinli.|Eğitmen:“Listeyi odalarda dolaştırdım.”|İşçi:“Eğitim olmadı.”|Belge düzenleyen eğitmen ve amir|İşçiler|İzin memuru|2
+Afet hasar tespiti|Sağlam evin yıkık yazıldığı iddiası.|Hasar formu:“Ağır hasarlı.”|Yerinde inceleme:Evde çatlak bile yok.|Ekip üyesi:“Sahibi fotoğraf getirdi.”|Komşu:“O ev hiç zarar görmedi.”|Yerine gitmeyen ekip ve ev sahibi|Komşu|Fotoğrafçı|2
+Santral şikâyetleri|Vatandaş başvurularının kapatıldığı ihbarı.|Başvuru sistemi:Tümü “çözüldü” görünüyor.|Geri arama:Onda altısı çözülmemiş.|Operatör:“Süre dolmasın diye kapattım.”|Vatandaş:“Kimse aramadı.”|Kapatmayı isteyen birim yönetimi|Vatandaşlar|Yazılım|1`.split('\n').forEach((s,n)=>{const p=s.split('|'),al=(x,g,t)=>{const k=x.indexOf(':');return[x.slice(0,k),x.slice(k+1),g,t]},D=[al(p[2],2,0),al(p[3],3,0),al(p[4],2,1),al(p[5],2,1),[...EK[n%6],1,0],[...EK[(n+3)%6],1,0]],r=(n+1)%6;
+ SOR.push([p[0],p[1],D.slice(r).concat(D.slice(0,r)),[(6-r)%6,(7-r)%6],p.slice(6,9),0,+p[9]])})})();
+</script>
+<script>
+const SAVUNMA=['Ölçüm yanlış yerden yapıldı, asfalt tamdır.', 'Her haneye bizzat gittim.', 'O gün memura para istendiğine dair hiçbir şey olmadı.', 'Beton dayanımı raporda uygun çıktı.', 'Tutanakta tahkimat tam yazıyor.', 'İlan süresince askıdaydı.', 'Araç çok çalıştı, yakıt ondan.', 'Her çıkışın kaydı tutuldu.', 'Kaçış yolları her zaman açıktır.', 'Dilekçe hiç elimize ulaşmadı.', 'Mama eksiksiz geliyor.', 'Sözleşmedeki araçlar çalışıyor.', 'Sıra cetveline harfiyen uyduk.', 'Acil hiç hekimsiz kalmadı.', 'Atığın tamamı bertarafa gitti.', 'Tahsis puan sırasına göre yapıldı.', 'Kurada hile yok.', 'Hat eksiksiz teslim alındı.', 'Herkes gece gerçekten çalıştı.', 'Fırını yerinde denetledim.', 'Duvar toprak altında da devam ediyor.', 'Faturadaki kitapların hepsi rafta.', 'Yapı yıkıldı, yazımız ortada.', 'Dolap sıcaklığı hiç yükselmedi.', 'Tarifeden fazla tek kuruş alınmadı.', 'Makine gece de çalıştı.', 'Dosya bize yeni ulaştı.', 'Salon kimseye tahsis edilmedi.', 'Yalnız işaretli ağaçlar kesildi.', 'Kira rayicin altında değil.', 'Derslerin hepsi yapıldı.', 'Oyuncaklar geçen hafta sağlamdı.', 'Kişinin sağ olduğunu biliyordum.', 'Araç yalnız resmî işte kullanıldı.', 'Kursiyerler eksiksiz devam ediyor.', 'Ekip makul sürede ulaştı.', 'Cihaz sıfır ve test edildi.', 'Görevler sırayla dağıtıldı.', 'Temel projeye uygun atıldı.', 'Bakıcı hastanın yanından ayrılmıyor.', 'Yalnız süresi dolan evrak imha edildi.', 'Onaylı fiyatın üstüne çıkmadım.', 'Her tutanak sisteme girildi.', 'Beş köyün hepsine gittik.', 'Toplanan paranın tamamı yatırıldı.', 'Ödeme hak sahibine yapıldı.', 'Menüdeki her şey pişiyor.', 'Herkes eğitime katıldı.', 'Ev gerçekten ağır hasarlıydı.', 'Başvuruların hepsi çözüldü.'];
+(()=>{const ADS=['Bina bakım defteri','Telefon rehberi','Demirbaş listesi','Temizlik çizelgesi','Kırtasiye talebi','Toplantı davetiyesi','İzin çizelgesi','Personel izin çizelgesi','Sigorta poliçesi','Yemek menüsü'];
+const YEM=[['İmzasız not','“Herkes biliyor” yazıyor, kaynak gösterilmiyor.'],['Eski şikâyet','İki yıl önce başka bir konuda kapanmış.'],['Sosyal medya yorumu','Yazan kişi olayı görmemiş.'],['Kulis bilgisi','Siyasi rakiplerin söylentisi, belgesi yok.'],['Gazete kupürü','Haber tek bir isimsiz kaynağa dayanıyor.'],['Geçmiş teftiş raporu','Önceki yıl sorun bulunmamış, bu olayı kapsamıyor.']];
+let n=0;SOR.forEach(x=>x[2].forEach(d=>{if(!d[3]&&ADS.includes(d[0])){const y=YEM[n++%6];d[0]=y[0];d[1]=y[1]}}))})();
+</script>
+<script>
+/* ===== Kariyer sırası ===== */
+[['Kaymakam Vekili','Yüksekova Kaymakamlığı',8],['Kaymakam (Asil)','Merzifon Kaymakamlığı',24],['Vali Yardımcısı','Bursa Valiliği',36],['Vali','Malatya Valiliği',54],['Büyükşehir Valisi','İstanbul Valiliği',66]]
+.forEach(([rankTitle,location,reqMonths],i)=>Object.assign(CAREER_KADEMELER[i],{rankTitle,location,reqMonths}));
+Object.assign(IL[2],{y:['Osmangazi','Nilüfer','Yıldırım','İnegöl','Gemlik','Mudanya'],p:['Otomotiv Yan Sanayi OSB','Şehir Hastanesi Ek Bloku','Nilüfer Çayı Islahı']});
+const iu=ilUygula;ilUygula=()=>{iu();if(gameState.rankLevel===2)gameState.departmentHeads.forEach(h=>h.title=h.title.replace('İlçe','İl'))};
+/* Yetki sınırları */
+const ih0=ihale;ihale=id=>{const r=gameState.rankLevel;if(r===0)return toast('Vekil kaymakam büyük ihale sonuçlandıramaz. Asaletinizi bekleyin.');
+ if(r===2&&gameState.rel.bakanlik<40&&gameState.devlet<60)return toast('Vali onay vermedi: saygınlık veya Bakanlık ilişkisi yetersiz.');ih0(id)};
+const dg0=degistir;degistir=id=>{if(gameState.rankLevel===0)return toast('Vekil kaymakam müdür görevden alamaz.');dg0(id)};
+</script>
+</body></html>
