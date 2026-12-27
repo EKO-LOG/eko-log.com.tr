@@ -9183,6 +9183,215 @@ X('gib_pres',[
          ['Güvenli veri odasında denetimli erişim öner',-4,0,0,7,1,'Veriye denetimli erişim.'],['Adları silip dosyayı gönder',0,2,1,-8,11,'Kişiler veriden tanındı.'],['Talebi tümden reddet',0,-4,0,-3,3,'Araştırmacılar veriye ulaşamıyor.'],['İlçe düzeyini birleştirip toplulaştırılmış veri ver',-2,1,0,4,1,'Toplu veri paylaşıldı.'],['Üst makam isterse tam veri verilebileceğini söyle',0,0,4,-10,8,'Veride ayrıcalık iddiası.']]]]);
         })();
 
+        /* ===== ZOR SENARYOLAR · 9. TAKSİT ===== */
+        (function(){
+        function Z(k,desc,list){
+            ROLES_DATA[k].desc=desc;
+            list.forEach(s=>SCENARIOS[k].push({title:s[0],description:s[1],options:s[2].map(o=>({text:o[0],effects:{budget:o[1],approval:o[2],influence:o[3],reputation:o[4],crisis:o[5]},headline:o[6]}))}));
+        }
+        Z('b_13','Kamu alımlarında eşit rekabeti gözetirsiniz: süreler, itirazlar ve acil ihtiyaçlar aynı dosyada çarpışır.',[
+        ['Tek firmaya uyan şartname','Okul yemeği ihalesinin şartnamesi tek firmaya uyuyor. İptal edilirse 40 bin öğrencinin yemeği haftalarca aksayacak.',[
+         ['Düzeltici karar ve kısa süreli geçici tedarik öner',-6,-1,-2,7,3,'Şartname düzeltiliyor.'],['Yemek aksamasın diye itirazı reddet',0,3,4,-9,5,'Tek firmalı ihale onaylandı.'],['İhalenin tümden iptalini öner',-2,-9,-2,3,9,'Okullarda yemek krizi.'],['Teknik bilirkişiden şartname görüşü iste',-4,-2,0,5,4,'Şartname bilirkişide.'],['Firmadan fiyat indirimi isteyip geçir',4,1,2,-7,4,'İndirimle kapanan itiraz.']]],
+        ['Aşırı düşük teklif','En düşük teklif diğerlerinin yarısı. Büyük tasarruf sağlıyor, ama işçilik maliyetini karşılamıyor gibi.',[
+         ['Maliyet bileşenlerini tek tek açıklattır',-3,0,0,7,2,'Teklif sahibinden açıklama.'],['Ucuz diye doğrudan kabul et',8,2,1,-6,9,'Yarım kalan iş riski.'],['Açıklama istemeden ele',-6,0,0,-7,6,'Elenen firma yargıda.'],['Kabulü ek teminat şartına bağlamayı öner',2,0,1,-2,5,'Ek teminatlı teklif.'],['İşçi haklarına ilişkin taahhüt iste',0,3,0,1,4,'İşçilik taahhüdü istendi.']]],
+        ['Deprem sonrası davet','Acil konut yapımı davet usulüyle yapılmış. Aynı usulle, acil olmayan bir sosyal tesis de araya eklenmiş.',[
+         ['Acil kalemleri ve eklenen tesisi ayrı ele al',-2,1,-2,8,3,'Acil usulde ayrım.'],['Afet koşulu diye hepsini uygun bul',0,3,6,-10,6,'Afet usulüne sığınan proje.'],['Tüm sözleşmenin iptalini iste',-4,-11,-3,0,10,'Konut yapımı durdu.'],['Konutlar sürsün, tesis için inceleme başlatılsın',-3,2,-3,6,2,'Sosyal tesis incelemede.'],['Teslim sonrasına kadar dosyayı beklet',0,0,2,-6,7,'İhale dosyası bekliyor.']]]]);
+        Z('b_18','Sanayi teşviklerini ve teknoloji yatırımlarını değerlendirirsiniz: yerli üretim hedefi ile kamu kaynağının güvenliği arasında seçim yaparsınız.',[
+        ['Yerli çip hayali','Büyük teşvik isteyen yerli çip girişimi stratejik; ancak prototip verileri abartılı görünüyor.',[
+         ['Ödemeyi bağımsız testle doğrulanan aşamalara bağla',-4,0,-1,7,2,'Aşamalı teşvik.'],['Teşvikin tamamını hemen ver',-12,6,5,-6,7,'Dev teşvik, belirsiz ürün.'],['Projeyi reddet',4,-5,-4,-1,5,'Girişim yurt dışına bakıyor.'],['Üniversiteyle ortak doğrulama öner',-5,2,0,5,1,'Üniversite devrede.'],['Raporu olumlu tarafa yuvarla',-6,2,4,-11,9,'Abartılı veri ortaya çıktı.']]],
+        ['Teşvik aldı, taşınıyor','Teşvik alan yabancı yatırımcı, ek destek verilmezse 1.500 kişilik fabrikayı başka ülkeye taşıyacağını söylüyor.',[
+         ['Taahhüt ve geri ödeme şartlarını hukukla birlikte hatırlat',-2,-1,-2,6,5,'Yatırımcıya taahhüt hatırlatması.'],['Ek desteği koşulsuz öner',-11,5,3,-5,3,'Baskıya teşvik.'],['İstihdam şartlı, sınırlı destek görüşülsün',-6,3,1,2,2,'Şartlı destek masada.'],['Gitmesine izin ver, teşviki geri iste',5,-9,-3,1,9,'Fabrikada işten çıkarma.'],['İşçiler için alternatif yatırımcı araştır',-5,1,-1,4,4,'Devralacak firma aranıyor.']]],
+        ['Sanayi bölgesi ve yeraltı suyu','Yeni organize sanayi bölgesi iş getirecek; ovadaki kuyular ise şimdiden çekiliyor.',[
+         ['Su bütçesi ve geri kazanım şartı koy',-5,0,-1,7,2,'Sanayiye su şartı.'],['Yer seçimini hemen onayla',4,6,5,-7,9,'Ovada su endişesi.'],['Projeyi reddet',0,-7,-6,2,6,'Sanayi yatırımı durdu.'],['Az su tüketen sektörlerle sınırla',-2,1,-2,5,1,'Sektör sınırlaması.'],['Su etüdünü onaydan sonraya bırak',1,3,3,-6,8,'Etütsüz onay.']]]]);
+        Z('b_19','Elektronik haberleşmeyi düzenlersiniz: güvenlik, mahremiyet ve iletişim özgürlüğü aynı teknik kararda birleşir.',[
+        ['Abone verisi satışta','Bir operatörün milyonlarca abone verisi internette satılıyor. Operatör “eski veri” diyor; duyuru panik yaratabilir.',[
+         ['Örneklemi doğrulayıp abonelerin bilgilendirilmesini iste',-4,-2,0,8,2,'Abonelere uyarı.'],['Operatörün açıklamasını kabul et',1,0,2,-10,9,'Veriler güncel çıktı.'],['Doğrulamadan ağır ceza öner',3,4,-3,-5,5,'Ceza delilsiz bulundu.'],['Adli mercilere ve veri koruma kurumuna bildir',-3,1,-1,6,3,'İki kurum devrede.'],['Sızıntı bağlantılarını engelletip duyuru yapma',-2,0,1,-4,7,'Sessiz engelleme.']]],
+        ['Afette baz istasyonu','Depremde hatlar çöktü. Operatörler kapasite paylaşımını ticari gerekçeyle ağırdan alıyor.',[
+         ['Acil ulusal dolaşımı zorunlu tutmayı öner',-5,6,-3,6,-3,'Ortak şebeke açıldı.'],['Gönüllü anlaşmayı bekle',0,-9,2,-6,11,'Enkaz altından arama yok.'],['Mobil istasyonları kamu kaynağıyla gönder',-10,4,0,3,1,'Seyyar istasyonlar yolda.'],['Öncelikli hattı yalnız ekiplere ayır',-2,-6,1,1,5,'Vatandaş ulaşamıyor.'],['Zorunlu paylaşımı bedeli sonra hesaplanmak üzere uygula',-4,4,-2,5,0,'Bedeli sonra, hat şimdi.']]],
+        ['Erişim engeli baskısı','Bir platformda hem gerçek dolandırıcılık ilanları hem de kamuya ilişkin eleştiriler var. Tümünün kapatılması isteniyor.',[
+         ['Yalnız hukuka aykırı içeriklere hedefli tedbir öner',-3,2,-4,8,2,'Hedefli tedbir.'],['Platformun tümünü kapatmayı destekle',0,-11,7,-9,9,'Platform erişime kapandı.'],['Yargı kararı şartını yazılı hatırlat',-1,1,-6,7,3,'Hukuki şart notu.'],['Bant daraltma gibi ara çözüm öner',0,-7,4,-8,7,'Yavaşlatma tartışması.'],['Platformdan süreli kaldırma taahhüdü iste',-2,0,0,4,3,'Platforma süre.']]]]);
+        Z('b_20','İş ve meslek danışmanlığı ile istihdam programlarını yürütürsünüz: her kontenjan bir ailenin geçimi, her ölçüt bir adalet tartışmasıdır.',[
+        ['500 kontenjan, 6.000 başvuru','Geçici istihdam programında yer az. Muhtarlar ve yerel yöneticiler isim listeleri gönderiyor.',[
+         ['Açık ölçüt ve noter kurasıyla seçim öner',-3,1,-6,9,3,'Kurayla istihdam.'],['Gelen listelere öncelik ver',0,-7,8,-11,9,'Torpil iddiası.'],['Hane geliri puanlamasını yayımla',-4,3,-3,7,2,'Puan listesi açıklandı.'],['Başvuru sırasına göre al',0,-4,0,-2,5,'Kuyrukta bekleyenler kazandı.'],['Kararı komisyona bırakıp karışma',0,0,1,-4,6,'Ölçütsüz seçim.']]],
+        ['Kâğıt üstünde istihdam','Teşvik alan bir firma eski işçilerini çıkarıp yeni girişmiş gibi gösteriyor olabilir. Firma ilçenin ana işvereni.',[
+         ['Giriş çıkış kayıtlarını eşleştirip denetime sevk et',-4,0,-2,8,3,'Teşvik kayıtları incelemede.'],['Kayıtlar tutuyor deyip geç',2,1,3,-8,6,'Sahte istihdam sürdü.'],['Teşviki hemen topluca kes',5,-6,-3,0,9,'Firmada toplu çıkarma sinyali.'],['İşçilerle gizli görüşme yap',-3,1,0,5,3,'İşçiler anlattı.'],['Firmayı gayriresmî uyar',0,0,2,-9,5,'Uyarı, deliller kayboldu.']]],
+        ['Fabrika kapanıyor','800 kişi işsiz kalacak. Elinizde ya hızlı kısa kurslar ya da uzun ama nitelikli bir dönüşüm programı var.',[
+         ['İşveren talebini ölçüp iki aşamalı program kur',-8,3,0,7,1,'İki aşamalı dönüşüm.'],['Herkese aynı kısa kursu aç',-4,5,3,-6,6,'Sertifika var, iş yok.'],['Yalnız uzun programı başlat',-7,-6,-1,3,7,'İşçiler aylarca bekleyecek.'],['Başka illere yerleştirme desteği öner',-5,-5,0,1,5,'Göç tartışması.'],['İşveren bulununcaya dek bekle',0,-8,-2,-7,10,'İlçede umutsuzluk.']]]]);
+        })();
+
+        /* ===== SENARYO ARTIRIMI · 10. TAKSİT ===== */
+        (function(){
+        function Z(k,list){
+            list.forEach(s=>SCENARIOS[k].push({title:s[0],description:s[1],options:s[2].map(o=>({text:o[0],effects:{budget:o[1],approval:o[2],influence:o[3],reputation:o[4],crisis:o[5]},headline:o[6]}))}));
+        }
+        Z('a_bel',[
+        ['Akıllı kart verisi','Toplu taşıma kartlarının hareket verisi sızdı. Kimin nereye gittiği izlenebiliyor; sistem kapanırsa 300 bin yolcu etkilenecek.',[
+         ['Sızan servisi kapat, geçici biletle devam et',-6,-4,0,6,2,'Kart sisteminde geçici dönem.'],['Sistemi açık tutup sessizce yama yap',-2,3,1,-9,10,'Sızıntı gizlendi mi?'],['Yolculara açıkça bildir, şifreleri yenilet',-4,-2,-1,8,3,'Belediyeden veri uyarısı.'],['Tüm sorumluluğu yazılım firmasına yükle',0,0,0,-4,6,'Firma-belediye kavgası.'],['Bağımsız güvenlik denetimi bitene dek bekle',-5,0,0,1,7,'Denetim sürerken veri açık.']]],
+        ['Başkanın yeğeni sınavda','Zabıta alımında yakın akrabanız en yüksek puanı gerçekten aldı. Muhalefet ilanı bekliyor.',[
+         ['Sınav kayıtlarını bağımsız heyete açıp atamayı beklet',-3,0,-1,8,3,'Sınav kayıtları incelemede.'],['Hak etti diyerek hemen ata',0,-6,2,-7,7,'Belediyede akraba ataması.'],['Akrabadan çekilmesini iste',0,3,0,-3,2,'Birinci aday geri çekildi.'],['Tüm sınavı iptal et',-5,-5,-2,1,5,'Sınav herkes için iptal.'],['İlanı sessizce ertele',0,-2,0,-6,6,'Sonuçlar nerede?']]],
+        ['Canlı yayında su zehirlenmesi iddiası','Bir video musluk suyundan zehirlenme olduğunu söylüyor. İlk numuneler temiz, hastanelerde ise başvurular artmış.',[
+         ['Sonuçları yayımla, riskli mahalleye tankerle su gönder',-7,4,0,7,-2,'Tanker ve şeffaf veri.'],['Video yalan diye sert açıklama yap',0,-2,1,-8,10,'Açıklama tepki çekti.'],['Tüm şebekeyi kapat',-10,-10,-2,0,8,'Şehir susuz.'],['Sağlık müdürlüğüyle ortak kaynak araştırması başlat',-4,0,1,6,3,'Ortak saha araması.'],['Kesin sonuca dek konuşma',0,-6,-1,-5,9,'Belediye sessiz.']]]]);
+        Z('a_maa',[
+        ['Sınıf grubundan görüntü','Bir öğretmenin gizlice çekilmiş videosu yayıldı. Görüntü kesik; öğrenci de öğretmen de linç altında.',[
+         ['Görüntünün tamamını ve tanıkları incele, iki tarafı koru',-4,-2,0,8,2,'Videoda inceleme.'],['Kamuoyu baskısıyla açığa alma öner',0,6,1,-7,6,'Kesik görüntüyle karar.'],['Videoyu çeken öğrenciye ceza iste',0,-5,0,-5,7,'Öğrenci hedefte.'],['Platformdan kaldırma için resmî başvuru iste',-2,2,0,4,0,'Görüntü kaldırılıyor.'],['Olayı okulun kendi içinde çözmesine bırak',0,0,1,-6,8,'Okul olayı kapattı.']]],
+        ['Bağış zorunluluğu','Okul kayıt için “gönüllü bağış” topluyor. Bu parayla ısınma ve temizlik karşılanıyor.',[
+         ['Zorlamayı durdur, ödenek açığını yazılı bildir',-5,3,-2,8,2,'Kayıtta bağışa son.'],['Isınma için gerekli diye görmezden gel',2,-5,1,-9,5,'Parayla kayıt iddiası.'],['Müdür hakkında doğrudan ceza teklif et',0,3,-2,-2,5,'Müdür soruşturmada.'],['Toplanan paraların iadesini iste',-6,6,-1,3,6,'Okulda kaynak krizi.'],['Bağışın gönüllü olduğunu ilan ettir ve izle',-1,1,0,2,3,'Bağışa yazılı güvence.']]],
+        ['Yurtta gece','Özel bir yurtta yangın çıkışı kilitli. Kapatılırsa 120 öğrenci sınav haftasında açıkta kalacak.',[
+         ['Çıkışı hemen açtır, nöbetçi koy, süre ver',-3,1,0,4,2,'Yurtta acil tedbir.'],['Yurdu bu gece boşaltıp kamu yurduna taşı',-9,-4,0,5,3,'Öğrenciler nakledildi.'],['Yazılı uyarıyla yetin',0,1,1,-10,12,'Kilitli çıkış uyarıyla geçti.'],['Sınav haftası bitince kapatma öner',0,3,0,-7,10,'Riskli yurt açık.'],['İtfaiye ve valilikle ortak karar iste',-2,-1,-3,4,5,'Ortak heyet yurtta.']]]]);
+        Z('a_sgm',[
+        ['Yapay zekâ teşhisi','Acilde kullanılan karar destek yazılımı bir hastayı düşük riskli gösterdi; hasta kaybedildi. Aynı yazılım 12 hastanede.',[
+         ['Riskli modülü durdur, hekim değerlendirmesine dön',-5,-1,0,7,1,'Yazılım modülü durdu.'],['Tek vaka diyerek kullanıma devam öner',2,0,2,-9,9,'İkinci vaka endişesi.'],['Hekimi tek sorumlu say',0,2,0,-7,6,'Hekim mi, yazılım mı?'],['Geçmiş kayıtları geriye dönük taratın',-8,0,0,6,3,'Binlerce kayıt taranıyor.'],['Üretici raporunu bekle',0,-1,0,-4,7,'Karar firmaya kaldı.']]],
+        ['Salgın sayıları','İlçede vaka artışı görülüyor; turizm sezonu açılıyor. Yöneticiler raporun “netleşmesini” istiyor.',[
+         ['Bulguyu belirsizliğiyle birlikte hemen bildir',-2,-4,-6,8,2,'Erken salgın uyarısı.'],['Sezon sonrasına bırak',4,3,6,-11,12,'Gecikmiş salgın raporu.'],['Sessizce test sayısını artır',-6,0,1,0,4,'Testler artırıldı.'],['Tüm ilçeye karantina öner',-9,-11,-4,0,5,'İlçe kapatıldı.'],['Bakanlık epidemiyoloji ekibi çağır',-4,-1,-2,6,3,'Uzman ekip sahada.']]],
+        ['Organ listesi baskısı','Nüfuzlu bir hastanın öne alındığı iddiası var. Tıbbi aciliyet notu sonradan değiştirilmiş.',[
+         ['Sistem kayıtlarını korumaya alıp bağımsız kurul iste',-4,1,-5,9,4,'Organ listesi incelemede.'],['Hekim notunu yeterli say',0,-5,4,-9,6,'Listede ayrıcalık iddiası.'],['Nakli durdurmayı öner',0,-6,-2,-3,9,'Nakil tartışması.'],['Savcılığa acil bildirim yap',-2,2,-6,6,7,'Dosya adliyede.'],['Gizlilik gerekçesiyle kimseyi dinleme',0,0,2,-7,7,'Kapalı dosya eleştirisi.']]]]);
+        Z('a_msk',[
+        ['Algoritmanın yanlış alarmı','Yeni tarama modeli yurt dışından para alan binlerce öğrenci ailesini “riskli” işaretledi.',[
+         ['İnsan incelemesi olmadan işlem yapılmasını durdur',-5,4,-1,8,-1,'Modele insan denetimi.'],['Listedekilerin tümü için bildirim hazırla',0,-10,1,-6,9,'Aileler mağdur.'],['Eşiği sessizce yükselt',-1,0,0,-4,5,'Model ayarı değişti.'],['Modeli tamamen kapat',3,1,-3,-2,8,'Tarama boşluğu.'],['Örneklemle hata oranını ölçüp kurula sun',-4,0,0,7,3,'Hata oranı kurulda.']]],
+        ['Müttefikten liste','Yabancı bir birim, delil paylaşmadan bir iş insanının varlığı için acil tedbir istiyor. Geciktirmek iş birliğini zedeleyebilir.',[
+         ['İç hukukta yeterli şüphe için ek bilgi iste',-2,1,-4,8,4,'Delil şartı.'],['Listeyi esas alıp tedbir öner',0,-3,7,-6,6,'Delilsiz dondurma tartışması.'],['Talebi tümden reddet',0,2,-7,-2,5,'İş birliğinde gerilim.'],['Kendi veri tabanından hızlı ön analiz yap',-4,0,1,6,2,'Ulusal ön analiz.'],['Kişiyi gayriresmî uyar',0,0,0,-12,11,'Varlıklar kaçırıldı.']]],
+        ['İhbarcı banka çalışanı','Bir çalışan iç kayıtları izinsiz kopyalayıp size getirdi. Bilgiler büyük bir ağı gösteriyor.',[
+         ['Aynı kayıtları yasal yoldan resmen talep et',-3,0,0,8,4,'Kayıtlar resmî yoldan istendi.'],['Kopyaları doğrudan rapora koy',0,3,0,-7,8,'Delilin yolu tartışmalı.'],['Belgeleri iade edip kulak asma',0,-2,1,-6,9,'İhbar yok sayıldı.'],['Çalışanı koruma yollarına yönlendirip ön inceleme aç',-4,2,-1,6,2,'İhbarcıya yönlendirme.'],['Bankayı arayıp doğrulat',0,0,2,-10,10,'İhbarcı açığa çıktı.']]]]);
+        Z('a_gum',[
+        ['Sistem fidye kilidinde','Gümrük beyan sistemi saldırıyla durdu. Kâğıtla işlem hızlı açılır ama kaçakçılığa kapı aralar.',[
+         ['Riskli eşyayı tutup düşük riskliye kâğıtla geçiş ver',-5,1,0,5,2,'Kapıda kademeli işlem.'],['Sistem gelene dek kapıyı kapat',-8,-10,-2,1,8,'Ticaret durdu.'],['Herkese kâğıtla hızlı geçiş ver',3,6,2,-9,9,'Denetimsiz geçiş.'],['Yedek sistemi kurtarma ekibiyle devreye al',-9,0,0,6,1,'Yedekten dönüş.'],['Fidyenin ödenmesini öner',-12,2,-3,-12,7,'Fidye ödendi iddiası.']]],
+        ['Yaptırımlı yük','Transit konteynerdeki parçalar sivil de askerî de kullanılabilir. Alıcı ülke baskı yapıyor, müttefikler uyarıyor.',[
+         ['Son kullanıcı belgesini doğrulayana dek beklet',-3,0,-2,7,4,'Transit yük beklemede.'],['Transit diye geçir',4,1,3,-8,8,'Tartışmalı parça geçti.'],['Yüke doğrudan el koy',-1,3,-7,0,9,'Diplomatik kriz.'],['Dışişleri ve ilgili kurumdan yazılı görüş iste',-2,-1,1,6,3,'Ortak değerlendirme.'],['Belgesiz sözlü güvenceyi yeterli say',1,0,4,-10,7,'Sözlü güvenceyle geçiş.']]],
+        ['Memurun telefonu','Ekibinizden birinin kaçakçıyla mesajlaştığı ihbarı geldi. Aynı kişi en başarılı yakalamalarınızı yaptı.',[
+         ['Sessizce yetkili birime bildir, hassas görevden ayır',-1,0,0,8,2,'İç güvenlik devrede.'],['Kendisine ihbarı sor',0,0,0,-8,9,'Şüpheli uyarıldı.'],['Ekibin önünde açığa al',0,3,-2,-6,7,'Delilsiz ifşa.'],['Başarısına güvenip ihbarı sakla',0,1,1,-11,10,'İhbar rafa kaldırıldı.'],['Vardiyaları yenile, kayıtları incelemeye al',-4,0,0,5,3,'Kapıda rotasyon.']]]]);
+        })();
+
+        /* ===== SENARYO ARTIRIMI · 11. TAKSİT ===== */
+        (function(){
+        function Z(k,list){
+            list.forEach(s=>SCENARIOS[k].push({title:s[0],description:s[1],options:s[2].map(o=>({text:o[0],effects:{budget:o[1],approval:o[2],influence:o[3],reputation:o[4],crisis:o[5]},headline:o[6]}))}));
+        }
+        Z('a_cev',[
+        ['Sensör verisi oynanmış','Baca ölçüm verileri aylardır sınırın hemen altında. Yazılım kayıtları rakamlara elle müdahale edildiğini düşündürüyor; tesis ilin en büyük vergi mükellefi.',[
+         ['Cihazı ve yazılım kayıtlarını mühürleyip incelet',-4,-1,-3,8,3,'Baca verileri incelemede.'],['Tesisi delil beklemeden kapat',-3,0,-5,-3,9,'Aceleyle kapatma tartışması.'],['Firmadan açıklama isteyip bekle',0,0,2,-6,7,'Firma kayıtları yeniledi.'],['Habersiz bağımsız ölçüm yaptır',-6,2,0,6,2,'Gece ölçümü.'],['Sınır altında diye dosyayı kapat',2,-4,4,-11,8,'Oynanmış veri skandalı.']]],
+        ['Moloz nereye','Deprem sonrası milyonlarca ton moloz hızla kaldırılmalı. En yakın döküm alanı sulak alanın kenarı.',[
+         ['Uzak ama güvenli alanı kullan, süre uzasın',-10,-6,-2,6,3,'Moloz uzağa taşınıyor.'],['Sulak alan kenarına geçici dökülsün',3,4,3,-9,10,'Sulak alana moloz.'],['Geri kazanım tesisi kurup kademeli taşı',-9,-1,0,7,4,'Molozda geri kazanım.'],['Asbest ayrımı yapılmadan hız ver',1,6,2,-10,12,'Tozda asbest endişesi.'],['Ayrımlı ve geçirimsiz geçici alan hazırla',-7,0,-1,4,2,'Geçici güvenli alan.']]],
+        ['Ağaç mı, konut mu','Afet konutu için belirlenen tek düz arazi asırlık bir koruluk. Konteynerde kış geçiren aileler bekliyor.',[
+         ['Koruluğu koruyup yamaçta pahalı zemin hazırla',-11,-5,0,5,4,'Konutlar gecikecek.'],['Koruluğun tamamına izin ver',4,3,5,-8,7,'Asırlık koruluk kesiliyor.'],['Yaşlı ağaç alanını koruyan küçük parsele izin ver',-3,2,1,2,3,'Kısmi koruluk izni.'],['Dağınık boş parselleri kamulaştır',-9,1,-2,4,3,'Parçalı konut planı.'],['Kararı mahkemeye bırakıp bekle',0,-8,-2,-3,9,'Aileler konteynerde.']]]]);
+        Z('a_afd',[
+        ['Sahte yardım çağrıları','Depremde sosyal medyadaki adreslerin bir kısmı sahte; ekipler boş enkazlara gidiyor. Gerçek çağrılar da arada.',[
+         ['Çağrıları gönüllü ve ekiplerle hızlı doğrulama hattında ele',-4,0,0,6,0,'Doğrulama masası.'],['Tüm sosyal medya çağrılarını yok say',0,-8,0,-7,10,'Gerçek çağrılar kaçtı.'],['Her adrese ekip gönder',-9,3,0,0,7,'Ekipler dağıldı.'],['Erişimin yavaşlatılmasını iste',0,-12,2,-10,12,'Afette iletişim kesildi.'],['Muhtar ve mahalle teyidiyle önceliklendir',-2,2,1,3,3,'Sahadan teyit.']]],
+        ['Gönüllü seli','Binlerce gönüllü yolları doldurdu. Deneyimsizler risk altında; geri çevirmek tepki doğuracak.',[
+         ['Beceriye göre kayıt ve yönlendirme noktası kur',-5,1,0,7,1,'Gönüllüye koordinasyon.'],['Tüm yolları gönüllülere kapat',0,-9,1,-4,6,'Gönüllüler geri çevrildi.'],['Herkesi sahaya al',0,6,0,-6,11,'Enkazda kontrolsüz kalabalık.'],['Yalnız sertifikalıları kabul et',0,-4,0,2,5,'Sertifika şartı.'],['Deneyimsizleri lojistikte görevlendir',-3,4,0,4,2,'Depolarda gönüllü gücü.']]],
+        ['Artçıda kurtarma','Güçlü artçı bekleniyor. Enkaz altında konuşan bir çocuk var; ekip çıkmak istemiyor.',[
+         ['Güvenlik noktası ve kısa nöbetle çalışmayı sürdür',-4,3,0,4,4,'Riskli kurtarma sürüyor.'],['Tüm ekibi hemen geri çek',0,-9,0,-2,6,'Kurtarma durdu.'],['Kararı yalnız ekibin gönüllülüğüne bırak',0,2,0,-4,8,'Sorumluluk ekipte.'],['Destek iskelesi kurdurup sonra gir',-7,-2,0,6,3,'Önce tahkimat.'],['Basın izlediği için baskıyla devam ettir',0,4,3,-9,11,'Kamera baskısı.']]]]);
+        Z('a_mlm',[
+        ['Yapay zekâ raporu','Ekibiniz raporu yapay zekâ aracıyla hazırlamış; gizli veriler dışarı yüklenmiş ve iki dayanak uydurma çıkmış.',[
+         ['Raporu geri çek, veri ihlalini bildir, baştan doğrula',-5,-1,-4,9,3,'Rapor geri çekildi.'],['Yalnız hatalı dayanakları sessizce düzelt',0,0,1,-8,8,'Gizli veri dışarıda.'],['Raporu olduğu gibi gönder',1,0,2,-12,11,'Uydurma dayanaklı rapor.'],['Sorumluluğu genç personele yükle',0,0,0,-7,5,'Yardımcı suçlandı.'],['Yazılı kullanım kuralı ve insan denetimi getir, raporu yeniden yaz',-4,1,0,6,2,'Teftişte yeni kural.']]],
+        ['Sponsorlu seminer','Teftiş ettiğiniz kurumun yüklenicisi, yurt dışı bir eğitime tüm masraflarıyla davet ediyor.',[
+         ['Reddet ve daveti yazılı bildir',0,0,-2,8,1,'Davet kayda geçti.'],['Teftiş bitince katıl',0,0,2,-6,4,'Sonradan gelen ödül.'],['Kurum bütçesiyle aynı eğitime katıl',-5,0,0,4,1,'Eğitim kamu bütçesiyle.'],['Katıl, raporu etkilemeyeceğini söyle',3,-4,4,-12,9,'Müfettişe gezi iddiası.'],['Dosyadan çekilip sonra karar ver',-2,0,-3,1,3,'Dosya devri.']]],
+        ['Rakam doğru, iş yanlış','Harcamalar tam mevzuata uygun; ancak alınan 2 milyonluk cihazlar depoda çürüyor.',[
+         ['Verimlilik bulgusu ve kullanım planı öner',-3,2,-1,7,2,'Depodaki cihazlar raporda.'],['Usul uygun diye kapat',0,-2,3,-6,4,'Atıl cihazlara onay.'],['Yetkiliye doğrudan zarar çıkar',4,3,-4,-4,7,'Zarar tespiti tartışmalı.'],['İhtiyacı olan kurumlara devir öner',1,4,1,4,1,'Cihazlar devredilecek.'],['Planlama sürecini geriye dönük incele',-5,0,-2,5,4,'Alım kararı mercekte.']]]]);
+        Z('a_omb',[
+        ['Algoritmik ret','Bir anne, burs başvurusunun otomatik sistemce gerekçesiz reddedildiğini söylüyor. Aynı sistemden yüz binlerce karar çıktı.',[
+         ['Gerekçe ve insan incelemesi hakkını tavsiye et',-4,5,-3,8,3,'Otomatik karara itiraz hakkı.'],['Yalnız bu başvurunun yeniden incelenmesini iste',-1,2,1,1,3,'Tekil çözüm.'],['Teknik konu deyip reddet',0,-7,2,-8,7,'Gerekçesiz ret sürüyor.'],['Sistemin tümden durdurulmasını tavsiye et',-3,0,-6,-2,9,'Burs ödemeleri aksadı.'],['Bağımsız ayrımcılık denetimi iste',-5,2,-2,6,2,'Algoritma denetimi.']]],
+        ['Kendi kurumunuz şikâyette','Bir başvurucu, sizin dosyasını 14 ay beklettiğinizi basına anlattı.',[
+         ['Gecikmeyi kabul et, takvim ve sorumlu açıkla',-3,2,-1,8,0,'Kurumdan özeleştiri.'],['İş yükünü gerekçe gösterip savun',0,-4,0,-4,5,'Savunma ikna etmedi.'],['Dosyayı aceleyle sonuçlandır',0,1,0,-5,6,'Baskıyla gelen karar.'],['Başvurucunun iddiasını yalanla',0,-2,1,-10,9,'Belgeler başvurucuyu doğruladı.'],['Bekleyen tüm eski dosyaları taratıp ek ekip iste',-7,3,-2,6,2,'Eski dosyalar ele alınıyor.']]],
+        ['Sığınma evi adresi','Bir idarenin hatasıyla korunan bir kadının adresi karşı tarafa gitmiş. İnceleme duyurulursa kimliği anlaşılabilir.',[
+         ['Önce koruma makamlarını devreye sok, gizli incele',-4,0,-1,8,-2,'Gizli ve korumalı işlem.'],['Raporu ayrıntılarıyla yayımla',0,2,-3,-10,12,'Rapor kimliği açığa çıkardı.'],['Yargı yolunu gösterip kapat',0,-5,1,-7,9,'Başvuru yönlendirmeyle kapandı.'],['Kimliksiz genel tavsiye yayımla',-2,2,-2,4,3,'Adres güvenliği tavsiyesi.'],['İdareden yalnız açıklama iste',0,0,2,-3,6,'Yanıt bekleniyor.']]]]);
+        })();
+
+        /* ===== SENARYO ARTIRIMI · 12. TAKSİT ===== */
+        (function(){
+        function Z(k,list){
+            list.forEach(s=>SCENARIOS[k].push({title:s[0],description:s[1],options:s[2].map(o=>({text:o[0],effects:{budget:o[1],approval:o[2],influence:o[3],reputation:o[4],crisis:o[5]},headline:o[6]}))}));
+        }
+        Z('b_3',[
+        ['Kripto platformu kilitlendi','Bir platform çekimleri durdurdu; yöneticisinin yurt dışına çıkacağı söyleniyor. Açıklama yaparsanız panik büyüyebilir.',[['Varlık tedbiri için ilgili mercilere acil yazı',-3,3,-1,7,2,'Platforma tedbir talebi.'],['Teyit gelene dek bekle',0,-7,0,-6,10,'Yönetici kayıplarda.'],['Yatırımcıları hemen açıkça uyar',-1,1,-3,4,7,'Kurumdan acil uyarı.'],['Platformla sessiz görüşme yürüt',0,0,2,-8,9,'Kapalı kapı görüşmesi.'],['Teknik ekiple cüzdan hareketlerini izlet',-6,0,0,5,3,'Cüzdanlar izlemede.']]],
+        ['Denetçi de şüpheli','Temiz rapor veren bağımsız denetim şirketi, onlarca halka açık firmanın da denetçisi.',[['Riskli dosyaları örneklemle yeniden incelet',-6,0,-2,7,3,'Denetim raporları mercekte.'],['Şirketin yetkisini hemen kaldırmayı öner',-2,3,-4,0,11,'Borsada denetçi şoku.'],['Tek dosyayla sınırlı tut',1,-2,3,-6,6,'Sistem sorunu atlandı.'],['Koşullu faaliyet ve ikinci imza öner',-3,0,0,4,3,'Denetçiye ikinci imza.'],['Sektör birliğine havale et',0,-1,2,-5,5,'Denetçi kendini denetleyecek.']]]]);
+        Z('b_5',[
+        ['Sahte başkan videosu','Kurum başkanının faiz sözü verdiği sahte bir video yayılıyor; kur dakikalar içinde oynuyor.',[['Hızlı ve kanıtlı yalanlama yayımla',-2,2,0,8,-2,'Sahte video yalanlandı.'],['Teknik analiz bitene dek sus',0,-6,0,-4,11,'Piyasa sahte videoyla çalkalandı.'],['Platformlardan kaldırma iste, açıklama yapma',-1,0,1,-3,6,'Video siliniyor, soru kalıyor.'],['Rezervle anında müdahale öner',-11,1,2,-2,3,'Kura pahalı müdahale.'],['Yalnız bankaları bilgilendir',0,-4,1,-6,8,'Bilgide ayrıcalık iddiası.']]],
+        ['Küçük esnafın kartı','Ödeme kuruluşlarından birinde açık var. Lisans askıya alınırsa 90 bin esnaf tahsilat yapamayacak.',[['Esnafı başka altyapıya geçirirken sınırlı tedbir',-6,0,0,7,2,'Kontrollü geçiş.'],['Lisansı hemen askıya al',0,-10,0,2,9,'POS cihazları sustu.'],['Açığı kapatması için süre ver',0,3,1,-6,8,'Açığa süre.'],['Fonları ayrı hesapta korumaya aldır',-4,2,-1,6,3,'Esnaf parası korumada.'],['Büyük bir kuruluşa devri teşvik et',-3,1,4,-2,4,'Devir pazarlığı.']]]]);
+        Z('b_9',[
+        ['Kâğıt üstünde tamamlanan okul','İzleme sisteminde yüzde 90 görünen yurt inşaatı sahada temel aşamasında.',[['Ödemeyi durdurup saha tespiti iste',-3,-1,-3,8,4,'Yurt inşaatında tespit.'],['Kayıtları sessizce düzelt',0,0,2,-8,6,'Rakamlar gece değişti.'],['Yerel idareden açıklama bekle',0,0,1,-4,7,'Açıklama gecikti.'],['Uydu görüntüsüyle tüm projeleri tarat',-8,1,0,7,3,'Projeler uydudan izleniyor.'],['Yıl sonu harcaması etkilenmesin diye geç',2,0,4,-11,9,'Hayalet yurt skandalı.']]],
+        ['Yapay zekâ bütçesi','Kurumlar aynı işi yapan on ayrı yazılım projesi için ödenek istiyor. Birleştirmek kurum kavgası çıkaracak.',[['Ortak altyapı şartı koy',4,1,-6,7,3,'Kamuda ortak altyapı.'],['Hepsine pay ver',-12,0,5,-6,4,'On kurum on sistem.'],['Güçlü kurumun projesini seç',-4,0,6,-5,5,'Ödenek güçlüye.'],['Pilot sonuçlarına göre aşamalı ödenek',-3,0,0,6,2,'Pilotla ödenek.'],['Tümünü bir yıl ertele',5,-4,-3,-3,6,'Dijital dönüşüm bekliyor.']]]]);
+        Z('b_12',[
+        ['Telefon verisiyle nüfus','Operatör verisi göç hareketlerini anında gösterebilir; mahremiyet itirazı büyük.',[['Toplulaştırılmış veriyle denetimli pilot',-5,0,0,7,2,'Büyük veride pilot.'],['Ayrıntılı veriyi doğrudan al',-3,-7,3,-8,10,'Nüfus takibi iddiası.'],['Projeyi iptal et',2,1,-2,-1,3,'Yenilik rafta.'],['Açık rızalı gönüllü örneklem kullan',-7,3,0,5,1,'Gönüllü veri paneli.'],['Anonim denip incelemesiz kabul et',0,0,2,-7,8,'Anonimlik sorgulanıyor.']]],
+        ['Takvimden önce sızan rakam','Büyüme verisi açıklanmadan bir siyasetçi kürsüde rakamı neredeyse doğru söyledi.',[['Erişim kayıtlarını inceletip duyur',-3,0,-6,9,3,'Sızıntıya soruşturma.'],['Tahmin deyip geç',0,0,4,-8,6,'Rakam nereden biliniyor?'],['Veriyi erken yayımla',-1,2,0,-2,5,'Takvim bozuldu.'],['Ön erişim listesini sessizce daralt',-1,0,0,3,3,'Erişim listesi kısaldı.'],['İsim vererek siyasetçiyi suçla',0,1,-9,-4,9,'Kurum siyasetin ortasında.']]]]);
+        Z('b_13',[
+        ['Danışıklı teklifler','Üç firmanın teklifinde aynı yazım hatası var. İhale ilçenin tek su arıtma tesisi için.',[['Teklif izlerini inceletip Rekabet Kurumuna bildir',-3,0,-2,8,4,'Teklifler mercekte.'],['Yazım hatasıdır deyip geç',1,0,2,-9,6,'Danışıklı ihale iddiası.'],['İhaleyi hemen iptal ettir',-5,-8,0,2,7,'Arıtma tesisi gecikti.'],['Firmalardan açıklama iste',0,0,0,1,4,'Firmalar savunmada.'],['Geçici bakım alımıyla süre kazan',-6,2,0,4,1,'Geçici çözüm, yeni ihale.']]],
+        ['Yasaklı firma yeni adla','İhaleden yasaklı şirketin ortakları yeni bir unvanla teklif vermiş; kâğıtta bağ yok.',[['Ortaklık, adres ve ekipman bağını araştır',-4,0,-1,8,3,'Paravan firma izi.'],['Belgeler tamam diye kabul et',2,0,3,-8,7,'Yasaklı geri döndü.'],['Şüpheyle doğrudan ele',0,2,0,-5,6,'Elenen firma davada.'],['Beyan ve ek belge iste',-1,0,0,3,3,'Ek belge istendi.'],['Mevzuat boşluğu için düzenleme önerisi yaz',-2,1,-2,4,4,'Boşluk raporlandı.']]]]);
+        Z('b_18',[
+        ['Sanayiye siber saldırı','Teşvikli bir savunma tedarikçisinin tasarımları çalınmış; firma duyulmasını istemiyor.',[['Yetkili birimlere bildirip gizli inceleme',-4,0,0,8,2,'Siber olaya müdahale.'],['Firmanın isteğiyle sus',0,0,3,-9,10,'Saklanan sızıntı.'],['Kamuoyuna hemen açıkla',0,1,-6,2,9,'Tasarım hırsızlığı manşette.'],['Sektöre isimsiz teknik uyarı gönder',-2,1,0,5,3,'Sektöre uyarı.'],['Teşviki durdurmayı öner',4,-3,-3,-4,6,'Mağdur firmaya kesinti.']]],
+        ['Test laboratuvarında hatır','Yerli ürün güvenlik testinden kıl payı kaldı; lansman töreni yarın.',[['Törende satışa uygun olmadığını netleştir',-2,-4,-8,9,3,'Lansmanda test notu.'],['Sonucu geçer yaz',0,4,6,-12,11,'Güvensiz ürün piyasada.'],['Töreni ertelet, düzeltme ve yeni test iste',-6,-3,-4,7,2,'Lansman ertelendi.'],['Prototip diye tanıtılmasını öner',-1,1,0,2,4,'Prototip lansmanı.'],['Başka laboratuvarda tekrar ettir',-5,0,2,-4,5,'Sonuç arayışı eleştirildi.']]]]);
+        Z('b_19',[
+        ['Yurt dışı bulut','Kamu hizmeti veren uygulama verileri yurt dışında tutuyor. Engellenirse hastane randevuları aksayacak.',[['Süreli taşıma planı ve ara güvenlik şartı',-5,1,0,7,2,'Veriye taşıma takvimi.'],['Hemen engelle',0,-11,1,-2,10,'Randevu sistemi çöktü.'],['Hizmet aksamasın diye göz yum',2,2,1,-8,7,'Veriler sınır dışında.'],['Geçici kamu altyapısına aktar',-11,2,0,4,3,'Acil veri taşıma.'],['Taahhüt mektubunu yeterli say',0,0,3,-6,6,'Kâğıt üstünde güvence.']]],
+        ['Dolandırıcı aramalar','Kurum numarası taklit edilerek yaşlılar dolandırılıyor. Sert filtre gerçek aramaları da kesecek.',[['Operatörlere doğrulamalı arayan kimliği şartı',-6,5,-1,7,0,'Sahte aramaya kalkan.'],['Tüm yurt dışı aramaları engelle',0,-9,0,-3,8,'Gurbetçiler ulaşamıyor.'],['Yalnız uyarı kampanyası yap',-3,1,0,-2,6,'Kampanya yetmedi.'],['Riskli numaraları süreli ve itiraz yollu engelle',-4,3,0,5,2,'Ölçülü engelleme.'],['Operatörlerin gönüllü önlemini bekle',0,-5,2,-5,8,'Dolandırıcılık sürüyor.']]]]);
+        Z('b_20',[
+        ['Algoritma iş eşliyor','Yeni eşleştirme sistemi 50 yaş üstünü ve kadınları bazı ilanlarda geride sıralıyor.',[['Sıralamayı durdur, denetleyip düzelt',-5,3,-2,8,1,'Eşleştirmede denetim.'],['Sistem tarafsız deyip sürdür',0,-7,1,-9,9,'Algoritmada ayrımcılık.'],['Yaş ve cinsiyet alanını sil, sonucu ölçme',-2,1,0,-3,5,'Yüzeysel düzeltme.'],['Danışman onayını zorunlu kıl',-4,2,0,5,2,'Son söz danışmanda.'],['Eski elle eşleştirmeye dön',-7,-4,-1,1,5,'Başvurular birikti.']]],
+        ['Sahte iş ilanı','Kurum sitesindeki yurt dışı iş ilanı için aracılar para topluyor. İlanı veren firmanın belgeleri tam görünüyor.',[['İlanı askıya al, başvuranları uyar, firmayı doğrula',-3,1,0,8,2,'Şüpheli ilan askıda.'],['Belgeler tam diye yayında tut',0,0,1,-10,10,'Kurum ilanıyla dolandırıcılık.'],['Savcılığa bildir, delilleri sakla',-2,2,-1,6,3,'İlan dosyası savcılıkta.'],['İlanı sessizce kaldır',0,0,0,-6,7,'Mağdurlar habersiz.'],['Tüm yurt dışı ilanlarını kapat',0,-8,-2,-1,6,'Gerçek fırsatlar da gitti.']]]]);
+        })();
+
+        /* ===== SENARYO ARTIRIMI · 13. TAKSİT · uluslararası ve ekonomi ===== */
+        (function(){
+        function Z(k,list){
+            list.forEach(s=>SCENARIOS[k].push({title:s[0],description:s[1],options:s[2].map(o=>({text:o[0],effects:{budget:o[1],approval:o[2],influence:o[3],reputation:o[4],crisis:o[5]},headline:o[6]}))}));
+        }
+        Z('a_bel',[
+        ['Kur fırladı, otobüs borcu katlandı','Döviz borcu bir gecede büyüdü. Bilet zammı, hizmet kesintisi ve yeni borç arasında kaldınız.',[['Borcu yeniden yapılandır, tasarrufu açıkla',-4,-2,-1,6,3,'Borç masaya geldi.'],['Bilete yüksek zam yap',8,-11,0,-2,7,'Ulaşıma sert zam.'],['Zam yapma, borcu ötele',-9,5,1,-5,8,'Borç büyüyor.'],['Seferleri azalt',6,-8,0,-3,6,'Duraklarda kuyruk.'],['Merkezden destek için ortak dosya hazırla',0,1,-4,3,4,'Ankara’dan destek arayışı.']]],
+        ['Yabancı fonlu arıtma','Uluslararası hibe arıtmayı bedavaya yakın kuruyor; şartı ihaleye yabancı firmaların da girmesi. Yerli esnaf tepkili.',[['Şartları açıklayıp yerli alt yüklenici payı ara',3,1,-1,6,2,'Hibeli arıtma.'],['Hibeyi reddet',-10,2,-2,-3,6,'Hibe kaçtı.'],['Şartı kâğıtta kabul edip yerliye yönlendir',5,4,2,-11,9,'Hibe şartı ihlali.'],['Meclis onayı ve kamuoyu görüşü al',-2,3,0,4,3,'Hibe mecliste.'],['Sessizce imzala',7,-4,1,-5,6,'Gizli anlaşma iddiası.']]]]);
+        Z('a_maa',[
+        ['Sınıfta göçmen gerilimi','Kalabalık bir okulda veliler göçmen öğrencilerin ayrı sınıfa alınmasını istiyor; çocuklar arasında kavga çıktı.',[['Karma sınıfı koru, dil ve rehberlik desteği ekle',-6,-3,-1,8,2,'Okulda uyum planı.'],['Ayrı sınıf öner',0,6,2,-10,8,'Ayrımcılık iddiası.'],['Kavgaya karışanlara ceza ile yetin',0,0,0,-4,6,'Kök sorun sürüyor.'],['Veli, öğretmen ve uzman masası kur',-3,1,0,4,2,'Okulda ortak masa.'],['Olayı kayda geçirme',0,0,1,-7,9,'Kayıtsız kavga.']]],
+        ['Yurt dışı protokollü okul','Yabancı destekli bir okulda ders programının bir bölümü onaysız. Müdahale diplomatik tepki doğurabilir.',[['Onaysız içeriği belgeleyip düzeltme süresi ver',-2,1,-1,6,3,'Programa süre.'],['Okulu hemen kapat',0,2,-7,-2,10,'Diplomatik gerilim.'],['Protokol hatırına dokunma',0,-2,5,-8,6,'Ayrıcalıklı okul.'],['Dışişleriyle ortak görüş iste',-1,0,-2,4,3,'Konu iki bakanlıkta.'],['Sözlü uyarıyla yetin',0,0,2,-6,5,'Uyarı havada kaldı.']]]]);
+        Z('a_sgm',[
+        ['İlaç ambargosu','Tedarik krizinde bir hastane eşdeğer olmayan ilacı onamsız kullanmış. Başka seçenek de sınırlıydı.',[['Kullanımı kayıt ve onam düzenine bağlat, hastaları izlet',-4,0,-1,7,2,'İlaçta onam şartı.'],['Hekimlere ceza öner',0,-4,0,-3,7,'Hekimler tepkili.'],['Kriz koşulu deyip kapat',0,1,2,-8,6,'Onamsız ilaç sineye çekildi.'],['Ulusal stok paylaşımı için acil yazı',-5,2,-2,5,0,'Stok paylaşımı.'],['Hastalara bildirim yapılmasını iste',-2,-5,-2,6,5,'Hastalar bilgilendirildi.']]],
+        ['Sağlık turizmi ölümü','Yabancı bir hasta özel klinikte öldü. Sektör döviz getiriyor; ülkesi açıklama istiyor.',[['Kayıtları korumaya alıp bağımsız inceleme aç',-4,-1,-2,8,3,'Ölüm incelemede.'],['Sektör zarar görmesin diye sessizce kapat',3,0,4,-11,9,'Yabancı basında skandal.'],['Kliniği delilsiz kapat',0,3,-3,-3,6,'Klinik mühürlendi.'],['Aileye ve elçiliğe süreç bilgisi ver',-2,1,-1,5,1,'Elçiliğe bilgi.'],['Aracı şirketleri de kapsama al',-6,0,-2,6,4,'Aracı ağına teftiş.']]]]);
+        Z('a_msk',[
+        ['Gri liste tehdidi','Uluslararası değerlendirme yaklaşıyor. Sayıları yükseltmek için zayıf dosyaların da gönderilmesi isteniyor.',[['Nitelik ölçütünü koruyup eksikleri dürüstçe raporla',-2,0,-5,8,4,'Dürüst öz değerlendirme.'],['Zayıf dosyaları topluca gönder',0,-6,5,-9,8,'Sayı için dosya.'],['Riskli sektörlere ek kaynak iste',-9,0,-1,6,1,'Riske odaklı ekip.'],['İstatistiği parlak sun',1,2,4,-11,9,'Şişirilmiş veri.'],['Eski güçlü dosyaları öne çıkar',-1,0,1,-2,4,'Vitrin raporu.']]],
+        ['Yatırımcının parası','Büyük yatırım getiren yabancının fon kaynağı belirsiz. Ekonomi yönetimi hızlı onay bekliyor.',[['Kaynak belgesi tamamlanana dek şerh koy',-2,-2,-6,9,3,'Yatırıma kaynak sorusu.'],['Ekonomi için sorun görme',7,4,6,-10,7,'Şüpheli paraya kapı.'],['Geçici onay, sıkı izleme öner',3,1,2,-3,5,'İzlemeli yatırım.'],['Yabancı birimden bilgi talep et',-3,0,-1,6,4,'Kaynak yurt dışında aranıyor.'],['Dosyayı üst kurula devret',0,0,-2,0,5,'Karar yukarıda.']]]]);
+        Z('a_gum',[
+        ['Ticaret savaşı','Yeni ek vergi gece yürürlüğe girdi. Yoldaki yüzlerce yük eski hesapla sipariş edilmiş.',[['Yürürlük ve yoldaki yük hükümlerini yazılı netleştir',-2,0,-1,7,2,'Kapıda netlik.'],['Hepsine yeni vergiyi uygula',8,-8,1,-3,7,'İthalatçı isyanda.'],['Tanıdık firmalara eski oranı uygula',2,1,3,-12,10,'Kapıda ayrıcalık.'],['Teminatla eşyayı bırak, hesabı sonra kesinleştir',-3,4,0,4,1,'Teminatlı geçiş.'],['Talimat gelene dek tüm işlemi durdur',-5,-9,0,-3,9,'Limanda bekleyiş.']]],
+        ['Komşu kapıda kriz','Karşı ülke kapıyı aniden kapattı; arada canlı hayvan ve insanlar bekliyor.',[['Dışişleriyle temas kur, insani geçiş ve bakım sağla',-7,3,0,6,1,'Arada kalanlara yardım.'],['Kapı açılana dek bekle',0,-7,0,-6,10,'Tampon bölgede dram.'],['Misilleme olarak kapıyı kapat',0,5,-6,-3,11,'Karşılıklı kapanma.'],['Yükleri başka kapıya yönlendir',-4,-2,0,3,4,'Alternatif güzergâh.'],['Kendi yetkinle geçici anlaşma yap',-2,2,-7,-8,8,'Yetki aşımı tartışması.']]]]);
+        Z('a_cev',[
+        ['İhracatçının karbon faturası','Sınırda karbon yükümlülüğü geliyor. Fabrikalar emisyon verisini iyi göstermek için baskı yapıyor.',[['Doğrulanmış ölçüm ve geçiş desteği planla',-7,0,-1,8,2,'Karbona hazırlık.'],['Beyanları olduğu gibi kabul et',3,4,3,-10,8,'İhracatta veri şüphesi.'],['Küçük firmalara ortak ölçüm hizmeti kur',-9,5,0,5,1,'Ortak ölçüm merkezi.'],['Konuyu merkez teşkilata bırak',0,-3,0,-3,6,'İl hazırlıksız.'],['Sert denetimle hemen ceza kes',5,-8,-3,0,7,'Sanayiden tepki.']]],
+        ['Yabancı atık','Geri dönüşüm diye gelen konteynerlerden karışık çöp çıktı; alıcı tesis ilçenin işvereni.',[['İade ve lisans incelemesi başlat',-4,0,-2,8,3,'Çöp geri gidiyor.'],['Tesiste ayrıştırılsın diye izin ver',2,2,2,-8,8,'İthal çöp ilçede.'],['Tesisi tamamen kapat',-2,-5,-3,1,7,'İşçiler açıkta.'],['Yük zincirini gümrükle ortak araştır',-5,1,0,6,3,'Atık ağına iz.'],['Ceza kesip atığı bırak',6,-6,1,-6,7,'Ceza var, çöp duruyor.']]]]);
+        Z('a_afd',[
+        ['Yabancı arama ekibi','Uluslararası ekipler havalimanında; akreditasyon ve rehber eksikliği saatler kaybettiriyor.',[['Hızlı kayıt masası ve yerel rehber eşleştir',-4,4,0,7,-2,'Ekipler sahaya.'],['Tam belge bitmeden bırakma',0,-9,0,-3,10,'Ekipler pistte.'],['Kontrolsüz dağılmalarına izin ver',0,3,0,-5,8,'Sahada koordinasyon kaosu.'],['Yalnız tanıdık ülke ekiplerine öncelik ver',0,-2,2,-8,6,'Yardımda ayrım.'],['Askerî nakliyeyle bölgelere paylaştır',-8,3,-2,4,0,'Ekipler bölgelere uçtu.']]],
+        ['Sınır ötesi baraj','Komşu ülkedeki barajdan su bırakılacağı bilgisi gayriresmî geldi. Resmî teyit yok.',[['Resmî teyit isterken riskli köyleri hazırla',-5,-1,-1,7,1,'Sınırda hazırlık.'],['Teyitsiz bilgiyle hiçbir şey yapma',0,0,0,-8,11,'Uyarı kulak arkası.'],['Tüm vadiyi boşalt',-10,-8,0,0,5,'Vadi tahliyede.'],['Halka hemen duyur',-1,0,-4,2,7,'Sınırda panik.'],['Kendi ekibinle akışı yerinde izlet',-4,0,0,3,4,'Nehirde gözetleme.']]]]);
+        Z('a_mlm',[
+        ['Dış krediyle metro','Kredi veren kuruluş ile ulusal ihale kuralları çelişiyor; ödeme durursa proje yarıda kalacak.',[['Çelişkiyi hukuki görüşle raporla, riskli kalemi ayır',-3,0,-1,8,2,'Kredi dosyasında görüş.'],['Kredi şartı deyip bulgu yazma',2,1,4,-8,5,'Denetimsiz kredi.'],['Tüm ödemelerin durdurulmasını öner',-2,-8,-4,0,10,'Metro durdu.'],['Kredi kuruluşuyla ortak açıklığa kavuşturma iste',-3,1,0,4,3,'Masada iki taraf.'],['Yetkiliyi kusurlu bulup geç',0,2,-2,-5,6,'Tek isme fatura.']]],
+        ['Tasarruf genelgesi','Kurum kâğıt üzerinde tasarruf etmiş, ama harcamaları başka kalemlere ve vakfa kaydırmış.',[['Kaydırılan harcamaları tek tek izle',-5,1,-3,8,3,'Tasarrufun perde arkası.'],['Kalemler uygun diye onayla',1,0,3,-9,6,'Göstermelik tasarruf.'],['Yöneticiye doğrudan soruşturma iste',0,3,-6,-2,7,'Kuruma soruşturma.'],['Genelgedeki boşluğu da raporla',-2,0,-1,5,2,'Boşluk gündemde.'],['Seneye düzeltilsin diye not düş',0,0,2,-4,4,'Sorun ertelendi.']]]]);
+        Z('a_omb',[
+        ['Vize aracısı mağdurları','Binlerce kişi yetkili aracı firmanın randevu karaborsasından şikâyetçi; asıl karar yabancı temsilciliklerde.',[['Yetki alanını açıklayıp idareye denetim tavsiye et',-2,3,-1,7,2,'Randevu aracılarına mercek.'],['Yabancı ülke işi deyip reddet',0,-8,0,-5,6,'Başvurular geri çevrildi.'],['Temsilcilikleri sert dille suçla',0,6,-8,-4,8,'Diplomatik rahatsızlık.'],['Dışişlerine ortak çözüm önerisi sun',-3,2,1,4,1,'Ortak çözüm arayışı.'],['Yalnız kamuoyu duyurusu yap',-1,1,0,-2,4,'Duyuruyla yetinildi.']]],
+        ['Emekliye geç giden ödeme','Döviz kuru farkı yüzünden yurt dışı emeklileri eksik ödeme alıyor; telafi bütçeyi zorluyor.',[['Hesap yöntemini açıklatıp telafi tavsiye et',-5,6,-4,8,3,'Emeklilere telafi tavsiyesi.'],['Kur riski kişinindir deyip reddet',3,-8,3,-7,6,'Emekliler mahkemede.'],['İleriye dönük düzeltme öner, geçmişi bırak',-2,1,1,-1,4,'Yarım çözüm.'],['Etki hesabı isteyip karar ver',-3,0,0,5,3,'Hesap isteniyor.'],['Konuyu yargıya bırak',0,-4,0,-3,4,'Top yargıda.']]]]);
+        })();
+
+        /* ===== SENARYO ARTIRIMI · 14. TAKSİT · insan ve etik ===== */
+        (function(){
+        function Z(k,list){
+            list.forEach(s=>SCENARIOS[k].push({title:s[0],description:s[1],options:s[2].map(o=>({text:o[0],effects:{budget:o[1],approval:o[2],influence:o[3],reputation:o[4],crisis:o[5]},headline:o[6]}))}));
+        }
+        Z('b_3',[
+        ['Dosyada kendi paranız','Eşinizin, haberiniz olmadan, incelediğiniz şirketin hissesini aldığını öğrendiniz.',[['Hemen beyan edip dosyadan çekil',-1,0,-2,9,1,'Uzmandan çıkar beyanı.'],['Hisseyi sattırıp sus',0,0,0,-8,8,'Sessiz satış iz bıraktı.'],['Küçük tutar deyip devam et',1,-3,1,-10,7,'Uzmanın eşi hissedar.'],['Beyan et, kararı amire bırak',0,0,0,7,2,'Karar amirde.'],['Rapor bitince beyan et',0,0,1,-6,6,'Geç gelen beyan.']]],
+        ['Mobbing ve imza','Müdürünüz sizi toplantılarda küçük düşürüyor ve eksik bulduğunuz bir raporu imzalamanızı istiyor.',[['Teknik itirazı yazıya dök, mobbing kaydı tut',-1,0,-5,8,4,'Yazılı itiraz dosyada.'],['İmzala ve geç',0,0,3,-10,6,'Eksik raporda imzanız.'],['Ekibin önünde tartış',0,0,-7,0,8,'Kurumda kavga.'],['Etik kurula başvur',-2,1,-4,6,5,'Etik kurul devrede.'],['Başka birime tayin iste',0,0,-3,-2,3,'Sorun geride kaldı.']]]]);
+        Z('b_5',[
+        ['Meslektaşın yatırımı','Yakın arkadaşınızın karar haftasında döviz aldığını ekranında gördünüz.',[['Gördüğünü etik birime bildir',0,0,-2,9,3,'Personel işlemi incelemede.'],['Arkadaşını uyar, bildirme',0,0,0,-7,6,'Uyarıyla örtülen işlem.'],['Görmemiş gibi yap',0,0,1,-9,7,'Sessizlik ortaklığı.'],['Arkadaşına kendisinin bildirmesi için bir gün ver',0,0,0,-1,5,'Kendi beyanı bekleniyor.'],['Ofiste açıkça yüzleş',0,-2,-4,-2,8,'Ofiste skandal.']]],
+        ['Fikir sizin, imza başkasının','Aylarca geliştirdiğiniz modeli kıdemliniz kendi adıyla sunmak üzere.',[['Sunumdan önce katkının yazılmasını iste',0,0,-2,5,3,'Ortak imzalı model.'],['Sesini çıkarma',0,0,3,-3,2,'Model başkasının adıyla.'],['Toplantıda sahiplen',0,0,-7,1,8,'Toplantıda imza kavgası.'],['Sürüm kayıtlarıyla daire başkanına git',-1,0,-5,4,5,'Katkı belgelendi.'],['Modelin kritik parçasını sakla',0,-3,-3,-10,9,'Model sunumda çöktü.']]]]);
+        Z('b_9',[
+        ['Hemşehri baskısı','Memleketinizin yatırımı program dışında kalıyor. Aileniz ve vekil arıyor.',[['Aynı puanlamayı uygula, ilişkiyi beyan et',0,-3,-4,9,3,'Uzman hemşehrisine torpil yapmadı.'],['Puanı biraz yükselt',-5,3,6,-10,6,'Puanlamada oynama.'],['Dosyayı başkasına devret',-1,0,-2,6,1,'Tarafsız değerlendirme.'],['Gelecek yıl için söz ver',0,2,3,-7,5,'Tutulacak mı sözü?'],['Baskıyı yazılı kayda geçir',0,-2,-7,7,6,'Siyasi baskı kayıtta.']]],
+        ['Rakamı güzelleştir','Sunumdan bir saat önce başarısız programın grafiğinde başlangıç yılını değiştirmeniz isteniyor.',[['Tam seriyi koyup açıklama ekle',0,0,-4,8,3,'Sunumda tam seri.'],['İstenen yılı seç',0,2,6,-10,7,'Seçmece grafik yakalandı.'],['İki grafiği birlikte sun',-1,0,-1,5,2,'Çift grafik.'],['Grafiği tamamen çıkar',0,0,0,-4,4,'Eksik sunum.'],['Sunuma girmeyeceğini söyle',0,0,-8,3,6,'Uzman masadan kalktı.']]]]);
+        Z('b_12',[
+        ['Basın toplantısında tek soru','Gazeteci sizi köşeye sıkıştırıyor: “Kendiniz bu rakama inanıyor musunuz?” Yöntemde bildiğiniz bir sınırlılık var.',[['Sınırlılığı sade dille açıkla',0,3,-3,8,3,'Uzman sınırları anlattı.'],['“Tamamen kesindir” de',0,-2,3,-9,8,'Kesin denen veri tartışmada.'],['Soruyu yetkiliye yönlendir',0,0,1,0,3,'Soru yetkilide.'],['Kişisel kuşkunu söyle',0,4,-9,-4,10,'Uzmandan şüphe açıklaması.'],['Yazılı yanıt sözü ver',-1,0,0,4,2,'Yazılı yanıt bekleniyor.']]],
+        ['Fazla mesai hatası','Üç gece uyumadan hazırladığınız tabloda hata var; fark eden yok.',[['Hatayı bildirip düzeltme yayımlat',-2,-3,-1,8,3,'Düzeltme yayımlandı.'],['Sessizce veri tabanını değiştir',0,0,0,-11,8,'İzsiz değişiklik.'],['Kimse görmezse bırak',0,0,0,-7,7,'Hatalı tablo dolaşımda.'],['Amire söyle, kararı ona bırak',0,0,-1,4,4,'Karar amirde.'],['Sonraki bültende dipnotla düzelt',-1,0,0,1,4,'Dipnotta düzeltme.']]]]);
+        Z('b_13',[
+        ['Eski işvereniniz','Kuruma girmeden önce çalıştığınız firma itirazda bulundu; dosya size verildi.',[['İlişkiyi bildirip çekil',-1,0,-1,9,1,'Uzman dosyadan çekildi.'],['Tarafsız kalırım deyip incele',0,-2,1,-8,7,'Eski firmasına bakan uzman.'],['Lehine olmasın diye sert davran',0,0,0,-5,6,'Aşırı sertlik itirazı.'],['Yalnız teknik not ver, karara karışma',0,0,0,0,4,'Sınırlı katkı.'],['Firmadan bilgi iste',0,0,2,-9,8,'Özel temas iddiası.']]],
+        ['Kahve daveti','İtiraz sahibi “sadece anlatmak için” kurum dışında buluşmak istiyor.',[['Reddedip yazılı başvuruya yönlendir',0,-1,-1,8,1,'Temas kayıtlı kanaldan.'],['Buluş ama not tut',0,0,1,-6,6,'Dışarıda görüşme.'],['Kurumda tutanaklı görüşme öner',-1,2,0,6,1,'Tutanaklı dinleme.'],['Yanıt verme',0,-2,0,0,3,'Başvurucu yanıtsız.'],['Amirinle birlikte dışarıda buluş',0,0,2,-3,5,'Lokantada kurul.']]]]);
+        Z('b_18',[
+        ['Kurucu eski hocanız','Teşvik başvurusu üniversiteden hocanızın girişimi; proje zayıf.',[['Bağı beyan edip bağımsız hakem iste',-3,0,-1,9,2,'Hocanın projesi hakemde.'],['Hatır için olumlu yaz',-7,2,3,-10,7,'Hocaya teşvik.'],['Olumsuz yazıp gerekçeyi açıkla',0,-1,-2,4,3,'Gerekçeli ret.'],['Eksikleri özel olarak anlat',0,0,1,-7,5,'Başvurana özel ders.'],['Herkese açık geri bildirim ve ikinci tur öner',-2,3,0,5,1,'Girişimlere ikinci tur.']]],
+        ['Saha gezisinde ikram','Denetlediğiniz firma otel, yemek ve ulaşımı ayarlamış.',[['Masrafı kurum kurallarıyla kendin karşıla',-3,0,-1,8,1,'Ziyarette mesafe.'],['Hepsini kabul et',3,-4,3,-11,8,'Denetime firma oteli.'],['Yalnız ulaşımı kabul et',1,0,1,-4,4,'Firma aracıyla denetim.'],['Ziyareti iptal et',-2,0,-3,0,5,'Saha görülmedi.'],['İkramı raporda açıkça belirt',0,0,0,1,3,'İkram kayıtta.']]]]);
+        Z('b_19',[
+        ['Arkadaşın numarası','Bir arkadaşınız kendisini rahatsız eden numaranın sahibini sistemden bakmanızı istiyor.',[['Reddedip başvuru ve kolluk yolunu anlat',0,0,-1,8,0,'Sistem kişisel işe açılmadı.'],['Bir kereliğine bak',0,0,0,-12,11,'Yetkisiz sorgu kayıtta.'],['Meslektaşından bakmasını iste',0,0,0,-11,10,'İki kişilik ihlal.'],['Birlikte resmî başvuru hazırla',-1,2,0,5,1,'Resmî başvuru.'],['Konuyu geçiştir',0,-2,0,0,3,'Arkadaş yalnız kaldı.']]],
+        ['Sektöre transfer teklifi','İncelediğiniz operatör size iki kat maaşlı iş öneriyor.',[['Teklifi bildirip dosyadan çekil',-1,0,-1,9,1,'Transfer teklifi beyanda.'],['Rapor bitene dek sakla',0,0,1,-10,8,'Gizli iş görüşmesi.'],['Kabul edip raporu yumuşat',6,-6,4,-13,11,'Rapor ve maaş pazarlığı.'],['Yazılı ve gerekçeli reddet',0,0,0,7,2,'Teklife ret.'],['Sonra görüşelim de',0,0,2,-6,6,'Açık kapı.']]]]);
+        Z('b_20',[
+        ['Ağlayan başvurucu','Şartı bir puanla kaçıran bekâr bir baba kayıtta küçük bir değişiklik istiyor.',[['Kaydı değiştirmeden diğer destekleri araştır',-3,3,0,7,2,'Başka destek bulundu.'],['Puanı düzelt',-2,4,0,-11,8,'Kayıtta oynama.'],['Kurallar böyle deyip gönder',0,-5,0,0,4,'Kapıdan dönen baba.'],['Ölçütteki sorunu yazılı öneri yap',-1,2,-2,6,3,'Ölçüt tartışmaya açıldı.'],['Kendi cebinden yardım et',0,2,0,-3,3,'Kişisel yardım.']]],
+        ['İşverenin şartı','İşveren yalnız “genç ve bekâr” aday istediğini sözlü söylüyor; 40 kişilik ilan.',[['Ayrımcı şartı reddedip yasal ölçüt iste',0,1,-3,9,4,'İlanda ayrımcılığa ret.'],['Listeyi isteğe göre süz',0,-6,3,-11,9,'Kurumda gizli eleme.'],['İlanı yayımla, seçimi işverene bırak',0,-2,2,-6,6,'Göz yumulan ayrımcılık.'],['Başvuruları izleyip raporla',-2,1,0,3,4,'Seçim izlemede.'],['İlanı tümden reddet',0,-5,-3,0,6,'40 iş kaçtı.']]]]);
+        })();
+
         const CRISES_GENERIC = [
           ['Gizli yazışmalar basına sızdı','SON DAKİKA: {u} bünyesindeki gizli yazışmalar sosyal medyada yayılıyor. Muhalefet açıklama bekliyor.',[
             ['Soruşturma başlat, sızıntıyı yapan memuru açıkla',-1,2,3,2,-2,'{u} sızıntısı için resmi soruşturma başlatıldı.'],
@@ -10344,6 +10553,81 @@ X('gib_pres',[
                 if (el) el.innerText += '\n• Tamamlanan dönem hedefi: ' + (this.goalsDone || 0) + '/' + ((this.goals || []).length) + '\n• Kurulda geçen gündem: ' + (this.meetingPassTotal || 0);
             };
         })();
+
+        /* ===== DERİNLİK PAKETİ: bilgi toplama, kişiler, rapor masası, karne ===== */
+        (function(P){
+        const eski={start:P.startGame,load:P.loadEvent,sec:P.makeChoice,ay:P.nextTurn,son:P.finishTerm};
+        const $=id=>document.getElementById(id), sin=v=>Math.max(0,Math.min(100,v));
+        const KISI={amir:['Amiriniz','influence'],basin:['Gazeteci','reputation'],halk:['Vatandaş temsilcisi','approval']};
+        const sifirla=g=>{g.D={iz:[],guven:{amir:50,basin:50,halk:50},rapor:{},hukuk:50,kamu:50,siyaset:50,bak:{}};};
+        const O=(text,b,a,i,r,c,headline)=>({text,effects:{budget:b,approval:a,influence:i,reputation:r,crisis:c},headline});
+        P.startGame=function(){sifirla(this);return eski.start.apply(this,arguments);};
+        P.loadEvent=function(){
+            if(!this.D) sifirla(this);
+            eski.load.call(this);
+            if($('active-event-card').innerHTML.includes('game.makeChoice(')) this.panel();
+        };
+        P.panel=function(){
+            const D=this.D, kart=$('active-event-card'), dug=(f,t)=>'<button onclick="game.'+f+'" class="p-2 rounded-lg border border-slate-600 text-slate-200 text-xs">'+t+'</button>';
+            const d=document.createElement('div'); d.className='space-y-2 pt-3 text-xs text-slate-300';
+            d.innerHTML='<div class="grid grid-cols-3 gap-2">'+Object.keys(KISI).map(k=>'<div class="p-2 rounded-lg bg-slate-900/60 text-center">'+KISI[k][0]+'<br><b>Güven '+D.guven[k]+'</b></div>').join('')+'</div>'+
+              '<div class="grid grid-cols-3 gap-2">'+dug("incele('uzman')",'🔎 Bilirkişi (₺3B)')+dug("incele('saha')",'🚶 Saha (₺2B)')+dug('raporAc()','📝 Rapor masası')+'</div><div id="ek-bilgi"></div>';
+            kart.appendChild(d); D.bak={};
+        };
+        P.incele=function(t){
+            const D=this.D, ucret=t==='uzman'?3:2;
+            if(D.bak[t]) return;
+            if(this.stats.budget<ucret) return this.showModal('Yetersiz Bütçe','Bu inceleme için bütçe yok.');
+            this.stats.budget-=ucret; D.bak[t]=true; this.updateUI();
+            const o=this.currentEvent.options, key=t==='uzman'?'crisis':'approval';
+            let i=o.reduce((m,x,n)=>(x.effects[key]||0)>(o[m].effects[key]||0)?n:m,0);
+            if(Math.random()<0.2) i=(i+1)%o.length;
+            const p=document.createElement('p'); p.className='p-2 rounded-lg border border-slate-700';
+            p.textContent=(t==='uzman'?'Bilirkişi notu (yanılabilir): en yüksek kriz riski '+(i+1)+'. seçenekte görünüyor.':'Saha izlenimi (yanılabilir): halk '+(i+1)+'. seçeneğe daha yakın.');
+            $('ek-bilgi').appendChild(p);
+        };
+        P.makeChoice=function(i){
+            const D=this.D, ev=this.currentEvent, o=ev.options[i], e=o.effects;
+            Object.keys(KISI).forEach(k=>D.guven[k]=sin(D.guven[k]+Math.round((e[KISI[k][1]]||0)*1.5)));
+            D.hukuk=sin(D.hukuk+(e.reputation||0)); D.kamu=sin(D.kamu+(e.approval||0)/2-(e.crisis||0)/2); D.siyaset=sin(D.siyaset+(e.influence||0));
+            D.iz.push(this.month+'. ay · '+ev.title+' → '+o.text);
+            return eski.sec.call(this,i);
+        };
+        P.nextTurn=function(){
+            const D=this.D;
+            Object.keys(KISI).forEach(k=>{
+                const v=D.guven[k], f=v>=70?1:v<=25?-1:0; if(!f) return;
+                const ef={}; ef[KISI[k][1]]=3*f; this.applyEffects(ef);
+                this.headlines.unshift({date:this.month+'. Ay / '+this.year,text:KISI[k][0]+(f>0?' arkanızda duruyor.':' size karşı cephe aldı.')});
+            });
+            return eski.ay.apply(this,arguments);
+        };
+        P.raporAc=function(){
+            if(this.D.rapor[this.month+'-'+this.year]) return this.showModal('Rapor Masası','Bu ay kurula rapor sundunuz.');
+            const k=(v,t)=>'<label class="block p-1"><input type="checkbox" value="'+v+'"> '+t+'</label>';
+            const s=(id,a)=>'<select id="'+id+'" class="w-full p-2 rounded bg-slate-900 border border-slate-700">'+a.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join('')+'</select>';
+            $('ek-bilgi').innerHTML='<div class="p-3 rounded-lg border border-slate-600 space-y-2"><b>Delil seçin</b><div id="r-delil">'+k(1,'Resmî kayıt ve belgeler')+k(1,'İmzalı tutanak')+k(1,'İlgilinin yazılı savunması')+k(-2,'Kulaktan duyulan iddia')+k(-2,'Sosyal medya paylaşımı')+'</div><b>Dayanak</b>'+
+              s('r-dayanak',[['0','Seçiniz'],['2','İlgili mevzuat maddesi ve olayla bağlantısı'],['0','Genel kamu yararı ifadesi'],['-1','Eski bir raporun kalıbı']])+'<b>Teklif</b>'+
+              s('r-teklif',[['0','Seçiniz'],['o','Delille orantılı tedbir ve izleme'],['a','En ağır yaptırım'],['k','Dosyanın kapatılması']])+
+              '<button onclick="game.raporSun()" class="w-full p-2 rounded-lg bg-red-800 text-white font-bold">Kurula sun</button></div>';
+        };
+        P.raporSun=function(){
+            const D=this.D, sec=[...document.querySelectorAll('#r-delil input:checked')];
+            const puan=sec.reduce((t,x)=>t+Number(x.value),0)+Number($('r-dayanak').value)+($('r-teklif').value==='o'?2:-1)+(D.bak.uzman?1:0);
+            const ok=puan>=6; D.rapor[this.month+'-'+this.year]=true; D.hukuk=sin(D.hukuk+(ok?8:-6));
+            this.applyEffects(ok?{reputation:5,influence:4,crisis:-4}:{reputation:-4,crisis:3});
+            D.iz.push(this.month+'. ay · Rapor '+(ok?'onaylandı':'iade edildi'));
+            this.updateUI(); $('ek-bilgi').innerHTML='';
+            this.showModal(ok?'Kurul raporu onayladı':'Kurul raporu iade etti', ok?'Delil, dayanak ve teklif birbirini tutuyor.':'Eksik veya zayıf delil, belirsiz dayanak ya da ölçüsüz teklif var. Bilirkişi görüşü de raporu güçlendirir.');
+        };
+        P.finishTerm=function(){
+            eski.son.call(this);
+            const D=this.D;
+            $('modal-body').textContent+='\n\nHukuka uygunluk: '+Math.round(D.hukuk)+'/100\nKamu yararı: '+Math.round(D.kamu)+'/100\nSiyasi destek: '+Math.round(D.siyaset)+'/100\n'+
+              Object.keys(KISI).map(k=>KISI[k][0]+' güveni: '+D.guven[k]).join('\n')+
+              '\n\nSon kararlarınız:\n'+(D.iz.slice(-8).join('\n')||'Henüz karar yok.');
+        };
+        })(GameEngine.prototype);
 
         const game = new GameEngine();
         window.onload = () => { game.init(); };
