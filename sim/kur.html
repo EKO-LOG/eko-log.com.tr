@@ -64,6 +64,10 @@
                 <p class="text-xs text-slate-400">Şirket modeliniz günlük operasyonlarınızı, risklerinizi ve özel avantajlarınızı belirler.</p>
             </div>
 
+            <p class="p-3 rounded-xl border border-amber-500/20 bg-amber-500/10 text-xs text-amber-400">⚠️ Bu bir eğitim oyunudur. Gümrük vergisi, navlun, sigorta, fiyat ve risk oranlarının çoğu varsayımsaldır; gerçek işlemde kullanmayın.</p>
+            <input type="text" id="seedInput" placeholder="Senaryo kodu (isteğe bağlı, örn. SINIF-A)" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-white">
+            <label class="block text-xs text-slate-300">Zorluk (gider ve riskler)<select id="diffInput" class="w-full mt-1 bg-slate-950 border border-slate-800 rounded-lg p-2"><option value="normal">Normal</option><option value="easy">Kolay (yarısı)</option><option value="hard">Zor (1,5 katı)</option></select></label>
+            <label class="flex gap-2 text-xs text-slate-300"><input type="checkbox" id="allOpenInput"> Tüm özellikler baştan açık olsun</label>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div onclick="selectCompanyType('exporter')" class="border border-slate-800 hover:border-sky-500 bg-slate-950/60 hover:bg-slate-800/40 p-5 rounded-2xl cursor-pointer transition-all space-y-3 group">
                     <div class="flex justify-between items-center">
@@ -135,8 +139,9 @@
 
     <!-- Main Panel -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full flex-grow space-y-6">
-        <nav class="grid grid-cols-3 gap-2 text-sm font-bold">
+        <nav class="grid grid-cols-2 sm:grid-cols-2 gap-2 text-sm font-bold">
             <button id="btn-trade" onclick="showTab('trade')" class="py-2.5 rounded-xl border border-slate-800">Ticaret</button>
+            <button id="btn-finance" onclick="showTab('finance')" class="py-2.5 rounded-xl border border-slate-800">Finans</button>
             <button id="btn-edu" onclick="showTab('edu')" class="py-2.5 rounded-xl border border-slate-800">Eğitim</button>
             <button id="btn-report" onclick="showTab('report')" class="py-2.5 rounded-xl border border-slate-800">Rapor</button>
         </nav>
@@ -185,7 +190,7 @@
             </div>
         </div>
 
-        <div id="guideBox"></div>
+        <p id="levelText" class="text-xs text-sky-300"></p><div id="guideBox"></div><div id="newsBox"></div><div id="dayBox"></div><div id="decisionBox"></div><div id="reviewBox"></div><div id="disputeBox" class="space-y-2"></div>
         <div id="tab-trade" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
             <div class="lg:col-span-8 space-y-8">
                 <div class="glass-card rounded-2xl p-6 shadow-2xl">
@@ -238,8 +243,10 @@
             <div class="lg:col-span-4 space-y-8">
                 <div class="glass-card rounded-2xl p-6 shadow-2xl">
                     <h2 class="text-base font-bold text-white pb-3 border-b border-slate-800"><span class="text-sky-400" aria-hidden="true">💸</span> Tahsilat Bekleyenler</h2>
-                    <div id="receivableList" class="mt-4 space-y-2 text-xs"></div>
+                    <label class="flex gap-2 mt-3 text-xs text-slate-400"><input type="checkbox" id="creditIns" onchange="gameState.creditIns=this.checked;save()"> Yeni riskli satışlarda alacak sigortası (prim ülke riskine göre; teminat %90)</label><div id="receivableList" class="mt-4 space-y-2 text-xs"></div><div id="walletBox" class="mt-3 space-y-2 text-xs"></div>
                 </div>
+                <div class="glass-card rounded-2xl p-6 text-xs space-y-2"><h2 class="text-base font-bold text-white">📨 Alıcı Talebi</h2><div id="requestBox" class="space-y-2"></div></div>
+                <div class="glass-card rounded-2xl p-6 text-xs space-y-2"><h2 class="text-base font-bold text-white">🏦 Banka Kredisi</h2><div id="loanBox" class="space-y-2"></div></div>
                 <div class="glass-card rounded-2xl p-6 shadow-2xl">
                     <div class="flex items-center justify-between pb-4 border-b border-slate-800">
                         <h2 class="text-base font-bold text-white flex items-center gap-2">
@@ -264,6 +271,7 @@
                 </div>
             </div>
         </div>
+    <section id="tab-finance" class="max-w-xl mx-auto space-y-6 hidden"></section>
     <section id="tab-edu" class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start hidden"><!--EDU-->
                 <div class="glass-card rounded-2xl p-6 shadow-2xl"><h2 class="text-base font-bold text-white pb-3 border-b border-slate-800">🧩 Vaka Görevleri</h2><div id="vakaBox" class="mt-4 space-y-2 text-xs"></div></div><div class="glass-card rounded-2xl p-6 shadow-2xl"><h2 class="text-base font-bold text-white pb-3 border-b border-slate-800">🛃 İthalat Vergisi Hesaplama</h2><div id="impBox" class="mt-4 space-y-2 text-xs"></div></div>
                 <div class="glass-card rounded-2xl p-6 shadow-2xl"><h2 class="text-base font-bold text-white pb-3 border-b border-slate-800">💱 İhracat Bedeli ve Döviz Satışı</h2><div id="fxBox" class="mt-4 space-y-2 text-xs"></div></div>
@@ -301,9 +309,12 @@
         <section id="tab-report" class="max-w-xl mx-auto hidden"><!--REP-->
                 <div class="glass-card rounded-2xl p-6 shadow-2xl">
                     <button onclick="showReport()" class="text-base font-bold text-white"><span class="text-emerald-400" aria-hidden="true">📊</span> Performans Raporunu Göster</button>
-                    <div id="reportBox" class="mt-3 space-y-1.5 text-xs"></div>
+                    <div id="reportBox" class="mt-3 space-y-1.5 text-xs"></div><div id="cardBox" class="mt-4 text-xs space-y-1"></div><div id="plBox" class="mt-4 text-xs space-y-2"></div><div id="chartBox" class="mt-4"></div>
                 </div>
+<div class="glass-card rounded-2xl p-6 text-xs space-y-2"><h2 class="text-base font-bold text-white">📦 Konteyner: LCL mi FCL mi?</h2><div id="boxEx" class="space-y-2"></div></div><div class="glass-card rounded-2xl p-6 text-xs space-y-2"><h2 class="text-base font-bold text-white">🧾 Fatura ve Çeki Listesi Doldur</h2><div id="invEx" class="space-y-2"></div></div><div class="glass-card rounded-2xl p-6 text-xs space-y-2"><h2 class="text-base font-bold text-white">🛂 Gümrük Beyannamesi (ithalat)</h2><div id="decEx" class="space-y-2"></div></div>
+<details class="glass-card rounded-2xl p-6 mt-4 text-xs"><summary class="text-base font-bold text-white">👩‍🏫 Eğitmen Paneli</summary><p class="text-slate-400 mt-2">Öğrencilerin gönderdiği metinleri buraya yapıştırın (birden fazlası bir arada olabilir).</p><textarea id="codes" rows="5" class="w-full mt-2 bg-slate-950 border border-slate-800 rounded-lg p-2 text-white"></textarea><button onclick="addCodes()" class="text-sky-400">Ekle</button> <button onclick="clearClass()" class="text-slate-400 ml-3">Listeyi temizle</button><div id="classBox" class="mt-3 space-y-1"></div></details>
 </section>
+<details class="glass-card rounded-2xl p-4 text-xs"><summary class="text-sm font-bold text-amber-400">⚠️ Oranlar varsayımsaldır: tümünü gör</summary><div id="ratesBox" class="mt-3 space-y-1 text-slate-300"></div></details>
     </main>
 
     <!-- Modal -->
@@ -327,7 +338,7 @@
                     <input type="number" id="tradeAmount" min="10" step="10" value="100" oninput="calculateTradeCost()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm font-semibold text-white">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Taşıma Şekli</label>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1.5">Tedarikçiyle teslim şekli (Incoterms® 2020)</label><select id="incoterm" onchange="calculateTradeCost()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200"></select><p id="termNote" class="text-xs text-slate-400 mt-1 mb-3"></p><label class="block text-xs font-semibold text-slate-400 mb-3">Tedarikçi<select id="supplier" onchange="calculateTradeCost()" class="w-full mt-1 bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200"><option value="safe">Referanslı firma (kusur riski %2)</option><option value="cheap">Yeni firma, %10 ucuz (kusur riski %20)</option></select></label><label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Taşıma Şekli</label>
                     <select id="logisticsType" onchange="calculateTradeCost()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm font-medium text-slate-200"></select>
                 </div>
                 <div>
@@ -338,7 +349,7 @@
                 <div class="flex items-center justify-between bg-slate-950 p-3.5 rounded-xl border border-slate-800">
                     <div>
                         <div class="text-xs font-bold text-white">Nakliyat Sigortası (ICC 'A')</div>
-                        <div class="text-[10px] text-slate-400">Kaza, batma veya ziya durumunda mal değerini %100 öder.</div>
+                        <div class="text-[10px] text-slate-400">Zayi durumunda CIF bedelinin %110’unu öder.</div>
                     </div>
                     <input type="checkbox" id="insuranceToggle" onchange="calculateTradeCost()" class="w-5 h-5 accent-amber-500">
                 </div>
@@ -364,15 +375,16 @@
     <!-- Script Engine -->
     <script>
 const DAILY_COST = 100;
-const RESULT_URL = ''; // Google Apps Script web uygulaması adresi buraya
 const SAVE_KEY = 'dtsm-v2';
-const newState = () => ({ companyType: null, day: 1, capital: 100000, warehouseMax: 500, reputation: 100, inventory: {}, shipments: [], receivables: [], markets: [], fx: { EUR: 1, GBP: 1, USD: 1 }, over: false, log: [], stats: { contracts: 0, spent: 0, sales: 0, duty: 0, penalty: 0, payout: 0, fxDiff: 0, lost: 0, delivered: 0, clean: 0, lc: 0, forward: 0, exam: 0, overhead: 0 }, done: [] });
-const tariff = { coffee: { hs: '0901', duty: 0 }, tech: { hs: '8542', duty: 0.10 }, textile: { hs: '6109', duty: 0.12, pref: true }, boron: { hs: '2528', duty: 0, pref: true }, chemical: { hs: '2812', duty: 0.065 } };
+const newState = () => ({ companyType: null, day: 1, capital: 100000, warehouseMax: 500, reputation: 100, inventory: {}, shipments: [], receivables: [], markets: [], fx: { EUR: 1, GBP: 1, USD: 1 }, over: false, log: [], stats: { contracts: 0, spent: 0, sales: 0, duty: 0, penalty: 0, payout: 0, fxDiff: 0, lost: 0, delivered: 0, clean: 0, lc: 0, forward: 0, exam: 0, overhead: 0 }, done: [], history: [], pending: null, seed: '', adj: {}, request: null, reviews: [], loan: null, summary: null, allOpen: false, disputes: [], creditIns: false, news: null, wallet: { EUR: 0, GBP: 0 }, pl: {}, trust: {}, difficulty: 'normal', exports: [] });
+const tariff = { coffee: { hs: '0901', duty: 0 }, tech: { hs: '8542', duty: 0.10 }, textile: { hs: '6109', duty: 0.12, pref: true }, boron: { hs: '2528', duty: 0, pref: true }, chemical: { hs: '2812', duty: 0.065 }, nut: { hs: '0802', duty: 0.03, pref: true }, solar: { hs: '8541', duty: 0 } };
 const dutyRate = (id, hasPref) => tariff[id].pref && hasPref ? 0 : tariff[id].duty;
 const currency = { 'Almanya': 'EUR', 'İngiltere': 'GBP', 'ABD': 'USD', 'Hindistan': 'USD' };
 let gameState = newState();
 
 const goodsData = [
+    { id: 'nut', name: 'Fındık İçi', buyCountry: 'Türkiye', sellCountry: 'Almanya', baseBuy: 55, baseSell: 84, isExportGood: true, modes: ['sea','road'], origin: 'eur1', license: false },
+    { id: 'solar', name: 'Güneş Hücresi', buyCountry: 'Çin', sellCountry: 'Almanya', baseBuy: 60, baseSell: 94, isExportGood: false, modes: ['sea','air'], origin: 'mense', license: false },
     { id: 'coffee', name: 'Kahve Çekirdeği', buyCountry: 'Brezilya', sellCountry: 'Almanya', baseBuy: 15, baseSell: 30, isExportGood: false, modes: ['sea','air'], origin: 'mense', license: false },
     { id: 'tech', name: 'Elektronik Parça', buyCountry: 'Çin', sellCountry: 'ABD', baseBuy: 120, baseSell: 180, isExportGood: false, modes: ['sea','air'], origin: 'mense', license: true },
     { id: 'textile', name: 'Yerli Tekstil & Deri', buyCountry: 'Türkiye', sellCountry: 'İngiltere', baseBuy: 20, baseSell: 36, isExportGood: true, modes: ['sea','road','air'], origin: 'eur1', license: false },
@@ -397,8 +409,8 @@ const docs = {
 const payments = {
     pesin:   { name: 'Peşin Ödeme',      price: 0.92, fee: 0,     days: 0,  risk: 0 },
     akredit: { name: 'Akreditif (L/C)',  price: 1.00, fee: 0.015, days: 5,  risk: 0 },
-    vesaik:  { name: 'Vesaik Mukabili',  price: 1.05, fee: 0,     days: 7,  risk: 0.05 },
-    mal:     { name: 'Mal Mukabili',     price: 1.12, fee: 0,     days: 10, risk: 0.12 }
+    vesaik:  { name: 'Vesaik Mukabili',  price: 1.03, fee: 0,     days: 7,  risk: 0.05 },
+    mal:     { name: 'Mal Mukabili',     price: 1.07, fee: 0,     days: 10, risk: 0.12 }
 };
 
 const $ = id => document.getElementById(id);
@@ -421,6 +433,9 @@ function showCompany() {
 function selectCompanyType(type) {
     gameState = newState();
     gameState.companyType = type;
+    gameState.allOpen = $('allOpenInput').checked;
+    gameState.difficulty = $('diffInput').value || 'normal';
+    gameState.seed = $('seedInput').value.trim().toUpperCase() || Math.random().toString(36).slice(2, 8);
     gameState.capital = type === 'exporter' ? 120000 : 100000;
     $('gameLogs').innerHTML = '';
     showCompany(); generateMarketPrices(); updateUI();
@@ -428,11 +443,11 @@ function selectCompanyType(type) {
 }
 function generateMarketPrices() {
     const exporter = gameState.companyType === 'exporter';
-    const vary = base => Math.round(base * (0.9 + Math.random() * 0.2));
+    const vary = (base, k) => Math.round(base * (0.9 + rnd(k) * 0.2));
     gameState.markets = goodsData.filter(g => !exporter || g.isExportGood).map(g => {
-        let currentSell = vary(g.baseSell);
+        let currentSell = Math.round(vary(g.baseSell, 's' + g.id) * (gameState.adj[g.id] || 1) * (gameState.news?.good === g.id ? gameState.news.price : 1));
         if (exporter) currentSell = Math.round(currentSell * 1.15);
-        return { ...g, currentBuy: vary(g.baseBuy), currentSell };
+        return { ...g, currentBuy: vary(g.baseBuy, 'b' + g.id), currentSell };
     });
 }
 function labelCells(id) {
@@ -461,7 +476,7 @@ function fillOrder() {
     calculateTradeCost();
 }
 function updateUI() {
-    renderGuide();
+    renderGuide(); renderDecision(); drawCharts(); renderExtra();
     $('capital').innerText = money(gameState.capital);
     $('currentDay').innerText = gameState.day;
     $('reputation').innerText = '⭐ ' + gameState.reputation;
@@ -484,7 +499,7 @@ function renderShipments() {
     $('shipmentsTableBody').innerHTML = gameState.shipments.length ? gameState.shipments.map(s => `<tr>
         <td class="py-3.5 px-3">${s.goodName} (${s.amount} Adet)</td>
         <td class="py-3.5 px-3">${s.from} ➔ ${s.to}</td>
-        <td class="py-3.5 px-3">${modes[s.type].name} ${s.hasInsurance ? '(Sigortalı)' : ''}</td>
+        <td class="py-3.5 px-3">${modes[s.type].name} · ${s.term || ''} ${s.term === 'DAP' ? '(Risk satıcıda)' : s.hasInsurance ? '(Sigortalı)' : ''}</td>
         <td class="py-3.5 px-3">${s.eta} Gün</td>
         <td class="py-3.5 px-3 text-right">${s.isDelayed ? '<span class="text-amber-400 font-bold">Gecikti</span>' : 'Transit Yolda'}</td></tr>`).join('')
         : '<tr><td colspan="5" class="py-4 text-center text-xs text-slate-500">Aktif sevkiyat yok.</td></tr>';
@@ -496,9 +511,9 @@ function renderInventory() {
     $('inventoryCountBadge').innerText = usedSpace() + ' Ürün';
     const options = Object.entries(payments).map(([k, p]) => `<option value="${k}">${p.name} · fiyat %${Math.round(p.price * 100)} · ${p.days} gün${p.risk ? ' · risk %' + Math.round(p.risk * 100) : ''}${p.fee ? ' · masraf %1,5' : ''}</option>`).join('');
     $('inventoryList').innerHTML = keys.length ? keys.map(id => `<div class="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-2 text-xs">
-        <div class="flex justify-between font-bold text-white"><span>${goodsData.find(g => g.id === id).name}</span><span>${gameState.inventory[id]} Adet</span></div>
-        <div class="flex gap-2"><select id="pay-${id}" class="flex-1 min-w-0 bg-slate-950 border border-slate-800 rounded-lg p-1.5">${options}</select>
-        <button onclick="sellFromInventory('${id}')" class="bg-emerald-500/10 text-emerald-400 px-3 rounded-lg">Sat</button></div>${currency[goodsData.find(g => g.id === id).sellCountry] !== 'USD' ? `<label class="flex gap-2 text-slate-400"><input type="checkbox" id="fwd-${id}"> Forward ile kuru sabitle (%1, vadeli satışta)</label>` : ''}</div>`).join('')
+        <div class="flex justify-between font-bold text-white"><span>${goodsData.find(g => g.id === id).name}</span><span>${gameState.inventory[id]} Adet</span></div><p class="text-slate-400">${goodsData.find(g => g.id === id).sellCountry} ödeme riski: ${riskOf(id) > 1 ? 'yüksek' : riskOf(id) > 0.65 ? 'orta' : 'düşük'} (varsayımsal)</p>
+        <label class="block text-slate-400">Satılacak adet<input type="number" id="qty-${id}" min="1" max="${gameState.inventory[id]}" value="${gameState.inventory[id]}" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-1.5"></label><div class="flex gap-2"><select id="pay-${id}" class="flex-1 min-w-0 bg-slate-950 border border-slate-800 rounded-lg p-1.5">${options}</select>
+        <button onclick="sellFromInventory('${id}')" class="bg-emerald-500/10 text-emerald-400 px-3 rounded-lg">Sat</button></div>${level() >= 2 && currency[goodsData.find(g => g.id === id).sellCountry] !== 'USD' ? `<label class="flex gap-2 text-slate-400"><input type="checkbox" id="fwd-${id}"> Forward ile kuru sabitle (%1, vadeli satışta)</label>` : ''}</div>`).join('')
         : '<div class="py-4 text-center text-xs text-slate-500">Depo boş.</div>';
     keys.forEach(id => { if (picked[id]) $('pay-' + id).value = picked[id]; const h = $('fwd-' + id); if (h) h.checked = !!hedged[id]; });
 }
@@ -515,7 +530,7 @@ function openTradeModal(index) {
     $('logisticsType').value = g.modes[0];
     $('docList').innerHTML = Object.entries(docs).map(([k, d]) => `<label class="flex items-center gap-2 bg-slate-950 border border-slate-800 rounded-lg p-2"><input type="checkbox" id="doc-${k}" onchange="calculateTradeCost()"> <span>${d.name}${d.cost ? ' (' + money(d.cost) + ')' : ''}</span></label>`).join('');
     $('insuranceToggle').checked = false;
-    $('gtip').innerHTML = '<option value="">GTİP pozisyonu seçin…</option>' + [['0901','Kahve'],['2528','Tabii boratlar'],['2812','Ametal halojenürleri ve halojenür oksitleri'],['6109','Tişörtler (örme)'],['8542','Elektronik entegre devreler'],['0902','Çay'],['2529','Feldspat ve flüorspar'],['2810','Bor oksitleri; borik asitler'],['6203','Erkek takım elbise, ceket, pantolon (örme olmayan)'],['8541','Diyot, transistör ve benzeri yarı iletkenler']].sort().map(([c, n]) => `<option value="${c}">${c} · ${n}</option>`).join('');
+    $('gtip').innerHTML = '<option value="">GTİP pozisyonu seçin…</option>' + [['0901','Kahve'],['0802','Diğer sert kabuklu meyveler'],['2528','Tabii boratlar'],['2812','Ametal halojenürleri ve halojenür oksitleri'],['6109','Tişörtler (örme)'],['8542','Elektronik entegre devreler'],['0902','Çay'],['2529','Feldspat ve flüorspar'],['2810','Bor oksitleri; borik asitler'],['6203','Erkek takım elbise, ceket, pantolon (örme olmayan)'],['8541','Diyot, transistör ve benzeri yarı iletkenler']].sort().map(([c, n]) => `<option value="${c}">${c} · ${n}</option>`).join('');
     renderOrderHelp(g);
     calculateTradeCost();
     $('tradeModal').classList.remove('hidden');
@@ -525,17 +540,37 @@ function closeTradeModal() {
     $('tradeModal').classList.add('opacity-0');
     setTimeout(() => $('tradeModal').classList.add('hidden'), 300);
 }
+const termInfo = {
+    FOB: 'Navlun ve sigorta sizde. Risk mal gemiye yüklenince size geçer.',
+    FCA: 'Navlun ve sigorta sizde. Risk mal taşıyıcıya teslim edilince size geçer.',
+    CIF: 'Navlun ve asgari sigorta (ICC C, %110) fiyata dahil. Risk yüklemede size geçer.',
+    CIP: 'Taşıma ve geniş sigorta (ICC A, %110) fiyata dahil. Risk ilk taşıyıcıda size geçer.',
+    DAP: 'Satıcı varış yerine teslim eder. Yolda risk satıcıda, fiyat en yüksek.'
+};
 function quote() {
     const good = gameState.markets[$('selectedGoodIndex').value];
     const amount = Math.max(0, Math.floor(Number($('tradeAmount').value) || 0));
     const type = $('logisticsType').value;
+    const terms = type === 'sea' ? ['FOB', 'CIF', 'DAP'] : ['FCA', 'CIP', 'DAP'];
+    const sel = $('incoterm'), old = sel.value;
+    sel.innerHTML = terms.map(t => `<option value="${t}">${t}</option>`).join('');
+    sel.value = terms.includes(old) ? old : terms[{ FOB: 0, FCA: 0, CIF: 1, CIP: 1, DAP: 2 }[old] || 0];
+    const term = sel.value, buyerPays = term === 'FOB' || term === 'FCA';
+    $('termNote').innerText = termInfo[term] + (type === 'sea' ? ` Yük ${(amount * volume[good.id]).toFixed(1)} m³ · ${amount * volume[good.id] * 200 > 1500 ? 'FCL konteyner daha ucuz' : 'LCL (parsiyel) daha ucuz'}.` : '');
+    $('insuranceToggle').disabled = !buyerPays;
+    if (!buyerPays) $('insuranceToggle').checked = false;
     const hasInsurance = $('insuranceToggle').checked;
     const chosen = Object.keys(docs).filter(k => $('doc-' + k).checked);
-    const goods = good.currentBuy * amount;
-    const shipping = modes[type].cost * amount;
-    const insurance = hasInsurance ? Math.round(goods * 0.05) : 0;
+    // satıcının üstlendiği hizmetler mal fiyatına biner
+    const extra = { CIF: 1.15, CIP: 1.2, DAP: 1.3 }[term] || 0;
+    const goods = Math.round((good.currentBuy * ($('supplier').value === 'cheap' ? 0.9 : 1) + 0) * amount + shipCost(type, good.id, amount) * extra);
+    const shipping = buyerPays ? shipCost(type, good.id, amount) : 0;
+    const insurance = hasInsurance ? Math.round((goods + shipping) * 0.06) : 0;
     const docCost = chosen.reduce((a, k) => a + docs[k].cost, 0);
-    return { good, amount, type, hasInsurance, chosen, goods, shipping, insurance, docCost, total: goods + shipping + insurance + docCost };
+    const cif = goods + shipping + insurance;
+    const insured = hasInsurance || term === 'CIF' || term === 'CIP';
+    const payout = term === 'DAP' ? goods : insured ? Math.round(cif * 1.1) : 0;
+    return { good, amount, type, term, hasInsurance: insured, payout, chosen, goods, shipping, insurance, docCost, cif, total: cif + docCost };
 }
 function calculateTradeCost() {
     const q = quote();
@@ -559,10 +594,9 @@ function orderProblem(q) {
 }
 function maxAmount() {
     const room = gameState.warehouseMax - usedSpace() - inTransit();
-    $('tradeAmount').value = 1;
-    const one = quote();
-    const fixed = one.docCost, unit = one.good.currentBuy * (one.hasInsurance ? 1.05 : 1) + modes[one.type].cost;
-    $('tradeAmount').value = Math.max(0, Math.min(room, Math.floor((gameState.capital - fixed) / unit)));
+    let n = Math.max(0, room);
+    for (; n > 0; n--) { $('tradeAmount').value = n; if (quote().total <= gameState.capital) break; }
+    $('tradeAmount').value = n;
     calculateTradeCost();
 }
 function executeTrade() {
@@ -571,39 +605,43 @@ function executeTrade() {
     if (problem) return alert(problem);
     const gtip = $('gtip').value;
     gameState.capital -= q.total;
-    gameState.stats.contracts++; gameState.stats.spent += q.total;
-    gameState.shipments.push({ goodId: q.good.id, goodName: q.good.name, amount: q.amount, costValue: q.goods, from: q.good.buyCountry, to: q.good.sellCountry,
-        type: q.type, eta: modes[q.type].days, hasInsurance: q.hasInsurance, docs: q.chosen, gtip, cif: q.goods + q.shipping + q.insurance, isDelayed: false, lateFee: false });
+    gameState.stats.contracts++; gameState.stats.spent += q.total; book(q.good.id, 'cost', q.total);
+    gameState.shipments.push({ goodId: q.good.id, goodName: q.good.name, amount: q.amount, costValue: q.goods, term: q.term, payout: q.payout, supplier: $('supplier').value, from: q.good.buyCountry, to: q.good.sellCountry,
+        type: q.type, eta: modes[q.type].days + (q.type === 'sea' ? gameState.news?.delay || 0 : 0), hasInsurance: q.hasInsurance, docs: q.chosen, gtip, cif: q.cif, isDelayed: false, lateFee: false });
     addLog(`${q.good.name} yola çıktı. Taşıma belgesi türü: ${modes[q.type].doc}. Tahmini varış: ${modes[q.type].days} gün.`);
     closeTradeModal(); updateUI();
 }
 function sellFromInventory(goodId) {
-    const qty = gameState.inventory[goodId];
+    const qty = Math.min(gameState.inventory[goodId] || 0, Math.floor(Number($('qty-' + goodId).value) || 0));
     const m = gameState.markets.find(x => x.id === goodId);
-    if (!qty || !m) return;
+    if (qty < 1 || !m) return alert('Geçerli bir adet yazın.');
+    addTrust(goodId, Math.floor(qty / 50));
     const method = $('pay-' + goodId).value, p = payments[method];
     const cur = currency[m.sellCountry];
     const hedged = p.days > 0 && cur !== 'USD' && !!$('fwd-' + goodId)?.checked;
-    const total = Math.round(qty * m.currentSell * p.price * (1 - p.fee - (hedged ? 0.01 : 0)));
-    gameState.inventory[goodId] = 0;
+    const total = Math.round(qty * m.currentSell * (1 + trustOf(goodId) / 1000) * p.price * (1 - p.fee - (hedged ? 0.01 : 0)));
+    gameState.inventory[goodId] -= qty;
     const before = m.currentSell;
     m.currentSell = Math.round(m.currentSell * (1 - 0.25 * Math.min(qty / gameState.warehouseMax, 1)));
     if (before !== m.currentSell) addLog(`📉 Arz arttı: ${m.name} satış fiyatı ${money(before)} → ${money(m.currentSell)}.`);
     if (method === 'akredit') gameState.stats.lc++;
     if (hedged) gameState.stats.forward++;
-    if (p.days === 0) { gameState.stats.sales += total; gameState.capital += total; addLog(`Peşin satış: +${money(total)}`); }
-    else { gameState.receivables.push({ name: m.name, method, total, days: p.days, cur, hedged, rate: gameState.fx[cur] }); addLog(`${p.name} ile satış yapıldı. ${p.days} gün sonra ${money(total)} beklenecek.`); }
+    if (p.days === 0) { receive(total, cur, m.isExportGood, false); book(goodId, 'rev', total); addLog(`Peşin satış: +${money(total)}`); }
+    else { addReceivable({ good: goodId, exp: m.isExportGood, name: m.name, method, total, days: p.days, cur, hedged, rate: gameState.fx[cur] }); addLog(`${p.name} ile satış yapıldı. ${p.days} gün sonra ${money(total)} beklenecek.`); }
     updateUI();
 }
 function collectPayments() {
     gameState.receivables = gameState.receivables.filter(r => {
         if (--r.days > 0) return true;
-        if (Math.random() < payments[r.method].risk) addLog(`❌ <strong>TAHSİL EDİLEMEDİ!</strong> Alıcı ${r.name} bedelini (${money(r.total)}) ödemedi.`);
+        if (rnd('pay' + r.name + r.method) < payments[r.method].risk * hardness() * riskOf(r.good)) {
+            if (r.insured) { const back = Math.round(r.total * 0.9); gameState.capital += back; gameState.stats.sales += back; book(r.good, 'rev', back); addLog(`🛡️ <strong>TAHSİL EDİLEMEDİ!</strong> Alacak sigortası ${money(back)} ödedi.`); }
+            else openDispute('Ödenmeyen bedel: ' + r.name, r.total);
+        }
         else {
             const paid = r.hedged || r.cur === 'USD' ? r.total : Math.round(r.total * gameState.fx[r.cur] / r.rate);
-            gameState.capital += paid;
+            receive(paid, r.cur, r.exp, r.hedged); book(r.good, 'rev', paid);
             const diff = paid - r.total;
-            gameState.stats.sales += paid; gameState.stats.fxDiff += diff;
+            gameState.stats.fxDiff += diff;
             addLog(`💰 Tahsilat: ${r.name} +${money(paid)}${diff ? ` (kur farkı ${diff > 0 ? '+' : '−'}${money(Math.abs(diff))})` : ''}`);
         }
         return false;
@@ -611,36 +649,41 @@ function collectPayments() {
 }
 function fine(amount) { const paid = Math.min(gameState.capital, amount); gameState.capital -= paid; gameState.stats.penalty += paid; }
 function moveRates() {
-    for (const c of ['EUR', 'GBP']) gameState.fx[c] *= 1 + (Math.random() * 0.03 - 0.015);
+    for (const c of ['EUR', 'GBP']) gameState.fx[c] *= 1 + (rnd('fx' + c) * 0.03 - 0.015);
 }
 function checkBankrupt() {
     const cheapest = Math.min(...gameState.markets.map(m => (m.currentBuy + Math.min(...m.modes.map(k => modes[k].cost))) * 10));
-    if (gameState.capital < cheapest && !usedSpace() && !inTransit() && !gameState.receivables.length) {
+    if (gameState.capital + walletValue() < cheapest && !usedSpace() && !inTransit() && !gameState.receivables.length && !gameState.disputes.length && !gameState.exports.length) {
         gameState.over = true;
         addLog('🏚️ <strong>İFLAS!</strong> Yeni sözleşme için sermaye kalmadı. "Sıfırla" ile yeniden başlayın.');
     }
 }
 function nextTurn() {
     if (gameState.over) return alert('Şirket iflas etti. Sıfırla ile yeniden başlayın.');
+    if (gameState.pending) return alert('Önce bekleyen hukuki kararı verin.');
+    if (gameState.reviews.length) return alert('Önce akreditif belgelerini inceleyin.');
+    const startCash = gameState.capital, lastLog = gameState.log[0];
     gameState.day++;
     moveRates();
     addLog(`📅 ${gameState.day}. Gün başladı.`);
     triggerDailyLegalEvents();
     collectPayments();
-    const overhead = Math.min(gameState.capital, DAILY_COST);
+    const overhead = Math.min(gameState.capital, DAILY_COST * hardness());
     gameState.capital -= overhead; gameState.stats.overhead += overhead;
     for (let i = gameState.shipments.length - 1; i >= 0; i--) {
         const s = gameState.shipments[i], mode = modes[s.type];
         const good = goodsData.find(g => g.id === s.goodId);
-        if (!s.held && Math.random() < dailyChance(mode.risk, mode.days)) {
-            if (s.hasInsurance) { gameState.capital += s.costValue; gameState.stats.payout += s.costValue; gameState.stats.lost++; addLog(`🚨 <strong>${mode.accident}!</strong> ${s.goodName} zayi oldu. Sigorta +${money(s.costValue)} ödedi.`); }
-            else { gameState.reputation -= 5; gameState.stats.lost++; addLog(`💥 <strong>${mode.accident}!</strong> ${s.goodName} zayi oldu. Sigortasız zarar: ${money(s.costValue)}`); }
+        if (!s.held && rnd('risk' + s.goodId + s.type) < dailyChance(mode.risk * hardness(), mode.days)) {
+            const back = s.payout ?? (s.hasInsurance ? s.costValue : 0); gameState.stats.lost++;
+            if (back) { gameState.capital += back; gameState.stats.payout += back; book(s.goodId, 'rev', back); addLog(`🚨 <strong>${mode.accident}!</strong> ${s.goodName} zayi oldu. ${s.term === 'DAP' ? 'Risk satıcıda, bedel iadesi' : 'Sigorta'} +${money(back)}.`); }
+            else { gameState.reputation -= 5; addLog(`💥 <strong>${mode.accident}!</strong> ${s.goodName} zayi oldu. Sigortasız zarar: ${money(s.cif || s.costValue)}`); }
             gameState.shipments.splice(i, 1); continue;
         }
-        if (!s.held && !s.isDelayed && Math.random() < dailyChance(mode.delay * (2 - gameState.reputation / 100), mode.days)) {
+        if (!s.held && !s.isDelayed && rnd('late' + s.goodId + s.type) < dailyChance(mode.delay * hardness() * (2 - gameState.reputation / 100), mode.days)) {
             s.eta += 3; s.isDelayed = true; s.lateFee = true; gameState.reputation -= 2;
             addLog(`⏳ <strong>GÜMRÜK DENETİMİ!</strong> ${s.goodName} +3 gün gecikecek.`);
         }
+        if (s.held) { fine(100); addLog(`🏗️ Ardiye: ${s.goodName} $100`); }
         if (--s.eta > 0) continue;
         const missing = requiredDocs(good).filter(k => !s.docs.includes(k));
         if (missing.includes('lisans')) {
@@ -661,6 +704,12 @@ function nextTurn() {
             addLog(`🔎 <strong>YANLIŞ GTİP!</strong> ${s.goodName} için doğru pozisyon ${tariff[s.goodId].hs}. Ceza ${money(penalty)}, +2 gün.`);
             continue;
         }
+        if (!s.lane) {
+            const x = rnd('lane' + s.goodId + s.type);
+            const [lane, wait, cost] = x < 0.6 ? ['Yeşil hat (kontrolsüz)', 0, 0] : x < 0.7 ? ['Mavi hat (sonradan kontrol)', 0, 0] : x < 0.9 ? ['Sarı hat (belge kontrolü)', 1, 0] : ['Kırmızı hat (belge ve fiziki muayene)', 3, 300];
+            s.lane = lane; addLog(`🚦 ${s.goodName}: ${lane}`);
+            if (wait) { fine(cost); s.eta = wait; s.held = true; continue; }
+        }
         // tercihli belge sonradan tamamlandıysa indirim uygulanmaz
         const duty = Math.round((s.cif || s.costValue) * dutyRate(s.goodId, !s.lostPref));
         if (duty > gameState.capital) {
@@ -669,11 +718,12 @@ function nextTurn() {
             else addLog(`🛃 ${s.goodName}: ${money(duty)} gümrük vergisi ödenemedi. Kalan süre: ${6 - s.unpaid} gün.`);
             continue;
         }
-        if (duty) { gameState.capital -= duty; gameState.stats.duty += duty; addLog(`🛃 ${s.goodName} gümrük vergisi: ${money(duty)}`); }
+        if (duty) { book(s.goodId, 'cost', duty); gameState.capital -= duty; gameState.stats.duty += duty; addLog(`🛃 ${s.goodName} gümrük vergisi: ${money(duty)}`); }
         if (s.lateFee) {
             const comp = Math.round(s.costValue * 0.1);
             fine(comp); addLog(`⚖️ Gecikme tazminatı: ${money(comp)}`);
         }
+        if (rnd('def' + s.goodId) < (s.supplier === 'cheap' ? 0.2 : 0.02)) { const bad = Math.round(s.amount * 0.3); s.amount -= bad; openDispute(`Kusurlu mal: ${s.goodName} (${bad} adet ayrıldı)`, Math.round(s.costValue * 0.3)); }
         gameState.stats.delivered++; if (!s.isDelayed) gameState.stats.clean++;
         gameState.inventory[s.goodId] = (gameState.inventory[s.goodId] || 0) + s.amount;
         addLog(`📦 <strong>Teslim alındı:</strong> ${s.goodName} (${s.amount} Adet)`);
@@ -681,22 +731,242 @@ function nextTurn() {
     }
     if (gameState.day % 5 === 0) { generateMarketPrices(); addLog('📈 Pazar fiyatları güncellendi.'); }
     gameState.reputation = Math.max(0, Math.min(100, gameState.reputation));
-    checkBankrupt();
+    tickDisputes(); tickExports(); payLoan(); updateNews(); newRequest(); checkBankrupt(); summarize(startCash, lastLog);
+    gameState.history = [...gameState.history, { c: gameState.capital, e: gameState.fx.EUR, g: gameState.fx.GBP, p: Object.fromEntries(gameState.markets.map(m => [m.id, m.currentSell])) }].slice(-60);
     if (gameState.day % 30 === 0) { addLog('📊 Dönem sonu raporu hazır.'); showReport(); }
     updateUI();
 }
+const decisions = {
+    dump: { title: 'Antidamping soruşturması', options: [['İtiraz et ($500, %60 kazanma)', 'appeal'], ['Önlem vergisini öde ($1.500)', 'pay'], ['Pazardan geri çekil (satış fiyatı %10 düşer)', 'leave']] },
+    env: { title: 'Emisyon cezası bildirimi', options: [['İtiraz et ($500, %60 kazanma)', 'appeal'], ['Cezayı öde ($1.500)', 'pay']] },
+    ip: { title: 'Patent / telif incelemesi', options: [['Hukuk danışmanıyla belge sun ($300)', 'lawyer'], ['Bekle (yoldaki mallar +2 gün)', 'wait']] }
+};
 function triggerDailyLegalEvents() {
-    if (Math.random() >= 0.12) return;
-    const events = [
-        { title: 'Antidamping Davası!', msg: 'Haksız rekabet soruşturması açıldı.', impact: () => { gameState.reputation -= 3; } },
-        { title: 'Gümrük Muafiyeti!', msg: 'Harçlar düşürüldü, iade aldınız.', impact: () => { gameState.reputation += 3; gameState.capital += 1500; } },
-        { title: 'Çevre Hukuku Cezası!', msg: 'Nakliyede emisyon sınırı aşıldı.', needs: () => gameState.shipments.some(x => x.type === 'sea' && !x.held), impact: () => fine(2000) },
-        { title: 'Patent / Telif İncelemesi!', msg: 'Kargolarda lisans denetimi başlatıldı.', needs: () => gameState.shipments.length > 0, impact: () => { gameState.reputation -= 2; } }
-    ];
-    const usable = events.filter(x => !x.needs || x.needs());
-    const e = usable[Math.floor(Math.random() * usable.length)];
-    e.impact();
-    addLog(`⚖️ <strong>${e.title}</strong> ${e.msg}`);
+    if (level() < 3 || rnd('ev') >= 0.12) return;
+    const keys = ['dump', 'bonus'];
+    if (gameState.shipments.some(x => x.type === 'sea' && !x.held)) keys.push('env');
+    if (gameState.shipments.length) keys.push('ip');
+    const key = keys[Math.floor(rnd('evk') * keys.length)];
+    if (key === 'bonus') { gameState.reputation += 3; gameState.capital += 1500; return addLog('⚖️ <strong>Gümrük Muafiyeti!</strong> İade aldınız: $1.500.'); }
+    gameState.pending = { key, good: gameState.markets[Math.floor(rnd('evg') * gameState.markets.length)].id };
+    addLog(`⚖️ <strong>${decisions[key].title}</strong>: kararınız bekleniyor.`);
+}
+function renderDecision() {
+    const p = gameState.pending, box = $('decisionBox');
+    if (!p) { box.innerHTML = ''; return; }
+    box.innerHTML = `<div class="p-4 rounded-xl border border-amber-500/20 bg-amber-500/10 text-sm space-y-2"><p class="font-bold text-white">⚖️ ${decisions[p.key].title} · ${goodsData.find(g => g.id === p.good).name}</p>${decisions[p.key].options.map(([t, v]) => `<button onclick="decide('${v}')" class="block w-full text-left p-2 rounded-lg bg-slate-900 border border-slate-800">${t}</button>`).join('')}</div>`;
+}
+function decide(v) {
+    const p = gameState.pending;
+    if (!p) return;
+    let msg = '';
+    if (v === 'appeal') { fine(500); if (rnd('appeal') < 0.6) msg = 'İtiraz kabul edildi.'; else { fine(2500); gameState.reputation -= 3; msg = 'İtiraz reddedildi, $2.500 ceza.'; } }
+    if (v === 'pay') { fine(1500); msg = 'Ödeme yapıldı.'; }
+    if (v === 'leave') { const m = gameState.markets.find(x => x.id === p.good); gameState.adj[p.good] = (gameState.adj[p.good] || 1) * 0.9; if (m) m.currentSell = Math.round(m.currentSell * 0.9); msg = 'Yeni pazarda fiyat daha düşük.'; }
+    if (v === 'lawyer') { fine(300); msg = 'İnceleme sorunsuz kapandı.'; }
+    if (v === 'wait') { gameState.shipments.forEach(x => { x.eta += 2; x.isDelayed = true; }); msg = 'Sevkiyatlar 2 gün gecikecek.'; }
+    gameState.pending = null;
+    addLog('⚖️ ' + msg); updateUI();
+}
+function drawCharts() {
+    const h = gameState.history || [];
+    const line = (name, v) => {
+        if (v.length < 2) return '';
+        const lo = Math.min(...v), span = Math.max(...v) - lo || 1;
+        const pts = v.map((y, i) => `${i * 300 / (v.length - 1)},${55 - (y - lo) / span * 50}`).join(' ');
+        const f = n => n.toLocaleString('tr-TR', { maximumFractionDigits: 3 });
+        return `<div class="mt-3"><div class="flex justify-between text-xs text-slate-400"><span>${name}</span><span>${f(v[v.length - 1])}</span></div><svg viewBox="0 0 300 60" class="w-full"><polyline points="${pts}" fill="none" stroke="#38bdf8" stroke-width="2"/></svg></div>`;
+    };
+    $('chartBox').innerHTML = h.length < 2 ? '<p class="text-xs text-slate-500">Grafik için birkaç gün ilerleyin.</p>' :
+        line('Kasa ($)', h.map(x => x.c)) + line('EUR kur endeksi', h.map(x => x.e)) + line('GBP kur endeksi', h.map(x => x.g)) +
+        gameState.markets.map(m => line(m.name + ' satış fiyatı ($)', h.map(x => x.p[m.id]).filter(Boolean))).join('');
+}
+function rnd(key) {
+    let h = 2166136261;
+    for (const c of `${gameState.seed}|${gameState.day}|${key}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+    h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909);
+    return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+}
+function openDispute(title, amount) {
+    gameState.disputes.push({ title, amount, days: null });
+    addLog(`⚠️ <strong>UYUŞMAZLIK:</strong> ${title} (${money(amount)}). Çözüm yolunu seçin.`);
+}
+const routes = { settle: ['Uzlaşma: %50 hemen', 0, 0, 1], arb: ['Tahkim: masraf %8, 10 gün, %70 kazanma', 0.08, 10, 0.7], court: ['Dava: masraf %5, 25 gün, %55 kazanma', 0.05, 25, 0.55] };
+function chooseRoute(i, k) {
+    const d = gameState.disputes[i], [, fee, days, chance] = routes[k];
+    if (k === 'settle') { const back = Math.round(d.amount * 0.5); gameState.capital += back; gameState.disputes.splice(i, 1); addLog(`🤝 Uzlaşıldı: +${money(back)}`); }
+    else { fine(Math.round(d.amount * fee)); Object.assign(d, { days, chance, route: k }); addLog(`⚖️ ${k === 'arb' ? 'Tahkim' : 'Dava'} başladı: ${d.title}`); }
+    updateUI();
+}
+function tickDisputes() {
+    gameState.disputes = gameState.disputes.filter((d, i) => {
+        if (d.days === null || --d.days > 0) return true;
+        const won = rnd('case' + i + d.title) < d.chance;
+        if (won) gameState.capital += d.amount;
+        addLog(`⚖️ ${d.title}: ${won ? 'kazanıldı, +' + money(d.amount) : 'kaybedildi'}.`);
+        return false;
+    });
+}
+const countryRisk = { Almanya: 0.6, ABD: 0.7, 'İngiltere': 0.8, Hindistan: 1.6 };
+const riskOf = id => countryRisk[goodsData.find(g => g.id === id)?.sellCountry] || 1;
+const freight = type => modes[type].cost * (type === 'sea' ? gameState.news?.sea || 1 : 1) * (gameState.news?.all || 1);
+const volume = { coffee: 0.03, tech: 0.02, textile: 0.03, boron: 0.035, chemical: 0.03, nut: 0.03, solar: 0.04 };
+const hardness = () => ({ easy: 0.5, hard: 1.5 }[gameState.difficulty] || 1);
+function shipCost(type, id, amount) {
+    if (type !== 'sea') return Math.round(freight(type) * amount);
+    const cbm = amount * volume[id], lcl = cbm * 200, fcl = Math.ceil(cbm / 28) * 1500;
+    return Math.round(Math.min(lcl, fcl) * freight('sea') / modes.sea.cost);
+}
+const walletValue = () => Object.entries(gameState.wallet).reduce((a, [c, n]) => a + Math.round(n * gameState.fx[c]), 0);
+function receive(paid, cur, exp, hedged) {
+    gameState.stats.sales += paid;
+    if (cur === 'USD' || hedged) { gameState.capital += paid; return; }
+    const units = paid / gameState.fx[cur], forced = exp ? units * EXPORT_RULE.saleRate / 100 : 0;
+    gameState.capital += Math.round(forced * gameState.fx[cur]);
+    gameState.wallet[cur] += units - forced;
+    addLog(`💱 ${cur} hesabına ${Math.round(units - forced)} birim girdi${exp ? ` (%${EXPORT_RULE.saleRate} zorunlu satıldı)` : ''}.`);
+}
+function sellCurrency(c) {
+    const value = Math.round(gameState.wallet[c] * gameState.fx[c]);
+    gameState.wallet[c] = 0; gameState.capital += value;
+    addLog(`💱 ${c} bozduruldu: +${money(value)}`); updateUI();
+}
+const newsList = [
+    { text: 'Liman grevi: yeni deniz sevkiyatları 3 gün gecikecek.', delay: 3 },
+    { text: 'Kanal kapandı: deniz navlunu %60 arttı.', sea: 1.6 },
+    { text: 'Petrol fiyatı sıçradı: tüm navlunlar %25 arttı.', all: 1.25 },
+    { text: 'ithalat kotası: satış fiyatı %20 düştü.', price: 0.8, needsGood: true },
+    { text: 'talep patlaması: satış fiyatı %25 arttı.', price: 1.25, needsGood: true }
+];
+function updateNews() {
+    if (gameState.news && gameState.day >= gameState.news.until) { gameState.news = null; generateMarketPrices(); addLog('📰 Piyasa normale döndü.'); }
+    if (gameState.news || gameState.day % 7) return;
+    const n = { ...newsList[Math.floor(rnd('news') * newsList.length)], until: gameState.day + 10 };
+    if (n.needsGood) { const g = gameState.markets[Math.floor(rnd('newsg') * gameState.markets.length)]; n.good = g.id; n.text = `${g.name} için ${n.text}`; }
+    gameState.news = n;
+    if (n.good) generateMarketPrices();
+    addLog('📰 ' + n.text);
+}
+function book(id, key, value) {
+    if (!id) return;
+    const row = gameState.pl[id] || (gameState.pl[id] = { cost: 0, rev: 0 });
+    row[key] += value;
+}
+const trustOf = id => gameState.trust[id] || 0;
+const addTrust = (id, n) => { gameState.trust[id] = Math.max(0, Math.min(100, trustOf(id) + n)); };
+function addReceivable(r) {
+    if (gameState.creditIns && payments[r.method].risk) { r.insured = true; const fee = Math.round(r.total * payments[r.method].risk * riskOf(r.good) / 2); fine(0); gameState.capital -= Math.min(fee, gameState.capital); addLog(`🛡️ Alacak sigortası primi: ${money(fee)}`); }
+    r.id = `${gameState.day}-${gameState.receivables.length}-${r.total}`;
+    gameState.receivables.push(r);
+    if (r.method === 'akredit' && level() >= 2) gameState.reviews.push({ id: r.id, c: makeCase() });
+}
+function submitReview() {
+    const v = gameState.reviews[0];
+    const ok = Object.keys(reserves).every(k => !!$('gm-' + k).checked === v.c.flags.includes(k));
+    const r = gameState.receivables.find(x => x.id === v.id);
+    gameState.reviews.shift();
+    if (ok) { gameState.stats.exam++; addLog('📄 Akreditif incelemesi doğru.'); }
+    else { if (r) r.days += 5; fine(200); addLog(`📄 <strong>REZERV:</strong> İnceleme hatalı. Ödeme 5 gün gecikecek, masraf $200. Doğrusu: ${v.c.flags.map(k => reserves[k]).join(', ') || 'rezerv yok'}.`); }
+    updateUI();
+}
+function tickExports() {
+    gameState.exports = gameState.exports.filter((x, i) => {
+        const key = x.good + x.term + i;
+        if (!x.late && rnd('xl' + key) < dailyChance(0.15 * hardness(), 7)) { x.late = true; x.eta += 3; addLog(`⏳ İhracat sevkiyatı gecikti: ${x.name} (+3 gün).`); }
+        const lost = rnd('xr' + key) < dailyChance(0.06 * hardness(), 7);
+        if (!lost && --x.eta > 0) return true;
+        if (lost && x.term === 'DAP') { gameState.capital += x.back; book(x.good, 'rev', x.back); addLog(`🚨 ${x.name} yolda zayi. DAP’ta risk sizde: alıcı ödemez, sigorta +${money(x.back)}.`); return false; }
+        if (lost) addLog(`🚨 ${x.name} yolda zayi. ${x.term}’de risk yüklemede alıcıya geçti: bedel yine ödenecek.`);
+        let total = x.price;
+        if (x.late && x.term === 'DAP') { total = Math.round(total * 0.9); addLog('⚖️ DAP teslimatı geç kaldı: bedelden %10 kesildi.'); }
+        addReceivable({ good: x.good, name: x.name + ' ' + x.term, method: x.method, total, days: Math.max(1, payments[x.method].days), cur: 'USD' });
+        return false;
+    });
+}
+function newRequest() {
+    if (gameState.day % 3 || level() < 2) return;
+    const list = gameState.markets.filter(g => g.isExportGood);
+    const g = list[Math.floor(rnd('rq') * list.length)];
+    const term = ['FOB', 'CIF', 'DAP'][Math.floor(rnd('rt') * 3)];
+    gameState.request = { id: g.id, name: g.name, term, qty: 50 + Math.floor(rnd('rn') * 4) * 50 + Math.floor(trustOf(g.id) / 20) * 50, method: rnd('rm') < 0.5 ? 'akredit' : 'mal', goods: g.currentBuy, margin: 1.12 + rnd('rx') * 0.25 + trustOf(g.id) / 1000 };
+    addLog(`📨 Yeni alıcı talebi: ${g.name} (${term}).`);
+}
+function requestCosts(q) {
+    const goods = q.goods * q.qty, inland = q.qty, freightCost = shipCost('sea', q.id, q.qty), insurance = Math.round((goods + freightCost) * 0.06);
+    return { goods, inland, freight: freightCost, insurance, cost: goods + inland + (q.term === 'FOB' ? 0 : freightCost + insurance) + (q.term === 'DAP' ? 2 * q.qty : 0) };
+}
+function sendOffer() {
+    const q = gameState.request, price = Number($('offerPriceInput').value), c = requestCosts(q);
+    if (!(price > 0)) return alert('Toplam fiyat yazın.');
+    const rival = Math.round(c.cost * (0.99 + rnd('rival' + q.id) * 0.3)), who = ['Anadolu Dış Ticaret', 'Hansa Export', 'Levant Trading'][Math.floor(rnd('who') * 3)];
+    if (price > Math.min(c.cost * q.margin, rival * (1 + trustOf(q.id) / 1000))) { addTrust(q.id, -3); gameState.request = null; addLog(price > rival ? `❌ İhaleyi ${who} aldı (teklifi ${money(rival)}).` : '❌ Alıcı teklifi bütçesine göre pahalı buldu.'); return updateUI(); }
+    if (c.cost > gameState.capital) return alert('Bu siparişi karşılayacak bakiye yok.');
+    gameState.capital -= c.cost; gameState.stats.contracts++; gameState.stats.spent += c.cost; gameState.request = null; book(q.id, 'cost', c.cost); addTrust(q.id, 10);
+    gameState.exports.push({ good: q.id, name: q.name, term: q.term, method: q.method, price: Math.round(price), back: Math.round((c.goods + c.freight + c.insurance) * 1.1), eta: 7, late: false });
+    addLog(`🤝 Teklif kabul edildi. ${price < c.cost ? '<strong>Zararına satış:</strong> maliyet ' + money(c.cost) : 'Beklenen kâr ' + money(price - c.cost)}.`);
+    updateUI();
+}
+function takeLoan() {
+    if (gameState.loan) return;
+    gameState.loan = { amount: 20000, due: gameState.day + 30 }; gameState.capital += 20000;
+    addLog('🏦 $20.000 kredi alındı.'); updateUI();
+}
+function repayLoan() {
+    if (!gameState.loan || gameState.capital < gameState.loan.amount) return alert('Bakiye yetersiz.');
+    gameState.capital -= gameState.loan.amount; gameState.loan = null; addLog('🏦 Kredi kapatıldı.'); updateUI();
+}
+function payLoan() {
+    const l = gameState.loan;
+    if (!l) return;
+    fine(20); addLog('🏦 Kredi faizi: $20');
+    if (gameState.day < l.due) return;
+    if (gameState.capital >= l.amount) { gameState.capital -= l.amount; gameState.loan = null; addLog('🏦 Kredi vadesinde ödendi.'); }
+    else { fine(1000); l.due += 10; addLog('🏦 <strong>TEMERRÜT:</strong> $1.000 ceza, vade 10 gün uzadı.'); }
+}
+const level = () => gameState.allOpen || gameState.stats.sales >= 30000 ? 3 : gameState.stats.sales > 0 ? 2 : 1;
+function netProfit() {
+    if (!gameState.companyType) return 0;
+    const stock = Object.entries(gameState.inventory).reduce((a, [id, n]) => a + n * goodsData.find(g => g.id === id).baseBuy, 0);
+    return Math.round(gameState.capital + gameState.exports.reduce((a, x) => a + x.price, 0) + walletValue() + stock + gameState.shipments.reduce((a, x) => a + x.costValue, 0) + gameState.receivables.reduce((a, r) => a + r.total, 0) - (gameState.loan?.amount || 0) - (gameState.companyType === 'exporter' ? 120000 : 100000));
+}
+function renderExtra() {
+    const q = gameState.request, l = gameState.loan, box = $('requestBox');
+    if (!q) box.innerHTML = '<p class="text-slate-500">Talep yok. 3 günde bir yeni talep gelebilir.</p>';
+    else {
+        const c = requestCosts(q);
+        box.innerHTML = `<p class="text-white">${q.qty} adet ${q.name} · <strong>${q.term}</strong> · ${payments[q.method].name}</p><p class="text-amber-400">Rakip firmalar da teklif veriyor: en uygun fiyat kazanır.</p><p class="text-slate-400">Mal ${money(c.goods)} · limana nakliye ${money(c.inland)} · navlun ${money(c.freight)} · sigorta ${money(c.insurance)} · varışta teslim nakliyesi ${money(2 * q.qty)}</p><input type="number" id="offerPriceInput" placeholder="Toplam teklifiniz ($)" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-white"><button onclick="sendOffer()" class="text-sky-400">Teklifi gönder</button>`;
+    }
+    box.innerHTML += gameState.exports.map(x => `<p class="text-slate-400">🚢 Yolda: ${x.name} ${x.term} · ${money(x.price)} · ${x.eta} gün</p>`).join('');
+    $('loanBox').innerHTML = l ? `<p>Borç ${money(l.amount)} · vade ${l.due}. gün · faiz $20/gün</p><button onclick="repayLoan()" class="text-sky-400">Erken öde</button>` : '<p class="text-slate-400">$20.000 · 30 gün · $20/gün faiz</p><button onclick="takeLoan()" class="text-sky-400">Kredi al</button>';
+    const v = gameState.reviews[0], rb = $('reviewBox');
+    if (!v) { rb.innerHTML = ''; rb.dataset.id = ''; }
+    else if (rb.dataset.id !== v.id) { rb.dataset.id = v.id; rb.innerHTML = `<div class="glass-card rounded-2xl p-4 text-xs space-y-2">${caseHtml(v.c, 'gm')}<button onclick="submitReview()" class="text-sky-400">İncelemeyi gönder</button></div>`; }
+    $('requestBox').parentElement.classList[level() < 2 ? 'add' : 'remove']('hidden');
+    $('loanBox').parentElement.classList[level() < 3 && !l ? 'add' : 'remove']('hidden');
+    $('levelText').innerText = `Seviye ${level()}/3` + (level() === 1 ? ' · İlk satışı tahsil edince alıcı talepleri ve belge incelemesi açılır.' : level() === 2 ? ' · $30.000 tahsilatta kredi ve hukuki olaylar açılır.' : ' · Tüm özellikler açık.');
+    $('creditIns').checked = gameState.creditIns;
+    $('disputeBox').innerHTML = gameState.disputes.map((x, i) => `<div class="p-4 rounded-xl border border-amber-500/20 bg-amber-500/10 text-xs space-y-2"><p class="font-bold text-white">⚠️ ${x.title} · ${money(x.amount)}</p>` + (x.days === null ? Object.entries(routes).map(([k, v]) => `<button onclick="chooseRoute(${i},'${k}')" class="block w-full text-left p-2 rounded-lg bg-slate-900 border border-slate-800">${v[0]}</button>`).join('') : `<p>Sonuca ${x.days} gün var.</p>`) + '</div>').join('');
+    $('newsBox').innerHTML = gameState.news ? `<div class="p-3 rounded-xl border border-indigo-500/20 bg-indigo-500/10 text-xs">📰 ${gameState.news.text} (${gameState.news.until}. güne kadar)</div>` : '';
+    $('walletBox').innerHTML = Object.entries(gameState.wallet).filter(([, n]) => n >= 1).map(([c, n]) => `<div class="flex justify-between gap-2"><span>${c} hesabı: ${Math.round(n)} · bugün ${money(n * gameState.fx[c])}</span><button onclick="sellCurrency('${c}')" class="text-sky-400">Bozdur</button></div>`).join('');
+    const pl = Object.entries(gameState.pl);
+    $('plBox').innerHTML = '<p class="font-bold text-white text-sm">Ürün ve müşteri bilançosu</p>' + (pl.length ? pl.map(([id, r]) => {
+        const g = goodsData.find(x => x.id === id), diff = r.rev - r.cost;
+        return `<div class="p-2 rounded-lg bg-slate-900 border border-slate-800"><p class="text-white">${g.name} · ${g.sellCountry}</p><p class="text-slate-400">Harcama ${money(r.cost)} · Tahsilat ${money(r.rev)}</p><p class="${diff < 0 ? 'text-rose-400' : 'text-emerald-400'}">Nakit farkı ${diff < 0 ? '−' : '+'}${money(Math.abs(diff))}</p><p class="text-slate-400">Müşteri güveni ${trustOf(id)}/100</p></div>`;
+    }).join('') + '<p class="text-slate-500">Depodaki ve yoldaki mal henüz tahsilata dönmedi. Genel giderler, cezalar ve uyuşmazlık tahsilatları hariçtir.</p>' : '<p class="text-slate-500">Henüz işlem yok.</p>');
+    const rank = Object.entries(gameState.pl).map(([id, r]) => [goodsData.find(g => g.id === id).name, r.rev - r.cost]).sort((a, b) => b[1] - a[1]);
+    const t = gameState.stats;
+    const worst = [['Cezalar', t.penalty, 'Belgeleri ve GTİP’i siparişten önce kontrol edin.'], ['İşletme giderleri', t.overhead, 'Boş gün geçirmeyin, sermayeyi döndürün.'], ['Gümrük vergisi', t.duty, 'Tercihli menşe belgesini unutmayın.'], ['Kur zararı', Math.max(0, -t.fxDiff), 'Vadeli satışta forward kullanın.']].sort((a, b) => b[1] - a[1])[0];
+    $('cardBox').innerHTML = '<p class="font-bold text-white text-sm">Oyun karnesi</p>' + (rank.length ? `<p>En iyi ürün: ${rank[0][0]} (${money(rank[0][1])})</p><p>En zayıf ürün: ${rank[rank.length - 1][0]} (${money(rank[rank.length - 1][1])})</p><p>En büyük kayıp kalemi: ${worst[0]} (${money(worst[1])})</p><p class="text-sky-300">Öneri: ${worst[2]}</p>` : '<p class="text-slate-500">Karne için işlem yapın.</p>');
+    const d = gameState.summary;
+    $('dayBox').innerHTML = d ? `<div class="p-4 rounded-xl border border-slate-800 text-xs"><p class="font-bold text-white">${d.day}. gün özeti: kasa ${d.diff < 0 ? '−' : '+'}${money(Math.abs(d.diff))}</p>${d.tips.map(t => `<p class="text-slate-300">• ${t}</p>`).join('')}<p class="text-slate-500">Senaryo: ${gameState.seed}</p></div>` : '';
+}
+function summarize(startCash, lastLog) {
+    const end = gameState.log.indexOf(lastLog);
+    const fresh = gameState.log.slice(0, end < 0 ? undefined : end).join(' ');
+    const rules = [[/Sigortasız zarar/, 'Sigortasız yük kaybettiniz. Sigorta veya DAP bu riski karşılardı.'], [/YANLIŞ GTİP/, 'GTİP hatası ceza ve gecikme getirdi.'], [/EKSİK BELGE|LİSANSSIZ/, 'Eksik belge veya lisans yüzünden ceza ödediniz.'], [/kur farkı −/, 'Kur aleyhinize döndü. Forward bunu önlerdi.'], [/TAHSİL EDİLEMEDİ/, 'Alıcı ödemedi. Akreditif bu riski azaltır.'], [/Gecikme tazminatı/, 'Gecikme tazminatı ödediniz.'], [/gümrük vergisi/, 'Gümrük vergisi kasadan çıktı.']];
+    const tips = rules.filter(r => r[0].test(fresh)).map(r => r[1]);
+    tips.push(`İşletme gideri $${DAILY_COST * hardness()}.`);
+    gameState.summary = { day: gameState.day, diff: gameState.capital - startCash, tips };
 }
 function addLog(msg) {
     gameState.log = [`[${gameState.day}. Gün] ${msg}`, ...gameState.log].slice(0, 60);
@@ -721,7 +991,7 @@ function showReport() {
     const stock = Object.entries(gameState.inventory).reduce((a, [id, n]) => a + n * goodsData.find(g => g.id === id).baseBuy, 0);
     const transit = gameState.shipments.reduce((a, x) => a + x.costValue, 0);
     const waiting = gameState.receivables.reduce((a, r) => a + r.total, 0);
-    const net = gameState.capital + stock + transit + waiting - (gameState.companyType === 'exporter' ? 120000 : 100000);
+    const net = netProfit();
     const rows = [['Sözleşme sayısı', t.contracts], ['Sözleşme harcaması', money(t.spent)], ['Tahsil edilen satış', money(t.sales)], ['Gümrük vergisi', money(t.duty)], ['İşletme giderleri', money(t.overhead)], ['Cezalar ve tazminatlar', money(t.penalty)], ['Sigorta ödemesi', money(t.payout)], ['Kur farkı', money(t.fxDiff)], ['Zayi olan sevkiyat', t.lost], ['İtibar', gameState.reputation], ['Net durum (stok dahil)', money(net)]];
     $('reportBox').innerHTML = rows.map(([k, v]) => `<div class="flex justify-between"><span class="text-slate-400">${k}</span><span class="text-white font-semibold">${v}</span></div>`).join('');
 }
@@ -826,7 +1096,15 @@ const examExtra = [
     ['FAS’ta mal nerede teslim edilmiş sayılır?', ['Gemi güvertesinde', 'Varış limanında', 'Yükleme limanında gemi yanında'], 2, ''],
     ['DAP’ta varış yerinde malı kim boşaltır?', ['Alıcı', 'Satıcı', 'Gümrük idaresi'], 0, ''],
     ['CFR’de satıcının sigorta yaptırma yükümlülüğü var mıdır?', ['Evet, ICC (A)', 'Hayır', 'Evet, ICC (C)'], 1, ''],
-    ['Incoterms 2020’de kaç kural vardır?', ['9', '13', '11'], 2, '']
+    ['Incoterms 2020’de kaç kural vardır?', ['9', '13', '11'], 2, ''],
+    ['FCA satışta ihracat gümrüklemesi kime aittir?', ['Satıcı', 'Alıcı', 'Banka'], 0, ''],
+    ['DDP satışta ithalat gümrüklemesini kim yapar?', ['Alıcı', 'Satıcı', 'Taşıyıcı'], 1, ''],
+    ['FOB satışta ana taşıma navlununu kim öder?', ['Satıcı', 'Sigortacı', 'Alıcı'], 2, ''],
+    ['CIF satışta navlunu kim öder?', ['Satıcı', 'Alıcı', 'Banka'], 0, ''],
+    ['CPT hangi taşıma türlerinde kullanılabilir?', ['Yalnız deniz', 'Her türlü taşıma', 'Yalnız kara'], 1, ''],
+    ['DPU’da varış yerinde boşaltma kime aittir?', ['Alıcı', 'Gümrük idaresi', 'Satıcı'], 2, ''],
+    ['CIF’te asgari sigorta tutarı sözleşme bedelinin yüzde kaçıdır?', ['%110', '%100', '%90'], 0, ''],
+    ['Incoterms mülkiyetin devrini düzenler mi?', ['Evet', 'Hayır', 'Yalnız CIF’te'], 1, '']
 ];
 const shuffle = list => list.map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
 let exam = null;
@@ -866,8 +1144,43 @@ function submitExam() {
     try { localStorage.removeItem(SAVE_KEY + '-exam'); } catch (e) {}
     const t = exam.score, total = t.quiz + t.offer + t.lc;
     const text = `Global Trade Tycoon Sınavı\nAd: ${exam.name.replace(/[<>&]/g, '')}\nTarih: ${new Date().toLocaleDateString('tr-TR')}\nIncoterms: ${t.quiz}/4\nTeklif hesaplama: ${t.offer}/3\nAkreditif inceleme: ${t.lc}/3\nPuan: ${total * 10}/100`;
-    $('examBox').innerHTML = `<textarea id="examResult" readonly rows="7" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-white">${text}</textarea><p class="text-slate-400">Metni kopyalayıp eğitmeninize gönderebilirsiniz.</p>${RESULT_URL ? '<button id="sendBtn" onclick="sendResult()" class="w-full py-2.5 rounded-xl bg-sky-600 text-white font-bold">Sonucu eğitmene gönder</button>' : ''}<button onclick="resetExam()" class="text-sky-400">Yeni sınav</button>`;
+    const data = encodeURIComponent(JSON.stringify([exam.name, t.quiz, t.offer, t.lc, Date.now(), netProfit(), gameState.seed + ' · ' + { easy: 'kolay', normal: 'normal', hard: 'zor' }[gameState.difficulty]]));
+    const fullText = text + '\nKod: DT-' + btoa(data) + '.' + sign(data);
+    $('examBox').innerHTML = `<textarea id="examResult" readonly rows="7" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-white">${fullText}</textarea><p class="text-slate-400">Metni kopyalayıp eğitmeninize gönderebilirsiniz.</p><button onclick="resetExam()" class="text-sky-400">Yeni sınav</button>`;
     lastResult = { ad: exam.name, incoterms: t.quiz, teklif: t.offer, akreditif: t.lc, puan: total * 10 };
+}
+function sign(t) { let h = 7; for (const c of 'dtsm' + t) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h.toString(36); }
+const CLASS_KEY = SAVE_KEY + '-class';
+let classList = [];
+try { classList = JSON.parse(localStorage.getItem(CLASS_KEY)) || []; } catch (e) {}
+function addCodes() {
+    let added = 0, bad = 0;
+    for (const [, body, sum] of $('codes').value.matchAll(/DT-([A-Za-z0-9+\/=]+)\.([a-z0-9]+)/g)) {
+        try {
+            const data = atob(body);
+            if (sign(data) !== sum) { bad++; continue; }
+            const row = JSON.parse(decodeURIComponent(data));
+            if (!classList.some(r => r[4] === row[4] && r[0] === row[0])) { classList.push(row); added++; }
+        } catch (e) { bad++; }
+    }
+    try { localStorage.setItem(CLASS_KEY, JSON.stringify(classList)); } catch (e) {}
+    $('codes').value = '';
+    renderClass(`${added} sonuç eklendi${bad ? ', ' + bad + ' kod geçersiz' : ''}.`);
+}
+function clearClass() {
+    if (!confirm('Sınıf listesi silinsin mi?')) return;
+    classList = [];
+    try { localStorage.removeItem(CLASS_KEY); } catch (e) {}
+    renderClass('');
+}
+function renderClass(note) {
+    const esc = t => String(t).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
+    const pct = (i, max) => Math.round(classList.reduce((a, r) => a + r[i], 0) / classList.length / max * 100);
+    const topics = classList.length ? [['Incoterms', pct(1, 4)], ['Teklif hesaplama', pct(2, 3)], ['Akreditif', pct(3, 3)]].sort((a, b) => a[1] - b[1]) : [];
+    $('classBox').innerHTML = `<p class="text-slate-400">${note}</p>` +
+        (topics.length ? '<p class="font-bold text-white">Konu başarısı (en zayıf üstte)</p>' + topics.map(t => `<p>${t[0]}: %${t[1]}</p>`).join('') : '') +
+        (classList.length ? '<p class="font-bold text-white mt-2">Sıralama (oyun kârına göre)</p>' : '') +
+        [...classList].sort((a, b) => (b[5] || 0) - (a[5] || 0)).map((r, i) => `<div class="flex justify-between gap-2"><span>${i + 1}. ${esc(r[0])}${r[6] ? ' · ' + esc(r[6]) : ''}</span><span>${money(Number(r[5]) || 0)} · sınav ${(r[1] + r[2] + r[3]) * 10}/100</span></div>`).join('');
 }
 function resetExam() {
     exam = null;
@@ -895,16 +1208,17 @@ renderQuiz();
 newOffer();
 checkMissions();
 function showTab(name) {
-    for (const t of ['trade', 'edu', 'report']) {
+    for (const t of ['trade', 'finance', 'edu', 'report']) {
         $('tab-' + t).classList[t === name ? 'remove' : 'add']('hidden');
         $('btn-' + t).classList[t === name ? 'add' : 'remove']('bg-sky-600', 'text-white');
     }
     $('guideBox').classList[name === 'trade' ? 'remove' : 'add']('hidden');
     if (name === 'report') showReport();
 }
+$('tab-finance').append($('receivableList').parentElement, $('loanBox').parentElement);
 showTab('trade');
 newCase();
-resetExam();
+resetExam(); renderClass('');
 try { const kept = JSON.parse(localStorage.getItem(SAVE_KEY + '-exam')); if (kept && kept.items && kept.no < kept.items.length) { exam = kept; renderExam(); } } catch (e) {}
 const glossary = [
     ['İBKB', 'İhracat Bedeli Kabul Belgesi: yurda getirilen ihracat bedeli için bankanın düzenlediği belge.'],
@@ -926,6 +1240,59 @@ const glossary = [
     ['Navlun', 'Yük taşıma ücreti.'],
     ['Rezerv', 'Bankanın ibraz edilen belgelerde bulduğu uyumsuzluk.']
 ];
+const field = (id, label) => `<label class="block">${label}<input type="number" id="${id}" inputmode="decimal" class="w-full mt-1 bg-slate-950 border border-slate-800 rounded-lg p-2 text-white"></label>`;
+const verdict = (ok, text) => `<p class="${ok ? 'text-emerald-400' : 'text-rose-400'}">${ok ? 'Doğru.' : 'Yanlış.'} ${text}</p>`;
+let cargo, inv;
+function newBox() {
+    cargo = { cbm: pick([4, 8, 12, 18, 24]), ton: pick([2, 5, 9, 14, 20]), lcl: pick([60, 80, 100]), fcl: pick([1100, 1400, 1700]) };
+    $('boxEx').innerHTML = `<p class="text-white">Yük ${cargo.cbm} m³, ${cargo.ton} ton. LCL: ${money(cargo.lcl)} / (m³ veya ton, büyük olan). 20' FCL: ${money(cargo.fcl)}.</p>` + field('lclAns', 'LCL navlunu kaç $?') + field('minAns', 'En ucuz seçenek kaç $?') + '<button onclick="checkBox()" class="text-sky-400">Kontrol et</button> <button onclick="newBox()" class="text-slate-400 ml-3">Yeni soru</button><div id="boxRes"></div>';
+}
+function checkBox() {
+    const lcl = Math.max(cargo.cbm, cargo.ton) * cargo.lcl, min = Math.min(lcl, cargo.fcl);
+    $('boxRes').innerHTML = verdict(Number($('lclAns').value) === lcl && Number($('minAns').value) === min, `LCL ${money(lcl)}; en ucuz: ${lcl <= cargo.fcl ? 'LCL' : 'FCL'} ${money(min)}.`);
+}
+function newInvoice() {
+    inv = { qty: pick([200, 300, 500]), price: pick([12, 18, 25]), per: pick([20, 25, 50]), net: pick([8, 10, 12]), tare: pick([1, 2]), term: pick(['FOB İzmir', 'CIF Hamburg', 'DAP Londra']) };
+    $('invEx').innerHTML = `<p class="text-white">Sözleşme: ${inv.qty} adet, birim $${inv.price}, ${inv.term} (Incoterms 2020). Her kolide ${inv.per} adet; koli net ${inv.net} kg, dara ${inv.tare} kg.</p>` + field('invTotal', 'Fatura toplamı ($)') + '<label class="block">Teslim şekli ibaresi<select id="invTerm" class="w-full mt-1 bg-slate-950 border border-slate-800 rounded-lg p-2"><option value="">Seçin</option><option>FOB İzmir</option><option>CIF Hamburg</option><option>DAP Londra</option></select></label>' + field('invBox', 'Koli adedi') + field('invNet', 'Toplam net ağırlık (kg)') + field('invGross', 'Toplam brüt ağırlık (kg)') + '<button onclick="checkInvoice()" class="text-sky-400">Kontrol et</button> <button onclick="newInvoice()" class="text-slate-400 ml-3">Yeni soru</button><div id="invRes"></div>';
+}
+function checkInvoice() {
+    const boxes = inv.qty / inv.per;
+    const right = [['invTotal', 'Toplam', inv.qty * inv.price], ['invBox', 'Koli', boxes], ['invNet', 'Net kg', boxes * inv.net], ['invGross', 'Brüt kg', boxes * (inv.net + inv.tare)]];
+    const wrong = right.filter(r => Number($(r[0]).value) !== r[2]).map(r => `${r[1]}: ${r[2]}`);
+    if ($('invTerm').value !== inv.term) wrong.push('Teslim şekli: ' + inv.term);
+    $('invRes').innerHTML = verdict(!wrong.length, wrong.length ? 'Doğrusu → ' + wrong.join(' · ') : 'Belgeler tutarlı.');
+}
+let dec;
+function newDec() {
+    dec = { g: pick([['Kavrulmamış kahve', '0901', 'Brezilya'], ['Entegre devre', '8542', 'Çin'], ['Güneş hücresi', '8541', 'Çin']]), fob: pick([10000, 25000, 40000]), nav: pick([800, 1500]), sig: pick([100, 250]) };
+    const sel = (id, label, list) => `<label class="block">${label}<select id="${id}" class="w-full mt-1 bg-slate-950 border border-slate-800 rounded-lg p-2"><option value="">Seçin</option>${list.map(v => `<option>${v}</option>`).join('')}</select></label>`;
+    $('decEx').innerHTML = `<p class="text-white">${dec.g[0]}, menşe ${dec.g[2]}. FOB ${money(dec.fob)}, navlun ${money(dec.nav)}, sigorta ${money(dec.sig)}. Mal Türkiye’de serbest dolaşıma girecek.</p>` + sel('decHs', 'GTİP pozisyonu', ['0901', '8541', '8542']) + sel('decOrigin', 'Menşe ülke', ['Brezilya', 'Çin', 'Türkiye']) + sel('decRegime', 'Rejim kodu', ['1000', '4000', '5100']) + field('decValue', 'Gümrük kıymeti ($)') + '<button onclick="checkDec()" class="text-sky-400">Kontrol et</button> <button onclick="newDec()" class="text-slate-400 ml-3">Yeni soru</button><div id="decRes"></div>';
+}
+function checkDec() {
+    const value = dec.fob + dec.nav + dec.sig;
+    const ok = $('decHs').value === dec.g[1] && $('decOrigin').value === dec.g[2] && $('decRegime').value === '4000' && Number($('decValue').value) === value;
+    $('decRes').innerHTML = verdict(ok, `GTİP ${dec.g[1]}, menşe ${dec.g[2]}, rejim 4000 (serbest dolaşıma giriş), CIF kıymet ${money(value)}.`);
+}
+newBox(); newInvoice(); newDec();
+function renderRates() {
+    const pc = n => '%' + (n * 100).toLocaleString('tr-TR', { maximumFractionDigits: 1 });
+    const head = t => `<p class="font-bold text-white pt-2">${t}</p>`;
+    $('ratesBox').innerHTML = '<p>Aşağıdaki değerler oyun içindir. Güncel vergi için AB pazarında Access2Markets, Türkiye için Ticaret Bakanlığı’nın resmî tarife kaynakları, diğer ülkelerde o ülkenin gümrük idaresi kontrol edilmelidir.</p>' +
+        head('Gümrük vergisi (tercih belgesi yokken)') + goodsData.map(g => `<p>${g.name} → ${g.sellCountry}: ${pc(tariff[g.id].duty)}${tariff[g.id].pref ? ' (belgeyle %0)' : ''}</p>`).join('') +
+        head('Taşıma (normal zorluk)') + Object.values(modes).map(m => `<p>${m.name}: ${money(m.cost)}/adet temel navlun, ${m.days} gün, kaza ${pc(m.risk)}, gecikme ${pc(m.delay)}</p>`).join('') +
+        '<p>Deniz konteyneri: LCL $200/m³, 20’ FCL $1.500.</p>' +
+        head('Sigorta') + '<p>Yük sigortası primi: mal bedeli + navlunun %6’sı; teminat CIF bedelinin %110’u.</p><p>Alacak sigortası: prim ödeme riskinin yarısı × ülke katsayısı; teminat %90.</p>' +
+        head('Ödeme şekli riski') + Object.values(payments).map(p => `<p>${p.name}: ${pc(p.risk)}</p>`).join('') +
+        head('Döviz') + `<p>İhracat bedelinde zorunlu satış %${EXPORT_RULE.saleRate}: gerçek kuraldır, ${EXPORT_RULE.validUntil.split('-').reverse().join('.')} tarihine kadar geçerli. Oyundaki kur hareketleri varsayımsaldır.</p>`;
+}
+// eğitim kartlarını grupla
+for (const [title, ids] of [['🧮 Hesaplama', ['impBox', 'fxBox', 'offerBox', 'boxEx']], ['🧾 Belge', ['lcBox', 'invEx', 'decEx']], ['🎓 Test ve sınav', ['vakaBox', 'quizBox', 'examBox']]]) {
+    const group = document.createElement('details');
+    group.className = 'glass-card rounded-2xl p-4 space-y-4 lg:col-span-3';
+    group.innerHTML = `<summary class="text-base font-bold text-white">${title}</summary>`;
+    group.append(...ids.map(id => $(id).parentElement));
+    $('tab-edu').append(group);
+}
 function renderGlossary() {
     const lower = t => t.toLocaleLowerCase('tr-TR'), term = lower($('glossarySearch')?.value || '');
     const found = glossary.filter(g => lower(g.join(' ')).includes(term));
@@ -953,13 +1320,6 @@ function checkFx() {
 }
 newFxQuestion();
 let lastResult = null;
-function sendResult() {
-    $('sendBtn').disabled = true;
-    // no-cors: yanıt okunamaz, bu yüzden "ulaştı" denmez
-    fetch(RESULT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(lastResult) })
-        .then(() => { $('sendBtn').innerText = 'Gönderildi (eğitmen tablodan doğrular)'; })
-        .catch(() => { $('sendBtn').disabled = false; $('sendBtn').innerText = 'Gönderilemedi, tekrar dene'; });
-}
 // 4) Vaka görevleri
 const vakalar = [
     ['CIF satışta mal, yüklendikten sonra denizde hasar gördü. Alıcı bedeli ödemek istemiyor. Doğrusu nedir?', ['Satıcı malı ücretsiz yeniler', 'Risk yüklemede alıcıya geçti; alıcı sigortaya başvurur', 'Navlun bedeli iade edilince borç kapanır'], 1, 'CIF’te risk yükleme limanında gemide geçer. Sigorta alıcı yararına yapılır.'],
@@ -1003,7 +1363,7 @@ function checkImport() {
     const r = importTaxes(imp), ok = Number($('impAnswer').value) === r.total;
     $('impResult').innerHTML = `<p class="${ok ? 'text-emerald-400' : 'text-rose-400'}">${ok ? 'Doğru.' : 'Yanlış. Toplam: ' + money(r.total) + '.'}</p><p class="text-slate-400">GV ${money(r.gv)} · İGV ${money(r.igv)} · ÖTV ${money(r.otv)} · KDV matrahı ${money(r.kdvBase)} · KDV ${money(r.kdv)}</p>`;
 }
-renderVaka(); newImport();
+renderVaka(); newImport(); renderRates();
 </script>
 </body>
 </html>
