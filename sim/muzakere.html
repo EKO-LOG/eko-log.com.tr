@@ -1,277 +1,541 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Eko-Log — Müzakere Masası Simülasyonu</title>
-  <style>
-    :root {
-      --bg-dark: #0f172a;
-      --panel-bg: #1e293b;
-      --accent-gold: #d97706;
-      --accent-blue: #2563eb;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --danger: #ef4444;
-      --success: #10b981;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { background-color: var(--bg-dark); color: var(--text-main); min-height: 100vh; padding: 2rem; display: flex; justify-content: center; align-items: center; }
-
-    .app-container { width: 100%; max-width: 900px; background: var(--panel-bg); border-radius: 1.5rem; border: 1px solid rgba(255,255,255,0.1); overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
-    
-    /* Header */
-    header { background: linear-gradient(135deg, #0f172a, #d97706); padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); }
-    header h1 { font-size: 1.5rem; display: flex; align-items: center; gap: 0.5rem; }
-    header .badge { background: rgba(0,0,0,0.3); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; color: #fbbf24; border: 1px solid rgba(251,191,36,0.3); }
-
-    .content { padding: 2rem; }
-    .hidden { display: none !important; }
-
-    /* 1. EKRAN: SENARYO VE NPC SEÇİMİ */
-    .selection-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 1rem; }
-    .card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 1rem; padding: 1.5rem; cursor: pointer; transition: all 0.3s ease; }
-    .card:hover { border-color: var(--accent-gold); transform: translateY(-4px); background: rgba(255,255,255,0.06); }
-    .card h3 { color: #fbbf24; margin-bottom: 0.5rem; }
-    .card p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.4; }
-
-    /* 2. EKRAN: MÜZAKERE EKRANI */
-    .status-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 1rem; }
-    .bar-container { display: flex; flex-direction: column; gap: 0.5rem; }
-    .bar-label { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: bold; }
-    .progress-bg { background: rgba(255,255,255,0.1); height: 12px; border-radius: 6px; overflow: hidden; }
-    .progress-fill { height: 100%; width: 100%; transition: width 0.4s ease; }
-    .fill-user { background: var(--accent-blue); }
-    .fill-npc { background: var(--accent-gold); }
-
-    .chat-box { background: rgba(0,0,0,0.3); border-radius: 1rem; padding: 1rem; height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.5rem; border: 1px solid rgba(255,255,255,0.05); }
-    .msg { padding: 0.75rem 1rem; border-radius: 0.75rem; max-width: 80%; font-size: 0.9rem; line-height: 1.4; }
-    .msg-system { background: rgba(255,255,255,0.1); color: #cbd5e1; align-self: center; text-align: center; font-size: 0.8rem; }
-    .msg-user { background: var(--accent-blue); align-self: flex-end; color: white; }
-    .msg-npc { background: #334155; align-self: flex-start; color: white; border-left: 3px solid var(--accent-gold); }
-
-    .controls { display: flex; gap: 0.75rem; }
-    .controls input { flex: 1; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.2); border-radius: 0.5rem; padding: 0.75rem 1rem; color: white; outline: none; }
-    .controls input:focus { border-color: var(--accent-gold); }
-    .btn { background: var(--accent-gold); color: black; font-weight: bold; border: none; padding: 0.75rem 1.5rem; border-radius: 0.5rem; cursor: pointer; transition: opacity 0.2s; }
-    .btn:hover { opacity: 0.9; }
-    .btn-reset { background: rgba(255,255,255,0.1); color: white; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eko-Log Müzakere Masası</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--felt:#12463a;--deep:#0c3229;--paper:#fdfdfb;--ink:#14201c;--brass:#e0b040;--red:#b8392b}
+*{box-sizing:border-box;margin:0;font-family:'Bricolage Grotesque',system-ui,sans-serif}
+body{background:var(--felt);color:var(--paper);min-height:100vh;padding:24px 16px}
+main{max-width:640px;margin:auto}
+h1{font-size:clamp(2.2rem,9vw,3.6rem);line-height:1;font-weight:800;margin-bottom:12px}
+h2{font-size:1.4rem}
+.hidden{display:none!important}
+button,input{font-size:1rem;border-radius:8px;padding:12px 16px;border:2px solid transparent}
+button{cursor:pointer;background:var(--brass);color:var(--ink);font-weight:600}
+#answers button{flex:1 1 100%;text-align:left;font-weight:400}
+details{margin-top:14px}summary{cursor:pointer;color:var(--brass);padding:8px 0}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--paper);outline-offset:2px}
+.ghost{background:none;color:inherit;border-color:currentColor}
+.case{display:block;width:100%;text-align:left;background:none;color:var(--paper);border-radius:0;border-top:1px solid #ffffff40;padding:20px 0}
+.case b{display:block;font-size:1.4rem;color:var(--brass)}
+.case:hover b{text-decoration:underline}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.gap{display:flex;justify-content:space-between;margin:20px 0 8px}
+.gap strong{display:block;font-size:clamp(2.4rem,12vw,4rem);line-height:1}
+.gap div:last-child{text-align:right;color:var(--brass)}
+.track{height:10px;background:var(--deep);border-radius:5px;overflow:hidden;margin:4px 0 16px}
+#bar{height:100%;background:var(--brass);transition:width .4s}
+#log{background:var(--paper);color:var(--ink);border-radius:4px;padding:16px;height:260px;overflow-y:auto}
+#log p{padding:8px 0;border-bottom:1px solid #0000001a;line-height:1.45}
+#log .me{text-align:right;color:var(--felt);font-weight:600}
+#log .note{color:var(--red);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+input{flex:1;min-width:140px;background:var(--paper);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
+<main>
+<section id="menu">
+  <button class="ghost" id="mute" style="float:right;font-size:.85rem;padding:6px 10px">Sesi kapat</button>
+  <div style="clear:both"></div>
+  <h1>Masaya oturun.</h1>
+  <p style="margin-bottom:24px">4 turunuz ve tek bir taktik hakkınız var. Rakibin sınırı sabit değil: seçtiğiniz koşul ve sinir durumu onu oynatır. Rakibin sorularına vereceğiniz cevaplar da sonucu etkiler. Aşırı teklifler rakibi kızdırır. Karşı tarafın gizli sınırına ne kadar yaklaşırsanız puanınız o kadar yüksek olur.</p>
+  <label for="level">Zorluk </label>
+  <select id="level" style="font-size:1rem;padding:8px;border-radius:8px;margin-bottom:16px">
+    <option value="0">Kolay</option><option value="1" selected>Normal</option><option value="2">Zor</option>
+  </select>
+  <details style="margin-bottom:16px"><summary style="cursor:pointer;color:var(--brass)">Nasıl oynanır?</summary>
+    <ul style="padding:8px 0 0 20px;line-height:1.6">
+      <li>Teklif vermeden önce bir araştırma yapabilirsiniz.</li>
+      <li>Anlaşma koşulu, rakibin ruh hali ve sürpriz haberler sınırı değiştirir.</li>
+      <li>Tek taktik hakkınız var; yan konular tur harcamaz.</li>
+      <li>Verdiğiniz sözler karşınıza çıkabilir.</li>
+      <li>Kariyer modunda itibarınız sonraki masayı etkiler.</li>
+    </ul>
+  </details>
+  <button id="career" style="margin-bottom:16px">Kariyer modunu başlat</button>
+  <div id="cases"></div>
+</section>
 
-<div class="app-container">
-  <header>
-    <h1>🤝 Müzakere Masası</h1>
-    <span class="badge" id="header-badge">Eko-Log Simülasyonu</span>
-  </header>
-
-  <!-- SAHNE 1: SENARYO VE NPC SEÇİMİ -->
-  <div id="scene-selection" class="content">
-    <h2>1. Müzakere Senaryosu Seçin</h2>
-    <p style="color: var(--text-muted); margin-bottom: 1rem;">Masaya oturmak istediğiniz kriz ve rakip profilini belirleyin.</p>
-    
-    <div class="selection-grid">
-      <div class="card" onclick="selectScenario('is_sozlesmesi')">
-        <h3>🏢 Toplu İş Sözleşmesi</h3>
-        <p><strong>Rakip:</strong> Sert Sendika Lideri (Kemal Bey)</p>
-        <p>Enflasyonist ortamda zam oranı ve sosyal haklar pazarlığı yapın.</p>
-      </div>
-
-      <div class="card" onclick="selectScenario('ticaret_savasi')">
-        <h3>🌐 Uluslararası Ticaret</h3>
-        <p><strong>Rakip:</strong> Stratejik Ticaret Bakanı (Mr. Vance)</p>
-        <p>Gümrük vergileri ve ihrakat kotaları üzerine çetin bir pazarlık.</p>
-      </div>
-
-      <div class="card" onclick="selectScenario('yatirimci')">
-        <h3>🚀 Yatırımcı / Startup</h3>
-        <p><strong>Rakip:</strong> Rasyonel Melek Yatırımcı (Aysel Hanım)</p>
-        <p>Şirket değerlemesi ve hisse oranı üzerine agresif fonlama pazarlığı.</p>
-      </div>
-    </div>
+<section id="game" class="hidden">
+  <div class="head"><h2 id="title"></h2><button class="ghost" id="leave">Masadan kalk</button></div>
+  <p id="brief" style="margin-top:8px"></p>
+  <svg id="face" viewBox="0 0 80 80" width="80" height="80" role="img" aria-label="Rakibin yüz ifadesi" style="display:block;margin:12px auto 0"></svg>
+  <div class="gap">
+    <div>Son teklifiniz<strong id="mine">–</strong></div>
+    <div>Karşı talep<strong id="theirs"></strong></div>
   </div>
-
-  <!-- SAHNE 2: İNTERAKTİF MÜZAKERE EKRANI -->
-  <div id="scene-game" class="content hidden">
-    <!-- Durum Barları -->
-    <div class="status-bars">
-      <div class="bar-container">
-        <div class="bar-label">
-          <span>Sizin Masadaki Gücünüz</span>
-          <span id="user-score">100%</span>
-        </div>
-        <div class="progress-bg">
-          <div id="user-bar" class="progress-fill fill-user"></div>
-        </div>
-      </div>
-      <div class="bar-container">
-        <div class="bar-label">
-          <span id="npc-name">NPC Sabrı</span>
-          <span id="npc-score">100%</span>
-        </div>
-        <div class="progress-bg">
-          <div id="npc-bar" class="progress-fill fill-npc"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Mesajlaşma / Diyalog Alanı -->
-    <div class="chat-box" id="chat-box"></div>
-
-    <!-- Kontrol Alanı -->
-    <div class="controls" id="controls-area">
-      <input type="number" id="offer-input" placeholder="Teklifinizi girin (Örn: Zam Oranı %, Vergi %, Hisse %)...">
-      <button class="btn" onclick="makeOffer()">Teklif Ver</button>
-      <button class="btn btn-reset" onclick="resetGame()">Masadan Kalk</button>
-    </div>
+  <p id="status"></p>
+  <div class="track"><div id="bar"></div></div>
+  <div id="log" aria-live="polite"></div>
+  <div class="row" id="research">
+    <button class="ghost" data-r="range">Sınırını araştır</button>
+    <button class="ghost" data-r="mood">Ruh halini öğren</button>
+    <button class="ghost" data-r="market">Piyasayı incele</button>
   </div>
-</div>
+  <div class="row" id="answers"></div>
+  <div id="controls">
+    <div class="row" style="align-items:center">
+      <label for="term" id="termlabel"></label>
+      <select id="term" style="flex:1;font-size:1rem;padding:8px;border-radius:8px"></select>
+    </div>
+    <form class="row" id="form">
+      <input id="offer" type="number" step="0.5" min="0" max="100" required>
+      <button>Teklif ver</button>
+      <button type="button" class="ghost" id="accept">Talebi kabul et</button>
+    </form>
+    <details><summary>Taktikler (bir hak)</summary><div class="row" id="tactics"></div></details>
+    <details><summary>Yan konular (tur harcamaz)</summary><div class="row" id="home"></div></details>
+  </div>
+  <div class="row hidden" id="again"><button id="retry">Yeniden oyna</button><button class="ghost" id="share">Sonucu kopyala</button></div>
+</section>
+</main>
 
 <script>
-  // SENARYO VERİLERİ VE NPC KİŞİLİKLERİ
-  const scenarios = {
-    is_sozlesmesi: {
-      title: "Toplu İş Sözleşmesi",
-      npc: "Sendika Lideri Kemal Bey",
-      npcType: "Agresif / Hak Arayıcı",
-      minAccept: 30, // %30 altı kızdırır
-      maxAccept: 45, // %45 üstü şirketi zorlar
-      unit: "% Zam Teklifi",
-      intro: "Masaya hoş geldiniz. İşçilerimizin talebi net: Enflasyon karşısında ezilmemek için en az %40 zam istiyoruz. Teklifiniz nedir?"
-    },
-    ticaret_savasi: {
-      title: "Uluslararası Ticaret Anlaşması",
-      npc: "Ticaret Bakanı Mr. Vance",
-      npcType: "Stratejik / Diplomat",
-      minAccept: 10, // %10 vergi altı kabul
-      maxAccept: 25, // %25 üstü masayı terk eder
-      unit: "% Gümrük Vergisi",
-      intro: "Ülkenizin ürünlerimize uyguladığı ek vergiler kabul edilemez. Vergileri makul bir seviyeye indirmedikçe limanlarınızı kapatırız. Vergi oranınız nedir?"
-    },
-    yatirimci: {
-      title: "Girişimci / Yatırımcı Pazarlığı",
-      npc: "Melek Yatırımcı Aysel Hanım",
-      npcType: "Analitik / Finansal",
-      minAccept: 15, // %15 hisse altına yatırım yapmaz
-      maxAccept: 30, // %30 üstüne girişimci kabul etmez
-      unit: "% Hisse Talebi",
-      intro: "Şirketinize 5 Milyon TL yatırmaya hazırım ancak büyüme potansiyeli riskli. Şirketinizden kaç hisse teklif ediyorsunuz?"
-    }
-  };
+// dir: 1 = karşı taraf yüksek sayı ister, -1 = düşük ister
+const S=[
+ {title:'Toplu iş sözleşmesi',who:'Kemal Bey, sendika lideri',what:'zam',dir:1,demand:44,limit:32,red:45,
+  brief:'Şirket en fazla %45 zam verebilir.',intro:'Enflasyon karşısında ezilmeyeceğiz. Talebimiz %44 zam.'},
+ {title:'Uluslararası ticaret',who:'Mr. Vance, ticaret bakanı',what:'gümrük vergisi',dir:-1,demand:3,limit:14,red:8,
+  brief:'Yerli üreticiyi korumak için vergi en az %8 olmalı.',intro:'Bu vergiler kabul edilemez. %3’e indirin.'},
+ {title:'Yatırım turu',who:'Aysel Hanım, melek yatırımcı',what:'hisse',dir:1,demand:38,limit:19,red:30,
+  brief:'5 milyon TL için en fazla %30 hisse verebilirsiniz.',intro:'Risk yüksek. 5 milyon TL karşılığında %38 hisse istiyorum.'},
+ {title:'Maaş görüşmesi',who:'Selin Hanım, İK direktörü',what:'maaş artışı',dir:-1,demand:10,limit:27,red:20,
+  brief:'Elinizdeki diğer teklif nedeniyle %20’nin altını kabul edemezsiniz.',intro:'Bu yıl bütçemiz dar. Önerimiz %10 artış.'},
+ {title:'Kira yenileme',who:'Hasan Bey, ev sahibi',what:'kira artışı',dir:1,demand:70,limit:36,red:50,
+  brief:'Bütçeniz en fazla %50 artışı kaldırır.',intro:'Emsal kiralar uçtu. %70 artış istiyorum, yoksa evi boşaltın.'},
+ {title:'Tedarikçi indirimi',who:'Derya Hanım, satış müdürü',what:'indirim',dir:-1,demand:2,limit:15,red:8,
+  brief:'Kâr edebilmek için en az %8 indirim almalısınız.',intro:'Hammadde pahalı. En fazla %2 indirim yapabilirim.'}
+];
+// Replikler senaryo sırasıyla. data/extra/bluff: [sizin sözünüz, karşılığı]
+const D=[
+{me:['Kemal Bey, masaya {v} zam koyuyorum.','Şirketin imkânı belli: {v}.'],
+ near:['Yaklaştınız ama işçinin mutfağı hâlâ yanıyor. {t} diyelim.','Bunu temsilcilere götürürsem beni yuhalarlar. {t}.'],
+ far:['Pazara en son ne zaman çıktınız? {t} altı zor.','Bu rakamla ay sonu gelmez. Talebim {t}.'],
+ rude:['Siz bizimle dalga mı geçiyorsunuz? {t}, nokta.','Bunu duyan işçi şalteri indirir! {t}.'],
+ ok:'Tamam. Arkadaşlara anlatırım. El sıkışalım.',no:'Konuşacak bir şey kalmadı. Yarın grev pankartları asılıyor.',
+ data:['Verimlilik ve maliyet tablomuz ortada, birlikte bakalım.','Rakamlar düzgünmüş… Bir miktar esneyebilirim.'],
+ extra:['Zamma ek olarak yemek kartı ve servis iyileştirmesi öneriyorum.','İşçi bunu önemser. Konuşulur.'],
+ bluff:['Anlaşamazsak bir vardiyayı kapatmak zorunda kalacağız.','Kimsenin işi yanmasın. Geri adım atıyorum.','Sipariş defterinizi biliyoruz, vardiya falan kapatamazsınız!']},
+{me:['Heyetimizin önerisi {v} gümrük vergisi.','{v}, kamuoyumuza savunabileceğimiz oran.'],
+ near:['İlerleme var. Ancak başkentim {t} bekliyor.','Neredeyse bir çerçeve oluştu. {t} olursa imzaya götürürüm.'],
+ far:['Bu oran ihracatçılarımızı pazarınızdan siler. {t}.','Korumacılığın bir bedeli olur. Beklentimiz {t}.'],
+ rude:['Bunu bir müzakere değil, bir meydan okuma sayıyorum. {t}.','Misilleme listemiz hazır. Teklifimiz değişmedi: {t}.'],
+ ok:'Hükümetim bunu kabul edebilir. Ortak bildiriyi hazırlayalım.',no:'Görüşmeler askıya alınmıştır. Büyükelçiliğiniz bizden haber alacak.',
+ data:['İki ülkenin istihdam kaybı hesabını önünüze koyuyorum.','Danışmanlarım da benzer sonuca varmıştı. Peki.'],
+ extra:['Tarım ürünlerinize hızlandırılmış gümrük geçişi verebiliriz.','Bu, meclisimde işime yarar.'],
+ bluff:['Başka bir blokla anlaşma imzalamak üzereyiz.','Acele etmeyelim. Tutumumuzu gözden geçiriyoruz.','İstihbaratımız öyle bir görüşme olmadığını söylüyor.']},
+{me:['Aysel Hanım, {v} hisse öneriyorum.','Bu yatırım karşılığında verebileceğim: {v}.'],
+ near:['Fena değil ama riski ben alıyorum. {t}.','Büyüme varsayımınız iyimser. {t} ile ikna olurum.'],
+ far:['Gelirinize göre bu değerleme yüksek. {t}.','Portföyümde bundan ucuz fırsatlar var. {t}.'],
+ rude:['Henüz kâr etmeyen bir şirket için mi? {t}.','Sunumunuz güzeldi, matematiğiniz değil. {t}.'],
+ ok:'Anlaştık. Avukatım sözleşme taslağını gönderecek.',no:'Kurucunun beklentisi gerçekçi değilse yatırım yapmam. Bol şans.',
+ data:['Son altı ayın müşteri kazanım ve elde tutma verileri burada.','Elde tutma oranı etkileyici. Talebimi düşürüyorum.'],
+ extra:['Size yönetim kurulunda bir koltuk öneriyorum.','Söz hakkım olacaksa daha az hisse yeter.'],
+ bluff:['Masamda ikinci bir yatırımcının teklifi var.','Bu turu kaçırmak istemem. Revize ediyorum.','O fonu aradım, sizi tanımıyorlar.']},
+{me:['Beklentim {v} artış.','Katkımı düşününce {v} makul.'],
+ near:['Sizi tutmak istiyorum ama şimdilik {t} diyebilirim.','Yönetimi biraz zorlarım: {t}.'],
+ far:['Ücret bandınız buna izin vermiyor. {t}.','Ekipte dengeyi de gözetmem lazım. {t}.'],
+ rude:['Bu, genel müdür maaşı olur. {t}.','Piyasayı biraz yanlış okumuşsunuz. {t}.'],
+ ok:'Onaylıyorum. Yeni maaşınız ocaktan geçerli.',no:'Bu şartlarda yollarımız ayrılıyor gibi. Başarılar dilerim.',
+ data:['Bu yıl teslim ettiğim projeleri ve sektör maaş araştırmasını getirdim.','Hazırlıklı gelmişsiniz. Bunu dikkate alıyorum.'],
+ extra:['Ek olarak iki yeni çalışanın eğitimini üstlenebilirim.','Bu bize gerçek bir tasarruf sağlar.'],
+ bluff:['Rakip firma bu hafta cevap bekliyor.','Sizi kaybetmeyelim. Rakamı yükseltiyorum.','O firma işe alımları durdurdu, haberim var.']},
+{me:['Hasan Bey, {v} artış yapabilirim.','Bütçemi zorlayarak {v} diyorum.'],
+ near:['Hadi biraz daha gayret. {t} olsun.','Komşuluk hatırına {t}.'],
+ far:['Yan daire bunun çok üstünde tutuldu. {t}.','Aidat, vergi, tamirat… {t} aşağısı kurtarmaz.'],
+ rude:['Bu parayla depo bile tutamazsın! {t}.','Yeğenim evlenecek, ev arıyor. {t}.'],
+ ok:'Peki, sen iyi kiracısın. Hayırlı olsun.',no:'Uzatmayalım. Noterden ihtar gelecek.',
+ data:['Mahalledeki güncel ilanları ve yasal sınırı araştırdım.','Ödevine çalışmışsın. Biraz inerim.'],
+ extra:['Altı aylık kirayı peşin ödeyebilirim.','Peşin para konuşur tabii.'],
+ bluff:['Karşı sokakta daha ucuz bir ev buldum.','Dur, boş ev derdiyle uğraşamam. İniyorum.','O sokakta kiralık ev yok, sabah geçtim.']},
+{me:['Sipariş hacmimize karşılık {v} indirim istiyorum.','Devam etmemiz için {v} indirim gerekli.'],
+ near:['Marjım inceliyor. {t} yapabilirim.','Muhasebeyle kavga edeceğim ama {t}.'],
+ far:['Bu indirimle zararına satarım. {t}.','Kalitemizi biliyorsunuz. {t} iyi bir oran.'],
+ rude:['Malı bedava da isteyin bari! {t}.','O fiyata ambalajını bile veremem. {t}.'],
+ ok:'Anlaştık. Siparişi sisteme giriyorum.',no:'Bu fiyatlarla başka müşteriye öncelik vereceğim. İyi günler.',
+ data:['Son iki yılın alım hacmi ve ödeme düzenimiz burada.','İyi müşterisiniz, inkâr edemem.'],
+ extra:['Bir yıllık alım taahhüdü verebiliriz.','Garanti sipariş indirimi hak eder.'],
+ bluff:['Başka tedarikçiden daha iyi fiyat aldık.','Sizi kaptırmak istemem. Oranı artırıyorum.','O firmanın teslimatı üç ay sürüyor, ikimiz de biliyoruz.']}
+];
+// Ek replikler: her senaryo için aynı sırayla
+[
+{me:['Fabrikanın ayakta kalması hepimizin yararına: {v}.','Elimi taşın altına koyuyorum: {v}.'],
+ near:['Kapı aralandı, ama tam açılmadı. {t}.','Otuz yıllık sendikacıyım, son bir adım sizden gelir. {t}.'],
+ far:['Kâr açıklarken cömerttiniz, sıra bize gelince mi kriz çıktı? {t}.','Çocukların okul masrafını bu zam karşılamaz. {t}.'],
+ rude:['Bunu yazıp yemekhaneye asayım mı? {t}!','Çayımı bile bitirmeden kalkacağım neredeyse. {t}.']},
+{me:['Karşılıklı çıkar için {v} seviyesini masaya getiriyoruz.','Meclisimizden geçebilecek oran {v}.'],
+ near:['Dostluk ilişkimiz küçük bir adımı daha hak ediyor. {t}.','Aradaki fark bir basın toplantısına değmez. {t}.'],
+ far:['Seçmenlerime bunu zafer diye anlatamam. {t}.','Tedarik zincirleri sizi beklemez. {t}.'],
+ rude:['Bu teklifi tutanaklara üzülerek geçiriyoruz. {t}.','Heyetim valizlerini toplamaya başladı. {t}.']},
+{me:['Şirketin geleceğine güveniyorum, {v} hisse adil.','Ekibin motivasyonunu korumak için: {v}.'],
+ near:['Rakamlar birbirine yaklaştı. {t} ile bugün imzalarım.','Bir puan için güzel ortaklıklar kaçabiliyor. {t}.'],
+ far:['Param kadar ağımı da getiriyorum. Bunun değeri var: {t}.','Nakit akışınız altı ay sonra tükeniyor. {t}.'],
+ rude:['Hayalinize değil, şirketinize yatırım yapıyorum. {t}.','Bu değerlemeyi hangi falcı hesapladı? {t}.']},
+{me:['Burada büyümek istiyorum, beklentim {v}.','Sorumluluklarım arttı, {v} bunun karşılığı.'],
+ near:['Sizin için bir istisna zorlayabilirim: {t}.','Neredeyse aynı noktadayız. {t} diyelim mi?'],
+ far:['Herkes aynı şeyi isterse maaş bordrosu patlar. {t}.','Performans döneminde tekrar bakarız, şimdilik {t}.'],
+ rude:['Odanızı da genişletelim mi? {t}.','Bu rakamı yönetime söylersem önce beni sorgularlar. {t}.']},
+{me:['İki yıldır kirayı gününde ödüyorum: {v}.','Evinize gözüm gibi bakıyorum, {v} yeterli olmalı.'],
+ near:['Boya badanayla uğraşmayayım diye: {t}.','Az kaldı, çaylar soğumadan anlaşalım. {t}.'],
+ far:['Emlakçı her gün arıyor, haberin olsun. {t}.','Ben de emekli maaşıyla geçiniyorum. {t}.'],
+ rude:['O rakamla ancak balkonu kiralarsın! {t}.','Rahmetli babam duysa evi satardı. {t}.']},
+{me:['Uzun vadeli çalışmak istiyoruz, {v} indirimle.','Ödemeyi aksatmıyoruz, {v} hakkımız.'],
+ near:['Kargoyu da düşünürsek {t} güzel bir nokta.','Hatırınız var: {t}, ama aramızda kalsın.'],
+ far:['Döviz kuru ortada, maliyetim her hafta değişiyor. {t}.','Depomda bu malı bekleyen başkaları var. {t}.'],
+ rude:['Fabrikayı da üstünüze yapalım isterseniz. {t}.','Patronum bu rakamı görürse beni satışa değil depoya koyar. {t}.']}
+].forEach((m,i)=>{for(const k in m) D[i][k].push(...m[k])});
+const used=new Set(); // bir oyunda aynı replik tekrar etmesin
+const pick=a=>{const f=a.filter(x=>!used.has(x)),p=f.length?f:a,x=p[Math.floor(Math.random()*p.length)];used.add(x);return x};
+const line=(t,v)=>t.replace('{t}',fmt(want())).replace('{v}',v===undefined?'':fmt(v));
+const them=(t,cls)=>say(`${g.name}: ${line(t)}`,cls);
+const $=id=>document.getElementById(id);
+let g;
+// Anlaşma koşulu: [ad, [seçenek, rakibin kazandığı esneklik (puan)]]. İkinci seçenek standarttır.
+const TERMS=[
+ ['Sözleşme süresi',[['1 yıl',-2],['2 yıl',0],['3 yıl, iş güvencesiyle',3]]],
+ ['Anlaşma süresi',[['1 yıl',-2],['3 yıl',0],['10 yıl',3]]],
+ ['Yatırım tutarı',[['8 milyon TL',-4],['5 milyon TL',0],['3 milyon TL',3]]],
+ ['Çalışma düzeni',[['Tam uzaktan',-3],['Hibrit',0],['Her gün ofiste',3]]],
+ ['Ödeme düzeni',[['Depozitosuz',-3],['Aylık, depozitolu',0],['6 ay peşin',5]]],
+ ['Sipariş hacmi',[['Deneme siparişi',-2],['Normal sipariş',0],['Yıllık toplu alım',3]]]
+];
+const flex=()=>TERMS[g.i][1][+$('term').value][1];
+const want=()=>g.demand-g.dir*flex(); // koşula göre değişen talep
+// c: rakibin taviz katsayısı, p: sabır kaybı katsayısı
+const LEVELS=[{name:'Kolay',c:1.5,p:.7},{name:'Normal',c:1,p:1},{name:'Zor',c:.7,p:1.3}];
+const best={}; // sayfa açık kaldığı sürece saklanır
+const fmt=n=>'%'+(+n.toFixed(1)).toLocaleString('tr-TR');
 
-  let activeScenario = null;
-  let userPower = 100;
-  let npcPatience = 100;
-  let turn = 1;
-
-  function selectScenario(key) {
-    activeScenario = scenarios[key];
-    userPower = 100;
-    npcPatience = 100;
-    turn = 1;
-
-    document.getElementById('scene-selection').classList.add('hidden');
-    document.getElementById('scene-game').classList.remove('hidden');
-    document.getElementById('header-badge').innerText = activeScenario.title;
-    document.getElementById('npc-name').innerText = activeScenario.npc;
-
-    const chatBox = document.getElementById('chat-box');
-    chatBox.innerHTML = '';
-    
-    addMessage('system', `Müzakere Başladı! Mod: ${activeScenario.title} | Karşı Taraf: ${activeScenario.npc}`);
-    addMessage('npc', activeScenario.intro);
-    updateBars();
+function say(text,cls=''){
+  const p=document.createElement('p');p.textContent=text;p.className=cls;
+  $('log').append(p);$('log').scrollTop=$('log').scrollHeight;
+}
+function draw(){
+  face();
+  $('theirs').textContent=fmt(want());
+  $('mine').textContent=g.last===null?'–':fmt(g.last);
+  $('status').textContent=`Kalan tur: ${g.rounds} · Karşı tarafın sabrı: %${Math.round(g.patience)}`;
+  $('bar').style.width=g.patience+'%';
+  $('accept').disabled=(want()-g.red)*g.dir>0;
+}
+// Ara sorular: [soru, iyi cevap, orta cevap, kötü cevap]; her cevap [sözünüz, karşılığı]
+const Q=[
+[['Fabrika kâr ederken işçi neden fedakârlık yapsın?',['Yapmasın. Kâr arttıkça işleyecek bir prim sistemi kuralım.','Bunu yazılı isterim ama güzel.'],['Şartlar herkes için zor.','Zorluk hep bize düşüyor.'],['Beğenmeyen çalışmayabilir.','Bunu işçiye aynen ileteceğim!']],
+ ['İşten çıkarma olmayacağına söz veriyor musunuz?',['Sözleşme süresince toplu çıkarma olmayacağını yazabiliriz.','İşte bunu duymak istiyordum.'],['Elimizden geleni yaparız.','Bu lafı çok duyduk.'],['Hiçbir garanti veremem.','O zaman biz de garanti vermiyoruz.']]],
+[['Yerli üreticiniz rekabetten bu kadar mı korkuyor?',['Korku değil, geçiş süresi. Kademeli bir takvim konuşalım.','Takvim fikri masaya yatırılabilir.'],['Her ülke kendi üreticisini korur.','Biz de koruruz, unutmayın.'],['Sizin malınıza zaten ihtiyacımız yok.','Bu sözü başkentime raporluyorum.']],
+ ['Anlaşma bozulursa hangi güvenceyi sunuyorsunuz?',['Ortak bir hakem kurulu öneriyoruz.','Makul ve kurumsal. Kabul edilebilir.'],['İyi niyetimize güvenin.','İyi niyet gümrükten geçmiyor.'],['Güvenceyi asıl siz verin.','Bu tavır görüşmeyi zorlaştırıyor.']]],
+[['Büyük bir rakip ürününüzü kopyalarsa ne yapacaksınız?',['Müşteri verimiz ve hızımız var. Somut planımız şu çeyrekte hazır.','Riski görmüş olmanız hoşuma gitti.'],['Daha iyisini yaparız.','Bunu herkes söylüyor.'],['Kimse bizi kopyalayamaz.','Bu cümle yatırımcı kaçırır.']],
+ ['Paramı ilk altı ayda nereye harcayacaksınız?',['Yarısı satış ekibine, kalanı ürüne. Hedefler de belli.','Hesabını bilen kurucu severim.'],['Büyümeye odaklanacağız.','Biraz havada kaldı.'],['Önce yeni bir ofis tutacağız.','Benim paramla manzara mı alacaksınız?']]],
+[['Neden bu artışı hak ettiğinizi düşünüyorsunuz?',['Teslim süresini kısalttım, rakamlarla gösterebilirim.','Somut örnek her zaman işe yarar.'],['Uzun süredir buradayım.','Kıdem tek başına yetmiyor.'],['Faturalarım çok arttı.','Anlıyorum ama bu şirketin ölçütü değil.']],
+ ['Bir yıl sonra kendinizi nerede görüyorsunuz?',['Burada, ekibe liderlik ederken.','Sizi elde tutmak için iyi bir neden.'],['Henüz düşünmedim.','Keşke düşünseydiniz.'],['Daha çok ödeyen neresiyse orada.','Açık sözlülüğünüzü not ettim.']]],
+[['Eve zarar vermeyeceğini nereden bileceğim?',['İki yıldır tek şikâyet yok, komşulara sorabilirsiniz.','Doğru, apartman senden memnun.'],['Dikkat ederim.','Herkes öyle der.'],['Ev zaten dökülüyor.','Beğenmiyorsan kapı orada!']],
+ ['Kaç yıl daha oturmayı düşünüyorsun?',['En az üç yıl, taahhüt de verebilirim.','Boş ev derdi olmaması iyi.'],['Belli olmaz.','O zaman indirim de belli olmaz.'],['İlk fırsatta çıkacağım.','Madem öyle, niye uğraşıyorum?']]],
+[['Ödemeyi kaç günde yaparsınız?',['Otuz günde, gecikirse faiziyle.','Nakit akışım için çok değerli.'],['Her zamanki gibi.','Her zamanki biraz uzundu.'],['Satış oldukça öderiz.','Ben banka değilim.']],
+ ['Gelecek yıl da bizimle misiniz?',['Fiyat istikrarı sağlarsanız yıllık plan yapalım.','Plan yapabilmek güzel.'],['Şartlara bakacağız.','Bu bana pek güven vermiyor.'],['En ucuz kimse onunla.','O zaman sadakat indirimi de yok.']]]
+];
+// Ek soru havuzu: her oyunda rastgele ikisi sorulur
+[
+[['Geçen yılki sözler neden tutulmadı?',['Haklısınız, bu kez takvimi sözleşmeye yazalım.','Hatayı kabul etmeniz önemli.'],['O dönemin şartları farklıydı.','Bahane hazır tabii.'],['Ben öyle bir söz hatırlamıyorum.','Tutanaklar bende!']],
+ ['Yöneticiler de aynı oranda mı zam alacak?',['Yönetim zammı işçi zammını geçmeyecek.','Adil olan bu.'],['O ayrı bir konu.','Bizim için aynı konu.'],['Sizi ilgilendirmez.','Kapıdaki işçiyi ilgilendirir!']]],
+[['Çevre standartlarımızı kabul edecek misiniz?',['Ortak bir geçiş takvimiyle evet.','Kamuoyumuz bunu sevecek.'],['İnceleyeceğiz.','Diplomasinin en uzun cümlesi.'],['Bunlar gizli korumacılık.','Ağır bir suçlama.']],
+ ['Bu anlaşma kaç yıl geçerli olsun?',['Beş yıl, ikinci yılda gözden geçirme ile.','Öngörülebilirlik değerlidir.'],['Şimdilik bir yıl.','Yatırımcılar bunu sevmez.'],['İşimize geldiği sürece.','Bunu anlaşma saymayız.']]],
+[['Kurucu ortağınız ayrılırsa ne olur?',['Hisseler dört yıla yayılı hak ediş şartına bağlı.','Doğru cevap bu.'],['Ayrılacağını sanmıyorum.','Sanmak yetmez.'],['Bunu hiç konuşmadık.','Konuşmanız gerekirdi.']],
+ ['En büyük hatanız neydi?',['Erken büyümeye çalıştık, artık önce veriye bakıyoruz.','Ders almış olmanız güzel.'],['Fazla mükemmeliyetçiyim.','İş görüşmesinde değiliz.'],['Kayda değer bir hatam yok.','O zaman henüz görmemişsiniz.']]],
+[['Fazla mesaiye nasıl bakıyorsunuz?',['Gerektiğinde varım, planlı olması şartıyla.','Net ve dengeli.'],['Duruma bağlı.','Her şey duruma bağlı.'],['Asla kalmam.','Bunu not aldım.']],
+ ['Eski yöneticinizle neden anlaşamadınız?',['Beklentiler net değildi, artık baştan konuşuyorum.','Olgun bir yaklaşım.'],['Özel bir konu.','Peki.'],['O işi bilmiyordu.','Benim için de böyle mi diyeceksiniz?']]],
+[['Evde hayvan besleyecek misin?',['Beslersem önce size danışırım.','Saygılı kiracı.'],['Belki bir kedi.','Koltuklar düşünsün.'],['Size ne?','Ev benim!']],
+ ['Küçük tamiratları kim yapacak?',['Küçükleri ben, tesisatı siz karşılayın.','Adil paylaşım.'],['Bakarız.','Musluk bakarız ile düzelmiyor.'],['Hepsi sizin işiniz.','Kirayı da ona göre öde.']]],
+[['Siparişler neden geçen ay düştü?',['Stok fazlamız vardı, gelecek çeyrek planını paylaşabilirim.','Şeffaflık iyi.'],['Piyasa durgun.','Herkes için mi?'],['Rakibinizi deniyorduk.','Demek öyle.']],
+ ['İlk siparişi ne zaman verirsiniz?',['Anlaşırsak bu hafta.','Hemen kalemi alıyorum.'],['Önümüzdeki aylarda.','Biraz belirsiz.'],['Önce indirimi görelim.','Ben de siparişi göreyim.']]]
+].forEach((m,i)=>Q[i].push(...m));
+// Genel taktikler: [adı, sizin sözünüz, tutarsa, tutmazsa, şans, taviz, ceza]
+const EXTRA={
+ silence:['Sessiz kal','Hiçbir şey söylemeden bekliyorsunuz.','Peki… biraz inebilirim.','Susarak bir yere varamayız.',.6,.2,15],
+ clock:['Süre baskısı kur','Cevabınızı bugün almam gerekiyor.','Tamam, uzatmayalım.','Baskıyla iş yapmam!',.5,.35,30],
+ bond:['Ortak noktayı vurgula','İkimiz de bu işin yürümesini istiyoruz.','Buna katılıyorum.','Güzel söz, ama rakam konuşalım.',.8,.08,0]
+};
+const NAMES={data:'Veri sun',extra:'Yan hak öner',bluff:'Blöf yap'};
+// iyi cevap talebi yumuşatır, kötü cevap sabrı düşürür
+const EFFECT=[[.15,5],[0,-5],[-.05,-20]];
+function ask(q){
+  const [question,...answers]=q;
+  them(question);
+  $('controls').classList.add('hidden');$('answers').classList.remove('hidden');$('answers').textContent='';
+  answers.map((a,i)=>[a,i,Math.random()]).sort((x,y)=>x[2]-y[2]).forEach(([[mine,reply],i])=>{
+    const b=document.createElement('button');b.className='ghost';b.textContent=mine;
+    b.onclick=()=>{
+      const [move,mood]=EFFECT[i];
+      say(mine,'me');them(reply);
+      if(i===0){g.stats.good++;g.promise=mine}
+      if(i===2) g.stats.bad++;
+      concede(move);g.patience=Math.max(0,Math.min(100,g.patience+mood));
+      $('answers').classList.add('hidden');$('controls').classList.remove('hidden');draw();
+      if(!g.patience){them(g.no);end(null)}
+    };
+    $('answers').append(b);
+  });
+}
+function start(i){
+  const s=S[i];
+  // Gizli sınır her oyunda ±3 puan değişir
+  g={...s,i,got:[],paid:0,level:LEVELS[$('level').value],stats:{rude:0,bad:0,good:0,back:0},...D[i],name:s.who.split(',')[0],limit:s.limit+Math.round(Math.random()*6-3),patience:100,rounds:4,last:null};
+  $('menu').classList.add('hidden');$('game').classList.remove('hidden');
+  $('answers').classList.add('hidden');
+  $('controls').classList.remove('hidden');$('again').classList.add('hidden');
+  $('home').textContent='';
+  ITEMS[i].forEach(([name],k)=>{
+    const b=document.createElement('button');b.type='button';b.className='ghost';b.textContent=name;
+    b.onclick=()=>side(k,b);$('home').append(b);
+  });
+  const [label,opts]=TERMS[i];
+  $('termlabel').textContent=label;$('term').textContent='';
+  opts.forEach(([name],k)=>{const o=document.createElement('option');o.value=k;o.textContent=name;$('term').append(o)});
+  $('term').value=1;$('term').onchange=draw;
+  g.moodKey=Object.keys(MOODS)[Math.floor(Math.random()*3)];
+  const [hint,c,pp]=MOODS[g.moodKey];
+  g.level={c:g.level.c*c,p:g.level.p*pp};g.cost=0;g.promise=null;g.hint=hint;
+  if(career&&career.scores.length){
+    const avg=career.scores.reduce((a,b)=>a+b,0)/career.scores.length;
+    g.patience=Math.round(Math.min(100,70+avg*.5));
   }
-
-  function makeOffer() {
-    const input = document.getElementById('offer-input');
-    const val = parseFloat(input.value);
-
-    if (isNaN(val)) return alert("Lütfen geçerli bir sayı girin!");
-
-    addMessage('user', `Teklifim: ${val} ${activeScenario.unit}`);
-    input.value = '';
-
-    // NPC TEPKİ MANTIĞI (AI ALGORİTMASI)
-    setTimeout(() => {
-      if (activeScenario === scenarios.is_sozlesmesi) {
-        if (val < activeScenario.minAccept) {
-          npcPatience -= 30;
-          addMessage('npc', `%${val} mi? Bu işçimizle alay etmektir! Sabrımızı taşırmayın, greve gideriz!`);
-        } else if (val >= activeScenario.minAccept && val <= activeScenario.maxAccept) {
-          addMessage('npc', `%${val} makul bir aralık. Ancak detaylarda anlaşmamız lazım. Uzlaşmaya yakınız.`);
-          npcPatience += 5;
-        } else {
-          userPower -= 25;
-          addMessage('npc', `%${val} zam teklifini memnuniyetle kabul ederiz! (İşveren bütçesi ciddi zarar gördü)`);
-        }
-      } 
-      else if (activeScenario === scenarios.ticaret_savasi) {
-        if (val > activeScenario.maxAccept) {
-          npcPatience -= 35;
-          addMessage('npc', `%${val} gümrük vergisi bir ticaret savaşı ilanıdır! Yaptırımları başlatıyoruz.`);
-        } else {
-          addMessage('npc', `%${val} seviyesi diplomasi için kabul edilebilir. Ticaret koridorlarını açık tutacağız.`);
-        }
-      }
-      else if (activeScenario === scenarios.yatirimci) {
-        if (val < activeScenario.minAccept) {
-          npcPatience -= 25;
-          addMessage('npc', `%${val} hisse için bu sermayeyi riske atamam. Teklifinizi yükseltin.`);
-        } else {
-          addMessage('npc', `%${val} hisse karşılığında el sıkışabiliriz. Harika bir ortaklık olacak!`);
-        }
-      }
-
-      turn++;
-      checkGameStatus();
-      updateBars();
-    }, 600);
+  $('research').classList.remove('hidden');$('retry').textContent='Yeniden oyna';
+  $('title').textContent=s.title;$('brief').textContent=s.brief;
+  $('offer').placeholder=`Teklifiniz (${s.what}, %)`;$('offer').value='';
+  $('log').textContent='';used.clear();
+  const mix=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+  g.qs=mix([...Q[i]]).slice(0,2);
+  $('tactics').textContent='';
+  mix([...Object.keys(NAMES),...Object.keys(EXTRA)]).slice(0,3).forEach(k=>{
+    const b=document.createElement('button');b.type='button';b.className='ghost';b.dataset.t=k;
+    b.textContent=NAMES[k]||EXTRA[k][0];$('tactics').append(b);
+  });
+  say(g.hint,'note');say(`${s.who}: ${s.intro}`);draw();
+}
+// Yan konular, senaryo sırasıyla. [düğme, sizin sözünüz, karşı tarafın cevabı]
+const ITEMS=[
+ [['Ek izin günü','Yılda iki gün ek izin konuşalım.','Üretim planı ne olacak diyeceksiniz, biliyorum.'],
+  ['Yemek kartı','Yemek kartı tutarı güncellensin.','Bunu işçiler zaten soruyordu.'],
+  ['Servis güzergâhı','Servis güzergâhları yenilensin.','Sabah beşte yola çıkan var, haberiniz olsun.']],
+ [['Vize kolaylığı','İş insanlarımıza vize kolaylığı istiyoruz.','Bu, başka bakanlığın da konusu.'],
+  ['Teknoloji transferi','Ortak üretimde teknoloji paylaşımı bekliyoruz.','Patentlerimiz pazarlık malzemesi değildir.'],
+  ['Tarım kotası','Tarım ürünlerimize ek kota istiyoruz.','Çiftçilerim meydana iner.']],
+ [['Yönetim kontrolü','Yönetim kurulunda çoğunluk bizde kalsın.','Paramın nereye gittiğini görmek isterim.'],
+  ['Müşteri tanıştırması','Ağınızdaki üç büyük müşteriyle tanıştırmanızı istiyoruz.','Adımı kolay kolay vermem.'],
+  ['Ek yatırım hakkı','Sonraki turda katılım taahhüdü bekliyoruz.','Önce bu turun sonucunu görelim.']],
+ [['Uzaktan çalışma','Haftada iki gün uzaktan çalışmak istiyorum.','Ekibin geri kalanı da ister.'],
+  ['Eğitim bütçesi','Yıllık eğitim bütçesi talep ediyorum.','Eğitimi alıp gidenler oldu.'],
+  ['Unvan değişikliği','Unvanım kıdemli uzman olarak güncellensin.','Unvanın da bir bordrosu var.']],
+ [['Kombi değişimi','Kombi sürekli arıza veriyor, değişmesi lazım.','Kombi daha geçen kış çalışıyordu!'],
+  ['Boya badana','Duvarlar dökülüyor, boya istiyorum.','Boyayı kiracı yaptırır diye bilirim ben.'],
+  ['Mutfak dolabı','Mutfak dolaplarının kapakları elimde kalıyor.','O dolapları rahmetli annem seçmişti.'],
+  ['Su kaçağı','Banyodan alt kata su sızıyor.','Alt komşu yine mi aradı?']],
+ [['Vade uzatma','Ödeme vadesi 60 güne çıksın.','Ben de hammaddeyi peşin alıyorum.'],
+  ['Ücretsiz nakliye','Nakliyeyi siz üstlenin.','Mazotun fiyatından haberiniz var mı?'],
+  ['İade garantisi','Hatalı ürünlere koşulsuz iade istiyoruz.','Bizde hatalı ürün pek çıkmaz.']]
+];
+function side(k,btn){
+  const [name,mine,reply]=ITEMS[g.i][k];
+  btn.disabled=true;say(mine,'me');them(reply);
+  $('controls').classList.add('hidden');$('answers').classList.remove('hidden');$('answers').textContent='';
+  const done=()=>{$('answers').classList.add('hidden');$('controls').classList.remove('hidden');draw();if(!g.patience){them(g.no);end(null)}};
+  [['Tamamını istiyorum, ısrarcıyım.',()=>{
+      if(Math.random()*130<g.patience){g.got.push(name);them('Peki, bu sizin olsun.')}
+      else them('Hayır, bu kadarı fazla.','note');
+      g.patience=Math.max(0,g.patience-20);
+    }],
+   ['Yarı yolda buluşalım.',()=>{g.got.push(name+' (yarım)');them('Eh, ortası bulunur.');g.patience=Math.max(0,g.patience-5)}],
+   ['Kabul edin, ana konuda 1 puan taviz vereyim.',()=>{g.got.push(name);g.limit+=g.dir;g.demand+=g.dir;g.paid+=g.dir;them('Bu takas olur.');g.patience=Math.min(100,g.patience+10)}],
+   ['Şimdilik vazgeçiyorum.',()=>them('Akıllıca.')]
+  ].forEach(([text,act])=>{
+    const b=document.createElement('button');b.className='ghost';b.textContent=text;
+    b.onclick=()=>{say(text,'me');act();done()};$('answers').append(b);
+  });
+}
+// Sürpriz olaylar: [haber, rakibin esnekliği (+ sizin lehinize), sabır etkisi]
+const EVENTS=[
+ [['Enflasyon beklentinin üstünde açıklandı.',-3,-10],['Sektörde işten çıkarma haberleri yayıldı.',3,0]],
+ [['Döviz kuru sıçradı, ihracatçılar baskıda.',-2,-10],['Üçüncü bir ülke pazarınıza talip oldu.',3,0]],
+ [['Rakibiniz büyük bir yatırım aldı.',-3,-5],['Şirketiniz büyük bir müşteri kazandı.',4,0]],
+ [['Şirket işe alımları dondurdu.',-3,-5],['Ekipten bir kıdemli istifa etti.',4,0]],
+ [['Mahallede metro durağı açılacağı duyuruldu.',-4,-5],['Yan binada iki daire boşaldı.',4,0]],
+ [['Hammadde fiyatları yükseldi.',-3,-10],['Büyük bir müşterisi siparişini iptal etti.',4,0]]
+];
+// Ruh hali: [ipucu, taviz katsayısı, sabır kaybı katsayısı]
+const MOODS={
+ calm:['Sakin görünüyor, çayını yavaşça karıştırıyor.',1,.8],
+ tense:['Gergin; parmaklarıyla masaya vuruyor.',.9,1.25],
+ hurry:['Acelesi var, sık sık saatine bakıyor.',1.3,1.1]
+};
+function choose(list){
+  $('controls').classList.add('hidden');$('answers').classList.remove('hidden');$('answers').textContent='';
+  list.forEach(([text,act])=>{
+    const b=document.createElement('button');b.className='ghost';b.textContent=text;
+    b.onclick=()=>{
+      say(text,'me');$('answers').classList.add('hidden');$('controls').classList.remove('hidden');
+      act();draw();if(!g.patience){them(g.no);end(null)}
+    };
+    $('answers').append(b);
+  });
+}
+function surprise(){
+  const [news,move,mood]=EVENTS[g.i][Math.floor(Math.random()*2)];
+  say(`Son dakika: ${news}`,'note');
+  g.limit-=g.dir*move;g.demand-=g.dir*move;g.patience=Math.max(5,g.patience+mood);draw();
+  if(g.promise) choose([
+    ['Sözümün arkasındayım, yazıya dökelim.',()=>{g.cost+=5;g.patience=Math.min(100,g.patience+15);them('Güvenilir insanla iş yapmak güzel.')}],
+    ['O sadece bir fikirdi, bağlayıcı değil.',()=>{g.patience=Math.max(0,g.patience-35);them('Demek sözünüz buraya kadarmış.','note')}]
+  ]);
+  if(g.promise) them(`Az önce “${g.promise}” demiştiniz. Yazılı olacak mı?`);
+}
+function research(k){
+  $('research').classList.add('hidden');
+  if(k==='range') say(`Araştırma: rakibin temel sınırı ${fmt(g.limit-2)} ile ${fmt(g.limit+2)} arasında.`,'note');
+  if(k==='mood') say(`Araştırma: ${g.moodKey==='calm'?'Sakin bir günü, hatalara tahammülü yüksek.':g.moodKey==='tense'?'Sinirli bir günü, aşırı tekliften kaçının.':'Bir an önce anlaşmak istiyor, tavize açık.'}`,'note');
+  if(k==='market'){concede(.15);say('Piyasa verisiyle masaya oturdunuz. Rakip talebini baştan kıstı.','note');draw()}
+}
+// Kariyer: altı masa sırayla; itibar sonraki masanın sabrını belirler
+let career=null;
+function record(score){
+  if(!career) return;
+  career.scores.push(score);kept=[...career.scores];save();
+  const avg=Math.round(career.scores.reduce((a,b)=>a+b,0)/career.scores.length);
+  if(career.scores.length<S.length){say(`İtibarınız: ${avg}/100.`,'note');$('retry').textContent='Sıradaki masa'}
+  else{say(`Kariyer tamamlandı. Ortalama puanınız ${avg}: ${avg>=70?'Usta müzakereci':avg>=40?'Deneyimli müzakereci':'Çırak müzakereci'}.`,'note');$('retry').textContent='Yeni kariyer'}
+}
+// Portre: sabır azaldıkça ağız aşağı döner, kaşlar çatılır
+const HAIR=['#555','#222','#6b3a1f','#3b2a20','#aaa','#111'];
+function face(){
+  const m=g.patience/100,brow=(1-m)*7;
+  $('face').innerHTML=`<circle cx="40" cy="42" r="30" fill="#e8b990"/><path d="M11 36Q14 6 40 10Q68 6 69 36Q55 20 40 23Q22 20 11 36" fill="${HAIR[g.i]}"/><g stroke="#14201c" stroke-width="3" stroke-linecap="round" fill="none"><path d="M24 ${34-brow/2}L34 ${34+brow/2}M46 ${34+brow/2}L56 ${34-brow/2}"/><path d="M29 41v1M51 41v1"/><path d="M28 57Q40 ${45+m*22} 52 57"/></g>`;
+}
+let sound=true,audio;
+function beep(...notes){
+  if(!sound||typeof AudioContext==='undefined') return;
+  audio=audio||new AudioContext();
+  notes.forEach((f,k)=>{
+    const o=audio.createOscillator(),v=audio.createGain(),t=audio.currentTime+k*.14;
+    o.frequency.value=f;v.gain.setValueAtTime(.12,t);v.gain.exponentialRampToValueAtTime(.001,t+.13);
+    o.connect(v).connect(audio.destination);o.start(t);o.stop(t+.14);
+  });
+}
+// Kayıt: tarayıcı izin vermezse oyun kayıtsız çalışır
+let kept=[];
+function load(){
+  try{const d=JSON.parse(localStorage.getItem('ekolog'));if(d){Object.assign(best,d.best);kept=d.kept||[]}}catch(e){}
+}
+function save(){try{localStorage.setItem('ekolog',JSON.stringify({best,kept}))}catch(e){}}
+// Anlaşamazsanız elinizdeki en iyi alternatif (BATNA)
+const BATNA=['Greve karşı stok ve arabuluculuk planı','Başka pazarlarla anlaşma','İkinci bir yatırımcı ya da kendi geliriyle büyüme','Elde bekleyen başka bir iş teklifi','Araştırılmış başka bir kiralık ev','Teklif alınmış ikinci bir tedarikçi'];
+function lesson(score){
+  say(`Ders: Masaya oturmadan en iyi alternatifinizi (BATNA) hazırlayın. Burada bu, “${BATNA[g.i]}” olurdu. Alternatifiniz güçlüyse kötü anlaşmayı reddedebilirsiniz.`);
+  if(g.first!==undefined) say(Math.abs(g.first-g.red)<Math.abs(g.first-g.limit)
+    ?'İlk teklifiniz kırmızı çizginize yakındı. İlk teklif pazarlığın çıpasıdır; gerekçesi olan iddialı bir rakamla başlayın.'
+    :'İlk teklifiniz güçlü bir çıpa kurdu. Bunu bir gerekçeyle desteklemek inandırıcılığı artırır.');
+  g.result=`${S[g.i].title} masasından ${score} puanla kalktım.`;
+}
+function report(score){
+  const t=[],x=g.stats;
+  if(x.rude) t.push(`${x.rude} teklifiniz fazla aşırıydı; rakibin talebine daha yakın başlayın.`);
+  if(x.back) t.push('Aynı teklifi tekrarlamak veya geri gitmek sabrı tüketti.');
+  if(x.bad) t.push(`${x.bad} soruda rakibi kızdıran cevap verdiniz.`);
+  if(x.good) t.push(`${x.good} soruya güçlü cevap verdiniz.`);
+  if(score!==null&&score<40) t.push('Erken kabul ettiniz; bir tur daha pazarlık edebilirdiniz.');
+  say('Değerlendirme: '+(t.join(' ')||'Dengeli bir görüşmeydi.'));
+  if(score!==null) best[g.i]=Math.max(score,best[g.i]||0);
+  lesson(score||0);
+  score>0?beep(523,659,784):beep(300,200);
+  $('share').textContent='Sonucu kopyala';save();
+}
+function end(deal){
+  $('research').classList.add('hidden');$('answers').classList.add('hidden');
+  if(deal===null){say('Anlaşma sağlanamadı. Puanınız: 0','note');report(null);record(0)}
+  else{
+    const score=Math.round(Math.max(0,Math.min(1,(g.red-deal)/(g.red-g.limit+g.paid)))*100);
+    const bonus=g.got.reduce((n,x)=>n+(x.includes('(yarım)')?3:6),0);
+    const total=Math.max(0,Math.min(100,score+bonus-flex()*3-g.cost));
+    if(flex()) say(`${TERMS[g.i][0]} seçiminiz puanı ${flex()>0?'düşürdü':'artırdı'}: ${Math.abs(flex()*3)} puan.`);
+    if(g.got.length) say(`Kazandığınız ek haklar: ${g.got.join(', ')}. Ek puan: ${bonus}.`);
+    say(`${fmt(deal)} ${g.what} ile anlaştınız. Puanınız: ${total}/100. Rakibin temel sınırı ${fmt(g.limit)} idi; koşullar ve ruh hali bunu oynatır.`,'note');
+    report(total);record(total);
   }
+  $('controls').classList.add('hidden');$('again').classList.remove('hidden');
+}
+const concede=r=>g.demand+=(g.limit-g.demand)*r*g.level.c;
 
-  function addMessage(type, text) {
-    const chatBox = document.getElementById('chat-box');
-    const div = document.createElement('div');
-    div.className = `msg msg-${type}`;
-    div.innerText = text;
-    chatBox.appendChild(div);
-    chatBox.scrollTop = chatBox.scrollHeight;
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  const v=+$('offer').value;
+  if((v-g.red)*g.dir>0) return say(`${fmt(v)} kırmızı çizginizi aşıyor. ${g.brief}`,'note');
+  $('research').classList.add('hidden');
+  const prev=g.last;g.last=v;g.rounds--;if(g.first===undefined) g.first=v;beep(440);$('offer').value='';
+  if(prev!==null&&v===prev) them('Aynı rakamı tekrarlamak beni ikna etmez.');
+  else if(prev!==null&&(v-prev)*g.dir<0) them('Geri mi gidiyorsunuz? Bunu not ettim.');
+  say(line(pick(g.me),v),'me');
+  const short=(g.limit-g.dir*flex()+g.dir*(100-g.patience)/40-v)*g.dir; // sinirli rakip daha zor kabul eder // pozitifse teklif yetersiz
+  const grey=short>0&&short<=3&&Math.random()<.6*(1-short/3); // gri bölge: kesin sınır yok
+  if(grey) say('Karşı taraf uzun uzun düşündü…');
+  if(short<=0||grey||(want()-v)*g.dir<=0){them(g.ok);draw();return end(v)}
+  const ratio=short/Math.abs(g.red-g.limit); // teklifin ne kadar aşırı olduğu
+  g.patience=Math.max(0,g.patience-g.level.p*(15+35*Math.min(2,ratio)+(prev!==null&&(v-prev)*g.dir<=0?10:0)));
+  if(ratio>1) g.stats.rude++;
+  if(prev!==null&&(v-prev)*g.dir<=0) g.stats.back++;
+  if(!g.patience){them(g.no);draw();return end(null)}
+  if(ratio<=1) concede(.18);
+  them(pick(ratio>1?g.rude:ratio>.4?g.far:g.near));
+  if(g.rounds===1) them('Bu son turumuz, iyi düşünün.','note');
+  draw();
+  if(!g.rounds){them(g.no);end(null)}
+  else if(g.rounds%2) ask(g.qs[g.rounds===3?0:1]);
+  else if(g.rounds===2) surprise();
+};
+$('tactics').onclick=e=>{
+  const b=e.target.closest('[data-t]');if(!b)return;
+  document.querySelectorAll('[data-t]').forEach(x=>x.disabled=true);
+  const k=b.dataset.t,[mine,yes,nope]=EXTRA[k]?EXTRA[k].slice(1):g[k];
+  say(mine,'me');
+  if(EXTRA[k]){
+    const [,,,,chance,move,cost]=EXTRA[k];
+    if(Math.random()<chance){concede(move);if(k==='bond')g.patience=Math.min(100,g.patience+20);them(yes)}
+    else{g.patience=Math.max(0,g.patience-cost);them(nope,'note')}
   }
-
-  function updateBars() {
-    userPower = Math.max(0, Math.min(100, userPower));
-    npcPatience = Math.max(0, Math.min(100, npcPatience));
-
-    document.getElementById('user-score').innerText = userPower + '%';
-    document.getElementById('npc-score').innerText = npcPatience + '%';
-
-    document.getElementById('user-bar').style.width = userPower + '%';
-    document.getElementById('npc-bar').style.width = npcPatience + '%';
+  if(k==='data'){concede(.2);them(yes)}
+  if(k==='extra'){g.limit+=(g.red-g.limit)*-.1;them(yes)}
+  if(k==='bluff'){
+    if(Math.random()<.4){concede(.55);them(yes)}
+    else{g.patience=Math.max(0,g.patience-45);them(nope,'note')}
   }
-
-  function checkGameStatus() {
-    if (npcPatience <= 0) {
-      addMessage('system', '❌ MÜZAKERE BİTTİ: Karşı taraf masadan kalktı! Anlaşma sağlama başarısız.');
-      document.getElementById('controls-area').innerHTML = `<button class="btn" onclick="resetGame()">Yeniden Başla</button>`;
-    } else if (userPower <= 0) {
-      addMessage('system', '⚠️ MÜZAKERE BİTTİ: Kaynaklarınız tükendi, iflas/kriz durumundasınız.');
-      document.getElementById('controls-area').innerHTML = `<button class="btn" onclick="resetGame()">Yeniden Başla</button>`;
-    }
-  }
-
-  function resetGame() {
-    document.getElementById('scene-game').classList.add('hidden');
-    document.getElementById('scene-selection').classList.remove('hidden');
-    document.getElementById('header-badge').innerText = "Eko-Log Simülasyonu";
-    document.getElementById('controls-area').innerHTML = `
-      <input type="number" id="offer-input" placeholder="Teklifinizi girin...">
-      <button class="btn" onclick="makeOffer()">Teklif Ver</button>
-      <button class="btn btn-reset" onclick="resetGame()">Masadan Kalk</button>
-    `;
-  }
+  draw();
+  if(!g.patience){them(g.no);end(null)}
+};
+$('accept').onclick=()=>{say('Teklifinizi kabul ediyorum.','me');them(g.ok);end(want())};
+$('retry').onclick=()=>{
+  if(!career) return start(g.i);
+  if(career.scores.length>=S.length) career={scores:[]};
+  start(career.scores.length);
+};
+$('career').onclick=()=>{career={scores:kept.length<S.length?[...kept]:[]};start(career.scores.length)};
+$('mute').onclick=()=>{sound=!sound;$('mute').textContent=sound?'Sesi kapat':'Sesi aç'};
+$('share').onclick=async()=>{
+  try{await navigator.clipboard.writeText(g.result);$('share').textContent='Kopyalandı'}
+  catch(e){say(`Kopyalanamadı. Metin: ${g.result}`,'note')}
+};
+$('research').onclick=e=>{const b=e.target.closest('[data-r]');if(b) research(b.dataset.r)};
+$('leave').onclick=()=>{career=null;$('game').classList.add('hidden');$('menu').classList.remove('hidden');menu()};
+function menu(){
+  $('cases').textContent='';
+  S.forEach((s,i)=>{
+    const b=document.createElement('button');b.className='case';
+    b.innerHTML=`<b>${s.title}</b>${s.who}`+(best[i]===undefined?'':`, en iyi puanınız ${best[i]}`);
+    b.onclick=()=>start(i);$('cases').append(b);
+  });
+}
+load();menu();
 </script>
-
 </body>
 </html>

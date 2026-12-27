@@ -216,7 +216,7 @@
                             <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
                                 <i class="fa-solid fa-scale-balanced text-indigo-400"></i>
                             </div>
-                            <h4 class="text-base font-bold text-white mb-2">KİK Müfettişi / Denetçi</h4>
+                            <h4 class="text-base font-bold text-white mb-2">KİK Uzmanı / Denetçi</h4>
                             <p class="text-xs text-slate-300 leading-relaxed mb-4">
                                 Şikayet dilekçelerini ve adrese teslim şartname iddialarını inceleyin. Kamu zararını önlemek için iptal veya düzeltme kararı verin.
                             </p>
@@ -348,7 +348,7 @@
 
         <!-- FOOTER -->
         <footer class="bg-navy-950 border-t border-slate-800/60 py-4 px-6 text-center text-xs text-slate-400">
-            <p>© 2026 Eko-Log · İnönü Üniversitesi Ekonomi ve Diyalog Topluluğu - Kamu İhaleleri Simülasyon Merkezi</p>
+            <p>© 2026 Eko-Log · İnönü Üniversitesi Ekonomi ve Diyalog Topluluğu - Kamu İhaleleri Simülasyon Merkezi</p><p>Tüm senaryolar, şartname maddeleri ve iddialar kurgusaldır; adı geçen kurumlarla ilgisi yoktur.</p>
         </footer>
 
         <!-- SYSTEM MODAL -->
@@ -812,7 +812,7 @@
                 const roleTitles = {
                     'yüklenici': 'İstekli Yüklenici (Firma)',
                     'ihale_komisyonu': 'İhale Komisyon Başkanı',
-                    'kik_müfettişi': 'KİK Müfettişi / Denetçi'
+                    'kik_müfettişi': 'KİK Uzmanı / Denetçi'
                 };
                 const roleDescs = {
                     'yüklenici': 'Maliyet hesabı yapın, kırım oranınızı belirleyin ve ihaleyi kazanacak en avantajlı teklifi sunun.',
@@ -893,7 +893,7 @@
                             <div class="space-y-4">
                                 <h4 class="text-sm font-bold text-emerald-400 uppercase tracking-wider"><i class="fa-solid fa-file-shield mr-2"></i>1. Adım: İhale İlanı ve Şartname Onayı</h4>
                                 <p class="text-xs text-slate-300 leading-relaxed">
-                                    İhale komisyon başkanı olarak ilan metninde yer alan teknik şartname kriterlerinin 4734 Sayılı Kanun Madde 12'ye (Rekabeti Engelleme Yasağı) uygunluğunu onaylayın.
+                                    İhale yetkilisine görüş sunmak üzere ilan metninde yer alan teknik şartname kriterlerinin 4734 Sayılı Kanun Madde 12'ye (Rekabeti Engelleme Yasağı) uygunluğunu onaylayın.
                                 </p>
                                 <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
                                     <div class="text-xs font-bold text-slate-200">Teknik Şartname Taslağı İncelemesi:</div>
@@ -901,7 +901,7 @@
                                 </div>
                                 <div class="flex flex-wrap gap-3 pt-2">
                                     <button onclick="app.actionStep1('approve')" class="text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2.5 rounded-xl transition-all">
-                                        <i class="fa-solid fa-check mr-1.5"></i>Şartnameyi İlana Çıkar
+                                        <i class="fa-solid fa-check mr-1.5"></i>İlana Uygun Görüş Ver
                                     </button>
                                     <button onclick="app.actionStep1('revise')" class="text-xs font-bold bg-amber-500 hover:bg-amber-600 text-black px-4 py-2.5 rounded-xl transition-all">
                                         <i class="fa-solid fa-pen-to-square mr-1.5"></i>Kısıtlayıcı Maddeyi Revize Et
@@ -988,87 +988,6 @@
                             </div>
                         `;
                     }
-                } else if (this.simStep === 3) {
-                    // ADIM 3: ZARF AÇMA & ELEME
-                    container.innerHTML = `
-                        <div class="space-y-4">
-                            <div class="flex items-center justify-between">
-                                <h4 class="text-sm font-bold text-amber-400 uppercase tracking-wider"><i class="fa-solid fa-box-open mr-2"></i>3. Adım: Canlı Zarf Açılışı ve Eleme Listesi</h4>
-                                <span class="text-xs text-amber-400 font-mono">Sınır Değer: ₺${Math.round(t.estimatedCost * 0.82).toLocaleString('tr-TR')}</span>
-                            </div>
-
-                            <div class="space-y-2">
-                                ${t.competitors.map(c => `
-                                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs">
-                                        <div>
-                                            <span class="font-bold text-white">${c.name}</span>
-                                            <span class="text-[10px] text-slate-400 ml-2">(${c.note})</span>
-                                        </div>
-                                        <div class="flex items-center gap-4">
-                                            <span class="font-mono font-bold text-amber-400">₺${c.bid.toLocaleString('tr-TR')}</span>
-                                            <span class="px-2 py-0.5 rounded text-[10px] font-bold ${c.status === 'Geçerli' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'bg-red-500/20 text-red-400 border border-red-500/30'}">${c.status}</span>
-                                        </div>
-                                    </div>
-                                `).join('')}
-                            </div>
-
-                            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300">
-                                <strong>Komisyon Değerlendirme Notu:</strong> Teklifler 4734 Sayılı Kanun Madde 37/38 (Aşırı Düşük Teklifler) uyarınca puanlanmıştır. En düşük teklif veren firmalardan maliyet bileşen açıklaması istenecektir.
-                            </div>
-
-                            <button onclick="app.setSimStep(4)" class="w-full text-xs font-bold bg-amber-500 hover:bg-amber-600 text-black py-3 rounded-xl transition-all">
-                                <i class="fa-solid fa-award mr-1.5"></i>Karar Aşamasına İlerle
-                            </button>
-                        </div>
-                    `;
-                } else if (this.simStep === 4) {
-                    // ADIM 4: KARAR & KİK İTİRAZI
-                    const profit = t.userBid - t.subcontractorCost;
-                    container.innerHTML = `
-                        <div class="space-y-4">
-                            <div class="flex items-center justify-between">
-                                <h4 class="text-sm font-bold text-amber-400 uppercase tracking-wider"><i class="fa-solid fa-trophy mr-2"></i>4. Adım: İhale Kararı & KİK Sonuç Raporu</h4>
-                                <span class="text-xs text-emerald-400 font-bold">Tamamlandı</span>
-                            </div>
-
-                            <div class="p-5 rounded-xl bg-emerald-950/40 border border-emerald-500/30 space-y-2">
-                                <div class="flex items-center gap-2 text-emerald-400 font-bold text-sm uppercase">
-                                    <i class="fa-solid fa-circle-check"></i> İhale Süreci Başarıyla Tamamlandı
-                                </div>
-                                <p class="text-xs text-slate-300 leading-relaxed">
-                                    İhale komisyonu kararı EKAP üzerinde yayımlanmıştır. Seçilen rolün kararlarına ve mevzuata uygunluk değerlendirmesine göre sonuçlaşma sağlanmıştır.
-                                </p>
-                            </div>
-
-                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 grid grid-cols-2 md:grid-cols-4 gap-3 text-center text-xs">
-                                <div>
-                                    <span class="text-[10px] text-slate-400 block">Kazanan Teklif</span>
-                                    <span class="font-bold text-amber-400 font-mono mt-0.5 block">₺${t.userBid.toLocaleString('tr-TR')}</span>
-                                </div>
-                                <div>
-                                    <span class="text-[10px] text-slate-400 block">Tahmini Brüt Kar</span>
-                                    <span class="font-bold text-emerald-400 font-mono mt-0.5 block">₺${profit.toLocaleString('tr-TR')}</span>
-                                </div>
-                                <div>
-                                    <span class="text-[10px] text-slate-400 block">KİK İtiraz Riski</span>
-                                    <span class="font-bold text-sky-400 mt-0.5 block">Düşük (%10)</span>
-                                </div>
-                                <div>
-                                    <span class="text-[10px] text-slate-400 block">Etik / Şeffaflık</span>
-                                    <span class="font-bold text-indigo-400 mt-0.5 block">98/100</span>
-                                </div>
-                            </div>
-
-                            <div class="flex gap-3 pt-2">
-                                <button onclick="app.completeSimulation()" class="flex-1 text-xs font-bold bg-amber-500 hover:bg-amber-600 text-black py-3 rounded-xl transition-all">
-                                    <i class="fa-solid fa-check-double mr-1.5"></i>Raporu Onayla ve Tamamla
-                                </button>
-                                <button onclick="app.goToView(1)" class="flex-1 text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 py-3 rounded-xl border border-slate-700 transition-all">
-                                    <i class="fa-solid fa-list mr-1.5"></i>Yeni İhale Seç
-                                </button>
-                            </div>
-                        </div>
-                    `;
                 }
             },
 
@@ -1088,23 +1007,6 @@
                 this.setSimStep(2);
             },
 
-            updateCalculations() {
-                const t = this.selectedTender;
-                const priceInput = document.getElementById('input-bid-price');
-                if (!priceInput || !t) return;
-
-                const bid = parseFloat(priceInput.value) || 0;
-                t.userBid = bid;
-
-                const profit = bid - t.subcontractorCost;
-                const discountRate = (((t.estimatedCost - bid) / t.estimatedCost) * 100).toFixed(1);
-                const threshold = Math.round(t.estimatedCost * 0.82);
-
-                document.getElementById('calc-profit').textContent = `₺${profit.toLocaleString('tr-TR')}`;
-                document.getElementById('calc-discount').textContent = `%${discountRate}`;
-                document.getElementById('calc-threshold').textContent = `₺${threshold.toLocaleString('tr-TR')}`;
-            },
-
             updateSubcontractor(type) {
                 const t = this.selectedTender;
                 if (!t) return;
@@ -1115,24 +1017,6 @@
                 else t.subcontractorCost = baseSub * 0.85;
 
                 this.updateCalculations();
-            },
-
-            submitBid() {
-                const t = this.selectedTender;
-                this.showModal('E-Teklif Gönderildi', `₺${t.userBid.toLocaleString('tr-TR')} tutarındaki teklifiniz e-imza ile EKAP sistemine iletildi.`);
-                this.setSimStep(3);
-            },
-
-            completeSimulation() {
-                const t = this.selectedTender;
-                const profit = t.userBid - t.subcontractorCost;
-                this.stats.budget += profit;
-                this.stats.wins += 1;
-                this.stats.total += 1;
-                this.renderStats();
-
-                this.showModal('Simülasyon Tamamlandı!', `${t.title} ihalesi simülasyonu başarıyla sonuçlandı ve bilançonuz güncellendi.`);
-                this.goToView(1);
             },
 
             showModal(title, body) {
@@ -1160,7 +1044,7 @@ const GLOS={'Yaklaşık maliyet':'İdarenin ihale öncesi hesapladığı tahmini
 const EVENTS=[{q:'Döviz kuru %6 yükseldi. Ne yaparsınız?',o:[{l:'Maliyeti üstlen',cost:.03,m:'Kur farkını karşıladınız.'},{l:'Taşerondan fiyat farkı iste',cost:.01,rep:-2,m:'Taşeron tepki gösterdi, itibar düştü.'}]},{q:'Bir rakip, teklifinize itiraz dilekçesi verdi.',o:[{l:'Belgeleri şeffafça paylaş',eth:2,m:'Şeffaflık puanı arttı.'},{l:'Yanıt verme',eth:-5,rep:-3,m:'Sessizlik olumsuz değerlendirildi.'}]},{q:'Teminat mektubunun süresi dolmak üzere.',o:[{l:'Süreyi uzattır (ücretli)',cost:.005,m:'Mektup yenilendi.'},{l:'Riske gir',eth:-3,rep:-4,m:'Gecikme uyarısı aldınız.'}]}];
 const lim=t=>{const v=t.competitors.filter(c=>c.status==='Geçerli'&&!/Siz/.test(c.name));const avg=v.length?v.reduce((a,c)=>a+c.bid,0)/v.length:t.estimatedCost;return Math.round(.85*(t.estimatedCost+avg)/2);};
 const law=n=>`<div class="mt-4 p-3 rounded-xl bg-slate-950 border border-slate-800 text-[11px] text-slate-400"><b class="text-amber-400">Mevzuat Notu:</b> ${LAW[n]}</div>`;
-const ROLES={'yüklenici':'Yüklenici','ihale_komisyonu':'Komisyon','kik_müfettişi':'Müfettiş'};
+const ROLES={'yüklenici':'Yüklenici','ihale_komisyonu':'Komisyon','kik_müfettişi':'Denetçi'};
 
 Object.assign(A,{
  history:[],
@@ -1229,7 +1113,6 @@ const A=app,R0=Math.random,fmt=n=>'₺'+Math.round(n).toLocaleString('tr-TR'),cl
 const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
 const hash=s=>[...s].reduce((h,c)=>Math.imul(h^c.charCodeAt(0),16777619),2166136261)>>>0;
 const wrap=(n,f)=>{const o=A[n];A[n]=function(...a){return f.call(this,o,...a);};};
-const QZ=[{q:'Aşırı düşük teklif için idare ne ister?',o:['Yazılı açıklama','Ek teminat','İhale iptali']},{q:'Rekabeti kısıtlayan şart için ilk başvuru yolu nedir?',o:['İdareye şikayet','Doğrudan mahkeme','KİK kararı']},{q:'Geçici teminat neyi güvenceye alır?',o:['Teklifin ciddiyetini','İşin kalitesini','Personel maaşını']}];
 Object.assign(A,{diff:'baslangic',seed:'',mute:false,
  tone(f,d){if(this.mute)return;try{const c=this.ac||(this.ac=new(window.AudioContext||window.webkitAudioContext)()),o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d);}catch(e){}},
  tick(){const e=document.getElementById('tm-val');if(this.currentView!==3||this.simStep>=3){clearInterval(this.tm);if(e)e.textContent='—';return;}if(this.left<=0){this.expire();return;}if(e)e.textContent=String(Math.floor(this.left/60)).padStart(2,'0')+':'+String(this.left%60).padStart(2,'0');this.left--;},
@@ -1238,12 +1121,7 @@ Object.assign(A,{diff:'baslangic',seed:'',mute:false,
   else{[1,2].forEach(n=>{if(!s.done[n]){s.done[n]=1;this.rec(false,'Süre doldu: '+L[n-1],'İhale takvimine uyulması zorunludur.',-2,-1);}});}
   this.showModal('Süre Doldu','Son teklif saati geçti; zarf açılışına geçiliyor.');this.setSimStep(3);},
  negotiate(v){const s=this.sim;s.neg=v;s.negDone=true;s.res=null;this.renderStepContent();},
- appeal(i){const s=this.sim;if(s.appealed)return;s.appealed=true;const ok=i===1&&s.restr&&!s.fixed;this.rec(ok,ok?'İtirazen şikayet kabul edildi: kısıtlayıcı şart gerekçesi haklı bulundu.':'İtirazen şikayet reddedildi: gerekçe hukuken yetersiz.','İtirazen şikayet gerekçeli ve süresinde yapılmalıdır (md.54-55).',ok?3:-3,ok?2:-2);s.score=Math.round(s.log.filter(l=>l.ok).length/s.log.length*100);this.renderStepContent();},
- quiz(i,j){const z=this.qz=this.qz||{c:0};if(i===0&&j===undefined)z.c=0;const box=document.getElementById('qz');if(!box)return;
-  if(j!==undefined&&QZ[i-1].o[j]===QZ[i-1].o[0])z.c++;
-  if(i>=QZ.length){const s=this.sim;if(z.c===QZ.length&&!s.badges.includes('📘 Bilgi Ustası'))s.badges.push('📘 Bilgi Ustası');box.innerHTML=`<p class="text-xs font-bold text-amber-400">Quiz: ${z.c}/${QZ.length} doğru${z.c===QZ.length?' · 📘 Bilgi Ustası rozeti!':''}</p>`;return;}
-  const q=QZ[i],opts=q.o.map((t,k)=>[t,k]);opts.sort(()=>R0()-.5);
-  box.innerHTML=`<p class="text-xs text-slate-200 mb-2">${i+1}/${QZ.length} · ${q.q}</p><div class="flex flex-wrap gap-2">${opts.map(([t,k])=>`<button onclick="app.quiz(${i+1},${k})" class="text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-2 rounded-xl">${t}</button>`).join('')}</div>`;}
+ appeal(i){const s=this.sim;if(s.appealed)return;s.appealed=true;const ok=i===1&&s.restr&&!s.fixed;this.rec(ok,ok?'İtirazen şikayet kabul edildi: kısıtlayıcı şart gerekçesi haklı bulundu.':'İtirazen şikayet reddedildi: gerekçe hukuken yetersiz.','İtirazen şikayet gerekçeli ve süresinde yapılmalıdır (md.54-55).',ok?3:-3,ok?2:-2);s.score=Math.round(s.log.filter(l=>l.ok).length/s.log.length*100);this.renderStepContent();}
 });
 wrap('init',function(o){this.origC=this.tenders.map(t=>t.competitors.map(c=>({...c})));this.tenders.forEach(t=>{if(t.type==='Hizmet Alımı')t.eat=true;if(t.id==='2026/33912')t.method='Pazarlık Usulü';if(t.id==='2026/66712')t.method='Belli İstekliler Arasında İhale';});
  o.call(this);
@@ -1414,5 +1292,275 @@ wrap('exec',function(o,i,j){const t=this.selectedTender;if(!t.framework)return o
 })();
 </script>
 
+<script>
+/* === v6: belgeye dayalı zarf kontrolü, denetçi dosyası, öğrenme modu === */
+(function(){
+const A=app;
+const wrap=(n,f)=>{const o=A[n];A[n]=function(...a){return f.call(this,o,...a);};};
+const BOX='bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs text-slate-300 space-y-1';
+const BTN='text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-100 px-4 py-2.5 rounded-xl border border-slate-600';
+const num=x=>x.toFixed(1).replace('.',',');
+A.envHTML=function(){
+  const rows=this.selectedTender.competitors.map((c,i)=>{
+    const bad=c.status==='Elendi'&&!/Reddedildi/.test(c.note),k=c.name.length%3;
+    let oran=3+(i%3)/10,gun=120+i*5,imza='Doğrulandı',deneyim=62+i*7;
+    if(bad){
+      if(/Teminat/.test(c.note)){if(k===0)oran=2.4;else if(k===1)gun=95;else oran=0;}
+      else if(/Deneyim/.test(c.note))deneyim=34;
+      else imza='Doğrulanamadı';
+    }
+    return `<label class="${BOX} block cursor-pointer"><div class="font-bold text-white"><input type="checkbox" class="env-chk mr-2" value="${i}">${c.name.replace(' (Siz)','')} · değerlendirme dışı bırak</div>
+    <div>Geçici teminat: ${oran?'teklif bedelinin %'+num(oran)+'’i, '+gun+' gün geçerli':'zarftan mektup çıkmadı'}</div>
+    <div>E-imza: ${imza}</div><div>İş deneyim belgesi: teklif bedelinin %${deneyim}’i</div></label>`;}).join('');
+  return `<div class="space-y-3"><h4 class="text-sm font-bold text-emerald-400">2. Adım: Zarf ve Belge Kontrolü</h4>
+  <div class="${BOX}"><b>Bu senaryonun şartları:</b> teminat en az %3 ve en az 120 gün geçerli; e-imza doğrulanmalı; iş deneyimi en az %50.</div>
+  ${rows}<button onclick="app.commitEnvelopes()" class="${BTN}">Kararı Onayla ve Zarfları Aç</button></div>`;
+};
+A.dossier=function(step){
+  const t=this.selectedTender,r=this.sim.restr;
+  const claim=`<div class="${BOX}"><b>Başvuru sahibinin iddiası:</b> “${t.specIssueTitle}” rekabeti engelliyor.<br>${t.specIssueDesc}</div>`;
+  if(step===1)return `<div class="space-y-3"><h4 class="text-sm font-bold text-indigo-400">1. Adım: Başvurunun Ön İncelemesi</h4>${claim}<p class="text-xs text-slate-400">Karar vermeden önce idarenin savunmasını ve delilleri inceleyin.</p><button onclick="app.setSimStep(2)" class="${BTN}">Dosyayı Aç</button></div>`;
+  if(this.sim.done[1])return `<div class="${BOX}">Bu dosyada karar verildi.<br><button onclick="app.setSimStep(3)" class="${BTN}">Devam Et</button></div>`;
+  return `<div class="space-y-3"><h4 class="text-sm font-bold text-indigo-400">2. Adım: Dosya ve Karar</h4>${claim}
+  <div class="${BOX}"><b>İdarenin savunması:</b> Şart, işin teknik ihtiyacından kaynaklanmaktadır.</div>
+  <div class="${BOX}"><b>Deliller:</b><br>${r?'• Piyasa araştırmasında şartı yalnızca 1 tedarik kaynağı karşılıyor.<br>• Dosyada teknik gerekçe raporu yok; “veya dengi” ifadesi bulunmuyor.':'• Piyasa araştırmasında şartı en az 5 firma karşılıyor.<br>• Dosyada ölçülebilir teknik gerekçe raporu var.'}</div>
+  <label class="block text-xs text-slate-300">Gerekçeniz
+  <select id="kik-why" class="w-full mt-1 bg-slate-900 border border-slate-600 rounded-lg p-2"><option value="">Seçin…</option><option value="kisit">Şart belirli bir kaynağa yönlendiriyor, rekabet engelleniyor</option><option value="uygun">Şart gerekçeli ve rekabete açık</option><option value="fiyat">Başvuru sahibinin fiyatı daha avantajlı</option></select></label>
+  <div class="flex flex-wrap gap-2">${[['duzelt','Düzeltici İşlem'],['iptal','İhalenin İptali'],['ret','Başvurunun Reddi']].map(x=>`<button onclick="app.decide('${x[0]}')" class="${BTN}">${x[1]}</button>`).join('')}</div></div>`;
+};
+A.decide=function(k){
+  const s=this.sim,why=document.getElementById('kik-why').value;
+  if(!why)return this.showModal('Gerekçe Gerekli','Karardan önce gerekçenizi seçin.');
+  if(!this.once(1))return;
+  s.done[2]=1;
+  const act=k!=='ret',kararOk=act===s.restr,gerekceOk=why===(s.restr?'kisit':'uygun'),ok=kararOk&&gerekceOk;
+  if(s.restr){if(act)s.fixed=true;else s.cancelRisk=true;}
+  this.rec(ok,ok?'Kararınız ve gerekçeniz delillerle uyumlu.':kararOk?'Karar doğru, ancak gerekçe delillerle uyuşmuyor.':'Karar delillerle uyuşmuyor.','4734 md.5 rekabet ilkesi; itirazen şikayet md.54-56.',ok?3:-3,ok?2:-2);
+  this.showModal(ok?'Doğru Karar':'Gözden Geçirin',s.log[s.log.length-1].text);
+  this.setSimStep(3);
+};
+wrap('renderStepContent',function(o){
+  o.call(this);
+  const c=document.getElementById('sim-step-content'),n=this.simStep;
+  if(this.selectedRole==='kik_müfettişi'&&n<3){c.innerHTML=this.dossier(n);return;}
+  if(this.diff==='ogrenme'&&n===1&&this.sim.restr)c.insertAdjacentHTML('beforeend','<p class="text-xs text-amber-300 mt-3">💡 İpucu: Bu şartı kaç firmanın karşılayabileceğini düşünün.</p>');
+});
+wrap('startSimulation',function(o){
+  o.call(this);
+  if(this.diff!=='ogrenme'||this.currentView!==3)return;
+  clearInterval(this.tm);document.getElementById('tm-val').textContent='Süresiz';
+});
+wrap('init',function(o){
+  o.call(this);
+  const d=document.getElementById('sel-diff');
+  d.insertAdjacentHTML('afterbegin','<option value="ogrenme">Öğrenme (süresiz, ipuçlu)</option>');
+  d.value=this.diff='ogrenme';
+});
+})();
+</script>
+<script>
+/* === v7: üç ihale için belge dosyası (tamamen kurgusal) === */
+(function(){
+const A=app;
+const wrap=(n,f)=>{const o=A[n];A[n]=function(...a){return f.call(this,o,...a);};};
+const D={
+'2026/84920':{title:'Örnek Üniversitesi Akıllı Kampüs Yazılımı ve Altyapı Tedariği',dept:'Örnek Üniversitesi Bilgi İşlem Daire Bşk.',restr:true,docs:[
+['İhtiyaç raporu','Mevcut yazılım standart sanallaştırma altyapısında çalışmaktadır. 40 sanal sunucu ve 3 yıl destek gereklidir. Belirli bir marka ihtiyacı belirtilmemiştir.'],
+['Piyasa araştırması','A firması: 12,6 milyon TL · B firması: 12,9 milyon TL · C firması: 12,9 milyon TL. Not: X-Brand v4 lisansını yalnızca A firması verebilmektedir.'],
+['Teknik şartname, md.14','14.1 En az 512 GB bellek. 14.2 Yedekli güç kaynağı. 14.3 X-Brand v4 özel lisansı ile doğrudan uyum zorunludur.'],
+['İdarenin yazılı savunması','Uyum sorunu yaşanmaması için bu lisans istenmiştir. Buna ilişkin test raporu düzenlenmemiştir.']]},
+'2026/22041':{title:'Örnek Kampüs Güneş Enerjisi (GES) Projesi',dept:'Örnek Üniversitesi Yapı İşleri Daire Bşk.',restr:true,docs:[
+['Fizibilite özeti','Kullanılabilir alan geniştir; hedef yıllık üretime %21 modül verimliliğiyle ulaşılmaktadır.'],
+['Piyasa araştırması','%21 ve üzeri modül sunan 9 tedarikçi, %23,5 hücre verimliliği ve istenen listeyi birlikte sağlayan 1 tedarikçi vardır.'],
+['Teknik şartname, md.9','9.4 Paneller en az %23,5 hücre verimliliğine sahip olacak ve “Tier-1” listede yer alacaktır. Listeyi hangi kuruluşun yayımladığı yazılmamıştır.'],
+['İdarenin yazılı savunması','Yüksek verim kaliteyi artırır. Tier-1 ölçütü güvenilirlik için istenmiştir.']]},
+'2026/33912':{title:'Örnek Şehir Hastanesi Medikal Cihaz ve Sarf Malzemesi Tedariki',dept:'Örnek İl Sağlık Müdürlüğü',restr:false,docs:[
+['İhtiyaç raporu','Cihazlar yoğun bakımda hasta üzerinde kullanılacaktır. Tıbbi cihaz mevzuatına uygunluk yasal zorunluluktur.'],
+['Piyasa araştırması','İstenen sınıfta MDR uyumlu CE belgesi olan 11 üretici ve 17 yetkili tedarikçi bulunmaktadır.'],
+['Teknik şartname, md.18','18.2 Cihazlar MDR tüzüğüne uygun CE işareti taşıyacaktır. Marka veya model belirtilmemiştir.'],
+['İdarenin yazılı savunması','Şart hasta güvenliği ve ilgili yönetmelik gereğidir. Uygunluk beyanları dosyaya eklenmiştir.']]}};
+wrap('init',function(o){
+  this.tenders.forEach(t=>{const d=D[t.id];if(d)Object.assign(t,{title:d.title,dept:d.dept,restr:d.restr,docs:d.docs});});
+  o.call(this);
+});
+wrap('renderTenderList',function(o){
+  o.call(this);
+  document.querySelectorAll('#tenders-grid > div').forEach(c=>{
+    const b=c.querySelector('button[onclick^="app.chooseTender"]');
+    if(b&&this.tenders[+b.getAttribute('onclick').match(/\d+/)[0]].docs)c.querySelector('h3').insertAdjacentHTML('beforebegin','<p class="text-[11px] font-bold text-amber-300 mb-1">📁 Belge dosyalı senaryo</p>');
+  });
+});
+wrap('renderView3',function(o){
+  o.call(this);
+  document.getElementById('docs')?.remove();
+  const t=this.selectedTender;if(!t.docs)return;
+  document.getElementById('sim-step-content').insertAdjacentHTML('beforebegin',`<div id="docs" class="mb-4 space-y-2"><div class="text-xs font-bold text-amber-400">📁 İhale Dosyası (kurgusal) · karar vermeden önce okuyun</div>${t.docs.map(d=>`<details class="bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-slate-300"><summary class="cursor-pointer font-bold text-white">${d[0]}</summary><p class="mt-2 leading-relaxed">${d[1]}</p></details>`).join('')}</div>`);
+});
+wrap('renderStepContent',function(o){
+  o.call(this);
+  if(!this.selectedTender.docs||this.selectedRole!=='kik_müfettişi'||this.simStep!==2)return;
+  document.querySelectorAll('#sim-step-content .bg-slate-950').forEach(e=>{
+    if(/Deliller:|İdarenin savunması:/.test(e.textContent))e.innerHTML='<b>'+(/Deliller/.test(e.textContent)?'Deliller':'İdarenin savunması')+':</b> İhale Dosyası’ndaki belgelerden kendiniz çıkarın.';
+  });
+});
+})();
+</script>
+<script>
+/* === v8: tek cihazda grup yarışması (gizli teklif) === */
+(function(){
+const A=app;
+const wrap=(n,f)=>{const o=A[n];A[n]=function(...a){return f.call(this,o,...a);};};
+const fmt=n=>'₺'+Math.round(n).toLocaleString('tr-TR');
+const esc=x=>x.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const INP='w-full bg-slate-900 border border-slate-600 rounded-lg p-3 text-sm text-white';
+const BTN='w-full bg-amber-500 text-black font-bold text-sm py-3 rounded-xl';
+let G,S={},R=0,N='';
+function box(html){
+  let e=document.getElementById('yarisma');
+  if(!e){e=document.createElement('div');e.id='yarisma';e.className='fixed inset-0 z-40 bg-slate-950 overflow-y-auto p-4';document.body.appendChild(e);}
+  e.innerHTML=`<div class="max-w-md mx-auto space-y-3 text-sm text-slate-200"><button onclick="app.yClose()" class="text-xs text-slate-400 underline">Yarışmadan çık</button>${html}</div>`;
+}
+const $=id=>document.getElementById(id);
+A.yClose=function(){$('yarisma')?.remove();G=null;S={};R=0;N='';};
+A.yStart=function(){
+  const opts=this.tenders.map((t,i)=>t.auction||/Doğrudan/.test(t.method)?'':`<option value="${i}">${t.title}</option>`).join('');
+  box(`<h2 class="text-lg font-bold">Sınıf Yarışması</h2><label class="block">İhale<select id="y-t" class="${INP}">${opts}</select></label>
+  <label class="block">Grup adları (virgülle, 2-8 grup)<input id="y-g" class="${INP}" placeholder="Grup 1, Grup 2, Grup 3" value="${esc(N)}"></label><button onclick="app.ySetup()" class="${BTN}">Başla</button><p id="y-err" class="text-red-400"></p>`);
+};
+A.ySetup=function(){
+  const names=$('y-g').value.split(',').map(x=>x.trim()).filter(Boolean);
+  if(names.length<2||names.length>8){$('y-err').textContent='2 ile 8 arasında grup adı yazın.';return;}
+  const t=this.tenders[+$('y-t').value];N=names.join(', ');
+  G={t,i:0,list:names.map(n=>({n,cost:Math.round(t.estimatedCost*(.62+Math.random()*.12)),bid:0}))};
+  this.yPass();
+};
+A.yPass=function(){
+  box(`<h2 class="text-lg font-bold">Sıra: ${esc(G.list[G.i].n)}</h2><p>Cihazı bu gruba verin. Diğer gruplar ekrana bakmasın.</p><button onclick="app.yBid()" class="${BTN}">Biz hazırız</button>`);
+};
+A.yBid=function(){
+  const g=G.list[G.i];
+  box(`<h2 class="text-lg font-bold">${esc(g.n)}</h2><p>${G.t.title}</p><p>Yaklaşık maliyet: <b>${fmt(G.t.estimatedCost)}</b><br>Size özel maliyetiniz: <b>${fmt(g.cost)}</b></p>
+  <label class="block">Teklifiniz (TL, yalnızca rakam)<input id="y-b" type="number" inputmode="numeric" class="${INP}"></label><button onclick="app.ySave()" class="${BTN}">Zarfı Mühürle</button><p id="y-err" class="text-red-400"></p>`);
+};
+A.ySave=function(){
+  const v=+$('y-b').value;
+  if(!(v>0)||v>G.t.estimatedCost){$('y-err').textContent='Teklif sıfırdan büyük olmalı ve yaklaşık maliyeti aşmamalı.';return;}
+  G.list[G.i].bid=v;G.i++;
+  if(G.i<G.list.length)return this.yPass();
+  box(`<h2 class="text-lg font-bold">Tüm zarflar mühürlendi</h2><button onclick="app.yOpen()" class="${BTN}">Zarfları Birlikte Aç</button>`);
+};
+A.yOpen=function(){
+  const ym=G.t.estimatedCost,avg=G.list.reduce((a,g)=>a+g.bid,0)/G.list.length,L=Math.round(.85*(ym+avg)/2);
+  const rows=[...G.list].sort((a,b)=>a.bid-b.bid).map(g=>({...g,ret:g.bid<L&&g.bid<g.cost}));
+  const min=rows.find(r=>!r.ret)?.bid;
+  if(!G.scored){G.scored=true;R++;rows.forEach(r=>{S[r.n]=(S[r.n]||0)+(!r.ret&&r.bid===min?r.bid-r.cost:0);});}
+  const tablo=Object.entries(S).sort((a,b)=>b[1]-a[1]).map((x,i)=>`<div class="flex justify-between"><span>${i+1}. ${esc(x[0])}</span><b>${fmt(x[1])}</b></div>`).join('');
+  box(`<h2 class="text-lg font-bold">Sonuç</h2><p>Sınır değer (sadeleştirilmiş): <b>${fmt(L)}</b></p>
+  ${rows.map(r=>`<div class="p-3 rounded-xl border ${r.bid===min&&!r.ret?'border-emerald-500':'border-slate-700'}"><b>${r.bid===min&&!r.ret?'🏆 ':''}${esc(r.n)}</b>: ${fmt(r.bid)}<br><span class="text-xs text-slate-400">Maliyet ${fmt(r.cost)} · kâr/zarar ${fmt(r.bid-r.cost)}${r.bid<L?(r.ret?' · aşırı düşük açıklaması reddedildi':' · aşırı düşük açıklaması kabul'):''}</span></div>`).join('')}
+  ${min===undefined?'<p>Geçerli teklif kalmadı, ihale iptal.</p>':''}
+  <div class="p-3 rounded-xl border border-amber-500/50"><b>Puan tablosu · ${R} tur</b><p class="text-xs text-slate-400 mb-1">Yalnızca ihaleyi kazanan grubun kârı veya zararı eklenir.</p>${tablo}</div>
+  <p class="text-xs text-slate-400">Tartışma: Kazanan grubun kârı yeterli mi? Sınır değer teklifleri nasıl etkiledi?</p><button onclick="app.yStart()" class="${BTN}">Yeni Tur</button>`);
+};
+wrap('init',function(o){
+  o.call(this);
+  $('tenders-grid').insertAdjacentHTML('beforebegin','<button onclick="app.yStart()" class="bg-amber-500 text-black font-bold text-sm py-3 rounded-xl">👥 Sınıf Yarışması (gruplar, tek cihaz)</button>');
+});
+})();
+</script>
+<script>
+/* === v10: kırmızı bayrak avı (kurgusal dosyalar) === */
+(function(){
+const A=app;
+const C=[
+{t:'Dosya 1: Bilgisayar alımı',law:'4734 md.9 (yaklaşık maliyet gizliliği)',x:[
+['Yaklaşık maliyet 4.860.000 TL olarak hesaplandı ve onaylandı.',0],
+['İlandan önce bir firmaya yaklaşık maliyet e-postayla gönderildi.',1,'Yaklaşık maliyet ilan edilmez ve isteklilere açıklanmaz.'],
+['İlan süresinde üç firma doküman indirdi.',0],
+['Aynı firma yaklaşık maliyetin 2.000 TL altında teklif verdi.',1,'Gizli bedele bu kadar yakın teklif, bilgi sızdığını düşündürür.']]},
+{t:'Dosya 2: Okul onarımları',law:'4734 md.5 (ihaleyi bölme yasağı)',x:[
+['Aynı binanın boya, çatı ve zemin işleri aynı hafta üç ayrı alıma ayrıldı.',1,'Birlikte yapılabilecek iş, ihaleden kaçınmak için bölünmüş olabilir.'],
+['Her alımın bedeli doğrudan temin sınırının hemen altında.',1,'Sınırın hemen altında kalan tutarlar bölme şüphesini güçlendirir.'],
+['Onarımlar yaz tatiline planlandı.',0],
+['Üç işi de aynı firma aldı.',1,'Tek başına kanıt değildir ama diğer bulgularla birlikte incelenmelidir.']]},
+{t:'Dosya 3: Temizlik hizmeti',law:'4734 md.17 (yasak fiil ve davranışlar)',x:[
+['Üç firma teklif verdi.',0],
+['İki teklifte aynı yazım hatası ve aynı tablo düzeni var.',1,'Tekliflerin aynı elden hazırlandığını düşündürür.'],
+['İki firmanın teminat mektupları aynı gün, ardışık numarayla alınmış.',1,'Firmalar arasında eşgüdüm belirtisidir.'],
+['En düşük teklif sahibi belgelerini süresinde sundu.',0]]}];
+let i,score,total;
+function box(h){
+  let e=document.getElementById('bayrak');
+  if(!e){e=document.createElement('div');e.id='bayrak';e.className='fixed inset-0 z-40 bg-slate-950 overflow-y-auto p-4';document.body.appendChild(e);}
+  e.innerHTML=`<div class="max-w-md mx-auto space-y-3 text-sm text-slate-200"><button onclick="document.getElementById('bayrak').remove()" class="text-xs text-slate-400 underline">Çık</button>${h}</div>`;
+  e.scrollTop=0;
+}
+const BTN='w-full bg-amber-500 text-black font-bold py-3 rounded-xl';
+function show(){
+  const c=C[i];
+  box(`<h2 class="text-lg font-bold">🚩 ${c.t}</h2><p>Şüpheli bulduklarınızı işaretleyin.</p>${c.x.map((x,k)=>`<label class="block p-3 rounded-xl border border-slate-700"><input type="checkbox" class="bf mr-2" value="${k}">${x[0]}<div id="bf-${k}" class="text-xs mt-1"></div></label>`).join('')}<button id="bf-go" onclick="app.bCheck()" class="${BTN}">Kontrol Et</button>`);
+}
+A.bStart=function(){i=score=total=0;show();};
+A.bCheck=function(){
+  const c=C[i];
+  document.querySelectorAll('.bf').forEach(b=>{
+    const k=+b.value,x=c.x[k],ok=b.checked===!!x[1];
+    b.disabled=true;total++;if(ok)score++;
+    const d=document.getElementById('bf-'+k);
+    d.className='text-xs mt-1 '+(ok?'text-emerald-400':'text-red-400');
+    d.textContent=(ok?'✔ Doğru. ':'✘ Yanlış. ')+(x[1]?'Kırmızı bayrak: '+x[2]:'Olağan bir durum.');
+  });
+  const g=document.getElementById('bf-go');
+  g.insertAdjacentHTML('beforebegin',`<p class="text-xs text-slate-400">İlgili kural: ${c.law}. Kırmızı bayrak suçun kanıtı değil, inceleme nedenidir.</p>`);
+  g.textContent=i<C.length-1?'Sonraki Dosya':'Sonucu Gör';
+  g.onclick=()=>{i++;if(i<C.length)show();else box(`<h2 class="text-lg font-bold">Sonuç: ${score}/${total} doğru</h2><button onclick="app.bStart()" class="${BTN}">Tekrar Oyna</button>`);};
+};
+const o=A.init;
+A.init=function(){
+  o.call(this);
+  document.getElementById('tenders-grid').insertAdjacentHTML('beforebegin','<button onclick="app.bStart()" class="bg-slate-800 border border-amber-500/50 text-amber-300 font-bold text-sm py-3 rounded-xl">🚩 Kırmızı Bayrak Avı</button>');
+};
+})();
+</script>
+<script>
+/* === v12: eğitmen raporu (yalnızca bu cihaz) === */
+(function(){
+const A=app, KEY='ihale_rapor';
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D={};
+try{D=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){}
+function add(key,ok,not){
+  const r=D[key]||(D[key]={n:0,y:0,not:''});
+  r.n++;if(!ok){r.y++;r.not=not;}
+  try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}
+}
+const rec=A.rec;
+A.rec=function(ok,text,ref,...a){add((this.selectedRole||'').replace(/_/g,' ').replace('kik müfettişi','denetçi')+' · '+ref,ok,text);return rec.call(this,ok,text,ref,...a);};
+const check=A.bCheck;
+A.bCheck=function(){
+  check.call(this);
+  document.querySelectorAll('#bayrak .bf').forEach(b=>{
+    const d=document.getElementById('bf-'+b.value),cumle=b.parentElement.childNodes[1].textContent;
+    add('bayrak avı · '+cumle,d.textContent.startsWith('✔'),d.textContent.replace('✘ Yanlış. ',''));
+  });
+};
+A.rOpen=function(){
+  document.getElementById('rapor')?.remove();
+  const rows=Object.entries(D).filter(x=>x[1].y).sort((a,b)=>b[1].y/b[1].n-a[1].y/a[1].n||b[1].y-a[1].y).slice(0,10);
+  const e=document.createElement('div');e.id='rapor';e.className='fixed inset-0 z-40 bg-slate-950 overflow-y-auto p-4';
+  e.innerHTML=`<div class="max-w-md mx-auto space-y-3 text-sm text-slate-200"><button onclick="document.getElementById('rapor').remove()" class="text-xs text-slate-400 underline">Kapat</button>
+  <h2 class="text-lg font-bold">📊 Eğitmen Raporu</h2><p class="text-xs text-slate-400">Bu cihazda en çok hata yapılan kararlar (ilk 10).</p>
+  ${rows.map(([k,r])=>`<div class="p-3 rounded-xl border border-slate-700"><b class="text-red-400">${r.y}/${r.n} yanlış</b> · ${esc(k)}<p class="text-xs text-slate-400 mt-1">${esc(r.not)}</p></div>`).join('')||'<p>Henüz kayıtlı hata yok.</p>'}
+  <button id="r-sil" class="w-full border border-red-500/50 text-red-300 py-3 rounded-xl">Kayıtları Sıfırla</button></div>`;
+  document.body.appendChild(e);
+  const sil=document.getElementById('r-sil');
+  sil.onclick=()=>{if(!sil.dataset.onay){sil.dataset.onay=1;sil.textContent='Emin misiniz? Tekrar dokunun';return;}D={};try{localStorage.removeItem(KEY);}catch(x){}A.rOpen();};
+};
+const init=A.init;
+A.init=function(){
+  init.call(this);
+  document.getElementById('tenders-grid').insertAdjacentHTML('beforebegin','<button onclick="app.rOpen()" class="border border-slate-700 text-slate-300 text-sm py-2 rounded-xl">📊 Eğitmen Raporu</button>');
+};
+})();
+</script>
 </body>
 </html>
