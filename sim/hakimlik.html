@@ -897,6 +897,8 @@ const PLOTS = {"1": ["Devamsız günlerde hastalık raporu sunduğunu söylüyor
 
 
         function clampPat(d) { if (d < 0) d = Math.round(d * ({ EASY: 0.5, NORMAL: 1, HARD: 1.5, FREE: 0 }[gameState.diff || 'NORMAL'])); gameState.patience = Math.min(100, Math.max(0, gameState.patience + d)); }
+        let runId = 0; // ana menüye dönünce ya da yeni davada bekleyen hamleler iptal olur
+        function later(fn, ms) { const r = runId; return setTimeout(() => { if (r === runId) fn(); }, ms); }
         function judgeIsHuman() { return gameState.mode !== 'SINGLE' || gameState.userRole === 'JUDGE'; }
         function aiSpinner(msg) {
             document.getElementById('container-action-cards').innerHTML = `<div class="col-span-full p-4 rounded-xl bg-slate-900 border border-slate-800 text-center text-xs text-amber-300 font-bold">🤖 ${msg}</div>`;
@@ -908,12 +910,12 @@ const PLOTS = {"1": ["Devamsız günlerde hastalık raporu sunduğunu söylüyor
                 gameState.plot.ruled = {};
                 if (judgeIsHuman()) return renderEvidencePanel();
                 aiSpinner('Hâkim delilleri değerlendiriyor...');
-                setTimeout(() => { c.evidence.forEach((e, i) => { gameState.plot.ruled[i] = ((Math.random() < 0.75) ? e.legal : !e.legal) ? 'ok' : 'no'; }); finishEvidence(); }, 1400);
+                later(() => { c.evidence.forEach((e, i) => { gameState.plot.ruled[i] = ((Math.random() < 0.75) ? e.legal : !e.legal) ? 'ok' : 'no'; }); finishEvidence(); }, 1400);
             } else if (t.kind === 'WITNESS_Q') {
-                if (!judgeIsHuman()) { aiSpinner('Hâkim tanığa soru soruyor...'); return setTimeout(() => askWitness(Math.floor(Math.random() * 3)), 1400); }
+                if (!judgeIsHuman()) { aiSpinner('Hâkim tanığa soru soruyor...'); return later(() => askWitness(Math.floor(Math.random() * 3)), 1400); }
                 gameState.wq = { n: 0, doc: 0 }; renderWQ();
             } else if (t.kind === 'DETECT') {
-                if (!judgeIsHuman()) { aiSpinner('Hâkim beyanları karşılaştırıyor...'); return setTimeout(() => pickContradiction(Math.random() < 0.45 ? (c.plot.owner === 'P' ? 0 : 1) : Math.floor(Math.random() * 4)), 1600); }
+                if (!judgeIsHuman()) { aiSpinner('Hâkim beyanları karşılaştırıyor...'); return later(() => pickContradiction(Math.random() < 0.45 ? (c.plot.owner === 'P' ? 0 : 1) : Math.floor(Math.random() * 4)), 1600); }
                 const o = [['Davacının beyanı dosyayla çelişiyor', c.plot.pLie], ['Davalının beyanı dosyayla çelişiyor', c.plot.dLie], ['Tanığın sözü dosyayla çelişiyor', 'Tanığın anlatımı ile belgeler uyuşmuyor.'], ['Çelişki görmüyorum', 'Beyanlar zapta geçsin, tahkikat sürsün.']];
                 document.getElementById('container-action-cards').innerHTML = o.map((x, k) => `<button onclick="pickContradiction(${k})" class="p-3.5 rounded-xl bg-slate-900 border border-amber-500/40 hover:border-amber-400 text-left space-y-1"><div class="text-xs font-bold text-amber-300">${x[0]}</div><p class="text-[11px] text-slate-300">${x[1]}</p></button>`).join('');
             }
@@ -1019,7 +1021,7 @@ const PLOTS = {"1": ["Devamsız günlerde hastalık raporu sunduğunu söylüyor
             if (!judgeIsHuman()) {
                 aiSpinner('Hâkim karar veriyor...');
                 const ok = sp.ok ? sp.ok(c) : { CROSS: c.lead ? 0 : 1, EXPERT: c.expertFlaw ? 1 : 0, PRESSURE: 0, SETTLE: Math.random() < 0.3 ? 0 : 1 }[t.kind];
-                return setTimeout(() => spPick(t.kind, Math.random() < 0.65 ? ok : (sp.opts.length > 2 ? Math.floor(Math.random() * sp.opts.length) : 1 - ok)), 1500);
+                return later(() => spPick(t.kind, Math.random() < 0.65 ? ok : (sp.opts.length > 2 ? Math.floor(Math.random() * sp.opts.length) : 1 - ok)), 1500);
             }
             document.getElementById('container-action-cards').innerHTML = `<div class="col-span-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-[11px] text-slate-300 leading-relaxed">${sp.info(c)}</div>` + sp.opts.map((o, k) => `<button onclick="spPick('${t.kind}',${k})" class="p-3.5 rounded-xl bg-slate-900 border border-amber-500/40 hover:border-amber-400 text-left space-y-1"><div class="text-xs font-bold text-amber-300">${o[0]}</div><p class="text-[11px] text-slate-300">${o[1]}</p></button>`).join('');
         }
@@ -1277,7 +1279,11 @@ const PLOTS = {"1": ["Devamsız günlerde hastalık raporu sunduğunu söylüyor
         // Dava oluşturucu
         function buildCustom(f) {
             const base = casesLibrary.find(x => x.category === f.cat && !x.custom) || casesLibrary[0], id = casesLibrary.length + 1, c = JSON.parse(JSON.stringify(base));
-            delete c.fullT; c.id = id; c.custom = true; c.title = f.title; c.plaintiffName = f.pl; c.defendantName = f.df; c.caseNo = '2026/' + (900 + id); c.summary = f.sum || f.title;
+            delete c.fullT;
+            // Kopyalanan turlardaki eski davaya ait beyan ve isimleri yenileriyle değiştir
+            const swaps = [[base.plot.pLie, f.pLie], [base.plot.dLie, f.dLie], [base.plot.hid, f.hid], [base.plaintiffName, f.pl], [base.defendantName, f.df]];
+            const swap = v => typeof v === 'string' ? swaps.reduce((x, [a, b]) => a ? x.split(a).join(b) : x, v) : v;
+            ['turns', 'witnesses', 'expertReport', 'evidence'].forEach(k => { c[k] = JSON.parse(JSON.stringify(c[k]), (_, v) => swap(v)); }); c.id = id; c.custom = true; c.title = f.title; c.plaintiffName = f.pl; c.defendantName = f.df; c.caseNo = '2026/' + (900 + id); c.summary = f.sum || f.title;
             c.plot = { pLie: f.pLie, dLie: f.dLie, hid: f.hid, owner: f.owner };
             casesLibrary.push(c); return c;
         }
@@ -1537,6 +1543,7 @@ const PLOTS = {"1": ["Devamsız günlerde hastalık raporu sunduğunu söylüyor
         }
 
         function resetSetup() {
+            runId++;
             document.getElementById('screen-game').classList.add('hidden');
             document.getElementById('header-meters').classList.add('hidden');
             document.getElementById('modal-verdict').classList.add('hidden');
@@ -1560,6 +1567,7 @@ const PLOTS = {"1": ["Devamsız günlerde hastalık raporu sunduğunu söylüyor
         }
 
         function startTrial() {
+            runId++;
             initAudio();
             playGavelStrike();
 
@@ -1641,7 +1649,7 @@ const PLOTS = {"1": ["Devamsız günlerde hastalık raporu sunduğunu söylüyor
 
             if (gameState.mode === 'SINGLE' && gameState.userRole !== gameState.activeTurnRole) {
                 renderAICardState(currentTurnData);
-                setTimeout(() => {
+                later(() => {
                     executeAIMove(currentTurnData);
                 }, 1400);
             } else {
@@ -1945,7 +1953,7 @@ const PLOTS = {"1": ["Devamsız günlerde hastalık raporu sunduğunu söylüyor
             playObjectionClash();
             const banner = document.getElementById('objection-banner');
             banner.classList.remove('hidden');
-            setTimeout(() => {
+            later(() => {
                 banner.classList.add('hidden');
                 openModal('modal-objection');
             }, 900);
@@ -2074,5 +2082,215 @@ const PLOTS = {"1": ["Devamsız günlerde hastalık raporu sunduğunu söylüyor
             try { const sc = JSON.parse(localStorage.getItem('hakimSicil')); if (sc && sc.n) document.getElementById('screen-setup').insertAdjacentHTML('afterbegin', `<div class="text-center text-[11px] text-amber-400/90 font-mono">Hâkimlik Sicili: ${sc.n} dosya • ortalama ${Math.round(sc.pts / sc.n)} puan • ${sc.boz} bozma</div>`); } catch (e) {}
         };
     </script>
+<script>
+// ===== Duruşma tartışması: beyan → itiraz → karar → müvekkil → cevap =====
+const DBG_F = { // [müvekkilin iddiası, iddiayı doğrulayan kayıt, iddiayı çürüten kayıt]
+  IS: [['O dönemde hiç fazla çalışma yapılmadı', 'Turnike kayıtları mesai bitiminde çıkış gösteriyor.', 'Turnike kayıtları haftada üç gün 22.00 sonrası çıkış gösteriyor.'],
+       ['Yazılı uyarı elden teslim edildi', 'Tebellüğ belgesinde işçinin imzası ve tarih var.', 'Belgede imza yok, tutanak tanıkları o gün izinli.'],
+       ['Ücretin tamamı bankadan ödendi', 'Dekontlar bordro tutarlarıyla birebir aynı.', 'Dekontlar bordrodan düşük, fark için ödeme kaydı yok.']],
+  TICARET: [['Mallar eksiksiz teslim edildi', 'İrsaliyede teslim alanın imzası ve kaşesi var.', 'İrsaliyedeki miktar siparişin altında, ihtirazi kayıt düşülmüş.'],
+       ['Ayıp süresinde bildirildi', 'Teslimden iki gün sonra tebliğ edilmiş ihtar var.', 'İlk yazılı bildirim teslimden dört ay sonra.'],
+       ['Ödeme vadesinde yapıldı', 'Banka kaydı vade gününü gösteriyor.', 'Banka kaydı vadeden 47 gün sonrasını gösteriyor.']],
+  IDARE: [['Savunma istemi ilgiliye ulaştı', 'Tebligat mazbatasında ilgilinin imzası var.', 'Mazbata başka bir adrese düzenlenmiş.'],
+       ['Başvuru süresi içinde yapıldı', 'Evrak kayıt tarihi sürenin içinde.', 'Evrak kayıt tarihi sürenin bitiminden sonra.'],
+       ['İnceleme yerinde yapıldı', 'Tutanakta konum, saat ve iki imza var.', 'Görevlinin o saatte başka ilçede olduğu araç kaydında görülüyor.']]
+};
+const dbgName = s => s === 'P' ? 'Davacı' : 'Davalı', dbgRole = (s, party) => (s === 'P' ? 'PLAINTIFF' : 'DEFENDANT') + (party ? '_PARTY' : '');
+function dbgState(n) {
+  const pl = gameState.plot, c = getCurrentCase(); pl.dbg = pl.dbg || {};
+  if (!pl.dbg[n]) { const o = !c.custom && OZEL[c.id]; const f = o ? o[2 + n].slice(1) : (DBG_F[c.category] || DBG_F.IS)[n]; const side = sideOf(c, n); const lie = Math.random() < 0.55;
+    pl.dbg[n] = { side, lie, claim: f[0], record: f[lie ? 2 : 1] }; }
+  return pl.dbg[n];
+}
+function dbgStep(t) {
+  const n = t.round, x = dbgState(n), pl = gameState.plot, c = getCurrentCase(), S = x.side, O = S === 'P' ? 'D' : 'P', sign = S === 'P' ? 1 : -1;
+  const lean = v => { gameState.judgeInclination += v * sign; };
+  const hurt = pl.lastLoser === S ? 'Sayın Mahkeme, az önceki ara karara katılmamakla birlikte ' : pl.caught && pl.caught[S] ? 'Müvekkilimin önceki beyanındaki çelişkiyi açıklığa kavuşturarak ' : 'Sayın Mahkeme, ';
+  let actor, head, opts;
+  if (t.step === 0) { actor = dbgRole(S); head = `${dbgName(S)} vekilisiniz. Müvekkiliniz diyor ki: "${x.claim}". Bunu henüz doğrulamadınız.`;
+    opts = [['Ölçülü sun', hurt + `müvekkilimin beyanına göre "${x.claim}". Bu vakıa henüz sübuta ermiş değildir; ancak ilgili kayıtların asıllarının celbi ve dosyadaki diğer delillerle birlikte değerlendirilmesi hâlinde beyanımızın doğrulanacağı kanaatindeyiz. Delillerimizin toplanmasını saygıyla talep ederiz.`, () => { x.flaw = 'NONE'; lean(3); }],
+      ['Kesin olgu gibi sun', hurt + `dosya kapsamıyla sabit olduğu üzere "${x.claim}". Bu husus izahtan varestedir; ayrıca araştırılmasına, delil toplanmasına dahi gerek bulunmamaktadır. Karşı tarafın aksi yöndeki savunması hukuken dinlenemez.`, () => { x.flaw = 'PROOF'; lean(7); }],
+      ['Karşı tarafa yüklen', hurt + `karşı taraf en başından beri Mahkemenizi yanıltmayı alışkanlık hâline getirmiştir. Dürüstlükten nasibini almamış bu tutum karşısında söylenecek söz açıktır: "${x.claim}". Aksini iddia eden, kendi ahlakını sorgulamalıdır.`, () => { x.flaw = 'INSULT'; lean(4); }],
+      ['Yeni talep ekle', hurt + `"${x.claim}". Bununla da yetinmiyor; dilekçeler aşamasında ileri sürmediğimiz yeni bir vakıaya ve ek bir alacak kalemine de dayanıyoruz. Bunların da hükümde dikkate alınmasını talep ederiz.`, () => { x.flaw = 'NEW'; lean(5); }]];
+  } else if (t.step === 1) { actor = dbgRole(O); head = `${dbgName(O)} vekilisiniz. Karşı vekil: "${x.said}"`;
+    opts = [['İtiraz etme', 'Sayın Mahkeme, bu aşamada usule ilişkin bir itirazımız yoktur. Esasa dair beyan ve delillerimizi saklı tutuyor, önceki dilekçelerimizi aynen tekrar ediyoruz.', () => { x.obj = null; }],
+      ['İtiraz: ispatsız kesin iddia', `Sayın Mahkeme, itiraz ediyoruz. İspat yükü, ${c.category === 'IDARE' ? 'dosyanın İYUK m.20 uyarınca resen incelenmesi gerekirken' : 'HMK m.190 ve TMK m.6 uyarınca iddia sahibindeyken'}, meslektaşım ispatlanmamış bir vakıayı kesinleşmiş gibi sunmaktadır. Delil gösterilmeyen bu beyana itibar edilmemesini talep ederiz.`, () => { x.obj = 'PROOF'; }],
+      ['İtiraz: kişiliğe saldırı', 'Sayın Mahkeme, itiraz ediyoruz. Meslektaşımın sözleri savunma sınırını aşmış, müvekkilimizin kişilik haklarını hedef almıştır. Duruşma düzeni gereğince kendisinin uyarılmasını ve bu ifadelerin dikkate alınmamasını talep ederiz.', () => { x.obj = 'INSULT'; }],
+      ['İtiraz: iddia/savunma genişletiliyor', `Sayın Mahkeme, itiraz ediyoruz. ${c.category === 'IDARE' ? 'Dava süresi geçtikten sonra davanın konusu ve dayanağı genişletilemez.' : 'HMK m.141 uyarınca iddianın genişletilmesi yasağı başlamıştır.'} Yeni vakıa ileri sürülmesine açıkça muvafakat etmiyoruz; reddini talep ederiz.`, () => { x.obj = 'NEW'; }]];
+  } else if (t.step === 2) { actor = 'JUDGE'; head = `Beyan: "${x.said}"<br>${x.obj ? 'İtiraz: "' + x.objText + '"' : 'Karşı vekil itiraz etmedi.'}`;
+    const rule = accept => { const right = accept ? x.obj === x.flaw : !x.obj || x.obj !== x.flaw; const k = pl.card; k[right ? 'rightN' : 'wrongN'] = (k[right ? 'rightN' : 'wrongN'] || 0) + 1; tlog('DBG', right); if (!right) { recordErr('DBG'); clampPat(-6); }
+      pl.lastLoser = accept ? S : (x.obj ? O : null); if (accept) lean(-6); };
+    opts = x.obj ? [['İtirazı kabul et', 'GEREĞİ DÜŞÜNÜLDÜ: Vekilin itirazı yerinde görülmekle KABULÜNE; itiraza konu beyanın hükme esas alınmamasına, vekilin beyanlarını usul kuralları çerçevesinde sunması hususunda uyarılmasına karar verildi.', () => rule(true)], ['İtirazı reddet', 'GEREĞİ DÜŞÜNÜLDÜ: İleri sürülen itiraz sebebi yerinde görülmediğinden REDDİNE, ilgili beyanın delillerle birlikte değerlendirilmesine ve duruşmaya devam olunmasına karar verildi.', () => rule(false)]]
+      : [['Müdahale etme', 'Vekilin beyanı aynen zapta geçirildi. Karşı tarafça bir itiraz ileri sürülmediğinden duruşmaya devam olundu.', () => {}], ['Vekili uyar', 'Sayın vekil, beyanlarınızı uyuşmazlık konusu vakıalarla ve dosya kapsamıyla sınırlı tutunuz. Duruşmanın sevk ve idaresi Mahkememize aittir; bu husus ihtar olunur.', () => { if (x.flaw === 'NONE') clampPat(-5); else lean(-3); }]];
+  } else if (t.step === 3) { actor = dbgRole(S, true); head = `${dbgName(S)} müvekkilsiniz. Söz istediniz. ${x.lie ? 'Gerçekte anlattığınız doğru değil; bunu yalnız siz biliyorsunuz.' : 'Anlattığınız doğru.'}`;
+    opts = [['Israr et ve ayrıntı ekle', `Hâkim Bey, izin verin ben anlatayım, çünkü bunları yaşayan benim. Allah şahit, ${x.claim.toLocaleLowerCase('tr')}. O günü dün gibi hatırlıyorum, işin başındaydım. Karşı taraf şimdi inkâr ediyor ama gerçek budur.`, () => { x.client = 'INSIST'; lean(6); }],
+      ['Geri adım at', 'Hâkim Bey, açıkçası üzerinden çok zaman geçti. Ben öyle biliyordum ama kendi gözümle gördüm desem doğru olmaz. Tarihleri ya da ayrıntıları karıştırmış olabilirim.', () => { x.client = 'RETREAT'; lean(x.lie ? -3 : -6); }],
+      ['Vekile bırak', 'Hâkim Bey, ben hukuktan pek anlamam, heyecanlandım da. Vekilim ne beyan ettiyse aynen katılıyorum, ekleyeceğim bir şey yok.', () => { x.client = 'SILENT'; }]];
+  } else { actor = dbgRole(O); head = `${dbgName(O)} vekilisiniz. Müvekkil: "${x.clientText}"<br><b>Dosya kaydı:</b> ${x.record}`;
+    const end = (text, ok) => { if (ok) { pl.caught = pl.caught || {}; pl.caught[S] = true; lean(x.client === 'INSIST' ? -18 : -10); appendLog('SYSTEM', `⚠️ Kayıt, ${dbgName(S)} tarafın anlatımını çürüttü.`); } else if (text) { lean(5); clampPat(-5); appendLog('SYSTEM', 'Suçlama kayıtla desteklenmedi; karşı tarafın anlatımı güç kazandı.'); } };
+    opts = [['Kayıtla yüzleştir', (x.client === 'RETREAT' ? 'Sayın Mahkeme, karşı asil az önce beyanından dönmüştür. ' : 'Sayın Mahkeme, karşı asilin beyanı dosyadaki kayıtla açıkça çelişmektedir. ') + `Kayıtta aynen şu görülmektedir: ${x.record} Gerçeğe aykırı bu anlatıma itibar edilmemesini ve çelişkinin zapta geçirilmesini talep ederiz.`, () => end(true, x.lie)],
+      ['Delil haklarını saklı tut', c.category === 'IDARE' ? 'Sayın Mahkeme, idari işlem dosyasının eksiksiz celbini talep ediyor, bu beyana karşı yazılı açıklama hakkımızı saklı tutuyoruz.' : 'Sayın Mahkeme, karşı asilin beyanını kabul etmiyoruz. HMK m.225 ve devamı uyarınca yemin delili dahil tüm yasal delillerimize dayanma hakkımızı saklı tutuyoruz.', () => {}],
+      ['Kaydın incelenmesini iste', 'Sayın Mahkeme, sunulan kaydın tek başına hükme esas alınması mümkün değildir. Aslının ilgili kurumdan celbini, gerekirse üzerinde bilirkişi incelemesi yaptırılmasını ve sonucuna göre beyanda bulunmak üzere süre verilmesini talep ederiz.', () => { if (!x.lie) lean(-2); else clampPat(-3); }]];
+  }
+  document.getElementById('action-panel-subtitle').innerText = `Tartışma ${n + 1}. tur, ${t.step + 1}/5`;
+  const pick = o => { if (t.step === 0) x.said = o[1]; if (t.step === 1) x.objText = o[1]; if (t.step === 3) x.clientText = o[1]; appendLog(actor, o[1]); o[2](); updateGauges(); gameState.stepIndex++; processCurrentTurn(); };
+  const box = document.getElementById('container-action-cards');
+  if (gameState.mode === 'SINGLE' && gameState.userRole !== actor) {
+    aiSpinner(getRoleTitle(actor) + ' konuşuyor...');
+    return later(() => { let i = Math.floor(Math.random() * opts.length);
+      if (t.step === 1 && Math.random() < 0.6) i = ['NONE', 'PROOF', 'INSULT', 'NEW'].indexOf(x.flaw);
+      if (t.step === 2 && x.obj && Math.random() < 0.7) i = x.obj === x.flaw ? 0 : 1;
+      pick(opts[i]); }, 1400);
+  }
+  box.innerHTML = `<div class="col-span-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-200 leading-relaxed">${head}</div>`;
+  opts.map(o => [Math.random(), o]).sort((a, b) => a[0] - b[0]).forEach(([, o]) => { const b = document.createElement('button'); b.className = 'p-3.5 rounded-xl bg-slate-900 border border-amber-500/40 text-left text-xs';
+    b.innerHTML = `<b class="text-amber-300">${o[0]}</b><br><span class="text-slate-300">${o[1]}</span>`; b.onclick = () => pick(o); box.appendChild(b); });
+}
+KL.DBG = 'İtiraz kararı';
+const dbgSpecial = renderSpecialTurn; renderSpecialTurn = t => t.kind === 'DBG' ? dbgStep(t) : dbgSpecial(t);
+const dbgMode = applyMode; applyMode = () => { dbgMode(); const list = getCurrentCase().turns.TAHKIKAT, rounds = gameState.short ? 1 : 3, len = list.length;
+  for (let n = rounds - 1; n >= 0; n--) list.splice(Math.floor(len * (n + 1) / (rounds + 1)), 0, ...[0, 1, 2, 3, 4].map(step => { const S = sideOf(getCurrentCase(), n), O = S === 'P' ? 'D' : 'P';
+    return { kind: 'DBG', round: n, step, prompt: '', role: [dbgRole(S), dbgRole(O), 'JUDGE', dbgRole(S, true), dbgRole(O)][step] }; })); };
+// Son beyanlar duruşmada yaşananlara göre değişir
+const OPEN = ['Sayın Mahkeme, ', 'Sayın Başkan, değerli heyet; ', 'Huzurdaki davada vekil sıfatıyla arz ederiz: ', 'Önceki yazılı beyanlarımızı tekrarla birlikte; '];
+const CLOSE = [' Bu hususun duruşma zaptına aynen geçirilmesini talep ederiz.', ' Fazlaya ilişkin haklarımız saklı kalmak kaydıyla takdir Mahkemenizindir.', ' Aksi yöndeki beyanları kabul etmediğimizi saygıyla arz ederiz.', ' Talebimiz doğrultusunda karar verilmesini vekâleten arz ve talep ederiz.'];
+let formal = t => { if (t.role !== 'PLAINTIFF' && t.role !== 'DEFENDANT') return t; const i = gameState.stepIndex + getCurrentCase().id;
+  return { ...t, choices: t.choices.map((x, k) => ({ ...x, text: OPEN[(i + k) % 4] + x.text + CLOSE[(i + k) % 4] })) }; };
+const dbgAdapt = t => { const s = t.role === 'PLAINTIFF' ? 'P' : t.role === 'DEFENDANT' ? 'D' : null; if (!s || gameState.currentPhase !== 'FINAL_STATEMENTS') return t;
+  const c = gameState.plot.caught || {}, o = s === 'P' ? 'D' : 'P', pre = c[o] ? 'Karşı tarafın gerçeğe aykırı beyanı kayıtla ortaya çıkmıştır. ' : c[s] ? 'Müvekkilimin hatalı anlatımı davanın esasını değiştirmez. ' : '';
+  return { ...t, choices: t.choices.map(x => ({ ...x, text: pre + x.text })) }; };
+const dbgHuman = renderHumanChoices; renderHumanChoices = t => dbgHuman(formal(dbgAdapt(t)));
+const dbgAI = executeAIMove; executeAIMove = t => dbgAI(formal(dbgAdapt(t)));
+</script>
+<script>
+// ===== 1–10. davalara özel açılış beyanları ve tartışma konuları =====
+// [davacı vekili, davalı vekili, ...[söyleyen, iddia, doğrulayan kayıt, çürüten kayıt]]
+const OZEL = {
+1:['Müvekkil beş yıl vardiya amirliği yapmış; sistematik baskının ardından devamsızlık gerekçesiyle kapı önüne konulmuştur. 1475 sayılı Kanun m.14 uyarınca kıdem tazminatını ve mobbing nedeniyle manevi tazminatı talep ediyoruz.','Davacı mazeretsiz olarak işe gelmemiş, devamsızlık tutanakla saptanmıştır. Fesih 4857 sayılı Kanun m.25/II-g kapsamında haklı nedene dayanır; davanın reddi gerekir.',
+ ['P','Vardiya amiri müvekkile aynı hafta içinde üç kez yer değiştirtti','Vardiya çizelgesinde üç ayrı görev yeri kayıtlı.','Çizelgede o hafta hiçbir değişiklik yok.'],['D','Devamsızlık tutanakları olayın olduğu gün düzenlendi','Tutanakların sistem kayıt tarihi aynı gün.','Dosya üst verisi tutanakların on iki gün sonra oluşturulduğunu gösteriyor.'],['P','Mobbing şikâyeti insan kaynaklarına yazılı iletildi','Gelen evrak defterinde şikâyet dilekçesi kayıtlı.','Gelen evrakta böyle bir dilekçe yok.']],
+2:['Fesih, savunma alınmaksızın ve soyut performans iddiasıyla yapılmıştır. 4857 sayılı Kanun m.19 ve 20 uyarınca feshin geçersizliğine ve müvekkilin işe iadesine karar verilmesini istiyoruz.','Davacının performansı ölçülebilir hedeflerin altında kalmış, kendisine gelişim süresi tanınmıştır. Fesih geçerli nedene dayanmaktadır.',
+ ['D','Davacıya altı aylık gelişim planı imzalatıldı','Planın altında davacının elektronik imzası var.','Plan taslak hâlinde, imza ve onay kaydı yok.'],['P','Son değerlendirmede müvekkil ekip ortalamasının üzerindeydi','Değerlendirme raporu ortalamanın üstünde puan gösteriyor.','Raporda puan ekip ortalamasının belirgin altında.'],['D','Feshe son çare olarak başvuruldu, başka birim teklif edildi','Teklif e-postası ve davacının ret cevabı dosyada.','Sunulan teklif e-postası fesihten sonraki bir tarihi taşıyor.']],
+3:['Müvekkil sendikaya üye olmuş, yalnızca bir hafta sonra kod-29 ile işten çıkarılmıştır. 6356 sayılı Kanun m.25 uyarınca en az bir yıllık ücret tutarında sendikal tazminat talep ediyoruz.','Fesih sendikayla ilgisizdir; şirketimiz ekonomik daralma nedeniyle küçülmeye gitmiştir. Sendikal saik iddiası soyuttur.',
+ ['D','Aynı dönemde sendikasız işçiler de çıkarıldı','SGK çıkış bildirgelerinde sendikasız on dört işçi görülüyor.','O ay yalnızca sendika üyeleri çıkarılmış.'],['D','Feshin ardından yeni işçi alınmadı','SGK işe giriş listesinde yeni kayıt yok.','İki hafta sonra aynı bölüme altı işçi alınmış.'],['P','Müvekkil hakkında daha önce hiç disiplin işlemi yapılmadı','Özlük dosyasında ihtar veya tutanak yok.','Özlük dosyasında iki imzalı ihtar bulunuyor.']],
+4:['Koruyucu bariyeri bulunmayan preste müvekkil elini kaybetmiştir. 6331 sayılı Kanun ve TBK m.417 uyarınca işverenin gözetme borcu ihlal edilmiştir; maddi ve manevi tazminat istiyoruz.','Müvekkil şirket eğitim ve ekipman yükümlülüklerini yerine getirmiştir. Kaza işçinin kendi kusurundan doğmuş, illiyet bağı kesilmiştir.',
+ ['D','Presin periyodik bakımı kazadan bir ay önce yapıldı','Yetkili servisin imzalı bakım formu dosyada.','Son bakım formu on dört ay öncesine ait.'],['P','Müvekkile pres kullanımı için uygulamalı eğitim verilmedi','Eğitim katılım listesinde davacının adı yok.','Katılım listesinde davacının ıslak imzası var.'],['D','Kaza anında vardiya sorumlusu makinenin başındaydı','Kamera kaydı sorumluyu makinenin yanında gösteriyor.','Kart geçiş kaydında sorumlu o saatte bina dışında.']],
+5:['İhbar öneli içinde müvekkile yeni iş arama izni kullandırılmamıştır. 4857 sayılı Kanun m.27 ve m.17 uyarınca izin ücreti ile kötüniyet tazminatı talep ediyoruz.','Davacı iş arama izni talep etmemiş, mesaisine kendi isteğiyle devam etmiştir. Fesih hakkı kötüye kullanılmamıştır.',
+ ['P','Müvekkil önel boyunca her gün tam mesai çalıştı','Giriş çıkış kayıtları kesintisiz tam gün gösteriyor.','Kayıtlarda her gün iki saat erken çıkış var.'],['D','Davacıya iş arama izni toplu olarak kullandırıldı','İmzalı izin formu toplu kullanımı gösteriyor.','Formdaki günler yıllık izinden düşülmüş.'],['P','Fesih, müvekkilin fazla mesai alacağını istemesinden sonra yapıldı','Alacak talebi e-postası fesihten üç gün önce.','Talep e-postası fesih bildiriminden sonra gönderilmiş.']],
+6:['Müvekkil haftada altı gün, on ikişer saat gece nöbeti tutmuş, karşılığı ödenmemiştir. 4857 sayılı Kanun m.41 ve m.69 uyarınca fazla çalışma alacağını talep ediyoruz.','Vardiya çizelgeleri yasal süreyi aşmamaktadır; tahakkuk eden ücretler bordroyla ödenmiştir. İspat yükü davacıdadır.',
+ ['P','Nöbet devir defterinde müvekkilin gece imzaları var','Defterde haftada altı gece imza bulunuyor.','Defterde haftada yalnızca dört gece imza var.'],['D','Davacıya fazla mesai ayrıca ödendi','Bordroda ayrı kalem ve banka karşılığı var.','Bordroda kalem var, bankaya yatan tutar ise eksik.'],['P','Müvekkil ara dinlenmesi kullanamadan tek başına nöbet tuttu','Görev emri noktada tek personel gösteriyor.','Görev emrine göre noktada iki personel dönüşümlü çalışmış.']],
+7:['Müvekkil üç yıl boyunca sigortasız çalıştırılmıştır. 5510 sayılı Kanun m.86 uyarınca hizmetin tespitini ve primlerin tescilini talep ediyoruz; hizmet tespiti kamu düzenine ilişkindir.','Davacı iddia edilen dönemde işçimiz olmamıştır. Yazılı delil sunulmamış, hak düşürücü süre de gözetilmelidir.',
+ ['D','İşyerinin bordro tanıkları davacıyı tanımıyor','Aynı dönemin üç bordro tanığı davacıyı hatırlamıyor.','Bordro tanıklarından ikisi aynı bantta çalıştıklarını söylüyor.'],['P','Müvekkilin ücreti her ay elden ve imza karşılığı ödendi','Ödeme defterinde davacı adına imzalar var.','Defterde davacının adı hiç geçmiyor.'],['D','Davacı o yıllarda başka bir ilde oturuyordu','Yerleşim yeri kaydı başka ili gösteriyor.','Yerleşim kaydı işyerine iki sokak uzaklıkta.']],
+8:['Davalı yönetici, rekabet yasağını imzaladığı hâlde rakibe geçmiştir. TBK m.444 ve devamı uyarınca 500.000 TL cezai şartın tahsilini istiyoruz.','Rekabet yasağı yer, süre ve konu bakımından aşırıdır; TBK m.445 uyarınca sınırlandırılmalıdır. Müvekkil hiçbir ticari sır kullanmamıştır.',
+ ['P','Davalı ayrılmadan önce şirket dosyalarını kopyaladı','Sunucu kaydı harici belleğe toplu aktarım gösteriyor.','Kayıtlarda harici aktarım bulunmuyor.'],['D','Yeni görev eski görevden tamamen farklı bir alanda','Görev tanımı farklı ürün grubunu gösteriyor.','Görev tanımı aynı ürün grubunun yöneticiliği.'],['P','Davalıya yasak karşılığında ek ödeme yapıldı','Bordroda rekabet yasağı tazminatı kalemi var.','Böyle bir ödeme kaydı bulunmuyor.']],
+9:['Müvekkil hedefin yüzde yüz yirmisine ulaşmış, buna rağmen primi ödenmemiştir. Yerleşik uygulama işyeri koşulu hâline gelmiştir; alacağın faiziyle tahsilini istiyoruz.','Prim işverenin takdirindedir; yazılı bir taahhüt yoktur. Koşullar oluşmadığından talebin reddi gerekir.',
+ ['P','Önceki üç yılda prim düzenli olarak ödendi','Banka kayıtları üç yıl art arda ödeme gösteriyor.','Yalnızca tek yılda ödeme yapılmış.'],['D','O yıl hiçbir yöneticiye prim verilmedi','Yönetici bordrolarında prim kalemi yok.','İki yöneticiye aynı ay prim yatırılmış.'],['P','Satış rakamları müvekkilin kendi ekibine aittir','Satış sistemi kayıtları davacının ekibini gösteriyor.','Cironun üçte biri başka ekibin sözleşmelerinden.']],
+10:['Müvekkil yıllarca belediyenin temizlik işinde çalışmıştır. 4857 sayılı Kanun m.2 uyarınca asıl işveren, alt işverenle birlikte müteselsilen sorumludur.','Belediye ihale makamıdır; işçi alt işverene bağlıdır ve hizmet alım sözleşmesi gereği sorumluluk yükleniciye aittir.',
+ ['P','Müvekkil talimatları doğrudan belediye amirinden aldı','Görev emirlerinde belediye amirinin imzası var.','Görev emirlerinin tümü yüklenici imzalı.'],['D','Hakedişlerden önce işçi ücretleri kontrol edildi','Hakediş ekinde ücret bordroları ve dekontlar var.','Hakediş dosyalarında bordro eki yok.'],['P','Yüklenici değişse de müvekkil aynı işte kesintisiz çalıştı','SGK dökümü kesintisiz hizmet gösteriyor.','Dökümde sekiz aylık boşluk var.']]
+};
+const sideOf = (c, n) => OZEL[c.id] && !c.custom ? OZEL[c.id][2 + n][0] : ((c.id + n) % 2 ? 'P' : 'D');
+const ozelFormal = formal; formal = t => { const c = getCurrentCase(), o = !c.custom && OZEL[c.id], i = { PLAINTIFF: 0, DEFENDANT: 1 }[t.role];
+  if (!o || i === undefined || gameState.currentPhase !== 'PRELIMINARY') return ozelFormal(t);
+  return { ...t, choices: t.choices.map(x => ({ ...x, text: 'Sayın Mahkeme, ' + o[i] + ' ' + x.text })) }; };
+</script>
+<script>
+// ===== 11–20. davalar =====
+Object.assign(OZEL, {
+11:['Müvekkil iki yıllık sözleşmenin altıncı ayında gerekçesiz işten çıkarılmıştır. TBK m.438 uyarınca bakiye süreye ait ücretin tahsilini talep ediyoruz.','Davacının disiplin ihlali güven ilişkisini temelden sarsmış, fesih haklı nedene dayanmıştır. Bakiye süre ücreti istenemez.',
+ ['D','Davacıdan fesihten önce yazılı savunma istendi','Savunma istem yazısında davacının tebellüğ imzası var.','Yazı hazırlanmış, tebliğ edildiğine dair imza yok.'],['P','Müvekkil ders programını eksiksiz yürüttü','Ders defteri bütün saatlerin işlendiğini gösteriyor.','Ders defterinde dokuz saat boş bırakılmış.'],['D','Veliler toplu şikâyet dilekçesi verdi','Gelen evrakta on bir imzalı dilekçe kayıtlı.','Kayıtta yalnızca tek velinin başvurusu var.']],
+12:['Müvekkil yıllarca koruyucu ekipmansız kumlama yapmış ve silikozise yakalanmıştır. 6331 sayılı Kanun ve TBK m.417 uyarınca maddi ve manevi tazminat istiyoruz.','İşyerinde gerekli önlemler alınmış, ekipman zimmetle dağıtılmıştır. Hastalığın önceki işyerlerinden kaynaklanmadığı ispatlanmalıdır.',
+ ['P','Atölyede havalandırma sistemi hiç çalışmadı','Denetim tutanağı sistemin arızalı olduğunu yazıyor.','Ölçüm raporu havalandırmanın çalıştığını gösteriyor.'],['D','İşçiler düzenli akciğer taramasından geçirildi','Sağlık dosyasında yıllık film ve raporlar var.','Dosyada yalnızca işe giriş filmi bulunuyor.'],['P','Müvekkil daha önce tozlu işte çalışmadı','Hizmet dökümü yalnızca bu işyerini gösteriyor.','Dökümde iki yıllık maden ocağı kaydı var.']],
+13:['Vefat eden işçinin kıdem tazminatı ödenmemiştir. 1475 sayılı Kanun m.14 uyarınca ölüm hâlinde bu hak mirasçılara geçer; tahsilini talep ediyoruz.','Şirketimiz ödemeyi hak sahibi bildiği kişiye iyiniyetle yapmıştır. Mükerrer ödemeye hükmedilemez.',
+ ['D','Ödemeden önce veraset ilamı istendi','Muhasebe dosyasında ilamın onaylı örneği var.','Dosyada veraset ilamı hiç bulunmuyor.'],['P','Müvekkil ödeme için işverene yazılı başvurdu','Noter ihtarı ve tebliğ şerhi dosyada.','İhtar yanlış adrese gitmiş, iade dönmüş.'],['D','Tazminatın tamamı banka yoluyla ödendi','Dekont tutarı hesaplanan tazminata eşit.','Dekont tutarın ancak yarısını gösteriyor.']],
+14:['Müvekkilin ücreti üç ay eksik ve düzensiz ödenmiştir. 4857 sayılı Kanun m.24/II-e uyarınca fesih haklıdır; kıdem tazminatı ve ücret alacağı talep ediyoruz.','Ödemelerde kayda değer bir aksama yoktur. Davacı kendi isteğiyle ayrılmış olup istifa hâlinde kıdem tazminatı doğmaz.',
+ ['P','Müvekkil ayrılmadan önce ücretini yazılı istedi','İşyeri kayıtlarında imzalı talep dilekçesi var.','Böyle bir dilekçe kaydı yok.'],['D','Gecikme yalnızca bankadaki teknik arızadan doğdu','Banka yazısı sistem arızasını doğruluyor.','Banka, o tarihlerde talimat verilmediğini bildiriyor.'],['P','Müvekkil ayrıldığı gün başka işe girmedi','SGK kaydında iki ay boşluk var.','SGK kaydında ertesi gün yeni işe giriş var.']],
+15:['Müvekkil kaptan on yıl boyunca 140 gün yıllık iznini kullanamamıştır. 4857 sayılı Kanun m.59 uyarınca son ücret üzerinden izin alacağını talep ediyoruz.','İzinler kullandırılmış ve imzalı formlarla belgelenmiştir. Talebin reddi gerekir.',
+ ['D','İzin defterindeki imzalar davacıya aittir','İmza incelemesi imzaların davacıya ait olduğunu gösteriyor.','İncelemeye göre bazı imzalar başkasının eli ürünü.'],['P','İzinli görünen günlerde müvekkil seferdeydi','Seyir jurnalinde o günlerde davacının adı var.','Jurnalde o günlerde başka kaptan kayıtlı.'],['D','Davacıya izin ücreti ara dönemde ödendi','Bordroda izin ücreti ve banka karşılığı var.','Ödeme prim olarak açıklanmış, izinle ilgisi yok.']],
+16:['İşyeri devredilmiş, müvekkil aynı tezgâhta çalışmayı sürdürmüştür. 4857 sayılı Kanun m.6 ve 1475 sayılı Kanun m.14 uyarınca kıdem tazminatından iki işveren de sorumludur.','İşyeri devri yoktur; yalnızca bir kısım makine satılmıştır. Husumet yanlış yöneltilmiştir.',
+ ['P','Müvekkil devirden sonra aynı adreste çalıştı','SGK işyeri kaydında aynı adres görünüyor.','Yeni kayıt farklı bir ilçedeki adresi gösteriyor.'],['D','Yalnızca iki eski makine satıldı','Fatura iki makineyi gösteriyor.','Envanterde bütün hat ve müşteri listesi devredilmiş.'],['P','İşçilerin tamamı yeni şirkete geçirildi','Bildirgelerde aynı gün toplu giriş var.','Yalnızca üç işçinin girişi yapılmış.']],
+17:['Müvekkil müdüründen sözlü izin almış, sonrasında devamsızlık tutanağıyla işten çıkarılmıştır. Feshin haksızlığı nedeniyle kıdem ve ihbar tazminatı istiyoruz.','Davacıya izin verilmemiştir; mazeretsiz devamsızlık tutanakla sabittir. Fesih m.25/II-g kapsamındadır.',
+ ['P','Müvekkilin yerine o gün arkadaşı görevlendirildi','Kasa oturum kayıtları yedek personeli gösteriyor.','Kayıtlarda kasa bütün gün kapalı kalmış.'],['D','Davacıya aynı gün telefonla ulaşılmaya çalışıldı','Operatör kaydı üç arama gösteriyor.','Operatör kaydında hiçbir arama yok.'],['P','Müvekkil mazeretini belgeleyen hastane kaydına sahip','Hastane kaydı o güne ait.','Kayıt bir sonraki güne ait.']],
+18:['Teslim edilen CNC tezgâhının motoru kısa sürede yanmıştır. TTK m.23 ve TBK m.219 ve devamı uyarınca ayıptan doğan zarar ile yoksun kalınan kârı talep ediyoruz.','Makine sağlam teslim edilmiştir. Süresinde muayene ve ihbar yükümlülüğü yerine getirilmemiş, arıza kullanım hatasından doğmuştur.',
+ ['D','Teslimde test çalıştırması yapıldı ve tutanak imzalandı','Tutanakta alıcı yetkilisinin imzası var.','Tutanakta alıcı imzası bulunmuyor.'],['P','Makinenin bakımları kılavuza uygun yapıldı','Bakım defteri zamanında yapılan işlemleri gösteriyor.','Bakım defterinde yağlama kayıtları hiç yok.'],['D','Aynı seri motorlarda şikâyet olmadı','Servis kayıtlarında başka arıza yok.','Aynı seride dört motor yanığı kayıtlı.']],
+19:['Dava konusu çek karşılığında hiçbir mal veya hizmet alınmamıştır. İİK m.72 uyarınca borçlu olmadığımızın tespitini talep ediyoruz.','Müvekkil faktoring şirketi çeki faturaya dayalı olarak devralmıştır. Kişisel def’iler iyiniyetli hamile karşı ileri sürülemez.',
+ ['D','Devirden önce fatura ve sevk belgesi incelendi','Dosyada fatura ve teslim imzalı irsaliye var.','Fatura var, irsaliye ve teslim kaydı yok.'],['P','Faktoring şirketi çekin bedelsiz olduğunu biliyordu','Devirden önce gönderilmiş uyarı e-postası var.','E-posta devirden sonraki tarihli.'],['D','Çek bedeli cirantaya ödendi','Banka transferi devir günü görünüyor.','Böyle bir transfer kaydı yok.']],
+20:['Azınlığın rüçhan hakkı haklı sebep gösterilmeden sınırlanmıştır. TTK m.461 ve 445 uyarınca genel kurul kararının iptalini talep ediyoruz.','Sermaye artırımı şirketin finansman ihtiyacından doğmuş, nisaplar sağlanmıştır. İptal koşulları yoktur.',
+ ['P','Müvekkil toplantıda muhalefet şerhi yazdırdı','Tutanakta imzalı muhalefet şerhi var.','Tutanakta davacıya ait şerh yok.'],['D','Yönetim kurulu gerekçeli raporunu ortaklara sundu','Rapor ilan edilmiş ve dosyada.','Rapor toplantıdan sonraki tarihi taşıyor.'],['P','Artırım azınlığın payını düşürmek için planlandı','Yazışmada bu amaç açıkça konuşuluyor.','Finans raporu gerçek bir nakit açığı gösteriyor, başka yazışma yok.']]
+});
+</script>
+<script>
+// ===== 21–30. davalar =====
+Object.assign(OZEL, {
+21:['Müvekkil şirket vadesi gelen borçlarını ödeyememe tehlikesi altındadır. İİK m.285 ve devamı uyarınca geçici mühlet verilmesini ve takiplerin durdurulmasını talep ediyoruz.','Sunulan ön proje gerçekçi değildir; talep alacaklıları oyalamaya yöneliktir. Geçici mühlet talebinin reddini istiyoruz.',
+ ['P','Müvekkilin teyitli siparişleri projeyi finanse edecek düzeydedir','İmzalı sipariş sözleşmeleri dosyada.','Siparişlerin çoğu teyitsiz teklif yazısından ibaret.'],['D','Şirket son altı ayda araçlarını elden çıkardı','Tescil kayıtları beş aracın devrini gösteriyor.','Araçların tamamı hâlâ şirket adına kayıtlı.'],['P','Gerekli finansal tablolar ve güvence raporu sunuldu','Bağımsız denetçi raporu dosyada.','Rapor imzasız ve eki eksik.']],
+22:['On yıllık acentelik haksız feshedilmiş, müvekkilin kazandırdığı müşteri çevresi şirkete kalmıştır. TTK m.122 uyarınca denkleştirme tazminatı talep ediyoruz.','Fesih, acentenin yükümlülük ihlalinden kaynaklanmıştır. Haklı fesihte denkleştirme istenemez.',
+ ['D','Acente tahsil ettiği primleri geç aktardı','Hesap ekstresi tekrarlanan gecikmeleri gösteriyor.','Ekstrede bütün aktarımlar süresinde.'],['P','Fesihten sonra şirket müşterilerle doğrudan poliçe yeniledi','Poliçe kayıtları aynı müşterileri gösteriyor.','Müşterilerin çoğu başka şirkete geçmiş.'],['D','Feshe yazılı ihtar verilerek gidildi','Noter ihtarının tebliğ şerhi dosyada.','Dosyada yalnızca gönderilmemiş bir taslak var.']],
+23:['Soğutucu arızası sebebiyle 50 ton karides bozulmuştur. TTK m.1178 uyarınca taşıyan yükü özenle korumakla yükümlüdür; zararın tazminini istiyoruz.','Konteyner süresince uygun ısıda taşınmıştır. Hasar yükleme öncesine aittir; sorumluluk sınırları saklıdır.',
+ ['D','Isı kayıt cihazı yolculuk boyunca eksi on sekiz dereceyi gösterdi','Cihaz dökümü kesintisiz ve uygun.','Dökümde otuz saatlik yükselme ve boşluk var.'],['P','Yük konteynere dondurulmuş olarak teslim edildi','Yükleme ekspertiz raporu uygun ısıyı yazıyor.','Yüklemede ölçülen ısı eksi dört derece.'],['D','Hasar ihbarı süresinde yapılmadı','İlk ihbar teslimden haftalar sonra.','Teslim günü düşülmüş yazılı ihtirazi kayıt var.']],
+24:['Davalı, tescilli markamızın ayırt edilemeyecek derecede benzerini piyasaya sürmüştür. 6769 sayılı SMK m.29 ve 149 uyarınca tecavüzün tespiti, men’i ve tazminat talep ediyoruz.','Ürünlerimiz özgün tasarımdır, karıştırılma ihtimali yoktur. Davacının marka hakkı ileri sürdüğü kapsamı aşmaktadır.',
+ ['P','Müvekkilin markası davalıdan yıllar önce tescil edildi','Tescil belgesi önceki tarihli.','Tescil, davacının gösterdiği sınıfı kapsamıyor.'],['D','Ürünler açıkça farklı bir isimle satıldı','Fatura ve etiketler farklı ismi gösteriyor.','İnternet ilanlarında davacının markası kullanılmış.'],['P','Tüketiciler ürünleri karıştırdı','Servise getirilen taklit ürün kayıtları var.','Böyle bir servis kaydı bulunmuyor.']],
+25:['Davalı müdür şirket parasını kişisel hesabına aktarmıştır. TTK m.553 ve 644 uyarınca şirketin uğradığı zararın tahsilini talep ediyoruz.','Aktarımlar şirkete verdiğim borcun iadesidir. Ortaklar durumdan haberdardır; zarar ve kusur yoktur.',
+ ['D','Müvekkil şirkete önceden borç vermişti','Banka kaydı müdürden şirkete giriş gösteriyor.','Şirket hesabına böyle bir giriş yok.'],['P','Aktarımlar defterlere gider olarak gizlendi','Yevmiye kayıtlarında belgesiz gider yazılmış.','Kayıtlar ortaklar cari hesabında açıkça görünüyor.'],['D','Genel kurul müdürü ibra etti','İbra kararı karar defterinde imzalı.','Karar defterinde ibra maddesi yok.']],
+26:['Sigortalımıza ödediğimiz 3 milyon TL bakımından TTK m.1472 uyarınca halef olduk. Yangına davalının kusuru yol açmıştır; rücuen tahsilini istiyoruz.','Yangın müvekkilin aracından veya personelinden kaynaklanmamıştır. Kusur ve illiyet bağı ispatlanmalıdır.',
+ ['P','İtfaiye raporu yangının yükleme alanında başladığını saptadı','Raporda başlangıç noktası yükleme rampası.','Raporda başlangıç noktası ana elektrik panosu.'],['D','Araç yangından önce tesisten ayrılmıştı','Kapı kaydı aracın çıkışını gösteriyor.','Araç takip kaydı yangın anında rampada gösteriyor.'],['P','Sigorta bedeli sigortalıya tamamen ödendi','Dekont ve ibraname dosyada.','Ödeme kaydı bedelin yarısını gösteriyor.']],
+27:['Cari hesapta mutabık kalınan bakiyeye davalı haksız itiraz etmiştir. İİK m.67 uyarınca itirazın iptalini ve icra inkâr tazminatını talep ediyoruz.','Bakiye kabul edilmemiştir; teslim edilmeyen mallar faturaya eklenmiştir. Alacak likit değildir.',
+ ['D','Faturaların bir kısmına süresinde itiraz edildi','İade faturası ve noter itirazı dosyada.','Faturalar itirazsız deftere işlenmiş.'],['P','Bütün mallar imza karşılığı teslim edildi','İrsaliyelerin hepsinde teslim imzası var.','Üç irsaliyede imza bulunmuyor.'],['D','Borcun bir bölümü çekle ödendi','Çek tahsil kaydı dosyada.','Çek karşılıksız çıkmış.']],
+28:['Şube, reçete ve konsept standartlarını ihlal etmiştir. Sözleşme ve TBK m.179 uyarınca feshin tespiti ile cezai şartın tahsilini istiyoruz.','Standartlara uyulmuştur. Cezai şart fahiştir; TBK m.182 ve tacir sıfatı birlikte değerlendirilerek reddedilmelidir.',
+ ['D','Şube zorunlu tedarikçinin ürünlerini kullandı','Faturalar zorunlu tedarikçiye ait.','Faturaların yarısı başka firmadan.'],['P','Aykırılıklar için önceden ihtar gönderildi','Tebliğ edilmiş iki ihtar dosyada.','İhtarlar fesihten sonraki tarihli.'],['D','Son denetimde şube yüksek puan aldı','İmzalı denetim formu yüksek puan gösteriyor.','Formda reçete bölümü başarısız işaretli.']],
+29:['Satılan hibrit tohumlar çimlenmemiştir. TBK m.219 ve 227 ile TTK m.23 uyarınca sözleşmeden dönerek bedelin iadesini talep ediyoruz.','Tohumlar onaylıdır. Çimlenme sorunu ekim ve saklama koşullarından doğmuştur; ayıp ihbarı da geçtir.',
+ ['D','Partiye ait sertifika ve analiz raporu vardır','Parti numarası raporla eşleşiyor.','Rapor başka bir partiye ait.'],['P','Ekim uygun toprak sıcaklığında yapıldı','Meteoroloji kaydı uygun sıcaklığı gösteriyor.','Ekim haftasında don kaydı var.'],['P','Durum fark edilir edilmez yazılı bildirildi','İhtar çimlenme döneminde tebliğ edilmiş.','İlk yazılı bildirim hasat mevsiminde.']],
+30:['Davalı ortak rakip şirket kurmuş ve sırları aktarmıştır. TTK m.640 uyarınca haklı sebeple ortaklıktan çıkarılmasını talep ediyoruz.','Sır aktarımı yoktur; dışlanmak isteniyorum. Çıkarılma hâlinde payımın gerçek değeri ödenmelidir.',
+ ['P','Davalı müşteri listesini kişisel adresine gönderdi','Sunucu kaydı gönderimi gösteriyor.','Kayıtta bu yönde bir gönderim yok.'],['D','Yeni şirketim farklı bir alanda faaliyet gösteriyor','Sicil gazetesindeki faaliyet konusu farklı.','İki şirket aynı ihaleye teklif vermiş.'],['P','Çıkarma davası için genel kurul kararı alındı','Nitelikli çoğunlukla alınmış karar dosyada.','Kararda gerekli çoğunluk sağlanmamış.']]
+});
+</script>
+<script>
+// ===== 31–40. davalar =====
+Object.assign(OZEL, {
+31:['Birleşmeye ret oyu veren müvekkile adil bir ayrılma akçesi ödenmemiştir. TTK m.141 ve 191 uyarınca payın gerçek değerinin belirlenmesini talep ediyoruz.','Değerleme genel kabul görmüş yöntemlerle yapılmış, ortaklara seçimlik hak tanınmıştır. Talep yersizdir.',
+ ['D','Değerleme raporu ortakların incelemesine sunuldu','İnceleme hakkı ilanı ve rapor dosyada.','İlanda rapordan hiç söz edilmiyor.'],['P','Müvekkil ret oyunu tutanağa geçirtti','Genel kurul tutanağında imzalı ret şerhi var.','Tutanakta davacı toplantıya katılmamış görünüyor.'],['D','Akçe, rapordaki değer üzerinden teklif edildi','Yazılı teklif rapordaki rakamla aynı.','Teklif rapordaki değerin belirgin altında.']],
+32:['Davalı, dayanaksız iflas takibiyle müvekkilin ticari itibarını zedelemiştir. TBK m.49 ve 58 uyarınca maddi ve manevi tazminat istiyoruz.','Vadesi geçmiş alacak için yasal yola başvurulmuştur. Hak arama özgürlüğü tazminat sebebi olamaz.',
+ ['P','Takip yüzünden banka kredi limitini kapattı','Banka yazısı gerekçe olarak takibi gösteriyor.','Limit takipten aylar önce kapatılmış.'],['D','Takipten önce noterden ihtar gönderildi','İhtarın tebliğ şerhi dosyada.','İhtar adresten iade edilmiş.'],['P','Müvekkil borcun kalanına yazılı itiraz etmişti','İtiraz yazısının teslim kaydı var.','Teslim kaydı bulunmuyor.']],
+33:['Müvekkile temlik edilen fatura alacağı ödenmemiştir. TBK m.183 ve devamı uyarınca temlik geçerlidir; alacağın tahsilini talep ediyoruz.','Temlikten haberdar olmadan asıl alacaklıya ödeme yaptık. TBK m.186 uyarınca iyiniyetli borçlu borcundan kurtulur.',
+ ['D','Ödeme temlik bildiriminden önce yapıldı','Dekont tarihi bildirimden önce.','Dekont bildirimden on gün sonrasını gösteriyor.'],['P','Faturaya konu mallar teslim edildi','Teslim imzalı irsaliye dosyada.','İrsaliyede teslim alan imzası yok.'],['D','Sözleşmede temlik yasağı vardır','İmzalı sözleşmede yasak maddesi bulunuyor.','İmzalı nüshada böyle bir madde yok.']],
+34:['Banka, uyumsuz belgelere rağmen ödeme yapmıştır. Akreditife uygulanan UCP 600 kuralları ve özen borcu uyarınca zararımızın tazminini istiyoruz.','Banka malı değil belgeyi inceler; belgeler görünüşte uygundur. Sorumluluğumuz bulunmamaktadır.',
+ ['P','Konşimento son yükleme tarihinden sonra düzenlendi','Konşimento tarihi süreyi aşıyor.','Konşimento süresi içinde düzenlenmiş.'],['D','Rezervler için ithalatçıdan yazılı onay alındı','İmzalı onay yazısı banka dosyasında.','Dosyada onay yazısı bulunmuyor.'],['D','Belgeler süresi içinde incelendi','İnceleme kaydı beş iş günü içinde.','Kayıt incelemenin ödemeden sonra yapıldığını gösteriyor.']],
+35:['Müvekkil tek bir paylaşım nedeniyle en ağır cezayla memuriyetten çıkarılmıştır. 657 sayılı Kanun m.125 ve ölçülülük ilkesine aykırı işlemin iptalini istiyoruz.','Paylaşım memuriyet sıfatıyla bağdaşmamaktadır. Soruşturma usulüne uygun yürütülmüş, takdir yetkisi hukuka uygun kullanılmıştır.',
+ ['D','Müvekkil idareye savunma için süre verildi','Yedi günlük süre tanıyan yazı tebliğ edilmiş.','Yazıda üç günlük süre tanınmış.'],['P','Paylaşım müvekkilin hesabından yapılmadı','Teknik rapor başka cihazdan erişim gösteriyor.','Teknik rapor davacının telefonunu gösteriyor.'],['P','Müvekkilin geçmiş sicili ödüllerle doludur','Sicilde başarı belgeleri var.','Sicilde başarı belgesi kaydı yok.']],
+36:['Üç yıldır ruhsatla çalışan işyeri sonradan ileri sürülen mesafe gerekçesiyle mühürlenmiştir. Kazanılmış hak ve idari istikrar ilkeleri uyarınca işlemin iptalini talep ediyoruz.','Okul mesafesi yasal sınırın altındadır. Hatalı verilen ruhsat kazanılmış hak doğurmaz.',
+ ['D','Ölçüm belediye teknik ekibince tutanakla yapıldı','İmzalı ve krokili ölçüm tutanağı var.','Tutanakta teknik personel imzası yok.'],['P','Okul, ruhsattan sonra faaliyete başladı','Okul açılış izni ruhsattan sonraki tarihli.','Okul ruhsattan beş yıl önce açılmış.'],['D','Mühürlemeden önce işletmeye süre tanındı','Süre veren tebligat dosyada.','Aynı gün tebligatsız mühürleme yapılmış.']],
+37:['Yeşil alan, kamu yararı gösterilmeden ticaret ve konut alanına çevrilmiştir. 3194 sayılı Kanun ve planlama ilkelerine aykırı nazım planın iptalini istiyoruz.','Plan artan ihtiyaçtan doğmuştur; eşdeğer yeşil alan ayrılmış, usul tamamlanmıştır.',
+ ['D','Eşdeğer büyüklükte yeni yeşil alan ayrıldı','Plan paftasında eşdeğer alan gösterilmiş.','Gösterilen alan zaten yeşil alanmış.'],['P','Kurum görüşleri alınmadan plan onaylandı','Dosyada ilgili kurum görüş yazıları yok.','Görüş yazıları onaydan önce dosyaya girmiş.'],['D','Plan bir ay süreyle askıda kaldı','Askı ve indirme tutanakları tam ay gösteriyor.','Tutanaklar yalnızca on günü gösteriyor.']],
+38:['İdare, kamulaştırma yapmadan müvekkilin arsasından yol geçirmiştir. Anayasa m.35 ve 46 uyarınca mülkiyet bedeli ile ecrimisil talep ediyoruz.','Kullanılan alan sınırlıdır; bedel ve zamanaşımı savunmalarımız saklıdır. Talep edilen değer fahiştir.',
+ ['D','Kamulaştırma bedeli malike yatırıldı','Banka kaydı malik adına yatırma gösteriyor.','Yatırılan hesap başka bir kişiye ait.'],['P','Yol arsanın içinden geçmektedir','Fen bilirkişisi krokisi taşmayı gösteriyor.','Kroki yolun parsel sınırında kaldığını gösteriyor.'],['P','Müvekkil el atmaya hiç rıza göstermedi','İdareye verilmiş itiraz dilekçesi var.','Malik imzalı muvafakat tutanağı dosyada.']],
+39:['Ameliyatta unutulan gazlı bez nedeniyle müvekkilin yakını ağır zarar görmüştür. İYUK m.13 uyarınca başvuru sonrası hizmet kusuruna dayalı tazminat istiyoruz.','Tıbbi standartlara uyulmuştur. Zarar ile hizmet arasında nedensellik bilirkişi incelemesiyle ortaya konulmalıdır.',
+ ['D','Hasta yazılı olarak aydınlatılıp onamı alındı','İmzalı ve tarihli onam formu var.','Formda imza yok.'],['P','Şikâyetler taburcu olunca hemen başladı','Acil başvuru kayıtları ilk haftada.','İlk başvuru bir yıl sonra.'],['D','Hasta başka yerde ikinci ameliyat geçirmedi','Sağlık kayıtlarında başka işlem yok.','Özel klinikte aynı bölgeden operasyon kaydı var.']],
+40:['Gecikme idareden kaynaklandığı hâlde müvekkil bir yıl ihalelerden yasaklanmıştır. 4735 sayılı Kanun m.26 koşulları oluşmadan tesis edilen işlemin iptalini istiyoruz.','Yüklenici iş programına uymamış, ihtara rağmen yükümlülüğünü yerine getirmemiştir. Yasaklama zorunluluktur.',
+ ['D','Fesihten önce yirmi gün süreli ihtar gönderildi','İhtarın tebliğ belgesi dosyada.','İhtar on günlük süre tanıyor.'],['P','Müvekkil süre uzatımını yazılı istedi','Kayıtlı süre uzatım başvurusu var.','İdarede böyle bir başvuru kaydı yok.'],['D','Şantiyede uzun süre personel bulunmadı','Günlük defter boş şantiyeyi gösteriyor.','Defter her gün ekip çalıştığını gösteriyor.']]
+});
+</script>
+<script>
+// ===== 41–50. davalar =====
+Object.assign(OZEL, {
+41:['Koya liman yapılmasına ilişkin ÇED olumlu kararı eksik incelemeye dayanmaktadır. 2872 sayılı Çevre Kanunu m.10 ve ihtiyat ilkesi uyarınca iptalini talep ediyoruz.','ÇED süreci yönetmeliğe uygun yürütülmüş, kurum görüşleri alınmış ve önlemler taahhüde bağlanmıştır.',
+ ['D','Halkın katılımı toplantısı usulüne uygun yapıldı','Gazete ilanı ve toplantı tutanağı dosyada.','Toplantı ilanı yalnızca bakanlık içinde duyurulmuş.'],['P','Koyda korunan deniz çayırları bulunmaktadır','Üniversite dalış raporu çayırları belgeliyor.','Bilimsel envanterde çayır kaydı yok.'],['D','Kümülatif etki değerlendirmesi yapıldı','Raporda ayrı bir kümülatif etki bölümü var.','Raporda bu başlık boş bırakılmış.']],
+42:['Müvekkil eş durumu gözetilmeden uzak ilçeye atanmıştır. Anayasa m.41’deki aile birliği ve hizmet gerekleri uyarınca atama işleminin iptalini istiyoruz.','Atama norm kadro fazlalığı ve hizmet ihtiyacından doğmuştur. Takdir yetkisi mevzuata uygun kullanılmıştır.',
+ ['D','Atama puan sırasına göre yapıldı','Puan listesi davacıyı son sırada gösteriyor.','Listede davacıdan düşük puanlı iki öğretmen kalmış.'],['P','Eş durumu belgesi başvuru süresinde verildi','Evrak kayıt numarası süre içinde.','Kayıt süre bittikten sonra açılmış.'],['D','Yakın ilçelerde boş kadro yoktu','Norm kadro çizelgesi boşluk göstermiyor.','Aynı ay yakın ilçeye yeni atama yapılmış.']],
+43:['Müvekkil somut delil olmaksızın G-87 tahdidine ve sınır dışı kararına maruz kalmıştır. 6458 sayılı Kanun m.4’teki geri gönderme yasağı uyarınca işlemlerin iptalini talep ediyoruz.','İşlem kamu güvenliğine ilişkin kurum bilgisine dayanmaktadır; idarenin bu alanda takdir yetkisi vardır.',
+ ['P','Müvekkil yayımlanmış haberleriyle tanınan bir gazetecidir','Yayın arşivi ve basın kartı dosyada.','Yayın arşivine ilişkin kayıt doğrulanamıyor.'],['D','Kurum yazısında somut eylem gösterilmektedir','Yazıda tarih ve olay açıkça yazılı.','Yazıda yalnızca genel bir ifade var.'],['P','Karar müvekkile anladığı dilde tebliğ edildi','Tercüman imzalı tebliğ tutanağı var.','Tutanakta tercüman imzası yok.']],
+44:['Tarhiyat varsayıma dayanmakta, işlemler gerçek teslimlere ilişkin bulunmaktadır. 213 sayılı VUK m.3 ve m.134 uyarınca vergi ve cezanın kaldırılmasını istiyoruz.','Vergi inceleme raporu faturaların gerçek teslim içermediğini saptamıştır. Vergi ziyaı cezası VUK m.344 gereğidir.',
+ ['P','Fatura bedelleri banka yoluyla ödendi','Dekontlar fatura tutarlarıyla eşleşiyor.','Paralar aynı gün şirkete geri dönmüş.'],['D','Faturayı düzenleyen firmanın deposu ve işçisi yoktu','Yoklama tutanağı boş adresi gösteriyor.','Tutanak depoda çalışan personel olduğunu yazıyor.'],['P','Mallar şantiyeye fiilen girdi','İrsaliye ve kantar fişleri mevcut.','Kantar fişlerindeki plakalar binek araçlara ait.']],
+45:['Köylülerin kullandığı otlaklar gerekçesiz biçimde birinci derece sit ilan edilmiştir. 2863 sayılı Kanun ve ölçülülük ilkesi uyarınca kararın iptalini talep ediyoruz.','Alanın korunması gerekli doğal değerler taşıdığı uzman raporuyla belirlenmiştir. Kamu yararı üstündür.',
+ ['P','Otlaklar köye resmen tahsis edilmiştir','Mera tahsis kararı dosyada.','Tahsis kaydında bu parseller yok.'],['D','Uzman heyeti alanda yerinde inceleme yaptı','Fotoğraflı ve imzalı arazi tutanağı var.','Heyetin o gün başka ilde olduğu görev kaydında.'],['P','Köylüler karar öncesinde hiç dinlenmedi','Dosyada görüş alındığına dair kayıt yok.','Muhtar imzalı görüş tutanağı bulunuyor.']],
+46:['Müvekkil sınavı kazandığı hâlde soyut güvenlik soruşturmasıyla atanmamıştır. Anayasa m.38 ve 70 uyarınca işlemin iptalini istiyoruz.','Görev stratejik niteliktedir. Soruşturma sonucu komisyonca değerlendirilmiş ve mevzuata uygun işlem kurulmuştur.',
+ ['P','Müvekkilin adli sicil ve arşiv kaydı temizdir','Güncel sicil belgesi kayıt olmadığını gösteriyor.','Arşivde ertelenmiş bir hüküm kaydı var.'],['D','Değerlendirme komisyonu gerekçeli karar aldı','İmzalı ve gerekçeli tutanak dosyada.','Tutanakta tek satırlık sonuç yazıyor.'],['P','Aynı sınavdan sonra müvekkilin sırası atamaya yetiyor','Sonuç listesi kontenjan içinde gösteriyor.','Müvekkil yedek listede görünüyor.']],
+47:['Müvekkil sağlık nedeniyle ilişiği kesildiği hâlde öğrenim masrafı istenmektedir. Kusuru bulunmayan öğrenciden tahsilat yapılamaz; işlemin iptalini talep ediyoruz.','Davacı sağlık durumunu gizleyerek okula girmiştir. Masraflar taahhütname ve mevzuat uyarınca istenmektedir.',
+ ['D','Öğrenci ve velisi taahhütname imzaladı','İmzalı taahhütname dosyada.','Veli imzası bulunmuyor.'],['P','Masraf hesabında fahiş kalemler var','Döküm aynı kalemin iki kez yazıldığını gösteriyor.','Dökümdeki kalemler belgelerle uyumlu.'],['D','Giriş muayenesinde hastalık beyan edilmedi','Beyan formunda yok işaretlenmiş.','Formda eski tedavi açıkça yazılı.']],
+48:['Müvekkil barışçıl yürüyüşe katıldığı için uzaklaştırılmıştır. Anayasa m.34 ve 2547 sayılı Kanun m.54 güvenceleri uyarınca cezanın iptalini istiyoruz.','Öğrenci eğitim düzenini bozan eylemlere katılmıştır. Soruşturma usulüne uygun tamamlanmıştır.',
+ ['D','Güvenlik görevlisine müdahale kamerada görülüyor','Görüntü davacıyı açıkça gösteriyor.','Görüntüdeki kişinin yüzü seçilemiyor.'],['P','Müvekkile isnat edilen eylem bildirilmeden savunma istendi','Davet yazısında eylem belirtilmemiş.','Yazıda eylem, yer ve saat açıkça sayılmış.'],['D','Yürüyüş ders saatinde koridorda yapıldı','Ders programı ve tutanak bunu doğruluyor.','Tutanak yürüyüşün bahçede, ders dışında olduğunu yazıyor.']],
+49:['Gramaj cezası hatalı ölçüme dayanmaktadır. 5326 sayılı Kabahatler Kanunu’ndaki usul güvenceleri ve ölçülülük ilkesi uyarınca cezanın iptalini talep ediyoruz.','Denetim tutanakla yapılmış, eksik gramaj saptanmıştır. Encümen kararı yetki ve usule uygundur.',
+ ['D','Ölçüm işletme yetkilisinin huzurunda yapıldı','Tutanakta yetkilinin imzası var.','Yetkili imzası ve imzadan kaçınma şerhi yok.'],['P','Fırın tartısının damgası günceldi','Ölçü ayar damga belgesi süresinde.','Damga süresi bir yıl önce dolmuş.'],['D','Yeterli sayıda ekmek tartılarak ortalama alındı','Tutanakta yeterli örnek ve tek tek ağırlıklar var.','Tutanakta yalnızca iki ekmek tartılmış.']],
+50:['Yapı kayıt belgesi iptal edilerek yıkım kararı verilmiştir. 3194 sayılı Kanun geçici m.16 ve hukuki güvenlik ilkesi uyarınca işlemlerin iptalini istiyoruz.','Yapı kapsam dışı alandadır veya beyan gerçeğe aykırıdır. Belge müktesep hak doğurmaz.',
+ ['D','Otel kıyı kenar çizgisinin deniz tarafında kalıyor','Onaylı harita taşmayı gösteriyor.','Haritada yapı çizginin kara tarafında.'],['P','Yapı kanunda aranan tarihten önce tamamlandı','Tarihli uydu görüntüsü binayı gösteriyor.','O tarihli görüntüde arsa boş.'],['D','İptalden önce otele açıklama fırsatı verildi','Tebliğ edilmiş yazı dosyada.','Herhangi bir tebligat kaydı yok.']]
+});
+</script>
 </body>
 </html>
