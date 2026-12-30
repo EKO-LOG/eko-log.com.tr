@@ -55,7 +55,9 @@ public class MainActivity extends Activity {
             if (failedUrl != null) retryPage();
             else web.reload();
         });
-        root.addView(refresh);
+        FrameLayout page = new FrameLayout(this);
+        page.addView(refresh);
+        root.addView(page);
 
         if (state == null) showSplash(root);
 
@@ -63,7 +65,7 @@ public class MainActivity extends Activity {
 
         // Android 15+ draws edge to edge: keep the page clear of the system bars and keyboard.
         if (Build.VERSION.SDK_INT >= 35) {
-            root.setOnApplyWindowInsetsListener((v, insets) -> {
+            page.setOnApplyWindowInsetsListener((v, insets) -> {
                 android.graphics.Insets i = insets.getInsets(WindowInsets.Type.systemBars()
                         | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
                 v.setPadding(i.left, i.top, i.right, i.bottom);
@@ -177,13 +179,22 @@ public class MainActivity extends Activity {
             return;
         }
         view.setOnTouchListener((v, event) -> true);
+        // The three seconds start when the animation is on screen, not while it is still loading.
+        view.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageFinished(WebView v, String url) {
+                v.postDelayed(() -> {
+                    animationDone = true;
+                    hideSplashWhenReady();
+                }, 3000);
+            }
+        });
+        // Before Android 15 the system bars are separate: give them the splash colours.
+        getWindow().setStatusBarColor(0xFF23111D);
+        getWindow().setNavigationBarColor(0xFF090F1D);
         splash = view;
         root.addView(view);
-        view.postDelayed(() -> {
-            animationDone = true;
-            hideSplashWhenReady();
-        }, 3000);
-        view.postDelayed(this::hideSplash, 6000);
+        view.postDelayed(this::hideSplash, 8000);
     }
 
     private void hideSplashWhenReady() {
@@ -194,6 +205,8 @@ public class MainActivity extends Activity {
         if (splash == null) return;
         View view = splash;
         splash = null;
+        getWindow().setStatusBarColor(getColor(R.color.bar));
+        getWindow().setNavigationBarColor(getColor(R.color.bar));
         view.animate().alpha(0f).setDuration(450).withEndAction(() -> view.setVisibility(View.GONE));
     }
 
