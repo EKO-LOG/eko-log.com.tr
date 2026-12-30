@@ -1808,7 +1808,7 @@ o.secs=Array.isArray(s.secs)?s.secs.filter(x=>x&&typeof x==='object').map((x,i)=
 o.cards=Array.isArray(s.cards)?s.cards.filter(x=>x&&typeof x==='object').map((x,i)=>({id:String(x.id||mkid(i)),on:x.on!==false,k:ksStr(x.k,''),t:ksStr(x.t,''),d:ksStr(x.d,''),b:ksStr(x.b,''),h:ksStr(x.h,'#/'),c:Math.max(0,Math.min(KS_PAL.length-1,parseInt(x.c,10)||0))})):d.cards;
 const c=s.cta&&typeof s.cta==='object'?s.cta:{};o.cta={};['h','p','b1t','b1h','b2t','b2h'].forEach(k=>o.cta[k]=ksStr(c[k],d.cta[k]));
 return o}
-const ksHrefOK=u=>{u=String(u||'').trim();return /^#\/[a-z0-9\-]*$/i.test(u)||/^https:\/\/\S+$/i.test(u)||/^(?=.*[\/.])([a-z0-9_\-]+\/)*([a-z0-9_\-]+\.html)?(#\/[a-z0-9\-\/]*)?$/i.test(u)};
+const ksHrefOK=u=>{u=String(u||'').trim();return /^#\/[a-z0-9\-]*$/i.test(u)||/^https:\/\/\S+$/i.test(u)};
 const DEF=()=>({fb:{db:'https://eko-log-b902a-default-rtdb.europe-west1.firebasedatabase.app',key:'AIzaSyDNwfakrjOuMx0YlonGfOBvk1_hAWiUyk0'},f:{cur:'40',k:'0.25',rows:[]},w:'',ig:'',li:'',t:{},i:{},n:[],dg:[],d:[],e:[],fme:[],konf:[],yz:[],sayi:{},c:{team:[],gallery:[],archive:[]},b:{on:false,text:''}});
 const YY_N=30,YY_KEYS=Array.from({length:YY_N},(_,i)=>'yy'+(i+1));
 const YY_RENK=[['Mavi · mor','#1d4ed8','#7c3aed','#0e9aa7'],['Kırmızı · pembe','#c4202e','#ff5f8f','#1d4ed8'],['Yeşil · mavi','#0e7490','#10b981','#1d4ed8'],['Turuncu · kırmızı','#c2410c','#f59e0b','#c4202e'],['Mor · pembe','#6d3fd8','#e23fa5','#2a2d8f'],['Lacivert · turkuaz','#1e3a8a','#0e9aa7','#7c3aed']];
@@ -2183,7 +2183,7 @@ function validate(){
 <script>
 /* ---------- gezinme ve çerçeve ---------- */
 let NAV=[
-  {g:'Gelenler',items:[['pmakale','Gelen makaleler'],['bulten','Bülten aboneleri'],['gorus','Gelen görüşler'],['members','Üyeler'],['comments','Yorumlar'],['itab','Gelen tablolar'],['joins','Katılımcılar']]},
+  {g:'Gelenler',items:[['pmakale','Gelen makaleler'],['bulten','Bülten aboneleri'],['gorus','Gelen görüşler'],['members','Üyelik başvuruları'],['comments','Yorumlar'],['itab','Gelen tablolar'],['joins','Katılımcılar']]},
   {g:'Ana sayfa',items:[['home','Genel bakış'],['kesfet','Keşfet sayfası'],['banner','Duyuru şeridi'],['poll','Anket']]},
   {g:'Gazete ve Dergi',items:[['n','Haberler'],['dg','Dergi yazıları'],['archive','Dijital arşiv'],['parsiv','Arşiv sayfası'],['yz','Yazarlar'],['sayilar','Sayı numaraları'],['gallery','Galeri'],['xc-ceviri','Çeviri Köşesi'],['xc-arastirma','Ortak Araştırma Projeleri'],['yayinsira','Kutu sırası'],['yayinpg','Sayfa anahtarları']]},
   {g:'Ek Yayınlar',items:[['klup','Yayın yönetimi'],['kanket','Kulüp anketleri'],...YY_KEYS.map((k,i)=>[k,'Yayın '+(i+1)])]},
@@ -2972,11 +2972,7 @@ function rulesText(email){
   const H=`(auth != null && auth.token.email_verified === true && root.child('hoca').child(auth.token.email.replace('.', ',')).exists())`;
   const INC='newData.isNumber() && newData.val() === (data.exists() ? data.val() : 0) + 1';
   const opt=(n)=>`newData.isString() && newData.val().length <= ${n}`;
-  const M="root.child('uyeler').child(auth.uid)";
-  const LB={isletme:'İşletme & Finans',iktisat:'İktisat',ekonometri:'Ekonometri',maliye:'Maliye & Vergi',kamu:'Kamu Yönetimi',uluslararasi:'Uluslararası İlişkiler',ticaret:'Uluslararası Ticaret ve İşletmecilik',ceko:'Çalışma Ekonomisi'};
-  const LR=["$lab === 'hub'","$lab === 'gelisim'","$lab === 'diller'",`${M}.child('ll').child($lab).val() === true`,`${M}.child('l').val() === $lab`,...Object.keys(LB).map(k=>`($lab === '${k}' && ${M}.child('b').val() === '${LB[k]}')`)].join(' || ');
   const rules={rules:{
-    icerik:{'$lab':{'.read':`${A} || ${H} || (${ST} && ${M}.child('s').val() === 'onay' && (${LR}))`,'.write':A}},
     comments:{'.read':true,'$id':{
       '.write':`${A} || (!data.exists() && newData.exists()) || ${KL}`,
       '.validate':"newData.hasChildren(['p','n','t','d'])",
@@ -3057,7 +3053,7 @@ function rulesText(email){
       n:{'.validate':str(80)},m:{'.validate':'newData.isNumber()'},s:{'.validate':'newData.isNumber()'},ti:{'.validate':opt(200)},a:{'.validate':opt(3000)},r:{'.validate':opt(600)},d:{'.validate':'newData.isNumber()'},lv:{'.validate':'newData.isNumber()'},
       '$other':{'.validate':false}}}},
     uyeler:{'.read':A,'$uid':{'.read':`auth != null && auth.uid === $uid`,
-      '.write':`${A} || (!data.exists() && newData.exists() && auth.uid === $uid && ${STE} && newData.child('s').val() === 'bekliyor' && newData.child('e').val() === auth.token.email) || (data.exists() && newData.exists() && auth.uid === $uid && ${STE} && (newData.child('s').val() === data.child('s').val() || (data.child('s').val() === 'bekliyor' && newData.child('s').val() === 'onay' && ${ST})) && newData.child('e').val() === data.child('e').val() && newData.child('d').val() === data.child('d').val() && newData.child('o').val() === data.child('o').val())`,
+      '.write':`${A} || (!data.exists() && newData.exists() && auth.uid === $uid && ${STE} && newData.child('s').val() === 'bekliyor' && newData.child('e').val() === auth.token.email) || (data.exists() && newData.exists() && auth.uid === $uid && ${STE} && newData.child('s').val() === data.child('s').val() && newData.child('e').val() === data.child('e').val() && newData.child('d').val() === data.child('d').val() && newData.child('o').val() === data.child('o').val())`,
       '.validate':"newData.hasChildren(['n','e','s','d'])",
       n:{'.validate':str(80)},e:{'.validate':str(80)},b:{'.validate':opt(80)},c:{'.validate':opt(40)},
       l:{'.validate':"newData.val() === 'isletme' || newData.val() === 'iktisat' || newData.val() === 'ekonometri' || newData.val() === 'maliye' || newData.val() === 'kamu' || newData.val() === 'uluslararasi' || newData.val() === 'ticaret' || newData.val() === 'ceko' || newData.val() === 'gelisim'"},
@@ -3238,13 +3234,13 @@ function downloadCsv(name,rows){
 /* ---- Üyelik başvuruları: yeni üyelik sistemine (uye.js) göre ---- */
 const MEM={rows:[],loaded:false,err:null};
 const memPend=()=>MEM.rows.filter(r=>(r.s||'bekliyor')==='bekliyor').length;
-function memNav(){const g=NAV.find(x=>x.g==='Gelenler'),it=g&&g.items.find(x=>x[0]==='members');if(it){const n=memPend();it[1]='Üyeler'+(n?' ('+n+' bekliyor)':'')}}
+function memNav(){const g=NAV.find(x=>x.g==='Gelenler'),it=g&&g.items.find(x=>x[0]==='members');if(it){const n=memPend();it[1]='Üyelik başvuruları'+(n?' ('+n+')':'')}}
 async function memRefresh(){
   try{const j=await FB.req('uyeler')||{};MEM.rows=Object.entries(j).filter(([,x])=>x&&x.n).map(([id,x])=>Object.assign({id},x));MEM.err=null}
   catch(e){MEM.err=e&&e.message||'Okunamadı.'}
   MEM.loaded=true;memNav();
 }
-VIEWS.members=()=>fbGate('Üyeler','“Üye ol” diyenler burada listelenir. Her adresle üye olunabilir; e-postasını doğrulayıp laboratuvara giren onay beklemeden üye olur. Herkese Gelişim Laboratuvarı, İİBF bölümünden kayıt olana ayrıca bölümünün laboratuvarı açılır. Reddettiğin kişi giremez.',root=>{
+VIEWS.members=()=>fbGate('Üyelik başvuruları','“Üye ol” diyenler burada listelenir. Üyelik için artık her e-posta adresi (Gmail, Outlook vb.) kabul edilir, inonu.edu.tr zorunlu değildir; kişi e-postasını doğrulayıp sen onaylayınca Üye Alanı’na girer (Laboratuvar, Mevzuat, Veri Analizi, Soru-Cevap). Üye olurken seçtiği bölüm laboratuvarını, seçtiği sınıf ise İktisat Laboratuvarı’nda hangi derslerin ve modüllerin görüneceğini belirler; istersen aşağıdan değiştirebilirsin. Bekleyen ve reddedilen kişiler giremez. Kaydet dediğin anda uygulanır, “Yayınla” gerekmez.',root=>{
   const st={q:'',f:'bekliyor',l:'',a:'',b:'',y:'',o:'yeni',sel:new Set()};
   const CLS=['Hazırlık','1. sınıf','2. sınıf','3. sınıf','4. sınıf','Yüksek lisans'];
   const clsOf=r=>{const c=String(r.c||'').toLocaleLowerCase('tr');if(!c.trim())return'';if(/hazırlık|hazirlik/.test(c))return'Hazırlık';if(/yüksek|lisansüstü|lisansustu|doktora/.test(c))return'Yüksek lisans';const m=c.match(/[1-4]/);return m?m[0]+'. sınıf':''};
@@ -6346,7 +6342,7 @@ VIEWS.sponsor=()=>{
 
 /* ---------- Sayfa kapatma: sayfayı “kapatılmıştır” yazısıyla değiştirir (GitHub 404 yerine), asıl dosya _kapali/ altında saklanır ---------- */
 const KP={t:null,busy:false,err:'',q:''};
-const KP_NAME={'gundem.html':'Gündem','kulup.html':'Kulüp paneli','sim/vaka.html':'Vaka Analizi','sim/ppk.html':'Başkan Simülasyonu','sim/borsa.html':'Borsa Simülasyonu','sim/bakan.html':'Bakanlık Simülasyonu','sim/girisim.html':'Girişimci','sim/kur.html':'Dış Ticaret','sim/burokrat.html':'Kamu Bürokratı','sim/muzakere.html':'Müzakere Masası','sim/ihale.html':'Kamu İhalesi','sim/hakimlik.html':'Hâkimlik Simülasyonu','sim/valilik.html':'Kaymakamlık ve Valilik','sim/smmm.html':'Mali Müşavirlik','a-grubu/index.html':'A Grubu Makam Simülasyonu','mevzuat/index.html':'Mevzuat','ticaret-yollari.html':'Ticaret Yolları ve Jeo-Ekonomi Haritası','futbol-veri-analizi.html':'Futbol Veri Analizi','hukuk-ekonomi-lab.html':'Hukuk-Ekonomi Lab','diller-atolyesi.html':'Diller Atölyesi','dijital-kultur-ve-ekonomi.html':'Dijital Kültür ve Ekonomi','bm-calistayi.html':'BM Çalıştayı','simulasyon-merkezi.html':'Simülasyon Merkezi','ansiklopedi.html':'İktisadi Ansiklopedi','veri-analizi.html':'Veri Analizi','borsa.html':'Borsa Simülasyonu','kalkinma.html':'Genel Kalkınma','eko-bot.html':'Eko Bot','iibf-laboratuvar.html':'İİBF Laboratuvarı (giriş)','iibf-iktisat.html':'İktisat Laboratuvarı','iibf-isletme.html':'İşletme ve Finans Laboratuvarı','iibf-kamu.html':'Kamu Yönetimi Laboratuvarı','iibf-maliye.html':'Maliye ve Vergi Laboratuvarı','iibf-ceko.html':'ÇEKO Laboratuvarı','iibf-ekonometri.html':'Ekonometri Laboratuvarı','iibf-uluslararasi.html':'Uluslararası İlişkiler Laboratuvarı','iibf-ticaret.html':'Uluslararası Ticaret ve İşletmecilik Laboratuvarı','iibf-gelisim.html':'Gelişim ve Kariyer Laboratuvarı'};
+const KP_NAME={'gundem.html':'Gündem','kulup.html':'Kulüp paneli','sim/vaka.html':'Vaka Analizi','sim/ppk.html':'Başkan Simülasyonu','sim/borsa.html':'Borsa Simülasyonu','sim/bakan.html':'Bakanlık Simülasyonu','sim/girisim.html':'Girişimci','sim/kur.html':'Dış Ticaret','sim/burokrat.html':'Kamu Bürokratı','sim/muzakere.html':'Müzakere Masası','sim/ihale.html':'Kamu İhalesi','sim/hakimlik.html':'Hâkimlik Simülasyonu','sim/valilik.html':'Kaymakamlık ve Valilik','sim/smmm.html':'Mali Müşavirlik','a-grubu/index.html':'A Grubu Makam Simülasyonu','mevzuat/index.html':'Mevzuat','ticaret-yollari.html':'Ticaret Yolları ve Jeo-Ekonomi Haritası','futbol-veri-analizi.html':'Futbol Veri Analizi','hukuk-ekonomi-lab.html':'Hukuk-Ekonomi Lab','diller-atolyesi.html':'Diller Atölyesi','dijital-kultur-ve-ekonomi.html':'Dijital Kültür ve Ekonomi','bm-calistayi.html':'BM Çalıştayı','simulasyon-merkezi.html':'Simülasyon Merkezi','ansiklopedi.html':'İktisadi Ansiklopedi','veri-analizi.html':'Veri Analizi','borsa.html':'Borsa Simülasyonu','kalkinma.html':'Genel Kalkınma','eko-bot.html':'Eko Bot','iibf-laboratuvar.html':'İİBF Laboratuvarı (giriş)','iibf-iktisat.html':'İktisat Laboratuvarı','iibf-isletme.html':'İşletme ve Finans Laboratuvarı','iibf-kamu.html':'Kamu Yönetimi Laboratuvarı','iibf-maliye.html':'Maliye ve Vergi Laboratuvarı','iibf-ceko.html':'ÇEKO Laboratuvarı','iibf-ekonometri.html':'Ekonometri Laboratuvarı','iibf-uluslararasi.html':'Uluslararası İlişkiler Laboratuvarı','iibf-ticaret.html':'Uluslararası Ticaret ve İşletmecilik Laboratuvarı','iibf-gelisim.html':'Gelişim ve Kariyer Laboratuvarı','iibf-muhasebe.html':'Bilgisayarlı Muhasebe Uygulama Laboratuvarı'};
 /* Güvenlik: ana sayfa, 404, yönetim sayfası ve arama motoru doğrulama dosyaları kapatılamaz */
 const KP_SKIP=f=>f==='index.html'||f==='404.html'||/^yonetim/i.test(f)||/^google[0-9a-f]+\.html$/i.test(f)||f===decodeURIComponent(location.pathname.split('/').pop());
 const IL81=['Adana','Adıyaman','Afyonkarahisar','Ağrı','Amasya','Ankara','Antalya','Artvin','Aydın','Balıkesir','Bilecik','Bingöl','Bitlis','Bolu','Burdur','Bursa','Çanakkale','Çankırı','Çorum','Denizli','Diyarbakır','Edirne','Elazığ','Erzincan','Erzurum','Eskişehir','Gaziantep','Giresun','Gümüşhane','Hakkâri','Hatay','Isparta','Mersin','İstanbul','İzmir','Kars','Kastamonu','Kayseri','Kırklareli','Kırşehir','Kocaeli','Konya','Kütahya','Malatya','Manisa','Kahramanmaraş','Mardin','Muğla','Muş','Nevşehir','Niğde','Ordu','Rize','Sakarya','Samsun','Siirt','Sinop','Sivas','Tekirdağ','Tokat','Trabzon','Tunceli','Şanlıurfa','Uşak','Van','Yozgat','Zonguldak','Aksaray','Bayburt','Karaman','Kırıkkale','Batman','Şırnak','Bartın','Ardahan','Iğdır','Yalova','Karabük','Kilis','Osmaniye','Düzce'];
@@ -7509,7 +7505,10 @@ if(S.work&&S.remote&&!$('#app').hidden)aqInit();
 
 /* ---- Üyelik başvuruları: ana sayfada uyarı, menüde bekleyen sayısı ---- */
 {const f=VIEWS.home;VIEWS.home=()=>{const v=f(),n=memPend();
-
+  if(n){const p=h('div',{class:'panel row',style:'justify-content:space-between'},
+    h('div',null,h('h3',{style:'margin:0',text:n+' üyelik başvurusu onay bekliyor'}),h('p',{class:'mut',text:'Onayladığın kişi e-postasını doğrulayınca Üye Alanı’na girer.'})),
+    h('button',{class:'btn solid',type:'button',text:'Başvurulara git',onclick:()=>go('members')}));
+    const hd=v.firstElementChild;if(hd&&hd.classList.contains('pagehead'))hd.after(p);else v.prepend(p)}
   return v}}
 function memInit(){try{if(!(FB.ok()&&FB.sess()))return;memRefresh().then(()=>{drawNav();if(S.view==='home')render()})}catch(e){}}
 {const _e=enterApp;enterApp=function(){_e();memInit()}}
@@ -7557,212 +7556,6 @@ try{if(S.work&&S.remote&&!$('#app').hidden)memInit()}catch(e){}
     return root;
   };
 })();
-</script>
-<script id="adm-yz">
-(function(){
-  const i=NAV.findIndex(g=>g.g==='Gazete ve Dergi');
-  const item=['yzy','Yazım ve resmî dil kontrolü'];
-  if(i>=0)NAV[i].items.unshift(item);else NAV.push({g:'Yapay zekâ',items:[item]});
-  const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('eko_yz_'+k))??d}catch(e){return d}};
-  const set=(k,v)=>{try{localStorage.setItem('eko_yz_'+k,JSON.stringify(v))}catch(e){}};
-  const SYS='Sen Türkçe düzeltmensin. Yalnızca yazım ve noktalama hatalarını düzelt, anlatımı resmî dile çevir. Anlamı değiştirme, bilgi ekleme ya da çıkarma. Özel işaretleri, bağlantıları, fotoğraf ve video satırlarını aynen koru. Boş alanı boş bırak. Yalnızca JSON döndür: {"title":"...","text":"...","body":"..."}';
-  async function ask(prompt){
-    const key=get('key','');if(!key)throw new Error('Önce API anahtarını gir.');
-    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(get('model','gemini-3.8-flash'))+':generateContent',{method:'POST',
-      headers:{'Content-Type':'application/json','x-goog-api-key':key},
-      body:JSON.stringify({systemInstruction:{parts:[{text:SYS}]},contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json'}})});
-    const j=await r.json().catch(()=>({}));
-    if(!r.ok)throw new Error((j.error&&j.error.message)||'Hata '+r.status);
-    const t=((((j.candidates||[])[0]||{}).content||{}).parts||[]).map(p=>p.text||'').join('');
-    if(!t)throw new Error('Yapay zekâ boş yanıt verdi, tekrar dene.');
-    return JSON.parse(t);
-  }
-  let busy=false,result=null;
-  const redraw=()=>{if(S.view==='yzy')render()};
-  async function run(fn){
-    if(busy)return;busy=true;redraw();
-    try{await fn()}catch(e){toast(e.message)}
-    busy=false;redraw();
-  }
-  VIEWS.yzy=()=>{
-    const root=h('div',{class:'stack'});
-    root.append(pageHead('Yazım ve resmî dil kontrolü','Yazım, noktalama ve resmî dili düzeltir. Sen uygulamadan yazı değişmez.'));
-    const field=(label,el)=>h('label',{class:'stack'},h('span',{text:label}),el);
-    const saved=(tag,k,d,props)=>{const e=h(tag,props);e.value=get(k,d);e.addEventListener('input',()=>set(k,e.value.trim&&tag==='input'?e.value.trim():e.value));return e};
-    const btn=(t,fn)=>h('button',{class:'btn solid',type:'button',disabled:busy,onclick:fn},t);
-    root.append(h('details',{open:!get('key','')},h('summary',{text:'Ayarlar'}),
-      field('Gemini API anahtarı (aistudio.google.com/api-keys)',saved('input','key','',{type:'password',autocomplete:'off'})),
-      field('Model',saved('input','model','gemini-3.8-flash',{type:'text'}))));
-    if(busy)root.append(h('p',{role:'status',text:'Yapay zekâ yazıyor…'}));
-    const col=saved('select','col','n');
-    col.replaceChildren(h('option',{value:'n',text:'Haber'}),h('option',{value:'dg',text:'Dergi yazısı'}));col.value=get('col','n');
-    col.addEventListener('change',()=>{set('col',col.value);redraw()});
-    root.append(field('Tür',col));
-    const list=COLS[col.value].get(S.work);
-    const pick=h('select',null,...list.map(x=>h('option',{value:x.id,text:x.title||'(başlıksız)'})));
-    root.append(field('Yazı',pick),btn('Kontrol et',()=>{
-      const c=col.value,it=list.find(x=>String(x.id)===pick.value);
-      if(!it)return toast('Bu türde henüz yazı yok.');
-      run(async()=>{result={it,d:await ask(JSON.stringify({title:it.title,text:it.text,body:it.body}))}});
-    }));
-    if(result){
-      const d=result.d,box=h('div',{class:'stack'},h('h3',{text:'Öneri'}));
-      const title=h('input',{type:'text'}),text=h('textarea',{rows:3}),body=h('textarea',{rows:10});
-      title.value=d.title||'';text.value=d.text||'';body.value=d.body||'';
-      const k=['title','text','body'],els={title,text,body},names={title:'Başlık',text:'Özet',body:'Metin'};
-      k.forEach(n=>box.append(field(names[n],els[n])));
-      box.append(btn('Yazıya uygula',()=>{
-        const r=result;result=null;const old={},v={};
-        k.forEach(n=>{if(els[n].value.trim()){old[n]=r.it[n];v[n]=els[n].value}});
-        Object.assign(r.it,v);touch();redraw();
-        toast('Uygulandı.',{label:'Geri al',fn:()=>{Object.assign(r.it,old);touch();redraw()}});
-      }));
-      root.append(box);
-    }
-    return root;
-  };
-  drawNav();if(location.hash==='#/yzy')route();
-})();
-</script>
-<script id="adm-araclar">
-(function(){
-  NAV.push({g:'Araçlar',items:[['yedek','Yedekle ve geri yükle'],['kontrol','Site kontrolü'],['belge','Katılım belgesi']]});
-  const btn=(t,fn)=>h('button',{class:'btn solid',type:'button',onclick:fn},t);
-  const page=(t,p,...k)=>{const r=h('div',{class:'stack'});r.append(pageHead(t,p),...k);return r};
-  VIEWS.yedek=()=>{
-    const file=h('input',{type:'file',accept:'.json'});
-    file.addEventListener('change',async()=>{
-      try{
-        const d=JSON.parse(await file.files[0].text());
-        if(!d||!Array.isArray(d.n)||!Array.isArray(d.dg)||!d.c)throw 0;
-        if(!S.work)return toast('Önce panele bağlan.');
-        if(!confirm('Paneldeki içerik bu yedekle değiştirilecek. Devam edilsin mi?'))return;
-        const old=S.work;S.work=norm(d);touch();
-        toast('Yedek yüklendi. Siteye yansıması için yayınla.',{label:'Geri al',fn:()=>{S.work=old;touch();render()}});
-      }catch(e){toast('Bu dosya geçerli bir yedek değil.')}
-    });
-    return page('Yedekle ve geri yükle','Paneldeki metin içeriğini dosyaya indirir. Fotoğraf ve PDF dosyaları yedeğe girmez. Büyük değişikliklerden önce yedek al.',
-      btn('Yedeği indir',()=>{
-        const a=h('a',{href:URL.createObjectURL(new Blob([JSON.stringify(S.work)],{type:'application/json'})),download:'yedek-'+new Date().toISOString().slice(0,10)+'.json'});
-        a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-      }),h('label',{class:'stack'},h('span',{text:'Yedekten geri yükle'}),file));
-  };
-  VIEWS.kontrol=()=>{
-    const out=h('div',{class:'stack'});
-    const scan=()=>{
-      out.replaceChildren();
-      [['n','Haber'],['dg','Dergi yazısı'],['e','Etkinlik']].forEach(([k,ad])=>(S.work[k]||[]).forEach(x=>{
-        const eksik=[];
-        if(!String(x.title||x.t||'').trim())eksik.push('başlık');
-        if(!x.img)eksik.push('fotoğraf');
-        if(k!=='e'&&!String(x.text||'').trim()&&!String(x.body||'').trim())eksik.push('metin');
-        if(eksik.length)out.append(h('p',null,ad+' “'+(x.title||x.t||'başlıksız')+'”: '+eksik.join(', ')+' eksik. ',h('a',{href:'#/'+k,text:'Bölüme git'})));
-      }));
-      if(!out.children.length)out.append(h('p',{text:'Haber, dergi yazısı ve etkinliklerde eksik bulunmadı.'}));
-    };
-    return page('Site kontrolü','Eksik başlık, fotoğraf, metin ve sitede bulunamayan dosyaları listeler.',btn('Kontrol et',scan),out,btn('Eksik dosyaları tara',async()=>{
-      if(location.protocol==='file:')return toast('Bu tarama yalnızca sitedeki panelde çalışır.');
-      const paths=[...new Set(JSON.stringify(S.work).match(/(?<![\w\/.-])(images|pdf)\/[\w.\-]+/g)||[])].filter(x=>!S.pending.has(x));
-      const res=h('div',{class:'stack'},h('p',{text:paths.length+' dosya taranıyor…'}));out.replaceChildren(res);
-      const bad=[];let unknown=0;
-      for(const x of paths){
-        try{const r=await fetch(x,{method:'HEAD',cache:'no-store'});if(r.status===404)bad.push(x);else if(!r.ok)unknown++}catch(e){unknown++}
-      }
-      res.replaceChildren(h('p',{text:bad.length+' dosya bulunamadı'+(unknown?', '+unknown+' dosya kontrol edilemedi':'')+'.'}),...bad.map(x=>h('p',{text:x})));
-    }));
-  };
-  VIEWS.belge=()=>{
-    const ad=h('input',{type:'text',placeholder:'Etkinliğin adı'}),tarih=h('input',{type:'text',placeholder:'Tarih'}),list=h('textarea',{rows:8,placeholder:'Her satıra bir ad soyad'});
-    const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-    return page('Katılım belgesi','Her kişi için bir sayfa hazırlar. Açılan pencerede yazdır ya da PDF olarak kaydet.',ad,tarih,list,
-      btn('Belgeleri hazırla',()=>{
-        const names=list.value.split('\n').map(x=>x.trim()).filter(Boolean);
-        if(!ad.value.trim()||!names.length)return toast('Etkinlik adını ve isimleri yaz.');
-        const w=window.open('','_blank');if(!w)return toast('Açılır pencereye izin ver.');
-        w.document.write('<meta charset="utf-8"><title>Katılım belgeleri</title><style>@page{size:A4 landscape;margin:0}body{margin:0;font-family:Georgia,serif;text-align:center}section{box-sizing:border-box;height:100vh;padding:60px;border:12px double #333;page-break-after:always;display:flex;flex-direction:column;justify-content:center}h2{font-size:40px}</style>'+
-          names.map(n=>'<section><h1>KATILIM BELGESİ</h1><h2>'+esc(n)+'</h2><p>“'+esc(ad.value.trim())+'” etkinliğine katılmıştır.</p><p>'+esc(tarih.value)+'</p></section>').join(''));
-        w.document.close();w.focus();w.print();
-      }));
-  };
-  drawNav();if(['#/yedek','#/kontrol','#/belge'].includes(location.hash))route();
-})();
-</script>
-<script id="adm-gorev">
-(function(){
-  const g=NAV.find(x=>x.g==='Araçlar');g.items.unshift(['gorev','Görev ve takvim']);
-  let list=null,busy=false,err='';
-  const redraw=()=>{if(S.view==='gorev')render()};
-  /* her işlemde dosyanın son hâli okunur, değişiklik onun üzerine yazılır */
-  async function sync(change){
-    if(busy)return;busy=true;err='';redraw();
-    try{
-      if(!S.token||!S.cfg)throw new Error('Önce panele bağlan.');
-      const url='contents/gorevler.json',ref='?ref='+encodeURIComponent(S.cfg.branch);
-      const r=await gh(url+ref);let sha,data=[];
-      if(r.ok){
-        sha=(await r.json()).sha;
-        const t=await gh(url+ref,{raw:true});if(!t.ok)throw new Error('Görevler okunamadı.');
-        data=JSON.parse(await t.text());
-      }else if(r.status!==404)throw new Error(httpErr(r.status,await ghMsg(r)));
-      if(change){
-        data=change(data);
-        const body={message:'Görev panosu güncellendi',content:enc(JSON.stringify(data)),branch:S.cfg.branch};
-        if(sha)body.sha=sha;
-        const w=await gh(url,{method:'PUT',body});
-        if(!w.ok)throw new Error(httpErr(w.status,await ghMsg(w)));
-      }
-      list=data;
-    }catch(e){err=e.message;toast(e.message)}
-    busy=false;redraw();
-  }
-  VIEWS.gorev=()=>{
-    const root=h('div',{class:'stack'});
-    root.append(pageHead('Görev ve takvim','Kim, neyi, ne zamana kadar yapacak. Liste gorevler.json dosyasında tutulur. Depo herkese açıksa başkaları da okuyabilir; özel bilgi yazma.'));
-    const is=h('input',{type:'text',placeholder:'Görev'}),kim=h('input',{type:'text',placeholder:'Kim (ad ya da takma ad)'}),gun=h('input',{type:'date'});
-    root.append(is,kim,gun,h('button',{class:'btn solid',type:'button',disabled:busy,onclick:()=>{
-      if(!is.value.trim())return toast('Görevi yaz.');
-      const t={id:uid(),is:is.value.trim(),kim:kim.value.trim(),gun:gun.value,ok:false};
-      sync(d=>[...d,t]);
-    }},'Ekle'));
-    if(busy)root.append(h('p',{role:'status',text:'Bekleyin…'}));
-    if(err)root.append(h('button',{class:'btn',type:'button',onclick:()=>sync()},'Tekrar dene'));
-    const d=new Date(),today=new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
-    [...(list||[])].sort((a,b)=>a.ok-b.ok||String(a.gun||'9999').localeCompare(b.gun||'9999')).forEach(t=>{
-      const late=!t.ok&&t.gun&&t.gun<today;
-      root.append(h('div',{class:'row'},
-        h('span',{text:(t.ok?'✓ ':'')+t.is+(t.kim?' · '+t.kim:'')+(t.gun?' · '+t.gun.split('-').reverse().join('.'):'')+(late?' · GECİKTİ':'')}),
-        h('button',{class:'btn sm',type:'button',disabled:busy,onclick:()=>sync(a=>a.map(x=>x.id===t.id?{...x,ok:!t.ok}:x))},t.ok?'Geri aç':'Bitti'),
-        h('button',{class:'btn sm',type:'button',disabled:busy,onclick:()=>{if(confirm('Görev silinsin mi?'))sync(a=>a.filter(x=>x.id!==t.id))}},'Sil')));
-    });
-    if(list&&!list.length)root.append(h('p',{text:'Henüz görev yok.'}));
-    if(!list&&!busy&&!err)setTimeout(()=>sync(),0);
-    return root;
-  };
-  drawNav();if(location.hash==='#/gorev')route();
-})();
-</script>
-<script id="adm-labicerik">
-/* Laboratuvar içeriğini icerik.json dosyasından veritabanına yükler. Yalnızca icerik/<ad> düğümlerine yazar. */
-{const ADLAR=['hub','gelisim','diller','isletme','iktisat','ekonometri','maliye','kamu','uluslararasi','ticaret','ceko'];
-const g=NAV.find(x=>x.g==='Gelenler');if(g)g.items.push(['labicerik','Laboratuvar içeriği']);
-VIEWS.labicerik=()=>fbGate('Laboratuvar içeriği','icerik.json dosyasını seç ve yükle. Yalnızca laboratuvar içerikleri değişir; üyelere ve diğer kayıtlara dokunulmaz. Bu dosyayı GitHub’a koyma.',root=>{
-  const file=h('input',{type:'file',accept:'.json,application/json','aria-label':'icerik.json dosyası'}),info=h('p',{class:'hint',role:'status'});
-  let data=null;
-  const btn=h('button',{class:'btn solid',type:'button',text:'Firebase’e yükle',disabled:true,onclick:async()=>{
-    btn.disabled=file.disabled=true;let n=0;const keys=Object.keys(data);
-    try{for(const k of keys){info.textContent='Yükleniyor: '+k+' ('+(n+1)+'/'+keys.length+')';await FB.req('icerik/'+k,{method:'PUT',body:data[k]});n++}
-      info.textContent=n+' içerik yüklendi.';toast('İçerik yüklendi.')}
-    catch(e){info.textContent=n+'/'+keys.length+' yüklendi. '+(e.message==='perm'?'Yazma izni yok: güncel kuralları Firebase’de yayınla, sonra tekrar dene.':e.message==='auth'?'Oturum süresi doldu, yeniden giriş yap.':e.message)}
-    btn.disabled=file.disabled=false}});
-  file.addEventListener('change',async()=>{data=null;btn.disabled=true;info.textContent='';const f=file.files[0];if(!f)return;
-    try{const j=JSON.parse(await f.text()),keys=Object.keys(j);
-      if(!keys.length||!keys.every(k=>ADLAR.includes(k)&&typeof j[k]==='string'&&j[k]))throw 0;
-      data=j;btn.disabled=false;info.textContent='Hazır: '+keys.join(', ')}
-    catch(e){info.textContent='Bu dosya icerik.json değil.'}});
-  root.append(h('div',{class:'panel stack'},file,h('div',null,btn),info));
-  root.append(rulesBox());
-});
-drawNav();}
 </script>
 </body>
 </html>
