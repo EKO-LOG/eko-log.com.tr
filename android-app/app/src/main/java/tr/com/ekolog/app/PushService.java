@@ -15,13 +15,18 @@ public class PushService extends FirebaseMessagingService {
         RemoteMessage.Notification n = message.getNotification();
         if (n == null) return;
         int id = (int) System.currentTimeMillis();
+        String channel = "duyurular";
+        String from = message.getFrom();
+        for (String[] t : MainActivity.TOPICS) {
+            if (("/topics/" + t[0]).equals(from)) channel = t[0];
+        }
         Intent open = new Intent(this, MainActivity.class)
                 .putExtra("url", message.getData().get("url"))
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent tap = PendingIntent.getActivity(this, id, open,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         Notification.Builder b = Build.VERSION.SDK_INT >= 26
-                ? new Notification.Builder(this, "duyurular")
+                ? new Notification.Builder(this, channel)
                 : new Notification.Builder(this);
         b.setSmallIcon(R.drawable.ic_notify)
                 .setContentTitle(n.getTitle())

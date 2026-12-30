@@ -13,6 +13,16 @@ import android.os.Bundle;
 import android.view.WindowInsets;
 import android.webkit.*;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.content.SharedPreferences;
+import android.content.pm.ActivityInfo;
+import android.graphics.drawable.GradientDrawable;
+import android.view.Gravity;
+import android.view.HapticFeedbackConstants;
+import android.view.ViewGroup;
+import android.view.WindowInsetsController;
 import android.util.Base64;
 import android.view.View;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
@@ -33,6 +43,19 @@ public class MainActivity extends Activity {
     private boolean pageReady;
     private volatile boolean pageAtTop = true;
     private String failedUrl;
+    private LinearLayout bar;
+    private ImageView bell, rotate;
+    private boolean fullscreen;
+
+    private static final String[][] TABS = {
+            {"Ana Sayfa", "#/"}, {"Pariteler", "#/pariteler"}, {"Simülasyon", "simulasyon-merkezi.html"},
+            {"Sözlük", "ansiklopedi.html#/sozluk"}, {"Üye", "#/hesap"}};
+    private static final int[] TAB_ICONS = {
+            R.drawable.ic_home, R.drawable.ic_parite, R.drawable.ic_sim, R.drawable.ic_sozluk, R.drawable.ic_uye};
+    // topic id, label shown to the member
+    static final String[][] TOPICS = {
+            {"duyurular", "Genel duyurular"}, {"gazete", "Diyalog Gazetesi"},
+            {"etkinlik", "Etkinlikler"}, {"simulasyon", "Simülasyonlar"}};
 
     // Adds navigator.share and reports whether the touched area is scrolled to its top.
     private static final String BRIDGE_JS = "(function(){if(window.__eko)return;window.__eko=1;"
@@ -41,7 +64,11 @@ public class MainActivity extends Activity {
             + "EkoApp.share([d.title,d.text,d.url].filter(Boolean).join('\\n'));return Promise.resolve()};}"
             + "document.addEventListener('touchstart',function(e){var n=e.target,top=true;"
             + "while(n&&n.nodeType===1){if(n.scrollTop>0){top=false;break}n=n.parentNode}"
-            + "EkoApp.atTop(top)},{capture:true,passive:true});})()";
+            + "EkoApp.atTop(top)},{capture:true,passive:true});"
+            + "document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest("
+            + "'button,[role=button],input[type=radio],input[type=checkbox]'))EkoApp.tik()},true);"
+            + "var son=0;document.addEventListener('input',function(e){if(e.target.type==='range'&&Date.now()-son>70)"
+            + "{son=Date.now();EkoApp.tik()}},true);})()";
 
     @Override
     protected void onCreate(Bundle state) {
@@ -55,8 +82,19 @@ public class MainActivity extends Activity {
             if (failedUrl != null) retryPage();
             else web.reload();
         });
-        FrameLayout page = new FrameLayout(this);
-        page.addView(refresh);
+        LinearLayout page = new LinearLayout(this);
+        page.setOrientation(LinearLayout.VERTICAL);
+        FrameLayout area = new FrameLayout(this);
+        area.addView(refresh);
+        bell = floating(R.drawable.ic_zil, "Bildirim tercihleri", Gravity.TOP | Gravity.END, 62);
+        bell.setOnClickListener(v -> askTopics());
+        area.addView(bell);
+        rotate = floating(R.drawable.ic_dondur, "Yatay tam ekran", Gravity.BOTTOM | Gravity.START, 16);
+        rotate.setOnClickListener(v -> setFullscreen(!fullscreen));
+        area.addView(rotate);
+        page.addView(area, new LinearLayout.LayoutParams(-1, 0, 1));
+        bar = tabBar();
+        page.addView(bar, new LinearLayout.LayoutParams(-1, dp(60)));
         root.addView(page);
 
         if (state == null) showSplash(root);
@@ -69,6 +107,7 @@ public class MainActivity extends Activity {
                 android.graphics.Insets i = insets.getInsets(WindowInsets.Type.systemBars()
                         | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
                 v.setPadding(i.left, i.top, i.right, i.bottom);
+                if (!fullscreen) bar.setVisibility(insets.isVisible(WindowInsets.Type.ime()) ? View.GONE : View.VISIBLE);
                 return WindowInsets.CONSUMED;
             });
         }
@@ -80,6 +119,12 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(new Bridge(), "EkoApp");
 
         web.setWebViewClient(new WebViewClient() {
+            // Also called for in-page (#/...) navigation.
+            @Override
+            public void doUpdateVisitedHistory(WebView v, String url, boolean reload) {
+                updateChrome(url);
+            }
+
             @Override
             public void onPageFinished(WebView v, String url) {
                 if (failedUrl == null) v.evaluateJavascript(BRIDGE_JS, null);
@@ -145,6 +190,11 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void atTop(boolean top) {
             pageAtTop = top;
+        }
+
+        @JavascriptInterface
+        public void tik() {
+            runOnUiThread(() -> web.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP));
         }
 
         @JavascriptInterface
@@ -239,15 +289,136 @@ public class MainActivity extends Activity {
     }
 
     private void setUpNotifications() {
-        if (Build.VERSION.SDK_INT >= 26) {
-            getSystemService(NotificationManager.class).createNotificationChannel(
-                    new NotificationChannel("duyurular", "Duyurular", NotificationManager.IMPORTANCE_DEFAULT));
-        }
+        createTopicChannels();
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS")
                 != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 2);
         }
-        FirebaseMessaging.getInstance().subscribeToTopic("duyurular");
+        applyTopics();
+    }
+
+    private void applyTopics() {
+        SharedPreferences prefs = getSharedPreferences("bildirim", MODE_PRIVATE);
+        for (String[] t : TOPICS) {
+            if (prefs.getBoolean(t[0], true)) FirebaseMessaging.getInstance().subscribeToTopic(t[0]);
+            else FirebaseMessaging.getInstance().unsubscribeFromTopic(t[0]);
+        }
+    }
+
+    private void askTopics() {
+        SharedPreferences prefs = getSharedPreferences("bildirim", MODE_PRIVATE);
+        String[] labels = new String[TOPICS.length];
+        boolean[] chosen = new boolean[TOPICS.length];
+        for (int i = 0; i < TOPICS.length; i++) {
+            labels[i] = TOPICS[i][1];
+            chosen[i] = prefs.getBoolean(TOPICS[i][0], true);
+        }
+        new AlertDialog.Builder(this)
+                .setTitle("Hangi bildirimleri almak istersiniz?")
+                .setMultiChoiceItems(labels, chosen, (d, i, on) -> chosen[i] = on)
+                .setPositiveButton("Kaydet", (d, w) -> {
+                    SharedPreferences.Editor edit = prefs.edit();
+                    for (int i = 0; i < TOPICS.length; i++) edit.putBoolean(TOPICS[i][0], chosen[i]);
+                    edit.apply();
+                    applyTopics();
+                })
+                .setNegativeButton("Vazgeç", null)
+                .show();
+    }
+
+    // Channels let members also mute a category from the Android settings.
+    private void createTopicChannels() {
+        if (Build.VERSION.SDK_INT < 26) return;
+        NotificationManager manager = getSystemService(NotificationManager.class);
+        for (String[] t : TOPICS) {
+            manager.createNotificationChannel(
+                    new NotificationChannel(t[0], t[1], NotificationManager.IMPORTANCE_DEFAULT));
+        }
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    private ImageView floating(int icon, String label, int gravity, int top) {
+        ImageView v = new ImageView(this);
+        v.setImageResource(icon);
+        v.setContentDescription(label);
+        v.setPadding(dp(10), dp(10), dp(10), dp(10));
+        GradientDrawable circle = new GradientDrawable();
+        circle.setShape(GradientDrawable.OVAL);
+        circle.setColor(0xD9101C2C);
+        circle.setStroke(dp(1), 0x88D4AA62);
+        v.setBackground(circle);
+        FrameLayout.LayoutParams p = new FrameLayout.LayoutParams(dp(44), dp(44), gravity);
+        p.setMargins(dp(16), dp(top), dp(16), dp(16));
+        v.setLayoutParams(p);
+        v.setVisibility(View.GONE);
+        return v;
+    }
+
+    private LinearLayout tabBar() {
+        LinearLayout row = new LinearLayout(this);
+        row.setBackgroundColor(getColor(R.color.bar));
+        for (int i = 0; i < TABS.length; i++) {
+            String path = TABS[i][1];
+            LinearLayout tab = new LinearLayout(this);
+            tab.setOrientation(LinearLayout.VERTICAL);
+            tab.setGravity(Gravity.CENTER);
+            ImageView icon = new ImageView(this);
+            icon.setImageResource(TAB_ICONS[i]);
+            tab.addView(icon, new LinearLayout.LayoutParams(dp(23), dp(23)));
+            TextView label = new TextView(this);
+            label.setText(TABS[i][0]);
+            label.setTextSize(11);
+            label.setTextColor(0xFFF0DCB4);
+            label.setGravity(Gravity.CENTER);
+            tab.addView(label, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, -2));
+            tab.setContentDescription(TABS[i][0]);
+            tab.setOnClickListener(v -> {
+                v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                failedUrl = null;
+                pageAtTop = true;
+                web.loadUrl(HOME + path);
+            });
+            row.addView(tab, new LinearLayout.LayoutParams(0, -1, 1));
+        }
+        return row;
+    }
+
+    // Highlights the current tab and shows the page-specific buttons.
+    private void updateChrome(String url) {
+        if (url == null || !url.startsWith(HOME) || bar == null) return;
+        String path = url.substring(HOME.length());
+        int active = -1;
+        if (path.isEmpty() || path.equals("#/") || path.equals("index.html")) active = 0;
+        else if (path.startsWith("#/parite")) active = 1;
+        else if (path.startsWith("simulasyon") || path.startsWith("sim/")) active = 2;
+        else if (path.startsWith("ansiklopedi.html")) active = 3;
+        else if (path.startsWith("#/hesap")) active = 4;
+        for (int i = 0; i < bar.getChildCount(); i++) bar.getChildAt(i).setAlpha(i == active ? 1f : 0.45f);
+        bell.setVisibility(active == 0 ? View.VISIBLE : View.GONE);
+        boolean wide = path.startsWith("ticaret-yollari") || path.startsWith("futbol-veri") || active == 2;
+        if (!wide && fullscreen) setFullscreen(false);
+        rotate.setVisibility(wide ? View.VISIBLE : View.GONE);
+    }
+
+    @SuppressWarnings("deprecation")
+    private void setFullscreen(boolean on) {
+        fullscreen = on;
+        setRequestedOrientation(on ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+                : ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
+        bar.setVisibility(on ? View.GONE : View.VISIBLE);
+        if (Build.VERSION.SDK_INT >= 30) {
+            WindowInsetsController c = getWindow().getInsetsController();
+            if (c == null) return;
+            c.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+            if (on) c.hide(WindowInsets.Type.systemBars());
+            else c.show(WindowInsets.Type.systemBars());
+        } else {
+            getWindow().getDecorView().setSystemUiVisibility(on ? View.SYSTEM_UI_FLAG_FULLSCREEN
+                    | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY : 0);
+        }
     }
 
     private boolean isOurs(Uri u) {
@@ -292,7 +463,8 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (failedUrl != null) super.onBackPressed();
+        if (fullscreen) setFullscreen(false);
+        else if (failedUrl != null) super.onBackPressed();
         else if (web.canGoBack()) web.goBack();
         else super.onBackPressed();
     }

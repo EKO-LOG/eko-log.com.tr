@@ -1,0 +1,18 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="sim" android:icon="@drawable/ic_sim" android:shortcutShortLabel="@string/kisayol_sim">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="tr.com.ekolog.app"
+            android:targetClass="tr.com.ekolog.app.MainActivity" android:data="https://eko-log.com.tr/simulasyon-merkezi.html" />
+    </shortcut>
+    <shortcut android:shortcutId="parite" android:icon="@drawable/ic_parite" android:shortcutShortLabel="@string/kisayol_parite">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="tr.com.ekolog.app"
+            android:targetClass="tr.com.ekolog.app.MainActivity" android:data="https://eko-log.com.tr/#/pariteler" />
+    </shortcut>
+    <shortcut android:shortcutId="sozluk" android:icon="@drawable/ic_sozluk" android:shortcutShortLabel="@string/kisayol_sozluk">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="tr.com.ekolog.app"
+            android:targetClass="tr.com.ekolog.app.MainActivity" android:data="https://eko-log.com.tr/ansiklopedi.html#/sozluk" />
+    </shortcut>
+    <shortcut android:shortcutId="uye" android:icon="@drawable/ic_uye" android:shortcutShortLabel="@string/kisayol_uye">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="tr.com.ekolog.app"
+            android:targetClass="tr.com.ekolog.app.MainActivity" android:data="https://eko-log.com.tr/#/hesap" />
+    </shortcut>
+</shortcuts>
