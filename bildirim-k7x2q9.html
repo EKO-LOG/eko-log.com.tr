@@ -9,7 +9,7 @@
 body{margin:0;background:#08131F;color:#fff;font:16px system-ui,sans-serif}
 form{max-width:420px;margin:0 auto;padding:24px}
 label{display:block;margin:14px 0 4px}
-input,textarea{box-sizing:border-box;width:100%;padding:12px;border-radius:10px;border:1px solid #345;background:#0f1f30;color:#fff;font:inherit}
+input,textarea,select{box-sizing:border-box;width:100%;padding:12px;border-radius:10px;border:1px solid #345;background:#0f1f30;color:#fff;font:inherit}
 button{width:100%;margin-top:20px;padding:14px;border:0;border-radius:24px;background:#C9A35F;font:600 16px system-ui}
 #durum{margin-top:14px;text-align:center}
 </style>
@@ -20,6 +20,7 @@ button{width:100%;margin-top:20px;padding:14px;border:0;border-radius:24px;backg
   <label for="sunucu">Bildirim sunucusu adresi</label><input id="sunucu" type="url" required value="https://eko-bildirim.eko-log.workers.dev">
   <label for="eposta">Yönetici e-postası</label><input id="eposta" type="email" required>
   <label for="parola">Parola</label><input id="parola" type="password" required>
+  <label for="tur">Bildirim türü</label><select id="tur"><option value="duyurular">Genel duyurular</option><option value="gazete">Diyalog Gazetesi</option><option value="etkinlik">Etkinlikler</option><option value="simulasyon">Simülasyonlar</option></select>
   <label for="baslik">Başlık</label><input id="baslik" maxlength="80" required>
   <label for="metin">Metin</label><textarea id="metin" rows="3" maxlength="240" required></textarea>
   <label for="url">Açılacak sayfa (isteğe bağlı)</label><input id="url" type="url" placeholder="https://eko-log.com.tr/...">
@@ -44,7 +45,7 @@ $('f').addEventListener('submit', async ev => {
     const { idToken } = await g.json();
     const r = await fetch($('sunucu').value, {
       method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + idToken },
-      body: JSON.stringify({ baslik: $('baslik').value, metin: $('metin').value, url: $('url').value })
+      body: JSON.stringify({ tur: $('tur').value, baslik: $('baslik').value, metin: $('metin').value, url: $('url').value })
     });
     const j = await r.json();
     $('durum').textContent = j.mesaj;
