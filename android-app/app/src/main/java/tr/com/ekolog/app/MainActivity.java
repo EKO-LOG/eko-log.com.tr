@@ -36,6 +36,7 @@ import android.speech.tts.TextToSpeech;
 import android.widget.Toast;
 import java.util.Locale;
 import java.util.List;
+import android.view.WindowManager;
 import android.net.ConnectivityManager;
 import android.net.NetworkCapabilities;
 
@@ -57,6 +58,8 @@ public class MainActivity extends Activity {
     private boolean ttsReady;
     private boolean pendingMember;
     private TextView noData;
+    private byte[] pendingFile;
+    private boolean secure;
 
     // The site's service worker already saves its files; this adds the folder addresses it misses,
     // asks the browser to keep the copy and reports when the download has settled.
@@ -92,7 +95,22 @@ public class MainActivity extends Activity {
             + "{bottom:calc(100px + env(safe-area-inset-bottom,0px))!important}';document.head.appendChild(st);"
             // Signed in from the member tab: continue to the member area.
             + "try{if(sessionStorage.getItem('eko_git')&&localStorage.getItem('eko_uye')){"
-            + "sessionStorage.removeItem('eko_git');location.replace('/eko-plus/')}}catch(e){}})()";
+            + "sessionStorage.removeItem('eko_git');location.replace('/eko-plus/')}}catch(e){}"
+            // Files the site builds in the page (CSV, Word, certificate) are handed to the app to save.
+            + "function al(w,a){var h=a.href||'';if(!a.hasAttribute('download')||!/^(blob|data):/.test(h))return false;"
+            + "var ad=a.getAttribute('download')||'eko-log';w.fetch(h).then(function(r){return r.blob()}).then(function(b){"
+            + "var f=new FileReader();f.onload=function(){EkoApp.kaydet(ad,String(f.result).split(',')[1]||'',b.type||'')};"
+            + "f.readAsDataURL(b)});return true}"
+            + "function kanca(w){try{if(w.__ekoDl)return;var P=w.HTMLAnchorElement.prototype,o=P.click;"
+            + "P.click=function(){if(!al(w,this))o.apply(this,arguments)};"
+            + "w.document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[download]');"
+            + "if(a&&al(w,a))e.preventDefault()},true);w.__ekoDl=1}catch(e){}}"
+            // Once a second: hook same-site frames and report whether a password box is on screen.
+            + "function bak(){kanca(window);var docs=[document];document.querySelectorAll('iframe').forEach(function(i){"
+            + "try{if(i.contentDocument){kanca(i.contentWindow);docs.push(i.contentDocument)}}catch(e){}});"
+            + "var g=docs.some(function(d){return Array.prototype.some.call(d.querySelectorAll('input[type=password]'),"
+            + "function(x){return x.getClientRects().length>0&&x.checkVisibility({checkOpacity:true,checkVisibilityCSS:true})})});"
+            + "EkoApp.gizli(g)}try{kanca(window)}catch(e){}setInterval(function(){try{bak()}catch(e){}},1000)})()";
 
     // The site keeps the session in localStorage until the member signs out.
     private static final String MEMBER_JS = "(function(){if(localStorage.getItem('eko_uye')){"
@@ -264,6 +282,23 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void kaydet(String name, String base64, String type) {
+            if (base64.length() > 30_000_000) return;
+            runOnUiThread(() -> saveFile(name, base64, type));
+        }
+
+        // Blocks screenshots and the recent-apps preview while a password box is visible.
+        @JavascriptInterface
+        public void gizli(boolean hide) {
+            runOnUiThread(() -> {
+                if (hide == secure) return;
+                secure = hide;
+                if (hide) getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+                else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
+            });
+        }
+
+        @JavascriptInterface
         public void hazir() {
             runOnUiThread(() -> {
                 SharedPreferences prefs = getSharedPreferences("uygulama", MODE_PRIVATE);
@@ -415,6 +450,21 @@ public class MainActivity extends Activity {
                 .setNegativeButton("Vazgeç", null)
                 .setNeutralButton("Hata bildir", (d, w) -> reportProblem())
                 .show();
+    }
+
+    private void saveFile(String name, String base64, String type) {
+        try {
+            pendingFile = Base64.decode(base64, Base64.DEFAULT);
+            String mime = type.split(";")[0].trim();
+            Intent save = new Intent(Intent.ACTION_CREATE_DOCUMENT)
+                    .addCategory(Intent.CATEGORY_OPENABLE)
+                    .setType(mime.isEmpty() ? "application/octet-stream" : mime)
+                    .putExtra(Intent.EXTRA_TITLE, name.replaceAll("[\\\\/:*?\"<>|]", "-"));
+            startActivityForResult(save, 2);
+        } catch (Exception e) {
+            pendingFile = null;
+            toast("Dosya kaydedilemedi.");
+        }
     }
 
     private void openMember() {
@@ -604,6 +654,12 @@ public class MainActivity extends Activity {
         boolean reading = path.matches("(ansiklopedi\\.html|#/(yayin|gazete|dergi|makale|meslek|kavram|arsiv|iktisatci)).*");
         speak.setVisibility(reading ? View.VISIBLE : View.GONE);
         stopReading();
+        // The screen stays awake during simulations and long articles.
+        if (path.matches("(sim/|simulasyon-merkezi\\.html#/|a-grubu/|#/yayin|#/makale).*")) {
+            getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        } else {
+            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        }
         noData.setVisibility(path.startsWith("#/parite") && !online() ? View.VISIBLE : View.GONE);
     }
 
@@ -664,6 +720,18 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onActivityResult(int req, int res, Intent data) {
+        if (req == 2) {
+            byte[] bytes = pendingFile;
+            pendingFile = null;
+            if (res != RESULT_OK || data == null || data.getData() == null || bytes == null) return;
+            try (java.io.OutputStream out = getContentResolver().openOutputStream(data.getData())) {
+                out.write(bytes);
+                toast("Dosya kaydedildi.");
+            } catch (Exception e) {
+                toast("Dosya kaydedilemedi.");
+            }
+            return;
+        }
         if (req == 1 && fileCallback != null) {
             fileCallback.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(res, data));
             fileCallback = null;

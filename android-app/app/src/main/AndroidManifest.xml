@@ -9,7 +9,7 @@
             <action android:name="android.intent.action.TTS_SERVICE" />
         </intent>
     </queries>
-    <application android:enableOnBackInvokedCallback="false" android:label="Eko-Log" android:icon="@mipmap/ic_launcher" android:theme="@style/AppTheme">
+    <application android:allowBackup="false" android:enableOnBackInvokedCallback="false" android:label="Eko-Log" android:icon="@mipmap/ic_launcher" android:theme="@style/AppTheme">
         <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_notify" />
         <meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="duyurular" />
         <receiver android:name=".Terim" android:exported="false">
