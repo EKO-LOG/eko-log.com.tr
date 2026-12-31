@@ -171,3 +171,18 @@ function show(){if(!B||!String(B.text||'').trim())B={on:true,text:DEF};var on=!!
  var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fill,200)})}
 load(0).then(function(d){if(d&&d.b)B=d.b;show()});
 })();
+;
+/* KVKK: alt bilgideki eski cümleyi düzeltir ve aydınlatma metnine bağlantı ekler. */
+(function () {
+  var D = document;
+  function kvkk() {
+    var l = D.querySelectorAll('footer span, footer p.fn');
+    for (var i = 0; i < l.length; i++) {
+      if (l[i].children.length || l[i].textContent.indexOf('veri kullanılmaz') < 0) continue;
+      var a = D.createElement('a'); a.href = '/kvkk.html'; a.textContent = 'KVKK Aydınlatma Metni'; a.style.color = 'inherit';
+      l[i].textContent = 'Reklam ve izleme çerezi kullanılmaz. '; l[i].removeAttribute('data-k'); l[i].appendChild(a);
+    }
+  }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', kvkk); else kvkk();
+  window.addEventListener('load', kvkk);
+})();
