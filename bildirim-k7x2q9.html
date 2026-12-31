@@ -11,6 +11,8 @@ form{max-width:420px;margin:0 auto;padding:24px}
 label{display:block;margin:14px 0 4px}
 input,textarea,select{box-sizing:border-box;width:100%;padding:12px;border-radius:10px;border:1px solid #345;background:#0f1f30;color:#fff;font:inherit}
 button{width:100%;margin-top:20px;padding:14px;border:0;border-radius:24px;background:#C9A35F;font:600 16px system-ui}
+summary{margin-top:12px;cursor:pointer;color:#C9A35F}
+details button{margin-top:10px}
 #durum{margin-top:14px;text-align:center}
 </style>
 </head>
@@ -20,7 +22,12 @@ button{width:100%;margin-top:20px;padding:14px;border:0;border-radius:24px;backg
   <label for="sunucu">Bildirim sunucusu adresi</label><input id="sunucu" type="url" required value="https://eko-bildirim.eko-log.workers.dev">
   <label for="eposta">Yönetici e-postası</label><input id="eposta" type="email" required>
   <label for="parola">Parola</label><input id="parola" type="password" required>
-  <label for="tur">Bildirim türü</label><select id="tur"><option value="duyurular">Genel duyurular</option><option value="gazete">Diyalog Gazetesi</option><option value="etkinlik">Etkinlikler</option><option value="simulasyon">Simülasyonlar</option></select>
+  <label for="tur">Bildirim türü</label><select id="tur"><option value="duyurular">Genel duyurular</option></select>
+  <details><summary>Türleri düzenle</summary>
+    <label for="yeni">Yeni tür adı</label><input id="yeni" maxlength="40" placeholder="Örn. Staj ilanları">
+    <button type="button" id="ekle">Türü ekle</button>
+    <button type="button" id="sil">Yukarıda seçili türü sil</button>
+  </details>
   <label for="baslik">Başlık</label><input id="baslik" maxlength="80" required>
   <label for="metin">Metin</label><textarea id="metin" rows="3" maxlength="240" required></textarea>
   <label for="url">Açılacak sayfa (isteğe bağlı)</label><input id="url" type="url" placeholder="https://eko-log.com.tr/...">
@@ -31,18 +38,44 @@ button{width:100%;margin-top:20px;padding:14px;border:0;border-radius:24px;backg
 const $ = id => document.getElementById(id);
 const KEY = 'AIzaSyDNwfakrjOuMx0YlonGfOBvk1_hAWiUyk0';
 for (const id of ['sunucu', 'eposta']) { try { $(id).value = localStorage.getItem("eko_b_" + id) || $(id).value; } catch (e) {} }
+const kok = () => $('sunucu').value.replace(/\/+$/, '');
+async function oturum() {
+  const g = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=' + KEY, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: $('eposta').value, password: $('parola').value, returnSecureToken: true })
+  });
+  if (!g.ok) throw new Error('E-posta ya da parola hatalı.');
+  return (await g.json()).idToken;
+}
+function doldur(turler, secili) {
+  $('tur').replaceChildren(...turler.map(t => new Option(t.ad, t.id)));
+  if (turler.some(t => t.id === secili)) $('tur').value = secili;
+}
+async function yukle() {
+  try { doldur((await (await fetch(kok() + '/turler', { cache: 'no-store' })).json()).turler, $('tur').value); }
+  catch (e) { $('durum').textContent = 'Bildirim türleri alınamadı.'; }
+}
+async function degistir(istek) {
+  if (!$('eposta').value || !$('parola').value) { $('durum').textContent = 'Önce e-posta ve parolanızı yazın.'; return; }
+  $('durum').textContent = 'Kaydediliyor…';
+  try {
+    const r = await fetch(kok() + '/turler', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + await oturum() }, body: JSON.stringify(istek) });
+    const j = await r.json();
+    $('durum').textContent = j.mesaj;
+    if (r.ok) { $('yeni').value = ''; doldur(j.turler, istek.ekle ? j.turler[j.turler.length - 1].id : ''); }
+  } catch (e) { $('durum').textContent = e.message; }
+}
+$('ekle').onclick = () => { if ($('yeni').value.trim()) degistir({ ekle: $('yeni').value.trim() }); };
+$('sil').onclick = () => { if (confirm('"' + $('tur').selectedOptions[0].text + '" türü silinsin mi?')) degistir({ sil: $('tur').value }); };
+$('sunucu').onchange = yukle;
+yukle();
 $('f').addEventListener('submit', async ev => {
   ev.preventDefault();
   if (!confirm('Bu bildirim tüm üyelere gidecek. Gönderilsin mi?')) return;
   $('btn').disabled = true; $('durum').textContent = 'Gönderiliyor…';
   try {
     for (const id of ['sunucu', 'eposta']) { try { localStorage.setItem('eko_b_' + id, $(id).value); } catch (e) {} }
-    const g = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=' + KEY, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: $('eposta').value, password: $('parola').value, returnSecureToken: true })
-    });
-    if (!g.ok) throw new Error('E-posta ya da parola hatalı.');
-    const { idToken } = await g.json();
+    const idToken = await oturum();
     const r = await fetch($('sunucu').value, {
       method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + idToken },
       body: JSON.stringify({ tur: $('tur').value, baslik: $('baslik').value, metin: $('metin').value, url: $('url').value })
