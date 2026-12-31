@@ -17,7 +17,7 @@ public class PushService extends FirebaseMessagingService {
         int id = (int) System.currentTimeMillis();
         String channel = "duyurular";
         String from = message.getFrom();
-        for (String[] t : MainActivity.TOPICS) {
+        for (String[] t : Turler.list(this)) {
             if (("/topics/" + t[0]).equals(from)) channel = t[0];
         }
         Intent open = new Intent(this, MainActivity.class)

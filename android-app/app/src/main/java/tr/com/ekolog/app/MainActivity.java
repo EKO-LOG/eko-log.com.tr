@@ -35,6 +35,9 @@ import java.util.Scanner;
 import android.speech.tts.TextToSpeech;
 import android.widget.Toast;
 import java.util.Locale;
+import java.util.List;
+import android.net.ConnectivityManager;
+import android.net.NetworkCapabilities;
 
 public class MainActivity extends Activity {
     private static final String HOME = "https://eko-log.com.tr/";
@@ -53,6 +56,18 @@ public class MainActivity extends Activity {
     private TextToSpeech tts;
     private boolean ttsReady;
     private boolean pendingMember;
+    private TextView noData;
+
+    // The site's service worker already saves its files; this adds the folder addresses it misses,
+    // asks the browser to keep the copy and reports when the download has settled.
+    private static final String OFFLINE_JS = "(function(){if(window.__ekoCd||!window.caches||!navigator.serviceWorker)return;"
+            + "window.__ekoCd=1;if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();"
+            + "navigator.serviceWorker.register('/sw.js').catch(function(){});var son=0,ayni=0;"
+            + "async function bak(){try{var ad=(await caches.keys()).filter(function(k){return /^ekolog-v[0-9]+$/.test(k)}).sort().pop();"
+            + "if(ad){var c=await caches.open(ad);for(var d of ['eko-plus/','mevzuat/','kalkinma/','a-grubu/']){"
+            + "var r=await c.match('/'+d+'index.html');if(r)await c.put('/'+d,r)}var n=(await c.keys()).length;"
+            + "ayni=n===son?ayni+1:0;son=n;if(n>100&&ayni>=3){EkoApp.hazir();return}}}catch(e){}setTimeout(bak,5000)}"
+            + "bak()})()";
     private static final String MEMBER_PATH = "#/uye-sekme";
 
     private static final String[][] TABS = {
@@ -60,11 +75,6 @@ public class MainActivity extends Activity {
             {"Sözlük", "ansiklopedi.html#/sozluk"}, {"Üye", MEMBER_PATH}};
     private static final int[] TAB_ICONS = {
             R.drawable.ic_home, R.drawable.ic_parite, R.drawable.ic_sim, R.drawable.ic_sozluk, R.drawable.ic_uye};
-    // topic id, label shown to the member
-    static final String[][] TOPICS = {
-            {"duyurular", "Genel duyurular"}, {"gazete", "Diyalog Gazetesi"},
-            {"etkinlik", "Etkinlikler"}, {"simulasyon", "Simülasyonlar"}};
-
     // Adds navigator.share and reports whether the touched area is scrolled to its top.
     private static final String BRIDGE_JS = "(function(){if(window.__eko)return;window.__eko=1;"
             + "if(!navigator.share){navigator.canShare=function(d){return !!d&&!d.files};"
@@ -117,6 +127,20 @@ public class MainActivity extends Activity {
         page.setOrientation(LinearLayout.VERTICAL);
         FrameLayout area = new FrameLayout(this);
         area.addView(refresh);
+        noData = new TextView(this);
+        noData.setText("Pariteler canlı veridir.\nGörmek için internete bağlanın.\n\nTekrar denemek için dokunun.");
+        noData.setTextColor(0xFFF0DCB4);
+        noData.setTextSize(17);
+        noData.setGravity(Gravity.CENTER);
+        noData.setBackgroundColor(getColor(R.color.bar));
+        noData.setClickable(true);
+        noData.setVisibility(View.GONE);
+        noData.setOnClickListener(v -> {
+            if (!online()) return;
+            web.reload();
+            noData.setVisibility(View.GONE);
+        });
+        area.addView(noData);
         bell = floating(R.drawable.ic_zil, "Bildirim tercihleri", Gravity.TOP | Gravity.END, 62);
         bell.setOnClickListener(v -> askTopics());
         area.addView(bell);
@@ -167,6 +191,7 @@ public class MainActivity extends Activity {
                         pendingMember = false;
                         v.evaluateJavascript(MEMBER_JS, null);
                     }
+                    v.evaluateJavascript(OFFLINE_JS, null);
                     v.postDelayed(MainActivity.this::saveTerms, 3000);
                 }
                 refresh.setRefreshing(false);
@@ -236,6 +261,16 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void tik() {
             runOnUiThread(() -> web.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP));
+        }
+
+        @JavascriptInterface
+        public void hazir() {
+            runOnUiThread(() -> {
+                SharedPreferences prefs = getSharedPreferences("uygulama", MODE_PRIVATE);
+                if (prefs.getBoolean("cevrimdisi", false)) return;
+                prefs.edit().putBoolean("cevrimdisi", true).apply();
+                toast("Eko-Log artık internet olmadan da açılıyor.");
+            });
         }
 
         @JavascriptInterface
@@ -337,11 +372,18 @@ public class MainActivity extends Activity {
             requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 2);
         }
         applyTopics();
+        // Pick up categories added or removed from the send page.
+        new Thread(() -> {
+            if (Turler.refresh(this)) runOnUiThread(() -> {
+                createTopicChannels();
+                applyTopics();
+            });
+        }).start();
     }
 
     private void applyTopics() {
         SharedPreferences prefs = getSharedPreferences("bildirim", MODE_PRIVATE);
-        for (String[] t : TOPICS) {
+        for (String[] t : Turler.list(this)) {
             if (prefs.getBoolean(t[0], true)) FirebaseMessaging.getInstance().subscribeToTopic(t[0]);
             else FirebaseMessaging.getInstance().unsubscribeFromTopic(t[0]);
         }
@@ -350,21 +392,23 @@ public class MainActivity extends Activity {
     private void askTopics() {
         SharedPreferences prefs = getSharedPreferences("bildirim", MODE_PRIVATE);
         // The last row is the morning term, which the phone schedules itself.
-        String[] labels = new String[TOPICS.length + 1];
-        boolean[] chosen = new boolean[TOPICS.length + 1];
-        labels[TOPICS.length] = "Her sabah Günün Terimi";
-        chosen[TOPICS.length] = prefs.getBoolean("terim", true);
-        for (int i = 0; i < TOPICS.length; i++) {
-            labels[i] = TOPICS[i][1];
-            chosen[i] = prefs.getBoolean(TOPICS[i][0], true);
+        List<String[]> topics = Turler.list(this);
+        int last = topics.size();
+        String[] labels = new String[last + 1];
+        boolean[] chosen = new boolean[last + 1];
+        labels[last] = "Her sabah Günün Terimi";
+        chosen[last] = prefs.getBoolean("terim", true);
+        for (int i = 0; i < last; i++) {
+            labels[i] = topics.get(i)[1];
+            chosen[i] = prefs.getBoolean(topics.get(i)[0], true);
         }
         new AlertDialog.Builder(this)
                 .setTitle("Hangi bildirimleri almak istersiniz?")
                 .setMultiChoiceItems(labels, chosen, (d, i, on) -> chosen[i] = on)
                 .setPositiveButton("Kaydet", (d, w) -> {
                     SharedPreferences.Editor edit = prefs.edit();
-                    for (int i = 0; i < TOPICS.length; i++) edit.putBoolean(TOPICS[i][0], chosen[i]);
-                    edit.putBoolean("terim", chosen[TOPICS.length]);
+                    for (int i = 0; i < last; i++) edit.putBoolean(topics.get(i)[0], chosen[i]);
+                    edit.putBoolean("terim", chosen[last]);
                     edit.apply();
                     applyTopics();
                 })
@@ -481,7 +525,7 @@ public class MainActivity extends Activity {
     private void createTopicChannels() {
         if (Build.VERSION.SDK_INT < 26) return;
         NotificationManager manager = getSystemService(NotificationManager.class);
-        for (String[] t : TOPICS) {
+        for (String[] t : Turler.list(this)) {
             manager.createNotificationChannel(
                     new NotificationChannel(t[0], t[1], NotificationManager.IMPORTANCE_DEFAULT));
         }
@@ -560,6 +604,13 @@ public class MainActivity extends Activity {
         boolean reading = path.matches("(ansiklopedi\\.html|#/(yayin|gazete|dergi|makale|meslek|kavram|arsiv|iktisatci)).*");
         speak.setVisibility(reading ? View.VISIBLE : View.GONE);
         stopReading();
+        noData.setVisibility(path.startsWith("#/parite") && !online() ? View.VISIBLE : View.GONE);
+    }
+
+    private boolean online() {
+        ConnectivityManager cm = getSystemService(ConnectivityManager.class);
+        NetworkCapabilities n = cm.getNetworkCapabilities(cm.getActiveNetwork());
+        return n != null && n.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
     }
 
     @SuppressWarnings("deprecation")
