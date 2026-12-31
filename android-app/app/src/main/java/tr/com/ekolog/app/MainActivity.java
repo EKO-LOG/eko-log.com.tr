@@ -57,6 +57,7 @@ public class MainActivity extends Activity implements SensorEventListener {
     private boolean pageReady;
     private volatile boolean pageAtTop = true;
     private String failedUrl;
+    private long lastRetry;
     private LinearLayout bar;
     private ImageView bell, rotate;
     private boolean fullscreen;
@@ -253,6 +254,14 @@ public class MainActivity extends Activity implements SensorEventListener {
             @Override
             public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
                 if (!r.isForMainFrame()) return;
+                // A passing network fault often clears at once: try one more time before giving up.
+                long now = SystemClock.elapsedRealtime();
+                if (now - lastRetry > 15000) {
+                    lastRetry = now;
+                    String again = r.getUrl().toString();
+                    v.postDelayed(() -> v.loadUrl(again), 600);
+                    return;
+                }
                 failedUrl = r.getUrl().toString();
                 v.loadDataWithBaseURL(null, OFFLINE_HTML, "text/html", "utf-8", null);
             }
