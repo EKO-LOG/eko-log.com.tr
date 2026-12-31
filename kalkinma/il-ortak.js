@@ -180,7 +180,7 @@ load(0).then(function(d){if(d&&d.b)B=d.b;show()});
     for (var i = 0; i < l.length; i++) {
       if (l[i].children.length || l[i].textContent.indexOf('veri kullanılmaz') < 0) continue;
       var a = D.createElement('a'); a.href = '/kvkk.html'; a.textContent = 'KVKK Aydınlatma Metni'; a.style.color = 'inherit';
-      l[i].textContent = 'Reklam ve izleme çerezi kullanılmaz. '; l[i].removeAttribute('data-k'); l[i].appendChild(a);
+      l[i].textContent = 'Anonim ziyaret sayısı tutulur; reklam ve izleme çerezi kullanılmaz. '; l[i].removeAttribute('data-k'); l[i].appendChild(a);
     }
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', kvkk); else kvkk();
