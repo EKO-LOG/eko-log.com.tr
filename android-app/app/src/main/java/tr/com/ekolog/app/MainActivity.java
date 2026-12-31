@@ -39,8 +39,15 @@ import java.util.List;
 import android.view.WindowManager;
 import android.net.ConnectivityManager;
 import android.net.NetworkCapabilities;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.media.AudioManager;
+import android.os.SystemClock;
+import android.view.KeyEvent;
 
-public class MainActivity extends Activity {
+public class MainActivity extends Activity implements SensorEventListener {
     private static final String HOME = "https://eko-log.com.tr/";
     private WebView web;
     private ValueCallback<Uri[]> fileCallback;
@@ -60,6 +67,15 @@ public class MainActivity extends Activity {
     private TextView noData;
     private byte[] pendingFile;
     private boolean secure;
+    private ImageView list;
+    private TextView resume;
+    private SensorManager sensors;
+    private long firstShake, lastShake;
+    private AlertDialog shakeDialog;
+    private static final String[][] SIMS = {
+            {"bakan", "Bakanlık"}, {"borsa", "Borsa"}, {"burokrat", "Bürokrat"}, {"girisim", "Girişim"},
+            {"hakimlik", "Duruşma"}, {"ihale", "İhale"}, {"kur", "Dış Ticaret"}, {"muzakere", "Müzakere"},
+            {"ppk", "Merkez Bankası"}, {"smmm", "Mali Müşavirlik"}, {"vaka", "Karar Masası"}, {"valilik", "Valilik"}};
 
     // The site's service worker already saves its files; this adds the folder addresses it misses,
     // asks the browser to keep the copy and reports when the download has settled.
@@ -168,6 +184,12 @@ public class MainActivity extends Activity {
         speak = floating(R.drawable.ic_ses, "Sesli oku", Gravity.BOTTOM | Gravity.START, 16);
         speak.setOnClickListener(v -> toggleReading());
         area.addView(speak);
+        list = floating(R.drawable.ic_liste, "Okuma listesi", Gravity.TOP | Gravity.END, 62);
+        list.setOnClickListener(v -> showList());
+        area.addView(list);
+        resume = resumeButton();
+        area.addView(resume);
+        sensors = getSystemService(SensorManager.class);
         page.addView(area, new LinearLayout.LayoutParams(-1, 0, 1));
         bar = tabBar();
         page.addView(bar, new LinearLayout.LayoutParams(-1, dp(60)));
@@ -284,7 +306,13 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void kaydet(String name, String base64, String type) {
             if (base64.length() > 30_000_000) return;
-            runOnUiThread(() -> saveFile(name, base64, type));
+            runOnUiThread(() -> {
+                if (name.endsWith(".ics") && Takvim.fromFile(MainActivity.this,
+                        new String(Base64.decode(base64, Base64.DEFAULT), java.nio.charset.StandardCharsets.UTF_8))) {
+                    return;
+                }
+                saveFile(name, base64, type);
+            });
         }
 
         // Blocks screenshots and the recent-apps preview while a password box is visible.
@@ -429,8 +457,10 @@ public class MainActivity extends Activity {
         // The last row is the morning term, which the phone schedules itself.
         List<String[]> topics = Turler.list(this);
         int last = topics.size();
-        String[] labels = new String[last + 1];
-        boolean[] chosen = new boolean[last + 1];
+        String[] labels = new String[last + 2];
+        boolean[] chosen = new boolean[last + 2];
+        labels[last + 1] = "Sallayınca rastgele terim";
+        chosen[last + 1] = prefs.getBoolean("salla", true);
         labels[last] = "Her sabah Günün Terimi";
         chosen[last] = prefs.getBoolean("terim", true);
         for (int i = 0; i < last; i++) {
@@ -438,12 +468,13 @@ public class MainActivity extends Activity {
             chosen[i] = prefs.getBoolean(topics.get(i)[0], true);
         }
         new AlertDialog.Builder(this)
-                .setTitle("Hangi bildirimleri almak istersiniz?")
+                .setTitle("Bildirim ve uygulama tercihleri")
                 .setMultiChoiceItems(labels, chosen, (d, i, on) -> chosen[i] = on)
                 .setPositiveButton("Kaydet", (d, w) -> {
                     SharedPreferences.Editor edit = prefs.edit();
                     for (int i = 0; i < last; i++) edit.putBoolean(topics.get(i)[0], chosen[i]);
                     edit.putBoolean("terim", chosen[last]);
+                    edit.putBoolean("salla", chosen[last + 1]);
                     edit.apply();
                     applyTopics();
                 })
@@ -653,6 +684,12 @@ public class MainActivity extends Activity {
         rotate.setVisibility(wide ? View.VISIBLE : View.GONE);
         boolean reading = path.matches("(ansiklopedi\\.html|#/(yayin|gazete|dergi|makale|meslek|kavram|arsiv|iktisatci)).*");
         speak.setVisibility(reading ? View.VISIBLE : View.GONE);
+        list.setVisibility(reading || active == 0 ? View.VISIBLE : View.GONE);
+        // Below the bell on the home page, in its place elsewhere.
+        FrameLayout.LayoutParams place = (FrameLayout.LayoutParams) list.getLayoutParams();
+        place.topMargin = dp(active == 0 ? 114 : 62);
+        list.setLayoutParams(place);
+        updateResume(path);
         stopReading();
         // The screen stays awake during simulations and long articles.
         if (path.matches("(sim/|simulasyon-merkezi\\.html#/|a-grubu/|#/yayin|#/makale).*")) {
@@ -692,6 +729,11 @@ public class MainActivity extends Activity {
     }
 
     private void load(Intent intent) {
+        String words = intent.getStringExtra("ara");
+        if (words != null) {
+            search(words);
+            return;
+        }
         Uri u = intent.getData();
         String extra = intent.getStringExtra("url");
         if (u == null && extra != null) u = Uri.parse(extra);
@@ -707,6 +749,7 @@ public class MainActivity extends Activity {
         String scheme = u.getScheme();
         if (!("https".equals(scheme) || "http".equals(scheme) || "mailto".equals(scheme)
                 || "tel".equals(scheme) || "whatsapp".equals(scheme))) return;
+        if (Takvim.fromLink(this, u)) return;
         try {
             startActivity(new Intent(Intent.ACTION_VIEW, u));
         } catch (Exception ignored) { }
@@ -715,7 +758,8 @@ public class MainActivity extends Activity {
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        if (intent.getData() != null || intent.getStringExtra("url") != null) load(intent);
+        if (intent.getData() != null || intent.getStringExtra("url") != null
+                || intent.getStringExtra("ara") != null) load(intent);
     }
 
     @Override
@@ -750,5 +794,171 @@ public class MainActivity extends Activity {
         else if (failedUrl != null) super.onBackPressed();
         else if (web.canGoBack()) web.goBack();
         else super.onBackPressed();
+    }
+
+    // Looks the words up in the site's dictionary once that page is ready.
+    private void search(String words) {
+        if (words.length() > 80) words = words.substring(0, 80);
+        failedUrl = null;
+        pageAtTop = true;
+        web.loadUrl(HOME + "ansiklopedi.html#/sozluk");
+        fillSearch(JSONObject.quote(words), 40);
+    }
+
+    private void fillSearch(String quoted, int tries) {
+        web.postDelayed(() -> web.evaluateJavascript("(function(){var q=document.getElementById('szq');"
+                + "if(location.pathname!=='/ansiklopedi.html'||!q||!q.oninput)return 0;location.hash='#/sozluk';"
+                + "q.value=" + quoted + ";q.dispatchEvent(new Event('input'));return 1})()", result -> {
+            if (!"1".equals(result) && tries > 1 && failedUrl == null) fillSearch(quoted, tries - 1);
+        }), 300);
+    }
+
+    private void showList() {
+        org.json.JSONArray items = Liste.all(this);
+        String[] titles = new String[items.length()];
+        for (int i = 0; i < titles.length; i++) titles[i] = items.optJSONObject(i).optString("t");
+        AlertDialog.Builder b = new AlertDialog.Builder(this)
+                .setTitle("Okuma listesi")
+                .setPositiveButton("Bu sayfayı ekle", (d, w) -> {
+                    Liste.add(this, web.getTitle(), web.getUrl());
+                    toast("Okuma listesine eklendi.");
+                })
+                .setNegativeButton("Kapat", null);
+        if (titles.length == 0) {
+            b.setMessage("Liste boş. Başka bir uygulamada Paylaş > Okuma listesine ekle diyebilir "
+                    + "ya da bu sayfayı ekleyebilirsiniz.");
+        } else {
+            b.setItems(titles, (d, i) -> openSaved(items.optJSONObject(i)));
+        }
+        AlertDialog dialog = b.create();
+        dialog.show();
+        if (titles.length == 0) return;
+        toast("Silmek için basılı tutun.");
+        dialog.getListView().setOnItemLongClickListener((parent, view, i, id) -> {
+            Liste.remove(this, i);
+            dialog.dismiss();
+            showList();
+            return true;
+        });
+    }
+
+    private void openSaved(JSONObject item) {
+        Uri u = Uri.parse(item.optString("u"));
+        if (item.optString("u").isEmpty()) {
+            new AlertDialog.Builder(this).setMessage(item.optString("t")).setPositiveButton("Kapat", null).show();
+        } else if (isOurs(u)) {
+            failedUrl = null;
+            web.loadUrl(u.toString());
+        } else {
+            openOutside(u);
+        }
+    }
+
+    private TextView resumeButton() {
+        TextView v = new TextView(this);
+        v.setTextColor(0xFFF0DCB4);
+        v.setTextSize(14);
+        v.setPadding(dp(16), dp(12), dp(16), dp(12));
+        GradientDrawable shape = new GradientDrawable();
+        shape.setCornerRadius(dp(24));
+        shape.setColor(0xF2101C2C);
+        shape.setStroke(dp(1), 0x88D4AA62);
+        v.setBackground(shape);
+        FrameLayout.LayoutParams p = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.START);
+        p.setMargins(dp(16), 0, dp(16), dp(16));
+        v.setLayoutParams(p);
+        v.setVisibility(View.GONE);
+        v.setOnClickListener(x -> {
+            String last = getSharedPreferences("uygulama", MODE_PRIVATE).getString("son_sim", null);
+            if (last != null) web.loadUrl(HOME + "sim/" + last + ".html");
+        });
+        return v;
+    }
+
+    // Remembers the last simulation and offers it again on the simulation centre.
+    private void updateResume(String path) {
+        SharedPreferences prefs = getSharedPreferences("uygulama", MODE_PRIVATE);
+        for (String[] sim : SIMS) {
+            if (path.startsWith("sim/" + sim[0] + ".html")) prefs.edit().putString("son_sim", sim[0]).apply();
+        }
+        String last = prefs.getString("son_sim", null);
+        resume.setVisibility(View.GONE);
+        if (!path.startsWith("simulasyon-merkezi.html")) return;
+        for (String[] sim : SIMS) {
+            if (sim[0].equals(last)) {
+                resume.setText("\u25B6 Devam et: " + sim[1]);
+                resume.setVisibility(View.VISIBLE);
+            }
+        }
+    }
+
+    // On reading pages the volume keys turn the page, unless something is playing.
+    private boolean volumeScrolls(int key) {
+        return (key == KeyEvent.KEYCODE_VOLUME_UP || key == KeyEvent.KEYCODE_VOLUME_DOWN)
+                && splash == null && speak.getVisibility() == View.VISIBLE
+                && (tts == null || !tts.isSpeaking())
+                && !getSystemService(AudioManager.class).isMusicActive();
+    }
+
+    @Override
+    public boolean onKeyDown(int key, KeyEvent event) {
+        if (!volumeScrolls(key)) return super.onKeyDown(key, event);
+        web.evaluateJavascript("window.scrollBy({top:" + (key == KeyEvent.KEYCODE_VOLUME_DOWN ? "" : "-")
+                + "innerHeight*0.8,behavior:'smooth'})", null);
+        return true;
+    }
+
+    @Override
+    public boolean onKeyUp(int key, KeyEvent event) {
+        return volumeScrolls(key) || super.onKeyUp(key, event);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        Sensor motion = sensors.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
+        if (motion != null) sensors.registerListener(this, motion, SensorManager.SENSOR_DELAY_UI);
+    }
+
+    @Override
+    protected void onPause() {
+        sensors.unregisterListener(this);
+        super.onPause();
+    }
+
+    // Two sharp movements within half a second count as a shake, on the home and dictionary pages.
+    @Override
+    public void onSensorChanged(SensorEvent e) {
+        float x = e.values[0], y = e.values[1], z = e.values[2];
+        if (Math.sqrt(x * x + y * y + z * z) < 2.3 * SensorManager.GRAVITY_EARTH) return;
+        long now = SystemClock.elapsedRealtime();
+        if (now - lastShake < 2000) return;
+        if (now - firstShake > 500) {
+            firstShake = now;
+        } else if (now - firstShake > 80) {
+            lastShake = now;
+            randomTerm();
+        }
+    }
+
+    @Override
+    public void onAccuracyChanged(Sensor sensor, int accuracy) { }
+
+    private void randomTerm() {
+        String url = web.getUrl();
+        if (splash != null || url == null || !getSharedPreferences("bildirim", MODE_PRIVATE).getBoolean("salla", true)) {
+            return;
+        }
+        if (bell.getVisibility() != View.VISIBLE && !url.startsWith(HOME + "ansiklopedi.html")) return;
+        if (shakeDialog != null && shakeDialog.isShowing()) shakeDialog.dismiss();
+        String[] term = Terim.random(this);
+        if (term == null) return;
+        web.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+        shakeDialog = new AlertDialog.Builder(this)
+                .setTitle(term[0])
+                .setMessage(term[1])
+                .setPositiveButton("Sözlükte aç", (d, w) -> search(term[0]))
+                .setNegativeButton("Kapat", null)
+                .show();
     }
 }

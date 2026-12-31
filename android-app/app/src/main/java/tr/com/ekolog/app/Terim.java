@@ -11,9 +11,11 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Build;
 import org.json.JSONArray;
+import org.json.JSONException;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.Calendar;
 
@@ -66,16 +68,33 @@ public class Terim extends BroadcastReceiver {
             return;
         }
         if (!prefs(c).getBoolean("terim", true) || prefs(c).getLong("son_gun", 0) == today()) return;
-        try (FileInputStream in = new FileInputStream(file(c))) {
-            byte[] data = new byte[(int) file(c).length()];
-            int read = 0, n;
-            while (read < data.length && (n = in.read(data, read, data.length - read)) > 0) read += n;
-            JSONArray list = new JSONArray(new String(data, 0, read, StandardCharsets.UTF_8));
+        try {
+            JSONArray list = read(c);
             if (list.length() == 0) return;
             JSONArray term = list.getJSONArray((int) ((today() * 7919) % list.length()));
             show(c, term.getString(0), term.getString(1));
             prefs(c).edit().putLong("son_gun", today()).apply();
         } catch (Exception ignored) { }
+    }
+
+    private static JSONArray read(Context c) throws IOException, JSONException {
+        try (FileInputStream in = new FileInputStream(file(c))) {
+            byte[] data = new byte[(int) file(c).length()];
+            int read = 0, n;
+            while (read < data.length && (n = in.read(data, read, data.length - read)) > 0) read += n;
+            return new JSONArray(new String(data, 0, read, StandardCharsets.UTF_8));
+        }
+    }
+
+    // Name and definition, or null before the dictionary has been saved.
+    static String[] random(Context c) {
+        try {
+            JSONArray list = read(c);
+            JSONArray term = list.getJSONArray((int) (Math.random() * list.length()));
+            return new String[]{term.getString(0), term.getString(1)};
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     private void show(Context c, String title, String text) {
