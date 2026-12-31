@@ -1,0 +1,4 @@
+<resources>
+    <!-- Siteden indirilen APK kendi güncellemesini sorar. -->
+    <bool name="self_update">true</bool>
+</resources>

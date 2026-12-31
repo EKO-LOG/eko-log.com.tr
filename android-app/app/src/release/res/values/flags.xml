@@ -1,0 +1,4 @@
+<resources>
+    <!-- Play Store paketi: güncellemeleri Play yapar, uygulama içi uyarı kapalı. -->
+    <bool name="self_update">false</bool>
+</resources>

@@ -236,7 +236,7 @@ public class MainActivity extends Activity {
         web.setDownloadListener((url, ua, cd, type, len) -> openOutside(Uri.parse(url)));
 
         if (state == null || web.restoreState(state) == null) load(getIntent());
-        if (state == null) checkForUpdate();
+        if (state == null && getResources().getBoolean(R.bool.self_update)) checkForUpdate();
         setUpNotifications();
     }
 
