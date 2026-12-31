@@ -92,7 +92,7 @@ function sayfaNotu(METIN) {
       if (!res || r.mode !== 'navigate' || r.method !== 'GET') return res;
       var tur = res.headers.get('content-type') || '';
       if (res.status !== 200 || tur.toLowerCase().indexOf('text/html') === -1) return res;
-      var metin = await res.text();
+      var metin = await res.clone().text();   // hata olursa asıl cevap bozulmasın
       if (metin.indexOf('site-notu-js') === -1) {
         var i = sonBody(metin);
         metin = i === -1 ? metin + '\n' + ETIKET : metin.slice(0, i) + ETIKET + metin.slice(i);

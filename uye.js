@@ -4,6 +4,20 @@
    bu yüzden Laboratuvar, Mevzuat, Veri Analizi gibi sayfaların kendi kapıları da çalışmaya devam eder. */
 (function () {
   'use strict';
+  /* KVKK: alt bilgideki eski cümleyi düzeltir ve aydınlatma metnine bağlantı ekler. */
+  (function () {
+    var D = document;
+    function kvkk() {
+      var l = D.querySelectorAll('footer span, footer p.fn');
+      for (var i = 0; i < l.length; i++) {
+        if (l[i].children.length || l[i].textContent.indexOf('veri kullanılmaz') < 0) continue;
+        var a = D.createElement('a'); a.href = '/kvkk.html'; a.textContent = 'KVKK Aydınlatma Metni'; a.style.color = 'inherit';
+        l[i].textContent = 'Reklam ve izleme çerezi kullanılmaz. '; l[i].removeAttribute('data-k'); l[i].appendChild(a);
+      }
+    }
+    if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', kvkk); else kvkk();
+    window.addEventListener('load', kvkk);
+  })();
   if (window.__ekoUye) return;
   /* sayfa başka bir sayfanın içine gömülüyse (iframe) üst sayfadaki düğmeler yeter */
   try { if (window.parent !== window && window.parent.__ekoUye) return; } catch (e) {}
@@ -252,9 +266,19 @@
   var pwP = null;
   function pwCode() {
     if (!pwP) {
-      pwP = (window.EKO_C && window.EKO_C.pw ? Promise.resolve(window.EKO_C) : fetch(ROOT + 'content.json?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }))
-        .catch(function () { return {}; })
-        .then(function (c) { var q = c && c.pw; return q && q.on === true && q.code ? String(q.code) : ''; });
+      var oku = window.EKO_C && window.EKO_C.pw ? Promise.resolve(window.EKO_C) : Promise.race([
+        fetch(ROOT + 'content.json?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
+        /* cevap gelmezse bağlantı sonsuza kadar beklemesin */
+        new Promise(function (tamam, hata) { setTimeout(hata, 4000); })
+      ]);
+      pwP = oku.then(function (c) {
+        var q = c && c.pw, kod = q && q.on === true && q.code ? String(q.code) : '';
+        try { localStorage.setItem('eko_pw_kod', kod); } catch (e) {}
+        return kod;
+      }).catch(function () {
+        pwP = null;   /* sonraki tıklamada yeniden dene */
+        try { return localStorage.getItem('eko_pw_kod') || ''; } catch (e) { return ''; }
+      });
     }
     return pwP;
   }
@@ -300,6 +324,7 @@
       fld('u-e', 'Üniversite e-postası', 'email', { autocomplete: 'username', inputmode: 'email', placeholder: 'ad.soyad@ogr.inonu.edu.tr' }),
       fg ? null : fld('u-p', 'Parola', 'password', { autocomplete: sg ? 'new-password' : 'current-password', minlength: '6' }),
       h('p', { class: 'n', style: 'margin-top:10px', text: sg ? 'Yalnızca inonu.edu.tr uzantılı e-postalar kabul edilir. Başvurun yönetici onayından geçince Laboratuvar ve diğer özellikler açılır; e-postanı da doğrulaman gerekir. Laboratuvarda yalnızca bölümüne ve sınıfına ait dersler görünür.' : fg ? 'Parolanı sıfırlamak için kayıtlı e-postanı yaz.' : 'Üyeliğin henüz onaylanmadıysa giriş yapınca durumunu Profilim’de görürsün.' }),
+      sg ? h('p', { class: 'n' }, 'Verilerin nasıl işlendiği: ', h('a', { href: '/kvkk.html', target: '_blank', text: 'KVKK Aydınlatma Metni' })) : null,
       btn, out,
       sg || fg ? null : h('button', { class: 'uye-link', type: 'button', onclick: function () { openAuth('fg'); } }, 'Parolamı unuttum')
     );
