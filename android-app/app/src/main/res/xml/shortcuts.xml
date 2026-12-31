@@ -13,6 +13,6 @@
     </shortcut>
     <shortcut android:shortcutId="uye" android:icon="@drawable/ic_uye" android:shortcutShortLabel="@string/kisayol_uye">
         <intent android:action="android.intent.action.VIEW" android:targetPackage="tr.com.ekolog.app"
-            android:targetClass="tr.com.ekolog.app.MainActivity" android:data="https://eko-log.com.tr/#/hesap" />
+            android:targetClass="tr.com.ekolog.app.MainActivity" android:data="https://eko-log.com.tr/#/uye-sekme" />
     </shortcut>
 </shortcuts>

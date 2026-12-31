@@ -32,6 +32,9 @@ import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.Scanner;
+import android.speech.tts.TextToSpeech;
+import android.widget.Toast;
+import java.util.Locale;
 
 public class MainActivity extends Activity {
     private static final String HOME = "https://eko-log.com.tr/";
@@ -46,10 +49,15 @@ public class MainActivity extends Activity {
     private LinearLayout bar;
     private ImageView bell, rotate;
     private boolean fullscreen;
+    private ImageView speak;
+    private TextToSpeech tts;
+    private boolean ttsReady;
+    private boolean pendingMember;
+    private static final String MEMBER_PATH = "#/uye-sekme";
 
     private static final String[][] TABS = {
             {"Ana Sayfa", "#/"}, {"Pariteler", "#/pariteler"}, {"Simülasyon", "simulasyon-merkezi.html"},
-            {"Sözlük", "ansiklopedi.html#/sozluk"}, {"Üye", "#/hesap"}};
+            {"Sözlük", "ansiklopedi.html#/sozluk"}, {"Üye", MEMBER_PATH}};
     private static final int[] TAB_ICONS = {
             R.drawable.ic_home, R.drawable.ic_parite, R.drawable.ic_sim, R.drawable.ic_sozluk, R.drawable.ic_uye};
     // topic id, label shown to the member
@@ -68,7 +76,29 @@ public class MainActivity extends Activity {
             + "document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest("
             + "'button,[role=button],input[type=radio],input[type=checkbox]'))EkoApp.tik()},true);"
             + "var son=0;document.addEventListener('input',function(e){if(e.target.type==='range'&&Date.now()-son>70)"
-            + "{son=Date.now();EkoApp.tik()}},true);})()";
+            + "{son=Date.now();EkoApp.tik()}},true);"
+            // Keeps the site's search button above the Eko Can button.
+            + "var st=document.createElement('style');st.textContent='html:root body header .bar .v3-search"
+            + "{bottom:calc(100px + env(safe-area-inset-bottom,0px))!important}';document.head.appendChild(st);"
+            // Signed in from the member tab: continue to the member area.
+            + "try{if(sessionStorage.getItem('eko_git')&&localStorage.getItem('eko_uye')){"
+            + "sessionStorage.removeItem('eko_git');location.replace('/eko-plus/')}}catch(e){}})()";
+
+    // The site keeps the session in localStorage until the member signs out.
+    private static final String MEMBER_JS = "(function(){if(localStorage.getItem('eko_uye')){"
+            + "location.href='/eko-plus/';return 'ok'}if(window.EkoUye){sessionStorage.setItem('eko_git','1');"
+            + "EkoUye.openAuth('in');return 'ok'}return 'yok'})()";
+
+    // Page text from the top of the screen downwards, or the selected text.
+    private static final String READ_JS = "(function(){var s=String(getSelection()).trim();if(s)return s;"
+            + "var out=[],n=0;document.querySelectorAll('h1,h2,h3,h4,p,li').forEach(function(e){"
+            + "if(n>12000||e.closest('header,nav,footer,.dm,.uye-box,.uye-ov,li p'))return;"
+            + "var r=e.getBoundingClientRect();if(!r.width||r.bottom<90||getComputedStyle(e).visibility==='hidden')return;"
+            + "var t=e.innerText.trim();if(t){out.push(t);n+=t.length}});return out.join('. ')})()";
+
+    // Term list for the morning notification.
+    private static final String TERMS_JS = "(function(){try{return EKO_TERMS().map(function(x){return [x.t,x.d||'']})}"
+            + "catch(e){return []}})()";
 
     @Override
     protected void onCreate(Bundle state) {
@@ -76,7 +106,8 @@ public class MainActivity extends Activity {
         FrameLayout root = new FrameLayout(this);
         web = new WebView(this);
         refresh = new SwipeRefreshLayout(this);
-        refresh.addView(web);
+        // Without an explicit size the WebView wraps its content and the page sees a 0px tall screen.
+        refresh.addView(web, new ViewGroup.LayoutParams(-1, -1));
         refresh.setOnChildScrollUpCallback((parent, child) -> !pageAtTop || web.getScrollY() > 0);
         refresh.setOnRefreshListener(() -> {
             if (failedUrl != null) retryPage();
@@ -92,6 +123,9 @@ public class MainActivity extends Activity {
         rotate = floating(R.drawable.ic_dondur, "Yatay tam ekran", Gravity.BOTTOM | Gravity.START, 16);
         rotate.setOnClickListener(v -> setFullscreen(!fullscreen));
         area.addView(rotate);
+        speak = floating(R.drawable.ic_ses, "Sesli oku", Gravity.BOTTOM | Gravity.START, 16);
+        speak.setOnClickListener(v -> toggleReading());
+        area.addView(speak);
         page.addView(area, new LinearLayout.LayoutParams(-1, 0, 1));
         bar = tabBar();
         page.addView(bar, new LinearLayout.LayoutParams(-1, dp(60)));
@@ -127,7 +161,14 @@ public class MainActivity extends Activity {
 
             @Override
             public void onPageFinished(WebView v, String url) {
-                if (failedUrl == null) v.evaluateJavascript(BRIDGE_JS, null);
+                if (failedUrl == null) {
+                    v.evaluateJavascript(BRIDGE_JS, null);
+                    if (pendingMember) {
+                        pendingMember = false;
+                        v.evaluateJavascript(MEMBER_JS, null);
+                    }
+                    v.postDelayed(MainActivity.this::saveTerms, 3000);
+                }
                 refresh.setRefreshing(false);
                 pageReady = true;
                 hideSplashWhenReady();
@@ -290,6 +331,7 @@ public class MainActivity extends Activity {
 
     private void setUpNotifications() {
         createTopicChannels();
+        Terim.schedule(this);
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS")
                 != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 2);
@@ -307,8 +349,11 @@ public class MainActivity extends Activity {
 
     private void askTopics() {
         SharedPreferences prefs = getSharedPreferences("bildirim", MODE_PRIVATE);
-        String[] labels = new String[TOPICS.length];
-        boolean[] chosen = new boolean[TOPICS.length];
+        // The last row is the morning term, which the phone schedules itself.
+        String[] labels = new String[TOPICS.length + 1];
+        boolean[] chosen = new boolean[TOPICS.length + 1];
+        labels[TOPICS.length] = "Her sabah Günün Terimi";
+        chosen[TOPICS.length] = prefs.getBoolean("terim", true);
         for (int i = 0; i < TOPICS.length; i++) {
             labels[i] = TOPICS[i][1];
             chosen[i] = prefs.getBoolean(TOPICS[i][0], true);
@@ -319,11 +364,117 @@ public class MainActivity extends Activity {
                 .setPositiveButton("Kaydet", (d, w) -> {
                     SharedPreferences.Editor edit = prefs.edit();
                     for (int i = 0; i < TOPICS.length; i++) edit.putBoolean(TOPICS[i][0], chosen[i]);
+                    edit.putBoolean("terim", chosen[TOPICS.length]);
                     edit.apply();
                     applyTopics();
                 })
                 .setNegativeButton("Vazgeç", null)
+                .setNeutralButton("Hata bildir", (d, w) -> reportProblem())
                 .show();
+    }
+
+    private void openMember() {
+        if (failedUrl != null) {
+            failedUrl = null;
+            pendingMember = true;
+            web.loadUrl(HOME);
+            return;
+        }
+        web.evaluateJavascript(MEMBER_JS, result -> {
+            if ("\"yok\"".equals(result)) {
+                pendingMember = true;
+                web.loadUrl(HOME);
+            }
+        });
+    }
+
+    private void reportProblem() {
+        String version = "?";
+        try {
+            version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+        } catch (PackageManager.NameNotFoundException ignored) { }
+        String body = "Sorunu buraya yazın:\n\n\n---\nUygulama: " + version
+                + "\nTelefon: " + Build.MANUFACTURER + " " + Build.MODEL
+                + "\nAndroid: " + Build.VERSION.RELEASE
+                + "\nSayfa: " + web.getUrl();
+        Uri mail = Uri.parse("mailto:ekologtopluluk0@gmail.com?subject=" + Uri.encode("Eko-Log uygulama hatası")
+                + "&body=" + Uri.encode(body));
+        try {
+            startActivity(new Intent(Intent.ACTION_SENDTO, mail));
+        } catch (Exception e) {
+            toast("E-posta uygulaması bulunamadı.");
+        }
+    }
+
+    private void saveTerms() {
+        String url = web.getUrl();
+        if (url == null || !url.startsWith(HOME)) return;
+        // The dictionary page has the full list; other pages only fill an empty cache.
+        if (!url.startsWith(HOME + "ansiklopedi.html") && Terim.file(this).exists()) return;
+        web.evaluateJavascript(TERMS_JS, json -> Terim.save(this, json));
+    }
+
+    private void toast(String text) {
+        Toast.makeText(this, text, Toast.LENGTH_LONG).show();
+    }
+
+    private void toggleReading() {
+        if (tts != null && tts.isSpeaking()) {
+            stopReading();
+            return;
+        }
+        if (tts == null) {
+            tts = new TextToSpeech(this, status -> {
+                ttsReady = status == TextToSpeech.SUCCESS
+                        && tts.setLanguage(new Locale("tr", "TR")) >= TextToSpeech.LANG_AVAILABLE;
+                if (ttsReady) readPage();
+                else {
+                    toast("Telefonda Türkçe ses paketi bulunamadı.");
+                    tts.shutdown();
+                    tts = null;
+                }
+            });
+        } else if (ttsReady) {
+            readPage();
+        }
+    }
+
+    private void readPage() {
+        web.evaluateJavascript(READ_JS, json -> {
+            String text;
+            try {
+                text = new org.json.JSONArray("[" + json + "]").getString(0);
+            } catch (org.json.JSONException e) {
+                return;
+            }
+            if (tts == null || text.isEmpty() || "null".equals(text)) return;
+            // The engine accepts a limited length per call, so cut at sentence ends.
+            int from = 0, part = 0;
+            while (from < text.length()) {
+                int to = Math.min(from + 3000, text.length());
+                int dot = text.lastIndexOf(". ", to);
+                if (to < text.length() && dot > from) to = dot + 1;
+                tts.speak(text.substring(from, to), TextToSpeech.QUEUE_ADD, null, "p" + part++);
+                from = to;
+            }
+            toast("Okunuyor. Durdurmak için tekrar dokunun.");
+        });
+    }
+
+    private void stopReading() {
+        if (tts != null) tts.stop();
+    }
+
+    @Override
+    protected void onStop() {
+        stopReading();
+        super.onStop();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (tts != null) tts.shutdown();
+        super.onDestroy();
     }
 
     // Channels let members also mute a category from the Android settings.
@@ -377,6 +528,10 @@ public class MainActivity extends Activity {
             tab.setContentDescription(TABS[i][0]);
             tab.setOnClickListener(v -> {
                 v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                if (MEMBER_PATH.equals(path)) {
+                    openMember();
+                    return;
+                }
                 failedUrl = null;
                 pageAtTop = true;
                 web.loadUrl(HOME + path);
@@ -395,12 +550,16 @@ public class MainActivity extends Activity {
         else if (path.startsWith("#/parite")) active = 1;
         else if (path.startsWith("simulasyon") || path.startsWith("sim/")) active = 2;
         else if (path.startsWith("ansiklopedi.html")) active = 3;
-        else if (path.startsWith("#/hesap")) active = 4;
+        else if (path.startsWith("eko-plus")) active = 4;
         for (int i = 0; i < bar.getChildCount(); i++) bar.getChildAt(i).setAlpha(i == active ? 1f : 0.45f);
         bell.setVisibility(active == 0 ? View.VISIBLE : View.GONE);
-        boolean wide = path.startsWith("ticaret-yollari") || path.startsWith("futbol-veri") || active == 2;
+        boolean wide = path.startsWith("ticaret-yollari") || path.startsWith("futbol-veri")
+                || path.startsWith("sim/") || path.startsWith("simulasyon-merkezi.html#/");
         if (!wide && fullscreen) setFullscreen(false);
         rotate.setVisibility(wide ? View.VISIBLE : View.GONE);
+        boolean reading = path.matches("(ansiklopedi\\.html|#/(yayin|gazete|dergi|makale|meslek|kavram|arsiv|iktisatci)).*");
+        speak.setVisibility(reading ? View.VISIBLE : View.GONE);
+        stopReading();
     }
 
     @SuppressWarnings("deprecation")
@@ -429,7 +588,12 @@ public class MainActivity extends Activity {
         Uri u = intent.getData();
         String extra = intent.getStringExtra("url");
         if (u == null && extra != null) u = Uri.parse(extra);
-        web.loadUrl(u != null && isOurs(u) ? u.toString() : HOME);
+        String target = u != null && isOurs(u) ? u.toString() : HOME;
+        if (target.equals(HOME + MEMBER_PATH)) {
+            pendingMember = true;
+            target = HOME;
+        }
+        web.loadUrl(target);
     }
 
     private void openOutside(Uri u) {
