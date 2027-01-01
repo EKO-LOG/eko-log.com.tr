@@ -3,6 +3,9 @@ package tr.com.ekolog.app;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.TimePickerDialog;
+import android.provider.Settings;
+import androidx.core.content.FileProvider;
+import java.io.File;
 import android.os.BatteryManager;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -72,7 +75,8 @@ public class MainActivity extends Activity implements SensorEventListener {
     private TextView noData;
     private byte[] pendingFile;
     private boolean secure;
-    private ImageView list;
+    private ImageView list, tools;
+    private JSONObject pendingImport;
     private TextView resume;
     private SensorManager sensors;
     private long firstShake, lastShake;
@@ -199,6 +203,9 @@ public class MainActivity extends Activity implements SensorEventListener {
         list = floating(R.drawable.ic_liste, "Okuma listesi", Gravity.TOP | Gravity.END, 62);
         list.setOnClickListener(v -> showList());
         area.addView(list);
+        tools = floating(R.drawable.ic_arac, "Araçlar", Gravity.TOP | Gravity.END, 166);
+        tools.setOnClickListener(v -> showTools());
+        area.addView(tools);
         resume = resumeButton();
         area.addView(resume);
         sensors = getSystemService(SensorManager.class);
@@ -245,6 +252,7 @@ public class MainActivity extends Activity implements SensorEventListener {
                     }
                     applyDownloadRule();
                     v.evaluateJavascript(OFFLINE_JS, null);
+                    applyImport();
                     v.postDelayed(MainActivity.this::saveTerms, 3000);
                 }
                 refresh.setRefreshing(false);
@@ -532,11 +540,12 @@ public class MainActivity extends Activity implements SensorEventListener {
     }
 
     private void showMore() {
-        String[] items = {"Sessiz saatleri ayarla", "Çevrimdışı paket", "Hata bildir"};
+        String[] items = {"Sessiz saatleri ayarla", "Çevrimdışı paket", "Araçlar", "Hata bildir"};
         new AlertDialog.Builder(this)
                 .setItems(items, (d, i) -> {
                     if (i == 0) askQuietHours();
                     else if (i == 1) askPackageSize();
+                    else if (i == 2) showTools();
                     else reportProblem();
                 })
                 .setNegativeButton("Kapat", null)
@@ -606,6 +615,135 @@ public class MainActivity extends Activity implements SensorEventListener {
 
     private boolean charging() {
         return getSystemService(BatteryManager.class).isCharging();
+    }
+
+    private void showTools() {
+        String[] items = {"Kameradan terim tara", "Pitch / mülakat kaydı", "QR ile rol dağıt",
+                "Çalışmamı yedekle / paylaş", "Yedekten geri yükle", "Bulunduğum ilin dosyası", "Bekleme ekranını ayarla"};
+        new AlertDialog.Builder(this)
+                .setTitle("Araçlar")
+                .setItems(items, (d, i) -> {
+                    if (i == 0) startActivity(new Intent(this, Tara.class));
+                    else if (i == 1) startActivity(new Intent(this, Kayit.class));
+                    else if (i == 2) startActivity(new Intent(this, Roller.class));
+                    else if (i == 3) backup();
+                    else if (i == 4) startActivityForResult(
+                            new Intent(Intent.ACTION_GET_CONTENT).setType("*/*"), 3);
+                    else if (i == 5) openProvince();
+                    else openStandbySettings();
+                })
+                .setNegativeButton("Kapat", null)
+                .show();
+    }
+
+    private void openStandbySettings() {
+        try {
+            startActivity(new Intent(Settings.ACTION_DREAM_SETTINGS));
+            toast("Listeden Eko-Log'u seçin.");
+        } catch (Exception e) {
+            toast("Bu telefonda bekleme ekranı ayarı bulunamadı.");
+        }
+    }
+
+    private void backup() {
+        String url = web.getUrl();
+        if (failedUrl != null || url == null || !url.startsWith(HOME)) {
+            toast("Önce bir sayfanın açılmasını bekleyin.");
+            return;
+        }
+        web.evaluateJavascript(Yedek.COLLECT_JS, json -> {
+            try {
+                String site = new org.json.JSONArray("[" + json + "]").getString(0);
+                byte[] data = Yedek.build(this, new JSONObject(site))
+                        .getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                String name = "eko-log-yedek-" + new java.text.SimpleDateFormat("yyyy-MM-dd", Locale.US)
+                        .format(new java.util.Date()) + ".ekolog";
+                new AlertDialog.Builder(this)
+                        .setTitle("Yedek hazır")
+                        .setMessage("Google Drive'a koymak için Kaydet deyip açılan ekranda Drive'ı seçin.")
+                        .setPositiveButton("Kaydet", (d, w) -> saveFile(name,
+                                Base64.encodeToString(data, Base64.NO_WRAP), "application/octet-stream"))
+                        .setNeutralButton("Paylaş", (d, w) -> shareBackup(name, data))
+                        .setNegativeButton("Vazgeç", null)
+                        .show();
+            } catch (Exception e) {
+                toast("Yedek hazırlanamadı.");
+            }
+        });
+    }
+
+    private void shareBackup(String name, byte[] data) {
+        try {
+            File folder = new File(getCacheDir(), "paylas");
+            folder.mkdirs();
+            File file = new File(folder, name);
+            try (java.io.FileOutputStream out = new java.io.FileOutputStream(file)) {
+                out.write(data);
+            }
+            Uri uri = FileProvider.getUriForFile(this, getPackageName() + ".dosya", file);
+            startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("application/vnd.ekolog")
+                    .putExtra(Intent.EXTRA_STREAM, uri)
+                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), "Paylaş"));
+        } catch (Exception e) {
+            toast("Dosya paylaşılamadı.");
+        }
+    }
+
+    // Nothing is changed until the member confirms.
+    private void readBackup(Uri source) {
+        try (InputStream in = getContentResolver().openInputStream(source)) {
+            ByteArrayOutputStream data = new ByteArrayOutputStream();
+            byte[] part = new byte[8192];
+            for (int n; (n = in.read(part)) > 0; ) {
+                data.write(part, 0, n);
+                if (data.size() > 3_000_000) throw new Exception("big");
+            }
+            JSONObject file = new JSONObject(data.toString("UTF-8"));
+            if (file.getInt("ekolog") != 1) throw new Exception("version");
+            new AlertDialog.Builder(this)
+                    .setTitle("Yedek yüklensin mi?")
+                    .setMessage(file.optString("tarih") + " tarihli dosya. Aynı adlı kayıtlarınızın üzerine yazılır. "
+                            + "Yalnızca güvendiğiniz birinden gelen dosyayı yükleyin.")
+                    .setPositiveButton("Yükle", (d, w) -> {
+                        pendingImport = file;
+                        applyImport();
+                    })
+                    .setNegativeButton("Vazgeç", null)
+                    .show();
+        } catch (Exception e) {
+            toast("Bu dosya Eko-Log yedeği değil ya da okunamadı.");
+        }
+    }
+
+    private void applyImport() {
+        String url = web.getUrl();
+        if (pendingImport == null || failedUrl != null || url == null || !url.startsWith(HOME)) return;
+        JSONObject file = pendingImport;
+        pendingImport = null;
+        web.evaluateJavascript(Yedek.apply(this, file), null);
+        applyTopics();
+        toast("Yedek yüklendi.");
+    }
+
+    private void openProvince() {
+        if (checkSelfPermission("android.permission.ACCESS_COARSE_LOCATION") != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{"android.permission.ACCESS_COARSE_LOCATION"}, 3);
+            return;
+        }
+        toast("Konumunuza bakılıyor...");
+        Konum.province(this, slug -> {
+            if (isFinishing() || isDestroyed()) return;
+            if (slug == null) toast("İl bulunamadı, listeden seçin.");
+            failedUrl = null;
+            web.loadUrl(HOME + "kalkinma/" + (slug == null ? "" : "il-" + slug + ".html"));
+        });
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int req, String[] names, int[] results) {
+        if (req != 3) return;
+        if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) openProvince();
+        else toast("Konum izni verilmedi. İli Kalkınma sayfasından seçebilirsiniz.");
     }
 
     private void saveFile(String name, String base64, String type) {
@@ -822,6 +960,7 @@ public class MainActivity extends Activity implements SensorEventListener {
         else if (path.startsWith("eko-plus")) active = 4;
         for (int i = 0; i < bar.getChildCount(); i++) bar.getChildAt(i).setAlpha(i == active ? 1f : 0.45f);
         bell.setVisibility(active == 0 ? View.VISIBLE : View.GONE);
+        tools.setVisibility(active == 0 ? View.VISIBLE : View.GONE);
         boolean wide = path.startsWith("ticaret-yollari") || path.startsWith("futbol-veri")
                 || path.startsWith("sim/") || path.startsWith("simulasyon-merkezi.html#/");
         if (!wide && fullscreen) setFullscreen(false);
@@ -879,6 +1018,13 @@ public class MainActivity extends Activity implements SensorEventListener {
             return;
         }
         Uri u = intent.getData();
+        // A .ekolog file opened from another app.
+        if (u != null && "content".equals(u.getScheme())) {
+            intent.setData(null);
+            if (web.getUrl() == null) web.loadUrl(HOME);
+            readBackup(u);
+            return;
+        }
         String extra = intent.getStringExtra("url");
         if (u == null && extra != null) u = Uri.parse(extra);
         String target = u != null && isOurs(u) ? u.toString() : HOME;
@@ -918,6 +1064,10 @@ public class MainActivity extends Activity implements SensorEventListener {
             } catch (Exception e) {
                 toast("Dosya kaydedilemedi.");
             }
+            return;
+        }
+        if (req == 3) {
+            if (res == RESULT_OK && data != null && data.getData() != null) readBackup(data.getData());
             return;
         }
         if (req == 1 && fileCallback != null) {
