@@ -9,8 +9,8 @@ android {
         applicationId 'tr.com.ekolog.app'
         minSdk 24
         targetSdk 36
-        versionCode 19
-        versionName '1.12.0'
+        versionCode 20
+        versionName '1.13.0'
     }
     buildTypes {
         // Dağıtım APK'sı bu çıktıdan üretilir: indirildikten sonra kalıcı anahtarla yeniden imzalanır.

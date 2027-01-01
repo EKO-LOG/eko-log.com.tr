@@ -75,7 +75,9 @@ public class MainActivity extends Activity implements SensorEventListener {
     private TextView noData;
     private byte[] pendingFile;
     private boolean secure;
-    private ImageView list, tools;
+    private ImageView list;
+    private TextView tool;
+    private String toolPath = "";
     private JSONObject pendingImport;
     private TextView resume;
     private SensorManager sensors;
@@ -203,9 +205,8 @@ public class MainActivity extends Activity implements SensorEventListener {
         list = floating(R.drawable.ic_liste, "Okuma listesi", Gravity.TOP | Gravity.END, 62);
         list.setOnClickListener(v -> showList());
         area.addView(list);
-        tools = floating(R.drawable.ic_arac, "Araçlar", Gravity.TOP | Gravity.END, 166);
-        tools.setOnClickListener(v -> showTools());
-        area.addView(tools);
+        tool = toolButton();
+        area.addView(tool);
         resume = resumeButton();
         area.addView(resume);
         sensors = getSystemService(SensorManager.class);
@@ -540,12 +541,15 @@ public class MainActivity extends Activity implements SensorEventListener {
     }
 
     private void showMore() {
-        String[] items = {"Sessiz saatleri ayarla", "Çevrimdışı paket", "Araçlar", "Hata bildir"};
+        String[] items = {"Sessiz saatleri ayarla", "Çevrimdışı paket", "Çalışmamı yedekle / paylaş",
+                "Yedekten geri yükle", "Bekleme ekranını ayarla", "Hata bildir"};
         new AlertDialog.Builder(this)
                 .setItems(items, (d, i) -> {
                     if (i == 0) askQuietHours();
                     else if (i == 1) askPackageSize();
-                    else if (i == 2) showTools();
+                    else if (i == 2) backup();
+                    else if (i == 3) pickBackup();
+                    else if (i == 4) openStandbySettings();
                     else reportProblem();
                 })
                 .setNegativeButton("Kapat", null)
@@ -617,23 +621,62 @@ public class MainActivity extends Activity implements SensorEventListener {
         return getSystemService(BatteryManager.class).isCharging();
     }
 
-    private void showTools() {
-        String[] items = {"Kameradan terim tara", "Pitch / mülakat kaydı", "QR ile rol dağıt",
-                "Çalışmamı yedekle / paylaş", "Yedekten geri yükle", "Bulunduğum ilin dosyası", "Bekleme ekranını ayarla"};
-        new AlertDialog.Builder(this)
-                .setTitle("Araçlar")
-                .setItems(items, (d, i) -> {
-                    if (i == 0) startActivity(new Intent(this, Tara.class));
-                    else if (i == 1) startActivity(new Intent(this, Kayit.class));
-                    else if (i == 2) startActivity(new Intent(this, Roller.class));
-                    else if (i == 3) backup();
-                    else if (i == 4) startActivityForResult(
-                            new Intent(Intent.ACTION_GET_CONTENT).setType("*/*"), 3);
-                    else if (i == 5) openProvince();
-                    else openStandbySettings();
-                })
-                .setNegativeButton("Kapat", null)
-                .show();
+    private void pickBackup() {
+        startActivityForResult(new Intent(Intent.ACTION_GET_CONTENT).setType("*/*"), 3);
+    }
+
+    // Each page offers its own tool, named on the button.
+    private void updateTool(String path) {
+        toolPath = path;
+        String label = null;
+        if (path.startsWith("ansiklopedi.html")) label = "Kameradan terim tara";
+        else if (path.equals("simulasyon-merkezi.html")) label = "QR ile rol dağıt";
+        else if (path.startsWith("meslek.html") || path.startsWith("#/meslek")) label = "Mülakat kaydı";
+        else if (path.startsWith("eko-plus")) label = "Kayıt ve yedek";
+        else if (path.equals("kalkinma/") || path.equals("kalkinma/index.html")) label = "Bulunduğum il";
+        tool.setVisibility(label == null ? View.GONE : View.VISIBLE);
+        if (label == null) return;
+        tool.setText(label);
+        // Under the reading list button where that one is shown.
+        FrameLayout.LayoutParams place = (FrameLayout.LayoutParams) tool.getLayoutParams();
+        place.topMargin = dp(list.getVisibility() == View.VISIBLE ? 114 : 62);
+        tool.setLayoutParams(place);
+    }
+
+    private void useTool() {
+        if (toolPath.startsWith("ansiklopedi.html")) startActivity(new Intent(this, Tara.class));
+        else if (toolPath.startsWith("simulasyon")) startActivity(new Intent(this, Roller.class));
+        else if (toolPath.startsWith("kalkinma")) openProvince();
+        else if (!toolPath.startsWith("eko-plus")) startActivity(new Intent(this, Kayit.class));
+        else {
+            String[] items = {"Pitch / mülakat kaydı", "Çalışmamı yedekle / paylaş", "Yedekten geri yükle"};
+            new AlertDialog.Builder(this)
+                    .setItems(items, (d, i) -> {
+                        if (i == 0) startActivity(new Intent(this, Kayit.class));
+                        else if (i == 1) backup();
+                        else pickBackup();
+                    })
+                    .setNegativeButton("Kapat", null)
+                    .show();
+        }
+    }
+
+    private TextView toolButton() {
+        TextView v = new TextView(this);
+        v.setTextColor(0xFFF0DCB4);
+        v.setTextSize(13);
+        v.setPadding(dp(14), dp(11), dp(14), dp(11));
+        GradientDrawable shape = new GradientDrawable();
+        shape.setCornerRadius(dp(24));
+        shape.setColor(0xF2101C2C);
+        shape.setStroke(dp(1), 0x88D4AA62);
+        v.setBackground(shape);
+        FrameLayout.LayoutParams p = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.END);
+        p.setMargins(dp(16), dp(62), dp(16), 0);
+        v.setLayoutParams(p);
+        v.setVisibility(View.GONE);
+        v.setOnClickListener(x -> useTool());
+        return v;
     }
 
     private void openStandbySettings() {
@@ -960,7 +1003,6 @@ public class MainActivity extends Activity implements SensorEventListener {
         else if (path.startsWith("eko-plus")) active = 4;
         for (int i = 0; i < bar.getChildCount(); i++) bar.getChildAt(i).setAlpha(i == active ? 1f : 0.45f);
         bell.setVisibility(active == 0 ? View.VISIBLE : View.GONE);
-        tools.setVisibility(active == 0 ? View.VISIBLE : View.GONE);
         boolean wide = path.startsWith("ticaret-yollari") || path.startsWith("futbol-veri")
                 || path.startsWith("sim/") || path.startsWith("simulasyon-merkezi.html#/");
         if (!wide && fullscreen) setFullscreen(false);
@@ -972,6 +1014,7 @@ public class MainActivity extends Activity implements SensorEventListener {
         FrameLayout.LayoutParams place = (FrameLayout.LayoutParams) list.getLayoutParams();
         place.topMargin = dp(active == 0 ? 114 : 62);
         list.setLayoutParams(place);
+        updateTool(path);
         updateResume(path);
         stopReading();
         // The screen stays awake during simulations and long articles.
