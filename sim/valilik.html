@@ -75,7 +75,7 @@ background-image:repeating-linear-gradient(transparent 0 27px,rgba(80,60,20,.07)
 .btn.on{background:#1f7a52;border-color:#2fa36f}
 .split{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .mono{font-family:ui-monospace,monospace}
-canvas{width:100%;height:230px;border-radius:12px;display:block;background:#08102a;border:1px solid var(--line)}
+canvas{width:100%;height:300px;border-radius:12px;display:block;background:#08102a;border:1px solid var(--line)}
 .log{max-height:300px;overflow:auto;font-family:ui-monospace,monospace;font-size:11.5px;color:var(--mut)}
 .log div{padding:5px 0;border-bottom:1px solid #18224a}.log b{color:var(--gold)}
 .badge{display:inline-block;margin:2px;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700;background:#16204a;color:#5d6a92}
@@ -91,7 +91,7 @@ canvas{width:100%;height:230px;border-radius:12px;display:block;background:#0810
 .dlg .btns button{text-align:left;padding:11px 13px;border-radius:12px;background:#0a1128;border:1px solid var(--line);font-weight:600;font-size:13px}
 .dlg .btns button:hover{border-color:var(--gold)}
 .dlg .btns button.pri{background:var(--gold);color:#1d1a14;font-weight:800;text-align:center;border-color:var(--gold)}
-#toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:80;display:grid;gap:6px;width:min(92vw,420px)}
+#toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:95;display:grid;gap:6px;width:min(92vw,420px)}
 .toast{background:#1d1a14;border:1px solid var(--gold);color:var(--gold2);padding:10px 14px;border-radius:12px;font-size:13px;font-weight:600;animation:pop .2s}
 .start{position:fixed;inset:0;z-index:90;background:radial-gradient(600px 400px at 50% 0%,#2a0f1c,var(--bg));display:flex;align-items:center;justify-content:center;padding:18px}
 .start .in{max-width:420px;width:100%;display:grid;gap:10px;text-align:center}
@@ -99,19 +99,53 @@ canvas{width:100%;height:230px;border-radius:12px;display:block;background:#0810
 .start p{color:var(--mut);font-size:13px;margin-bottom:8px}
 .start button{padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:700;text-align:left}
 .start button:hover{border-color:var(--gold)}.start button small{display:block;color:var(--mut);font-weight:500}
+/* Yeni tasarım */
+.top{position:static;background:linear-gradient(180deg,#101b3d,#0a1128);border-bottom:3px double var(--gold);padding:12px}
+.top-in{display:grid;gap:10px}
+.mast{display:grid;grid-template-columns:58px 1fr 58px;align-items:center;gap:8px;text-align:center}
+.mast svg{width:58px;height:58px}
+.who small{display:block;font-size:10px;letter-spacing:.1em;color:var(--gold);font-weight:700}
+.who b{display:block;font-family:'Playfair Display',Georgia,serif;font-size:17px;line-height:1.25;margin:2px 0}
+.hud{display:grid;grid-template-columns:1fr 1.15fr auto}
+.chip{text-align:center;border-radius:10px;align-content:center}
+.chip #prog{font-size:12px;color:var(--tx)}
+.chip em{color:var(--mut)}.chip #req{font-weight:500;font-size:9px}
+.xp{height:6px;background:#060b1c;border-radius:6px;margin:4px 0;overflow:hidden}
+.xp div{height:100%;background:linear-gradient(90deg,#b3202f,#f1d48a);transition:width .6s}
+.acts{display:grid;gap:6px}.icon{width:44px;min-height:34px}
+.status{padding:10px}
+.paper{border-top:4px solid var(--gold);border-radius:6px 6px 14px 14px}
+.paper.in{animation:slide .4s ease-out}
+@keyframes slide{from{transform:translateY(24px) rotate(1deg);opacity:0}}
+.opt{border-left:5px solid var(--red);border-radius:8px;min-height:52px;align-items:center}
+.opt:active:not(:disabled){transform:scale(.98);background:#f7e9c4}
+.tab{border-radius:8px}
+@media(max-width:860px){
+.shell{gap:12px;margin-top:10px}
+.status h2{display:none}
+.status .gauges{grid-template-columns:repeat(3,1fr);gap:8px}
+.g .row{flex-direction:column;align-items:center;font-size:10.5px;text-align:center}
+.g .row>span:last-child{font-size:14px}
+.paper .body{padding:12px 16px 0}.opts{padding:12px 12px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.opt.sel{background:#f3e0a8;border-color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+.opt.sel::before{content:"✓";font-weight:900;color:var(--red)}
+.confirm{padding:14px;border-radius:10px;background:var(--red);color:#fff;font-weight:800}
+.confirm:disabled{background:#8d7f62;opacity:.7}
 </style>
 </head>
 <body>
 <header class="top"><div class="top-in">
- <div class="brand">
-  <svg viewBox="0 0 100 100" role="img" aria-label="Türk bayrağı ay yıldız"><circle cx="50" cy="50" r="46" fill="#E30A17" stroke="#d4a94c" stroke-width="3"/><g transform="translate(50 50) scale(.11) translate(-495 -400)"><circle cx="425" cy="400" r="200" fill="#fff"/><circle cx="475" cy="400" r="160" fill="#E30A17"/><path fill="#fff" d="M583.334 400 764.235 458.779 652.431 304.894v190.212l111.804-153.885z"/></g></svg>
-  <div><small>T.C. İÇİŞLERİ BAKANLIĞI</small><b id="loc">—</b><span class="rank" id="rank">—</span></div>
+ <div class="mast">
+  <svg viewBox="0 0 100 100" role="img" aria-label="Ay yıldız"><circle cx="50" cy="50" r="47" fill="#b3202f" stroke="#d4a94c" stroke-width="4"/><circle cx="43" cy="50" r="23" fill="#fff"/><circle cx="49" cy="50" r="18.5" fill="#b3202f"/><polygon fill="#fff" points="58,50 66,47.4 66,39 71,45.8 79,43.2 74,50 79,56.8 71,54.2 66,61 66,52.6"/></svg>
+  <div class="who"><small>T.C. İÇİŞLERİ BAKANLIĞI</small><b id="loc">—</b><span class="rank" id="rank">—</span></div>
+  <svg viewBox="0 0 100 100" role="img" aria-label="Makam mührü"><circle cx="50" cy="50" r="47" fill="#13204a" stroke="#d4a94c" stroke-width="4"/><circle cx="50" cy="50" r="38" fill="none" stroke="#d4a94c" stroke-dasharray="1 4" stroke-width="2"/><path fill="#f1d48a" d="M50 22L76 39H24zM28 43h7v22h-7zM41 43h7v22h-7zM53 43h7v22h-7zM65 43h7v22h-7zM24 68h52v5H24zM20 75h60v5H20z"/></svg>
  </div>
  <div class="hud">
   <div class="chip"><i>Hazine</i><b id="budget">₺0</b><em id="net"></em></div>
-  <div class="chip"><i id="time">—</i><b id="prog" style="font-size:12px;color:var(--tx)">—</b><em id="req" style="color:var(--mut);font-weight:500"></em></div>
-  <button class="icon" onclick="openPress()" title="Basın toplantısı">📣</button>
-  <button class="icon" id="snd" onclick="toggleSound()" title="Ses">🔊</button>
+  <div class="chip"><i id="time">—</i><b id="prog">—</b><div class="xp"><div id="xp"></div></div><em id="req"></em></div>
+  <div class="acts"><button class="icon" onclick="openPress()" aria-label="Basın toplantısı">📣</button><button class="icon" id="snd" onclick="toggleSound()" aria-label="Ses">🔊</button></div>
  </div>
 </div></header>
 <div class="ticker"><b>Eko Log ›</b> <span id="eko">Sistem hazır.</span></div>
@@ -128,6 +162,8 @@ canvas{width:100%;height:230px;border-radius:12px;display:block;background:#0810
   <div class="panel" id="panel"></div>
  </section>
 </main>
+<p style="text-align:center;font-size:12px;opacity:.75;margin:16px 12px">Eğitim simülasyonudur, resmî kurum sayfası değildir.</p>
+
 <div class="ov" id="modal"><div class="dlg"><div class="tag" id="m-tag"></div><h2 id="m-title"></h2><p id="m-body"></p><div class="btns" id="m-btns"></div></div></div>
 <div id="toasts"></div>
 <script>
@@ -723,13 +759,13 @@ canvas{width:100%;height:230px;border-radius:12px;display:block;background:#0810
             const g0 = gameState, rk0 = g0.rankLevel, sk = g0.year * 100 + g0.month;
             if (g0.slot === 0 && g0.lastSched !== sk) {
                 const pool = g0.month % 3 === 0 ? KURULS : ([2, 8].includes(g0.month) ? BRIFINGS : null);
-                if (pool) { g0.lastSched = sk; const ev = pool[Math.floor(Math.random() * pool.length)]; lastEventId = ev.id; return rk0 < 2 ? { ...ev, source: ev.source.replace(/^İl /, 'İlçe ') } : ev; }
+                if (pool) { g0.lastSched = sk; const ev = pool[Math.floor(Math.random() * pool.length)]; lastEventId = ev.id; return rk0 < 3 ? { ...ev, source: ev.source.replace(/^İl /, 'İlçe ') } : ev; }
             }
             const gi = gameState.promises.findIndex(p => p.due <= totalMonths());
             if (gi >= 0) { const p = gameState.promises.splice(gi, 1)[0]; const ge = grudgeEvent(p.t); lastEventId = ge.id; return ge; }
             const sr = gameState.rankLevel;
-            const se = SEASONAL.filter(x => x[0].includes(gameState.month) && x[1].minRank <= sr && x[1].maxRank >= sr && x[1].id !== lastEventId);
-            if (se.length && Math.random() < 0.35) { const ev = se[Math.floor(Math.random() * se.length)][1]; lastEventId = ev.id; return ev; }
+            const se = SEASONAL.filter(x => x[0].includes(gameState.month) && x[1].minRank <= sr && x[1].maxRank >= sr && x[1].id !== lastEventId && gameState.seen[x[1].id] !== sk);
+            if (se.length && Math.random() < 0.35) { const ev = se[Math.floor(Math.random() * se.length)][1]; lastEventId = ev.id; gameState.seen[ev.id] = sk; return ev; }
             // Zincir olayları öncelikli
             while (gameState.chainedEventsQueue.length) {
                 const id = gameState.chainedEventsQueue.shift();
@@ -756,7 +792,7 @@ canvas{width:100%;height:230px;border-radius:12px;display:block;background:#0810
            3C. YENİ SİSTEMLER: hafıza, takvim, ilişkiler, ziyaret, rozet, zorluk, kayıt
            ========================================================================== */
         const MONTHS = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
-        Object.assign(gameState, { slot: 0, promises: [], rel: { belediye: 50, mv: 50, emniyet: 60 }, stats: { decisions: 0, scandals: 0 }, badges: [], miniUsed: false, diff: 'normal', ended: false });
+        Object.assign(gameState, { clock: 480, mStart: 0, closed: [], slot: 0, promises: [], rel: { belediye: 50, mv: 50, emniyet: 60 }, stats: { decisions: 0, scandals: 0 }, badges: [], miniUsed: false, diff: 'normal', ended: false, pending: [], cur: null, petition: null, petitionHandled: false, pressUsed: false, rankSince: 0, log: [], seen: {}, visitors: null, proto: null, incidents: [], used: {}, caseNo: 0, orders: [], invest: [], invRank: -1 });
         const DIFFS = { kolay: { budget: 2500000, inc: 1.3, kriz: 0 }, normal: { budget: 1500000, inc: 1, kriz: 0 }, zor: { budget: 800000, inc: 0.8, kriz: 2 } };
         const SAVE_KEY = 'valilik_save_v1';
         let currentEvent = null;
@@ -989,11 +1025,14 @@ let currentInstant=null;
         }
 /* ===== YENİ MOTOR (arayüz + oyun akışı) ===== */
 const $ = id => document.getElementById(id);
+/* Vali rütbelerinde Kaymakam/ilçe ifadelerini çevirir */
+const UNVAN = { 'Vali/Kaymakam':'Vali', 'Kaymakam':'Vali', 'kaymakam':'vali', 'Kaymakama':'Valiye', 'Kaymakamlar':'Valiler', 'Kaymakamlık':'Valilik', 'Kaymakamlıktan':'Valilikten', 'Kaymakamlığın':'Valiliğin', 'Kaymakamı':'Valisi', 'Kaymakamın':'Valinin', 'kaymakamlıkla':'valilikle', 'kaymakamlıkta':'valilikte', 'kaymakamlıktan':'valilikten', 'kaymakamlıkça':'valilikçe', 'kaymakamlığa':'valiliğe', 'İlçe':'İl', 'ilçede':'ilde', 'ilçedeki':'ildeki', 'ilçenin':'ilin', 'ilçeye':'ile', 'ilçeyi':'ili', 'ilçe':'il', 'İlçeye':'İle', 'İlçeyi':'İli' };
+const L = t => gameState.rankLevel < 3 ? t : String(t).replace(/Vali\/Kaymakam|[A-Za-zÇĞİÖŞÜçğıöşü]+/g, w => Object.prototype.hasOwnProperty.call(UNVAN, w) ? UNVAN[w] : w);
 const fmt = n => '₺' + Math.round(n).toLocaleString('tr-TR');
 const clamp = v => Math.max(0, Math.min(100, v));
-const METRICS = [['halk','Halk Memnuniyeti','#5b8def'],['devlet','Devlet Saygınlığı','#e0a93b'],['asayis','Asayiş & Huzur','#3fb57d'],['personel','Liyakat & Kadro','#8b7bf0'],['medya','Medya İmajı','#35b8d4'],['siyaset','Siyasi / STK Dengesi','#c46bd6'],['ekonomi','Yerel Ekonomi','#f08a3c'],['sayistay','Sayıştay Risk Puanı','#e5484d'],['kriz','Genel Kriz Seviyesi','#d9a400']];
+const METRICS = [['halk','Halk','#5b8def'],['devlet','Devlet','#e0a93b'],['asayis','Asayiş','#3fb57d'],['personel','Kadro','#8b7bf0'],['medya','Medya','#35b8d4'],['siyaset','Siyaset','#c46bd6'],['ekonomi','Ekonomi','#f08a3c'],['sayistay','Sayıştay riski','#e5484d'],['kriz','Kriz','#d9a400']];
 const POLICIES = [['devriye','Genişletilmiş Devriyeler','Asayiş artar','-₺30.000/ay'],['asevi','Aşevi & Yardım Fonu','Halk desteği artar','-₺50.000/ay'],['okul','Köy Okulları Seferberliği','Liyakat yükselir','-₺45.000/ay'],['tasarruf','Sayıştay Tasarruf Rejimi','Risk düşer','+₺60.000/ay']];
-const TABS = [['direktif','Direktifler'],['kadro','Şube Müdürleri'],['ihale','Mega İhaleler'],['kabul','Halk Kabul Günü'],['harita','Sevk Haritası'],['ajanda','Ajanda & Rozetler'],['log','Eko Log']];
+const TABS = [['direktif','Emirler'],['kadro','Şube Müdürleri'],['ihale','Mega İhaleler'],['kabul','Halk Kabul Günü'],['protokol','Protokol'],['harita','Acil Merkez'],['ajanda','Ajanda & Rozetler'],['log','Eko Log']];
 const PROJ_FX = { osb: { ekonomi: 15 }, hastane: { halk: 12 }, baraj: { kriz: -15 } };
 let tab = 'direktif', locked = false, prev = {}, mapRaf = 0, newsLog = [];
 
@@ -1005,7 +1044,7 @@ function applyFx(e) {
   });
   METRICS.forEach(m => g[m[0]] = clamp(g[m[0]]));
 }
-function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; $('toasts').appendChild(d); setTimeout(() => d.remove(), 2600); }
+function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = L(t); $('toasts').appendChild(d); setTimeout(() => d.remove(), 2600); }
 function toggleSound() { soundEnabled = !soundEnabled; $('snd').textContent = soundEnabled ? '🔊' : '🔇'; if (soundEnabled) playSound('click'); }
 
 /* ---- Modal kuyruğu: üst üste binme olmaz ---- */
@@ -1014,23 +1053,23 @@ function modal(o, urgent) { urgent ? mq.unshift(o) : mq.push(o); if (!cur) nextM
 function nextModal() {
   cur = mq.shift();
   if (!cur) { $('modal').classList.remove('on'); return; }
-  $('m-tag').textContent = cur.tag || ''; $('m-title').textContent = cur.title; $('m-body').textContent = cur.body;
+  $('m-tag').textContent = L(cur.tag || ''); $('m-title').textContent = L(cur.title); $('m-body').textContent = L(cur.body);
   $('m-btns').innerHTML = '';
-  cur.buttons.forEach((b, i) => { const el = document.createElement('button'); el.className = b.pri ? 'pri' : ''; el.innerHTML = b.label + (b.cost ? ` <span class="mono" style="color:var(--gold2)">${fmt(b.cost)}</span>` : ''); el.onclick = () => pick(i); $('m-btns').appendChild(el); });
+  cur.buttons.forEach((b, i) => { const el = document.createElement('button'); el.className = b.pri ? 'pri' : ''; el.innerHTML = L(b.label) + (b.cost ? ` <span class="mono" style="color:var(--gold2)">${fmt(b.cost)}</span>` : ''); el.onclick = () => pick(i); $('m-btns').appendChild(el); });
   $('modal').classList.add('on');
 }
 function pick(i) {
   const b = cur.buttons[i];
   if (b.cost && b.cost > gameState.butce) { playSound('siren'); toast('Yetersiz hazine bütçesi!'); return; }
   const c = cur; cur = null; playSound('click');
-  b.fn && b.fn(); if (!cur) nextModal();
+  b.fn && b.fn(); saveGame(); if (!cur) nextModal();
 }
 function info(title, body, tag, fn) { modal({ tag, title, body, buttons: [{ label: 'Tamam', pri: 1, fn }] }); }
 
 /* ---- Haber akışı ---- */
 function addNews(t) {
-  const g = gameState; newsLog.unshift(`<div><b>[${g.year}. Yıl / ${MONTHS[g.month - 1]}]</b> ${t}</div>`); newsLog = newsLog.slice(0, 80);
-  $('eko').textContent = t; if (tab === 'log') renderPanel();
+  const g = gameState; newsLog.unshift(`<div><b>[${g.year}. Yıl / ${MONTHS[g.month - 1]}]</b> ${L(t)}</div>`); newsLog = newsLog.slice(0, 80); g.log = newsLog;
+  $('eko').textContent = L(t); if (tab === 'log') renderPanel();
 }
 
 /* ---- Arayüz ---- */
@@ -1049,16 +1088,17 @@ function updateUI() {
     }
     prev[k] = v;
   });
-  const r = CAREER_KADEMELER[g.rankLevel], tm = totalMonths(), left = Math.max(0, r.reqMonths - tm), last = g.rankLevel >= CAREER_KADEMELER.length - 1;
+  const r = CAREER_KADEMELER[g.rankLevel], tm = totalMonths(), left = Math.max(0, Math.max(r.reqMonths, g.rankSince + 12) - tm), retire = 85 - tm, last = g.rankLevel >= CAREER_KADEMELER.length - 1;
+  $('xp').style.width = (last ? Math.min(100, tm / 84 * 100) : Math.max(0, Math.min(100, 100 - left / 12 * 100))) + '%';
   $('rank').textContent = r.rankTitle; $('loc').textContent = r.location;
   $('budget').textContent = fmt(g.butce);
   const net = calcNet(); $('net').textContent = (net >= 0 ? '+' : '−') + fmt(Math.abs(net)).slice(0) + ' /ay'; $('net').style.color = net >= 0 ? 'var(--ok)' : 'var(--bad)';
   $('time').textContent = `${g.year}. Yıl · ${MONTHS[g.month - 1]}`;
-  $('prog').textContent = last ? 'Emeklilik: ' + Math.max(0, 84 - tm) + ' ay' : (left > 0 ? 'Terfiye ' + left + ' ay' : 'Terfi bekleniyor');
+  $('prog').textContent = last || retire <= left ? 'Emeklilik: ' + Math.max(0, retire) + ' ay' : (left > 0 ? 'Terfiye ' + left + ' ay' : 'Terfi bekleniyor');
   $('req').textContent = last ? '' : 'Şart: Devlet ≥%60 · Sayıştay <%50';
   $('auditflag').style.display = g.sayistay >= 70 ? 'block' : 'none';
   $('slots').innerHTML = [0, 1, 2].map(i => `<s class="${i <= g.slot ? 'on' : ''}"></s>`).join('');
-  if (tab !== 'harita') renderPanel();
+  renderPanel();
 }
 function calcNet() {
   const g = gameState; let n = CAREER_KADEMELER[g.rankLevel].baseIncome * DIFFS[g.diff].inc;
@@ -1073,69 +1113,197 @@ function renderPanel() {
   cancelAnimationFrame(mapRaf);
   TABS.forEach(([k]) => $('t-' + k).classList.toggle('on', k === tab));
   const g = gameState, p = $('panel'), can = c => g.butce >= c;
-  if (tab === 'direktif') p.innerHTML = '<div class="grid2">' + POLICIES.map(([k, n, d, c]) => `<div class="box split"><div><b>${n}</b><small>${d} · ${c}</small></div><button class="btn ${g.policies[k] ? 'on' : ''}" onclick="togglePolicy('${k}')">${g.policies[k] ? 'AKTİF' : 'PASİF'}</button></div>`).join('') + '</div>';
-  else if (tab === 'kadro') p.innerHTML = '<div class="grid2">' + g.departmentHeads.map(h => `<div class="box"><b>${h.title}</b><small>${h.name}</small><div class="split mono" style="font-size:11px;margin:8px 0"><span style="color:#a89cff">Liyakat %${h.liyakat}</span><span style="color:#d98bea">Siyasi bağ %${h.siyaset}</span></div><button class="btn full" ${can(20000) ? '' : 'disabled'} onclick="reassignHead('${h.id}')">Kadro değiştir (₺20.000)</button></div>`).join('') + '</div>';
-  else if (tab === 'ihale') p.innerHTML = '<div class="grid2">' + g.megaProjects.map(j => `<div class="box"><b>${j.title}</b><small style="color:var(--ok)">Fayda: ${j.benefit}</small><div class="split" style="margin-top:8px"><span class="mono" style="color:var(--gold2)">${fmt(j.cost)}</span>${j.built ? '<span class="badge on">Tamamlandı</span>' : `<button class="btn gold" ${can(j.cost) ? '' : 'disabled'} onclick="buildProject('${j.id}')">İhaleye çık</button>`}</div></div>`).join('') + '</div>';
-  else if (tab === 'kabul') { const c = currentPetition; p.innerHTML = !c ? '' : `<div class="box"><div class="split"><b>${c.who}</b><span class="mono" style="color:var(--gold2)">${fmt(c.cost)}</span></div><p style="margin:10px 0;color:#cbd3ea">“${c.quote}”</p>${petitionHandled ? '<small>Bu ayki kabul günü tamamlandı. Yeni ziyaretçiler gelecek ay gelecek.</small>' : `<div class="split"><button class="btn ok" style="flex:1" ${can(c.cost) ? '' : 'disabled'} onclick="resolvePetition(true)">Onayla</button><button class="btn" style="flex:1" onclick="resolvePetition(false)">Reddet / Ertele</button></div>`}</div>`; }
+  if (tab === 'direktif') p.innerHTML = directivePanel() + '<div class="grid2">' + POLICIES.map(([k, n, d, c]) => `<div class="box split"><div><b>${n}</b><small>${d} · ${c}</small></div><button class="btn ${g.policies[k] ? 'on' : ''}" onclick="togglePolicy('${k}')">${g.policies[k] ? 'AKTİF' : 'PASİF'}</button></div>`).join('') + '</div>';
+  else if (tab === 'kadro') p.innerHTML = (ensureInvest(), `<b style="display:block;margin-bottom:8px">Yatırım takibi: ${g.invest.filter(v => v.p < 100).length} süren, ${g.invest.filter(v => v.p >= 100).length} biten, ${g.invest.filter(v => v.late && v.p < 100).length} geciken</b>`) + mudurListesi(can);
+  else if (tab === 'ihale') p.innerHTML = '<div class="grid2">' + g.megaProjects.map(j => `<div class="box"><b>${j.title}</b><small>${L(headOf(j).title)}</small><small style="display:block;color:var(--ok)">${j.benefit}</small><div class="split" style="margin-top:8px"><span class="mono" style="color:var(--gold2)">${fmt(price(j))}</span>${j.built ? '<span class="badge on">Tamamlandı</span>' : j.ready ? `<button class="btn gold" onclick="buildProject('${j.id}')">İhaleye çık</button>` : `<button class="btn" onclick="visitAgency('${j.id}')">Kurumu ziyaret et (₺3.000)</button>`}</div></div>`).join('') + '</div>';
+  else if (tab === 'kabul') { const v = g.visitors || []; p.innerHTML = `<b style="display:block;margin-bottom:8px">Bekleyen: ${v.filter(x => !x.done).length} / ${v.length}</b><div class="grid2">` + v.map((c, i) => `<div class="box"><div class="split"><b>${i + 1}. ${L(c.who)}</b><span class="mono" style="color:var(--gold2)">${fmt(c.cost)}</span></div><p style="margin:8px 0;color:#cbd3ea">“${L(c.quote)}”</p>${c.done ? `<small>✓ ${c.done}</small>` : `<div class="split" style="gap:6px"><button class="btn ok" style="flex:1" ${can(c.cost) ? '' : 'disabled'} onclick="resolvePetition(${i},'ok')">Onayla</button><button class="btn" style="flex:1" onclick="resolvePetition(${i},'later')">Havale</button><button class="btn" style="flex:1" onclick="resolvePetition(${i},'no')">Reddet</button></div>`}</div>`).join('') + '</div>'; }
+  else if (tab === 'protokol') { const pr = protoState(); p.innerHTML = '<b style="display:block">Göreve başlama protokolü</b><small style="color:var(--mut)">Önce hoş geldin ziyaretini kabul et, sonra iade-i ziyarete çık. Parti başkanlarına iade-i ziyaret yapılmaz.</small><div class="grid2" style="margin-top:8px">' + PROTOKOL.map(([n, min], i) => g.rankLevel < min ? '' : `<div class="box split"><b>${L(n)}</b>${!pr.came[i] ? `<button class="btn" onclick="welcome(${i})">Hoş geldin: kabul et</button>` : isParty(i) ? '<span class="badge on">Kabul edildi</span>' : pr.back[i] ? '<span class="badge on">İade edildi</span>' : `<button class="btn gold" onclick="visit(${i})">İade-i ziyaret (₺2.000)</button>`}</div>`).join('') + '</div>'; }
   else if (tab === 'harita') {
-    const m = g.map; p.innerHTML = `<div class="split" style="margin-bottom:8px"><b style="font-size:13px">Bölge Sevk Haritası</b><span class="mono" style="font-size:11px;color:${m ? 'var(--bad)' : 'var(--ok)'}">${m ? '🚨 ' + m.type : 'Sakin'}</span></div><canvas id="cv"></canvas><div class="grid2" style="margin-top:10px;grid-template-columns:repeat(3,1fr)">${['AFAD', 'Emniyet', 'Jandarma'].map(u => `<button class="btn" ${m && can(15000) ? '' : 'disabled'} onclick="dispatchUnit('${u}')">${u}<br><small class="mono">₺15.000</small></button>`).join('')}</div><small style="display:block;margin-top:8px;color:var(--mut)">Müdahale edilmeyen olay ay sonunda büyür (kriz +4).</small>`;
+    p.innerHTML = `<div class="split" style="margin-bottom:8px"><b>Acil Durum Koordinasyon Merkezi</b><span class="mono" style="font-size:11px;color:${g.incidents.length ? 'var(--bad)' : 'var(--ok)'}">${g.incidents.length ? g.incidents.length + ' açık vaka' : 'Bölge sakin'}</span></div><canvas id="cv" style="display:block;width:100%;height:auto;aspect-ratio:1/1.08;max-height:560px;border-radius:14px;touch-action:none;cursor:grab"></canvas><div style="display:flex;gap:6px;margin-top:6px"><button class="btn" onclick="zoomMap(1.35)" aria-label="Yakınlaştır">＋</button><button class="btn" onclick="zoomMap(.74)" aria-label="Uzaklaştır">－</button><button class="btn" onclick="zoomMap(0)">Tümü</button><button class="btn" onclick="alanAcik = !alanAcik; drawMap()">Alanlar</button></div><div class="mono" style="font-size:11px;color:var(--mut);margin:8px 0">Bugün hazır ekip: ${Object.keys(UNITS).map(u => u + ' ' + (2 - (g.used[u] || 0))).join(' | ')}</div>` + g.incidents.map((m, i) => `<div class="box" style="margin-bottom:8px;border-left:4px solid ${SEV[m.sev][1]}"><div class="split"><b>${i + 1}. ${m.type}</b><span class="mono" style="font-size:11px;color:${SEV[m.sev][1]}">${SEV[m.sev][0]}</span></div><small onclick="focusCase(${m.no})">Vaka ${m.no} · ${m.place} · <u>haritada göster</u></small>${m.go ? `<small style="display:block;color:var(--gold2)">${m.go.u} ekibi yolda…</small>` : `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${Object.keys(UNITS).map(u => `<button class="btn" ${(g.used[u] || 0) < 2 && can(15000) ? '' : 'disabled'} onclick="dispatchUnit(${m.no},'${u}')">${u} <small>${eta(m, u)} dk</small></button>`).join('')}</div>`}</div>`).join('') + '<small style="color:var(--mut)">Her sevk ₺15.000. Doğru birim vakayı hızla kapatır. Açık kalan vaka ay sonunda büyür.</small>' + areaPanel() + crisisPanel();
     drawMap();
   }
   else if (tab === 'ajanda') {
     const row = (n, v) => `<div class="g" style="margin-bottom:8px"><div class="row"><span>${n}</span><span>%${Math.round(v)}</span></div><div class="bar"><div style="width:${v}%;background:#5b8def"></div></div></div>`;
-    p.innerHTML = `<div class="grid2"><div class="box"><b style="margin-bottom:8px">İlişkiler</b>${row('Belediye Başkanı', g.rel.belediye)}${row('Milletvekili', g.rel.mv)}${row('Emniyet Müdürü', g.rel.emniyet)}${row('İçişleri Bakanlığı', g.rel.bakanlik)}</div><div class="box"><b>Ziyaretler ${g.miniUsed ? '(bu ay yapıldı)' : '(ayda 1)'}</b><div class="grid2" style="margin-top:8px;grid-template-columns:1fr 1fr">${MINIS.map((m, i) => `<button class="btn" ${g.miniUsed || !can(m.c) ? 'disabled' : ''} onclick="doMini(${i})">${m.n}<br><small class="mono">${fmt(m.c)}</small></button>`).join('')}</div></div></div><div class="box" style="margin-top:10px"><b style="margin-bottom:6px">Rozetler ${g.badges.length}/${BADGES.length}</b>${BADGES.map(b => `<span class="badge ${g.badges.includes(b.id) ? 'on' : ''}" title="${b.d}">${b.n}</span>`).join('')}<small style="display:block;margin-top:6px">Rozete dokunup koşulu görmek için üzerine gelin: kazanılmamışlar gri.</small></div>`;
+    p.innerHTML = `<div class="grid2"><div class="box"><b style="margin-bottom:8px">İlişkiler</b>${row('Belediye Başkanı', g.rel.belediye)}${row('Milletvekili', g.rel.mv)}${row('Emniyet Müdürü', g.rel.emniyet)}${row('İçişleri Bakanlığı', g.rel.bakanlik)}</div><div class="box"><b>Ziyaretler ${g.miniUsed ? '(bu ay yapıldı)' : '(ayda 1)'}</b><div class="grid2" style="margin-top:8px;grid-template-columns:1fr 1fr">${MINIS.map((m, i) => `<button class="btn" ${g.miniUsed || !can(m.c) ? 'disabled' : ''} onclick="doMini(${i})">${m.n}<br><small class="mono">${fmt(m.c)}</small></button>`).join('')}</div></div></div><div class="box" style="margin-top:10px"><b style="margin-bottom:6px">Rozetler ${g.badges.length}/${BADGES.length}</b>${BADGES.map(b => `<span class="badge ${g.badges.includes(b.id) ? 'on' : ''}" title="${L(b.d)}" onclick="toast(this.title)">${L(b.n)}</span>`).join('')}<small style="display:block;margin-top:6px">Koşulunu görmek için rozete dokun. Gri olanlar henüz kazanılmadı.</small></div>`;
   }
   else p.innerHTML = `<div class="log">${newsLog.join('') || 'Henüz kayıt yok.'}</div>`;
 }
 
-/* ---- Harita (oran tabanlı koordinat: boyut hatası yok) ---- */
-function drawMap() {
-  const cv = $('cv'); if (!cv) return;
-  const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; cv.width = r.width * d; cv.height = r.height * d;
-  const x = cv.getContext('2d'); x.scale(d, d); const W = r.width, H = r.height, t = Date.now() / 1000;
-  x.fillStyle = '#08102a'; x.fillRect(0, 0, W, H);
-  x.strokeStyle = '#13204a'; x.lineWidth = 1; for (let i = 0; i < W; i += 28) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, H); x.stroke(); } for (let j = 0; j < H; j += 28) { x.beginPath(); x.moveTo(0, j); x.lineTo(W, j); x.stroke(); }
-  x.strokeStyle = '#1d4e89'; x.lineWidth = 10; x.beginPath(); x.moveTo(0, H * .78); x.bezierCurveTo(W * .3, H * .55, W * .6, H * .95, W, H * .6); x.stroke();
-  x.strokeStyle = '#2a3a6e'; x.lineWidth = 3; [[0, .3, 1, .4], [.45, 0, .55, 1], [.15, 1, .8, 0]].forEach(l => { x.beginPath(); x.moveTo(l[0] * W, l[1] * H); x.lineTo(l[2] * W, l[3] * H); x.stroke(); });
-  x.fillStyle = '#d4a94c'; x.fillRect(W * .5 - 7, H * .5 - 7, 14, 14); x.fillStyle = '#9aa7cc'; x.font = '10px Inter,sans-serif'; x.fillText('Hükümet Konağı', W * .5 + 12, H * .5 + 4);
-  const m = gameState.map;
-  if (m) { const px = m.x * W, py = m.y * H, pr = 10 + 10 * ((Math.sin(t * 4) + 1) / 2);
-    x.fillStyle = 'rgba(229,72,77,.25)'; x.beginPath(); x.arc(px, py, pr, 0, 7); x.fill(); x.fillStyle = '#e5484d'; x.beginPath(); x.arc(px, py, 7, 0, 7); x.fill();
-    x.fillStyle = '#fff'; x.font = '600 11px Inter,sans-serif'; x.textAlign = px > W * .65 ? 'right' : 'left'; x.fillText(m.type, px + (px > W * .65 ? -14 : 14), py + 4); x.textAlign = 'left'; }
-  if (tab === 'harita') mapRaf = requestAnimationFrame(drawMap);
+/* ---- Harekât haritası ---- */
+const UNITS = { AFAD: 'kriz', Emniyet: 'asayis', Jandarma: 'asayis', 'İtfaiye': 'kriz', '112': 'halk' };
+const VAKA = { 'Fabrika Yangını': ['İtfaiye', '112'], 'Heyelan': ['AFAD', 'Jandarma'], 'Trafik Kazası': ['112', 'Emniyet'], 'Kayıp Çocuk Araması': ['Jandarma', 'AFAD'], 'Su Baskını': ['AFAD', 'İtfaiye'], 'Gaz Sızıntısı': ['İtfaiye', 'AFAD'], 'Gösteri / Yol Kapatma': ['Emniyet', 'Jandarma'], 'Köy Kavgası': ['Jandarma', '112'], 'Orman Yangını': ['İtfaiye', 'AFAD'] };
+const SEV = [null, ['DÜŞÜK', '#e0a93b'], ['YÜKSEK', '#f08a3c'], ['KRİTİK', '#e5484d']];
+const YERLER = [['Çınarlı Mah.', .43, .44], ['Yeni Mah.', .58, .42], ['Çarşı Merkez', .52, .47], ['Bağlar Mah.', .55, .58], ['Sanayi Sitesi', .67, .52], ['Yaylacık Köyü', .15, .16], ['Dereboyu Köyü', .2, .74], ['Gölbaşı Köyü', .46, .88], ['Karaağaç Köyü', .83, .15], ['Pınarbaşı Köyü', .89, .77], ['Taşlıca Köyü', .08, .46], ['Kavaklı Köyü', .72, .82]];
+const eta = (m, u) => Math.round(4 + Math.hypot(m.x - .5, m.y - .5) * 40 + Object.keys(UNITS).indexOf(u) * 2);
+const WORLD = 1100, view = { x: .5, y: .5, z: 0 };
+let terrain = null;
+function buildTerrain() {
+  const c = document.createElement('canvas'); c.width = c.height = WORLD; const x = c.getContext('2d');
+  let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const blob = (a, b, r, col) => { x.fillStyle = col; x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); };
+  const path = (pts, col, w) => { x.strokeStyle = col; x.lineWidth = w; x.lineJoin = x.lineCap = 'round'; x.beginPath(); x.moveTo(pts[0][0] * WORLD, pts[0][1] * WORLD); for (let i = 1; i < pts.length; i++) x.lineTo(pts[i][0] * WORLD, pts[i][1] * WORLD); x.stroke(); };
+  x.fillStyle = '#4d5a37'; x.fillRect(0, 0, WORLD, WORLD);
+  const tarla = ['#6f7a3f', '#8a8350', '#5d6b35', '#9a8a5c', '#54663a', '#7c6a48'];
+  for (let i = 0; i < 520; i++) { x.save(); x.translate(rnd() * WORLD, rnd() * WORLD); x.rotate(rnd() * .6 - .3); const w = 20 + rnd() * 60, h = 14 + rnd() * 45; x.fillStyle = tarla[i % 6]; x.fillRect(0, 0, w, h); x.fillStyle = 'rgba(0,0,0,.08)'; for (let k = 3; k < h; k += 5) x.fillRect(0, k, w, 1); x.restore(); }
+  [[.08, .08, 190], [.93, .35, 150], [.06, .93, 160], [.35, .2, 90]].forEach(([a, b, r]) => { for (let i = 0; i < r * 5; i++) { const t = rnd() * 7, d = Math.sqrt(rnd()) * r; const px = a * WORLD + Math.cos(t) * d, py = b * WORLD + Math.sin(t) * d; blob(px + 2, py + 3, 5, 'rgba(0,0,0,.25)'); blob(px, py, 3 + rnd() * 4, ['#223d22', '#2c4a28', '#365530'][i % 3]); } });
+  for (let i = 0; i < 260; i++) { const px = (.62 + rnd() * .38) * WORLD, py = rnd() * .1 * WORLD; blob(px + 6, py + 7, 14, 'rgba(0,0,0,.18)'); blob(px, py, 8 + rnd() * 10, ['#8c7a62', '#a39277', '#6f604e'][i % 3]); }
+  blob(.38 * WORLD, .92 * WORLD, 48, '#1f4b57'); blob(.34 * WORLD, .94 * WORLD, 36, '#1f4b57');
+  path([[0, .6], [.16, .67], [.3, .63], [.45, .69], [.6, .66], [.76, .72], [.86, .66], [1, .68]], '#6b7650', 24);
+  path([[0, .6], [.16, .67], [.3, .63], [.45, .69], [.6, .66], [.76, .72], [.86, .66], [1, .68]], '#25525e', 13);
+  path([[0, .36], [.27, .43], [.5, .5], [.72, .53], [1, .46]], '#55554f', 10); path([[0, .36], [.27, .43], [.5, .5], [.72, .53], [1, .46]], '#d8d2b8', 1);
+  YERLER.forEach(([n, a, b], i) => {
+    const mid = [(a + .5) / 2 + (i % 2 ? .04 : -.04), (b + .5) / 2]; path([[.5, .5], mid, [a, b]], '#b9a982', i < 5 ? 5 : 3);
+    const count = i < 5 ? 110 : 30, spread = i < 5 ? 55 : 30;
+    for (let k = 0; k < count; k++) { const px = a * WORLD + (rnd() - .5) * spread * 2, py = b * WORLD + (rnd() - .5) * spread * 1.6, w = 5 + rnd() * (n === 'Sanayi Sitesi' ? 14 : 5); x.fillStyle = 'rgba(0,0,0,.35)'; x.fillRect(px + 2, py + 2, w, 6); x.fillStyle = n === 'Sanayi Sitesi' ? '#b9c0c4' : ['#a8533c', '#b8674a', '#cfc7b4', '#8f8a80'][k % 4]; x.fillRect(px, py, w, 6); }
+  });
+  return c;
 }
+function focusCase(no) { const m = gameState.incidents.find(v => v.no === no); if (!m) return; view.z = Math.max(view.z, .8); view.x = m.x; view.y = m.y; drawMap(); $('cv').scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+function zoomMap(f) { view.z = f ? Math.max(.28, Math.min(1.8, view.z * f)) : 0; drawMap(); }
 function rollMapIncident() {
-  const g = gameState;
-  if (g.map) { g.kriz += 4; g.halk -= 2; addNews(`[HARİTA] "${g.map.type}" müdahale edilmediği için büyüdü.`); g.map = null; }
-  if (Math.random() < 0.5) { g.map = { x: .12 + Math.random() * .76, y: .15 + Math.random() * .7, type: MAP_INCIDENTS[Math.floor(Math.random() * MAP_INCIDENTS.length)] }; addNews(`[HARİTA] Yeni olay: ${g.map.type}. Sevk haritasından müdahale edin.`); }
+  const g = gameState; g.used = {};
+  g.incidents.forEach(m => { g.kriz += m.sev * 2; g.halk -= 1; m.sev = Math.min(3, m.sev + 1); delete m.dir; addNews(`[HARİTA] ${m.place}: ${m.type} müdahale bekliyor.`); });
+  for (let n = Math.floor(Math.random() * 3); n > 0 && g.incidents.length < 4; n--) {
+    const free = YERLER.filter(y => !g.incidents.some(m => m.place === y[0])), y = free[Math.floor(Math.random() * free.length)], types = Object.keys(VAKA), type = types[Math.floor(Math.random() * types.length)];
+    g.incidents.push({ no: ++g.caseNo, type, place: y[0], x: y[1], y: y[2], sev: 1 + Math.floor(Math.random() * 3) }); addNews(`[HARİTA] Yeni vaka: ${y[0]}, ${type}.`);
+  }
 }
-function dispatchUnit(u) {
-  const g = gameState; if (!g.map) return toast('Aktif harita olayı yok.'); if (g.butce < 15000) return toast('Yetersiz bütçe!');
-  g.butce -= 15000; applyFx(u === 'AFAD' ? { kriz: -10 } : u === 'Emniyet' ? { asayis: 7, kriz: -6 } : { asayis: 5, kriz: -8, halk: 1 });
-  addNews(`[SEVK] ${u} ekipleri "${g.map.type}" bölgesine sevk edildi.`); g.map = null; playSound('stamp_approved'); updateUI(); renderPanel(); saveGame();
+function dispatchUnit(no, u) {
+  const g = gameState, m = g.incidents.find(v => v.no === no); if (!m || m.go || (g.used[u] || 0) >= 2) return; if (g.butce < 15000) return toast('Yetersiz bütçe!');
+  g.butce -= 15000; g.used[u] = (g.used[u] || 0) + 1; m.go = { u, bas: g.clock || 480, sure: eta(m, u) }; playSound('siren'); updateUI(); saveGame();
+}
+function arrive(no) {
+  const g = gameState, m = g.incidents.find(v => v.no === no); if (!m || !m.go) return;
+  const u = m.go.u, k = VAKA[m.type].indexOf(u); delete m.go;
+  m.sev -= k === 0 ? 3 : k === 1 ? 2 : 0;
+  if (m.sev <= 0) { g.incidents = g.incidents.filter(v => v !== m); applyFx({ [UNITS[u]]: UNITS[u] === 'kriz' ? -4 : 4, halk: 1 }); addNews(`[SEVK] Vaka ${no} kapatıldı: ${m.place}, ${m.type} (${u}).`); toast(`Vaka ${no} kapatıldı`); }
+  else { addNews(`[SEVK] ${u} olay yerinde: ${m.type} sürüyor.`); toast(k < 0 ? `${u} bu vaka için yetersiz kaldı` : 'Vaka küçüldü, takviye gerekli'); }
+  updateUI(); saveGame();
+}
+
+/* ---- Müdürlükler, yatırımlar ---- */
+[['jandarma','İlçe Jandarma Komutanı','Hakan Aksoy'],['tarim','İlçe Tarım ve Orman Müdürü','Selin Yıldız'],['muftu','İlçe Müftüsü','Yusuf Arslan'],['nufus','İlçe Nüfus Müdürü','Derya Koç'],['mal','İlçe Mal Müdürü','Okan Aydın'],['tapu','Tapu Müdürü','Nihal Er'],['genclik','İlçe Gençlik ve Spor Müdürü','Emre Kurt'],['sosyal','İlçe Sosyal Hizmet Merkezi Müdürü','Gül Özkan'],['afad','İlçe AFAD Sorumlusu','Serkan Polat'],['yazi','İlçe Yazı İşleri Müdürü','Pınar Güneş'],['cevre','İlçe Çevre ve Şehircilik Müdürü','Tolga Acar'],['kultur','İlçe Kültür ve Turizm Müdürü','Aslı Tan']].forEach(([id, title, name], i) => gameState.departmentHeads.push({ id, title, name, liyakat: 40 + (i * 17) % 50, siyaset: 25 + (i * 23) % 60 }));
+const YENI = [['okul','egitim','24 Derslikli Okul',450000,{halk:8,personel:5}],['sulama','tarim','Sulama Göleti ve Kanalları',600000,{ekonomi:10,halk:4}],['spor','genclik','Gençlik Merkezi ve Spor Salonu',300000,{halk:7,asayis:3}],['konak','mal','Yeni Hükümet Konağı',900000,{devlet:12,personel:4}],['karakol','jandarma','Jandarma Karakol Binası',400000,{asayis:10}],['lojistik','afad','AFAD Lojistik Deposu',250000,{kriz:-10}],['yol','cevre','Köy Yolları ve Köprüler',550000,{halk:6,ekonomi:6}],['sevgi','sosyal','Huzurevi ve Bakım Merkezi',350000,{halk:9,medya:3}],['muze','kultur','Kültür Merkezi ve Müze',380000,{medya:8,ekonomi:4}]];
+YENI.forEach(([id, agency, title, cost, fx]) => { gameState.megaProjects.push({ id, agency, title, cost, built: false, benefit: Object.entries(fx).map(([k, v]) => `${METRICS.find(m => m[0] === k)[1]} ${v > 0 ? '+' : ''}${v}`).join(', ') }); PROJ_FX[id] = fx; });
+Object.entries({ osb: 'mal', hastane: 'saglik', baraj: 'tarim' }).forEach(([id, a]) => gameState.megaProjects.find(j => j.id === id).agency = a);
+const BASE = JSON.parse(JSON.stringify({ departmentHeads: gameState.departmentHeads, megaProjects: gameState.megaProjects }));
+/* Eski kayıtlara yeni müdürlük ve yatırımları ekler */
+function upgrade() { gameState.incidents.forEach(m => { const y = YERLER.find(v => v[0] === m.place); if (y) { m.x = y[1]; m.y = y[2]; } }); Object.keys(BASE).forEach(k => { gameState[k] = BASE[k].map(b => ({ ...b, ...gameState[k].find(x => x.id === b.id) })); }); }
+const headOf = j => gameState.departmentHeads.find(h => h.id === j.agency);
+const price = (j, f = 1) => Math.round(j.cost * f * (headOf(j).liyakat >= 70 ? .9 : 1));
+function agencyVisit(p) {
+  const j = gameState.megaProjects[p.i], h = headOf(j);
+  modal({ tag: 'Kurum Ziyareti', title: h.title, body: `${h.name} makamınıza geldi: “${j.title} için ihale dosyasının hazırlanmasını arz ediyorum.”`, buttons: [{ label: 'Dosyayı hazırlat', fn: () => { done(p); j.ready = true; addNews(`[İHALE] ${j.title} dosyası ihaleye hazır.`); updateUI(); } }, { label: 'Sonraki döneme bırak', fn: () => { done(p); addNews(`[İHALE] ${j.title} ertelendi.`); updateUI(); } }] });
+}
+function queueAgency() {
+  const g = gameState, c = g.megaProjects.map((j, i) => [j, i]).filter(([j]) => !j.built && !j.ready);
+  if (c.length && Math.random() < .6 && !g.pending.some(x => x.type === 'agency')) openPop(queuePop('agency', c[Math.floor(Math.random() * c.length)][1]));
+}
+function visitAgency(id) {
+  const g = gameState, j = g.megaProjects.find(x => x.id === id); if (!j || j.ready || j.built) return; if (g.butce < 3000) return toast('Yetersiz bütçe!');
+  g.butce -= 3000; j.ready = true; applyFx({ personel: 1 }); addNews(`[İHALE] ${headOf(j).title} makamında ziyaret edildi; ${j.title} dosyası hazır.`); updateUI(); saveGame();
+}
+
+/* ---- Olaya özel direktifler ---- */
+const VDIR = { 'Fabrika Yangını': ['Çevredeki binaları tahliye ettir', 'OSB yönetimini kriz masasına çağır'], 'Heyelan': ['Riskli haneleri boşalt', 'İl Özel İdare iş makinelerini sevk et'], 'Trafik Kazası': ['Yolu kontrollü trafiğe kapat', 'Hastaneye hazırlık talimatı ver'], 'Kayıp Çocuk Araması': ['Arama alanını genişlet', 'Muhtar ve gönüllüleri aramaya kat'], 'Su Baskını': ['Tahliye pompalarını sevk et', 'Geçici barınma alanı aç'], 'Gaz Sızıntısı': ['Gaz akışını kestir', 'Mahalleyi boşalt'], 'Gösteri / Yol Kapatma': ['Heyetle diyalog kur', 'Alternatif güzergah aç'], 'Köy Kavgası': ['İhtiyar heyetlerini uzlaşmaya çağır', 'Jandarma asayiş noktası kur'], 'Orman Yangını': ['Yangın şeridi açtır', 'Yakın köyleri tahliyeye hazırla'] };
+const EDIR = [[/Asayiş|Güvenlik|Maç|Gösteri/, [['Emniyet ve jandarmaya ek tedbir talimatı', 8000, { asayis: 3 }], ['Muhtarlardan bilgi akışı iste', 0, { asayis: 1 }]]], [/Afet|Altyapı|Kış|Yangın/, [['AFAD koordinasyon merkezini topla', 8000, { kriz: -3 }], ['Kurumlardan saatlik rapor iste', 0, { kriz: -1 }]]], [/Sağlık/, [['Sağlık Müdürlüğüne saha ekibi talimatı', 8000, { halk: 3 }], ['Durum raporu iste', 0, { personel: 1 }]]], [/Eğitim|Okul|Gençlik|Sınav/, [['Milli Eğitime yerinde inceleme talimatı', 5000, { halk: 2, personel: 1 }], ['Okul aile birliklerini dinlet', 0, { halk: 1 }]]], [/./, [['İlgili müdürlükten inceleme raporu iste', 3000, { devlet: 2 }], ['Basın bilgilendirmesi yaptır', 0, { medya: 2 }]]]];
+const dirKey = () => totalMonths() + '-' + gameState.slot;
+const edir = () => EDIR.find(d => d[0].test(gameState.cur.tag))[1];
+function eventDirective(i) {
+  const g = gameState; if (!g.cur || g.dirKey === dirKey()) return; const [t, c, fx] = edir()[i]; if (g.butce < c) return toast('Yetersiz bütçe!');
+  g.butce -= c; g.dirKey = dirKey(); applyFx(fx); const o = eventOfficer(); logOrder(`${o.title} ${o.name}`, t, 0, fx); addNews(`[DİREKTİF] ${g.cur.title}: ${t}.`); playSound('stamp_approved'); toast('Direktif iletildi'); updateUI(); saveGame();
+}
+function caseDirective(no, i) {
+  const g = gameState, m = g.incidents.find(v => v.no === no); if (!m || m.dir || m.go) return; if (g.butce < 8000) return toast('Yetersiz bütçe!');
+  const t = VDIR[m.type][i]; g.butce -= 8000; logOrder(BIRIM[VAKA[m.type][i]], `${m.place}: ${t}`, 0, {}); m.dir = true; m.sev--; applyFx(i ? { halk: 2 } : { devlet: 2 }); if (m.sev <= 0) g.incidents = g.incidents.filter(v => v !== m);
+  addNews(`[DİREKTİF] ${m.place}, ${m.type}: ${t}.${m.sev <= 0 ? ' Vaka kapatıldı.' : ''}`); playSound('stamp_approved'); toast('Direktif iletildi'); updateUI(); saveGame();
+}
+/* ---- Müdürlük yatırımları ---- */
+const YATIRIM = { emniyet: ['Kent güvenlik kamera ağı|Polis merkezi onarımı', 'asayis'], sydv: ['Aşevi yenileme|Sosyal market kurulumu', 'halk'], saglik: ['Aile sağlığı merkezi|Acil servis tadilatı', 'halk'], egitim: ['Okul güçlendirme|Pansiyon onarımı', 'personel'], jandarma: ['Karakol onarımı|Kırsal devriye araç alımı', 'asayis'], tarim: ['Hayvan pazarı düzenlemesi|Sulama hattı bakımı', 'ekonomi'], muftu: ['Kur’an kursu onarımı|Cami bakım programı', 'halk'], nufus: ['Dijital arşiv|Hizmet salonu yenileme', 'devlet'], mal: ['Kamu taşınmaz envanteri|Vezne ve arşiv yenileme', 'devlet'], tapu: ['Tapu arşivinin taranması|Kadastro güncellemesi', 'ekonomi'], genclik: ['Halı saha yapımı|Yüzme havuzu onarımı', 'halk'], sosyal: ['Çocuk destek merkezi|Engelsiz yaşam atölyesi', 'halk'], afad: ['Erken uyarı sirenleri|Konteyner ve çadır stoku', 'kriz'], yazi: ['Evrak takip sistemi|Vatandaş başvuru masası', 'devlet'], cevre: ['Atık toplama noktaları|Riskli yapı taraması', 'kriz'], kultur: ['Tarihi çeşme restorasyonu|Turizm yönlendirme tabelaları', 'medya'] };
+function newInvest(head, n) {
+  const [names, k] = YATIRIM[head], budget = 100000 + Math.floor(Math.random() * 12) * 25000;
+  return { head, n, title: names.split('|')[n] || names.split('|')[0] + ' (2. etap)', budget: budget * (1 + gameState.rankLevel), p: Math.floor(Math.random() * (70 - n * 25)), late: false, fx: { [k]: k === 'kriz' ? -1 : 1 } };
+}
+function ensureInvest() {
+  const g = gameState; if (g.invRank !== g.rankLevel) { g.invRank = g.rankLevel; g.invest = []; }
+  Object.keys(YATIRIM).forEach(h => [0, 1, 2].forEach(n => { if (!g.invest.some(v => v.head === h && v.n === n)) g.invest.push(newInvest(h, n)); }));
+}
+function tickInvest() {
+  ensureInvest();
+  gameState.invest.filter(v => v.p < 100).forEach(v => {
+    v.late = Math.random() < (head(v.head).liyakat >= 70 ? .08 : .25);
+    if (v.late) return addNews(`[YATIRIM] ${v.title} gecikiyor.`);
+    v.p = Math.min(100, v.p + 8 + Math.round(head(v.head).liyakat / 10));
+    if (v.p === 100) { karne().biten++; applyFx(v.fx); addNews(`[YATIRIM] ${v.title} tamamlandı.`); }
+  });
+}
+function inspectInvest(i) {
+  const g = gameState, v = g.invest[i]; if (!v || v.p >= 100 || v.seen === totalMonths()) return; if (g.butce < 3000) return toast('Yetersiz bütçe!');
+  g.butce -= 3000; v.seen = totalMonths(); v.late = false; v.p = Math.min(99, v.p + 6); addNews(`[DENETİM] ${v.title} yerinde incelendi.`); playSound('click'); updateUI(); saveGame();
+}
+const acikMudur = new Set();
+function mudurListesi(can) {
+  const g = gameState, isler = id => g.invest.filter(v => v.head === id && v.p < 100), gec = id => isler(id).filter(v => v.late).length;
+  return '<div class="grid2" style="align-items:start">' + [...g.departmentHeads].sort((a, b) => gec(b.id) - gec(a.id)).map(h => {
+    const n = gec(h.id), k = isler(h.id).length;
+    const durum = n ? `<span style="color:var(--bad)">⚠ ${n} yatırım gecikiyor</span>` : k ? `${k} yatırım sürüyor` : '✓ Yatırımlar tamam';
+    return `<details class="box" ${acikMudur.has(h.id) ? 'open' : ''} ontoggle="acikMudur[this.open ? 'add' : 'delete']('${h.id}')" ${n ? 'style="border-left:4px solid var(--bad)"' : ''}><summary style="cursor:pointer"><b style="display:inline">${L(h.title)}</b><small>${h.name} · ${durum}</small></summary><div class="split mono" style="font-size:11px;margin:8px 0"><span style="color:#a89cff">Liyakat %${h.liyakat}</span><span style="color:#d98bea">Siyasi bağ %${h.siyaset}</span></div><button class="btn full" ${can(20000) && !h.changed ? '' : 'disabled'} onclick="reassignHead('${h.id}')">${h.changed ? 'Yeni atama yapıldı' : 'Kadro değiştir (₺20.000)'}</button>${investList(h.id)}</details>`;
+  }).join('') + '</div>';
+}
+function investList(id) {
+  return gameState.invest.map((v, i) => v.head !== id ? '' : `<div style="margin-top:8px;border-top:1px solid var(--line);padding-top:6px"><b style="font-size:12px">${v.title}</b><small>${v.p >= 100 ? 'Tamamlandı' : v.late ? '<span style="color:var(--bad)">Gecikmede</span>' : 'Devam ediyor'} · %${v.p} · Harcanan ${fmt(v.budget * v.p / 100)} / ${fmt(v.budget)}</small><div class="xp"><div style="width:${v.p}%"></div></div>${v.p < 100 && v.seen !== totalMonths() ? `<button class="btn" onclick="inspectInvest(${i})">Yerinde denetle (₺3.000)</button>` : ''}</div>`).join('');
+}
+
+/* ---- Görevlilere emirler ---- */
+const GOREV = { emniyet: ['Okul ve çarşı çevresinde denetimi artır', { asayis: 5 }], jandarma: ['Kırsalda yol ve asayiş kontrolü yap', { asayis: 5 }], sydv: ['İhtiyaç sahibi haneleri yeniden tespit et', { halk: 5 }], saglik: ['Köylerde sağlık taraması düzenle', { halk: 4, kriz: -2 }], egitim: ['Okulların eksik raporunu çıkar ve gider', { personel: 4, halk: 2 }], tarim: ['Üretici kayıt ve hasar çalışması yürüt', { ekonomi: 5 }], muftu: ['Taziye ve sosyal dayanışma programı yürüt', { halk: 3 }], nufus: ['Bekleyen nüfus işlemlerini erit', { halk: 3, devlet: 2 }], mal: ['Harcama kalemlerini denetle', { sayistay: -6 }], tapu: ['Tapu randevu yığılmasını çöz', { ekonomi: 3, halk: 2 }], genclik: ['Yaz spor okulları aç', { halk: 3, asayis: 2 }], sosyal: ['Yaşlı ve engelli hane ziyaretleri yap', { halk: 4, medya: 2 }], afad: ['Toplanma alanlarını ve depoyu denetle', { kriz: -6 }], yazi: ['Cevaplanmayan dilekçeleri sonuçlandır', { devlet: 4, halk: 2 }], cevre: ['Kaçak döküm ve yapı denetimi yap', { kriz: -3, devlet: 2 }], kultur: ['Tanıtım ve kültür programı hazırla', { medya: 4, ekonomi: 2 }] };
+const head = id => gameState.departmentHeads.find(h => h.id === id);
+const BIRIM = { AFAD: 'İlçe AFAD Sorumlusu', Emniyet: 'İlçe Emniyet Müdürü', Jandarma: 'İlçe Jandarma Komutanı', 'İtfaiye': 'İtfaiye Amiri', '112': '112 Acil Sağlık Sorumlusu' };
+const eventOfficer = () => head(/Asayiş|Güvenlik|Maç|Gösteri/.test(gameState.cur.tag) ? 'emniyet' : /Afet|Altyapı|Kış|Yangın/.test(gameState.cur.tag) ? 'afad' : /Sağlık/.test(gameState.cur.tag) ? 'saglik' : /Eğitim|Okul|Gençlik|Sınav/.test(gameState.cur.tag) ? 'egitim' : 'yazi');
+function logOrder(to, text, left, fx) { const g = gameState; g.orders.unshift({ to, text, left, total: left || 1, fx, when: `${g.year}. Yıl ${MONTHS[g.month - 1]}` }); g.orders = g.orders.filter((o, i) => o.left > 0 || i < 20); }
+function giveOrder(id) {
+  const g = gameState, h = head(id); if (g.isGameOver || g.orders.some(o => o.id === id && o.left > 0)) return; if (g.butce < 10000) return toast('Yetersiz bütçe!');
+  g.butce -= 10000; const [text, fx] = GOREV[id], months = h.liyakat >= 70 ? 1 : 2;
+  logOrder(`${h.title} ${h.name}`, text, months, fx); g.orders[0].id = id;
+  addNews(`[EMİR] ${h.title} ${h.name}: ${text}.`); playSound('stamp_approved'); toast('Emir tebliğ edildi'); updateUI(); saveGame();
+}
+function tickOrders() {
+  gameState.orders.filter(o => o.left > 0).forEach(o => { if (--o.left === 0) { applyFx(o.fx); addNews(`[TEKMİL] ${o.to}: “${o.text}” emri yerine getirildi.`); } });
+}
+function directivePanel() {
+  const g = gameState, btn = (call, who, text, extra) => `<button class="btn full" style="margin-top:6px;text-align:left" onclick="${call}"><small>${L(who)}</small><br>${L(text)}${extra}</button>`;
+  let h = '<b style="display:block;margin-bottom:6px">Olaya özel emirler</b>';
+  if (g.cur) { const o = eventOfficer(); h += `<div class="box" style="margin-bottom:8px"><b>Masadaki dosya: ${L(g.cur.title)}</b>${g.dirKey === dirKey() ? '<small>Emir tebliğ edildi. Kararını dosya üzerinden ver.</small>' : edir().map(([t, c], i) => btn(`eventDirective(${i})`, `${o.title} ${o.name}`, t, c ? ` (${fmt(c)})` : '')).join('')}</div>`; }
+  h += g.incidents.map(m => `<div class="box" style="margin-bottom:8px;border-left:4px solid ${SEV[m.sev][1]}"><b>${m.type} · ${m.place}</b>${m.dir || m.go ? `<small>${m.go ? 'Ekip yolda.' : 'Bu ayki emir verildi.'}</small>` : VDIR[m.type].map((t, i) => btn(`caseDirective(${m.no},${i})`, BIRIM[VAKA[m.type][i]], t, ' (₺8.000)')).join('')}</div>`).join('');
+  h += '<b style="display:block;margin:10px 0 6px">Makamdan görev emri (₺10.000)</b><small style="color:var(--mut)">Liyakati %70 ve üzeri görevli 1 ayda, diğerleri 2 ayda sonuçlandırır.</small><div class="grid2" style="margin-top:6px">' + g.departmentHeads.map(d => { const a = g.orders.find(o => o.id === d.id && o.left > 0); return `<div class="box"><b>${L(d.title)}</b><small>${d.name} · Liyakat %${d.liyakat}</small><div style="margin:6px 0">${GOREV[d.id][0]}</div>${a ? `<span class="badge on">İşlemde: ${a.left} ay kaldı</span>` : `<button class="btn full" onclick="giveOrder('${d.id}')">Emir ver</button>`}</div>`; }).join('') + '</div>';
+  h += '<b style="display:block;margin:10px 0 6px">Emir takip defteri</b><div class="box">' + (g.orders.slice(0, 20).map(o => `<div style="padding:6px 0;border-bottom:1px solid var(--line)"><b>${L(o.text)}</b><small>${L(o.to)} · ${o.when} · ${o.left > 0 ? 'Sürüyor' : 'Yerine getirildi'}</small><div class="xp"><div style="width:${Math.round(100 * (1 - o.left / o.total))}%"></div></div></div>`).join('') || '<small>Henüz emir verilmedi.</small>') + '</div>';
+  return h + '<b style="display:block;margin:10px 0 6px">Sürekli tedbirler</b>';
 }
 
 /* ---- Direktif / kadro / ihale / kabul günü ---- */
 function togglePolicy(k) { gameState.policies[k] = !gameState.policies[k]; playSound('click'); updateUI(); saveGame(); }
 function reassignHead(id) {
-  const g = gameState, h = g.departmentHeads.find(x => x.id === id); if (!h) return; if (g.butce < 20000) return toast('Yetersiz bütçe!');
-  g.butce -= 20000; h.liyakat = Math.min(100, h.liyakat + 20); h.siyaset = Math.max(0, h.siyaset - 15); g.personel = clamp(g.personel + 5);
+  const g = gameState, h = g.departmentHeads.find(x => x.id === id); if (!h || h.changed) return; if (g.butce < 20000) return toast('Yetersiz bütçe!');
+  g.butce -= 20000; h.changed = true; h.name = ['Kemal Aydın','Elif Şahin','Burak Öztürk','Zeynep Arslan','Murat Doğan','Ece Yalçın'][g.departmentHeads.indexOf(h) % 6]; h.liyakat = Math.min(100, h.liyakat + 20); h.siyaset = Math.max(0, h.siyaset - 15); g.personel = clamp(g.personel + 5);
   addNews(`[KADRO] ${h.title} kadrosu yenilendi. Liyakat arttı.`); updateUI(); saveGame();
 }
 function buildProject(id) {
-  const g = gameState, j = g.megaProjects.find(p => p.id === id); if (!j || j.built) return; if (g.butce < j.cost) return toast('Yetersiz bütçe!');
-  g.butce -= j.cost; j.built = true; applyFx(PROJ_FX[id]); addNews(`[YATIRIM] ${j.title} ihalesi tamamlandı, temeli atıldı!`); playSound('promote'); updateUI(); saveGame();
+  const g = gameState, j = g.megaProjects.find(p => p.id === id); if (!j || j.built || !j.ready) return;
+  const firm = (label, f, fx, note) => ({ label: `${label} <small>${note}</small>`, cost: price(j, f), fn: () => { if (j.built) return; g.butce -= price(j, f); j.built = true; ensureInvest(); g.invest.push({ head: j.agency, n: 2, title: j.title, budget: price(j, f), p: 0, late: false, fx: {} }); applyFx(PROJ_FX[id]); applyFx(fx); addNews(`[YATIRIM] ${j.title} ihale edildi (${label}).`); playSound('promote'); updateUI(); } });
+  modal({ tag: 'İhale Komisyonu', title: j.title, body: 'Üç teklif değerlendirmeye alındı.', buttons: [firm('X İnşaat', .85, { sayistay: 8 }, 'Ucuz, denetim riski'), firm('Y Yapı', 1, {}, 'Dengeli'), firm('Z Mühendislik', 1.15, { halk: 3, medya: 3 }, 'Pahalı, kaliteli'), { label: 'İptal', fn: () => {} }] });
 }
+const EK = [['Eğitim Sendikası','Atamalar eksik, öğretmenler iki okula birden yetişiyor.',40000,'personel'],['Sağlık Sendikası','Nöbet odaları ve güvenlik yetersiz.',45000,'personel'],['İşçi Sendikası','Taşeron işçilerin ödemeleri gecikiyor.',55000,'ekonomi'],['Ticaret ve Sanayi Odası','Yatırımcı için yol ve altyapı istiyoruz.',90000,'ekonomi'],['Ziraat Odası','Don zararı için destek bekliyoruz.',60000,'ekonomi'],['Mahalle Gençleri (Kalabalık Grup)','Halı sahamız yok, sokakta kalıyoruz.',50000,'asayis']].map(([who,quote,cost,k]) => ({ who, quote, cost, yes: { halk: 6, [k]: 6 }, no: { halk: -4, [k]: -4 }, newsYes: 'Talep karşılandı.', newsNo: 'Talep reddedildi.' }));
+const third = fx => Object.fromEntries(Object.entries(fx).map(([k, v]) => [k, Math.sign(v) * Math.max(1, Math.round(Math.abs(v) / 3))]));
 function newPetition() {
-  const pool = PETITIONS.filter(p => (p.minRank || 0) <= gameState.rankLevel); let p;
-  do { p = pool[Math.floor(Math.random() * pool.length)]; } while (pool.length > 1 && currentPetition && p.who === currentPetition.who);
-  currentPetition = { ...p, cost: scaleCost(p.cost) }; petitionHandled = false;
+  const pool = shuffle(PETITIONS.concat(EK).filter(p => (p.minRank || 0) <= gameState.rankLevel));
+  const party = 'ABC'[Math.floor(Math.random() * 3)], parti = { who: party + ' Partisi ' + (Math.random() < .5 ? 'İl' : 'İlçe') + ' Başkanı', quote: 'Teşkilatımıza ulaşan yol ve hizmet taleplerine öncelik verilmesini istiyoruz.', cost: 60000, yes: { siyaset: 9, sayistay: 6 }, no: { siyaset: -6 } };
+  gameState.visitors = [parti, ...pool.slice(0, 11)].map(p => ({ ...p, cost: scaleCost(p.cost), yes: third(p.yes), no: third(p.no), done: '' }));
 }
-function resolvePetition(ok) {
-  const g = gameState, p = currentPetition; if (!p || petitionHandled) return;
-  if (ok) { if (g.butce < p.cost) return toast('Yetersiz bütçe!'); g.butce -= p.cost; applyFx(p.yes); addNews(`[KABUL GÜNÜ] ${p.who}: ${p.newsYes}`); playSound('stamp_approved'); }
-  else { applyFx(p.no); addNews(`[KABUL GÜNÜ] ${p.who}: ${p.newsNo}`); playSound('stamp_rejected'); }
-  petitionHandled = true; updateUI(); saveGame();
+function resolvePetition(i, act) {
+  const g = gameState, p = g.visitors[i]; if (!p || p.done || g.isGameOver) return;
+  if (act === 'ok') { if (g.butce < p.cost) return toast('Yetersiz bütçe!'); g.butce -= p.cost; applyFx(p.yes); p.done = 'Onaylandı'; playSound('stamp_approved'); }
+  else if (act === 'no') { applyFx(p.no); p.done = 'Reddedildi'; playSound('stamp_rejected'); }
+  else { p.done = 'İlgili müdürlüğe havale edildi'; playSound('click'); }
+  addNews(`[KABUL GÜNÜ] ${p.who}: ${p.done}.`); updateUI(); saveGame();
 }
 function doMini(i) {
   const g = gameState, m = MINIS[i]; if (g.miniUsed || g.isGameOver) return; if (g.butce < m.c) return toast('Yetersiz bütçe!');
@@ -1144,42 +1312,89 @@ function doMini(i) {
   playSound('click'); updateUI(); saveGame();
 }
 
+/* ---- Protokol ziyaretleri ---- */
+const PROTOKOL = [['Belediye Başkanı',0,'belediye'],['İlçe Jandarma Komutanı',0,'emniyet'],['Cumhuriyet Başsavcısı',0,'bakanlik'],['İlçe Emniyet Müdürü',0,'emniyet'],['İlçe Müftüsü',0],['Garnizon Komutanı',0,'bakanlik'],['A Partisi İlçe Başkanı',0,'mv'],['B Partisi İlçe Başkanı',0,'mv'],['C Partisi İlçe Başkanı',0,'mv'],['Ticaret ve Sanayi Odası Başkanı',0],['Üniversite Rektörü',3],['Baro Başkanı',3],['A Partisi İl Başkanı',0,'mv'],['B Partisi İl Başkanı',0,'mv'],['C Partisi İl Başkanı',0,'mv']];
+function protoState() { const g = gameState; if (!g.proto || g.proto.rank !== g.rankLevel || !g.proto.came) g.proto = { rank: g.rankLevel, came: {}, back: {} }; return g.proto; }
+const isParty = i => /Partisi/.test(PROTOKOL[i][0]);
+function protoFx(i, n) { const r = PROTOKOL[i][2], fx = { devlet: 1 }; if (r) fx['rel_' + r] = n; applyFx(fx); }
+function welcome(i) {
+  const pr = protoState(); if (pr.came[i] || gameState.isGameOver) return;
+  pr.came[i] = 1; protoFx(i, 2); addNews(`[PROTOKOL] ${PROTOKOL[i][0]} hoş geldin ziyaretinde bulundu.`); playSound('click'); updateUI(); saveGame();
+}
+function visit(i) {
+  const pr = protoState(); if (!pr.came[i] || pr.back[i] || isParty(i) || gameState.isGameOver) return; if (gameState.butce < 2000) return toast('Yetersiz bütçe!');
+  gameState.butce -= 2000; pr.back[i] = 1; protoFx(i, 5); addNews(`[PROTOKOL] ${PROTOKOL[i][0]} makamına iade-i ziyarette bulunuldu.`); playSound('stamp_approved'); updateUI(); saveGame();
+}
+
 /* ---- Rozet / özet / basın / gece / müfettiş / anlık olay ---- */
 function checkBadges() { BADGES.forEach(b => { if (!gameState.badges.includes(b.id) && b.f(gameState)) { gameState.badges.push(b.id); addNews(`[ROZET] "${b.n}" rozetini kazandın!`); toast('🏅 Yeni rozet: ' + b.n); playSound('promote'); } }); }
 function openPress() {
   const g = gameState; if (g.pressUsed) return toast('Bu ay basın toplantısı zaten yapıldı.');
   const R = ['Anadolu Ajansı', 'Yerel Gazete', 'TV Muhabiri'][Math.floor(Math.random() * 3)];
   modal({ tag: 'Basın Odası', title: R + ' Muhabiri', body: '“Efendim, ilçedeki iddialar ve kriz bütçesi hakkında kamuoyuna ne açıklamak istersiniz?”', buttons: [
-    { label: '“Tüm birimler görevinin başında, iddialar asılsızdır.”', fn: () => { g.pressUsed = true; applyFx({ devlet: 5, medya: -4 }); addNews('[BASIN] Mülki amir iddiaları reddetti.'); updateUI(); } },
-    { label: '“Soruşturmayı bizzat yürütüyorum, şeffaflıktan taviz yok.”', fn: () => { g.pressUsed = true; applyFx({ medya: 8, halk: 5 }); addNews('[BASIN] Mülki amir şeffaflık sözü verdi.'); updateUI(); } },
+    { label: '“Tüm birimler görevinin başında, iddialar asılsızdır.” <small style="color:var(--mut)">Devlet +5 · Medya −4</small>', fn: () => { g.pressUsed = true; applyFx({ devlet: 5, medya: -4 }); addNews('[BASIN] Mülki amir iddiaları reddetti.'); updateUI(); } },
+    { label: '“Soruşturmayı bizzat yürütüyorum, şeffaflıktan taviz yok.” <small style="color:var(--mut)">Medya +8 · Halk +5</small>', fn: () => { g.pressUsed = true; applyFx({ medya: 8, halk: 5 }); addNews('[BASIN] Mülki amir şeffaflık sözü verdi.'); updateUI(); } },
     { label: 'Vazgeç', fn: () => {} }] });
 }
-function nightCall() {
-  const n = NIGHT_INCIDENTS[Math.floor(Math.random() * NIGHT_INCIDENTS.length)]; playSound('siren');
-  const run = o => () => { if (o.cost) gameState.butce -= Math.min(o.cost, gameState.butce); applyFx(o.effects); addNews('[GECE KRİZİ] ' + n.news); updateUI(); };
-  modal({ tag: 'Gece Nöbeti · 03:14', title: n.title, body: n.desc, buttons: [{ label: n.good.text, fn: run(n.good) }, { label: n.bad.text, fn: run(n.bad) }] });
+/* Bekleyen pencereler kayda yazılır; sayfa yenilense de kaybolmaz */
+function queuePop(type, i) { const p = { type, i }; gameState.pending.push(p); return p; }
+function done(p) { gameState.pending = gameState.pending.filter(x => x !== p); }
+function openPop(p) { if (!gameState.isGameOver && gameState.pending.includes(p)) ({ night: nightCall, inspector, instant: showInstant, iade: done, agency: agencyVisit })[p.type](p); }
+function nightCall(p) {
+  const n = NIGHT_INCIDENTS[p.i]; playSound('siren');
+  const run = o => () => { done(p); if (o.cost) gameState.butce -= o.cost; applyFx(o.effects); addNews('[GECE KRİZİ] ' + n.news); updateUI(); };
+  modal({ tag: 'Gece Nöbeti · 03:14', title: n.title, body: n.desc, buttons: [{ label: n.good.text.replace(/ \(₺[\d,]+\)$/, ''), cost: n.good.cost, fn: run(n.good) }, { label: n.bad.text, fn: run(n.bad) }] });
 }
-function inspector() {
+function inspector(p) {
   playSound('siren');
   modal({ tag: 'Teftiş Kurulu Başkanlığı', title: 'Mülki İdare Müfettişi Geldi!', body: '“Sayın Âmirim, yüksek Sayıştay riski üzerine makamınızı teftişe geldik. Tüm evrak ve kayıt defterlerini masaya çıkarın.”', buttons: [
-    { label: 'Tüm hesapları şeffafça aç', fn: () => { applyFx({ sayistay: -30, siyaset: -10 }); addNews('[TEFTİŞ] Teftiş tamamlandı, Sayıştay riski temizlendi.'); updateUI(); } },
-    { label: 'Ek süre iste, siyasi bağlantıları ara', cost: 50000, fn: () => { gameState.butce -= 50000; applyFx({ sayistay: 15 }); addNews('[TEFTİŞ] Müfettişten ek süre istendi.'); updateUI(); } }] });
+    { label: 'Tüm hesapları şeffafça aç <small style="color:var(--mut)">Sayıştay −30 · Siyasi denge −10</small>', fn: () => { done(p); applyFx({ sayistay: -30, siyaset: -10 }); addNews('[TEFTİŞ] Teftiş tamamlandı, Sayıştay riski temizlendi.'); updateUI(); } },
+    { label: 'Ek süre iste, siyasi bağlantıları ara <small style="color:var(--mut)">Sayıştay +15</small>', cost: 50000, fn: () => { done(p); gameState.butce -= 50000; applyFx({ sayistay: 15 }); addNews('[TEFTİŞ] Müfettişten ek süre istendi.'); updateUI(); } }] });
 }
-function showInstant() {
-  if (gameState.isGameOver || cur || mq.length) return;
-  const e = INSTANTS[Math.floor(Math.random() * INSTANTS.length)];
-  const run = (i) => () => { const c = i ? e.cb : e.ca; gameState.butce -= c; applyFx(i ? e.eb : e.ea); addNews(`[ANLIK] ${e.t}: ${i ? e.b : e.a}`); playSound('stamp_approved'); updateUI(); };
+function showInstant(p) {
+  const e = INSTANTS[p.i];
+  const run = (i) => () => { done(p); const c = i ? e.cb : e.ca; gameState.butce -= c; applyFx(i ? e.eb : e.ea); addNews(`[ANLIK] ${e.t}: ${i ? e.b : e.a}`); playSound('stamp_approved'); updateUI(); };
   modal({ tag: '⚡ Anlık Olay', title: e.t, body: e.d, buttons: [{ label: e.a, cost: e.ca, fn: run(0) }, { label: e.b, cost: e.cb, fn: run(1) }] });
 }
 
 /* ---- Karar akışı ---- */
 function loadNextEvent() {
-  if (gameState.isGameOver) return; const e = pickNextEvent(); if (!e) return; currentEvent = e; locked = false;
-  $('tag').textContent = `${['Sabah', 'Öğle', 'Akşam'][gameState.slot]} · ${e.tag}`; $('urg').textContent = 'Aciliyet: ' + e.urgency; $('src').textContent = 'Makam: ' + e.source;
-  $('title').textContent = e.title; $('desc').textContent = e.desc; $('stamp').classList.remove('on');
-  $('opts').innerHTML = ''; e.options.forEach(o => { const b = document.createElement('button'); b.className = 'opt'; b.innerHTML = `<span></span><span class="c ${o.cost ? '' : 'free'}">${o.cost ? fmt(o.cost) : 'Ücretsiz'}</span>`; b.firstChild.textContent = o.text; b.onclick = () => handleDecision(o); $('opts').appendChild(b); });
-  updateUI();
+  if (gameState.isGameOver) return; const e = gameState.cur || pickNextEvent(); if (!e) return; currentEvent = gameState.cur = e; locked = false;
+  $('tag').textContent = L(`${['Sabah', 'Öğle', 'Akşam'][gameState.slot]} · ${e.tag}`); $('urg').textContent = 'Aciliyet: ' + e.urgency; $('src').textContent = L('Makam: ' + e.source);
+  $('title').textContent = L(e.title); $('desc').textContent = L(e.desc); $('stamp').classList.remove('on'); const pp = $('stamp').parentNode; if (pp) { pp.classList.remove('in'); void pp.offsetWidth; pp.classList.add('in'); }
+  $('opts').innerHTML = ''; e.options.forEach(o => { const b = document.createElement('button'); b.className = 'opt'; b.innerHTML = `<span></span><span class="c ${o.cost ? '' : 'free'}">${o.cost ? fmt(o.cost) : 'Ücretsiz'}</span>`; b.firstChild.textContent = L(o.text); b.onclick = () => toggleOpt(e, o, b); b.setAttribute('aria-pressed', 'false'); $('opts').appendChild(b); });
+  picked = []; const ok = document.createElement('button'); ok.className = 'confirm'; ok.id = 'ok'; ok.onclick = confirmOpts; $('opts').appendChild(ok); refreshOk();
+  updateUI(); saveGame();
 }
+/* ---- Çoklu seçim ---- */
+let picked = [];
+const ZIT = { V_PAZARCI: [[0, 1]], A_MITING: [[0, 1]], K_GUV2: [[0, 1]] };
+/* Ücretsiz ve olumsuz sonuçlu seçenekler (yok say, ertele vb.) tek başına uygulanır */
+const alone = o => !o.cost && Object.entries(o.effects).some(([k, v]) => ['halk', 'medya', 'asayis', 'devlet', 'personel'].includes(k) ? v < 0 : k === 'kriz' && v > 0);
+function toggleOpt(e, o, b) {
+  if (locked) return;
+  const set = (p, on) => { p.b.classList.toggle('sel', on); p.b.setAttribute('aria-pressed', String(on)); };
+  const at = picked.findIndex(p => p.o === o);
+  if (at >= 0) set(picked.splice(at, 1)[0], false);
+  else {
+    const n = e.options.indexOf(o);
+    const clash = p => alone(o) || alone(p.o) || (ZIT[e.id] || []).some(z => z.includes(n) && z.includes(e.options.indexOf(p.o)));
+    const out = picked.filter(clash); if (out.length) toast('Bu seçenekler birlikte uygulanamaz.');
+    out.forEach(p => set(p, false)); picked = picked.filter(p => !out.includes(p)); picked.push({ o, b }); set({ b }, true);
+  }
+  playSound('click'); refreshOk();
+}
+function combine(list) {
+  const effects = {};
+  list.forEach((o, i) => Object.entries(o.effects).forEach(([k, v]) => { const good = k === 'kriz' || k === 'sayistay' ? v < 0 : v > 0; effects[k] = (effects[k] || 0) + (good ? v * [1, .7, .5][i] : v); }));
+  Object.keys(effects).forEach(k => effects[k] = Math.round(effects[k]));
+  return { cost: list.reduce((a, o) => a + o.cost, 0), effects, press: list.map(o => o.press).filter(Boolean).join(' '), follow: (list.find(o => o.follow) || {}).follow };
+}
+function refreshOk() {
+  const ok = $('ok'), cost = picked.reduce((a, p) => a + p.o.cost, 0); ok.disabled = !picked.length;
+  ok.textContent = picked.length ? `Kararı onayla: ${picked.length} tedbir, ${cost ? fmt(cost) : 'ücretsiz'}` : 'Bir veya birkaç tedbir seç';
+}
+function confirmOpts() { if (picked.length) handleDecision(combine(picked.map(p => p.o))); }
 function handleDecision(o) {
   const g = gameState; if (g.isGameOver || locked) return;
   if (o.cost > g.butce) { playSound('siren'); return toast('Yetersiz hazine bütçesi!'); }
@@ -1188,9 +1403,11 @@ function handleDecision(o) {
   if (o.follow && Math.random() < .6) g.chainedEventsQueue.push(o.follow);
   g.stats.decisions++;
   if (o.effects && o.effects.halk <= -5 && currentEvent && !currentEvent.id.startsWith('G_') && g.promises.length < 5) g.promises.push({ t: currentEvent.title, due: totalMonths() + 3 + Math.floor(Math.random() * 4) });
-  g.slot = (g.slot + 1) % 3; if (g.slot === 0) monthTick();
+  gunIlerle();
+  g.cur = null;
+  const ip = !g.isGameOver && Math.random() < .4 ? queuePop('instant', Math.floor(Math.random() * INSTANTS.length)) : null;
   checkBadges(); updateUI(); saveGame();
-  setTimeout(() => { loadNextEvent(); if (Math.random() < .4) setTimeout(showInstant, 500); }, 750);
+  setTimeout(() => { loadNextEvent(); if (ip) setTimeout(() => openPop(ip), 500); }, 750);
 }
 
 /* ---- Aylık döngü ---- */
@@ -1198,7 +1415,8 @@ function monthTick() {
   const g = gameState; g.butce += calcNet();
   if (g.policies.devriye) g.asayis += 1.5; if (g.policies.asevi) g.halk += 2; if (g.policies.okul) g.personel += 1.5; if (g.policies.tasarruf) g.sayistay -= 2.5;
   g.month++; if (g.month > 12) { g.month = 1; g.year++; addNews(`[MALİ YIL BAŞI] ${g.year}. hizmet yılına girildi.`); }
-  rollMapIncident(); newPetition();
+  if ((g.visitors || []).filter(x => !x.done).length > 6) { g.halk -= 2; addNews('[KABUL GÜNÜ] Görüşülemeyen heyetler sitem etti.'); }
+  rollMapIncident(); newPetition(); queueAgency(); tickOrders(); tickInvest();
   g.kriz += DIFFS[g.diff].kriz;
   if (g.rel.belediye < 20) { g.butce -= 30000; addNews('[SİYASET] Belediye başkanı ortak projelere kaynak ayırmadı (−₺30.000).'); }
   if (g.rel.belediye > 75) { g.butce += 25000; addNews('[SİYASET] Belediye başkanı ortak projeye katkı yaptı (+₺25.000).'); }
@@ -1211,7 +1429,7 @@ function monthTick() {
   g.miniUsed = false; g.pressUsed = false;
   METRICS.forEach(m => g[m[0]] = clamp(g[m[0]])); g.butce = Math.max(0, g.butce);
   checkCareer();
-  if (!g.isGameOver) { if (g.sayistay >= 70 && Math.random() < .5) inspector(); if (Math.random() < .18) setTimeout(nightCall, 300); }
+  if (!g.isGameOver) { if (g.sayistay >= 70 && Math.random() < .5) openPop(queuePop('inspector')); if (Math.random() < .18) { const p = queuePop('night', Math.floor(Math.random() * NIGHT_INCIDENTS.length)); setTimeout(() => openPop(p), 300); } }
 }
 function checkCareer() {
   const g = gameState;
@@ -1219,9 +1437,9 @@ function checkCareer() {
   if (g.kriz >= 95) return gameOver('Kriz Yönetimi Yetersizliği', 'Kamu düzeni bozulmaları engellenemediği için görevden alındınız.');
   if (g.halk <= 0) return gameOver('Halk Güveninin Çöküşü', 'Halk memnuniyeti tükendiği için görevden alındınız.');
   const r = CAREER_KADEMELER[g.rankLevel], tm = totalMonths();
-  if (g.rankLevel >= 4 && tm >= 84 && !g.ended) { g.ended = true; g.isGameOver = true; try { localStorage.removeItem(SAVE_KEY); } catch (e) {} return modal({ tag: 'Başarılı Kariyer', title: 'Emeklilik', body: 'Büyükşehir Valisi olarak 7 yılı tamamladın.\n\n' + summaryText(), buttons: [{ label: 'Yeni oyun', pri: 1, fn: () => location.reload() }] }, true); }
-  if (tm >= r.reqMonths && g.rankLevel < 4) {
-    if (g.devlet >= 60 && g.sayistay < 50) { g.rankLevel++; const n = CAREER_KADEMELER[g.rankLevel]; playSound('promote'); info('Valiler Kararnamesi Yayımlandı!', `Üstün hizmetleriniz neticesinde ${n.rankTitle} makamına atandınız.\n\nYeni görev yeriniz: ${n.location}.`, 'Terfi'); addNews(`[TERFİ] ${n.rankTitle} · ${n.location}`); }
+  if (tm > 84 && !g.ended) { g.ended = true; g.isGameOver = true; g.pending = []; try { localStorage.removeItem(SAVE_KEY); } catch (e) {} return modal({ tag: 'Kariyer Tamamlandı', title: 'Emeklilik', body: '7 yıllık mülki idare kariyerini ' + r.rankTitle + ' olarak tamamladın.\n\n' + summaryText(), buttons: [{ label: 'Yeni oyun', pri: 1, fn: () => location.reload() }] }, true); }
+  if (tm >= r.reqMonths && tm - g.rankSince >= 12 && g.rankLevel < 4) {
+    if (g.devlet >= 60 && g.sayistay < 50) { g.rankLevel++; g.rankSince = tm; const n = CAREER_KADEMELER[g.rankLevel]; playSound('promote'); info('Valiler Kararnamesi Yayımlandı!', `Üstün hizmetleriniz neticesinde ${n.rankTitle} makamına atandınız.\n\nYeni görev yeriniz: ${n.location}.\n\nProtokol sekmesinde hoş geldin ziyaretleri sizi bekliyor.`, 'Terfi'); addNews(`[TERFİ] ${n.rankTitle} · ${n.location}`); }
     else if (!g.hintShown || g.hintShown !== tm) { g.hintShown = tm; addNews('[KARİYER] Terfi süresi doldu ama şartlar sağlanmadı: Devlet Saygınlığı ≥%60 ve Sayıştay Riski <%50 olmalı.'); }
   }
 }
@@ -1240,364 +1458,346 @@ function showStart() {
   <button onclick="startGame('kolay')">Kolay<small>Bol bütçe, düşük baskı</small></button><button onclick="startGame('normal')">Normal<small>Dengeli görev</small></button><button onclick="startGame('zor')">Doğu Görevi<small>Kıt bütçe, sürekli kriz baskısı</small></button></div>`;
   document.body.appendChild(o);
 }
+let confirmMode = null;
 function startGame(mode) {
-  if (mode === 'load') { const sv = loadSave(); if (sv) Object.assign(gameState, sv); }
+  const old = mode !== 'load' && loadSave();
+  if (old && !old.isGameOver && confirmMode !== mode) { confirmMode = mode; return toast('Kayıtlı oyun silinecek. Onaylamak için aynı düğmeye tekrar dokun.'); }
+  if (mode === 'load') { const sv = loadSave(); if (sv) Object.assign(gameState, sv); newsLog = gameState.log || []; upgrade(); }
   else { gameState.diff = mode; gameState.butce = DIFFS[mode].budget; try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
   if (gameState.rel.bakanlik === undefined) gameState.rel.bakanlik = 50;
   if (!gameState.map || typeof gameState.map.x !== 'number' || gameState.map.x > 1) gameState.map = null;
   gameState.activeMapIncident = null; $('start').remove();
-  buildGauges(); newPetition(); loadNextEvent(); renderPanel(); addNews('Mülki İdare Portalı aktif. Hayırlı olsun, Âmirim.');
+  buildGauges();
+  if (!gameState.visitors) newPetition();
+  loadNextEvent(); renderPanel(); gameState.pending.forEach(openPop); addNews('Mülki İdare Portalı aktif. Hayırlı olsun, Âmirim. Protokol sekmesinde hoş geldin ziyaretleri bekliyor.');
 }
 window.addEventListener('load', showStart);
 window.addEventListener('resize', () => { if (tab === 'harita') drawMap(); });
-</script><style>.cz{position:fixed;inset:0;z-index:40;background:#050a1cee;overflow:auto;padding:16px}.cz .box{max-width:560px;margin:auto}.cz .split{margin:8px 0}.ek select{width:100%;margin:4px 0;padding:6px;background:#0b1430;color:#fff;border:1px solid #2a3a6e}</style>
-<script>
-/* ===== 1) Bağlantılar ve denge ===== */
-const R=()=>CAREER_KADEMELER[gameState.rankLevel];
-scaleCost=b=>Math.round(b*R().baseIncome/350000/1000)*1000;
-const YER=['Merkez Mahalle','Yukarı Köy','Dere Mahallesi','Sanayi Bölgesi','Ova Köyü','Yayla Köyü'];
-const DERT=['Kanalizasyon','Köy yolu','Taşkın riski','Yangın riski','Sulama','Ulaşım ve sağlık'];
-function ensure(){const g=gameState;g.alloc=g.alloc||{yol:34,sosyal:33,guvenlik:33};g.yer=g.yer||YER.map((n,i)=>({n,d:DERT[i],v:20+i*7}));g.isler=g.isler||[]}
-const head=id=>gameState.departmentHeads.find(h=>h.id===id);
-const ALAN={asayis:'emniyet',halk:'sydv',personel:'egitim',kriz:'saglik'};
-const pick0=pickNextEvent;
-pickNextEvent=()=>{const e=pick0();const r=e&&{...e,options:e.options.map(o=>{const fx={...o.effects};let zayif;
- for(const k in ALAN){const h=head(ALAN[k]),iyi=k==='kriz'?fx[k]<0:fx[k]>0;if(iyi&&h.liyakat<60){fx[k]=Math.trunc(fx[k]*.6);zayif=h}}
- return{...o,cost:scaleCost(o.cost),effects:fx,press:zayif&&o.press?o.press+' ('+zayif.title+' işi ağırdan aldı.)':o.press}})};
- if(r&&r.options.every(o=>o.cost>gameState.butce))r.options.push({text:'Ödenek yok, dosyayı ertele',cost:0,effects:{halk:-4,devlet:-2}});return r};
-const net0=calcNet;
-calcNet=()=>{const g=gameState,b=R().baseIncome*DIFFS[g.diff].inc;return Math.round(net0()+b*((g.ekonomi-50)/250-.8))};
-const tick0=monthTick;
-monthTick=()=>{ensure();const g=gameState,a=g.alloc,fx={};const ek=(k,v)=>fx[k]=(fx[k]||0)+v;
- if(g.personel<35)ek('devlet',-3);if(g.siyaset<25)ek('rel_mv',-5);if(g.siyaset>75)ek('rel_bakanlik',3);
- if(g.asayis<35){ek('kriz',4);ek('halk',-2)}if(g.asayis>80)ek('kriz',-2);
- if(head('sydv').liyakat<60)ek('sayistay',2);g.departmentHeads.forEach(h=>{if(h.siyaset>70)ek('sayistay',.5)});
- if(g.policies.tasarruf){ek('halk',-3);ek('personel',-2)}
- ek('ekonomi',(a.yol-33)/8);ek('halk',(a.sosyal-33)/8);ek('asayis',(a.guvenlik-33)/8);
- applyFx(fx);
- g.isler=g.isler.filter(j=>{if(--j.kalan>0)return true;bitir(j);return false});
- g.yer.forEach(y=>{y.v=Math.min(100,y.v+4+Math.random()*7-(a.yol>45?2:0))});
- const y=g.yer.find(y=>y.v>=100);if(y){y.v=55;applyFx({halk:-6,kriz:8});addNews('[HARİTA] '+y.n+': ihmal krize dönüştü.');setTimeout(()=>masa(y.d==='Yangın riski'?1:y.d==='Taşkın riski'?0:2),900)}
- const r=g.rankLevel;tick0();
- if(g.rankLevel!==r){g.megaProjects.forEach(p=>p.built=false);g.isler=[];g.yer.forEach(y=>y.v=25+Math.random()*30);if(g.rankLevel>=3)g.departmentHeads.forEach(h=>h.title=h.title.replace('İlçe','İl'))}};
-/* ===== 2) Adım adım kriz masası ===== */
-const EKIP=['AFAD','İtfaiye','Sağlık','Kolluk'];
-const KRIZ=[['Sel baskını',[['Dere taştı, bodrumlarda mahsur kalanlar var.',[3,2,0,1]],['Köprü çatladı, trafik kilitlendi.',[2,0,1,3]],['Sular çekiliyor, salgın riski başladı.',[1,1,3,1]]]],
-['Fabrika yangını',[['Alevler depoya yaklaşıyor.',[1,4,1,0]],['Zehirli duman mahalleye iniyor.',[1,2,2,1]],['Yangın sönüyor, kalabalık kapıya yığıldı.',[0,2,1,3]]]],
-['Heyelan',[['Üç ev toprak altında.',[4,0,1,1]],['Yağış sürüyor, yamaç yeniden kayabilir.',[2,0,1,3]],['Tahliye edilenler barınak bekliyor.',[3,0,2,1]]]]];
-let kr=null;
-function masa(t){if(gameState.isGameOver||document.querySelector('.cz'))return;const el=document.createElement('div');el.className='cz';document.body.appendChild(el);kr={t,s:0,puan:0,k:[0,0,0,0],el,rapor:''};ciz()}
-function ciz(){const[ad,a]=KRIZ[kr.t],kalan=6-kr.k.reduce((x,y)=>x+y);
- kr.el.innerHTML=`<div class="box"><b>Kriz masası: ${ad}</b><small>Saat ${['02:00','02:30','03:00'][kr.s]} (aşama ${kr.s+1}/3)</small><p>${kr.rapor}</p><p><b>${a[kr.s][0]}</b></p>`+EKIP.map((e,i)=>`<div class="split"><span>${e}</span><span><button class="btn" aria-label="${e} azalt" onclick="ekip(${i},-1)">−</button> <b>${kr.k[i]}</b> <button class="btn" id="arti${i}" aria-label="${e} artır" onclick="ekip(${i},1)">+</button></span></div>`).join('')+`<small>Boşta ekip: ${kalan}</small><button class="btn on" id="ilerlet" onclick="ilerlet()">30 dakika ilerlet</button></div>`}
-function ekip(i,d){const top=kr.k.reduce((x,y)=>x+y);if(kr.k[i]+d<0||top+d>6)return;kr.k[i]+=d;ciz()}
-function ilerlet(){const need=KRIZ[kr.t][1][kr.s][1],top=need.reduce((x,y)=>x+y),kars=need.reduce((x,n,i)=>x+Math.min(n,kr.k[i]),0)/top;kr.puan+=kars/3;
- const eksik=EKIP.filter((e,i)=>kr.k[i]<need[i]);kr.rapor=eksik.length?'Sahadan: '+eksik.join(', ')+' yetersiz kaldı.':'Sahadan: durum kontrol altında.';
- if(++kr.s<3)return ciz();const p=kr.puan,m=scaleCost(30000);gameState.butce=Math.max(0,gameState.butce-m);
- applyFx(p>.8?{halk:6,devlet:5,kriz:-10,medya:4}:p>.55?{halk:1,kriz:-3}:{halk:-8,devlet:-6,kriz:10,medya:-8});
- const s=`${KRIZ[kr.t][0]}: ihtiyacın %${Math.round(p*100)} kadarı karşılandı. Harcama ${fmt(m)}.`;kr.el.remove();kr=null;addNews('[KRİZ MASASI] '+s);info('Kriz raporu',s,'Kriz masası');updateUI();saveGame()}
-/* ===== 3) Canlı harita ve 4) bütçe, ihale ===== */
-function cozum(i){const g=gameState,y=g.yer[i],c=scaleCost(60000);if(g.butce<c)return toast('Yetersiz bütçe!');g.butce-=c;y.v=Math.max(0,y.v-45);applyFx({halk:2});addNews('[HARİTA] '+y.n+': ekip gönderildi.');updateUI();renderPanel();saveGame()}
-function pay(k){const a=gameState.alloc,o=Object.keys(a).filter(x=>x!==k).sort((x,y)=>a[y]-a[x])[0];if(a[o]<10)return;a[k]+=10;a[o]-=10;renderPanel();saveGame()}
-const USUL=[['Açık ihale',5,0],['Belli istekliler arası',3,6],['Pazarlık (21/b)',1,20]];
-const FIRMA=[['Köklü Yapı (pahalı, sağlam)',1.2,.05],['Orta Ölçek A.Ş.',1,.2],['Yakın Çevre İnşaat (ucuz)',.75,.6]];
-function ihale(id){const g=gameState,p=g.megaProjects.find(x=>x.id===id),u=+$('u-'+id).value,f=+$('f-'+id).value,c=Math.round(scaleCost(p.cost)*FIRMA[f][1]);
- if(p.built||g.isler.some(j=>j.id===id))return;if(g.butce<c)return toast('Yetersiz bütçe!');g.butce-=c;g.isler.push({id,u,f,kalan:USUL[u][1]});applyFx({sayistay:f===2?6:0,rel_mv:f===2?8:0});addNews('[İHALE] '+p.title+' sözleşmesi imzalandı.');updateUI();renderPanel();saveGame()}
-function bitir(j){const p=gameState.megaProjects.find(x=>x.id===j.id),kotu=Math.random()<FIRMA[j.f][2];p.built=true;
- if(kotu)applyFx({halk:-8,kriz:8,sayistay:15,medya:-8});else applyFx(PROJ_FX[j.id]);applyFx({sayistay:USUL[j.u][2]});
- const s=p.title+(kotu?': işçilik kusurlu çıktı, teftiş dosyası açıldı.':': teslim edildi.')+(j.u===2?' Sayıştay pazarlık usulünün gerekçesini sorguluyor.':'');addNews('[TEFTİŞ] '+s);setTimeout(()=>info('İhale sonucu',s,'Teftiş'),300)}
-TABS.splice(1,0,['butce','Bütçe']);
-const panel0=renderPanel;
-renderPanel=()=>{ensure();panel0();const g=gameState,p=$('panel');
- if(tab==='butce')p.innerHTML='<div class="box"><b>Aylık ödenek dağılımı</b>'+[['yol','Yol ve altyapı'],['sosyal','Sosyal yardım'],['guvenlik','Güvenlik']].map(([k,n])=>`<div class="split"><span>${n} %${g.alloc[k]}</span><button class="btn" id="pay-${k}" onclick="pay('${k}')">10 puan artır</button></div>`).join('')+'</div>';
- if(tab==='ihale')p.innerHTML='<div class="grid2 ek">'+g.megaProjects.map(j=>{const is=g.isler.find(x=>x.id===j.id);return`<div class="box"><b>${j.title}</b><small>Yaklaşık maliyet ${fmt(scaleCost(j.cost))}</small>`+(j.built?'<small>Tamamlandı</small>':is?`<small>Yapımda, ${is.kalan} ay kaldı</small>`:`<select id="u-${j.id}" aria-label="İhale usulü">${USUL.map((u,i)=>`<option value="${i}">${u[0]}, ${u[1]} ay</option>`).join('')}</select><select id="f-${j.id}" aria-label="Firma">${FIRMA.map((f,i)=>`<option value="${i}">${f[0]}</option>`).join('')}</select><button class="btn" id="ih-${j.id}" onclick="ihale('${j.id}')">İhaleyi sonuçlandır</button>`)+'</div>'}).join('')+'</div>';
- if(tab==='harita'){p.insertAdjacentHTML('beforeend',g.yer.map((y,i)=>`<div class="split"><span>${y.n}: ${y.d}, ihmal %${Math.round(y.v)}</span><button class="btn" id="yer${i}" onclick="cozum(${i})">Çöz ${fmt(scaleCost(60000))}</button></div>`).join(''))}};
-dispatchUnit=()=>{const g=gameState;if(!g.map)return toast('Aktif harita olayı yok.');const t=/Yangın|Gaz/.test(g.map.type)?1:/Su/.test(g.map.type)?0:2;g.map=null;renderPanel();masa(t)};
-const over0=gameOver;gameOver=(a,b)=>{document.querySelector(".cz")?.remove();over0(a,b)};
-const start0=startGame;startGame=m=>{start0(m);ensure();renderPanel()};
-</script>
-<script>
-/* ===== Tekrarsız havuzlar ===== */
-function cek(key,n,uygun){const g=gameState;g.kese=g.kese||{};let k=(g.kese[key]||[]).filter(uygun);
- if(!k.length){k=shuffle([...Array(n).keys()].filter(uygun));if(k.length>1&&k[k.length-1]===g.kese[key+'s'])k.reverse()}
- const i=k.pop();g.kese[key]=k;g.kese[key+'s']=i;return i}
-newPetition=()=>{const p=PETITIONS[cek('halk',PETITIONS.length,i=>(PETITIONS[i].minRank||0)<=gameState.rankLevel)];currentPetition={...p,cost:scaleCost(p.cost)};petitionHandled=false};
-showInstant=()=>{if(gameState.isGameOver||cur||mq.length)return;const e=INSTANTS[cek('anlik',INSTANTS.length,()=>true)];
- const run=i=>()=>{gameState.butce-=scaleCost(i?e.cb:e.ca);applyFx(i?e.eb:e.ea);addNews(`[ANLIK] ${e.t}: ${i?e.b:e.a}`);updateUI()};
- modal({tag:'Anlık olay',title:e.t,body:e.d,buttons:[{label:e.a,cost:scaleCost(e.ca),fn:run(0)},{label:e.b,cost:scaleCost(e.cb),fn:run(1)}]})};
-/* ===== Gece krizleri ===== */
-[['Barajda Kapak Arızası','Kapak kapanmıyor, aşağı köylere su iniyor.','Köyleri boşalttır'],['Huzurevinde Yangın','Üst katta yürüyemeyen sakinler var.','İtfaiye ve ambulansı yığ'],['Kar Altında Kalan Araçlar','Geçitte onlarca araç mahsur.','Karla mücadele ekiplerini çıkar'],['Yurtta Gıda Zehirlenmesi','40 öğrenci acile taşındı.','Sağlık ekibi ve numune'],['Kuyuya Düşen Çocuk','Dar bir su kuyusundan ses geliyor.','AFAD ile olay yerine git'],['Trafo Patlaması','İlçenin yarısı karanlıkta.','Dağıtım şirketini seferber et'],['Maden Ocağında Göçük','İçeride işçiler var.','Tüm kurtarma ekiplerini topla'],['Kimyasal Tanker Devrildi','Sızıntı dereye yaklaşıyor.','Yolu kapat, bariyer kurdur']]
-.forEach(([title,desc,t])=>NIGHT_INCIDENTS.push({title,desc,news:title+' olayı yönetildi.',good:{text:t,cost:40000,effects:{kriz:-6,halk:5}},bad:{text:'Sabah rapor istenmesini söyle',cost:0,effects:{kriz:8,halk:-7,medya:-5}}}));
-nightCall=()=>{const n=NIGHT_INCIDENTS[cek('gece',NIGHT_INCIDENTS.length,()=>true)];playSound('siren');
- const run=(fx,c)=>()=>{gameState.butce-=Math.min(c,gameState.butce);applyFx(fx);addNews('[GECE] '+n.title);updateUI()};
- const c=scaleCost(n.good.cost||0);
- modal({tag:'Gece nöbeti',title:n.title,body:n.desc,buttons:[{label:n.good.text,cost:c,fn:run(n.good.effects,c)},{label:'Yardımcını gönder, telefonla izle',fn:run(head('emniyet').liyakat>=70?{kriz:-2}:{kriz:4,medya:-4},0)},{label:n.bad.text,fn:run(n.bad.effects,0)}]})};
-/* ===== Basın odası: gündeme bağlı sorular ===== */
-const hd0=handleDecision;handleDecision=o=>{const t=currentEvent&&currentEvent.title,d=gameState.stats.decisions;hd0(o);if(gameState.stats.decisions>d)gameState.son=t};
-const CEVAP=[['Belgeleriyle anlatayım, dosya herkese açık.',{medya:6,halk:3,rel_mv:-3}],['Çalışma sürüyor, sonuçlanınca paylaşacağız.',{devlet:3,medya:-2}],['Bu iddialar maksatlı, gündeme almıyoruz.',{devlet:1,medya:-7,halk:-3}],['Sorumluluk bende, eksik varsa gidereceğim.',{halk:5,medya:4,devlet:-2}],['Bakanlığımızla eşgüdüm içinde yürütüyoruz.',{rel_bakanlik:5,medya:-1}]];
-function sorular(){const g=gameState,s=[],y=[...g.yer].sort((a,b)=>b.v-a.v)[0];
- if(g.son)s.push(['son'+g.son,`“${g.son}” dosyasındaki kararınız tartışılıyor. Gerekçeniz ne?`]);
- if(y.v>50)s.push(['yer'+y.n,`${y.n} sakinleri “${y.d.toLowerCase()} unutuldu” diyor. Ne zaman çözülecek?`]);
- g.isler.forEach(j=>s.push(['ih'+g.rankLevel+j.id,`${g.megaProjects.find(p=>p.id===j.id).title} ihalesinde firma nasıl seçildi?`]));
- if(g.sayistay>40)s.push(['say'+g.year,'Harcamalarda usulsüzlük iddiası var. Ne diyorsunuz?']);
- if(g.kriz>50)s.push(['kriz'+g.year,'Üst üste olaylar yaşanıyor. Kontrol kaybedildi mi?']);
- if(g.policies.tasarruf)s.push(['tas'+g.rankLevel,'Tasarruf rejimi hizmetleri aksatmıyor mu?']);
- if(g.butce<scaleCost(200000))s.push(['but'+g.year,'Kasada para kalmadığı doğru mu?']);
- ['Göreve geldiğinizden beri en zorlandığınız konu ne?','Gençlerin göçünü durduracak bir planınız var mı?','Kışa hazırlıklar ne durumda?','Muhtarlar size ulaşamadıklarını söylüyor, doğru mu?','Esnaf için somut ne yapıldı?','Okullardaki eksikler ne zaman bitecek?','Afet toplanma alanları yeterli mi?','Milletvekiliyle aranızın açık olduğu konuşuluyor, doğru mu?'].forEach((q,i)=>s.push(['g'+g.rankLevel+i,q]));
- return s}
-openPress=()=>{const g=gameState;ensure();if(g.pressUsed)return toast('Bu ay basın toplantısı zaten yapıldı.');g.sorulan=g.sorulan||[];
- const q=sorular().find(x=>!g.sorulan.includes(x[0]));if(!q)return toast('Basının yeni sorusu yok.');g.sorulan.push(q[0]);g.pressUsed=true;
- modal({tag:'Basın odası',title:['Ajans muhabiri','Yerel gazete','TV muhabiri'][g.month%3],body:q[1],buttons:shuffle([...CEVAP]).slice(0,3).map(([label,fx])=>({label,fn:()=>{applyFx(fx);addNews('[BASIN] '+q[1]);updateUI();saveGame()}}))})};
-/* ===== Kriz masası: değişen ihtiyaç, 6 senaryo, sevk seçimi ===== */
-KRIZ.push(['Zincirleme trafik kazası',[['Sıkışan yolcular var.',[2,2,2,0]],['Yaralılar hastaneye taşınıyor.',[0,0,4,2]],['Yol açılacak, yakınlar toplandı.',[1,1,0,3]]]],
-['Orman yangını',[['Rüzgâr alevi köye itiyor.',[1,4,0,1]],['Köy boşaltılıyor.',[3,1,1,2]],['Soğutma ve barınma sırası.',[2,3,1,0]]]],
-['Toplu gıda zehirlenmesi',[['Acil servis doldu.',[0,0,5,1]],['Kaynak araştırılıyor.',[1,0,3,2]],['Söylenti ve panik yayılıyor.',[0,0,2,4]]]]);
-const masa0=masa;masa=(t,u)=>{if(document.querySelector('.cz'))return;KRIZ.orj=KRIZ.orj||JSON.stringify([...KRIZ]);
- const a=JSON.parse(KRIZ.orj)[t];a[1].forEach(st=>{const m=Math.max(...st[1]);st[1]=st[1].map(n=>n===m?n:Math.max(0,n+Math.floor(Math.random()*3)-1));let top;while((top=st[1].reduce((x,y)=>x+y))>7){const i=st[1].findIndex(n=>n&&n<m);st[1][i<0?st[1].indexOf(m):i]--}});
- KRIZ[t]=a;masa0(t);if(kr&&u){kr.u=u;kr.k[u==='AFAD'?0:3]=u==='Jandarma'?2:1;kr.rapor=u+' ekibi yola çıktı.';ciz()}};
-dispatchUnit=u=>{const g=gameState;if(!g.map)return toast('Aktif harita olayı yok.');const y=g.map.type;const t=/Fabrika/.test(y)?1:/Su/.test(y)?0:/Trafik/.test(y)?3:/Heyelan|Kayıp/.test(y)?2:/Gaz/.test(y)?1:/Gösteri|Kavga/.test(y)?5:4;
- const c=scaleCost(u==='Jandarma'?30000:15000);if(g.butce<c)return toast('Yetersiz bütçe!');g.butce-=c;g.map=null;renderPanel();masa(t,u)};
-/* ===== Her görev yerinin kendi kadrosu, yerleri ve projeleri ===== */
-const IL=[null,
-{k:['Selim Aksoy','Hatice Güneş','Dr. Kerem Uslu','Nermin Acar'],y:['Harmanlar','Bağlar Köyü','Irmak Boyu','Küçük Sanayi','Ova Köyleri','Tepe Köyü'],p:['Gıda İhtisas OSB','İlçe Devlet Hastanesi Yenileme','Sulama Göleti']},
-{k:['Burak Şen','Elif Korkmaz','Dr. Onur Tekin','Sevgi Arslan'],y:['Moda','Fikirtepe','Kurbağalıdere','Hasanpaşa','Erenköy','Kozyatağı'],p:['Teknoloji ve Girişim Merkezi','Aile Sağlığı Kampüsü','Dere Islahı ve Yağmur Suyu Hattı']},
-{k:['Cemal Polat','Zeynep Er','Dr. Hakan Doğan','Ayten Yıldız'],y:['Battalgazi','Arapgir','Darende','Yeşilyurt','Akçadağ','Doğanşehir'],p:['Kayısı İşleme OSB','Bölge Hastanesi Ek Bloku','İçme Suyu Barajı']},
-{k:['Volkan Kaplan','Derya Özkan','Dr. Pınar Aydın','Levent Koç'],y:['Fatih','Esenyurt','Kağıthane','Tuzla','Silivri','Şile'],p:['Lojistik ve Sanayi Üssü','Şehir Hastanesi','Deprem Dönüşümü ve Toplanma Alanları']}];
-function ilUygula(){const g=gameState,x=IL[g.rankLevel];if(g.ilSet===g.rankLevel)return;g.ilSet=g.rankLevel;if(!x)return;
- g.departmentHeads.forEach((h,i)=>{h.name=x.k[i];h.liyakat=35+Math.floor(Math.random()*60);h.siyaset=20+Math.floor(Math.random()*70);if(g.rankLevel>=3)h.title=h.title.replace('İlçe','İl')});
- g.yer.forEach((y,i)=>y.n=x.y[i]);g.megaProjects.forEach((p,i)=>p.title=x.p[i])}
-const en0=ensure;ensure=()=>{en0();ilUygula()};
-</script>
-<script>
-const yeniK=(ad,...s)=>KRIZ.push([ad,s.map(x=>{const[t,n]=x.split('|');return[t,[...n].map(Number)]})]);
-yeniK('Deprem','Binalar hasarlı, enkaz ihbarları var.|4021','Artçılar sürüyor, hastane doldu.|3031','Çadır kentte düzen bozuluyor.|3013');
-yeniK('Çığ','Yol ekibi çığ altında.|4021','Yeni çığ riski var.|3013','Köye ulaşım kesik.|4111');
-yeniK('Baraj taşması','Seviye kritik, köyler uyarılmalı.|3004','Su tarlalara yayıldı.|4102','İçme suyu kirlendi.|1141');
-yeniK('Doğalgaz patlaması','Apartman çöktü.|2320','Sızıntı sürüyor.|0412','Aileler olay yerine akıyor.|1023');
-yeniK('Maden göçüğü','İçeride işçiler var.|4120','Metan yükseliyor.|3220','Yakınlar ocağa yürüyor.|2023');
-yeniK('Salgın','Vakalar hızla artıyor.|0061','Okullar için karar bekleniyor.|1042','Aşı kuyruğunda gerginlik.|0034');
-yeniK('Hastane yangını','Yoğun bakım dumanda.|1330','Hastalar taşınıyor.|1051','Bölge kapatılmalı.|0214');
-yeniK('Stadyum olayları','Tribünde arbede.|0025','Kalabalık dışarı taşıyor.|0016','Yaralılar sevk ediliyor.|0042');
-yeniK('Kar fırtınası','Araçlar yolda mahsur.|4012','Köylerde hasta var.|3031','Elektrik hatları koptu.|4111');
-yeniK('Kimyasal sızıntı','Fabrikadan gaz yayılıyor.|2320','Mahalle tahliye ediliyor.|3022','Dere suyu kirlendi.|2131');
-yeniK('Tren kazası','Vagonlar devrildi.|3220','Yaralılar ayrıştırılıyor.|1150','Hat ve çevre güvenliği.|2104');
-yeniK('Kuraklık ve su kesintisi','Mahalleler susuz.|3022','Tanker kuyruğunda kavga.|1015','Sudan hastalananlar var.|1051');
-const GRUP=[[/Fabrika|Gaz/,[1,9,12,15]],[/Su/,[0,8,17]],[/Trafik/,[3,16]],[/Heyelan|Kayıp/,[2,6,7,10]],[/Gösteri|Kavga/,[13]],[/./,[4,5,11,14]]];
-dispatchUnit=u=>{const g=gameState;if(!g.map)return toast('Aktif harita olayı yok.');const l=GRUP.find(x=>x[0].test(g.map.type))[1];
- const c=scaleCost(u==='Jandarma'?30000:15000);if(g.butce<c)return toast('Yetersiz bütçe!');g.butce-=c;g.map=null;renderPanel();masa(l[cek('kriz'+l[0],l.length,()=>true)],u)};
-/* ===== Yeni basın soruları, her biri kendi cevaplarıyla ===== */
-const CIYI={medya:5,halk:4},CORTA={devlet:3,medya:-1},CKOTU={medya:-6,halk:-3};
-const SORU=`Deprem toplanma alanları imara mı açıldı?|Alanların listesini ve haritasını yayımlıyoruz.|Envanter çıkarılıyor.|Böyle bir şey yok, spekülasyon.
-Sağlık ocağında doktor ne zaman olacak?|Geçici görevlendirme bu hafta yapılacak.|Bakanlıktan atama istedik.|Atama benim yetkimde değil.
-Sokak hayvanları için ne yapacaksınız?|Belediyeyle barınak kapasitesini artırıyoruz.|Mevzuat çerçevesinde takip ediyoruz.|Daha önemli işlerimiz var.
-Pazar fiyatları denetleniyor mu?|Denetim sonuçlarını her ay açıklayacağız.|Ekipler rutin denetimde.|Fiyatlar serbest piyasanın işi.
-Köy okulları neden kapanıyor?|Taşımalı eğitimi yerinde inceleyip raporlayacağım.|Öğrenci sayısına göre planlanıyor.|Bu soru siyasi.
-Makam harcamalarınız ne kadar?|Kalem kalem yayımlanacak.|Mevzuata uygundur, denetime açıktır.|Bunu sorgulamak size düşmez.
-Kadın sığınma evi talebine ne diyorsunuz?|Yer tahsisi için hemen çalışma başlatıyorum.|İl müdürlüğüyle değerlendiriyoruz.|Bizde böyle bir ihtiyaç yok.
-Madende iş güvenliği denetimi yapıldı mı?|Tarihleri ve bulguları paylaşacağız.|Yetkili kurumlar takip ediyor.|Ocaklar özel işletme, bizi ilgilendirmez.
-Dere yatağındaki yapılara neden izin verildi?|Ruhsatları inceletip yıkım takvimi vereceğim.|Geçmiş dönem dosyaları inceleniyor.|Benden önce yapılmış.
-Öğrenciler yurt bulamıyor, çözümünüz ne?|Atıl kamu binalarını yurda çevireceğiz.|Kurumlarla görüşüyoruz.|Aileler önlem almalıydı.
-Protestoculara müdahale orantılı mıydı?|Görüntüler incelenecek, gerekirse soruşturma açılacak.|Kolluk yetkisi içinde davrandı.|Provokatörlere acımayız.
-Tarım desteği neden gecikti?|Ödeme tarihini takip edip duyuracağım.|Süreç Bakanlıkta.|Çiftçi her yıl şikâyet eder.
-Engelli erişimi için adım atılacak mı?|Kamu binalarına takvimli erişim planı hazırlıyoruz.|Ödenek oldukça yapılacak.|Şu an öncelik değil.
-Hava kirliliği değerleri neden açıklanmıyor?|Ölçümleri günlük yayımlatacağım.|Teknik ekip bakıyor.|Kirlilik abartılıyor.
-Selde zarar görenlere ödeme yapılacak mı?|Hasar tespiti bitti mi bitmedi mi her hafta açıklayacağım.|Komisyon çalışıyor.|Sigortası olan başvursun.`.split('\n').map(x=>x.split('|'));
-const s0=sorular;sorular=()=>{const l=s0();SORU.forEach((s,i)=>l.push(['y'+gameState.rankLevel+i,s[0],s.slice(1)]));return l};
-openPress=()=>{const g=gameState;ensure();if(g.pressUsed)return toast('Bu ay basın toplantısı zaten yapıldı.');g.sorulan=g.sorulan||[];
- const bos=sorular().filter(x=>!g.sorulan.includes(x[0]));if(!bos.length)return toast('Basının yeni sorusu yok.');
- const q=bos.find(x=>!x[2]&&!/^g/.test(x[0])&&g.month%2)||bos[Math.floor(Math.random()*bos.length)];g.sorulan.push(q[0]);g.pressUsed=true;
- const c=q[2]?q[2].map((t,i)=>[t,[CIYI,CORTA,CKOTU][i]]):shuffle([...CEVAP]).slice(0,3);
- modal({tag:'Basın odası',title:['Ajans muhabiri','Yerel gazete','TV muhabiri'][g.month%3],body:q[1],buttons:shuffle([...c]).map(([label,fx])=>({label,fn:()=>{applyFx(fx);addNews('[BASIN] '+q[1]);updateUI();saveGame()}}))})};
-</script>
-<style>.cub{height:8px;background:#13204a;border-radius:4px;margin:4px 0}.cub i{display:block;height:100%;border-radius:4px;background:#d4a94c;transition:width .3s}.cz .split b{min-width:20px;display:inline-block;text-align:center}.oneri{font-size:12px;color:#d4a94c;margin-top:8px}</style>
-<script>
-/* ===== Zorluk dengesi ===== */
-Object.assign(DIFFS.zor,{inc:.95,kriz:1,budget:1000000});
-const fx0=applyFx;applyFx=e=>{const f={...e},g=gameState;['halk','medya'].forEach(k=>{if(f[k]>0&&g[k]>65)f[k]=Math.round(f[k]*Math.max(.15,(100-g[k])/35))});
- if(g.diff==='zor'&&f.kriz>0)f.kriz=Math.round(f.kriz*.85);fx0(f)};
-/* ===== Uzayan krizler ===== */
-const il0=ilerlet;ilerlet=()=>{const son=kr.s===2,need=KRIZ[kr.t][1][kr.s][1],top=need.reduce((a,b)=>a+b),p=kr.puan+need.reduce((a,n,i)=>a+Math.min(n,kr.k[i]),0)/top/3,ad=KRIZ[kr.t][0];il0();
- if(son&&p<=.55){const g=gameState;(g.artci=g.artci||[]).push({ad,ay:2,asama:0});saveGame()}};
-const ARTCI=[['Soruşturma','Müfettiş, müdahaledeki gecikmenin hesabını soruyor.'],['Dava','Zarar gören aileler idare aleyhine dava açtı.'],['Eylem','Mağdurlar Hükümet Konağı önünde toplandı.']];
-function artciAc(a){const[tur,metin]=ARTCI[a.asama],c=scaleCost(90000);const sec=(label,fx,cost=0,devam)=>({label,cost,fn:()=>{gameState.butce-=cost;applyFx(fx);if(devam&&a.asama<2)(gameState.artci=gameState.artci||[]).push({ad:a.ad,ay:2,asama:a.asama+1});addNews(`[${tur.toUpperCase()}] ${a.ad}`);updateUI();saveGame()}});
- modal({tag:tur,title:a.ad+' geri döndü',body:metin,buttons:[sec('Zararı karşıla ve dosyayı kapat',{halk:4,sayistay:3},c),sec('Kusurlu birim hakkında işlem başlat',{devlet:3,personel:-6,medya:3}),sec('Zamana bırak',{medya:-6,halk:-4},0,true)]})}
-/* ===== Kadro karakterleri ===== */
-const skor=(o,w)=>Object.entries(o.effects).reduce((s,[k,v])=>s+v*(w[k]||0),0);
-const le0=loadNextEvent;loadNextEvent=()=>{le0();if(gameState.isGameOver||!currentEvent)return;$('oneri')?.remove();const h=gameState.departmentHeads[gameState.stats.decisions%4],siyasi=h.siyaset>h.liyakat;
- const w=siyasi?{siyaset:2,rel_mv:2,rel_belediye:1}:{halk:1,devlet:1,asayis:1,kriz:-1,sayistay:-1},o=[...currentEvent.options].sort((a,b)=>skor(b,w)-skor(a,w))[0];
- $('opts').insertAdjacentHTML('beforeend',`<div class="oneri" id="oneri">${h.name} (${h.title}${siyasi?', siyasi bağı güçlü':''}): “Ben olsam şunu seçerdim: ${o.text}”</div>`)};
-const ADAY=['Aslı Karaca','Tuncay Bozkurt','Gülşen Ateş','Emre Sönmez','Nihal Duman','Orhan Kılıç','Funda Yavuz','Serkan Toprak'];
-function degistir(id){const h=head(id),c=scaleCost(30000);if(gameState.butce<c)return toast('Yetersiz bütçe!');
- modal({tag:'Atama',title:h.title+' için adaylar',body:'Yerine kimi atayacaksınız?',buttons:shuffle([...ADAY]).slice(0,3).map((n,i)=>{const l=[88,65,40][i]+Math.floor(Math.random()*10),s=[20,50,85][i];return{label:`${n}: liyakat %${l}, siyasi bağ %${s}`,cost:c,fn:()=>{gameState.butce-=c;Object.assign(h,{name:n,liyakat:l,siyaset:s});applyFx({rel_mv:(s-50)/6,personel:-3});updateUI();renderPanel();saveGame()}}}).concat({label:'Vazgeç',fn:()=>{}})})}
-function catisma(){const[a,b]=shuffle([...gameState.departmentHeads]);const sec=(x,y)=>({label:x.name+' haklı',fn:()=>{x.liyakat=Math.min(100,x.liyakat+5);y.liyakat=Math.max(0,y.liyakat-8);applyFx({rel_mv:x.siyaset>60?5:-2,personel:-2});updateUI()}});
- modal({tag:'Kadro',title:'Müdürler birbirine girdi',body:`${a.name} (${a.title}) ile ${b.name} (${b.title}) yetki tartışması yaşıyor.`,buttons:[sec(a,b),sec(b,a),{label:'İkisini aynı masaya oturt',cost:scaleCost(10000),fn:()=>{gameState.butce-=scaleCost(10000);applyFx({personel:4});updateUI()}}]})}
-/* ===== Yıl sonu karnesi ===== */
-const hd1=handleDecision;handleDecision=o=>{const g=gameState,t=currentEvent&&currentEvent.title,d=g.stats.decisions;g.yil=g.yil||[];g.yilBas=g.yilBas||Object.fromEntries(METRICS.map(m=>[m[0],g[m[0]]]));
- hd1(o);if(g.stats.decisions>d)g.yil.push({t,p:skor(o,{halk:1,devlet:1,medya:1,asayis:1,kriz:-1,sayistay:-1})})};
-function karne(){const g=gameState,b=g.yilBas||{},f=METRICS.map(([k,n])=>[n,(k==='kriz'||k==='sayistay'?-1:1)*Math.round(g[k]-(b[k]??g[k]))]).sort((a,c)=>c[1]-a[1]),top=f.reduce((a,x)=>a+x[1],0),not=top>40?'Pekiyi':top>0?'İyi':top>-40?'Orta':'Zayıf',y=[...(g.yil||[])].sort((a,c)=>a.p-c.p)[0];
- applyFx({rel_bakanlik:top>0?8:-8});g.yil=[];g.yilBas=null;
- info('Bakanlık yıl sonu karnesi: '+not,`En iyi gelişme: ${f[0][0]} (${f[0][1]})\nEn büyük kayıp: ${f.at(-1)[0]} (${f.at(-1)[1]})${y&&y.p<0?`\nSize en pahalıya patlayan karar: ${y.t}`:''}`,'Karne')}
-const tick1=monthTick;monthTick=()=>{const g=gameState;tick1();if(g.isGameOver)return;
- g.artci=g.artci||[];const due=g.artci.filter(a=>--a.ay<=0);g.artci=g.artci.filter(a=>a.ay>0);due.forEach(artciAc);
- if(g.month===1)karne();else if(g.month%5===0)catisma()};
-/* ===== Görünüm ===== */
-const bar=(v,r)=>`<div class="cub"><i style="width:${v}%${r?';background:'+r:''}"></i></div>`,renk=v=>v>70?'#e5484d':v>40?'#d9a400':'#3fb57d';
-const rp=renderPanel;renderPanel=()=>{rp();const g=gameState,p=$('panel');
- if(tab==='butce')p.querySelectorAll('[id^=pay-]').forEach(b=>b.parentNode.insertAdjacentHTML('afterend',bar(g.alloc[b.id.slice(4)])));
- if(tab==='ihale')p.querySelectorAll('.box').forEach((el,i)=>{const j=g.megaProjects[i],is=g.isler.find(x=>x.id===j.id);el.insertAdjacentHTML('beforeend',bar(j.built?100:is?100*(1-is.kalan/USUL[is.u][1]):0,j.built?'#3fb57d':''))});
- if(tab==='harita')g.yer.forEach((y,i)=>$('yer'+i)?.parentNode.insertAdjacentHTML('afterend',bar(y.v,renk(y.v))));
- if(tab==='kadro')p.querySelectorAll('.box').forEach((el,i)=>el.insertAdjacentHTML('beforeend',`<button class="btn" onclick="degistir('${g.departmentHeads[i].id}')">Görevden al, yenisini ata</button>`))};
-const dm=drawMap;drawMap=()=>{dm();const cv=$('cv');if(!cv)return;const x=cv.getContext('2d'),r=cv.getBoundingClientRect();
- gameState.yer.forEach((y,i)=>{const px=r.width*[.18,.8,.3,.72,.14,.86][i],py=r.height*[.22,.2,.72,.74,.5,.48][i];x.fillStyle=renk(y.v);x.beginPath();x.arc(px,py,4+y.v/18,0,7);x.fill();x.fillStyle='#cbd3ea';x.font='10px sans-serif';x.textAlign='center';x.fillText(y.n,px,py+20);x.textAlign='left'})};
-const cz0=ciz;ciz=()=>{cz0();const b=kr.el.querySelector('.box');b.querySelector('p').insertAdjacentHTML('beforebegin',bar((kr.s+1)*100/3,'#e5484d'));
- b.querySelectorAll('.split').forEach((s,i)=>{s.firstElementChild.textContent=['⛑️','🚒','🚑','🚓'][i]+' '+EKIP[i];s.insertAdjacentHTML('afterend',bar(kr.k[i]*100/6))})};
-</script>
-<script>
-const dgm=(label,fx={},cost=0,ek)=>({label,cost,fn:()=>{gameState.butce-=cost;applyFx(fx);ek&&ek();updateUI();saveGame()}});
-const sor=(tag,title,body,buttons)=>modal({tag,title,body,buttons});
-/* ===== Seçim dönemi ===== */
-const SECIM=[['Miting güvenliği','İki parti aynı gün, aynı meydanı istiyor.',[['Saatleri ayırıp ikisine de eşit izin ver',{asayis:4,devlet:4}],['İktidara yakın partiye öncelik tanı',{rel_mv:8,medya:-9,sayistay:4}],['İkisini de ertele',{halk:-5,asayis:-3}]]],
-['Seçim yasakları','Milletvekili, devlet imkânıyla açılış töreni istiyor.',[['Yasağı hatırlatıp reddet',{devlet:6,rel_mv:-10}],['Töreni “bilgilendirme” adıyla yap',{rel_mv:8,medya:-8,devlet:-6}]]],
-['Sandık günü','Bir köyde sandık başında gerginlik var.',[['Seçim kuruluyla eşgüdüm kur, kolluk gönder',{asayis:6,devlet:3,kriz:-4}],['Muhtarın halletmesini bekle',{kriz:9,asayis:-6}]]]];
-/* ===== Telefon trafiği ===== */
-const TEL=[['Bakan','Gelecek aya kadar il raporunu istiyorum.','rel_bakanlik',30000],['Milletvekili','Seçmenlerimin köyüne asfalt sözü ver.','rel_mv',90000],['Belediye Başkanı','Ortak park projesine katkı sözü istiyorum.','rel_belediye',60000],['Emniyet Müdürü','Devriye araçları için ödenek lazım.','rel_emniyet',50000]];
-function telefon(){const g=gameState,[kim,istek,rel,m]=TEL[cek('tel',TEL.length,()=>true)],c=scaleCost(m);
- sor('📞 Telefon, 30 saniyeniz var',kim+' arıyor',istek,[dgm('Söz veriyorum',{[rel]:5},0,()=>{g.soz=g.soz||[];g.soz.push({kim,rel,c,ay:3})}),dgm('Açıkça reddet',{[rel]:-6,devlet:2}),dgm('Notunuzu aldım, döneceğim',{[rel]:-2})]);
- const benim=()=>cur&&cur.title===kim+' arıyor';let s=30;const t=()=>{if(!benim())return;if(--s>0){$('m-tag').textContent=`📞 Telefon, ${s} saniyeniz var`;return setTimeout(t,1000)}cur=null;applyFx({[rel]:-8});addNews('[TELEFON] '+kim+' cevapsız kaldı.');nextModal();updateUI()};if(benim())setTimeout(t,1000)}
-const sozSor=s=>sor('Verilen söz',s.kim+' sözünüzü hatırlatıyor','Üç ay doldu.',[dgm('Sözü yerine getir',{[s.rel]:8,devlet:2},s.c),dgm('Tutamayacağımı bildir',{[s.rel]:-14,medya:-4})]);
-/* ===== Mevzuat danışmanı ve yetki dosyaları ===== */
-const MEVZ=[[/İhale|Yatırım|Proje/i,'4734 Kamu İhale Kanunu: açık ihale ve belli istekliler arası temel usullerdir. 21/b pazarlık; afet, salgın, can veya mal kaybı tehlikesi gibi ani ve öngörülemeyen hâllere özgüdür.'],[/Asayiş|Güvenlik|Gösteri|Eylem/i,'5442 İl İdaresi Kanunu mülki amire kamu düzeni için tedbir alma yetkisi verir. Toplantı ve gösterilerde 2911 sayılı Kanun uygulanır; müdahale ölçülü olmalıdır.'],[/Afet|Sel|Deprem|Kriz/i,'7269 sayılı Kanun afetlerde mülki amire olağanüstü tedbir ve görevlendirme yetkileri tanır.'],[/./,'5442 İl İdaresi Kanunu: vali ilde, kaymakam ilçede idarenin başıdır; yetki kanunla sınırlıdır, yargı görevine ve belediyenin kendi yetki alanına giren işlere karışılmaz.']];
-const le1=loadNextEvent;loadNextEvent=()=>{le1();const e=currentEvent;if(!e||gameState.isGameOver)return;$('mevz')?.remove();$('opts').insertAdjacentHTML('beforeend','<button class="btn" id="mevz">📖 İlgili mevzuat (özet)</button>');$('mevz').onclick=()=>info('Mevzuat özeti',MEVZ.find(m=>m[0].test(e.tag+' '+e.title))[1]+'\n\nKesin metin için mevzuat.gov.tr’ye bakın.','Danışman')};
-const YETKI=[['Belediye ruhsatı','Vatandaş, belediyenin vermediği iş yeri ruhsatını sizden istiyor.','Başvuruyu yetkili belediyeye yönlendir','Ruhsatı makamdan talimatla verdir'],['Mahkeme kararı','Bir aile, mahkeme kararının uygulanmasını durdurmanızı istiyor.','Kararın yargı yoluyla itiraz edilebileceğini anlat','Uygulamayı sözlü talimatla durdur'],['Doğrudan iş verme','Müdür, acil olmayan büyük bir işi ihalesiz vermeyi öneriyor.','İhale usulüne uyulmasını iste','Pazarlıkla hemen verdir']];
-function yetki(){const[ad,d,dogru,yanlis]=YETKI[cek('yetki',YETKI.length,()=>true)];sor('Yetki sorusu',ad,d,shuffle([dgm(dogru,{devlet:5,halk:-2}),dgm(yanlis,{halk:4,devlet:-9,sayistay:8},0,()=>(gameState.artci=gameState.artci||[]).push({ad:ad+' (iptal davası)',ay:3,asama:1}))]))}
-const tick2=monthTick;monthTick=()=>{const g=gameState;tick2();if(g.isGameOver)return;const t=totalMonths(),f=t%30;
- if(t>25&&f<3){const[a,b,s]=SECIM[f];addNews('[SEÇİM] '+a);sor('Seçim dönemi',a,b,s.map(x=>dgm(...x)))}
- (g.soz||[]).forEach(s=>s.ay--);(g.soz||[]).filter(s=>s.ay<=0).forEach(sozSor);g.soz=(g.soz||[]).filter(s=>s.ay>0);
- if(t%4===2)telefon();if(t%7===4)yetki()};
-/* ===== Müfettişlik görevi ===== */
-const DOSYA=[['Yol ihalesinde şikâyet',[['İhale onay belgesi','Pazarlık usulü seçilmiş, aciliyet gerekçesi yazılmamış.'],['Hakediş','Ödenen asfalt miktarı ölçülenden fazla.'],['Saha ölçümü','Kaplama projeden ince.'],['Şikâyetçi ifadesi','Firmaya kızgın, ama olayı görmemiş.'],['Personel izin çizelgesi','Konuyla ilgisiz.']],2],
-['Sosyal yardım dağıtımı iddiası',[['Başvuru listesi','Bazı hanelerde inceleme formu yok.'],['Gelir kayıtları','Listedekilerin çoğu şartları taşıyor.'],['Ev ziyareti','İki hanede eksik belge, kasıt izi yok.'],['Sosyal medya paylaşımı','Kaynağı belirsiz iddia.'],['Kasa defteri','Hesaplar tutuyor.']],1],
-['Personel hakkında rüşvet ihbarı',[['İmzasız mektup','Tarih ve yer belirtilmiyor.'],['Banka kayıtları (yetkili talep)','Olağandışı hareket yok.'],['Tanık ifadeleri','Kimse para istendiğini duymamış.'],['İş süreleri','Başvurular sırayla sonuçlanmış.'],['Dedikodu','Kanıt değeri yok.']],0]];
-const KANAAT=['İşlem gerekmez, iddia kanıtlanamadı','İdari eksiklik: uyarı ve düzeltme önerilir','Soruşturma açılmalı, dosya yetkili mercie'];
-function teftisGorevi(){if(document.querySelector('.cz'))return;const[ad,delil,dogru]=DOSYA[cek('dosya',DOSYA.length,()=>true)],el=document.createElement('div');el.className='cz';document.body.appendChild(el);const acik=new Set();
- const yaz=()=>{el.innerHTML=`<div class="box"><b>Müfettiş dosyası: ${ad}</b><small>En çok 3 delil inceleyin (${acik.size}/3), sonra kanaatinizi yazın.</small>`+delil.map((d,i)=>`<button class="btn" data-d="${i}">${d[0]}</button>${acik.has(i)?`<p>${d[1]}</p>`:''}`).join('')+'<p><b>Rapor kanaati</b></p>'+KANAAT.map((k,i)=>`<button class="btn on" data-k="${i}">${k}</button>`).join('')+'</div>';
-  el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(acik.size<3)acik.add(+b.dataset.d);yaz()});
-  el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(acik.size<2)return toast('Rapor için en az 2 delil inceleyin.');const ok=+b.dataset.k===dogru;el.remove();applyFx(ok?{devlet:6,rel_bakanlik:6,sayistay:-5}:{devlet:-5,rel_bakanlik:-4});info(ok?'Rapor onaylandı':'Rapor geri çevrildi',ok?'Kanaatiniz delillerle uyumlu.':'Delillere göre kanaat: '+KANAAT[dogru],'Teftiş');updateUI();saveGame()})};yaz()}
-const rp2=renderPanel;renderPanel=()=>{rp2();if(tab==='ajanda')$('panel').insertAdjacentHTML('beforeend','<button class="btn on" onclick="teftisGorevi()">🔎 Müfettiş görevi al</button>')};
-/* ===== Kariyer sonları ===== */
-const md0=modal;modal=(o,u)=>{if(o.title==='Emeklilik'){const g=gameState,p=(g.halk+g.devlet+g.medya+g.rel.bakanlik+(100-g.sayistay))/5;
- const[t,m]=p>=80?['Bakan Yardımcılığı','Sicilin Ankara’da dikkat çekti.']:p>=60?['Merkez Valiliği','Bakanlık merkezinde göreve çağrıldın.']:['Sade bir emeklilik','Görev bitti, tartışmalar arkanda kaldı.'];o={...o,title:t,body:m+'\n\n'+summaryText()}}md0(o,u)};
-/* ===== Açılış eğitimi ===== */
-const st1=startGame;startGame=m=>{st1(m);if(m!=='load')[['Gününüz','Her ay 3 evrak gelir. Müdür önerisine ve mevzuat özetine bakabilirsiniz.'],['Sekmeler','Bütçe, ihale, kadro ve harita ay sonunda sonuç doğurur.'],['Dikkat','Devlet Saygınlığı terfi, Sayıştay ve Kriz görevden alınma demektir.'],['Basın ve teftiş','📣 ile basın toplantısı yapın; müfettiş görevi Ajanda sekmesinde.']].forEach(([a,b])=>info(a,b,'Kısa eğitim'))};
-</script>
-<style>.cz .btn{margin:3px 0;width:100%;text-align:left}.cz .split .btn{width:auto}.cz .btn.sec{outline:2px solid #d4a94c}.cz .kanit{border-left:3px solid #d4a94c;padding:4px 8px;margin:6px 0;font-size:13px}</style>
-<script>
-/* dosya: ad, ihbar, deliller[ad, bulgu, gün, ifade mi], çelişen ikili, sorumlular, doğru sorumlu, kanaat */
-const SOR=[
-['Yol ihalesi','Asfalt işinde fazla ödeme yapıldığı ihbar edildi.',[['İhale onay belgesi','Pazarlık usulü seçilmiş, aciliyet gerekçesi boş.',2],['Hakediş raporu','4 km asfalt yapıldığı yazıyor.',2],['Saha ölçümü','Dökülen asfalt 2,6 km.',4],['Kontrol mühendisi','“Ölçmeden imzaladım.”',2,1],['Şikâyetçi firma','“İhaleye çağrılmadık.”',2,1],['İzin çizelgesi','Olayla bağı yok.',1]],[1,2],['Kontrol teşkilatı ve yüklenici','İhaleye çağrılmayan firma','Muhasebe memuru'],0,2],
-['Sosyal yardım','Yardımların yakınlara dağıtıldığı söyleniyor.',[['Hane inceleme formları','İki formda aynı gün 40 hane ziyareti yazılı.',2],['Araç görev kayıtları','O gün araç garajdan çıkmamış.',2],['Gelir kayıtları','Hanelerin çoğu şartları taşıyor.',3],['İnceleme görevlisi','“Yoğunluktan telefonla sordum.”',2,1],['Sosyal medya iddiası','Kaynağı belirsiz.',1],['Kasa defteri','Ödemeler tutuyor.',2]],[0,1],['İnceleme görevlisi','Vakfın muhasebecisi','Yardım alan haneler'],0,1],
-['Rüşvet ihbarı','Ruhsat için para istendiği yazılmış.',[['İmzasız mektup','“15 Mart günü memur para istedi.”',1],['Devam çizelgesi','Memur 15 Mart’ta raporlu.',1],['Başvuru sırası','Dosyalar sırayla sonuçlanmış.',3],['Memur ifadesi','“O gün evdeydim.”',2,1],['Başvuran esnaf','“Benden kimse bir şey istemedi.”',2,1],['Banka kayıtları','Olağandışı hareket yok.',4]],[0,1],['Kimse: iddia kanıtlanmadı','İhbar edilen memur','Başvuran esnaf'],0,0],
-['Okul inşaatı','Yeni okulda ilk kışta çatlaklar oluştu.',[['Beton teslim fişleri','Projedeki sınıfın altında beton gelmiş.',2],['Yapı denetim raporu','Beton dayanımı “uygun” yazıyor.',2],['Karot testi','Dayanım sınırın çok altında.',4],['Denetçi ifadesi','“Numune sonucunu görmeden onayladım.”',2,1],['Okul müdürü','“Çatlakları ocakta bildirdim.”',2,1],['Hava kayıtları','Kış olağan geçmiş.',1]],[1,2],['Yapı denetimi ve yüklenici','Okul müdürü','Hava koşulları'],0,2],
-['Maden denetimi','Göçük riski bildirildiği hâlde ocak çalışıyor.',[['Denetim tutanağı','“Tahkimat tamdır” imzalı.',2],['Vardiya fotoğrafları','Aynı hafta direkler eksik.',2],['Gaz ölçüm defteri','Günlerce aynı değer yazılmış.',3],['İşçi ifadesi','“Ölçüm cihazı bozuktu.”',2,1],['İşveren ifadesi','“Her şey mevzuata uygun.”',2,1],['Üretim kayıtları','Üretim artmış.',2]],[0,1],['İşveren ve tutanağı imzalayan denetçi','İşçiler','Muhtar'],0,2],
-['Personel alımı','Sınavsız ve kayırmayla alım yapıldığı iddiası.',[['İlan metni','İlan 3 gün yerine hiç askıya çıkmamış görünüyor.',2],['İlan tutanağı','“İlan askıda kaldı” diye imzalı.',1],['Aday dosyaları','Atananların belgeleri tam.',3],['Yazı işleri memuru','“Tutanağı sonradan düzenledik.”',2,1],['Kaybeden aday','“Duyuru görmedim.”',2,1],['Bütçe cetveli','Kadro ödeneği var.',2]],[0,1],['Tutanağı düzenleyenler','Atanan personel','Kaybeden aday'],0,1]];
-const UNVAN=n=>n>=3500?'Teftiş Kurulu Başkanı':n>=2200?'Kurul Başkan Yardımcısı':n>=1200?'Başmüfettiş':n>=400?'Müfettiş':'Müfettiş Yardımcısı';
-teftisGorevi=()=>{if(document.querySelector('.cz'))return;const g=gameState;g.mf=g.mf||{puan:0,n:0};
- const id=cek('sorusturma',SOR.length,()=>true),[ad,ihbar,D,cift,kim,dk,kn]=SOR[id],el=document.createElement('div');el.className='cz';document.body.appendChild(el);
- let adim=0,gun=12,sikayet=0,kanit=null,secim=[],sorumlu=null;const acik=new Map();
- const B=(a,t,c='')=>`<button class="btn ${c}" data-a="${a}">${t}</button>`;
- const ciz=()=>{let h=`<div class="box"><b>${ad} soruşturması</b><small>${UNVAN(g.mf.puan)}. Adım ${adim+1}/5. Kalan süre ${gun} gün.</small><p>${ihbar}</p>`;
-  const bulgular=[...acik].map(([i,m])=>`<div class="kanit"><b>${D[i][0]}</b><br>${m}</div>`).join('');
-  if(adim===0){h+='<p>Delil toplayın. Her işlem gün harcar.</p>'+D.map((d,i)=>acik.has(i)?'':d[3]?B('s'+i,`${d[0]}: sakin dinle (${d[2]} gün)`)+B('b'+i,`${d[0]}: sıkıştır (1 gün, şikâyet riski)`):B('s'+i,`${d[0]} incele (${d[2]} gün)`)).join('')+bulgular+B('ileri','Delilleri değerlendir','on')}
-  if(adim===1)h+='<p>İki delil çelişiyorsa ikisini seçin. Uyumluysa “çelişki yok” deyin.</p>'+B('yok','Çelişki yok, deliller birbirini doğruluyor',secim[0]===-1?'sec':'')+[...acik].map(([i,m])=>B('c'+i,`<b>${D[i][0]}</b>: ${m}`,secim.includes(i)?'sec':'')).join('')+B('ileri','Çelişkiyi tutanağa geçir','on');
-  if(adim===2)h+=`<p><b>Savunma:</b> “${SAVUNMA[id]}”</p><p>Bu savunmayı hangi delille sınarsınız?</p>`+[...acik].map(([i])=>B('m'+i,D[i][0])).join('');
-  if(adim===3)h+='<p>Sorumlu kim?</p>'+kim.map((k,i)=>[k,i]).sort((a,b)=>a[0].localeCompare(b[0],'tr')).map(([k,i])=>B('k'+i,k)).join('');
-  if(adim===4)h+='<p>Rapor kanaatiniz?</p>'+KANAAT.map((k,i)=>B('r'+i,k)).join('');
-  el.innerHTML=h+B('birak','Dosyayı bırak')+'</div>';el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>yap(b.dataset.a))};
- const yap=a=>{const t=a[0],i=+a.slice(1);
-  if(a==='birak'){el.remove();return applyFx({rel_bakanlik:-3})}
-  if(a==='ileri'){if(adim===0&&acik.size<2)return toast('En az 2 delil gerekli.');if(adim===1&&secim.length!==2&&secim[0]!==-1)return toast('İki delil seçin.');adim++;return ciz()}
-  if(t==='s'||t==='b'){const c=t==='b'?1:D[i][2];if(c>gun)return toast('Süre yetmiyor.');gun-=c;if(t==='b'&&Math.random()<.5){sikayet++;toast('İfade sahibi baskıdan şikâyetçi oldu.')}acik.set(i,D[i][1])}
-  if(a==='yok')secim=[-1];if(t==='c')secim=secim.includes(i)?secim.filter(x=>x!==i):[...secim.filter(x=>x>=0),i].slice(-2);
-  if(t==='m'){kanit=i;adim=3}
-  if(t==='k'){sorumlu=i;adim=4}
-  if(t==='r')return bitir2(i);ciz()};
- const bitir2=r=>{const uyum=kn===0&&ad!=='Rüşvet ihbarı',c=uyum?secim[0]===-1:cift.every(x=>secim.includes(x)),m=cift.includes(kanit),s=sorumlu===dk,k=r===kn,p=Math.max(0,(c?30:0)+(m?20:0)+(s?25:0)+(k?25:0)-sikayet*10),once=UNVAN(g.mf.puan);el.remove();g.mf.puan+=p;g.mf.n++;
-  applyFx(p>=70?{devlet:6,rel_bakanlik:6,sayistay:-5,medya:3}:p>=35?{devlet:1}:{devlet:-6,rel_bakanlik:-5,medya:-4});
-  if(!s&&r===2)(g.artci=g.artci||[]).push({ad:ad+' raporu (haksız isnat)',ay:2,asama:1});
-  const y=UNVAN(g.mf.puan);info(`Rapor puanı: ${p}/100`,`Çelişki: ${c?'doğru':uyum?'yanlış (deliller uyumluydu)':'kaçırıldı ('+D[cift[0]][0]+' ile '+D[cift[1]][0]+')'}\nSavunma: ${m?'doğru delille sınandı':'zayıf delil seçildi ('+D[cift[1]][0]+' gerekirdi)'}\nSorumlu: ${s?'doğru':'yanlış ('+kim[dk]+')'}\nKanaat: ${k?'doğru':'yanlış ('+KANAAT[kn]+')'}${sikayet?'\nŞikâyet kesintisi: '+sikayet*10:''}\n\nToplam ${g.mf.puan} puan, ${g.mf.n} dosya.${y!==once?'\nYeni unvan: '+y:''}`,'Teftiş Kurulu');updateUI();renderPanel();saveGame()};
- ciz()};
-/* ===== Diğer son eklenenler ===== */
-SECIM.push(['Afiş kavgası','Parti afişleri sökülüyor, taraflar birbirini suçluyor.',[['Eşit asma alanı belirle',{asayis:4,devlet:3}],['Görmezden gel',{asayis:-5,kriz:5}]]]);
-TEL.push(['Vali Yardımcısı','Yarınki protokol için onayınız lazım.','rel_bakanlik',15000],['Ticaret Odası Başkanı','Fuar için destek sözü istiyoruz.','rel_mv',40000],['Jandarma Komutanı','Karakol onarımı için ödenek gerekiyor.','rel_emniyet',45000]);
-YETKI.push(['Basın yasağı','Aleyhinizde haber yapan gazetenin dağıtımını durdurmanız öneriliyor.','Yanlışsa tekzip ve yargı yolunu kullan','Dağıtımı talimatla durdur'],['Gözaltı talebi','Bir heyet, tartıştıkları kişinin gözaltına alınmasını istiyor.','Adli makamlara başvurmalarını söyle','Kolluğa talimat verip aldır']);
-</script>
-<script>
-/* ad|ihbar|delil A:bulgu|delil B:bulgu (A ile çelişir)|tanık1:söz|tanık2:söz|ek1:bulgu|ek2:bulgu|sorumlu|yanlış1|yanlış2|kanaat */
-`Akaryakıt harcaması|Kurum araçlarında yakıt fazlası ihbarı.|Yakıt fişleri:Bir araca ayda 900 litre alınmış.|Kilometre kayıtları:Araç ay boyunca 300 km yapmış.|Şoför:“Fişleri toplu imzaladım.”|Akaryakıtçı:“Kart kimdeyse o aldı.”|Bakım defteri:Bakımlar zamanında.|Sigorta poliçesi:Geçerli.|Yakıt kartını kullanan sorumlu|Bakım ustası|Sigorta şirketi|2
-Ambar sayımı|Afet deposunda malzeme eksik deniyor.|Giriş kayıtları:500 battaniye teslim alınmış.|Sayım tutanağı:Rafta 320 var, çıkış fişi yok.|Ambar memuru:“Acil verdik, fiş kesmedik.”|Muhtar:“Köye 180 battaniye geldi.”|Depo kirası:Ödenmiş.|Yangın tüpleri:Güncel.|Çıkış fişi düzenlemeyen ambar memuru|Muhtar|Nakliyeci|1
-Yurt yangın güvenliği|Özel yurtta kaçış kapısı kilitli ihbarı.|Denetim raporu:“Kaçış yolları açık.”|Ani kontrol:Kapı zincirli, tüpler boş.|Öğrenci:“Kapı hep kilitli.”|Müdür:“Bugüne özel kapattık.”|Kayıt listesi:Kapasiteye uygun.|Yemek menüsü:Olağan.|Yurt işletmesi ve raporu imzalayan denetçi|Öğrenciler|Aşçı|2
-Kayıp dilekçe|Başvurunun yok edildiği öne sürülüyor.|Evrak kayıt defteri:Dilekçe kayda girmiş.|Sistem kaydı:Aynı numara başka evraka verilmiş.|Memur:“Numarayı elle değiştirdim.”|Başvuran:“Alındı belgem var.”|Arşiv düzeni:Dağınık.|Mesai çizelgesi:Tam.|Numarayı değiştiren memur|Başvuran|Arşiv görevlisi|2
-Hayvan barınağı|Barınakta mama parasının boşa gittiği söyleniyor.|Mama faturaları:Ayda 4 ton alınmış.|Tartı kayıtları:Gelen mama 4 tona yakın.|Veteriner:“Hayvanlar düzenli besleniyor.”|Gönüllü:“Bir gün mama geç geldi.”|Fotoğraflar:Kaplar dolu.|Elektrik faturası:Olağan.|Kimse: iddia kanıtlanmadı|Veteriner|Mama firması|0
-Taşımalı eğitim|Servislerin güvensiz olduğu şikâyeti.|Araç listesi:Sözleşmede 3 araç, hepsi muayeneli.|Yol kontrolü:Listede olmayan muayenesiz araç çalışıyor.|Servis şoförü:“Patron bunu gönderdi.”|Veli:“Çocuklar ayakta gidiyor.”|Ders programı:Olağan.|Okul kantini:Sorunsuz.|Aracı değiştiren taşımacı firma|Okul kantincisi|Veliler|2
-Sulama birliği|Su sırasının kayırmayla verildiği iddiası.|Sıra cetveli:Parseller numara sırasında.|Sayaç kayıtları:Sondaki parsel ilk hafta su almış.|Bekçi:“Başkan aradı, açtım.”|Çiftçi:“Ürünüm kurudu.”|Yağış verisi:Kurak ay.|Aidat listesi:Tam.|Sırayı bozduran birlik başkanı|Bekçi dışındaki çiftçiler|Meteoroloji|2
-Hastane nöbeti|Acilde hekim bulunmadığı yazılmış.|Nöbet listesi:İki hekim yazılı.|Hasta kayıtları:İkisi de gece boyunca işlem yapmış.|Hemşire:“Doktorlar buradaydı.”|Hasta yakını:“Bir saat bekledik.”|Kamera:Hekimler koridorda.|Eczane stoku:Yeterli.|Kimse: yoğunluktan bekleme olmuş|Nöbetçi hekimler|Hemşire|0
-Atık döküm|Dereye sanayi atığı bırakıldığı ihbarı.|Atık beyanı:Tüm atık bertarafa gönderilmiş.|Bertaraf makbuzları:Beyanın yalnız yarısı teslim.|İşçi:“Gece tankerle götürdük.”|İşletmeci:“Arıtmamız çalışıyor.”|Ruhsat:Geçerli.|Personel sayısı:Değişmemiş.|Atığı döktüren işletme yönetimi|Komşu köylüler|Bertaraf tesisi|2
-Lojman tahsisi|Sıra atlanarak lojman verildiği söyleniyor.|Puan cetveli:En yüksek puan ikinci sırada bekliyor.|Tahsis kararı:Düşük puanlıya verilmiş, gerekçe yok.|Komisyon üyesi:“Kararı hazır getirdiler.”|Bekleyen memur:“İtirazım cevapsız.”|Kira kesintisi:Doğru.|Boya faturası:Uygun.|Gerekçesiz karar alan komisyon|Lojmana yerleşen çocuklar|Bakım ekibi|1
-Pazar yeri tahsisi|Tezgâhların parayla dağıtıldığı iddiası.|Kura tutanağı:Kura noter huzurunda yapılmış.|Tezgâh planı:Yerleşim kura sonucuyla aynı.|Esnaf:“Yerimi beğenmedim.”|Zabıta:“Para alan görmedim.”|Ciro beyanı:Olağan.|Temizlik planı:Uygun.|Kimse: iddia kanıtlanmadı|Zabıta|Kura kazanan esnaf|0
-Köy içme suyu|Yeni hattan su gelmediği bildirildi.|Kabul tutanağı:“Hat çalışır teslim alındı.”|Basınç testi:Hattın bir bölümü hiç döşenmemiş.|Kabul üyesi:“Sahaya gitmedim.”|Köylü:“Kazı yarım kaldı.”|Su analizi:Kaynak temiz.|Nüfus kaydı:Güncel.|Kabul komisyonu ve yüklenici|Köylüler|Analiz laboratuvarı|2
-Mesai ödemesi|Yapılmayan fazla mesai ödendiği söyleniyor.|Mesai çizelgesi:Her gece 4 saat yazılmış.|Kapı geçiş kaydı:Bina akşam 6'da boşalmış.|Birim amiri:“Listeyi alışkanlıkla imzaladım.”|Personel:“Evden çalıştım.”|Bordro:Hesap doğru.|Yıllık izin:Kayıtlı.|Çizelgeyi onaylayan birim amiri|Bordro memuru|Güvenlik görevlisi|2
-Gıda denetimi|Denetimin kâğıt üstünde kaldığı şikâyeti.|Denetim formu:Fırın 12 Mayıs'ta denetlenmiş.|Ruhsat kaydı:Fırın nisandan beri kapalı.|Denetçi:“Eski formu kopyaladım.”|Komşu esnaf:“Kepenk aylardır inik.”|Araç planı:Yoğun.|Numune dolabı:Çalışıyor.|Formu sahte düzenleyen denetçi|Fırın komşuları|Numune görevlisi|2`.split('\n').forEach((satir,n)=>{const p=satir.split('|'),D=p.slice(2,8).map((x,i)=>{const k=x.indexOf(':');return[x.slice(0,k),x.slice(k+1),[2,3,2,2,1,1][i],i===2||i===3?1:0]}),r=n%6,don=D.slice(r).concat(D.slice(0,r));
- SOR.push([p[0],p[1],don,[(6-r)%6,(7-r)%6],p.slice(8,11),0,+p[11]])});
-</script>
-<script>
-/* ad|ihbar|delil A|delil B|tanık1|tanık2|sorumlu|yanlış1|yanlış2|kanaat */
-(()=>{const EK=[['Bina bakım defteri','Kayıtlar olağan.'],['Telefon rehberi','Konuyla ilgisi yok.'],['Demirbaş listesi','Güncel.'],['Temizlik çizelgesi','Eksiksiz.'],['Kırtasiye talebi','Olağan miktarda.'],['Toplantı davetiyesi','Konuya değinmiyor.']];
-`Mezarlık ihalesi|Duvar işinde eksik imalat ihbarı.|Hakediş:300 metre duvar ödenmiş.|Ölçüm:Duvar 190 metre.|Kontrol elemanı:“Yerine gitmedim.”|Usta:“Malzeme bu kadar geldi.”|Kontrol ekibi ve yüklenici|Usta|Mezarlık bekçisi|2
-Kütüphane alımı|Kitap alımında şişirme iddiası.|Fatura:2000 kitap.|Raf sayımı:2000'e yakın kitap var.|Kütüphaneci:“Hepsi teslim edildi.”|Okur:“Aradığım kitap yoktu.”|Kimse: iddia kanıtlanmadı|Kütüphaneci|Yayınevi|0
-Kaçak yapı|Yıkım kararının uygulanmadığı şikâyeti.|Yazışma:“Yapı yıkıldı” bildirilmiş.|Güncel fotoğraf:Yapı duruyor, kat eklenmiş.|Teknik personel:“Gitmeden yazdım.”|Komşu:“Hiç ekip gelmedi.”|Yazıyı düzenleyen teknik personel|Komşular|Yazı işleri|2
-Aşı soğuk zinciri|Aşıların bozulduğu ihbarı.|Sıcaklık çizelgesi:Her gün 4 derece yazılı.|Cihaz hafızası:Hafta sonu 15 dereceye çıkmış.|Görevli:“Çizelgeyi pazartesi doldurdum.”|Elektrikçi:“Cumartesi kesinti vardı.”|Çizelgeyi sonradan dolduran görevli|Elektrikçi|Aşı bekleyenler|2
-Kurban satış yeri|Yer ücretinin fazla alındığı söyleniyor.|Ücret tarifesi:Yer başı tek fiyat.|Makbuzlar:Tutarlar tarifeyle aynı.|Tahsildar:“Her ödemeye makbuz kestim.”|Satıcı:“Geçen yıl ucuzdu.”|Kimse: tarife uygulanmış|Tahsildar|Satıcılar|0
-Kar küreme|Çalışmayan iş makinesine ödeme iddiası.|Puantaj:Greyder 120 saat çalışmış.|Takip cihazı:Makine 35 saat hareket etmiş.|Operatör:“Saatleri amir yazdı.”|Köylü:“Yol iki gün kapalı kaldı.”|Puantajı yazan amir|Operatör|Köylüler|2
-Yetim aylığı başvurusu|Başvurunun kasten bekletildiği şikâyeti.|Kayıt tarihi:Dosya ocakta gelmiş.|İşlem geçmişi:Mayısa kadar hiç işlem yok.|Memur:“Dolapta unutmuşum.”|Başvuran:“Üç kez sordum.”|Dosyayı bekleten memur|Başvuran|Posta görevlisi|1
-Spor salonu kiralama|Salonun bir kulübe bedava verildiği iddiası.|Tahsis cetveli:Salon akşamları boş.|Güvenlik defteri:Her akşam aynı kulüp girmiş.|Salon sorumlusu:“Sözlü izin verdim.”|Diğer kulüp:“Bize yer yok dendi.”|Kayıtsız izin veren salon sorumlusu|Güvenlik görevlisi|Diğer kulüp|1
-Orman emvali|Kayıttan fazla ağaç kesildiği ihbarı.|Damga tutanağı:80 ağaç işaretlenmiş.|Saha sayımı:140 kütük var.|Muhafaza memuru:“Fazlasına göz yumdum.”|Nakliyeci:“Ne yüklendiyse taşıdım.”|Muhafaza memuru ve kesimi yapanlar|Nakliyeci|Köy muhtarı|2
-Vakıf kirası|Vakıf dükkânının ucuza kiralandığı iddiası.|İhale tutanağı:Açık artırma yapılmış.|Rayiç raporu:Bedel rayice uygun.|Komisyon üyesi:“Üç istekli yarıştı.”|Eski kiracı:“Bana haksızlık oldu.”|Kimse: iddia kanıtlanmadı|Komisyon|Yeni kiracı|0
-Ek ders ödemesi|Yapılmayan derslere ücret ödendiği ihbarı.|Ek ders çizelgesi:Haftada 20 saat.|Sınıf defteri:Derslerin yarısı imzasız ve boş.|Müdür yardımcısı:“Programdan kopyaladım.”|Öğrenci:“O derste boştuk.”|Çizelgeyi onaylayan okul yönetimi|Öğrenciler|Saymanlık|2
-Park oyuncakları|Kırık oyuncakla çocuk yaralanmış.|Bakım formu:“Geçen hafta kontrol edildi.”|Fotoğraf arşivi:Kırık iki aydır görünüyor.|Bakım işçisi:“Parka uğramadım.”|Veli:“Defalarca aradım.”|Formu gerçeğe aykırı dolduran ekip|Veli|Oyuncak satıcısı|2
-Muhtarlık mührü|Ölmüş kişi adına belge düzenlendiği iddiası.|Belge:Kişi ikamet ediyor yazılı.|Nüfus kaydı:Bir yıl önce ölmüş.|Muhtar:“Oğlu istedi, bakmadan bastım.”|Komşu:“Cenazesine katıldık.”|Muhtar ve belgeyi kullanan yakını|Komşu|Nüfus memuru|2
-Makam aracı|Aracın özel işte kullanıldığı ihbarı.|Görev emri:Hafta sonu görev yok.|Geçiş kaydı:Araç pazar günü il dışında.|Şoför:“Müdürün ailesini götürdüm.”|Müdür:“Resmî işti.”|Aracı özel işte kullandıran müdür|Şoför|Garaj bekçisi|2
-Halk eğitim kursu|Hayalî kursiyer iddiası.|Yoklama:25 kişi her gün tam.|Ani ziyaret:Sınıfta 6 kişi var.|Usta öğretici:“Sınıf kapanmasın diye yazdım.”|Kursiyer:“Çoğu hiç gelmedi.”|Yoklamayı şişiren öğretici|Kursiyerler|Hizmetli|2
-Cenaze aracı gecikmesi|Hizmetin kasten verilmediği şikâyeti.|Çağrı kaydı:Talep saat 09.00'da.|Araç takibi:Araç 09.40'ta adreste.|Şoför:“Başka cenazeden döndüm.”|Yakını:“Bize saatler gibi geldi.”|Kimse: gecikme makul|Şoför|Santral görevlisi|0
-Jeneratör alımı|Yeni jeneratörün çalışmadığı bildirildi.|Muayene kabul:“Yük testi yapıldı.”|Seri numarası:Cihaz on yıllık, boyanmış.|Komisyon üyesi:“Testi görmedim.”|Teknisyen:“Parçalar eski.”|Kabul komisyonu ve satıcı|Teknisyen|Hastane müdürü|2
-Sınav görevi|Görevlerin hep aynı kişilere verildiği iddiası.|Başvuru listesi:120 istekli var.|Görev listesi:Aynı 10 kişi her sınavda.|Şube memuru:“Listeyi elle seçtim.”|Öğretmen:“Hiç görev çıkmadı.”|Listeyi elle düzenleyen şube|Öğretmenler|Sınav merkezi|1
-Dere ıslahı|Taş duvarın ilk yağışta yıkıldığı ihbarı.|Proje:Temel 1,5 metre.|Kazı incelemesi:Temel 40 santim.|Kontrol mühendisi:“Temeli kapanınca gördüm.”|İşçi:“Derin kazma dediler.”|Yüklenici ve kontrol mühendisi|İşçiler|Yağış|2
-Evde bakım ödemesi|Bakılmayan hasta için ödeme alındığı söyleniyor.|İnceleme raporu:Bakıcı evde yaşıyor.|Adres kaydı:Bakıcı başka şehirde çalışıyor.|Komşu:“Hasta yalnız.”|İncelemeci:“Telefonda teyit ettim.”|Bakıcı ve yerinde gitmeyen incelemeci|Hasta|Komşu|2
-Arşiv imhası|Süresi dolmamış evrakın yok edildiği ihbarı.|İmha listesi:Yalnız eski evrak yazılı.|Dosya araması:Geçen yılın ihale dosyası yok.|Arşivci:“Kutuları ayırmadan verdim.”|Hizmetli:“Hepsini yükledik.”|İmhayı denetlemeyen komisyon ve arşivci|Hizmetli|Hurdacı|1
-Kantin işletmesi|Fahiş fiyat şikâyeti.|Onaylı tarife:Tost 30 lira.|Fiş örnekleri:Tost 30 lira.|Kantinci:“Listeyi astım.”|Öğrenci:“Dışarıda daha ucuz.”|Kimse: tarifeye uyulmuş|Kantinci|Okul müdürü|0
-Trafik cezası silme|Bazı cezaların kayıttan kaldırıldığı iddiası.|Tutanak koçanı:Seri numaraları sıralı.|Sistem:Aradaki 12 tutanak girilmemiş.|Kayıt memuru:“Tanıdık rica etti.”|Sürücü:“Arayıp hallettim.”|Kayda girmeyen memur ve aracılar|Sürücüler|Yazılım firması|2
-Seyyar sağlık taraması|Köylere gidilmeden rapor yazıldığı ihbarı.|Ekip raporu:Beş köyde tarama yapılmış.|Muhtar defterleri:Üç köye kimse gelmemiş.|Ekip üyesi:“Sayıları tahmin ettik.”|Köylü:“Bekledik, gelen olmadı.”|Raporu uyduran tarama ekibi|Muhtarlar|Şoför|2
-Bağış makbuzu|Toplanan bağışın kayda geçmediği söyleniyor.|Makbuz koçanı:50 makbuz kesilmiş.|Banka dökümü:Yalnız 31 tutar yatmış.|Görevli:“Kalanı elden harcadım.”|Bağışçı:“Makbuzum burada.”|Parayı yatırmayan görevli|Bağışçılar|Banka|2
-Yol kamulaştırma|Bedelin yanlış kişiye ödendiği iddiası.|Tapu kaydı:Parsel iki kardeşin.|Ödeme emri:Tamamı tek kardeşe.|Memur:“Vekâlet var sandım.”|Kardeş:“Vekâlet vermedim.”|Belgeyi aramadan ödeme yapan memur|Kardeş|Tapu müdürlüğü|2
-Huzurevi yemekleri|Yemeklerin yetersiz olduğu şikâyeti.|Menü:Haftada üç gün et.|Ambar çıkışı:Et menüyle uyumlu.|Aşçı:“Porsiyonlar tartılıyor.”|Sakin:“Tuzsuz, beğenmiyorum.”|Kimse: diyet yemeği sunuluyor|Aşçı|Tedarikçi|0
-İş güvenliği eğitimi|Eğitim verilmeden belge dağıtıldığı ihbarı.|Katılım listesi:40 imza.|Kimlik eşleştirme:12 kişi o gün izinli.|Eğitmen:“Listeyi odalarda dolaştırdım.”|İşçi:“Eğitim olmadı.”|Belge düzenleyen eğitmen ve amir|İşçiler|İzin memuru|2
-Afet hasar tespiti|Sağlam evin yıkık yazıldığı iddiası.|Hasar formu:“Ağır hasarlı.”|Yerinde inceleme:Evde çatlak bile yok.|Ekip üyesi:“Sahibi fotoğraf getirdi.”|Komşu:“O ev hiç zarar görmedi.”|Yerine gitmeyen ekip ve ev sahibi|Komşu|Fotoğrafçı|2
-Santral şikâyetleri|Vatandaş başvurularının kapatıldığı ihbarı.|Başvuru sistemi:Tümü “çözüldü” görünüyor.|Geri arama:Onda altısı çözülmemiş.|Operatör:“Süre dolmasın diye kapattım.”|Vatandaş:“Kimse aramadı.”|Kapatmayı isteyen birim yönetimi|Vatandaşlar|Yazılım|1`.split('\n').forEach((s,n)=>{const p=s.split('|'),al=(x,g,t)=>{const k=x.indexOf(':');return[x.slice(0,k),x.slice(k+1),g,t]},D=[al(p[2],2,0),al(p[3],3,0),al(p[4],2,1),al(p[5],2,1),[...EK[n%6],1,0],[...EK[(n+3)%6],1,0]],r=(n+1)%6;
- SOR.push([p[0],p[1],D.slice(r).concat(D.slice(0,r)),[(6-r)%6,(7-r)%6],p.slice(6,9),0,+p[9]])})})();
-</script>
-<script>
-const SAVUNMA=['Ölçüm yanlış yerden yapıldı, asfalt tamdır.', 'Her haneye bizzat gittim.', 'O gün memura para istendiğine dair hiçbir şey olmadı.', 'Beton dayanımı raporda uygun çıktı.', 'Tutanakta tahkimat tam yazıyor.', 'İlan süresince askıdaydı.', 'Araç çok çalıştı, yakıt ondan.', 'Her çıkışın kaydı tutuldu.', 'Kaçış yolları her zaman açıktır.', 'Dilekçe hiç elimize ulaşmadı.', 'Mama eksiksiz geliyor.', 'Sözleşmedeki araçlar çalışıyor.', 'Sıra cetveline harfiyen uyduk.', 'Acil hiç hekimsiz kalmadı.', 'Atığın tamamı bertarafa gitti.', 'Tahsis puan sırasına göre yapıldı.', 'Kurada hile yok.', 'Hat eksiksiz teslim alındı.', 'Herkes gece gerçekten çalıştı.', 'Fırını yerinde denetledim.', 'Duvar toprak altında da devam ediyor.', 'Faturadaki kitapların hepsi rafta.', 'Yapı yıkıldı, yazımız ortada.', 'Dolap sıcaklığı hiç yükselmedi.', 'Tarifeden fazla tek kuruş alınmadı.', 'Makine gece de çalıştı.', 'Dosya bize yeni ulaştı.', 'Salon kimseye tahsis edilmedi.', 'Yalnız işaretli ağaçlar kesildi.', 'Kira rayicin altında değil.', 'Derslerin hepsi yapıldı.', 'Oyuncaklar geçen hafta sağlamdı.', 'Kişinin sağ olduğunu biliyordum.', 'Araç yalnız resmî işte kullanıldı.', 'Kursiyerler eksiksiz devam ediyor.', 'Ekip makul sürede ulaştı.', 'Cihaz sıfır ve test edildi.', 'Görevler sırayla dağıtıldı.', 'Temel projeye uygun atıldı.', 'Bakıcı hastanın yanından ayrılmıyor.', 'Yalnız süresi dolan evrak imha edildi.', 'Onaylı fiyatın üstüne çıkmadım.', 'Her tutanak sisteme girildi.', 'Beş köyün hepsine gittik.', 'Toplanan paranın tamamı yatırıldı.', 'Ödeme hak sahibine yapıldı.', 'Menüdeki her şey pişiyor.', 'Herkes eğitime katıldı.', 'Ev gerçekten ağır hasarlıydı.', 'Başvuruların hepsi çözüldü.'];
-(()=>{const ADS=['Bina bakım defteri','Telefon rehberi','Demirbaş listesi','Temizlik çizelgesi','Kırtasiye talebi','Toplantı davetiyesi','İzin çizelgesi','Personel izin çizelgesi','Sigorta poliçesi','Yemek menüsü'];
-const YEM=[['İmzasız not','“Herkes biliyor” yazıyor, kaynak gösterilmiyor.'],['Eski şikâyet','İki yıl önce başka bir konuda kapanmış.'],['Sosyal medya yorumu','Yazan kişi olayı görmemiş.'],['Kulis bilgisi','Siyasi rakiplerin söylentisi, belgesi yok.'],['Gazete kupürü','Haber tek bir isimsiz kaynağa dayanıyor.'],['Geçmiş teftiş raporu','Önceki yıl sorun bulunmamış, bu olayı kapsamıyor.']];
-let n=0;SOR.forEach(x=>x[2].forEach(d=>{if(!d[3]&&ADS.includes(d[0])){const y=YEM[n++%6];d[0]=y[0];d[1]=y[1]}}))})();
-</script>
-<script>
-/* ===== Kariyer sırası ===== */
-[['Kaymakam Vekili','Yüksekova Kaymakamlığı',8],['Kaymakam (Asil)','Merzifon Kaymakamlığı',24],['Vali Yardımcısı','Bursa Valiliği',36],['Vali','Malatya Valiliği',54],['Büyükşehir Valisi','İstanbul Valiliği',66]]
-.forEach(([rankTitle,location,reqMonths],i)=>Object.assign(CAREER_KADEMELER[i],{rankTitle,location,reqMonths}));
-Object.assign(IL[2],{y:['Osmangazi','Nilüfer','Yıldırım','İnegöl','Gemlik','Mudanya'],p:['Otomotiv Yan Sanayi OSB','Şehir Hastanesi Ek Bloku','Nilüfer Çayı Islahı']});
-const iu=ilUygula;ilUygula=()=>{iu();if(gameState.rankLevel===2)gameState.departmentHeads.forEach(h=>h.title=h.title.replace('İlçe','İl'))};
-/* Yetki sınırları */
-const ih0=ihale;ihale=id=>{const r=gameState.rankLevel;if(r===0)return toast('Vekil kaymakam büyük ihale sonuçlandıramaz. Asaletinizi bekleyin.');
- if(r===2&&gameState.rel.bakanlik<40&&gameState.devlet<60)return toast('Vali onay vermedi: saygınlık veya Bakanlık ilişkisi yetersiz.');ih0(id)};
-const dg0=degistir;degistir=id=>{if(gameState.rankLevel===0)return toast('Vekil kaymakam müdür görevden alamaz.');dg0(id)};
-</script>
-</body></html>
+
+/* ---- Acil Durum Koordinasyon: takip, değerlendirme, karar, destek, açıklama ---- */
+function caseLog(m, t) { (m.log = m.log || []).push(`${clockText()}: ${t}`); }
+function closeCase(m) {
+  const g = gameState; caseLog(m, 'Vaka kapatıldı.');
+  g.closed = [{ ...m, done: {} }, ...(g.closed || [])].slice(0, 5);
+}
+function trackCase(no, fn, text) {
+  const m = gameState.incidents.find(v => v.no === no); if (!m) return fn();
+  const before = JSON.stringify([m.sev, m.go && m.go.u, m.dir]); fn();
+  if (before === JSON.stringify([m.sev, m.go && m.go.u, m.dir])) return;
+  caseLog(m, text);
+  if (!gameState.incidents.includes(m)) closeCase(m);
+  renderPanel(); saveGame();
+}
+const _dispatch = dispatchUnit, _arrive = arrive, _dir = caseDirective, _roll = rollMapIncident;
+dispatchUnit = (no, u) => trackCase(no, () => _dispatch(no, u), `${u} ekibi sevk edildi.`);
+arrive = no => trackCase(no, () => _arrive(no), 'Ekip olay yerine ulaştı, müdahale edildi.');
+caseDirective = (no, i) => trackCase(no, () => _dir(no, i), 'Mülki amir direktif verdi.');
+rollMapIncident = () => { _roll(); gameState.incidents.forEach(m => caseLog(m, m.log ? 'Açık vaka izlemede, şiddet: ' + SEV[m.sev][0] : 'İhbar alındı, şiddet: ' + SEV[m.sev][0])); };
+function findCase(no) { return gameState.incidents.find(v => v.no === no) || (gameState.closed || []).find(v => v.no === no); }
+function finishAct(text) { addNews(`[KOORDİNASYON] ${text}`); toast(text); playSound('stamp_approved'); updateUI(); saveGame(); renderPanel(); }
+function askSupport(no) {
+  const g = gameState, m = findCase(no); if (!m || m.support) return;
+  const ok = g.rel.bakanlik + Math.random() * 40 >= 55, open = g.incidents.includes(m);
+  if (!ok) { m.support = 'Talep değerlendirmede, bu olay için kaynak ayrılmadı.'; caseLog(m, m.support); return finishAct(`${m.place}: merkezi destek talebi karşılanmadı.`); }
+  const para = 30000 + 15000 * m.sev; g.butce += para;
+  m.support = `Acil yardım ödeneği ${fmt(para)}${open ? ' ve takviye ekip' : ''} gönderildi.`; caseLog(m, m.support);
+  if (open) { m.sev--; if (m.sev <= 0) { g.incidents = g.incidents.filter(v => v !== m); closeCase(m); } }
+  finishAct(`${m.place}: merkezi hükümet desteği ulaştı.`);
+}
+var KARAR = [['Hasar tespiti ve vatandaş yardımı', 20000, { halk: 5 }], ['Kalıcı önlem ve altyapı çalışması', 40000, { kriz: -6, devlet: 2 }], ['İdari inceleme ve sorumluluk raporu', 0, { devlet: 3, sayistay: -2 }]];
+function afterDecision(no, i) {
+  const g = gameState, m = findCase(no), [t, c, fx] = KARAR[i]; if (!m || m.done[i]) return;
+  if (g.butce < c) return toast('Yetersiz bütçe!');
+  g.butce -= c; m.done[i] = true; applyFx(fx); caseLog(m, 'Karar: ' + t + '.'); finishAct(`${m.place}: ${t} kararı verildi.`);
+}
+function makeStatement(no) {
+  const g = gameState, m = findCase(no); if (!m || m.said) return;
+  const open = g.incidents.includes(m), kararlar = KARAR.filter((k, i) => m.done && m.done[i]).map(k => k[0].toLocaleLowerCase('tr'));
+  m.said = `“Kıymetli hemşehrilerim, ${m.place} bölgesinde meydana gelen ${m.type.toLocaleLowerCase('tr')} olayı ${open ? 'ekiplerimizce yakından takip edilmektedir. Lütfen bölgeden uzak durunuz' : 'kontrol altına alınmıştır'}. ${kararlar.length ? 'Alınan kararlar: ' + kararlar.join(', ') + '. ' : ''}${m.support && m.support.startsWith('Acil') ? 'Devletimizin destekleri bölgeye ulaşmıştır. ' : ''}Yalnızca resmî açıklamalara itibar ediniz. Geçmiş olsun.”`;
+  applyFx({ medya: 4, halk: 2 }); caseLog(m, 'Mülki amir kamuoyuna açıklama yaptı.'); finishAct(`${m.place}: mülki amir açıklama yaptı.`);
+}
+function caseActions(m) {
+  return (m.support ? `<small style="display:block;color:var(--ok)">${m.support}</small>` : '') + (m.said ? `<p style="margin:8px 0;color:#cbd3ea"><b>Mülki amir açıklaması:</b> ${m.said}</p>` : '') +
+    `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${m.support ? '' : `<button class="btn gold" onclick="askSupport(${m.no})">Merkezi hükümetten destek iste</button>`}${m.said ? '' : `<button class="btn" onclick="makeStatement(${m.no})">Basın açıklaması yap</button>`}</div>`;
+}
+function timeline(m) { return (m.log || ['İhbar alındı.']).slice(-6).map(t => `<small style="display:block">• ${t}</small>`).join(''); }
+function crisisPanel() {
+  const g = gameState;
+  const open = g.incidents.map(m => `<div class="box" style="margin-top:8px"><b>${m.type} · ${m.place}</b>${timeline(m)}${caseActions(m)}</div>`).join('');
+  const done = (g.closed || []).map(m => `<div class="box" style="margin-top:8px"><b>${m.type} · ${m.place}</b>${timeline(m)}<small style="display:block;color:var(--gold2);margin-top:6px">Değerlendirme: ${(m.log || []).length <= 4 ? 'Hızlı müdahale, olay büyümeden kapatıldı.' : 'Müdahale uzadı; kalıcı önlem ve inceleme önerilir.'}</small><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${KARAR.map(([t, c], i) => `<button class="btn" ${m.done[i] || g.butce < c ? 'disabled' : ''} onclick="afterDecision(${m.no},${i})">${m.done[i] ? '✓ ' : ''}${t}${c ? ' · ' + fmt(c) : ''}</button>`).join('')}</div>${caseActions(m)}</div>`).join('');
+  return (open ? '<b style="display:block;margin-top:14px">Olay takibi</b>' + open : '') + (done ? '<b style="display:block;margin-top:14px">Olay sonrası değerlendirme ve kararlar</b>' + done : '');
+}
+
+/* ---- Oyun saati (1 sn = 5 dk) ve acil durum alanları ---- */
+function clockText() {
+  const g = gameState, c = g.clock || 480, d = Math.floor((c - (g.mStart || 0)) / 1440) + 1;
+  return `${g.month}. ay ${d}. gün ${String(Math.floor(c / 60) % 24).padStart(2, '0')}:${String(c % 60).padStart(2, '0')}`;
+}
+function sure(dk) { return dk < 60 ? dk + ' dk' : Math.floor(dk / 60) + ' sa ' + (dk % 60) + ' dk'; }
+var ALAN = [
+  ['T', 'Toplanma alanı', .47, .40, '#2fae6a', 'S', 'Tahliye edilenler burada sayılır, ilk bilgilendirme yapılır.'],
+  ['K', 'Kriz masası', .54, .52, '#5b8def', 'S', 'Kurum temsilcileri toplanır, görev dağılımı ve raporlama yapılır.'],
+  ['S', 'Sahra sağlık noktası', .43, .55, '#e5484d', 'S', 'Yaralılar önceliğe göre ayrılır, ağır olanlar hastaneye sevk edilir.'],
+  ['H', 'Helikopter iniş alanı', .61, .36, '#9a6bd8', 'S', 'Hava ambulansı ve kırsaldan tahliye için açık tutulur.'],
+  ['L', 'Lojistik depo', .63, .57, '#e0a93b', 'S', 'Çadır, battaniye, gıda ve jeneratör buradan dağıtılır.'],
+  ['Ç', 'Geçici barınma alanı', .40, .45, '#1fa3a3', 'O', 'Evine dönemeyen haneler için çadır veya konteyner kurulur.'],
+  ['Y', 'Yardım dağıtım noktası', .50, .61, '#d9669a', 'O', 'Nakdi ve ayni yardım kayıt altında teslim edilir.'],
+  ['D', 'Hasar tespit bürosu', .58, .49, '#8f9bb3', 'O', 'Vatandaş başvurusu alınır, ekipler yerinde hasar raporu tutar.'],
+  ['M', 'Moloz döküm sahası', .77, .63, '#8a6a48', 'O', 'Enkaz ve atık çevreye zarar vermeden burada toplanır.']];
+function drawAreas(x, X, Y, label, W, H) {
+  const g = gameState, sira = g.incidents.length > 0, sonra = (g.closed || []).some(m => g.clock - m.at2 < 4320);
+  ALAN.forEach(([h, n, a, b, col, faz]) => {
+    x.globalAlpha = (faz === 'S' ? sira : sonra) ? 1 : .6;
+    x.fillStyle = col; x.strokeStyle = '#fff'; x.lineWidth = 2; x.beginPath(); x.arc(X(a), Y(b), 9, 0, 7); x.fill(); x.stroke();
+    label(h, X(a), Y(b) + 4, '#fff'); x.globalAlpha = 1;
+  });
+  x.fillStyle = '#fff'; x.fillRect(12, H - 16, 60, 3); label(Math.round(60 / view.z * 4) + ' m', 42, H - 22, '#fff'); label('▲ K', W - 22, 20, '#fff');
+}
+function showArea(i) { const a = ALAN[i]; view.x = a[2]; view.y = a[3]; view.z = 1.1; alanAcik = true; drawMap(); $('cv').scrollIntoView({ block: 'center', behavior: 'smooth' }); toast(a[1]); }
+function areaPanel() {
+  const grup = (faz, baslik) => `<b style="display:block;margin-top:12px">${baslik}</b>` + ALAN.map((a, i) => a[5] !== faz ? '' : `<div class="box" style="margin-top:6px;border-left:4px solid ${a[4]}" onclick="showArea(${i})"><b>${a[0]} · ${a[1]}</b><small>${a[6]}</small></div>`).join('');
+  return '<small style="display:block;color:var(--mut);margin-top:8px">Haritadaki harfler acil durum alanlarıdır. Karta dokununca yeri gösterilir.</small>' + grup('S', 'Acil durum sırasında') + grup('O', 'Acil durum sonrasında');
+}
+function asama(m) {
+  const t = gameState.clock - m.at2;
+  return t < 360 ? 'Güvenlik çemberi ve hasar tespiti' : t < 1440 ? 'Barınma ve yardım dağıtımı' : t < 4320 ? 'Onarım ve enkaz kaldırma' : 'Normale dönüldü';
+}
+function stamp() {
+  const g = gameState; g.clock = g.clock || 480;
+  g.incidents.forEach(m => { if (m.at === undefined) { m.at = g.clock; m.esc = 0; } });
+  (g.closed || []).forEach(m => { if (m.at2 === undefined) m.at2 = g.clock; });
+}
+function caseTime(m) {
+  return m.at2 === undefined ? `Geçen süre: ${sure(gameState.clock - (m.at ?? gameState.clock))}` : `Kapanalı ${sure(gameState.clock - m.at2)} · Aşama: ${asama(m)}`;
+}
+const _timeline = timeline;
+timeline = m => `<small data-no="${m.no}" class="sure" style="display:block;color:var(--gold2)">${caseTime(m)}</small>` + _timeline(m);
+const _arr2 = arrive, _roll2 = rollMapIncident;
+arrive = no => { const m = gameState.incidents.find(v => v.no === no); _arr2(no); stamp(); };
+rollMapIncident = () => { const g = gameState; _roll2(); stamp(); };
+var hiz = 1;
+var bar = document.createElement('div');
+bar.style.cssText = 'position:sticky;top:env(safe-area-inset-top,0px);z-index:40;display:grid;gap:6px;padding:8px 10px;background:#0d1530;border-bottom:1px solid #2a376b';
+const dugme = (t, f, id, ad) => `<button class="btn" ${id ? `id="${id}"` : ''} aria-label="${ad}" style="padding:6px 0;min-width:0;font-size:12px" onclick="${f}">${t}</button>`;
+const grup = h => `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px">${h}</div>`;
+bar.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:520px;width:100%;margin:auto"><b id="saat" class="mono" style="color:#f1d48a;font-size:12px"></b><button class="btn" style="padding:4px 10px;font-size:12px" onclick="haberler()">📰 Haberler</button></div>' +
+  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;width:100%;margin:auto">' +
+  grup(dugme('⏸', 'setHiz(0)', 'h0', 'Durdur') + dugme('1x', 'setHiz(1)', 'h1', 'Normal hız') + dugme('3x', 'setHiz(3)', 'h3', 'Üç kat hız')) +
+  grup(dugme('+1sa', 'ileri(60)', '', '1 saat ileri') + dugme('+6sa', 'ileri(360)', '', '6 saat ileri') + dugme('+1g', 'ileri(1440)', '', '1 gün ileri')) + '</div>';
+document.querySelector('.ticker').after(bar);
+var flas = document.createElement('div'); flas.setAttribute('role', 'status');
+flas.style.cssText = 'position:fixed;left:8px;right:8px;top:0;z-index:90;margin:auto;max-width:620px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 12px;background:#b3202f;color:#fff;border-radius:0 0 12px 12px;box-shadow:0 8px 24px #0009;transform:translateY(-120%);transition:transform .35s';
+flas.innerHTML = '<b style="display:block;font-size:12px;letter-spacing:1px">SON DAKİKA</b><span></span>';
+document.body.appendChild(flas);
+var kuyruk = [], flasAcik = false;
+function siradaki() {
+  const t = kuyruk.shift(); flasAcik = !!t;
+  if (!t) return;
+  flas.lastChild.textContent = t; flas.style.transform = 'none';
+  setTimeout(() => { flas.style.transform = 'translateY(-120%)'; setTimeout(siradaki, 400); }, 4000);
+}
+const _news = addNews;
+addNews = t => { _news(t); kuyruk.push(`${clockText()} · ${t.replace(/^\[[^\]]*\]\s*/, '')}`); if (kuyruk.length > 4) kuyruk.shift(); if (!flasAcik) siradaki(); };
+function haberler() { setTab('log_'); $('panel').scrollIntoView({ behavior: 'smooth' }); }
+function saatYaz() {
+  $('saat').textContent = '🕒 ' + clockText() + (hiz ? '' : ' · DURDURULDU');
+  [0, 1, 3].forEach(h => $('h' + h).classList.toggle('on', h === hiz));
+  const k = $('kmsaat'); if (k) k.textContent = '🕒 ' + clockText();
+  document.querySelectorAll('.sure').forEach(el => { const m = findCase(+el.dataset.no); if (m) el.textContent = caseTime(m); });
+}
+function setHiz(h) { hiz = h; saatYaz(); }
+function yeniOlay() {
+  const g = gameState, free = YERLER.filter(y => !g.incidents.some(m => m.place === y[0])), y = free[Math.floor(Math.random() * free.length)], types = Object.keys(VAKA), type = types[Math.floor(Math.random() * types.length)];
+  g.incidents.push({ no: ++g.caseNo, type, place: y[0], x: y[1], y: y[2], sev: 1 + Math.floor(Math.random() * 2), at: g.clock, esc: 0 });
+  addNews(`[HARİTA] ${y[0]} bölgesinde ${type.toLocaleLowerCase('tr')} ihbarı alındı.`);
+}
+/* ---- Tek takvim: 1 ay = 3 oyun günü, her karar 1 gün sürer ---- */
+const AY_DK = 3 * 1440;
+var sonTik = Date.now();
+function takvimHazirla() {
+  const g = gameState; g.clock = g.clock || 480;
+  if (!g.takvim) { g.takvim = 1; g.mStart = (Math.floor(g.clock / 1440) - (g.slot || 0)) * 1440; }
+}
+function takvim() {
+  const g = gameState; takvimHazirla(); let degisti = false;
+  while (!g.isGameOver && g.clock - g.mStart >= AY_DK) { g.mStart += AY_DK; g.slot = 0; monthTick(); degisti = true; }
+  const gun = Math.max(0, Math.min(2, Math.floor((g.clock - g.mStart) / 1440)));
+  if (gun !== g.slot) { g.slot = gun; degisti = true; }
+  return degisti;
+}
+function varislar() {
+  let oldu = false;
+  gameState.incidents.filter(m => m.go).forEach(m => {
+    if (m.go.bas === undefined) { m.go.bas = gameState.clock; m.go.sure = eta(m, m.go.u); }
+    if (gameState.clock - m.go.bas >= m.go.sure) { arrive(m.no); oldu = true; }
+  });
+  return oldu;
+}
+function yolOrani(go) {
+  const ara = hiz && !$('modal').classList.contains('on') ? Math.min(1, (Date.now() - sonTik) / 1000) * 5 * hiz : 0;
+  return Math.max(0, Math.min(1, (gameState.clock - (go.bas ?? gameState.clock) + ara) / (go.sure || 1)));
+}
+function gunIlerle() {
+  const g = gameState; takvimHazirla(); stamp();
+  const hedef = (Math.floor(g.clock / 1440) + 1) * 1440 + 480, fark = hedef - g.clock;
+  g.clock = hedef; g.used = {};
+  varislar();
+  g.incidents.forEach(m => { m.at += fark; });
+  takvim(); saatYaz();
+}
+function zaman(dk) {
+  const g = gameState; if ($('start') || g.isGameOver) return;
+  takvimHazirla(); stamp(); sonTik = Date.now(); let degisti = false;
+  for (let t = 0; t < dk; t += 5) {
+    g.clock += 5;
+    if (g.clock % 1440 === 0) { g.used = {}; degisti = true; }
+    if (varislar()) degisti = true;
+    g.incidents.forEach(m => {
+      if (!m.go && m.sev < 3 && g.clock - m.at >= 360 * (m.esc + 1)) { m.esc++; m.sev++; g.kriz = clamp(g.kriz + 2); caseLog(m, 'Müdahale gecikti, olay büyüdü.'); addNews(`[HARİTA] ${m.place}: ${m.type.toLocaleLowerCase('tr')} büyüyor, müdahale bekleniyor.`); degisti = true; }
+    });
+    if (g.incidents.length < 4 && Math.random() < 5 / 720) { yeniOlay(); degisti = true; }
+    (g.closed || []).forEach(m => { const a = asama(m); if (m.asama && m.asama !== a) { addNews(`[TAKİP] ${m.place}: ${a.toLocaleLowerCase('tr')} aşamasına geçildi.`); } m.asama = a; });
+    if (takvim()) degisti = true;
+    if (g.isGameOver || $('modal').classList.contains('on')) break;
+  }
+  saatYaz();
+  if (degisti) { updateUI(); saveGame(); }
+}
+function ileri(dk) { if (!$('modal').classList.contains('on')) { zaman(dk); saveGame(); } }
+setInterval(() => { if (!document.hidden && !$('modal').classList.contains('on') && hiz) zaman(5 * hiz); else saatYaz(); }, 1000);
+saatYaz();
+
+/* ---- Dönem karnesi: yıl sonu müfettiş raporu ---- */
+function karne() { return gameState.karne || (gameState.karne = { sure: 0, adet: 0, biten: 0 }); }
+const _arr3 = arrive;
+arrive = no => {
+  const m = gameState.incidents.find(v => v.no === no);
+  if (m && m.go && !m.ilk) { m.ilk = true; const k = karne(); k.adet++; k.sure += Math.max(0, gameState.clock - (m.at ?? gameState.clock)); }
+  _arr3(no);
+};
+function karneVer(yil) {
+  const g = gameState, k = karne();
+  const ort = k.adet ? Math.round(k.sure / k.adet) : null;
+  const p1 = ort === null ? 0 : Math.round(Math.max(0, Math.min(100, (720 - ort) / 6.6)));
+  const p2 = Math.max(k.oran || 0, Math.min(100, Math.round(100 * k.biten / (g.invest.length || 1)))), p3 = Math.round(g.halk);
+  const puan = Math.round((p1 + p2 + p3) / 3);
+  const [not, etki] = puan >= 80 ? ['Takdirname', 5] : puan >= 60 ? ['Başarılı', 2] : puan >= 40 ? ['Yeterli', 0] : ['Uyarı', -5];
+  g.devlet = clamp(g.devlet + etki); g.karne = { sure: 0, adet: 0, biten: 0 };
+  addNews(`[TEFTİŞ] ${yil}. yıl karnesi: ${puan}/100, ${not}.`);
+  info(`${yil}. Yıl Karnesi: ${not}`, `Genel puan ${puan}/100. Müdahale: ${ort === null ? 'sevk yapılmadı' : 'ortalama ' + sure(ort)} (${p1} puan). Yatırım: bu yıl ${k.biten} tamamlandı (${p2} puan). Halk memnuniyeti: %${p3}.${etki ? ` Devlet güveni ${etki > 0 ? '+' : '−'}${Math.abs(etki)}.` : ''}`, 'Müfettiş Raporu');
+  updateUI(); saveGame();
+}
+const _yat = tickInvest; // oran, terfi yatırım listesini yenilemeden önce alınır
+tickInvest = () => { _yat(); karne().oran = Math.round(100 * gameState.invest.filter(v => v.p >= 100).length / gameState.invest.length); };
+const _ay = monthTick;
+monthTick = () => { const yil = gameState.year; _ay(); if (gameState.year > yil && !gameState.isGameOver) karneVer(yil); };
+
+/* ---- Harita: yol ağı, arazi ve çizim ---- */
+let alanAcik = false;
+const ANA = [[0, .46], [.2, .5], [.74, .5], [.86, .53], [1, .47]];
+const ROTA = Object.fromEntries(Object.entries({
+  'Çınarlı Mah.': '45,50 45,44 43,44', 'Yeni Mah.': '55,50 55,42 58,42', 'Çarşı Merkez': '52,50 52,47', 'Bağlar Mah.': '55,50 55,58', 'Sanayi Sitesi': '67,50 67,52',
+  'Yaylacık Köyü': '39,50 39,40 30,33 25,22 15,16', 'Dereboyu Köyü': '39,50 39,61 31,66 27,73 20,74', 'Gölbaşı Köyü': '45,50 45,63 49,75 46,88',
+  'Karaağaç Köyü': '61,50 61,40 68,30 73,20 83,15', 'Pınarbaşı Köyü': '74,50 80,60 82,71 89,77', 'Taşlıca Köyü': '20,50 13,49 08,46', 'Kavaklı Köyü': '61,50 61,61 66,70 72,82'
+}).map(([n, t]) => [n, [[.5, .5], ...t.split(' ').map(p => p.split(',').map(v => v / 100))]]));
+function buildTerrain() {
+  const S = 2, c = document.createElement('canvas'); c.width = c.height = WORLD * S; const x = c.getContext('2d'); x.scale(S, S);
+  let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, P = v => v * WORLD;
+  const kutu = (a, b, w, h, col, r = 2) => { x.fillStyle = col; x.beginPath(); x.roundRect(a, b, w, h, r); x.fill(); };
+  const daire = (a, b, r, col) => { x.fillStyle = col; x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); };
+  const yol = (pts, col, w) => { x.strokeStyle = col; x.lineWidth = w; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.moveTo(P(pts[0][0]), P(pts[0][1])); for (let i = 1; i < pts.length - 1; i++) x.arcTo(P(pts[i][0]), P(pts[i][1]), P(pts[i + 1][0]), P(pts[i + 1][1]), 18); const z = pts[pts.length - 1]; x.lineTo(P(z[0]), P(z[1])); x.stroke(); };
+  x.fillStyle = '#17241f'; x.fillRect(0, 0, WORLD, WORLD);
+  for (let i = 0; i < 12; i++) for (let j = 0; j < 12; j++) { // tarlalar
+    const w = 60 + rnd() * 35, h = 55 + rnd() * 35; x.save(); x.translate(i * 95 + rnd() * 20, j * 95 + rnd() * 20); x.rotate((rnd() - .5) * .35);
+    kutu(0, 0, w, h, ['#1d2e24', '#25301f', '#2c2d1f', '#1a2a26'][Math.floor(rnd() * 4)], 5);
+    if (rnd() < .4) for (let k = 8; k < h; k += 9) kutu(4, k, w - 8, 1.5, '#ffffff0b'); x.restore();
+  }
+  [[.86, .3], [.12, .3], [.9, .93]].forEach(([a, b]) => { for (let r = 130; r > 20; r -= 22) { x.strokeStyle = '#c8b88a1c'; x.lineWidth = 1.5; x.beginPath(); x.ellipse(P(a), P(b), r, r * .7, .5, 0, 7); x.stroke(); } });
+  [[.3, .1, 130], [.07, .62, 90], [.95, .6, 85], [.1, .9, 130], [.62, .14, 70], [.93, .06, 90]].forEach(([a, b, r]) => { for (let i = 0; i < r * 1.6; i++) { const t = rnd() * 7, d = Math.sqrt(rnd()) * r, px = P(a) + Math.cos(t) * d, py = P(b) + Math.sin(t) * d * .8; daire(px + 2, py + 3, 5, '#0006'); daire(px, py, 4 + rnd() * 2.5, rnd() < .5 ? '#2f6b45' : '#3a7d4f'); } });
+  x.fillStyle = '#1d5d7e'; x.beginPath(); x.ellipse(P(.33), P(.9), 78, 46, -.2, 0, 7); x.fill();
+  const dere = [[0, .68], [.16, .69], [.32, .66], [.46, .7], [.6, .66], [.76, .68], [.9, .63], [1, .66]];
+  yol(dere, '#2b4a42', 30); yol(dere, '#1d6f94', 18); yol(dere, '#3d9cc2', 4);
+  kutu(P(.355), P(.365), P(.345), P(.28), '#222b3d', 30); // ilçe merkezi zemini
+  const dx = [.36, .39, .42, .45, .475, .5, .525, .55, .58, .61, .64, .67, .695], dy = [.37, .40, .42, .44, .47, .5, .53, .55, .58, .61, .64];
+  for (let i = 0; i < dx.length - 1; i++) for (let j = 0; j < dy.length - 1; j++) {
+    const a = P(dx[i]) + 4, b = P(dy[j]) + 4, w = P(dx[i + 1] - dx[i]) - 8, h = P(dy[j + 1] - dy[j]) - 8; if (w < 8 || h < 8) continue;
+    if (rnd() < .09) { kutu(a, b, w, h, '#2f6b45', 5); for (let k = 0; k < 5; k++) daire(a + rnd() * w, b + rnd() * h, 3, '#4c9a63'); continue; }
+    const yari = w / 2; [0, 1].forEach(k => { const bh = h * (.65 + rnd() * .35), col = ['#46536e', '#556381', '#3d4961', '#6a6f85'][Math.floor(rnd() * 4)]; kutu(a + k * yari + 2, b + 2, yari - 2, bh, '#0007'); kutu(a + k * yari, b, yari - 2, bh, col); });
+  }
+  for (let i = 0; i < 7; i++) { const a = P(.70) + (i % 3) * 30, b = P(.525) + Math.floor(i / 3) * 24; kutu(a + 3, b + 3, 25, 18, '#0007'); kutu(a, b, 25, 18, '#7c8798'); kutu(a + 3, b + 8, 19, 2, '#fff3'); }
+  const sokak = [[[.36, .42], [.69, .42]], [[.36, .47], [.69, .47]], [[.36, .55], [.69, .55]], [[.36, .61], [.69, .61]], [[.39, .38], [.39, .63]], [[.45, .37], [.45, .63]], [[.55, .37], [.55, .63]], [[.61, .38], [.61, .63]]];
+  const yollar = Object.values(ROTA);
+  sokak.forEach(p => yol(p, '#717d96', 3));
+  yollar.forEach(p => yol(p, '#0c111c', 11)); yollar.forEach(p => yol(p, '#a7b1c6', 6));
+  yol(ANA, '#0c111c', 19); yol(ANA, '#e8a23a', 12); x.setLineDash([9, 9]); yol(ANA, '#fff6d8', 1.5); x.setLineDash([]);
+  YERLER.filter(y => y[0].includes('Köyü')).forEach(([, a, b]) => {
+    daire(P(a), P(b), 42, '#3a352855');
+    for (let k = 0; k < 24; k++) { const t = rnd() * 7, d = 12 + rnd() * 34, px = P(a) + Math.cos(t) * d, py = P(b) + Math.sin(t) * d * .8; kutu(px + 2, py + 2, 10, 8, '#0007'); kutu(px, py, 10, 8, rnd() < .6 ? '#a85a48' : '#c9bfa8'); }
+    daire(P(a) + 20, P(b) - 22, 6, '#d9e2ec'); kutu(P(a) + 28, P(b) - 38, 3, 22, '#d9e2ec');
+  });
+  return c;
+}
+function rotaNokta(p, k) {
+  const L = p.slice(1).map((q, i) => Math.hypot(q[0] - p[i][0], q[1] - p[i][1])); let kalan = k * L.reduce((a, b) => a + b, 0), i = 0;
+  while (i < L.length - 1 && kalan > L[i]) kalan -= L[i++];
+  const o = Math.min(1, kalan / (L[i] || 1));
+  return { i, pt: [p[i][0] + (p[i + 1][0] - p[i][0]) * o, p[i][1] + (p[i + 1][1] - p[i][1]) * o] };
+}
+function drawMap() {
+  cancelAnimationFrame(mapRaf); const cv = $('cv'); if (!cv) return;
+  const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1, W = r.width, H = r.height, t = Date.now() / 1000;
+  cv.width = W * d; cv.height = H * d; const x = cv.getContext('2d'); x.scale(d, d); terrain = terrain || buildTerrain();
+  const fit = Math.min(W, H) / (WORLD * .92); if (!view.z) { view.z = fit; view.x = view.y = .5; }
+  const X = a => W / 2 + (a - view.x) * WORLD * view.z, Y = b => H / 2 + (b - view.y) * WORLD * view.z;
+  const sinir = (v, a, b) => Math.max(a, Math.min(b, v)), yer = m => [sinir(X(m.x), 16, W - 16), sinir(Y(m.y), 40, H - 8)];
+  cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); cv.last = cv.ilk = [e.clientX, e.clientY]; };
+  cv.onpointermove = e => { if (!cv.last) return; view.x = sinir(view.x - (e.clientX - cv.last[0]) / (WORLD * view.z), 0, 1); view.y = sinir(view.y - (e.clientY - cv.last[1]) / (WORLD * view.z), 0, 1); cv.last = [e.clientX, e.clientY]; };
+  cv.onpointerup = e => {
+    cv.last = null; if (!cv.ilk || Math.hypot(e.clientX - cv.ilk[0], e.clientY - cv.ilk[1]) > 8) return;
+    const b = cv.getBoundingClientRect(), m = gameState.incidents.find(v => { const [a, c] = yer(v); return Math.hypot(e.clientX - b.left - a, e.clientY - b.top - c + 18) < 24; });
+    if (m) document.querySelector(`.sure[data-no="${m.no}"]`)?.closest('.box')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+  cv.onpointercancel = () => { cv.last = null; };
+  x.fillStyle = '#17241f'; x.fillRect(0, 0, W, H);
+  x.drawImage(terrain, X(0), Y(0), WORLD * view.z, WORLD * view.z);
+  const dolu = []; // etiket çakışmasını önler
+  const etiket = (txt, a, b, col, zemin, zorunlu) => {
+    x.font = '600 10.5px Inter,sans-serif'; const w = x.measureText(txt).width + 10, l = sinir(a - w / 2, 3, W - w - 3), u = b - 8;
+    if (!zorunlu && dolu.some(q => l < q[0] + q[2] && l + w > q[0] && u < q[1] + q[3] && u + 16 > q[1])) return;
+    dolu.push([l, u, w, 16]); x.fillStyle = zemin; x.beginPath(); x.roundRect(l, u, w, 16, 8); x.fill();
+    x.fillStyle = col; x.textAlign = 'center'; x.fillText(txt, l + w / 2, b + 4);
+  };
+  const vakalar = gameState.incidents;
+  vakalar.forEach(m => { const [a, b] = yer(m); dolu.push([a - 12, b - 32, 24, 34]); });
+  vakalar.filter(m => m.go).forEach(m => {
+    const p = ROTA[m.place], n = rotaNokta(p, yolOrani(m.go)), iz = [n.pt, ...p.slice(n.i + 1)];
+    x.strokeStyle = '#38e1ff'; x.lineWidth = 3; x.lineJoin = x.lineCap = 'round'; x.setLineDash([7, 6]); x.lineDashOffset = -t * 20;
+    x.beginPath(); iz.forEach((q, i) => x[i ? 'lineTo' : 'moveTo'](X(q[0]), Y(q[1]))); x.stroke(); x.setLineDash([]);
+  });
+  const hx = X(.5), hy = Y(.5);
+  x.shadowColor = '#f5c451'; x.shadowBlur = 14; x.fillStyle = '#f5c451'; x.beginPath(); x.moveTo(hx - 10, hy - 3); x.lineTo(hx, hy - 12); x.lineTo(hx + 10, hy - 3); x.fill(); x.fillRect(hx - 8, hy - 3, 16, 10); x.shadowBlur = 0;
+  x.fillStyle = '#17241f'; [-5, -1, 3].forEach(k => x.fillRect(hx + k, hy, 2, 7));
+  etiket('Hükümet Konağı', hx, hy + 18, '#f5d77a', '#0b1220e6');
+  vakalar.forEach((m, i) => {
+    const [a, b] = yer(m), col = SEV[m.sev][1], n = (t * .8 + i * .3) % 1;
+    x.strokeStyle = col; x.globalAlpha = 1 - n; x.lineWidth = 2; x.beginPath(); x.arc(a, b, 6 + n * 22, 0, 7); x.stroke(); x.globalAlpha = 1;
+    x.fillStyle = col; x.shadowColor = '#000a'; x.shadowBlur = 6; x.beginPath(); x.moveTo(a, b); x.lineTo(a - 8, b - 13); x.arc(a, b - 19, 11, 2.5, .64); x.closePath(); x.fill(); x.shadowBlur = 0;
+    x.fillStyle = '#0b1220'; x.font = '800 12px Inter,sans-serif'; x.textAlign = 'center'; x.fillText(i + 1, a, b - 15);
+    etiket(m.type, a, b + 11, '#fff', '#7f1d2de6');
+  });
+  vakalar.filter(m => m.go).forEach(m => {
+    const q = rotaNokta(ROTA[m.place], yolOrani(m.go)).pt, a = X(q[0]), b = Y(q[1]);
+    x.fillStyle = Math.floor(t * 4) % 2 ? '#3b82f6' : '#ef4444'; x.strokeStyle = '#fff'; x.lineWidth = 2; x.beginPath(); x.roundRect(a - 9, b - 7, 18, 14, 4); x.fill(); x.stroke();
+    etiket(m.go.u, a, b - 16, '#0b1220', '#38e1ff', true);
+  });
+  // Öncelik: mahalle ve köy adları, yalnız boş yere yazılır
+  [...YERLER].sort((a, b) => b[0].includes('Köyü') - a[0].includes('Köyü')).forEach(([n, a, b]) => {
+    if (vakalar.some(m => m.place === n) || (!n.includes('Köyü') && view.z < fit * 1.5)) return;
+    etiket(n.replace(' Köyü', ''), X(a), Y(b) + 16, '#e6edf7', '#0b1220b8');
+  });
+  if (view.z < fit * 1.5) etiket('İlçe Merkezi', X(.53), Y(.37) - 6, '#a9b8d4', '#0b1220b8');
+  if (alanAcik) drawAreas(x, X, Y, (s, a, b, col) => { x.fillStyle = col; x.font = '700 11px Inter,sans-serif'; x.textAlign = 'center'; x.fillText(s, a, b); }, W, H);
+  x.textAlign = 'left';
+  if (tab === 'harita') mapRaf = requestAnimationFrame(drawMap);
+}
+</script></body></html>
