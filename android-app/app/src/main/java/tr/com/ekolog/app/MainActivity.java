@@ -2,6 +2,8 @@ package tr.com.ekolog.app;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.TimePickerDialog;
+import android.os.BatteryManager;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.content.pm.PackageManager;
@@ -58,6 +60,8 @@ public class MainActivity extends Activity implements SensorEventListener {
     private volatile boolean pageAtTop = true;
     private String failedUrl;
     private long lastRetry;
+    private String loadingUrl;
+    private long loadingSince;
     private LinearLayout bar;
     private ImageView bell, rotate;
     private boolean fullscreen;
@@ -107,6 +111,13 @@ public class MainActivity extends Activity implements SensorEventListener {
             + "'button,[role=button],input[type=radio],input[type=checkbox]'))EkoApp.tik()},true);"
             + "var son=0;document.addEventListener('input',function(e){if(e.target.type==='range'&&Date.now()-son>70)"
             + "{son=Date.now();EkoApp.tik()}},true);"
+            // A short click sound on the simulation pages, if the member wants it.
+            + "if(!window.__ekoSes&&location.pathname.indexOf('/sim/')===0){window.__ekoSes=1;var ac=null;"
+            + "document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest("
+            + "'button,[role=button],input[type=radio],input[type=checkbox]')||!EkoApp.sesAcik())return;"
+            + "try{ac=ac||new AudioContext();var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;"
+            + "o.frequency.value=620;g.gain.setValueAtTime(0.08,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.09);"
+            + "o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+0.1)}catch(x){}},true)}"
             // Keeps the site's search button above the Eko Can button.
             + "var st=document.createElement('style');st.textContent='html:root body header .bar .v3-search"
             + "{bottom:calc(100px + env(safe-area-inset-bottom,0px))!important}';document.head.appendChild(st);"
@@ -131,7 +142,7 @@ public class MainActivity extends Activity implements SensorEventListener {
 
     // The site keeps the session in localStorage until the member signs out.
     private static final String MEMBER_JS = "(function(){if(localStorage.getItem('eko_uye')){"
-            + "location.href='/eko-plus/';return 'ok'}if(window.EkoUye){sessionStorage.setItem('eko_git','1');"
+            + "location.href='/eko-plus/';return 'git'}if(window.EkoUye){sessionStorage.setItem('eko_git','1');"
             + "EkoUye.openAuth('in');return 'ok'}return 'yok'})()";
 
     // Page text from the top of the screen downwards, or the selected text.
@@ -232,10 +243,12 @@ public class MainActivity extends Activity implements SensorEventListener {
                         pendingMember = false;
                         v.evaluateJavascript(MEMBER_JS, null);
                     }
+                    applyDownloadRule();
                     v.evaluateJavascript(OFFLINE_JS, null);
                     v.postDelayed(MainActivity.this::saveTerms, 3000);
                 }
                 refresh.setRefreshing(false);
+                loadingUrl = null;
                 pageReady = true;
                 hideSplashWhenReady();
             }
@@ -262,6 +275,8 @@ public class MainActivity extends Activity implements SensorEventListener {
                     v.postDelayed(() -> v.loadUrl(again), 600);
                     return;
                 }
+                loadingUrl = null;
+                refresh.setRefreshing(false);
                 failedUrl = r.getUrl().toString();
                 v.loadDataWithBaseURL(null, OFFLINE_HTML, "text/html", "utf-8", null);
             }
@@ -333,6 +348,17 @@ public class MainActivity extends Activity implements SensorEventListener {
                 if (hide) getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
                 else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
             });
+        }
+
+        @JavascriptInterface
+        public boolean sesAcik() {
+            return getSharedPreferences("bildirim", MODE_PRIVATE).getBoolean("ses", true);
+        }
+
+        // Answer to the size question asked by the offline package dialog.
+        @JavascriptInterface
+        public void paket(int files, int megabytes) {
+            runOnUiThread(() -> showPackage(files, megabytes));
         }
 
         @JavascriptInterface
@@ -456,8 +482,12 @@ public class MainActivity extends Activity implements SensorEventListener {
     private void applyTopics() {
         SharedPreferences prefs = getSharedPreferences("bildirim", MODE_PRIVATE);
         for (String[] t : Turler.list(this)) {
-            if (prefs.getBoolean(t[0], true)) FirebaseMessaging.getInstance().subscribeToTopic(t[0]);
+            // With quiet hours on, the app takes the silent copy of each topic and decides when to show it.
+            boolean on = prefs.getBoolean(t[0], true), quiet = Sessiz.enabled(this);
+            if (on && !quiet) FirebaseMessaging.getInstance().subscribeToTopic(t[0]);
             else FirebaseMessaging.getInstance().unsubscribeFromTopic(t[0]);
+            if (on && quiet) FirebaseMessaging.getInstance().subscribeToTopic(Sessiz.PREFIX + t[0]);
+            else FirebaseMessaging.getInstance().unsubscribeFromTopic(Sessiz.PREFIX + t[0]);
         }
     }
 
@@ -466,8 +496,12 @@ public class MainActivity extends Activity implements SensorEventListener {
         // The last row is the morning term, which the phone schedules itself.
         List<String[]> topics = Turler.list(this);
         int last = topics.size();
-        String[] labels = new String[last + 2];
-        boolean[] chosen = new boolean[last + 2];
+        String[] labels = new String[last + 4];
+        boolean[] chosen = new boolean[last + 4];
+        labels[last + 2] = "Simülasyon sesleri";
+        chosen[last + 2] = prefs.getBoolean("ses", true);
+        labels[last + 3] = "Sessiz saatler (bildirimler sonra özet gelir)";
+        chosen[last + 3] = Sessiz.enabled(this);
         labels[last + 1] = "Sallayınca rastgele terim";
         chosen[last + 1] = prefs.getBoolean("salla", true);
         labels[last] = "Her sabah Günün Terimi";
@@ -484,12 +518,94 @@ public class MainActivity extends Activity implements SensorEventListener {
                     for (int i = 0; i < last; i++) edit.putBoolean(topics.get(i)[0], chosen[i]);
                     edit.putBoolean("terim", chosen[last]);
                     edit.putBoolean("salla", chosen[last + 1]);
+                    edit.putBoolean("ses", chosen[last + 2]);
+                    boolean wasQuiet = Sessiz.enabled(this);
+                    edit.putBoolean("sessiz", chosen[last + 3]);
                     edit.apply();
                     applyTopics();
+                    if (chosen[last + 3] && !wasQuiet) askQuietHours();
+                    if (!chosen[last + 3] && wasQuiet) Sessiz.flush(this);
                 })
                 .setNegativeButton("Vazgeç", null)
-                .setNeutralButton("Hata bildir", (d, w) -> reportProblem())
+                .setNeutralButton("Diğer", (d, w) -> showMore())
                 .show();
+    }
+
+    private void showMore() {
+        String[] items = {"Sessiz saatleri ayarla", "Çevrimdışı paket", "Hata bildir"};
+        new AlertDialog.Builder(this)
+                .setItems(items, (d, i) -> {
+                    if (i == 0) askQuietHours();
+                    else if (i == 1) askPackageSize();
+                    else reportProblem();
+                })
+                .setNegativeButton("Kapat", null)
+                .show();
+    }
+
+    // Start hour first, then end hour. Saving also switches quiet hours on.
+    private void askQuietHours() {
+        SharedPreferences prefs = getSharedPreferences("bildirim", MODE_PRIVATE);
+        new TimePickerDialog(this, (a, from, m1) -> {
+            TimePickerDialog end = new TimePickerDialog(this, (b, to, m2) -> {
+                prefs.edit().putInt("sessiz_bas", from).putInt("sessiz_bit", to).putBoolean("sessiz", true).apply();
+                applyTopics();
+                toast("Sessiz saatler: " + from + ":00 - " + to + ":00");
+            }, prefs.getInt("sessiz_bit", 8), 0, true);
+            end.setTitle("Sessizlik bitişi (yalnızca saat)");
+            end.show();
+            toast("Şimdi bitiş saatini seçin.");
+        }, prefs.getInt("sessiz_bas", 23), 0, true).show();
+        toast("Sessizlik başlangıç saatini seçin.");
+    }
+
+    private void askPackageSize() {
+        if (failedUrl != null) return;
+        web.evaluateJavascript("(async function(){var n=0,mb=0;try{for(var k of await caches.keys())"
+                + "if(/^ekolog-v[0-9]+$/.test(k))n+=(await (await caches.open(k)).keys()).length;"
+                + "mb=Math.round((await navigator.storage.estimate()).usage/1048576)}catch(e){}EkoApp.paket(n,mb)})()", null);
+    }
+
+    private void showPackage(int files, int megabytes) {
+        if (isFinishing() || isDestroyed()) return;
+        SharedPreferences prefs = getSharedPreferences("uygulama", MODE_PRIVATE);
+        String[] modes = {"Her zaman indir", "Yalnızca Wi-Fi ve şarjdayken", "Toplu indirme yapma"};
+        int[] chosen = {prefs.getInt("indirme", 0)};
+        new AlertDialog.Builder(this)
+                .setTitle(files + " dosya, yaklaşık " + megabytes + " MB")
+                .setSingleChoiceItems(modes, chosen[0], (d, i) -> chosen[0] = i)
+                .setPositiveButton("Kaydet", (d, w) -> {
+                    prefs.edit().putInt("indirme", chosen[0]).apply();
+                    applyDownloadRule();
+                })
+                .setNeutralButton("İndirileni sil", (d, w) -> {
+                    prefs.edit().putInt("indirme", 2).putBoolean("cevrimdisi", false).apply();
+                    applyDownloadRule();
+                    web.evaluateJavascript("caches.keys().then(function(a){a.forEach(function(k){"
+                            + "if(/^ekolog-v[0-9]+$/.test(k))caches.delete(k)})})", null);
+                    toast("Silindi. Toplu indirme kapatıldı.");
+                })
+                .setNegativeButton("Kapat", null)
+                .show();
+    }
+
+    // The site's service worker skips its bulk download while this mark is present.
+    private void applyDownloadRule() {
+        String url = web.getUrl();
+        if (url == null || !url.startsWith(HOME)) return;
+        int mode = getSharedPreferences("uygulama", MODE_PRIVATE).getInt("indirme", 0);
+        boolean allowed = mode == 0 || (mode == 1 && unmetered() && charging());
+        web.evaluateJavascript("if(window.caches)caches.open('eko-ayar').then(function(c){return "
+                + (allowed ? "c.delete('/__indirme-dur')" : "c.put('/__indirme-dur',new Response('1'))") + "})", null);
+    }
+
+    private boolean unmetered() {
+        ConnectivityManager manager = getSystemService(ConnectivityManager.class);
+        return manager.getActiveNetwork() != null && !manager.isActiveNetworkMetered();
+    }
+
+    private boolean charging() {
+        return getSystemService(BatteryManager.class).isCharging();
     }
 
     private void saveFile(String name, String base64, String type) {
@@ -515,6 +631,7 @@ public class MainActivity extends Activity implements SensorEventListener {
             return;
         }
         web.evaluateJavascript(MEMBER_JS, result -> {
+            if ("\"git\"".equals(result)) refresh.setRefreshing(true);
             if ("\"yok\"".equals(result)) {
                 pendingMember = true;
                 web.loadUrl(HOME);
@@ -666,13 +783,31 @@ public class MainActivity extends Activity implements SensorEventListener {
                     openMember();
                     return;
                 }
-                failedUrl = null;
-                pageAtTop = true;
-                web.loadUrl(HOME + path);
+                openTab(HOME + path);
             });
             row.addView(tab, new LinearLayout.LayoutParams(0, -1, 1));
         }
         return row;
+    }
+
+    // A tab that has to download a page shows a spinner, and tapping it again does not start over.
+    private void openTab(String url) {
+        long now = SystemClock.elapsedRealtime();
+        if (url.equals(loadingUrl) && now - loadingSince < 10000) return;
+        String current = web.getUrl();
+        if (failedUrl != null || current == null || !withoutHash(current).equals(withoutHash(url))) {
+            loadingUrl = url;
+            loadingSince = now;
+            refresh.setRefreshing(true);
+        }
+        failedUrl = null;
+        pageAtTop = true;
+        web.loadUrl(url);
+    }
+
+    private static String withoutHash(String url) {
+        int i = url.indexOf('#');
+        return i < 0 ? url : url.substring(0, i);
     }
 
     // Highlights the current tab and shows the page-specific buttons.
@@ -925,6 +1060,7 @@ public class MainActivity extends Activity implements SensorEventListener {
     @Override
     protected void onResume() {
         super.onResume();
+        applyDownloadRule();
         Sensor motion = sensors.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
         if (motion != null) sensors.registerListener(this, motion, SensorManager.SENSOR_DELAY_UI);
     }
