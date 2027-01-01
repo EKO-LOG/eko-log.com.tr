@@ -61,7 +61,9 @@ final class Turler {
             Set<String> ids = new HashSet<>();
             for (String[] t : fresh) ids.add(t[0]);
             for (String[] old : list(c)) {
-                if (!ids.contains(old[0])) FirebaseMessaging.getInstance().unsubscribeFromTopic(old[0]);
+                if (ids.contains(old[0])) continue;
+                FirebaseMessaging.getInstance().unsubscribeFromTopic(old[0]);
+                FirebaseMessaging.getInstance().unsubscribeFromTopic(Sessiz.PREFIX + old[0]);
             }
             prefs(c).edit().putString("turler", json).apply();
             return true;

@@ -13,7 +13,10 @@ public class PushService extends FirebaseMessagingService {
     @Override
     public void onMessageReceived(RemoteMessage message) {
         RemoteMessage.Notification n = message.getNotification();
-        if (n == null) return;
+        if (n == null) {
+            quietCopy(message);
+            return;
+        }
         int id = (int) System.currentTimeMillis();
         String channel = "duyurular";
         String from = message.getFrom();
@@ -34,5 +37,15 @@ public class PushService extends FirebaseMessagingService {
                 .setContentIntent(tap)
                 .setAutoCancel(true);
         getSystemService(NotificationManager.class).notify(id, b.build());
+    }
+
+    // Data-only copy sent for members who use quiet hours.
+    private void quietCopy(RemoteMessage message) {
+        String title = message.getData().get("title");
+        String text = message.getData().get("body");
+        if (title == null || text == null) return;
+        String url = message.getData().get("url");
+        if (Sessiz.enabled(this) && Sessiz.quietNow(this)) Sessiz.hold(this, title, url);
+        else Sessiz.show(this, message.getData().get("tur"), title, text, url);
     }
 }

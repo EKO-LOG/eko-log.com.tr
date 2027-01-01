@@ -65,6 +65,7 @@ public class Terim extends BroadcastReceiver {
     public void onReceive(Context c, Intent intent) {
         if (!SHOW.equals(intent.getAction())) {
             schedule(c);
+            Sessiz.restore(c);
             return;
         }
         if (!prefs(c).getBoolean("terim", true) || prefs(c).getLong("son_gun", 0) == today()) return;
@@ -77,7 +78,7 @@ public class Terim extends BroadcastReceiver {
         } catch (Exception ignored) { }
     }
 
-    private static JSONArray read(Context c) throws IOException, JSONException {
+    static JSONArray read(Context c) throws IOException, JSONException {
         try (FileInputStream in = new FileInputStream(file(c))) {
             byte[] data = new byte[(int) file(c).length()];
             int read = 0, n;
