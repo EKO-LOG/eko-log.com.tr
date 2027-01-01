@@ -8,7 +8,7 @@
  * notu otomatik olarak icine alir. Sayfalara dokunmak gerekmez.
  * Metni degistirmek icin sadece asagidaki METIN'i duzenle.
  */
-var METIN = '© 2026 Eko-Log | Bu web sitesi Ekonomi ve Diyalog Topluluğu öğrencilerinin ' +
+var METIN = '© 2027 Eko-Log | Bu web sitesi Ekonomi ve Diyalog Topluluğu öğrencilerinin ' +
             'bağımsız girişimidir; İnönü Üniversitesi’nin resmi yayın organı değildir.';
 
 /* ---- Sayfada calisan kisim (SW bunu her sayfaya gomer) ---- */
