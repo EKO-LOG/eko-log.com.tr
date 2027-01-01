@@ -94,7 +94,9 @@ self.addEventListener('fetch', e => {
     e.waitUntil(ag.catch(() => {}));
     try {
       if (!kopya) return await not(istek, await ag);
-      const yanit = await Promise.race([ag, new Promise(tamam => setTimeout(() => tamam(kopya.clone()), 5000))]);
+      /* Sayfa açılışında uzun bekletme: ağ yavaşsa kayıtlı sayfa hemen gösterilir, yenisi arkada iner */
+      const sure = istek.mode === 'navigate' ? 1200 : 5000;
+      const yanit = await Promise.race([ag, new Promise(tamam => setTimeout(() => tamam(kopya.clone()), sure))]);
       return await not(istek, yanit);
     } catch (hata) {
       if (kopya) return not(istek, kopya);
