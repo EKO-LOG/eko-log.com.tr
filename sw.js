@@ -13,9 +13,15 @@ const DOSYA = /["'`(=]\s*([^"'`()<>\s=]+\.(?:html|js|css|json|webmanifest|png|jp
 
 const not = async (istek, yanit) => self.siteNotuEkle ? self.siteNotuEkle(istek, yanit) : yanit;
 
-async function indir(cache, liste) {
+/* Uygulama "şimdi toplu indirme yapma" derse bu işaret konur; tarayıcıda hiç konmaz */
+const durdu = async () => {
+  try { return !!(await (await caches.open('eko-ayar')).match('/__indirme-dur')); } catch (e) { return false; }
+};
+
+async function indir(cache, liste, toplu) {
   const kuyruk = liste.map(u => new URL(u, self.registration.scope).href);
   while (kuyruk.length) {
+    if (toplu && await durdu()) return;
     await Promise.all(kuyruk.splice(0, 6).map(async url => {
       try {
         if (await cache.match(url)) return; // yarıda kalırsa kaldığı yerden sürer
@@ -28,7 +34,7 @@ async function indir(cache, liste) {
 
 let indirme;
 const tamamla = () => indirme || (indirme = caches.open(SURUM)
-  .then(c => indir(c, TUM_DOSYALAR)).finally(() => { indirme = null; }));
+  .then(c => indir(c, TUM_DOSYALAR, true)).finally(() => { indirme = null; }));
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(SURUM).then(c => indir(c, CEKIRDEK)).then(() => self.skipWaiting()));
