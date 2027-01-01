@@ -1,0 +1,54 @@
+name: Onarim (simulasyon sayfalari)
+on:
+  push:
+    paths: ['.github/workflows/onarim.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  onar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Onar
+        run: |
+          python3 - <<'PY'
+          import re, subprocess, pathlib
+          def oku(p):
+              q = pathlib.Path(p)
+              return q.read_bytes() if q.exists() else b''
+          for p in ['simulasyon-merkezi.html', 'sim/bakan.html']:
+              if 'Yönlendiriliyor'.encode() in oku(p):
+                  eski = subprocess.check_output(['git', 'show', '3ffb1bf:' + p])
+                  pathlib.Path(p).write_bytes(eski)
+                  print('geri alindi:', p)
+          def yonlendir(p, hedef, ad):
+              pathlib.Path(p).write_text(
+                  '<!DOCTYPE html>\n<html lang="tr"><head><meta charset="utf-8"><meta name="robots" content="noindex">\n'
+                  '<title>Eko-Log · Yönlendiriliyor</title>\n'
+                  f'<meta http-equiv="refresh" content="1;url={hedef}">\n'
+                  f'<script>location.replace("{hedef}"+(location.hash||""))</script></head>\n'
+                  f'<body><p><a href="{hedef}">{ad}</a></p></body></html>\n', encoding='utf-8')
+          yonlendir('bakan.html', '/sim/bakan.html', 'Bakanlık simülasyonuna git')
+          yonlendir('il-malatya.html', '/kalkinma/il-malatya.html', 'Malatya il sayfasına git')
+          q = pathlib.Path('index.html')
+          s = q.read_bytes().decode('utf-8', 'surrogateescape')
+          s = re.sub(r'(\\u00a9|©) 2026( Eko-Log [|·])', r'\g<1> 2027\2', s)
+          q.write_bytes(s.encode('utf-8', 'surrogateescape'))
+          pathlib.Path('gundem.html').unlink(missing_ok=True)
+          PY
+      - name: Kaydet ve yayinla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Degisiklik yok"; exit 0; fi
+          git commit -m "Onarim: simulasyon sayfalari geri alindi"
+          git pull --rebase
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "Sayfa yayini elle tetiklenemedi"
