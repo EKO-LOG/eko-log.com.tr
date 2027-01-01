@@ -3061,6 +3061,16 @@ function rulesText(email){
       s:{'.validate':"newData.val() === 'bekliyor' || newData.val() === 'onay' || newData.val() === 'red'"},
       d:{'.validate':'newData.isNumber()'},o:{'.validate':'newData.isNumber()'},
       '$other':{'.validate':false}}},
+    ilerleme:{'$uid':{'.read':`auth != null && auth.uid === $uid`,'isletme':{
+      '.write':`auth != null && auth.uid === $uid && (${A} || ${H} || root.child('uyeler').child(auth.uid).child('s').val() === 'onay')`,
+      '.validate':"newData.hasChildren(['u'])",
+      u:{'.validate':'newData.isNumber()'},ls:{'$k':{'.validate':'newData.isString() && newData.val().length <= 60000'}},
+      '$other':{'.validate':false}}}},
+    ozet:{'.read':`${A} || ${H}`,'$uid':{'.read':`auth != null && auth.uid === $uid`,'isletme':{
+      '.write':`auth != null && auth.uid === $uid && (${A} || ${H} || root.child('uyeler').child(auth.uid).child('s').val() === 'onay')`,
+      '.validate':"newData.hasChildren(['n','e','u'])",
+      '$f':{'.validate':'newData.isNumber() || (newData.isString() && newData.val().length <= 80)'}}}},
+    icerik:{'.read':`${A} || ${H} || (auth != null && root.child('uyeler').child(auth.uid).child('s').val() === 'onay')`,'.write':A},
     labrel:{'.read':true,'.write':`${A} || ${H}`,'.validate':'newData.isString() && newData.val().length <= 40000'},
     live:{'.read':true,'.write':`${A} || ${H}`},
     labsc:{'.read':true,'.write':`${A} || ${H}`,'.validate':'newData.isString() && newData.val().length <= 20000'},
