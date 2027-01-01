@@ -47,7 +47,7 @@
     ['Veri ve Pariteler', 'index.html#/piyasa', [['pariteler','Pariteler'],['makro','Makro Gösterge Panosu'],['korelasyon','Korelasyon ve Hareket Deneyicisi'],['ulke','Ülke Karşılaştırma'],['ticaret-yollari.html','Ticaret Yolları Haritası'],['turkiye','Türkiye Ekonomisi Dosyaları'],['kaynak','Kaynaklar'],['veri','İktisat Grafikleri ve Okuma Okulu'],['esneklik','Fiyat / Miktar / Esneklik Deneyi'],['urun','Bir Ürünün Hikâyesi'],['iktisatci','İktisatçı Gözünden'],['hesap','Hesaplayıcılar'],['finans','Finansal Hesaplayıcı Paketi'],['kirilim','Döviz / Altın / Mevduat Kırılımı'],['asgari','Asgari Ücret ve Alım Gücü'],['vergidilim','Vergi Dilimi Görselleştirici'],['gano','GANO / AGNO Simülatörü'],['matris','Kaynak Dağıtım Bulmacası'],['kitlik','Kıtlık ve Stok Denge Oyunu'],['okultesti','Risk Profili ve Okul Testi']]],
     ['Kalkınma', 'kalkinma/'],
     ['Gazete ve Dergi', 'index.html#/yayin', [['gazete','Diyalog Gazetesi'],['dergi','İktisadi Kalkınma Dergisi'],['makale','Makale Yazımı'],['ceviri','Çeviri Köşesi'],['arastirma','Ortak Araştırma Projeleri'],['arsiv','Arşiv']]],
-    ['Gündem', 'gundem.html'],
+    
     ['Topluluk', 'index.html#/etkinlik', [['paylas','Paylaşım Kartı'],['fikir','Fikir Muharebesi'],['yatay','Yatay Bakış'],['konferanslar','Konferanslar'],['arastirma','Ortak Araştırma Projeleri']]],
     ['Eko Bot', 'eko-bot.html'],
     ['Eko-Plus', 'eko-plus/', null, 'uye'],   /* yalnızca onaylı üyeye görünür */
