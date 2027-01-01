@@ -13108,7 +13108,13 @@ var im=document.querySelector('.brand img');
 a.innerHTML='<img alt="Eko-Log logosu" style="width:76px;height:76px;border-radius:50%;border:3px solid #d4aa62;margin:0 auto 10px;display:block"><b style="display:block;font-size:22px;margin-bottom:6px;color:#e8cb8f">Eko-Log uygulaması yayında!</b><span style="display:block;font-size:14px;line-height:1.45;color:#f1e9ea">Ekonomi, konuştukça anlaşılır. Eko-Log artık telefonunda.</span><a id="pk-apk" download="Eko-Log.apk" style="display:block;max-width:340px;margin:14px auto 0;padding:14px;border-radius:14px;border:2px dashed #d4aa62;background:#fff;color:#08121f;font-weight:800;font-size:17px;text-decoration:none">⬇ Eko-Log’u indir<small style="display:block;font-weight:600;font-size:12px;color:#56606f">Android</small></a><a href="#/paylas" style="display:inline-block;margin-top:14px;font-size:13px;color:#e8cb8f">🖼️ Paylaşım Kartı oluştur →</a>';
 if(im)a.querySelector('img').src=im.src;
 a.querySelector('#pk-apk').href=apk;
-o.parentNode.insertBefore(a,o.nextSibling)})();</script>
+o.parentNode.insertBefore(a,o.nextSibling);
+fetch('app-version.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){
+if(!/^[0-9a-f]{64}$/i.test(v.sha256||''))return;
+var k=document.createElement('details');k.id='pk-sha';k.style.cssText='margin:12px auto 0;max-width:340px;font-size:12px;color:#c9bfc1';
+k.innerHTML='<summary style="cursor:pointer">Dosya doğrulama (SHA-256)</summary><code style="display:block;margin-top:8px;word-break:break-all;user-select:all;color:#fff"></code><span style="display:block;margin-top:6px">İndirdiğin dosyanın kodu bununla aynı olmalı.</span>';
+k.querySelector('code').textContent=v.sha256.toLowerCase();
+a.insertBefore(k,a.querySelector('#pk-apk').nextSibling)}).catch(function(){})})();</script>
 <style id="gz-kart">
 /* Gazete ve Dergi kartları: üstte görsel, altında kategori + tarih, altında kalın başlık (haber sitesi kartı gibi) */
 html body #p-home .v3-news .news:not(#x){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;align-items:stretch!important;min-height:0!important}
