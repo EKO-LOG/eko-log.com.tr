@@ -1,0 +1,43 @@
+name: Gundem menusunu kaldir
+on:
+  push:
+    paths: ['.github/workflows/gundem-kaldir.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  kaldir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baglantilari sil
+        run: |
+          python3 - <<'PY'
+          import re, pathlib
+          a = re.compile(r'<a href="(?:\.\./)?gundem\.html">Gündem</a>')
+          b = re.compile(r"\[\s*'Gündem'\s*,\s*'(?:\.\./)?gundem\.html'\s*\]\s*,[ \t]*")
+          n = 0
+          for p in pathlib.Path('.').rglob('*'):
+              if p.suffix not in ('.html', '.js') or '.git' in p.parts or not p.is_file():
+                  continue
+              s = p.read_bytes().decode('utf-8', 'surrogateescape')
+              t = b.sub('', a.sub('', s))
+              if t != s:
+                  p.write_bytes(t.encode('utf-8', 'surrogateescape'))
+                  n += 1
+          print('degisen dosya:', n)
+          PY
+          rm -f gundem.html
+      - name: Kaydet ve yayinla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Degisiklik yok"; exit 0; fi
+          git commit -m "Gundem menusu kaldirildi"
+          git pull --rebase
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "Sayfa yayini elle tetiklenemedi"
