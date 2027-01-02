@@ -283,10 +283,18 @@
     return pwP;
   }
   function pwOk(code) { try { return sessionStorage.getItem('eko_pw') === code; } catch (e) { return false; } }
-  function askPw(code, go) {
+  /* Kilitli sayfanın içinde ne olduğu, şifre istenmeden önce gösterilir. */
+  var ONIZLEME = [
+    [/iibf-laboratuvar/i, 'İİBF Laboratuvarı', 'İşletme, iktisat, ekonometri, maliye, kamu yönetimi ve uluslararası bölümleri için uygulamalı araçlar.'],
+    [/a-grubu/i, 'A Grubu Makam Simülasyonu', '12 meslek, 24 ay: bir makamı bütçesi ve kadrosuyla yönetirsin.'],
+    [/mevzuat/i, 'Mevzuat', 'İdari yargı ve kamu hukuku kanun metinleri, dipnotlarıyla.']
+  ];
+  function askPw(code, go, url) {
+    var on = ONIZLEME.filter(function (x) { return x[0].test(url || ''); })[0];
     var out = h('p', { class: 'uye-m er', role: 'alert', hidden: true, text: 'Şifre yanlış.' });
     var inp = h('input', { id: 'u-pw', type: 'password', autocomplete: 'off', placeholder: 'Şifre' });
     var f = h('form', { novalidate: true },
+      on ? h('p', { class: 'n' }, h('b', { text: on[1] + ': ' }), on[2]) : null,
       h('p', { class: 'n', text: 'Üye Alanı’na girdin. Laboratuvar, Mevzuat ve simülasyonlar için ayrıca şifre gerekir.' }),
       h('label', { class: 'uye-f', for: 'u-pw' }, 'Şifre', inp),
       h('button', { class: 'uye-b pri uye-go', type: 'submit', text: 'Aç' }), out);
@@ -305,7 +313,7 @@
     var url = a.href;
     e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
     pwCode().then(function (code) {
-      if (!code || pwOk(code)) location.href = url; else askPw(code, function () { location.href = url; });
+      if (!code || pwOk(code)) location.href = url; else askPw(code, function () { location.href = url; }, url);
     });
   }, true);
   pwCode();

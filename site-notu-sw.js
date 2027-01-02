@@ -71,6 +71,7 @@ function sayfaNotu(METIN) {
    Hareketler yalnızca transform/opacity ile yapılır: tarayıcı sayfayı işlerken de akmaya devam eder. */
 function sayfaYukleniyor() {
   if (window !== window.top) return;
+  try { if (localStorage.getItem('eko_hafif') === '1') return; } catch (e) {}   // hafif görünümde açılış ekranı yok
   var p = location.pathname, h = location.hash, A = '#d6bc84', M = '#4d9bff', Y = '#3ecf8e', Z = '#08121f';
   function svg(ic) { return '<svg viewBox="0 0 160 120" width="160" height="120" fill="none" stroke="' + A + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">' + ic + '</svg>'; }
   function kutu(stil, ic) { return '<i style="position:absolute;display:block;' + stil + '">' + (ic || '') + '</i>'; }
@@ -159,6 +160,88 @@ function sayfaYukleniyor() {
   setTimeout(kapat, 7000);
 }
 
+/* ---- Alt bilgideki araçlar: "Düzeltme öner" ve "Hafif görünüm" ---- */
+function sayfaAraclari() {
+  if (window !== window.top) return;
+  var D = document, ALICI = 'ekologtopluluk0@gmail.com';
+  function acik() { try { return localStorage.getItem('eko_hafif') === '1'; } catch (e) { return false; } }
+  var st = D.createElement('style');
+  st.textContent =
+    'html.eko-hafif *,html.eko-hafif *::before,html.eko-hafif *::after{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;' +
+    'transition-duration:0s!important;scroll-behavior:auto!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}' +
+    'html.eko-hafif video{display:none!important}' +
+    '#eko-arac{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start;padding:14px 92px 86px 22px;position:relative;z-index:2}' +
+    '#eko-arac button{background:transparent;color:inherit;border:1px solid currentColor;border-radius:999px;padding:8px 14px;font:600 13px system-ui,sans-serif;cursor:pointer;opacity:.85}' +
+    '#eko-oneri{position:fixed;inset:0;z-index:2147483000;background:rgba(4,9,18,.75);display:flex;align-items:center;justify-content:center;padding:16px}' +
+    '#eko-oneri .k{width:100%;max-width:440px;background:#0e1c33;color:#f3f1ea;border:1px solid #2a4168;border-radius:16px;padding:18px;font:15px/1.5 system-ui,sans-serif;text-align:left}' +
+    '#eko-oneri textarea{width:100%;box-sizing:border-box;min-height:110px;margin:10px 0;border-radius:10px;border:1px solid #2e4770;background:#08121f;color:#fff;padding:10px;font:inherit}' +
+    '#eko-oneri .d{display:flex;flex-wrap:wrap;gap:8px}#eko-oneri button{border:1px solid #2e4770;border-radius:10px;padding:10px 14px;font:700 14px system-ui,sans-serif;background:transparent;color:#f3f1ea;cursor:pointer}' +
+    '#eko-oneri button.a{background:#d6bc84;border-color:#d6bc84;color:#14100a}';
+  D.head.appendChild(st);
+  D.documentElement.classList.toggle('eko-hafif', acik());
+
+  function el(t, ozellik, cocuklar) {
+    var e = D.createElement(t);
+    for (var k in ozellik) e[k] = ozellik[k];
+    (cocuklar || []).forEach(function (c) { e.appendChild(c); });
+    return e;
+  }
+  function oneri() {
+    var alan = el('textarea', { placeholder: 'Neresi yanlış ya da eksik? Doğrusunu biliyorsan kaynağıyla yaz.' });
+    var bilgi = el('p', { textContent: '' });
+    function metin() { return alan.value.trim() + '\n\nSayfa: ' + D.title + '\n' + location.href; }
+    function bos() { if (alan.value.trim()) return false; bilgi.textContent = 'Önce önerini yaz.'; alan.focus(); return true; }
+    var kutu = el('div', { id: 'eko-oneri' });
+    var gonder = el('button', { type: 'button', className: 'a', textContent: 'E-posta ile gönder', onclick: function () {
+      if (bos()) return;
+      bilgi.textContent = 'E-posta uygulaman açılıyor. Açılmazsa "Kopyala" ile ' + ALICI + ' adresine gönder.';
+      location.href = 'mailto:' + ALICI + '?subject=' + encodeURIComponent('Eko-Log düzeltme önerisi') + '&body=' + encodeURIComponent(metin());
+    } });
+    var kopyala = el('button', { type: 'button', textContent: 'Kopyala', onclick: function () {
+      if (bos()) return;
+      var tamam = function () { bilgi.textContent = 'Kopyalandı. ' + ALICI + ' adresine yapıştırıp gönder.'; };
+      var elle = function () { alan.value = metin(); alan.select(); try { D.execCommand('copy'); tamam(); } catch (e) { bilgi.textContent = 'Metni seçip kopyala.'; } };
+      if (navigator.clipboard) navigator.clipboard.writeText(metin()).then(tamam, elle); else elle();
+    } });
+    var kapat = el('button', { type: 'button', textContent: 'Kapat', onclick: function () { kutu.remove(); } });
+    kutu.appendChild(el('div', { className: 'k' }, [el('b', { textContent: 'Düzeltme öner' }), alan, el('div', { className: 'd' }, [gonder, kopyala, kapat]), bilgi]));
+    kutu.onclick = function (e) { if (e.target === kutu) kutu.remove(); };
+    D.body.appendChild(kutu);
+    alan.oninput = function () { bilgi.textContent = ''; };
+    alan.focus();
+  }
+  function ekle() {
+    if (D.getElementById('eko-arac')) return;
+    var f = D.querySelectorAll('footer');
+    if (!f.length) return;
+    var hafif = el('button', { type: 'button' });
+    function yaz() { hafif.textContent = acik() ? 'Normal görünüme dön' : 'Hafif görünüm'; hafif.setAttribute('aria-pressed', String(acik())); }
+    hafif.onclick = function () {
+      try { localStorage.setItem('eko_hafif', acik() ? '0' : '1'); } catch (e) {}
+      D.documentElement.classList.toggle('eko-hafif', acik());
+      yaz();
+    };
+    yaz();
+    f[f.length - 1].appendChild(el('div', { id: 'eko-arac' }, [el('button', { type: 'button', textContent: 'Düzeltme öner', onclick: oneri }), hafif]));
+  }
+  // Kilit ekranında, sayfanın içinde ne olduğunu da göster.
+  var IC = [
+    [/iibf-laboratuvar/i, 'İİBF Laboratuvarı: işletme, iktisat, ekonometri, maliye, kamu yönetimi ve uluslararası bölümleri için uygulamalı araçlar.'],
+    [/a-grubu/i, 'A Grubu Makam Simülasyonu: 12 meslek, 24 ay; bir makamı bütçesi ve kadrosuyla yönetirsin.'],
+    [/mevzuat/i, 'Mevzuat: idari yargı ve kamu hukuku kanun metinleri, dipnotlarıyla.']
+  ].filter(function (x) { return x[0].test(location.pathname); })[0];
+  if (IC) {
+    var izle = new MutationObserver(function () {
+      var baslik = D.querySelector('#pwl-ov h2, .lb-card h3');
+      if (!baslik || D.getElementById('eko-onizleme')) return;
+      baslik.parentNode.insertBefore(el('p', { id: 'eko-onizleme', textContent: IC[1] }), baslik.nextSibling);
+    });
+    izle.observe(D.documentElement, { childList: true, subtree: true });
+  }
+  ekle();
+  window.addEventListener('load', function () { ekle(); setTimeout(ekle, 1500); });
+}
+
 /* ---- Service worker kismi: her HTML sayfaya notu ekler ---- */
 (function () {
   'use strict';
@@ -194,6 +277,11 @@ function sayfaYukleniyor() {
       if (metin.indexOf('site-notu-js') === -1) {
         var i = sonBody(metin);
         metin = i === -1 ? metin + '\n' + ETIKET : metin.slice(0, i) + ETIKET + metin.slice(i);
+      }
+      if (r.url.indexOf('yonetim-') === -1 && metin.indexOf('id="eko-arac-js"') === -1) {
+        var son = sonBody(metin);
+        var arac = '<script id="eko-arac-js">(' + sayfaAraclari.toString().replace(/<\/script/gi, '<\\/script') + ')();</script>\n';
+        metin = son === -1 ? metin + arac : metin.slice(0, son) + arac + metin.slice(son);
       }
       var h = new Headers(res.headers);
       h.delete('content-length');             // govde degisti
