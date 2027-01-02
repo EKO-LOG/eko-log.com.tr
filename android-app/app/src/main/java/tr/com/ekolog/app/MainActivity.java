@@ -76,7 +76,7 @@ public class MainActivity extends Activity implements SensorEventListener {
     private byte[] pendingFile;
     private boolean secure;
     private ImageView list;
-    private TextView tool;
+    private ImageView tool;
     private String toolPath = "";
     private JSONObject pendingImport;
     private TextView resume;
@@ -244,7 +244,14 @@ public class MainActivity extends Activity implements SensorEventListener {
             }
 
             @Override
+            public void onPageStarted(WebView v, String url, android.graphics.Bitmap icon) {
+                stowButtons(true);
+                v.postDelayed(() -> stowButtons(false), 3000);
+            }
+
+            @Override
             public void onPageFinished(WebView v, String url) {
+                stowButtons(false);
                 if (failedUrl == null) {
                     v.evaluateJavascript(BRIDGE_JS, null);
                     if (pendingMember) {
@@ -629,17 +636,31 @@ public class MainActivity extends Activity implements SensorEventListener {
     private void updateTool(String path) {
         toolPath = path;
         String label = null;
-        if (path.startsWith("ansiklopedi.html")) label = "Kameradan terim tara";
-        else if (path.equals("simulasyon-merkezi.html")) label = "QR ile rol dağıt";
-        else if (path.startsWith("meslek.html") || path.startsWith("#/meslek")) label = "Mülakat kaydı";
-        else if (path.startsWith("eko-plus")) label = "Kayıt ve yedek";
-        else if (path.equals("kalkinma/") || path.equals("kalkinma/index.html")) label = "Bulunduğum il";
+        int icon = 0;
+        if (path.startsWith("ansiklopedi.html")) {
+            label = "Kameradan terim tara";
+            icon = R.drawable.ic_tara;
+        } else if (path.equals("simulasyon-merkezi.html")) {
+            label = "QR ile rol dağıt";
+            icon = R.drawable.ic_qr;
+        } else if (path.startsWith("meslek.html") || path.startsWith("#/meslek")) {
+            label = "Mülakat kaydı";
+            icon = R.drawable.ic_mik;
+        } else if (path.startsWith("eko-plus")) {
+            label = "Kayıt ve yedek";
+            icon = R.drawable.ic_yedek;
+        } else if (path.equals("kalkinma/") || path.equals("kalkinma/index.html")) {
+            label = "Bulunduğum il";
+            icon = R.drawable.ic_il;
+        }
         tool.setVisibility(label == null ? View.GONE : View.VISIBLE);
         if (label == null) return;
-        tool.setText(label);
+        tool.setImageResource(icon);
+        tool.setContentDescription(label);
         // Under the reading list button where that one is shown.
         FrameLayout.LayoutParams place = (FrameLayout.LayoutParams) tool.getLayoutParams();
         place.topMargin = dp(list.getVisibility() == View.VISIBLE ? 114 : 62);
+        // A small round button, centred under the reading list button.
         tool.setLayoutParams(place);
     }
 
@@ -661,22 +682,28 @@ public class MainActivity extends Activity implements SensorEventListener {
         }
     }
 
-    private TextView toolButton() {
-        TextView v = new TextView(this);
-        v.setTextColor(0xFFF0DCB4);
-        v.setTextSize(13);
-        v.setPadding(dp(14), dp(11), dp(14), dp(11));
-        GradientDrawable shape = new GradientDrawable();
-        shape.setCornerRadius(dp(24));
-        shape.setColor(0xF2101C2C);
-        shape.setStroke(dp(1), 0x88D4AA62);
-        v.setBackground(shape);
-        FrameLayout.LayoutParams p = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.END);
-        p.setMargins(dp(16), dp(62), dp(16), 0);
+    private ImageView toolButton() {
+        ImageView v = floating(R.drawable.ic_tara, "Sayfa aracı", Gravity.TOP | Gravity.END, 62);
+        v.setPadding(dp(9), dp(9), dp(9), dp(9));
+        FrameLayout.LayoutParams p = (FrameLayout.LayoutParams) v.getLayoutParams();
+        p.width = dp(38);
+        p.height = dp(38);
+        p.setMarginEnd(dp(19));
         v.setLayoutParams(p);
-        v.setVisibility(View.GONE);
         v.setOnClickListener(x -> useTool());
+        // A long press names the tool.
+        v.setOnLongClickListener(x -> {
+            toast(String.valueOf(v.getContentDescription()));
+            return true;
+        });
         return v;
+    }
+
+    // Floating buttons are moved off screen while a page is opening, so its loading screen stays clean.
+    private void stowButtons(boolean stow) {
+        for (View v : new View[]{bell, rotate, speak, list, tool, resume}) {
+            if (v != null) v.setTranslationY(stow ? dp(4000) : 0);
+        }
     }
 
     private void openStandbySettings() {
