@@ -1,0 +1,25 @@
+name: Laboratuvar icerik yolu duzeltmesi
+on:
+  push:
+    paths: ['.github/workflows/lab-yolu.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  duzelt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Duzelt, kaydet, yayinla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sed -i "s#LAB_SRC='content.json'#LAB_SRC='../content.json'#g" eko-plus/iibf-iktisat.html
+          if git diff --quiet; then echo "Degisiklik yok"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Laboratuvar: content.json yolu duzeltildi"
+          git pull --rebase
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "Sayfa yayini elle tetiklenemedi"
