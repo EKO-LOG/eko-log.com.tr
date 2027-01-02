@@ -3,69 +3,100 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Eko-Log Müzakere Masası</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<title>Eko-Log Müzakere Simülasyonu</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600&display=swap" rel="stylesheet">
 <style>
-:root{--felt:#12463a;--deep:#0c3229;--paper:#fdfdfb;--ink:#14201c;--brass:#e0b040;--red:#b8392b}
-*{box-sizing:border-box;margin:0;font-family:'Bricolage Grotesque',system-ui,sans-serif}
-body{background:var(--felt);color:var(--paper);min-height:100vh;padding:24px 16px}
-main{max-width:640px;margin:auto}
-h1{font-size:clamp(2.2rem,9vw,3.6rem);line-height:1;font-weight:800;margin-bottom:12px}
-h2{font-size:1.4rem}
+:root{--navy:#0f2747;--page:#eef1f4;--paper:#fff;--ink:#172033;--muted:#5b6576;--line:#cbd2dc;--red:#8c2332;--brass:#1f4e8c;--felt:#1f4e8c;--deep:#dfe4eb;color-scheme:light}
+*{box-sizing:border-box;margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif}
+body{background:var(--page);color:var(--ink);min-height:100vh;line-height:1.5}
+header{background:var(--navy);color:#fff;padding:14px max(16px,calc((100% - 760px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}
+header b{display:block;font-size:1.05rem;font-weight:600}header span{font-size:.8rem;opacity:.75}
+main{max-width:760px;margin:auto;padding:24px 16px}
+h1,h2,.case b{font-family:'IBM Plex Serif',Georgia,serif;color:var(--navy);font-weight:600}
+h1{font-size:clamp(1.7rem,6vw,2.3rem);line-height:1.2;margin-bottom:12px}h2{font-size:1.3rem}
 .hidden{display:none!important}
-button,input{font-size:1rem;border-radius:8px;padding:12px 16px;border:2px solid transparent}
-button{cursor:pointer;background:var(--brass);color:var(--ink);font-weight:600}
-#answers button{flex:1 1 100%;text-align:left;font-weight:400}
-details{margin-top:14px}summary{cursor:pointer;color:var(--brass);padding:8px 0}
+button,input,select{font-size:.95rem;border-radius:3px;border:1px solid var(--line)}
+button,input{padding:10px 14px}
+button{cursor:pointer;background:var(--navy);border-color:var(--navy);color:#fff;font-weight:500}
 button:disabled{opacity:.4;cursor:default}
-button:focus-visible,input:focus-visible{outline:3px solid var(--paper);outline-offset:2px}
-.ghost{background:none;color:inherit;border-color:currentColor}
-.case{display:block;width:100%;text-align:left;background:none;color:var(--paper);border-radius:0;border-top:1px solid #ffffff40;padding:20px 0}
-.case b{display:block;font-size:1.4rem;color:var(--brass)}
-.case:hover b{text-decoration:underline}
-.head{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.gap{display:flex;justify-content:space-between;margin:20px 0 8px}
-.gap strong{display:block;font-size:clamp(2.4rem,12vw,4rem);line-height:1}
-.gap div:last-child{text-align:right;color:var(--brass)}
-.track{height:10px;background:var(--deep);border-radius:5px;overflow:hidden;margin:4px 0 16px}
-#bar{height:100%;background:var(--brass);transition:width .4s}
-#log{background:var(--paper);color:var(--ink);border-radius:4px;padding:16px;height:260px;overflow-y:auto}
-#log p{padding:8px 0;border-bottom:1px solid #0000001a;line-height:1.45}
-#log .me{text-align:right;color:var(--felt);font-weight:600}
-#log .note{color:var(--red);font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.ghost{background:var(--paper);color:var(--navy);border-color:var(--line)}
+header .ghost{background:none;color:#fff;border-color:#ffffff66;font-size:.8rem;padding:6px 10px}
+input,select{background:var(--paper);color:var(--ink)}
+input{flex:1;min-width:140px}
+details{margin-top:12px;border-bottom:1px solid var(--line)}summary{cursor:pointer;color:var(--navy);font-weight:500;padding:10px 0}
+details>.row,details>ul{padding-bottom:12px}
+#answers button{flex:1 1 100%;text-align:left;font-weight:400}
+#cases{counter-reset:vaka;margin-top:24px;background:var(--paper);border:1px solid var(--line)}
+.case{counter-increment:vaka;display:block;width:100%;text-align:left;background:var(--paper);color:var(--muted);border:0;border-bottom:1px solid var(--line);border-radius:0;padding:16px;font-weight:400}
+.case::before{content:"Vaka " counter(vaka);float:right;font-size:.8rem}
+.case:last-child{border-bottom:0}.case:hover{background:#f5f7fa}
+.case b{display:block;font-size:1.1rem}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:2px solid var(--navy);padding-bottom:10px}
+#face{display:flex;align-items:center;gap:12px;margin:16px 0}
+#face i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;font-style:normal;font-weight:600;flex:none}
+#face small{display:block;color:var(--muted)}
+.gap{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border:1px solid var(--line);margin:12px 0;color:var(--muted);font-size:.85rem}
+.gap>div{padding:12px 16px}.gap>div+div{border-left:1px solid var(--line)}
+.gap strong{display:block;font-size:2rem;color:var(--ink);font-variant-numeric:tabular-nums}
+#status{font-size:.85rem;color:var(--muted)}
+.track{height:6px;background:var(--deep);margin:6px 0 16px}
+#bar{height:100%;transition:width .4s}
+#log{background:var(--paper);border:1px solid var(--line);padding:4px 16px;height:280px;overflow-y:auto}
+#log p{padding:9px 0;border-bottom:1px solid #e6e9ee}
+#log .me{padding-left:12px;border-left:3px solid var(--brass);color:var(--navy);font-weight:500}
+#log .note{color:var(--red)}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-input{flex:1;min-width:140px;background:var(--paper);color:var(--ink)}
+#after{margin-top:12px}#after svg{width:100%;background:var(--paper);border:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.panel{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--navy);padding:16px;margin-top:16px}
+h3{font:600 1rem 'IBM Plex Serif',Georgia,serif;color:var(--navy);margin-bottom:8px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:20px}
+.fields label{font-size:.85rem;color:var(--muted)}.fields select{display:block;width:100%;margin-top:4px;padding:10px}
+#form{display:flex;gap:8px}.pct{flex:1;display:flex;align-items:center;gap:8px;font-size:1.4rem;color:var(--muted)}
+.pct input{width:100%;min-width:0;font-size:1.25rem;font-weight:600}
+.decide{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+#call{width:100%;margin-top:12px;color:var(--red);border-color:var(--red)}
+.link{background:none;border:0;color:var(--red);text-decoration:underline;padding:12px 0 0}
+#log{height:380px}#log p{line-height:1.65}
+#face{padding:12px;background:var(--paper);border:1px solid var(--line)}
+.gap strong{font-size:2.4rem}
+details:has(#tactics),details:has(#home),[data-r="market"]{display:none}
 </style>
 </head>
 <body>
+<header><div><b>Eko-Log Müzakere Simülasyonu</b><span>Uygulamalı müzakere değerlendirme programı</span></div><button class="ghost" id="mute">Sesi kapat</button></header>
 <main>
 <section id="menu">
-  <button class="ghost" id="mute" style="float:right;font-size:.85rem;padding:6px 10px">Sesi kapat</button>
-  <div style="clear:both"></div>
-  <h1>Masaya oturun.</h1>
-  <p style="margin-bottom:24px">4 turunuz ve tek bir taktik hakkınız var. Rakibin sınırı sabit değil: seçtiğiniz koşul ve sinir durumu onu oynatır. Rakibin sorularına vereceğiniz cevaplar da sonucu etkiler. Aşırı teklifler rakibi kızdırır. Karşı tarafın gizli sınırına ne kadar yaklaşırsanız puanınız o kadar yüksek olur.</p>
+  <h1>Müzakere yetkinliği değerlendirmesi</h1>
+  <p style="margin-bottom:20px">Her vakada dört teklif turu ve bir hazırlık hakkı bulunur. Karşınızdaki kişinin karakteri her oturumda değişir; yanlış gerekçe masayı sertleştirir, doğrusunu bulmadan en iyi sonuca ulaşamazsınız. Puanınız, karşı tarafın gizli sınırına ne kadar yaklaştığınıza göre hesaplanır. Tutumunuz ve sorulara verdiğiniz yanıtlar sonucu etkiler.</p>
   <label for="level">Zorluk </label>
   <select id="level" style="font-size:1rem;padding:8px;border-radius:8px;margin-bottom:16px">
     <option value="0">Kolay</option><option value="1" selected>Normal</option><option value="2">Zor</option>
   </select>
-  <details style="margin-bottom:16px"><summary style="cursor:pointer;color:var(--brass)">Nasıl oynanır?</summary>
+  <details style="margin-bottom:16px"><summary style="cursor:pointer;color:var(--brass)">Simülasyon kuralları</summary>
     <ul style="padding:8px 0 0 20px;line-height:1.6">
-      <li>Teklif vermeden önce bir araştırma yapabilirsiniz.</li>
-      <li>Anlaşma koşulu, rakibin ruh hali ve sürpriz haberler sınırı değiştirir.</li>
-      <li>Tek taktik hakkınız var; yan konular tur harcamaz.</li>
-      <li>Verdiğiniz sözler karşınıza çıkabilir.</li>
-      <li>Kariyer modunda itibarınız sonraki masayı etkiler.</li>
-    </ul>
-  </details>
-  <button id="career" style="margin-bottom:16px">Kariyer modunu başlat</button>
+      <li>İlk tekliften önce bir hazırlık yapın: sınır, karakter ya da alternatif.</li>
+      <li>Açılıştaki gözlemi okuyun. Kimi veriye, kimi ortak çıkara, kimi güce (yalnızca alternatifiniz varsa), kimi net adıma yanıt verir.</li>
+      <li>Rakip ilk teklifi, talebinden cömert değilse kabul etmez; en iyi rakamlar son turlarda alınır. 40 puanın altı zayıf anlaşmadır.</li>
+      <li>İlk tekliften sonra ayrılabilirsiniz: 10 puan, güçlü alternatifle 30.</li>
+    </ul></details>
+  <details style="margin-bottom:16px"><summary>Terimler sözlüğü</summary><ul style="padding-left:20px;line-height:1.6">
+    <li><b>BATNA:</b> Anlaşma olmazsa elinizdeki en iyi alternatif.</li>
+    <li><b>ZOPA:</b> İki tarafın da kabul edebileceği rakamların aralığı.</li>
+    <li><b>Çıpalama:</b> İlk söylenen rakamın pazarlığı kendine çekmesi.</li>
+    <li><b>Kırmızı çizgi:</b> Geçmeyeceğiniz sınır.</li></ul></details>
+  <button id="career" style="margin-bottom:12px">Tüm vakaları sırayla oyna</button>
+  <div class="row" style="margin-bottom:12px"><button id="daily">Günün vakası</button><button class="ghost" id="duobtn">İki katılımcılı oturum</button></div>
+  <p id="badges" style="margin-bottom:12px"></p>
   <div id="cases"></div>
+  <button class="ghost" id="reset" style="margin-top:16px;font-size:.85rem">Kayıtları sıfırla</button>
 </section>
 
 <section id="game" class="hidden">
-  <div class="head"><h2 id="title"></h2><button class="ghost" id="leave">Masadan kalk</button></div>
+  <div class="head"><h2 id="title"></h2><button class="ghost" id="leave">Oturumdan ayrıl</button></div>
   <p id="brief" style="margin-top:8px"></p>
-  <svg id="face" viewBox="0 0 80 80" width="80" height="80" role="img" aria-label="Rakibin yüz ifadesi" style="display:block;margin:12px auto 0"></svg>
+  <div id="face"></div>
   <div class="gap">
     <div>Son teklifiniz<strong id="mine">–</strong></div>
     <div>Karşı talep<strong id="theirs"></strong></div>
@@ -73,34 +104,53 @@ input{flex:1;min-width:140px;background:var(--paper);color:var(--ink)}
   <p id="status"></p>
   <div class="track"><div id="bar"></div></div>
   <div id="log" aria-live="polite"></div>
-  <div class="row" id="research">
+  <div class="row panel" id="research">
+    <h3 style="width:100%">Hazırlık (bir hak)</h3>
     <button class="ghost" data-r="range">Sınırını araştır</button>
-    <button class="ghost" data-r="mood">Ruh halini öğren</button>
+    <button class="ghost" data-r="mood">Karakterini araştır</button>
     <button class="ghost" data-r="market">Piyasayı incele</button>
+    <button class="ghost" data-r="batna">Alternatifini güçlendir</button>
   </div>
   <div class="row" id="answers"></div>
   <div id="controls">
-    <div class="row" style="align-items:center">
-      <label for="term" id="termlabel"></label>
-      <select id="term" style="flex:1;font-size:1rem;padding:8px;border-radius:8px"></select>
+    <form id="chat" class="row"><input id="msg" maxlength="200" autocomplete="off" placeholder="Karşı tarafa bir şey yazın" aria-label="Mesajınız"><button class="ghost">Gönder</button></form>
+    <button type="button" class="ghost hidden" id="call">İddiayı sorgula</button>
+    <div class="panel">
+      <h3>1. Teklifin çerçevesi</h3>
+      <div class="fields">
+        <label><span id="termlabel"></span><select id="term"></select></label>
+        <label>Gerekçe<select id="why"><option value="">Gerekçesiz</option><option value="data">Veriye dayalı</option><option value="feel">Ortak çıkara vurgu</option><option value="threat">Üstü kapalı uyarı</option></select></label>
+      </div>
+      <h3>2. Rakamınız</h3>
+      <form id="form"><span class="pct">%<input id="offer" type="number" step="0.1" min="0" max="100" required aria-label="Teklif yüzdesi"></span><button>Teklifi sun</button></form>
+      <div class="decide"><button type="button" class="ghost" id="accept">Karşı talebi kabul et</button><button class="ghost" id="rest" form="form">Nihai teklif olarak sun</button></div>
     </div>
-    <form class="row" id="form">
-      <input id="offer" type="number" step="0.5" min="0" max="100" required>
-      <button>Teklif ver</button>
-      <button type="button" class="ghost" id="accept">Talebi kabul et</button>
-    </form>
-    <details><summary>Taktikler (bir hak)</summary><div class="row" id="tactics"></div></details>
-    <details><summary>Yan konular (tur harcamaz)</summary><div class="row" id="home"></div></details>
+    <div class="panel">
+      <h3>Diğer işlemler</h3>
+      <details><summary>Soru yöneltin (bir hak)</summary><div class="row">
+        <button type="button" class="ghost" data-q="care">Sizin için en önemli husus nedir?</button>
+        <button type="button" class="ghost" data-q="why">Bu rakamın dayanağı nedir?</button></div></details>
+      <details><summary>Taktik uygulayın (bir hak)</summary><div class="row" id="tactics"></div></details>
+      <button type="button" class="link" id="walk">Anlaşmadan ayrıl ve alternatifime dön</button>
+    </div>
   </div>
-  <div class="row hidden" id="again"><button id="retry">Yeniden oyna</button><button class="ghost" id="share">Sonucu kopyala</button></div>
+  <div id="after"></div>
+  <div class="row hidden" id="again"><button id="retry">Vakayı yinele</button><button class="ghost" id="share">Sonucu kopyala</button></div>
+</section>
+<section id="duo" class="hidden">
+  <button class="ghost" id="dleave">Menüye dön</button>
+  <p id="dinfo" style="margin:16px 0;line-height:1.5"></p>
+  <button class="ghost" id="dpeek">Gizli sınırımı göster / gizle</button>
+  <p id="dsecret" style="margin:8px 0;color:var(--brass)"></p>
+  <div class="row" id="dctl"><input id="doffer" type="number" step="0.1" min="0" max="100" placeholder="Teklif (%)"><button id="dsend">Teklifi sun</button><button class="ghost" id="dok">Kabul et</button></div>
 </section>
 </main>
 
 <script>
 // dir: 1 = karşı taraf yüksek sayı ister, -1 = düşük ister
 const S=[
- {title:'Toplu iş sözleşmesi',who:'Kemal Bey, sendika lideri',what:'zam',dir:1,demand:44,limit:32,red:45,
-  brief:'Şirket en fazla %45 zam verebilir.',intro:'Enflasyon karşısında ezilmeyeceğiz. Talebimiz %44 zam.'},
+ {title:'Toplu iş sözleşmesi',who:'Kemal Bey, sendika lideri',what:'zam',dir:1,demand:44,limit:32,red:41,
+  brief:'Şirket en fazla %41 zam verebilir.',intro:'Enflasyon karşısında ezilmeyeceğiz. Talebimiz %44 zam.'},
  {title:'Uluslararası ticaret',who:'Mr. Vance, ticaret bakanı',what:'gümrük vergisi',dir:-1,demand:3,limit:14,red:8,
   brief:'Yerli üreticiyi korumak için vergi en az %8 olmalı.',intro:'Bu vergiler kabul edilemez. %3’e indirin.'},
  {title:'Yatırım turu',who:'Aysel Hanım, melek yatırımcı',what:'hisse',dir:1,demand:38,limit:19,red:30,
@@ -193,7 +243,16 @@ const D=[
 const used=new Set(); // bir oyunda aynı replik tekrar etmesin
 const pick=a=>{const f=a.filter(x=>!used.has(x)),p=f.length?f:a,x=p[Math.floor(Math.random()*p.length)];used.add(x);return x};
 const line=(t,v)=>t.replace('{t}',fmt(want())).replace('{v}',v===undefined?'':fmt(v));
-const them=(t,cls)=>say(`${g.name}: ${line(t)}`,cls);
+let busy=0;
+const them=(t,cls)=>{
+  const text=`${g.name}: ${line(t)}`,p=say('',cls);
+  const show=x=>{p.style.display='';p.textContent=x;$('log').scrollTop=$('log').scrollHeight};
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return show(text);
+  const now=Date.now(),at=Math.max(now,busy);busy=at+600+Math.min(text.length*12,2200);
+  p.style.display='none';
+  setTimeout(()=>show(`${g.name} yazıyor…`),at-now);
+  setTimeout(()=>show(text),busy-now);
+};
 const $=id=>document.getElementById(id);
 let g;
 // Anlaşma koşulu: [ad, [seçenek, rakibin kazandığı esneklik (puan)]]. İkinci seçenek standarttır.
@@ -205,16 +264,23 @@ const TERMS=[
  ['Ödeme düzeni',[['Depozitosuz',-3],['Aylık, depozitolu',0],['6 ay peşin',5]]],
  ['Sipariş hacmi',[['Deneme siparişi',-2],['Normal sipariş',0],['Yıllık toplu alım',3]]]
 ];
-const flex=()=>TERMS[g.i][1][+$('term').value][1];
+const termValue=()=>TERMS[g.i][1][+$('term').value][1];
+const flex=()=>{const v=termValue();return v>0?v*(g.care?1.5:.5):v};
+// [ipucu, taviz katsayısı, sabır katsayısı, restte en fazla hoşgörü]
+const TYPES=[['İnatçılığıyla tanınır.',.75,1,1.5],['Uzlaşmacı biri olarak bilinir.',1.25,.8,3],['Blöfü sevdiği söylenir.',1,1,2]];
+const CLAIM=['Genel merkez grev kararını hazırladı, bu akşam imzaya açılacak.','Yarın başka bir heyetle masaya oturuyorum.','Aynı sektörden bir girişim daha cevabımı bekliyor.','Bu kadro için bekleyen başka bir aday var.','Evi yarın görmeye gelecek bir çift var.','Stoğun tamamına talip başka bir alıcı var.'];
+let lastRel=50;
+const SAYS=[{"data":"Maaş bordrolarını ve verimlilik artışını yan yana koyuyorum.","feel":"Fabrikanın ayakta kalması hepimizin işi; ortak bir oran bulalım.","threat":"Üyelerime eli boş dönersem grev oylaması gündeme gelir."},{"data":"Sektör bazında ticaret ve istihdam hesabımız bu oranı gösteriyor.","feel":"İki ülkenin üreticisi de kazanırsa bu anlaşma uzun yaşar.","threat":"Sonuç çıkmazsa misilleme tarifeleri masaya gelir."},{"data":"Aylık büyüme ve müşteri elde tutma rakamlarımız bu değeri destekliyor.","feel":"Şirket büyürse payınız da büyür; ekibin de motivasyonu kalmalı.","threat":"Masada başka bir yatırımcı daha var."},{"data":"Piyasa ücret araştırması ve teslim sonuçlarım ortada.","feel":"Burada uzun kalmak istiyorum; ikimize de yarayan bir rakam olsun.","threat":"Bu olmazsa gelen diğer teklifi değerlendireceğim."},{"data":"Mahalledeki emsal kiralar ve son bir yılın enflasyonu elimde.","feel":"Sorunsuz kiracı, boş kalan evden iki tarafa da iyidir.","threat":"Anlaşamazsak hukuki sınır neyse onu uygularız."},{"data":"Yıllık alım hacmimiz ve rakip fiyat listeleri burada.","feel":"Birlikte büyürsek siparişimiz de sizin üretiminiz de artar.","threat":"Fiyat düşmezse ikinci tedarikçiye geçiyoruz."},{"data":"Emsal ilanlar ve ekspertiz notları bu indirimi gösteriyor.","feel":"Siz hızlı satın, ben içime sinerek alayım.","threat":"Aynı bütçeyle bakacağım bir araba daha var."},{"data":"Harcadığım saatler ve teslim listesi bu artışı gösteriyor.","feel":"Sizinle devam etmek istiyorum; sürdürülebilir bir ücret ikimize de yarar.","threat":"Bu koşullarda yeni dönemde başka müşteriye yer açarım."}];
+const WHY=['Mutfak enflasyonu resmî rakamın üstünde, üyelerim bunu yaşıyor.','Seçim yaklaşıyor, sanayicim sonuç bekliyor.','Geçen yıl iki yatırımım battı, riskimi fiyatlıyorum.','Bütçe bandı yukarıdan belirlendi, ama bandın bir üstü de var.','Kredi taksitim kirayla neredeyse başa baş.','Hammaddeyi dövizle alıyorum, vadeyle satıyorum.'];
 const want=()=>g.demand-g.dir*flex(); // koşula göre değişen talep
 // c: rakibin taviz katsayısı, p: sabır kaybı katsayısı
 const LEVELS=[{name:'Kolay',c:1.5,p:.7},{name:'Normal',c:1,p:1},{name:'Zor',c:.7,p:1.3}];
-const best={}; // sayfa açık kaldığı sürece saklanır
+const best={}; // anahtar: senaryo-zorluk; tarayıcıda saklanır
 const fmt=n=>'%'+(+n.toFixed(1)).toLocaleString('tr-TR');
 
 function say(text,cls=''){
   const p=document.createElement('p');p.textContent=text;p.className=cls;
-  $('log').append(p);$('log').scrollTop=$('log').scrollHeight;
+  $('log').append(p);$('log').scrollTop=$('log').scrollHeight;return p;
 }
 function draw(){
   face();
@@ -222,38 +288,17 @@ function draw(){
   $('mine').textContent=g.last===null?'–':fmt(g.last);
   $('status').textContent=`Kalan tur: ${g.rounds} · Karşı tarafın sabrı: %${Math.round(g.patience)}`;
   $('bar').style.width=g.patience+'%';
+  $('bar').style.background=g.patience>60?'#2e7d55':g.patience>30?'var(--brass)':'var(--red)';
   $('accept').disabled=(want()-g.red)*g.dir>0;
+  $('walk').disabled=$('rest').disabled=g.last===null;
 }
-// Ara sorular: [soru, iyi cevap, orta cevap, kötü cevap]; her cevap [sözünüz, karşılığı]
-const Q=[
-[['Fabrika kâr ederken işçi neden fedakârlık yapsın?',['Yapmasın. Kâr arttıkça işleyecek bir prim sistemi kuralım.','Bunu yazılı isterim ama güzel.'],['Şartlar herkes için zor.','Zorluk hep bize düşüyor.'],['Beğenmeyen çalışmayabilir.','Bunu işçiye aynen ileteceğim!']],
- ['İşten çıkarma olmayacağına söz veriyor musunuz?',['Sözleşme süresince toplu çıkarma olmayacağını yazabiliriz.','İşte bunu duymak istiyordum.'],['Elimizden geleni yaparız.','Bu lafı çok duyduk.'],['Hiçbir garanti veremem.','O zaman biz de garanti vermiyoruz.']]],
-[['Yerli üreticiniz rekabetten bu kadar mı korkuyor?',['Korku değil, geçiş süresi. Kademeli bir takvim konuşalım.','Takvim fikri masaya yatırılabilir.'],['Her ülke kendi üreticisini korur.','Biz de koruruz, unutmayın.'],['Sizin malınıza zaten ihtiyacımız yok.','Bu sözü başkentime raporluyorum.']],
- ['Anlaşma bozulursa hangi güvenceyi sunuyorsunuz?',['Ortak bir hakem kurulu öneriyoruz.','Makul ve kurumsal. Kabul edilebilir.'],['İyi niyetimize güvenin.','İyi niyet gümrükten geçmiyor.'],['Güvenceyi asıl siz verin.','Bu tavır görüşmeyi zorlaştırıyor.']]],
-[['Büyük bir rakip ürününüzü kopyalarsa ne yapacaksınız?',['Müşteri verimiz ve hızımız var. Somut planımız şu çeyrekte hazır.','Riski görmüş olmanız hoşuma gitti.'],['Daha iyisini yaparız.','Bunu herkes söylüyor.'],['Kimse bizi kopyalayamaz.','Bu cümle yatırımcı kaçırır.']],
- ['Paramı ilk altı ayda nereye harcayacaksınız?',['Yarısı satış ekibine, kalanı ürüne. Hedefler de belli.','Hesabını bilen kurucu severim.'],['Büyümeye odaklanacağız.','Biraz havada kaldı.'],['Önce yeni bir ofis tutacağız.','Benim paramla manzara mı alacaksınız?']]],
-[['Neden bu artışı hak ettiğinizi düşünüyorsunuz?',['Teslim süresini kısalttım, rakamlarla gösterebilirim.','Somut örnek her zaman işe yarar.'],['Uzun süredir buradayım.','Kıdem tek başına yetmiyor.'],['Faturalarım çok arttı.','Anlıyorum ama bu şirketin ölçütü değil.']],
- ['Bir yıl sonra kendinizi nerede görüyorsunuz?',['Burada, ekibe liderlik ederken.','Sizi elde tutmak için iyi bir neden.'],['Henüz düşünmedim.','Keşke düşünseydiniz.'],['Daha çok ödeyen neresiyse orada.','Açık sözlülüğünüzü not ettim.']]],
-[['Eve zarar vermeyeceğini nereden bileceğim?',['İki yıldır tek şikâyet yok, komşulara sorabilirsiniz.','Doğru, apartman senden memnun.'],['Dikkat ederim.','Herkes öyle der.'],['Ev zaten dökülüyor.','Beğenmiyorsan kapı orada!']],
- ['Kaç yıl daha oturmayı düşünüyorsun?',['En az üç yıl, taahhüt de verebilirim.','Boş ev derdi olmaması iyi.'],['Belli olmaz.','O zaman indirim de belli olmaz.'],['İlk fırsatta çıkacağım.','Madem öyle, niye uğraşıyorum?']]],
-[['Ödemeyi kaç günde yaparsınız?',['Otuz günde, gecikirse faiziyle.','Nakit akışım için çok değerli.'],['Her zamanki gibi.','Her zamanki biraz uzundu.'],['Satış oldukça öderiz.','Ben banka değilim.']],
- ['Gelecek yıl da bizimle misiniz?',['Fiyat istikrarı sağlarsanız yıllık plan yapalım.','Plan yapabilmek güzel.'],['Şartlara bakacağız.','Bu bana pek güven vermiyor.'],['En ucuz kimse onunla.','O zaman sadakat indirimi de yok.']]]
-];
-// Ek soru havuzu: her oyunda rastgele ikisi sorulur
-[
-[['Geçen yılki sözler neden tutulmadı?',['Haklısınız, bu kez takvimi sözleşmeye yazalım.','Hatayı kabul etmeniz önemli.'],['O dönemin şartları farklıydı.','Bahane hazır tabii.'],['Ben öyle bir söz hatırlamıyorum.','Tutanaklar bende!']],
- ['Yöneticiler de aynı oranda mı zam alacak?',['Yönetim zammı işçi zammını geçmeyecek.','Adil olan bu.'],['O ayrı bir konu.','Bizim için aynı konu.'],['Sizi ilgilendirmez.','Kapıdaki işçiyi ilgilendirir!']]],
-[['Çevre standartlarımızı kabul edecek misiniz?',['Ortak bir geçiş takvimiyle evet.','Kamuoyumuz bunu sevecek.'],['İnceleyeceğiz.','Diplomasinin en uzun cümlesi.'],['Bunlar gizli korumacılık.','Ağır bir suçlama.']],
- ['Bu anlaşma kaç yıl geçerli olsun?',['Beş yıl, ikinci yılda gözden geçirme ile.','Öngörülebilirlik değerlidir.'],['Şimdilik bir yıl.','Yatırımcılar bunu sevmez.'],['İşimize geldiği sürece.','Bunu anlaşma saymayız.']]],
-[['Kurucu ortağınız ayrılırsa ne olur?',['Hisseler dört yıla yayılı hak ediş şartına bağlı.','Doğru cevap bu.'],['Ayrılacağını sanmıyorum.','Sanmak yetmez.'],['Bunu hiç konuşmadık.','Konuşmanız gerekirdi.']],
- ['En büyük hatanız neydi?',['Erken büyümeye çalıştık, artık önce veriye bakıyoruz.','Ders almış olmanız güzel.'],['Fazla mükemmeliyetçiyim.','İş görüşmesinde değiliz.'],['Kayda değer bir hatam yok.','O zaman henüz görmemişsiniz.']]],
-[['Fazla mesaiye nasıl bakıyorsunuz?',['Gerektiğinde varım, planlı olması şartıyla.','Net ve dengeli.'],['Duruma bağlı.','Her şey duruma bağlı.'],['Asla kalmam.','Bunu not aldım.']],
- ['Eski yöneticinizle neden anlaşamadınız?',['Beklentiler net değildi, artık baştan konuşuyorum.','Olgun bir yaklaşım.'],['Özel bir konu.','Peki.'],['O işi bilmiyordu.','Benim için de böyle mi diyeceksiniz?']]],
-[['Evde hayvan besleyecek misin?',['Beslersem önce size danışırım.','Saygılı kiracı.'],['Belki bir kedi.','Koltuklar düşünsün.'],['Size ne?','Ev benim!']],
- ['Küçük tamiratları kim yapacak?',['Küçükleri ben, tesisatı siz karşılayın.','Adil paylaşım.'],['Bakarız.','Musluk bakarız ile düzelmiyor.'],['Hepsi sizin işiniz.','Kirayı da ona göre öde.']]],
-[['Siparişler neden geçen ay düştü?',['Stok fazlamız vardı, gelecek çeyrek planını paylaşabilirim.','Şeffaflık iyi.'],['Piyasa durgun.','Herkes için mi?'],['Rakibinizi deniyorduk.','Demek öyle.']],
- ['İlk siparişi ne zaman verirsiniz?',['Anlaşırsak bu hafta.','Hemen kalemi alıyorum.'],['Önümüzdeki aylarda.','Biraz belirsiz.'],['Önce indirimi görelim.','Ben de siparişi göreyim.']]]
-].forEach((m,i)=>Q[i].push(...m));
+// Ara sorular: [soru, taviz, şartlı, net tutum]; her cevap [sözünüz, karşılığı]. Her cevabın bir bedeli var.
+const Q=[[["Kâr ederken işçi neden fedakârlık yapsın?",["Kâr primini sözleşmeye yazalım.","Bunu tutanağa geçiriyorum."],["Verimlilik hedefi tutarsa prim konuşuruz.","Hedefi kim koyacak?"],["Zammı bu masada, ücret üzerinden çözelim.","O zaman rakam büyük olmalı."]],["İşten çıkarma olmayacağına söz veriyor musunuz?",["Sözleşme süresince toplu çıkarma yapmayacağız.","İşte bunu duymak istiyordum."],["Siparişler korunursa çıkarma olmaz.","Yani garanti şartlı."],["İstihdam kararını sözleşmeye bağlayamam.","Açık konuştunuz, unutmayız."]],["Geçen dönemin sosyal hakları neden gecikti?",["Gecikenleri farkıyla ödeyeceğiz.","Hatayı kabul etmeniz önemli."],["Dökümü birlikte inceleyip eksiği kapatalım.","İnceleme uzamasın."],["O dosya bu dönem görüşmesinin konusu değil.","Bizim için konusu."]],["Yöneticiler de aynı oranda mı zam alacak?",["Yönetim zammı işçi zammını geçmeyecek.","Adil olan bu."],["Oranları yıl sonunda temsilciyle paylaşırız.","Yıl sonu geç."],["Yönetim ücretleri ayrı belirlenir.","İşçi bunu duyacak."]]],
+[["Yerli üreticiniz rekabetten bu kadar mı korkuyor?",["Hassas olmayan kalemlerde indirimi öne çekeriz.","Başkentim bunu olumlu karşılar."],["Karşılıklı olursa kademeli takvim konuşalım.","Takvim masaya yatırılabilir."],["Üreticimizi korumak hükümetimin görevi.","Biz de kendimizinkini koruruz."]],["Anlaşma bozulursa hangi güvenceyi sunuyorsunuz?",["Tek taraflı vergi artışı yapmamayı taahhüt ederiz.","Güçlü bir güvence."],["Ortak hakem kurulu, iki taraf için bağlayıcı olsun.","Yetkisini tartışmamız gerek."],["Mevcut uluslararası kurallar yeterli.","O kurallar yavaş işliyor."]],["Çevre standartlarımızı kabul edecek misiniz?",["İki yıl içinde uyumu taahhüt ediyoruz.","Kamuoyumuz bunu sevecek."],["Finansman desteği olursa aşamalı uyarız.","Bütçe istiyorsunuz demek."],["Standartlar bu anlaşmanın dışında kalmalı.","Parlamentom bunu soracak."]],["Anlaşma kaç yıl geçerli olsun?",["Beş yıl, bugünkü indirimler sabit kalsın.","Yatırımcılar rahatlar."],["Beş yıl, ikinci yılda gözden geçirelim.","Gözden geçirme belirsizlik demek."],["Bir yıl, sonucu görüp karar verelim.","Kısa bir pencere."]]],
+[["Büyük bir rakip ürünü kopyalarsa ne yaparsınız?",["Altı aylık hedef tutmazsa ek hak veririm.","Riskinizi paylaşıyorsunuz."],["Müşteri verimiz avantaj; pilot sonuçlarıyla göstereyim.","Sonuçları görmek isterim."],["Her yatırımda bu risk var, değerlememiz bunu içeriyor.","Kendinize güveniyorsunuz."]],["Paramı ilk altı ayda nereye harcayacaksınız?",["Harcamaları onayınıza bağlı dilimlerle yaparız.","Bu içimi rahatlatır."],["Yarısı satış, yarısı ürün; hedef tutmazsa kaydırırız.","Kaydırmaya kim karar verecek?"],["Bütçe yönetimi kurucu ekipte kalmalı.","Para benim, unutmayın."]],["Kurucu ortağınız ayrılırsa ne olur?",["Hisselerimizi dört yıllık hak edişe bağlarız.","Aradığım buydu."],["Ayrılan ortağın payı için geri alım maddesi yazalım.","Fiyatı nasıl belirlenecek?"],["Bunu kurucular kendi aralarında düzenler.","Yatırımcıyı da ilgilendirir."]],["Yönetim kurulunda yer istersem?",["Bir koltuk ve önemli kararlarda onay hakkı sizin.","Güzel, masada olacağım."],["Gözlemci üyelik verelim, sonraki turda bakarız.","Oy hakkım yok yani."],["Bu aşamada kurul kuruculardan oluşmalı.","Sadece para mı isteniyor?"]]],
+[["Bu artışı neden hak ediyorsunuz?",["Yeni dönem hedefini de üstlenirim.","Bunu performans dosyanıza yazıyorum."],["Teslim süresi örneğim var, birlikte bakalım.","Tek örnek yeter mi?"],["Piyasa karşılığı belli, beklentim buna dayanıyor.","Piyasayı biz de biliyoruz."]],["Bir yıl sonra kendinizi nerede görüyorsunuz?",["Burada; iki yıl kalmayı taahhüt ederim.","Sizi tutmak için iyi neden."],["Ekip sorumluluğu alabilirsem burada.","Kadroya bağlı bir cevap."],["Gelişebildiğim ve karşılığını aldığım yerde.","Mesajı aldım."]],["Yoğun dönemde fazla mesaiye kalır mısınız?",["Yoğun dönemlerde her zaman varım.","Takvime not ediyorum."],["Önceden planlanır ve karşılığı ödenirse kalırım.","Acil iş plan tanımaz."],["Normal mesaide verimli çalışmayı esas alıyorum.","Ekip zorlandığında göreceğiz."]],["Eski yöneticinizle neden anlaşamadınız?",["Payım vardı; aylık geri bildirim görüşmesine söz veririm.","Olgun bir yaklaşım."],["Beklentiler net değildi; burada yazılı hedef isterim.","Yazılı hedef bizi de bağlar."],["O konuyu geride bırakmayı tercih ederim.","Peki, öyle olsun."]]],
+[["Eve zarar vermeyeceğini nereden bileceğim?",["Depozitoya bir aylık kira daha ekleyeyim.","Bu içime su serpti."],["Girişte ve çıkışta birlikte tutanak tutalım.","Uğraştırıcı ama olur."],["İki yıllık sorunsuz geçmişim ortada.","Geçmiş geçmişte kaldı."]],["Kaç yıl daha oturmayı düşünüyorsun?",["Üç yıl taahhüt veriyorum.","Boş ev derdim olmaz."],["Artış makul kalırsa uzun otururum.","Makul kime göre?"],["Sözleşme süresi kadar, sonrasını konuşuruz.","Ben de sonrasını düşünürüm."]],["Küçük tamiratları kim yapacak?",["Küçük büyük, iç tamiratlar bende.","Telefonum susacak demek."],["Küçükler bende, tesisat sizde olsun.","Küçüğün sınırı ne?"],["Yasa ve sözleşme ne diyorsa o.","Avukat gibi konuştun."]],["Evde hayvan besleyecek misin?",["Beslemeyeceğimi sözleşmeye yazabiliriz.","Koltuklar kurtuldu."],["Beslersem ek depozito veririm.","Miktarı konuşuruz."],["Özel yaşamım, komşuyu rahatsız etmem yeter.","Ev de benim evim."]]],
+[["Ödemeyi kaç günde yaparsınız?",["On beş günde öderiz.","Nakit akışım için harika."],["Otuz gün; erken ödemede ek iskonto konuşalım.","İskonto bana pahalı."],["Sektördeki vade neyse onu uygularız.","Sektör beni bekletiyor."]],["Gelecek yıl da bizimle misiniz?",["Yıllık alım taahhüdü veriyoruz.","Üretimi ona göre planlarım."],["Fiyat sabit kalırsa yıllık plan yaparız.","Maliyetim sabit değil."],["Her dönem teklifleri karşılaştırırız.","Sadakat indirimi beklemeyin."]],["Siparişler neden geçen ay düştü?",["Açığı bu ay ek siparişle kapatırız.","Hemen kalemi alıyorum."],["Stok fazlaydı; satış tahminimizi paylaşayım.","Tahmin sipariş değildir."],["Talebe göre alıyoruz, düşüş normal.","Benim planım da ona göre olur."]],["İlk siparişi ne zaman verirsiniz?",["Anlaşırsak bu hafta, asgari miktarı garanti ederiz.","Sevkiyatı ayırıyorum."],["Deneme partisi iyi giderse devamı gelir.","Küçük partide marj düşük."],["Fiyat netleşmeden tarih vermiyoruz.","Ben de stok ayırmıyorum."]]]];
 // Genel taktikler: [adı, sizin sözünüz, tutarsa, tutmazsa, şans, taviz, ceza]
 const EXTRA={
  silence:['Sessiz kal','Hiçbir şey söylemeden bekliyorsunuz.','Peki… biraz inebilirim.','Susarak bir yere varamayız.',.6,.2,15],
@@ -261,38 +306,53 @@ const EXTRA={
  bond:['Ortak noktayı vurgula','İkimiz de bu işin yürümesini istiyoruz.','Buna katılıyorum.','Güzel söz, ama rakam konuşalım.',.8,.08,0]
 };
 const NAMES={data:'Veri sun',extra:'Yan hak öner',bluff:'Blöf yap'};
-// iyi cevap talebi yumuşatır, kötü cevap sabrı düşürür
-const EFFECT=[[.15,5],[0,-5],[-.05,-20]];
+// [talep yumuşaması, sabır, puan bedeli, düğmede görünen etiket]
+const EFFECT=[[.2,5,4,'Talep çok yumuşar, −4 puan'],[.08,-8,0,'Talep biraz yumuşar, sabır −8'],[0,-15,-3,'Sabır −15, +3 puan']];
+// sabır ilk tükendiğinde rakip kalkmadan önce bir kez uyarır
+function gone(){
+  if(g.warned||!g.rounds) return true;
+  g.warned=true;g.patience=12;them('Açık söyleyeyim, kalkmak üzereyim. Bir yanlış adım daha olursa bu görüşme biter.','note');draw();return false;
+}
+// turlar bitti: sabır yeterliyse rakip ağır bir son teklif sunar
+function finalOffer(){
+  if(g.patience<12||Math.random()<.5){them(g.no);return end(null)}
+  let f=g.red-(g.red-g.base)*(.05+.25*g.patience/100);
+  if((want()-f)*g.dir<0) f=want();
+  if((f-g.last)*g.dir<0) f=g.last;
+  f=Math.round(f*10)/10;
+  them(`Turlar bitti. Son teklifim ${fmt(f)}. Ya kabul edersiniz ya da kalkarız.`,'note');
+  $('controls').classList.add('hidden');$('answers').classList.remove('hidden');$('answers').textContent='';
+  [['Son teklifi kabul et',()=>end(f)],['Masadan kalk',()=>end(null,true)]].forEach(([t,fn])=>{
+    const b=document.createElement('button');b.className='ghost';b.textContent=t;
+    b.onclick=()=>{say(t+'.','me');fn()};$('answers').append(b);
+  });
+}
 function ask(q){
   const [question,...answers]=q;
-  them(question);
+  them(`${pick(ASK)} ${question}`);
   $('controls').classList.add('hidden');$('answers').classList.remove('hidden');$('answers').textContent='';
   answers.map((a,i)=>[a,i,Math.random()]).sort((x,y)=>x[2]-y[2]).forEach(([[mine,reply],i])=>{
     const b=document.createElement('button');b.className='ghost';b.textContent=mine;
+    const note=document.createElement('small');note.textContent=EFFECT[i][3];note.style.cssText='display:block;opacity:.7';b.append(note);
     b.onclick=()=>{
-      const [move,mood]=EFFECT[i];
+      const [move,mood,cost]=EFFECT[i];g.cost+=cost;g.qcost=(g.qcost||0)+cost;
       say(mine,'me');them(reply);
-      if(i===0){g.stats.good++;g.promise=mine}
-      if(i===2) g.stats.bad++;
+      if(i===0){g.stats.give++;g.promise=mine}
+      if(i===2) g.stats.firm++;
       concede(move);g.patience=Math.max(0,Math.min(100,g.patience+mood));
       $('answers').classList.add('hidden');$('controls').classList.remove('hidden');draw();
-      if(!g.patience){them(g.no);end(null)}
+      if(!g.patience&&gone()){them(g.no);end(null)}
     };
     $('answers').append(b);
   });
 }
-function start(i){
+function start(i,day){
   const s=S[i];
   // Gizli sınır her oyunda ±3 puan değişir
-  g={...s,i,got:[],paid:0,level:LEVELS[$('level').value],stats:{rude:0,bad:0,good:0,back:0},...D[i],name:s.who.split(',')[0],limit:s.limit+Math.round(Math.random()*6-3),patience:100,rounds:4,last:null};
+  g={...s,i,lv:+$('level').value,got:[],paid:0,level:LEVELS[$('level').value],stats:{rude:0,firm:0,give:0,back:0},...D[i],name:s.who.split(',')[0],limit:s.limit+Math.round(Math.random()*6-3),patience:100,rounds:4,last:null};
   $('menu').classList.add('hidden');$('game').classList.remove('hidden');
   $('answers').classList.add('hidden');
   $('controls').classList.remove('hidden');$('again').classList.add('hidden');
-  $('home').textContent='';
-  ITEMS[i].forEach(([name],k)=>{
-    const b=document.createElement('button');b.type='button';b.className='ghost';b.textContent=name;
-    b.onclick=()=>side(k,b);$('home').append(b);
-  });
   const [label,opts]=TERMS[i];
   $('termlabel').textContent=label;$('term').textContent='';
   opts.forEach(([name],k)=>{const o=document.createElement('option');o.value=k;o.textContent=name;$('term').append(o)});
@@ -302,11 +362,11 @@ function start(i){
   g.level={c:g.level.c*c,p:g.level.p*pp};g.cost=0;g.promise=null;g.hint=hint;
   if(career&&career.scores.length){
     const avg=career.scores.reduce((a,b)=>a+b,0)/career.scores.length;
-    g.patience=Math.round(Math.min(100,70+avg*.5));
+    g.patience=Math.round(Math.max(40,Math.min(100,70+avg*.4+(lastRel-50)*.4)));
   }
-  $('research').classList.remove('hidden');$('retry').textContent='Yeniden oyna';
+  $('research').classList.remove('hidden');$('retry').textContent='Vakayı yinele';
   $('title').textContent=s.title;$('brief').textContent=s.brief;
-  $('offer').placeholder=`Teklifiniz (${s.what}, %)`;$('offer').value='';
+  $('offer').placeholder=`${s.what} oranı`;$('offer').value='';
   $('log').textContent='';used.clear();
   const mix=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
   g.qs=mix([...Q[i]]).slice(0,2);
@@ -315,48 +375,24 @@ function start(i){
     const b=document.createElement('button');b.type='button';b.className='ghost';b.dataset.t=k;
     b.textContent=NAMES[k]||EXTRA[k][0];$('tactics').append(b);
   });
-  say(g.hint,'note');say(`${s.who}: ${s.intro}`);draw();
+  g.prof=Math.floor(Math.random()*4);g.fit=false;say(PROF[g.prof].hint,'note');say(`${s.who}: ${s.intro}`);draw();
+  g.base=g.limit; // puan hep başlangıç sınırına göre
+  g.care=Math.random()<.5;g.batna=false;
+  g.type=Math.floor(Math.random()*3);
+  {const [hint,c,pp]=TYPES[g.type];g.level={c:g.level.c*c,p:g.level.p*pp};}
+  $('call').classList.add('hidden');
+  g.daily=day;busy=0;g.chat=new Set();g.nudge=0;poke();g.hist=[];g.notes=[];g.asked=false;g.prep=false;g.used=false;$('after').textContent='';
+  const past=memory[i];
+  if(past&&!day){g.patience=Math.max(30,Math.min(100,g.patience+(past.rel>=70?10:past.rel<40?-10:0)));
+    say(`${g.name}: ${past.rel>=70?'Geçen sefer güzel anlaşmıştık.':past.rel<40?'Geçen seferi unutmadım.':'Yine karşılaştık.'}${past.promise?` “${past.promise}” demiştiniz.`:''}`,'note')}
+  $('why').value='';[...$('why').options].forEach(o=>o.disabled=false);
+  document.querySelectorAll('[data-q]').forEach(b=>b.disabled=false);draw();
+  // kariyerde masa açılınca 0 yazılır; yarıda kalkmak ya da yenilemek kaçış olmaz
+  if(career){kept=[...career.scores,0];save();say('Kariyer masası: sonuçlanmadan kalkarsanız 0 puan yazılır.','note')}
+  $('leave').textContent=career?'Ayrıl (0 puan)':'Oturumdan ayrıl';
+  scrollTo(0,0);
 }
 // Yan konular, senaryo sırasıyla. [düğme, sizin sözünüz, karşı tarafın cevabı]
-const ITEMS=[
- [['Ek izin günü','Yılda iki gün ek izin konuşalım.','Üretim planı ne olacak diyeceksiniz, biliyorum.'],
-  ['Yemek kartı','Yemek kartı tutarı güncellensin.','Bunu işçiler zaten soruyordu.'],
-  ['Servis güzergâhı','Servis güzergâhları yenilensin.','Sabah beşte yola çıkan var, haberiniz olsun.']],
- [['Vize kolaylığı','İş insanlarımıza vize kolaylığı istiyoruz.','Bu, başka bakanlığın da konusu.'],
-  ['Teknoloji transferi','Ortak üretimde teknoloji paylaşımı bekliyoruz.','Patentlerimiz pazarlık malzemesi değildir.'],
-  ['Tarım kotası','Tarım ürünlerimize ek kota istiyoruz.','Çiftçilerim meydana iner.']],
- [['Yönetim kontrolü','Yönetim kurulunda çoğunluk bizde kalsın.','Paramın nereye gittiğini görmek isterim.'],
-  ['Müşteri tanıştırması','Ağınızdaki üç büyük müşteriyle tanıştırmanızı istiyoruz.','Adımı kolay kolay vermem.'],
-  ['Ek yatırım hakkı','Sonraki turda katılım taahhüdü bekliyoruz.','Önce bu turun sonucunu görelim.']],
- [['Uzaktan çalışma','Haftada iki gün uzaktan çalışmak istiyorum.','Ekibin geri kalanı da ister.'],
-  ['Eğitim bütçesi','Yıllık eğitim bütçesi talep ediyorum.','Eğitimi alıp gidenler oldu.'],
-  ['Unvan değişikliği','Unvanım kıdemli uzman olarak güncellensin.','Unvanın da bir bordrosu var.']],
- [['Kombi değişimi','Kombi sürekli arıza veriyor, değişmesi lazım.','Kombi daha geçen kış çalışıyordu!'],
-  ['Boya badana','Duvarlar dökülüyor, boya istiyorum.','Boyayı kiracı yaptırır diye bilirim ben.'],
-  ['Mutfak dolabı','Mutfak dolaplarının kapakları elimde kalıyor.','O dolapları rahmetli annem seçmişti.'],
-  ['Su kaçağı','Banyodan alt kata su sızıyor.','Alt komşu yine mi aradı?']],
- [['Vade uzatma','Ödeme vadesi 60 güne çıksın.','Ben de hammaddeyi peşin alıyorum.'],
-  ['Ücretsiz nakliye','Nakliyeyi siz üstlenin.','Mazotun fiyatından haberiniz var mı?'],
-  ['İade garantisi','Hatalı ürünlere koşulsuz iade istiyoruz.','Bizde hatalı ürün pek çıkmaz.']]
-];
-function side(k,btn){
-  const [name,mine,reply]=ITEMS[g.i][k];
-  btn.disabled=true;say(mine,'me');them(reply);
-  $('controls').classList.add('hidden');$('answers').classList.remove('hidden');$('answers').textContent='';
-  const done=()=>{$('answers').classList.add('hidden');$('controls').classList.remove('hidden');draw();if(!g.patience){them(g.no);end(null)}};
-  [['Tamamını istiyorum, ısrarcıyım.',()=>{
-      if(Math.random()*130<g.patience){g.got.push(name);them('Peki, bu sizin olsun.')}
-      else them('Hayır, bu kadarı fazla.','note');
-      g.patience=Math.max(0,g.patience-20);
-    }],
-   ['Yarı yolda buluşalım.',()=>{g.got.push(name+' (yarım)');them('Eh, ortası bulunur.');g.patience=Math.max(0,g.patience-5)}],
-   ['Kabul edin, ana konuda 1 puan taviz vereyim.',()=>{g.got.push(name);g.limit+=g.dir;g.demand+=g.dir;g.paid+=g.dir;them('Bu takas olur.');g.patience=Math.min(100,g.patience+10)}],
-   ['Şimdilik vazgeçiyorum.',()=>them('Akıllıca.')]
-  ].forEach(([text,act])=>{
-    const b=document.createElement('button');b.className='ghost';b.textContent=text;
-    b.onclick=()=>{say(text,'me');act();done()};$('answers').append(b);
-  });
-}
 // Sürpriz olaylar: [haber, rakibin esnekliği (+ sizin lehinize), sabır etkisi]
 const EVENTS=[
  [['Enflasyon beklentinin üstünde açıklandı.',-3,-10],['Sektörde işten çıkarma haberleri yayıldı.',3,0]],
@@ -378,7 +414,7 @@ function choose(list){
     const b=document.createElement('button');b.className='ghost';b.textContent=text;
     b.onclick=()=>{
       say(text,'me');$('answers').classList.add('hidden');$('controls').classList.remove('hidden');
-      act();draw();if(!g.patience){them(g.no);end(null)}
+      act();draw();if(!g.patience&&gone()){them(g.no);end(null)}
     };
     $('answers').append(b);
   });
@@ -394,9 +430,11 @@ function surprise(){
   if(g.promise) them(`Az önce “${g.promise}” demiştiniz. Yazılı olacak mı?`);
 }
 function research(k){
+  g.prep=true;
   $('research').classList.add('hidden');
-  if(k==='range') say(`Araştırma: rakibin temel sınırı ${fmt(g.limit-2)} ile ${fmt(g.limit+2)} arasında.`,'note');
-  if(k==='mood') say(`Araştırma: ${g.moodKey==='calm'?'Sakin bir günü, hatalara tahammülü yüksek.':g.moodKey==='tense'?'Sinirli bir günü, aşırı tekliften kaçının.':'Bir an önce anlaşmak istiyor, tavize açık.'}`,'note');
+  if(k==='batna'){g.batna=true;say(`Hazırlık tamam. Alternatifiniz: ${BATNA[g.i]}. Artık masadan kalkmaktan korkmuyorsunuz.`,'note')}
+  if(k==='range'){const lo=g.limit-Math.floor(Math.random()*5);say(`Araştırma: rakibin temel sınırı ${fmt(lo)} ile ${fmt(lo+4)} arasında.`,'note')}
+  if(k==='mood') say(`Araştırma: ${PROF[g.prof].tell}`,'note');
   if(k==='market'){concede(.15);say('Piyasa verisiyle masaya oturdunuz. Rakip talebini baştan kıstı.','note');draw()}
 }
 // Kariyer: altı masa sırayla; itibar sonraki masanın sabrını belirler
@@ -405,14 +443,12 @@ function record(score){
   if(!career) return;
   career.scores.push(score);kept=[...career.scores];save();
   const avg=Math.round(career.scores.reduce((a,b)=>a+b,0)/career.scores.length);
-  if(career.scores.length<S.length){say(`İtibarınız: ${avg}/100.`,'note');$('retry').textContent='Sıradaki masa'}
-  else{say(`Kariyer tamamlandı. Ortalama puanınız ${avg}: ${avg>=70?'Usta müzakereci':avg>=40?'Deneyimli müzakereci':'Çırak müzakereci'}.`,'note');$('retry').textContent='Yeni kariyer'}
+  if(career.scores.length<S.length){say(`İtibarınız: ${avg}/100.`,'note');$('retry').textContent='Sıradaki vaka'}
+  else{say(`Kariyer tamamlandı. Ortalama puanınız ${avg}: ${avg>=70?'Usta müzakereci':avg>=40?'Deneyimli müzakereci':'Çırak müzakereci'}.`,'note');$('retry').textContent='Yeni program'}
 }
-// Portre: sabır azaldıkça ağız aşağı döner, kaşlar çatılır
-const HAIR=['#555','#222','#6b3a1f','#3b2a20','#aaa','#111'];
+// Karşı tarafın kartı: tutum sabra göre yazılır
 function face(){
-  const m=g.patience/100,brow=(1-m)*7;
-  $('face').innerHTML=`<circle cx="40" cy="42" r="30" fill="#e8b990"/><path d="M11 36Q14 6 40 10Q68 6 69 36Q55 20 40 23Q22 20 11 36" fill="${HAIR[g.i]}"/><g stroke="#14201c" stroke-width="3" stroke-linecap="round" fill="none"><path d="M24 ${34-brow/2}L34 ${34+brow/2}M46 ${34+brow/2}L56 ${34-brow/2}"/><path d="M29 41v1M51 41v1"/><path d="M28 57Q40 ${45+m*22} 52 57"/></g>`;
+  $('face').innerHTML=`<i>${g.name[0]}</i><div><b>${g.who}</b><small>Tutum: ${g.patience>60?'Yapıcı':g.patience>30?'Temkinli':'Gergin'}</small></div>`;
 }
 let sound=true,audio;
 function beep(...notes){
@@ -427,42 +463,70 @@ function beep(...notes){
 // Kayıt: tarayıcı izin vermezse oyun kayıtsız çalışır
 let kept=[];
 function load(){
-  try{const d=JSON.parse(localStorage.getItem('ekolog'));if(d){Object.assign(best,d.best);kept=d.kept||[]}}catch(e){}
+  try{const d=JSON.parse(localStorage.getItem('ekolog'));if(d){for(const k in d.best) best[k.includes('-')?k:k+'-1']=d.best[k];kept=d.kept||[];lastRel=d.rel??50;badges=d.badges||[];memory=d.memory||{};
+    if(d.level!==undefined) $('level').value=d.level;sound=d.sound!==false}}catch(e){}
 }
-function save(){try{localStorage.setItem('ekolog',JSON.stringify({best,kept}))}catch(e){}}
+function save(){try{localStorage.setItem('ekolog',JSON.stringify({best,kept,rel:lastRel,badges,memory,level:$('level').value,sound}))}catch(e){}}
 // Anlaşamazsanız elinizdeki en iyi alternatif (BATNA)
 const BATNA=['Greve karşı stok ve arabuluculuk planı','Başka pazarlarla anlaşma','İkinci bir yatırımcı ya da kendi geliriyle büyüme','Elde bekleyen başka bir iş teklifi','Araştırılmış başka bir kiralık ev','Teklif alınmış ikinci bir tedarikçi'];
 function lesson(score){
-  say(`Ders: Masaya oturmadan en iyi alternatifinizi (BATNA) hazırlayın. Burada bu, “${BATNA[g.i]}” olurdu. Alternatifiniz güçlüyse kötü anlaşmayı reddedebilirsiniz.`);
-  if(g.first!==undefined) say(Math.abs(g.first-g.red)<Math.abs(g.first-g.limit)
-    ?'İlk teklifiniz kırmızı çizginize yakındı. İlk teklif pazarlığın çıpasıdır; gerekçesi olan iddialı bir rakamla başlayın.'
-    :'İlk teklifiniz güçlü bir çıpa kurdu. Bunu bir gerekçeyle desteklemek inandırıcılığı artırır.');
-  g.result=`${S[g.i].title} masasından ${score} puanla kalktım.`;
+  g.result=`${S[g.i].title} masasından (${LEVELS[g.lv].name}) ${score} puanla kalktım.`+(g.daily?` (Günün masası ${g.daily})`:'');
 }
 function report(score){
   const t=[],x=g.stats;
   if(x.rude) t.push(`${x.rude} teklifiniz fazla aşırıydı; rakibin talebine daha yakın başlayın.`);
   if(x.back) t.push('Aynı teklifi tekrarlamak veya geri gitmek sabrı tüketti.');
-  if(x.bad) t.push(`${x.bad} soruda rakibi kızdıran cevap verdiniz.`);
-  if(x.good) t.push(`${x.good} soruya güçlü cevap verdiniz.`);
-  if(score!==null&&score<40) t.push('Erken kabul ettiniz; bir tur daha pazarlık edebilirdiniz.');
+  if(x.firm) t.push(`${x.firm} soruda tutumunuzu korudunuz; bunun bedelini sabırdan ödediniz.`);
+  if(x.give) t.push(`${x.give} soruda söz vererek rakibi yumuşattınız; her söz puandan düştü.`);
+  if(g.accepted&&g.rounds>0&&score<40) t.push('Erken kabul ettiniz; bir tur daha pazarlık edebilirdiniz.');
   say('Değerlendirme: '+(t.join(' ')||'Dengeli bir görüşmeydi.'));
-  if(score!==null) best[g.i]=Math.max(score,best[g.i]||0);
+  if(score!==null) {const key=g.i+'-'+g.lv;best[key]=Math.max(score,best[key]||0)}
+  const rel=Math.round(Math.max(0,Math.min(100,g.patience+8*x.good-8*x.bad-8*x.rude-15*(x.threat||0))));
+  say(`İlişki puanı: ${rel}/100. ${rel>=70?'Bu kişiyle yine iş yaparsınız.':rel>=40?'İlişki idare eder.':'Köprüler zarar gördü.'}`);
+  if(career) lastRel=rel;
+  memory[g.i]={rel,promise:g.promise};
+  const won=score>0;
+  [['Blöfü tutturdu',g.caught],['Hiç kızdırmadı',won&&g.patience>=80],['Usta pazarlıkçı',score>=90],['Rest ustası',won&&g.bold],['Günün masasını kapattı',won&&g.daily]].forEach(([name,ok])=>{
+    if(ok&&!badges.includes(name)){badges.push(name);say(`Yeni yetkinlik: ${name}`,'note')}});
   lesson(score||0);
   score>0?beep(523,659,784):beep(300,200);
   $('share').textContent='Sonucu kopyala';save();
 }
-function end(deal){
+function recap(deal){
+  const h=[...g.hist];if(deal!==null) h.push([deal,deal]);
+  const tips=[...g.notes];
+  if(!g.prep) tips.push('Hazırlık hakkınızı kullanmadınız; araştırma ya da BATNA ile başlayın.');
+  if(!g.asked) tips.push('Soru sormadınız; rakibin önceliğini öğrenmek tavizin bedelini gösterir.');
+  tips.push(`Karşınızdaki kişi: ${PROF[g.prof].tell}`);
+  let html='';
+  if(h.length>1){
+    const all=h.flat(),lo=Math.min(...all),span=Math.max(...all)-lo||1;
+    const pts=k=>h.map((x,j)=>`${20+j*280/(h.length-1)},${110-(x[k]-lo)/span*90}`).join(' ');
+    html=`<p>Mavi: teklifiniz. Bordo: karşı talep.</p><svg viewBox="0 0 320 130" role="img" aria-label="Teklif ve talep grafiği"><g fill="none" stroke-width="3"><polyline stroke="#1f4e8c" points="${pts(0)}"/><polyline stroke="#8c2332" points="${pts(1)}"/></g></svg>`;
+  }
+  $('after').innerHTML=html+(tips.length?'<details><summary>Hamle analizi</summary><ul style="padding-left:20px;line-height:1.5"></ul></details>':'');
+  tips.forEach(t=>{const li=document.createElement('li');li.textContent=t;$('after').querySelector('ul').append(li)});
+}
+function end(deal,walk){
+  recap(deal);
   $('research').classList.add('hidden');$('answers').classList.add('hidden');
-  if(deal===null){say('Anlaşma sağlanamadı. Puanınız: 0','note');report(null);record(0)}
+  if(deal===null){
+    const pts=walk?(g.batna?30:10):(g.batna?20:0);
+    say(`Anlaşma sağlanamadı. ${g.batna?'Güçlü alternatifiniz sizi korudu. ':''}Puanınız: ${pts}/100`,'note');
+    report(pts||null);record(pts)}
   else{
-    const score=Math.round(Math.max(0,Math.min(1,(g.red-deal)/(g.red-g.limit+g.paid)))*100);
+    const score=Math.round(Math.max(0,Math.min(1,(g.red-deal)/(g.red-g.base)))*100);
+    const term=Math.round(termValue()*100/Math.abs(g.red-g.base)); // koşulun gerçek değeri
     const bonus=g.got.reduce((n,x)=>n+(x.includes('(yarım)')?3:6),0);
-    const total=Math.max(0,Math.min(100,score+bonus-flex()*3-g.cost));
-    if(flex()) say(`${TERMS[g.i][0]} seçiminiz puanı ${flex()>0?'düşürdü':'artırdı'}: ${Math.abs(flex()*3)} puan.`);
+    const total=Math.max(0,Math.min(100,score+bonus-term-g.cost));
+    const sign=n=>(n>0?'+':n<0?'−':'')+Math.abs(n), q=g.qcost||0, other=g.cost-q;
+    say(`Puan dökümü: pazarlık ${score} · koşul ${sign(-term)} · sorular ${sign(-q)}`+(bonus?` · ek haklar +${bonus}`:'')+(other?` · diğer ${sign(-other)}`:'')+` → ${total} (0–100 arasında)`,'note');
+    if(term) say(`${TERMS[g.i][0]} seçiminiz puanı ${term>0?'düşürdü':'artırdı'}: ${Math.abs(term)} puan.`);
     if(g.got.length) say(`Kazandığınız ek haklar: ${g.got.join(', ')}. Ek puan: ${bonus}.`);
-    say(`${fmt(deal)} ${g.what} ile anlaştınız. Puanınız: ${total}/100. Rakibin temel sınırı ${fmt(g.limit)} idi; koşullar ve ruh hali bunu oynatır.`,'note');
-    report(total);record(total);
+    say(`${fmt(deal)} ${g.what} ile anlaştınız. Puanınız: ${total}/100. Rakibin başlangıçtaki sınırı ${fmt(g.base)} idi; koşullar ve ruh hali bunu oynatır.`,'note');
+    if(total<15) say('Bu anlaşma değil, teslimiyet: rakibin şartlarını kabul ettiniz.'+(career?' Programa puan yazılmaz.':''),'note');
+    else if(total<40) say('Bu zayıf bir anlaşma: imza atıldı ama masada çok şey bıraktınız.'+(career?' Programa puanın yarısı yazılır.':''),'note');
+    report(total);record(total<15?0:total<40?Math.round(total/2):total);
   }
   $('controls').classList.add('hidden');$('again').classList.remove('hidden');
 }
@@ -472,31 +536,61 @@ $('form').onsubmit=e=>{
   e.preventDefault();
   const v=+$('offer').value;
   if((v-g.red)*g.dir>0) return say(`${fmt(v)} kırmızı çizginizi aşıyor. ${g.brief}`,'note');
-  $('research').classList.add('hidden');
-  const prev=g.last;g.last=v;g.rounds--;if(g.first===undefined) g.first=v;beep(440);$('offer').value='';
+  $('research').classList.add('hidden');$('call').classList.add('hidden');
+  const rest=e.submitter&&e.submitter.id==='rest';
+  const item=null;
+  const prev=g.last;g.last=v;g.hist.push([v,want()]);g.rounds--;if(g.first===undefined) g.first=v;beep(440);$('offer').value='';
   if(prev!==null&&v===prev) them('Aynı rakamı tekrarlamak beni ikna etmez.');
   else if(prev!==null&&(v-prev)*g.dir<0) them('Geri mi gidiyorsunuz? Bunu not ettim.');
   say(line(pick(g.me),v),'me');
-  const short=(g.limit-g.dir*flex()+g.dir*(100-g.patience)/40-v)*g.dir; // sinirli rakip daha zor kabul eder // pozitifse teklif yetersiz
-  const grey=short>0&&short<=3&&Math.random()<.6*(1-short/3); // gri bölge: kesin sınır yok
+  if(item) say(`Paketimde ${item.toLocaleLowerCase('tr-TR')} de var.`,'me');
+  if(rest) say('Bu son teklifim. Ya anlaşırız ya kalkarım.','me');
+  const P=PROF[g.prof],why=$('why').value||'none';
+  const firm=prev===null||(v-prev)*g.dir>=Math.abs(prev-want())*.25; // belirgin adım mı
+  const good=why===P.good&&(why!=='threat'||g.batna)&&(why!=='none'||(prev!==null&&firm));
+  const bad=why===P.bad||(why==='threat'&&!g.batna);
+  if(why!=='none'){$('why').selectedOptions[0].disabled=true;$('why').value='';
+    say(SAYS[g.i][why],'me')}
+  if(good){g.fit=true;concede(.45);them(P.yes)}
+  else if(bad){g.patience=Math.max(0,g.patience-22);g.demand+=g.dir;them(P.no,'note')}
+  if(!g.patience&&gone()){them(g.no);draw();return end(null)}
+  const short=(g.limit-g.dir*flex()+g.dir*(100-g.patience)/40+g.dir*(item?.5:0)+g.dir*(g.fit?0:2.5)-v)*g.dir; // sinirli rakip daha zor kabul eder // pozitifse teklif yetersiz
+  // rakip hemen razı olmaz: ilk turda hiç, sonraki turlarda giderek daha az direnir
+  const turn=4-g.rounds,hold=Math.abs(g.red-g.base)*[0,0,.65,.4,.15][turn],need=short+hold;
+  const grey=turn>=3&&need>0&&need<=2&&Math.random()<.5*(1-need/2); // gri bölge: kesin sınır yok
   if(grey) say('Karşı taraf uzun uzun düşündü…');
-  if(short<=0||grey||(want()-v)*g.dir<=0){them(g.ok);draw();return end(v)}
-  const ratio=short/Math.abs(g.red-g.limit); // teklifin ne kadar aşırı olduğu
-  g.patience=Math.max(0,g.patience-g.level.p*(15+35*Math.min(2,ratio)+(prev!==null&&(v-prev)*g.dir<=0?10:0)));
+  const bold=rest&&turn>1&&need<=Math.random()*TYPES[g.type][3];
+  if((turn>1&&need<=0)||grey||bold||(want()-v)*g.dir<=0){if(item) g.got.push(item);if(bold) g.bold=true;them(g.ok);draw();
+    const over=(want()-v)*g.dir<0;
+    if(over) say(`Teklifiniz talepten cömertti; ${fmt(want())} üzerinden anlaşıldı.`,'note');
+    return end(over?want():v)}
+  if(rest){them(g.no);draw();return end(null)}
+  const ratio=Math.max(0,short)/Math.abs(g.red-g.base); // teklifin ne kadar aşırı olduğu
+  g.patience=Math.max(0,g.patience-g.level.p*((short>0?15:8)+18*Math.min(1,ratio)+(prev!==null&&(v-prev)*g.dir<=0?10:0)));
   if(ratio>1) g.stats.rude++;
   if(prev!==null&&(v-prev)*g.dir<=0) g.stats.back++;
-  if(!g.patience){them(g.no);draw();return end(null)}
-  if(ratio<=1) concede(.18);
-  them(pick(ratio>1?g.rude:ratio>.4?g.far:g.near));
+  if(!g.patience&&gone()){them(g.no);draw();return end(null)}
+  g.notes.push(`${g.hist.length}. teklif ${fmt(v)}: `+(ratio>1?'çok aşırıydı; talebe daha yakın başlayın.':ratio>.4?'iddialıydı; yanına bir gerekçe koymak işe yarardı.':'anlaşmaya yakındı; küçük bir adım ya da yan hak yetebilirdi.'));
+  if(ratio<=1&&firm) concede(0.1);
+  
+  {const k=ratio>1?'rude':ratio>.4?'far':'near';const h=g.hist,prevOffer=h.length>1?h[h.length-2]:null;
+    let memo='';
+    if(prevOffer&&prevOffer[0]!==v) memo=`Bir önceki turda ${fmt(prevOffer[0])} demiştiniz, şimdi ${fmt(v)} diyorsunuz; ${(v-prevOffer[0])*g.dir>0?'attığınız adımı görüyorum.':'bu geri adımı anlamakta zorlanıyorum.'}`;
+    if(prevOffer&&prevOffer[1]!==want()) memo+=` Ben de ${fmt(prevOffer[1])} olan talebimi ${fmt(want())} olarak güncelliyorum.`;
+    const act='';
+    them(`${act} ${memo} ${pick(OPEN[k])} ${pick(g[k])}`.trim())}
+  if(g.rounds===3&&(g.type===2||Math.random()<.35)){
+    g.fake=Math.random()<(g.type===2?.8:.25);them(CLAIM[g.i]);$('call').classList.remove('hidden')}
   if(g.rounds===1) them('Bu son turumuz, iyi düşünün.','note');
   draw();
-  if(!g.rounds){them(g.no);end(null)}
+  if(!g.rounds) finalOffer();
   else if(g.rounds%2) ask(g.qs[g.rounds===3?0:1]);
   else if(g.rounds===2) surprise();
 };
 $('tactics').onclick=e=>{
   const b=e.target.closest('[data-t]');if(!b)return;
   document.querySelectorAll('[data-t]').forEach(x=>x.disabled=true);
+  g.used=true;
   const k=b.dataset.t,[mine,yes,nope]=EXTRA[k]?EXTRA[k].slice(1):g[k];
   say(mine,'me');
   if(EXTRA[k]){
@@ -511,31 +605,187 @@ $('tactics').onclick=e=>{
     else{g.patience=Math.max(0,g.patience-45);them(nope,'note')}
   }
   draw();
-  if(!g.patience){them(g.no);end(null)}
+  if(!g.patience&&gone()){them(g.no);end(null)}
 };
-$('accept').onclick=()=>{say('Teklifinizi kabul ediyorum.','me');them(g.ok);end(want())};
+$('accept').onclick=()=>{g.accepted=true;say('Teklifinizi kabul ediyorum.','me');them(g.ok);end(want())};
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-q]').forEach(x=>x.disabled=true);
+  g.asked=true;say(b.textContent,'me');
+  if(b.dataset.q==='care'){
+    const [label,opts]=TERMS[g.i];
+    them(g.care?`Açık konuşayım, “${opts[2][0]}” benim için çok değerli.`:`${label} olur ya da olmaz, asıl derdim rakam.`);
+  }else{them(WHY[g.i]);concede(.06)}
+  draw();
+});
+$('call').onclick=()=>{
+  $('call').classList.add('hidden');say('Bunun blöf olduğunu düşünüyorum.','me');
+  if(g.fake){g.caught=true;concede(.3);them('Tamam, yakaladınız. Biraz esneyeyim.')}
+  else{g.patience=Math.max(0,g.patience-25);them('Blöf değil. Bana inanmamanız hoş olmadı.','note')}
+  draw();if(!g.patience&&gone()){them(g.no);end(null)}
+};
+$('walk').onclick=()=>{say('Teşekkürler, ben alternatifimi kullanacağım.','me');end(null,true)};
 $('retry').onclick=()=>{
-  if(!career) return start(g.i);
+  if(!career) return g.daily?daily():start(g.i);
   if(career.scores.length>=S.length) career={scores:[]};
   start(career.scores.length);
 };
 $('career').onclick=()=>{career={scores:kept.length<S.length?[...kept]:[]};start(career.scores.length)};
-$('mute').onclick=()=>{sound=!sound;$('mute').textContent=sound?'Sesi kapat':'Sesi aç'};
+$('mute').onclick=()=>{sound=!sound;label();save()};
 $('share').onclick=async()=>{
   try{await navigator.clipboard.writeText(g.result);$('share').textContent='Kopyalandı'}
   catch(e){say(`Kopyalanamadı. Metin: ${g.result}`,'note')}
 };
 $('research').onclick=e=>{const b=e.target.closest('[data-r]');if(b) research(b.dataset.r)};
 $('leave').onclick=()=>{career=null;$('game').classList.add('hidden');$('menu').classList.remove('hidden');menu()};
+const label=()=>$('mute').textContent=sound?'Sesi kapat':'Sesi aç';
+$('level').onchange=()=>{save();menu()};
+$('reset').onclick=()=>{
+  const b=$('reset');
+  if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Emin misiniz? Tekrar dokunun';return}
+  for(const k in best) delete best[k];
+  kept=[];lastRel=50;badges=[];memory={};save();menu();
+};
 function menu(){
+  $('career').textContent=kept.length&&kept.length<S.length?`Programa devam et (${kept.length}/${S.length})`:'Tüm vakaları sırayla oyna';
+  $('badges').textContent=badges.length?`Kazanılan yetkinlikler: ${badges.join(', ')}`:'';
+  delete $('reset').dataset.sure;$('reset').textContent='Kayıtları sıfırla';
   $('cases').textContent='';
   S.forEach((s,i)=>{
     const b=document.createElement('button');b.className='case';
-    b.innerHTML=`<b>${s.title}</b>${s.who}`+(best[i]===undefined?'':`, en iyi puanınız ${best[i]}`);
+    b.innerHTML=`<b>${s.title}</b>${s.who}`+(best[i+'-'+$('level').value]===undefined?'':`, en iyi puanınız ${best[i+'-'+$('level').value]}`);
     b.onclick=()=>start(i);$('cases').append(b);
   });
 }
-load();menu();
+S.push(
+ {title:'İkinci el araba',who:'Rıza Usta, galerici',what:'indirim',dir:-1,demand:2,limit:14,red:8,brief:'Bütçeniz için en az %8 indirim gerekli.',intro:'Araba hatasız. Bilemedin %2 inerim.'},
+ {title:'Serbest çalışma ücreti',who:'Ece Hanım, ajans sahibi',what:'ücret artışı',dir:-1,demand:5,limit:24,red:15,brief:'Bu işi en az %15 artışla sürdürebilirsiniz.',intro:'Seninle memnunuz ama %5 artış yapabiliriz.'});
+D.push(
+ {me:['{v} indirim olursa bugün alırım.','Ekspertize göre {v} indirim şart.'],near:['Hadi çayın hatırına {t}.','Kapora verirsen {t}.'],far:['Bu kilometrede bulamazsın, {t}.','Dün daha fazlasını veren oldu. {t}.'],rude:['Lastik parasına araba mı alınır? {t}.'],ok:'Hayırlı olsun, anahtar senin.',no:'Kusura bakma, bu araba sana göre değil.',data:['Ekspertiz raporu ve emsal ilanlar burada.','Boyayı görmüşsün. Peki.'],extra:['Parayı bugün nakit verebilirim.','Nakit başka tabii.'],bluff:['Yan galeride aynısı daha ucuz.','Dur, gitme. İniyorum.','Yan galeri kapalı, biliyorum.']},
+ {me:['{v} artış bekliyorum.','İşin kapsamı büyüdü: {v}.'],near:['Biraz zorlarsam {t}.','{t} olursa bu ay başlatırım.'],far:['Müşteri bütçesi sabit. {t}.','Piyasada daha ucuza yapan var. {t}.'],rude:['Ajansı da devredeyim mi? {t}.'],ok:'Anlaştık, yeni sözleşmeyi yolluyorum.',no:'Bu projede başkasıyla ilerleyeceğiz.',data:['Son altı ayda teslim ettiklerim ve dönüş oranları.','Rakamlar güçlü, kabul.'],extra:['Acil işlerde öncelik verebilirim.','Bu işimize yarar.'],bluff:['Başka bir ajans teklif verdi.','Seni bırakmak istemem.','O ajansı tanıyorum, teklif vermemişler.']});
+Q.push(...[[["Arabayı hemen alacak mısın?",["Kaporayı şimdi bırakırım.","Ciddi alıcı severim."],["Ekspertiz temiz çıkarsa bu hafta alırım.","Bu arada başkası gelebilir."],["Fiyatı görmeden söz vermem.","Araba beklemez."]],["Takas düşünüyor musun?",["Yok; nakit öder, devir masrafını da üstlenirim.","İşte bu uğraştırmaz."],["Aracıma iyi değer biçersen olabilir.","Önce hurdanı görelim."],["Takas yok, sadece bu arabayı konuşalım.","Kısa kestin."]],["Boya ve tramer kaydı için ne istiyorsun?",["Bu haliyle kabul ederim, sonradan aramam.","Rahat müşteri."],["Kayıt çıkarsa fiyatı yeniden konuşalım.","Kapı açık bırakıyorsun."],["Yazılı ekspertiz olmadan ilerlemem.","Bana güvenmiyor musun?"]],["Noter masrafını kim ödeyecek?",["Tamamı bende.","Anlaşmaya yaklaştık."],["Yarı yarıya yapalım.","Bunu da mı bölüşeceğiz?"],["Alışılmış paylaşım neyse o.","Kitabına göre yani."]]],[["Teslim tarihlerine uyabilecek misin?",["Gecikirsem ücretten kesinti kabul ederim.","İçim rahatladı."],["Materyal zamanında gelirse uyarım.","Topu bize attın."],["Takvimi iş kapsamı netleşince veririm.","Müşteri bunu beklemez."]],["Neden bizimle devam edelim?",["Acil işlerde öncelik sizin olacak.","Bunu unutmam."],["Ekibi tanıyorum; bir deneme döneminde gösterebilirim.","Deneme mi, yıllardır varsın."],["Teslim ettiğim işler ortada.","İşler iyi ama rakipsiz değil."]],["Revizyonlar uzarsa ne olacak?",["Memnun kalana kadar düzeltirim.","Müşteri buna bayılır."],["İki tur ücretsiz, sonrası saatlik.","Saati kim sayacak?"],["Kapsam dışı her iş ayrıca ücretlendirilir.","Keskin konuştun."]],["Müşteri bütçeyi kısarsa ne yaparsın?",["O ay ücretimde indirim yaparım.","Gerçek ortak böyle olur."],["Kapsamı birlikte daraltırız.","İş azalınca kalite de azalmasın."],["Anlaşılan ücret sabit kalır.","Risk bende yani."]]]]);
+TERMS.push(['Ödeme şekli',[['12 taksit',-3],['Yarısı peşin',0],['Tamamı peşin',4]]],['Sözleşme türü',[['İş başına',-2],['6 aylık',0],['1 yıllık, münhasır',3]]]);
+EVENTS.push([['Yeni araç vergisi açıklandı, satışlar durdu.',3,0],['İkinci el fiyatları yükseldi.',-3,-5]],[['Ajans büyük bir müşteri kazandı.',4,0],['Ajansın bütçesi kısıldı.',-3,-5]]);
+BATNA.push('Ekspertizi yapılmış ikinci bir araba','Bekleyen başka bir müşteri');
+WHY.push('Ben de bu arabayı pahalıya aldım.','Müşterilerim geç ödüyor, nakdim sıkışık.');
+CLAIM.push('Öğleden sonra bir alıcı kaporayla gelecek.','Aynı işi yapacak biriyle yarın görüşüyorum.');
+let badges=[],memory={};
+function daily(){
+  const day=new Date().toLocaleDateString('sv');let n=[...day].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+  const real=Math.random,old=$('level').value;career=null;$('level').value='1';
+  Math.random=()=>(n=(n*1664525+1013904223)>>>0)/4294967296;
+  try{start(Math.floor(Math.random()*S.length),day)}finally{Math.random=real;$('level').value=old}
+}
+$('daily').onclick=daily;
+let d;
+function dshow(t){
+  const s=d.s;$('dsecret').textContent='';
+  $('dinfo').textContent=`${s.title} (${s.what}). ${t||''} ${d.done?'':`Sıra: ${d.turn?'2. oyuncu ('+s.who+')':'1. oyuncu (siz)'}. Masadaki teklif: ${d.last===null?'yok':fmt(d.last)}. Kalan teklif: ${d.left}. Telefonu sıradakine verin.`}`;
+  $('doffer').value='';$('dok').disabled=d.last===null;$('dctl').classList.toggle('hidden',d.done);$('dpeek').classList.toggle('hidden',d.done);
+}
+$('duobtn').onclick=()=>{
+  const s=S[Math.floor(Math.random()*S.length)];
+  d={s,lim:[s.red,s.limit+Math.floor(Math.random()*7)-3],turn:0,last:null,left:6,done:false};
+  $('menu').classList.add('hidden');$('duo').classList.remove('hidden');$('dsend').disabled=false;dshow();scrollTo(0,0);
+};
+// 0. oyuncu dir yönünün tersini, 1. oyuncu dir yönünü ister
+const over=v=>(v-d.lim[d.turn])*d.s.dir*(d.turn?-1:1)>0;
+$('dpeek').onclick=()=>{$('dsecret').textContent=$('dsecret').textContent?'':`Sınırınız: ${d.turn===(d.s.dir>0?0:1)?'en fazla':'en az'} ${fmt(d.lim[d.turn])}`};
+$('dsend').onclick=()=>{
+  if($('doffer').value==='')return;const v=+$('doffer').value;
+  if(over(v))return dshow('Bu rakam sınırınızı aşıyor.');
+  d.last=v;d.left--;d.turn=1-d.turn;
+  if(!d.left){dshow('Son teklif masada: kabul edin ya da dağılın.');$('dsend').disabled=true;return}
+  dshow();
+};
+$('dok').onclick=()=>{
+  if(over(d.last))return dshow('Bu teklif sınırınızı aşıyor, kabul edemezsiniz.');
+  const a=Math.round(Math.max(0,Math.min(1,(d.lim[0]-d.last)/(d.lim[0]-d.lim[1])))*100);
+  d.done=true;dshow(`${fmt(d.last)} ile anlaşıldı. 1. oyuncu ${a}, 2. oyuncu ${100-a} puan.`);
+};
+$('dleave').onclick=()=>{$('duo').classList.add('hidden');$('menu').classList.remove('hidden');$('dsend').disabled=false};
+const INTRO=[
+'Üyelerimiz adına açıkça ifade etmeliyim: son bir yılda alım gücümüz ciddi biçimde eridi, buna karşılık üretim hedeflerini eksiksiz tutturduk. Bu tablo ortadayken toplu sözleşmede %44 zam talep ediyoruz ve bunun altındaki her öneriyi gerekçesiyle birlikte duymak isteriz.',
+'Hükümetim bu görüşmeye iyi niyetle katılmaktadır; ancak mevcut gümrük rejimi, ihracatçılarımızı rakipleri karşısında sistematik biçimde dezavantajlı duruma düşürmektedir. İlişkilerimizin sürdürülebilirliği için verginin %3 seviyesine indirilmesini resmen talep ediyorum.',
+'Sunumunuzu dikkatle inceledim; ekibiniz umut verici olmakla birlikte gelir öngörüleriniz henüz sınanmış değil. Bu belirsizliği ve taahhüt edeceğim sermayenin alternatif maliyetini birlikte değerlendirdiğimde, 5 milyon TL karşılığında %38 hisse talep etmek durumundayım.',
+'Performansınızdan memnun olduğumuzu öncelikle belirtmek isterim. Bununla birlikte bu dönem bütçe disiplini tüm birimlerde sıkı biçimde uygulanıyor ve ücret dengesini de gözetmek zorundayız; bu koşullarda size sunabileceğimiz artış %10 düzeyindedir.',
+'Bak evladım, senden bugüne kadar bir şikâyetim olmadı; fakat mahalledeki emsal kiralar ortada, aidat ve tamirat masrafları da her ay biraz daha artıyor. Sözleşmeyi yenileyeceksek %70 artış istiyorum; aksi hâlde evi boşaltman gerekecek.',
+'Uzun süredir çalıştığımız için açık konuşacağım: hammadde, enerji ve nakliye kalemlerinin üçünde de maliyetlerimiz yükseldi, kâr marjımız belirgin biçimde daraldı. Bu şartlarda yapabileceğimiz indirim en fazla %2 olur.',
+'Aracı yıllarca kendi aracım gibi korudum; bakımları zamanında yapıldı, piyasada benzerini bulmanız hiç kolay değil. Üstelik arayıp soran başka alıcılar da var. Yine de hatırınıza, liste fiyatından %2 indirim yapabilirim.',
+'Birlikte ürettiğimiz işlerden memnunuz, bunu açıkça söyleyebilirim. Ancak müşterilerimizin bütçeleri daraldı ve ödemeler gecikiyor; ajansın nakit dengesini korumak zorundayım. Bu dönem için önerim %5 ücret artışıdır.'];
+S.forEach((x,i)=>x.intro=INTRO[i]);
+const EK=[
+{"s":{"title":"Kredi yapılandırma","who":"Nermin Hanım, banka şube müdürü","what":"faiz indirimi","dir":-1,"demand":2,"limit":13,"red":9,"brief":"İşletmenin ayakta kalması için en az %9 faiz indirimi gerekli.","intro":"Dosyanızı inceledim. Gecikmeleriniz ortadayken yapabileceğim indirim %2 ile sınırlı."},"d":{"me":["Yapılandırmada {v} indirim istiyorum.","Ödeyebilmem için {v} indirim şart."],"near":["Genel müdürlüğü zorlarsam {t}.","Teminat güçlenirse {t} mümkün."],"far":["Risk notunuz buna izin vermiyor. {t}.","Kredi komitesi bunu geçirmez. {t}."],"rude":["Banka hayır kurumu değil. {t}."],"ok":"Anlaştık, yeni ödeme planını hazırlıyorum.","no":"Dosyayı yasal takibe göndermek zorundayım.","data":["Nakit akış tablom ve sipariş listem burada.","Tahsilat görünümü iyi, not ettim."],"extra":["Maaş ödemelerini bankanıza taşıyabilirim.","Bu şubeye yarar."],"bluff":["Başka bir banka borcu devralacak.","Müşterimizi kaybetmek istemeyiz.","O bankadan onay çıkmadığını biliyorum."]},"q":[["Gecikmeler neden yaşandı?",["Açığı kapatmak için ek teminat veririm.","Bu dosyayı rahatlatır."],["Tahsilat sorunuydu; takvimini göstereyim.","Takvim tek başına güvence değil."],["Piyasa koşulları herkes gibi bizi de vurdu.","Herkes gecikmiyor."]],["Kefil gösterebilir misiniz?",["Ortağımla birlikte şahsi kefil oluruz.","Komite bunu sever."],["Yalnız yeni vade için sınırlı kefalet olur.","Sınırı tartışırız."],["Şirket borcuna şahsi kefalet vermem.","Risk bankada kalıyor yani."]],["Yeni yatırım planınız var mı?",["Borç bitene kadar yatırım yapmayacağım.","Bunu şart olarak yazarım."],["Yatırımı önceden size danışırım.","Danışmak izin almak değil."],["İşletme kararları bende kalır.","Faiz kararı da bizde."]],["Nakit akışınızı nasıl izleyeceğiz?",["Aylık mali tabloyu düzenli gönderirim.","Şeffaflık iyi."],["Üç ayda bir özet paylaşırım.","Üç ay geç kalınabilir."],["Yıl sonu bilançosu yeterli olmalı.","Bize yetmez."]]],"terms":["Yeni vade",[["12 ay",-3],["24 ay",0],["48 ay",4]]],"events":[["Merkez Bankası faiz indirdi.",3,0],["Kredi muslukları kısıldı.",-3,-5]],"batna":"Başka bir bankada ön onaylı kredi","why":"Komite takipteki kredi oranımızı sorguluyor.","claim":"Dosyanız yarın hukuk birimine devredilecek.","says":{"data":"Nakit akış projeksiyonum bu oranla borcun ödenebildiğini gösteriyor.","feel":"Batan kredi ikimize de kaybettirir; ödenebilir bir plan kuralım.","threat":"Olmazsa borcu başka bankaya taşıyacağım."}},
+{"s":{"title":"Enerji tedarik anlaşması","who":"Bay Orlov, enerji şirketi temsilcisi","what":"fiyat artışı","dir":1,"demand":32,"limit":14,"red":21,"brief":"Sanayi en fazla %21 fiyat artışını kaldırabilir.","intro":"Küresel arz daraldı. Yeni dönem için %32 artış istiyoruz."},"d":{"me":["Ancak {v} artışı kabul edebiliriz.","Teklifimiz {v} artış."],"near":["Merkeze {t} ile gidebilirim.","Uzun vade olursa {t}."],"far":["Spot piyasa çok üstünde. {t}.","Başka alıcılar sırada. {t}."],"rude":["Bu fiyata vana açılmaz. {t}."],"ok":"Anlaştık, sevkiyat kesintisiz sürecek.","no":"Bu koşullarda sözleşmeyi yenilemiyoruz.","data":["Vadeli piyasa eğrisi ve tüketim tahminimiz burada.","Eğriyi biz de görüyoruz."],"extra":["Depolama tesisimizi kullanıma açabiliriz.","İlginç bir teklif."],"bluff":["Başka bir ülkeyle imzaya yakınız.","Acele etmeyin, konuşalım.","O hattın iki yıl sonra biteceğini biliyorum."]},"q":[["Alım garantisi verecek misiniz?",["Yıllık asgari alımı garanti ederiz.","Merkez bunu olumlu bulur."],["Talebe göre esneyen bir alt sınır koyalım.","Esneklik bizim riskimiz."],["Kullanmadığımız gazın parasını ödemeyiz.","Riski bize bırakıyorsunuz."]],["Ödemeyi hangi para biriminde yaparsınız?",["Sizin tercih ettiğiniz para birimini kabul ederiz.","Büyük kolaylık."],["Yarı yarıya bir sepet kuralım.","Hesabı karışır."],["Uluslararası teamül neyse o.","Teamül değişiyor."]],["Başka kaynak arıyor musunuz?",["Sözleşme süresince yeni hat anlaşması yapmayız.","Bunu yazalım."],["Çeşitlendirme sürer ama önceliğiniz korunur.","Öncelik sözle olmaz."],["Arz güvenliğimiz kendi kararımız.","Bizim arzımız da bizim."]],["Geçiş hattındaki riski kim üstlenecek?",["Kesinti maliyetini tek başımıza üstleniriz.","Bu bizi rahatlatır."],["Riski eşit paylaşalım.","Eşitin tanımını konuşuruz."],["Teslim noktasına kadar sorumluluk sizin.","Sert bir tutum."]]],"terms":["Sözleşme süresi",[["1 yıl",-3],["5 yıl",0],["15 yıl",4]]],"events":[["Kış ılık geçiyor, depolar dolu.",3,0],["Soğuk dalgası talebi patlattı.",-3,-5]],"batna":"Sıvılaştırılmış gaz için ikinci tedarik ihalesi","why":"Yatırım maliyetimizi geri almak zorundayız.","claim":"Yarın başka bir alıcıyla ön protokol imzalayacağız.","says":{"data":"Piyasa eğrisi ve tüketim verimiz bu artışı sınır gösteriyor.","feel":"Uzun vadeli ortaklık için iki tarafın da dayanabileceği bir fiyat gerek.","threat":"Bu fiyat sürerse alternatif tedariki hızlandıracağız."}},
+{"s":{"title":"Kulüp sponsorluğu","who":"Cem Bey, pazarlama müdürü","what":"bütçe artışı","dir":-1,"demand":4,"limit":28,"red":18,"brief":"Etkinliğin yapılabilmesi için bütçede en az %18 artış gerekli.","intro":"Geçen yılki destek yeterliydi. En fazla %4 artırabiliriz."},"d":{"me":["Sponsorluk bütçesinde {v} artış istiyoruz.","Etkinlik için {v} artış gerekli."],"near":["Yönetime {t} ile giderim.","Görünürlük iyiyse {t}."],"far":["Pazarlama bütçemiz kısıldı. {t}.","Bu erişime fazla. {t}."],"rude":["Sizi değil televizyonu mu satın alıyorum? {t}."],"ok":"Anlaştık, logomuzu yolluyorum.","no":"Bu yıl sponsor olamayacağız.","data":["Katılım ve paylaşım rakamlarımız burada.","Erişim iyiymiş."],"extra":["Kariyer gününde size stant verebiliriz.","İnsan kaynakları sever."],"bluff":["Rakip marka ana sponsorluk istiyor.","Bizi dışarıda bırakmayın.","O markayla görüşmediğinizi biliyorum."]},"q":[["Kaç katılımcı garanti ediyorsunuz?",["Hedef tutmazsa desteğin bir kısmını iade ederiz.","Bu güven verici."],["Geçen yılın sayısını taban alalım.","Taban düşük."],["Katılım garantisi veremeyiz.","Ben neye para veriyorum?"]],["Markamız nerede görünecek?",["Ana sahne ve afişlerde tek marka siz olursunuz.","Tek olmak güzel."],["Afişte yeriniz büyük olur, sahne ortak.","Ortaklık değeri böler."],["Standart sponsor görünürlüğü sunuyoruz.","Standarta standart öderim."]],["Rakip markayı da alacak mısınız?",["Sektörünüzden başka sponsor almayız.","Bunu yazalım."],["Alırsak önce size haber veririz.","Haber yetmez."],["Sponsor seçimi kulübe aittir.","Bütçe seçimi de bana."]],["Harcamayı nasıl raporlayacaksınız?",["Her kalemi fişiyle sunarız.","Muhasebe sevinir."],["Etkinlik sonunda özet rapor veririz.","Özet az olabilir."],["Bütçe yönetimi bizde kalmalı.","Körlemesine vermem."]]],"terms":["Anlaşma süresi",[["Tek etkinlik",-3],["Bir yıl",0],["Üç yıl münhasır",4]]],"events":[["Şirket rekor satış açıkladı.",3,0],["Şirket tasarruf genelgesi yayımladı.",-3,-5]],"batna":"İlgilenen yerel bir işletme","why":"Geçen yıl sponsorluk bize müşteri getirmedi.","claim":"Bütçe bu hafta başka etkinliğe ayrılacak.","says":{"data":"Geçen yılın erişim verisi bu artışı karşılıyor.","feel":"Öğrenciyle kalıcı bağ iki tarafa da kazandırır.","threat":"Olmazsa ana sponsorluğu başka markaya açacağız."}},
+{"s":{"title":"Şirket satın alma","who":"Feride Hanım, satıcı şirketin ortağı","what":"değerleme primi","dir":1,"demand":45,"limit":18,"red":30,"brief":"Yönetim kurulunuz en fazla %30 prim onaylıyor.","intro":"Yirmi yıllık emeğimiz var. Piyasa değerinin üstüne %45 prim isteriz."},"d":{"me":["{v} prim teklif ediyoruz.","Değerlememiz {v} primi destekliyor."],"near":["Ortaklarıma {t} götürebilirim.","Ekip korunursa {t}."],"far":["Markamız bundan değerli. {t}.","Diğer talipler daha cömert. {t}."],"rude":["Şirketi hurda fiyatına mı alacaksınız? {t}."],"ok":"Anlaştık, hisse devrini hazırlatalım.","no":"Satıştan vazgeçiyoruz.","data":["Bağımsız değerleme raporu burada.","Varsayımlar makul."],"extra":["Kurucu ekibe danışmanlık sözleşmesi verebiliriz.","Bunu önemsiyoruz."],"bluff":["Rakibinizi de inceliyoruz.","Süreci kesmeyelim.","Rakibin satılık olmadığını biliyorum."]},"q":[["Çalışanlarım ne olacak?",["İki yıl işten çıkarma yapmayız.","İçim rahatladı."],["Bir yıl korur, sonra birlikte değerlendiririz.","Sonrası belirsiz."],["Kadro planı alıcıya aittir.","Onlar benim ailem gibi."]],["Marka adı yaşayacak mı?",["Markayı beş yıl koruruz.","Buna değer veriyorum."],["Geçiş döneminde iki ad birlikte kullanılır.","Sonunda silinecek."],["Markaya satın alan karar verir.","Bunu unutmam."]],["Ödemenin tamamı peşin mi?",["Tamamını devirde öderiz.","Temiz iş."],["Bir kısmı performansa bağlı olsun.","Riski bana bırakıyorsunuz."],["Taksit koşulumuz sabit.","Paramı beklerim yani."]],["Gizli borç çıkarsa ne yapacaksınız?",["Belirli bir tutara kadar riski üstleniriz.","Cömert."],["Teminat hesabında bir pay tutalım.","Payı konuşuruz."],["Her borç satıcıya aittir.","Sert bir madde."]]],"terms":["Ödeme yapısı",[["Tamamı peşin",-3],["Yarısı performansa bağlı",0],["Üç yıla yayılı",4]]],"events":[["Sektörde değerlemeler geriledi.",3,0],["Rakip bir satış rekor fiyatla kapandı.",-3,-5]],"batna":"Pazara kendi yatırımınızla girme planı","why":"Bu primin altı emeklilik planımı bozar.","claim":"Cuma günü başka bir taliple ön anlaşma imzalayacağız.","says":{"data":"Nakit akışı değerlemesi bu primi tavan gösteriyor.","feel":"Kurduğunuz yapıyı büyütmek istiyoruz.","threat":"Bu rakamda kalırsanız kendi yatırımımızı kuracağız."}},
+{"s":{"title":"İhale fiyat farkı","who":"Tahsin Bey, yüklenici","what":"fiyat farkı","dir":1,"demand":36,"limit":12,"red":22,"brief":"İdarenin ödeneği en fazla %22 farka yetiyor.","intro":"Demir ve çimento uçtu. %36 fiyat farkı olmadan şantiye durur."},"d":{"me":["Ancak {v} fark verebiliriz.","Hakediş için teklifimiz {v}."],"near":["Ortaklarla {t} konuşurum.","Ödeme hızlanırsa {t}."],"far":["Bu rakam maliyeti karşılamaz. {t}.","İşçiyi neyle ödeyeceğim? {t}."],"rude":["Bedavaya bina mı yapılır? {t}."],"ok":"Anlaştık, ekipler pazartesi sahada.","no":"Şantiyeyi kapatıyorum.","data":["Resmî endeks hesabı burada.","Hesap düzgün."],"extra":["Hakedişleri on beş günde ödeyebiliriz.","Nakit önemli."],"bluff":["Tasfiye edip yeniden ihaleye çıkabiliriz.","Durun, konuşalım.","Yeniden ihale bir yıl sürer, biliyorum."]},"q":[["Gecikme cezasını silecek misiniz?",["Bu döneme ait cezayı kaldırırız.","Nefes aldırdı."],["Belgelenen gecikme günlerini düşeriz.","Belge işi uzar."],["Ceza sözleşmede, uygulanır.","Demek öyle."]],["Hakediş ne zaman ödenecek?",["On beş gün içinde ödemeyi taahhüt ederiz.","Bunu yazın."],["Ödenek geldikçe öncelik veririz.","Ödenek gelmezse?"],["Yasal süre neyse o.","O süre beni batırır."]],["İş kalemlerini değiştirebilir miyim?",["Eşdeğer malzemeyi kabul ederiz.","Maliyetim düşer."],["Teknik kurul onayıyla olabilir.","Kurul yavaş."],["Şartname değişmez.","Esneklik sıfır."]],["Ek süre verecek misiniz?",["Altı ay ek süre veririz.","Bu iyi."],["İlerlemeye göre üçer ay uzatırız.","Hep pazarlık yani."],["Teslim tarihi sabit.","O zaman fiyat konuşalım."]]],"terms":["Teslim süresi",[["Süre aynı",-3],["Üç ay ek",0],["Bir yıl ek",4]]],"events":[["Demir fiyatları geriledi.",3,0],["Akaryakıta yeni zam geldi.",-3,-5]],"batna":"Tasfiye ve yeniden ihale dosyası","why":"Taşeronlarıma borcum birikti.","claim":"Yarın iş durdurma bildirimi göndereceğim.","says":{"data":"Endeks hesabı bu farkın üstünü desteklemiyor.","feel":"Binanın zamanında bitmesi ikimizin de işi.","threat":"İş durursa teminatı gelir kaydederiz."}},
+{"s":{"title":"Franchise sözleşmesi","who":"Sibel Hanım, marka temsilcisi","what":"ciro payı","dir":1,"demand":12,"limit":3,"red":8,"brief":"İşletmeniz en fazla %8 ciro payını kaldırabilir.","intro":"Markamız kendini kanıtladı. Standart ciro payımız %12."},"d":{"me":["Ciro payında {v} öneriyorum.","Kârlı olabilmem için pay {v} olmalı."],"near":["Merkezden {t} onayı alabilirim.","İkinci şube sözü varsa {t}."],"far":["Bu oran marka değerini karşılamaz. {t}.","Bekleyen adaylar var. {t}."],"rude":["İsmimizi bedava mı kullanacaksınız? {t}."],"ok":"Anlaştık, açılış takvimini yolluyorum.","no":"Bu bölgeyi başka adaya veriyoruz.","data":["Semtin yaya trafiği ve kâr hesabım burada.","Lokasyon gerçekten iyi."],"extra":["İkinci şube için ön taahhüt verebilirim.","Büyümeyi severiz."],"bluff":["Rakip zincirden teklif aldım.","Sizi kaçırmayalım.","O zincirin bu bölgeyi kapattığını biliyorum."]},"q":[["Standartlara uyacak mısınız?",["Habersiz denetimi kabul ederim.","Güven verdi."],["Denetim takvimini birlikte belirleyelim.","Takvimli denetim yanıltır."],["Dükkânı kendi bildiğim gibi yönetirim.","Tabela bizim."]],["Hammaddeyi bizden alacak mısınız?",["Tamamını sizden alırım.","Memnun olduk."],["Temel ürünleri sizden, kalanını yerelden.","Yereli denetleriz."],["En uygun yerden alırım.","Kalite riski doğar."]],["Reklam katkı payı verir misiniz?",["Aylık katkıyı kabul ediyorum.","Güzel."],["Bölgemde yapılan kampanyalara katılırım.","Seçmece yani."],["Ciro payı reklamı kapsamalı.","Kapsamıyor."]],["Kaç yıl devam edeceksiniz?",["On yıl taahhüt veririm.","Uzun vadeyi severiz."],["Beş yıl, yenileme hakkım olsun.","Hak karşılıklı olmalı."],["Gidişata göre karar veririm.","Biz de öyle yaparız."]]],"terms":["Sözleşme süresi",[["3 yıl",-3],["5 yıl",0],["10 yıl münhasır",4]]],"events":[["Markanın satışları düştü, aday azaldı.",3,0],["Marka ulusal reklamla talep patlattı.",-3,-5]],"batna":"Kendi markanızla açma planı","why":"Merkez yatırımını ciro payından karşılıyor.","claim":"Bu bölge için yarın başka adayla görüşüyoruz.","says":{"data":"Fizibilite hesabım bu payın üstünde zarar gösteriyor.","feel":"Kâr eden şube markaya da yarar.","threat":"Olmazsa kendi markamla karşınıza açarım."}},
+{"s":{"title":"Liman devri","who":"Kaptan Aydın, liman işletmecisi","what":"yıllık işletme bedeli artışı","dir":1,"demand":30,"limit":10,"red":18,"brief":"Bütçeniz en fazla %18 artışı karşılıyor.","intro":"Liman doldu taştı. Yeni dönemde bedel %30 artacak."},"d":{"me":["Ancak {v} artış öneriyorum.","Hacmimiz {v} artışı haklı kılıyor."],"near":["Kurula {t} götürebilirim.","Hacim garantisi varsa {t}."],"far":["Rıhtımda sıra bekleyen var. {t}.","Yatırımımız bu bedelle dönmez. {t}."],"rude":["Limanı bedavaya mı istiyorsunuz? {t}."],"ok":"Anlaştık, rıhtım tahsisiniz sürüyor.","no":"Gemileriniz başka limana.","data":["Elleçleme hacmi ve emsal tarifeler burada.","Rakamlar tutuyor."],"extra":["Gece vardiyasına yük kaydırabiliriz.","Bu sıramızı açar."],"bluff":["Komşu limandan teklif aldık.","Aceleye gerek yok.","Komşu limanın kapasitesi dolu, biliyorum."]},"q":[["Yük garantisi veriyor musunuz?",["Yıllık asgari tonajı garanti ederiz.","Planımı buna göre yaparım."],["Hedef koyalım, tutmazsa tarife güncellensin.","Güncelleme yukarı olur."],["Piyasaya göre yük getiririz.","Rıhtımı boş mu tutayım?"]],["Vinç yatırımına katılır mısınız?",["Bir vincin yarısını karşılarız.","Gerçek ortaklık."],["Bedelden mahsup edilirse konuşuruz.","Mahsup hesabı uzun."],["Altyapı işletmecinin işidir.","Bedel de işletmecinin."]],["Bekleme ücretlerini ne yapacağız?",["Gecikmemizde cezayı iki katı öderiz.","Kendinize güveniyorsunuz."],["Kusur kimdeyse o ödesin.","Kusuru tartışırız."],["Bekleme ücreti kaldırılmalı.","Olmayacak iş."]],["Kaç yıl kalacaksınız?",["On yıl bağlanırız.","Yatırım yapabilirim."],["Beş yıl ve uzatma hakkı.","Hak bedelsiz olmaz."],["Yıllık yenileyelim.","Yıllık müşteriye öncelik yok."]]],"terms":["Sözleşme süresi",[["1 yıl",-3],["5 yıl",0],["10 yıl",4]]],"events":[["Dünya navlunu geriledi, limanlar boşaldı.",3,0],["Boğaz krizi trafiği limana yığdı.",-3,-5]],"batna":"Komşu limanda ön rezervasyon","why":"Vinç kredisinin taksitleri ağır.","claim":"Rıhtımınızı yarın başka hatta vereceğiz.","says":{"data":"Tonaj verim ve emsal tarifeler bu artışı sınır gösteriyor.","feel":"Dolu rıhtım iki tarafa da kazandırır.","threat":"Olmazsa hattımızı komşu limana kaydırırız."}},
+{"s":{"title":"Yazılım lisansı","who":"Mert Bey, yazılım firması satış müdürü","what":"lisans indirimi","dir":-1,"demand":3,"limit":26,"red":18,"brief":"Bütçe onayı için en az %18 indirim gerekiyor.","intro":"Liste fiyatımız net. Yenilemede %3 indirim yapabilirim."},"d":{"me":["Yenilemek için {v} indirim istiyoruz.","Kullanıcı sayımız {v} indirimi hak ediyor."],"near":["Bölge müdüründen {t} alabilirim.","Üç yıllık olursa {t}."],"far":["Bu ürün zaten ucuz. {t}.","Geliştirme maliyeti arttı. {t}."],"rude":["Kopyasını mı kullanacaksınız? {t}."],"ok":"Anlaştık, lisansları yeniliyorum.","no":"Lisanslarınız ay sonunda kapanacak.","data":["Kullanım kayıtları lisansların bir kısmının boşta olduğunu gösteriyor.","Bunu görmemiştim."],"extra":["Referans müşteri olarak adımızı verebiliriz.","Pazarlama buna bayılır."],"bluff":["Açık kaynak çözüme geçiyoruz.","Bir dakika, konuşalım.","O geçişe bütçe ayırmadığınızı biliyorum."]},"q":[["Referans olur musunuz?",["Vaka çalışmasında adımızı kullanın.","Harika."],["Bir yıl memnun kalırsak oluruz.","Söz değil bu."],["Kurum politikamız izin vermiyor.","Peki."]],["Kullanıcı sayısı artacak mı?",["Yirmi ek lisans taahhüt ederiz.","Bunu yazıyorum."],["Artarsa aynı birim fiyatı isteriz.","Fiyat kilidi pahalı."],["Tahmin paylaşmıyoruz.","Ben de indirim planlayamam."]],["Ödemeyi peşin yapar mısınız?",["Üç yılı peşin öderiz.","Çeyrek hedefim kapandı."],["Yıllık peşin olur.","Fena değil."],["Aylık faturayla ilerleriz.","Aylık müşteriye indirim zor."]],["Destek paketini alacak mısınız?",["Üst paketi alırız.","Güzel."],["Deneme süresi verirseniz bakarız.","Ücretsiz istiyorsunuz."],["Standart destek yeter.","Sorun çıkınca görüşürüz."]]],"terms":["Lisans süresi",[["1 yıl",-3],["2 yıl",0],["5 yıl",4]]],"events":[["Rakip ürün yarı fiyata çıktı.",3,0],["Döviz kuru sıçradı.",-3,-5]],"batna":"Denemesi tamamlanmış rakip ürün","why":"Çeyrek kotam ve kur farkı beni sıkıştırıyor.","claim":"Fiyat listesi pazartesi zamlanacak.","says":{"data":"Boşta duran lisanslar bu indirimi karşılıyor.","feel":"Uzun süreli müşteri sizin için de değerli.","threat":"Olmazsa rakip ürüne geçiyoruz."}},
+{"s":{"title":"Hastane hizmet alımı","who":"Dr. Nalan, özel hastane direktörü","what":"kurum indirimi","dir":-1,"demand":5,"limit":24,"red":15,"brief":"Çalışan sağlık paketi için en az %15 indirim gerekiyor.","intro":"Kurumsal anlaşmalarda indirimimiz %5'tir."},"d":{"me":["Çalışanlarımız için {v} indirim istiyoruz.","Kişi sayımız {v} indirim getirmeli."],"near":["Yönetim kuruluna {t} sunarım.","Katılım yüksekse {t}."],"far":["Doktor emeği indirime gelmez. {t}.","Randevularımız zaten dolu. {t}."],"rude":["Muayeneyi toptan mı alıyorsunuz? {t}."],"ok":"Anlaştık, protokolü hazırlıyoruz.","no":"Bu koşullarda protokol yapamayız.","data":["Çalışan sayısı ve yıllık başvuru tahmini burada.","Hacim ciddi."],"extra":["İş yeri taramalarını da size verebiliriz.","Bu ilgimizi çeker."],"bluff":["Karşı hastane daha iyi teklif verdi.","Sizi kaybetmek istemeyiz.","O hastanenin o branşı kapattığını biliyorum."]},"q":[["Kaç çalışan yararlanacak?",["Asgari katılımı garanti ederiz.","Planlama kolaylaşır."],["Tahmini sayı verelim, yıl sonu bakalım.","Tahmin yanılabilir."],["Gönüllülük esas, sayı veremeyiz.","Hacimsiz indirim olmaz."]],["Faturaları ne zaman ödersiniz?",["On gün içinde.","Çok iyi."],["Aylık toplu fatura, otuz gün.","Makul ama yavaş."],["Kurum prosedürü doksan gün.","Bu bizi zorlar."]],["Aile üyeleri dahil mi?",["Dahil olsun, katkı payını biz toplarız.","Hacim büyür."],["İsteyen aile kendi öder.","Karışık olur."],["Aileler aynı indirimden yararlansın, koşulsuz.","Fazla istiyorsunuz."]],["Acil olmayan randevular nasıl olacak?",["Yoğun olmayan saatleri kabul ederiz.","Doluluk dengelenir."],["Bir kısmı öğleden sonra olabilir.","Oranı ne?"],["Çalışanım istediği saatte gelmeli.","Herkes öyle ister."]]],"terms":["Protokol süresi",[["1 yıl",-3],["2 yıl",0],["3 yıl",4]]],"events":[["Bölgede yeni hastane açıldı.",3,0],["Tıbbi malzeme maliyeti sıçradı.",-3,-5]],"batna":"Başka hastaneden yazılı teklif","why":"Bu yıl cihaz yatırımımız ağır.","claim":"Kurumsal kontenjan bu hafta doluyor.","says":{"data":"Başvuru tahmini bu indirimle bile kazandığınızı gösteriyor.","feel":"Sağlıklı çalışan ve dolu poliklinik ikimizin yararına.","threat":"Olmazsa protokolü karşı hastaneyle yapacağız."}},
+{"s":{"title":"Tarım alım sözleşmesi","who":"Dursun Ağa, kooperatif başkanı","what":"alım fiyatı artışı","dir":1,"demand":40,"limit":15,"red":26,"brief":"Fabrikanız en fazla %26 fiyat artışını kaldırabilir.","intro":"Mazot, gübre, işçilik... %40 artış olmazsa ürünü vermeyiz."},"d":{"me":["Bu sezon {v} artış verebiliriz.","Teklifimiz {v} artış."],"near":["Üyelere {t} anlatabilirim.","Avans gelirse {t}."],"far":["Tarlaya gelin de görün. {t}.","Tüccar daha iyi veriyor. {t}."],"rude":["Ürünü bedavaya mı toplayalım? {t}."],"ok":"Anlaştık, hasat sizindir.","no":"Ürünü tüccara veriyoruz.","data":["Maliyet kalemleri ve borsa fiyatı burada.","Hesabınız yakın."],"extra":["Tohum ve fideyi peşin verebiliriz.","Üyelerin işine gelir."],"bluff":["İthal ürün getireceğiz.","Durun hele.","İthalat kotasının dolduğunu biliyorum."]},"q":[["Avans verecek misiniz?",["Ekim öncesi dörtte birini öderiz.","Çiftçi nefes alır."],["Girdi olarak destek verelim.","Nakit başka."],["Ödeme teslimatta.","Ekimi neyle yapacağız?"]],["Ürünün hepsini alacak mısınız?",["Tamamını alma garantisi veririz.","Gönül rahatlığı."],["Kalite şartını tutan her ürünü alırız.","Şartı kim ölçecek?"],["İhtiyacımız kadar alırız.","Kalanı çürüsün mü?"]],["Don vurursa ne olacak?",["Zararın yarısını paylaşırız.","Bunu unutmayız."],["Sigorta primine katkı veririz.","Sigorta her şeyi ödemez."],["Doğa riski üreticinindir.","Soğuk konuştunuz."]],["Nakliye kimin?",["Tarladan biz alırız.","Büyük yük kalktı."],["Toplama merkezine siz getirin.","Yine mazot."],["Fabrika teslim esastır.","Mazotu da ekleyin o zaman."]]],"terms":["Alım süresi",[["Tek sezon",-3],["İki sezon",0],["Beş sezon",4]]],"events":[["Rekolte beklenenden yüksek çıktı.",3,0],["Don olayı arzı düşürdü.",-3,-5]],"batna":"Komşu ilden ikinci tedarik","why":"Üyelerin banka borcu kapıda.","claim":"Tüccar yarın kaporayla geliyor.","says":{"data":"Maliyet hesabı ve borsa fiyatı bu artışı sınır gösteriyor.","feel":"Çiftçi ayakta kalırsa fabrika da çalışır.","threat":"Olmazsa ürünü başka ilden getireceğiz."}},
+{"s":{"title":"İş arabuluculuğu","who":"Av. Kerem, işçi vekili","what":"tazminat artışı","dir":1,"demand":40,"limit":12,"red":24,"brief":"Şirketiniz ilk tekliften en fazla %24 yukarı çıkabilir.","intro":"Müvekkilim yıllarını verdi. İlk teklifinizin %40 üstünü istiyoruz."},"d":{"me":["İlk teklifin {v} üstüne çıkabiliriz.","Uzlaşma için {v} artış öneriyorum."],"near":["Müvekkilime {t} götürebilirim.","Ödeme peşinse {t}."],"far":["Mahkemede daha fazlasını alırız. {t}.","Fazla mesailer hesapta yok. {t}."],"rude":["Bu teklif hakaret gibi. {t}."],"ok":"Anlaştık, tutanağı imzalayalım.","no":"Dava yoluyla devam edeceğiz.","data":["Bordro ve izin kayıtları dosyada.","Kayıtlar güçlü."],"extra":["Olumlu bir referans mektubu verebiliriz.","Müvekkilim için değerli."],"bluff":["Tanık ifadeleri lehimize.","Masadan kalkmayalım.","O tanığın ifade vermeyeceğini biliyorum."]},"q":[["Ödeme ne zaman yapılacak?",["Bir hafta içinde tek seferde.","Bu önemli."],["İki taksitte öderiz.","İkincisi gelir mi?"],["Takvimi muhasebe belirler.","Belirsizlik istemeyiz."]],["Fazla mesai iddiasını kabul ediyor musunuz?",["Hesaplanan kısmı ayrıca öderiz.","Dürüst bir adım."],["Kayıtları birlikte inceleyelim.","İnceleme uzamasın."],["Böyle bir alacak yok.","Mahkeme karar verir."]],["Müvekkilim işe dönebilir mi?",["Uygun ilk pozisyonda öncelik veririz.","Bunu iletirim."],["Başvurursa değerlendiririz.","Söz sayılmaz."],["Dönüş gündemde değil.","Bedeli artar."]],["Gizlilik maddesi istiyor musunuz?",["Karşılıklı olsun, biz de bağlanalım.","Adil."],["Yalnız tutar gizli kalsın.","Kapsamı konuşuruz."],["Tek taraflı gizlilik şart.","Bunun fiyatı var."]]],"terms":["Ödeme planı",[["Altı taksit",-3],["İki taksit",0],["Peşin",4]]],"events":[["Benzer davada işveren lehine karar çıktı.",3,0],["Benzer davada işçi lehine karar çıktı.",-3,-5]],"batna":"Dava için hazır savunma dosyası","why":"Müvekkilimin kredi borcu var.","claim":"Dava dilekçesi yarın verilecek.","says":{"data":"Kayıtlar bu artışın üstünü desteklemiyor.","feel":"Uzun dava iki tarafı da yıpratır.","threat":"Olmazsa karşı taleplerimizi de dosyaya koyarız."}},
+{"s":{"title":"Lojistik taşıma","who":"Nihat Bey, nakliye firması sahibi","what":"navlun artışı","dir":1,"demand":34,"limit":10,"red":20,"brief":"Satış fiyatınız en fazla %20 navlun artışını kaldırıyor.","intro":"Mazot ve köprü ücretleri ortada. %34 artış şart."},"d":{"me":["{v} artış verebiliriz.","Sefer sayımıza göre {v} makul."],"near":["Filoya {t} ile bakarım.","Dönüş yükü varsa {t}."],"far":["Tır boş dönüyor. {t}.","Şoför bulamıyorum. {t}."],"rude":["Mazotu siz mi koyacaksınız? {t}."],"ok":"Anlaştık, araçları planlıyorum.","no":"Bu hatta araç veremiyorum.","data":["Güzergâh maliyeti ve sefer listesi burada.","Hesap tutarlı."],"extra":["Dönüş yükü bulabiliriz.","Boş dönmemek iyi."],"bluff":["Demiryoluna geçebiliriz.","Bir saniye.","O hatta vagon olmadığını biliyorum."]},"q":[["Yıllık sefer garantisi var mı?",["Asgari sefer sayısını garanti ederiz.","Araç ayırırım."],["Aylık plan paylaşırız.","Plan garanti değil."],["İhtiyaç oldukça çağırırız.","Araç bekleyemez."]],["Yükleme beklemeleri ne olacak?",["Dört saati aşarsa ödeme yaparız.","Nadir duyarım."],["Randevu sistemi kuralım.","Sistem tutarsa."],["Bekleme navlunun içinde.","Değil."]],["Mazot değişirse?",["Endekse bağlı otomatik fark veririz.","Gece rahat uyurum."],["Yüzde on değişimde yeniden konuşalım.","Eşik yüksek."],["Fiyat yıl boyu sabit.","Risk bende kalır."]],["Hasarlı yükte sorumluluk?",["Sigortayı biz yaptırırız.","Yüküm hafifler."],["Primi yarı yarıya bölelim.","Olabilir."],["Her hasar taşıyıcıya ait.","Ağır şart."]]],"terms":["Sözleşme süresi",[["Üç ay",-3],["Bir yıl",0],["Üç yıl",4]]],"events":[["Akaryakıtta indirim geldi.",3,0],["Araç arzı daraldı.",-3,-5]],"batna":"İkinci nakliyeciden teklif","why":"Araç kredilerim dövizle.","claim":"Araçları yarın başka firmaya bağlıyorum.","says":{"data":"Sefer maliyeti hesabı bu artışı sınır gösteriyor.","feel":"Düzenli yük iki tarafa da güven verir.","threat":"Olmazsa hattı başka nakliyeciye veririz."}},
+{"s":{"title":"Reklam alanı","who":"Pelin Hanım, medya satış yöneticisi","what":"reklam indirimi","dir":-1,"demand":5,"limit":30,"red":20,"brief":"Kampanya bütçesi için en az %20 indirim gerekiyor.","intro":"Sezon yoğun. En fazla %5 indirim yapabilirim."},"d":{"me":["Kampanyada {v} indirim istiyoruz.","Hacmimiz {v} indirimi hak ediyor."],"near":["Direktörden {t} isteyebilirim.","Yıllık olursa {t}."],"far":["Alanlar kapış kapış. {t}.","İzlenme yükseldi. {t}."],"rude":["Reklamı bedava mı yayımlayalım? {t}."],"ok":"Anlaştık, yayın planını gönderiyorum.","no":"Bu dönem yeriniz yok.","data":["Geçen kampanyanın erişim ve dönüş raporu burada.","Dönüş düşükmüş, anlıyorum."],"extra":["Başarı hikâyesi olarak yayınlayabilirsiniz.","Satışa yarar."],"bluff":["Bütçeyi dijitale kaydırıyoruz.","Durun, bakalım.","Dijital planınızın hazır olmadığını biliyorum."]},"q":[["Yıllık bütçe taahhüdü var mı?",["Yıllık tutarı garanti ederiz.","Hedefim rahatlar."],["Çeyreklik planla ilerleyelim.","Kısa plan."],["Kampanya bazlı çalışırız.","İndirim de öyle olur."]],["Yayın saatini kim seçecek?",["Boş saatlerinizi de kabul ederiz.","Doluluk artar."],["Yarısı ana kuşak olsun.","Ana kuşak pahalı."],["Tamamı ana kuşak.","Bu fiyata olmaz."]],["Ödeme vadesi nedir?",["Peşin öderiz.","Çok iyi."],["Otuz gün.","Olağan."],["Yayından doksan gün sonra.","Uzun."]],["Başka mecraya da verecek misiniz?",["Bu dönem yalnız sizdeyiz.","Özel muamele hak eder."],["Ağırlık sizde olur.","Oran ne?"],["Bütçeyi serbest dağıtırız.","Tabii."]]],"terms":["Yayın süresi",[["Bir ay",-3],["Üç ay",0],["Bir yıl",4]]],"events":[["Reklam piyasası durgunlaştı.",3,0],["Seçim dönemi talebi patlattı.",-3,-5]],"batna":"Rakip mecradan teklif","why":"Yıl sonu hedefim yüksek.","claim":"Kalan alan bu akşam satılacak.","says":{"data":"Dönüş raporu bu indirimi gerektiriyor.","feel":"Uzun soluklu reklamveren size de istikrar sağlar.","threat":"Olmazsa bütçeyi rakip mecraya veririz."}},
+{"s":{"title":"Telif sözleşmesi","who":"Orhan Bey, yayınevi müdürü","what":"telif oranı artışı","dir":-1,"demand":3,"limit":28,"red":18,"brief":"Emeğinizin karşılığı için en az %18 artış hedefliyorsunuz.","intro":"Kâğıt pahalı. Telifte en fazla %3 artış yapabilirim."},"d":{"me":["Telifte {v} artış istiyorum.","Satışlar {v} artışı destekliyor."],"near":["Ortağıma {t} sorarım.","İkinci kitap sözü varsa {t}."],"far":["Raflar iade dolu. {t}.","Yeni baskı riskli. {t}."],"rude":["Yayınevini de vereyim mi? {t}."],"ok":"Anlaştık, sözleşmeyi hazırlatıyorum.","no":"Yeni baskıyı yapmayacağız.","data":["Satış ve baskı adetleri burada.","Satış fena değil."],"extra":["Tanıtım etkinliklerine katılırım.","Bu satış getirir."],"bluff":["Başka yayınevi ilgileniyor.","Sizi bırakmayalım.","O yayınevinin yeni eser almadığını biliyorum."]},"q":[["Sonraki kitabı bize verecek misiniz?",["İlk teklif hakkı sizin.","Bunu yazalım."],["Koşullar uyarsa öncelik veririm.","Koşul çok."],["Her eser için ayrı bakarım.","Telif de ayrı olur."]],["Tanıtıma zaman ayıracak mısınız?",["Fuar ve imza günlerinde varım.","Harika."],["Takvimim uydukça katılırım.","Uyar mı?"],["Yazarım, satış sizin işiniz.","Zor bir yazar."]],["Dijital haklar ne olacak?",["Üç yıllığına size bırakırım.","Yeni gelir kapısı."],["Ayrı oranla konuşalım.","Oran önemli."],["Dijital haklar bende kalır.","Eksik paket."]],["Avans istiyor musunuz?",["Avanstan vazgeçerim.","Nakit rahatlar."],["Küçük bir avans yeter.","Küçük ne kadar?"],["Yüksek avans şart.","Riski büyütüyorsunuz."]]],"terms":["Hak süresi",[["Beş yıl",-3],["Üç yıl",0],["Bir yıl",4]]],"events":[["Kitap ödül listesine girdi.",3,0],["Kâğıda büyük zam geldi.",-3,-5]],"batna":"Başka yayınevinden okuma talebi","why":"Depoda satılmamış stok var.","claim":"Baskı planı cuma kapanıyor.","says":{"data":"Satış adetleri bu artışı karşılıyor.","feel":"Birlikte büyüyen yazar yayınevine de kazandırır.","threat":"Olmazsa eseri başka yayınevine götürürüm."}},
+{"s":{"title":"Okul servisi","who":"Yusuf Bey, servis işletmecisi","what":"ücret artışı","dir":1,"demand":38,"limit":14,"red":25,"brief":"Veliler en fazla %25 artışı karşılayabiliyor.","intro":"Mazot ve bakım ortada. %38 artış olmadan servise çıkamam."},"d":{"me":["{v} artış öneriyoruz.","Veliler adına teklifimiz {v}."],"near":["Ortaklara {t} anlatırım.","Peşin olursa {t}."],"far":["Koltuk boş gidiyor. {t}.","Sigorta da zamlandı. {t}."],"rude":["Çocukları yürütecek misiniz? {t}."],"ok":"Anlaştık, güzergâhı çıkarıyorum.","no":"Bu dönem servis veremem.","data":["Güzergâh ve maliyet hesabı burada.","Hesap doğruya yakın."],"extra":["Öğrenci sayısını artıracak duyuru yaparız.","Dolu araç iyidir."],"bluff":["Başka servis firması teklif verdi.","Durun, konuşalım.","O firmanın aracı yok, biliyorum."]},"q":[["Ödemeler düzenli olacak mı?",["Dönem başı peşin toplarız.","Rahatlatır."],["Her ayın beşinde öderiz.","Gecikirse?"],["Veli ödedikçe aktarırız.","Bekleyemem."]],["Öğrenci sayısı garanti mi?",["Asgari sayıyı garanti ederiz.","İyi."],["Eksilirse yeniden konuşalım.","Yukarı konuşuruz."],["Sayı veremeyiz.","Ben de yer ayıramam."]]],"terms":["Sözleşme süresi",[["Tek dönem",-3],["Bir yıl",0],["Üç yıl",4]]],"events":[["Akaryakıta indirim geldi.",3,0],["Akaryakıta zam geldi.",-3,-5]],"batna":"Belediye toplu taşıma planı","why":"Araç taksidim ağır.","claim":"Aracı yarın bir fabrikaya bağlıyorum.","says":{"data":"Maliyet hesabı bu artışı sınır gösteriyor.","feel":"Çocukların güveni de sizin düzeniniz de önemli.","threat":"Olmazsa başka firmayla çalışacağız."}},
+{"s":{"title":"Kongre oteli","who":"Gizem Hanım, otel satış müdürü","what":"paket indirimi","dir":-1,"demand":5,"limit":28,"red":19,"brief":"Kongre bütçesi için en az %19 indirim gerekli.","intro":"Kongre dönemi yoğunuz. İndirimimiz %5."},"d":{"me":["Pakette {v} indirim istiyoruz.","Oda sayımız {v} indirim getirmeli."],"near":["Müdürüme {t} sorarım.","Hafta içi olursa {t}."],"far":["Salonlar dolu. {t}.","Yemek maliyeti arttı. {t}."],"rude":["Oteli hediye mi edeyim? {t}."],"ok":"Anlaştık, ön rezervasyonu açıyorum.","no":"Tarihi başka gruba veriyoruz.","data":["Katılımcı ve oda sayısı tablosu burada.","Hacim iyi."],"extra":["Tanıtımlarda otelinizi öne çıkarırız.","Güzel."],"bluff":["Karşı otel daha iyi teklif verdi.","Sizi kaçırmayalım.","O otel tadilatta, biliyorum."]},"q":[["Oda garantisi veriyor musunuz?",["Yüz odayı garanti ederiz.","Harika."],["Yetmiş oda kesin, gerisi opsiyon.","Opsiyon risk."],["Katılımcı kendi ayırtır.","İndirim zorlaşır."]],["Tarih değişebilir mi?",["Boş haftanıza kayarız.","Bu değerli."],["Bir hafta esneklik var.","Az."],["Tarih sabit.","O tarih pahalı."]]],"terms":["Yemek düzeni",[["Yalnız ikram",-3],["Öğle yemeği",0],["Tam pansiyon",4]]],"events":[["Büyük bir grup rezervasyonunu iptal etti.",3,0],["Şehirde büyük bir fuar açıklandı.",-3,-5]],"batna":"Üniversite kongre merkezi","why":"Bu çeyrek doluluk hedefim yüksek.","claim":"Salon opsiyonu bu akşam düşüyor.","says":{"data":"Hacim tablomuz bu indirimi karşılıyor.","feel":"Her yıl sizde yapmak isteriz.","threat":"Olmazsa karşı otele gideriz."}},
+{"s":{"title":"Kat karşılığı inşaat","who":"Rıfat Bey, müteahhit","what":"arsa sahibi payı artışı","dir":-1,"demand":2,"limit":22,"red":13,"brief":"Aileniz payda en az %13 artış bekliyor.","intro":"Maliyetler yüksek. Payınızı en fazla %2 artırırım."},"d":{"me":["Arsa payında {v} artış istiyoruz.","Bu konum {v} artışı hak ediyor."],"near":["Ortağıma {t} götürürüm.","İmar hızlanırsa {t}."],"far":["Daire satışı durdu. {t}.","Demir pahalı. {t}."],"rude":["Apartmanın tamamını alın bari. {t}."],"ok":"Anlaştık, notere gidelim.","no":"Bu arsaya girmiyorum.","data":["Emsal sözleşmeler ve ekspertiz burada.","Konum güçlü."],"extra":["Ruhsat işlerini biz takip ederiz.","Zaman kazandırır."],"bluff":["Başka müteahhit bekliyor.","Acele etmeyin.","O firmanın iflas başvurusunu biliyorum."]},"q":[["Gecikirsem ne istersiniz?",["Makul ek süre tanırız.","Güzel."],["Kira yardımı verin, süre konuşalım.","Masraf bu."],["Her gün için ağır ceza.","Sert."]],["Malzeme kalitesine karışacak mısınız?",["Seçimi size bırakırız.","Rahat çalışırım."],["Şartnameyi birlikte yazalım.","Uzar."],["Her kalem onayımızdan geçsin.","Zor iş."]]],"terms":["Teslim süresi",[["36 ay",-3],["24 ay",0],["18 ay",4]]],"events":[["Konut satışları canlandı.",3,0],["Demir ve çimentoya zam geldi.",-3,-5]],"batna":"Kentsel dönüşüm kredisiyle kendin yapma","why":"Finansman bulmak zorlaştı.","claim":"Ekibi cuma günü başka arsaya kaydırıyorum.","says":{"data":"Emsaller bu payın altını göstermiyor.","feel":"Biten iyi bir bina sizin de vitrininiz.","threat":"Olmazsa diğer müteahhide gideriz."}},
+{"s":{"title":"Dükkân devri","who":"Meral Hanım, kafe sahibi","what":"devir bedeli indirimi","dir":-1,"demand":3,"limit":30,"red":20,"brief":"Bütçeniz için en az %20 indirim gerekiyor.","intro":"Müşterim hazır, dekor yeni. En fazla %3 inerim."},"d":{"me":["Devirde {v} indirim istiyorum.","Ciroya göre {v} indirim gerekli."],"near":["Eşyalar sizde kalmazsa {t}.","Hızlı devirse {t}."],"far":["Emeğim var. {t}.","Bekleyen var. {t}."],"rude":["Dükkânı üstüne para verip vereyim mi? {t}."],"ok":"Anlaştık, devir işlemine başlayalım.","no":"Size devretmiyorum.","data":["Son bir yılın ciro dökümü inceleme notum burada.","Dikkatli bakmışsınız."],"extra":["Çalışanlarınızı işe alabilirim.","İçim rahatlar."],"bluff":["Köşedeki dükkânı da geziyorum.","Bir dakika.","O dükkânın kiralandığını biliyorum."]},"q":[["Çalışanlarım kalacak mı?",["Hepsiyle devam ederim.","Sevindim."],["Deneme süresiyle bakarım.","Belirsiz."],["Kendi ekibimi getireceğim.","Üzüldüm."]],["Ne zaman devralırsınız?",["Bu ay içinde.","İyi."],["Kira sözleşmesi netleşince.","Uzayabilir."],["Yaz bitince.","Beklemem."]]],"terms":["Ödeme",[["Peşin",-3],["Üç taksit",0],["On iki taksit",4]]],"events":[["Sokakta yaya trafiği azaldı.",3,0],["Mahalleye üniversite yurdu açılıyor.",-3,-5]],"batna":"Boş dükkân kiralayıp sıfırdan kurma","why":"Başka şehre taşınacağım, borcum var.","claim":"Yarın bir alıcı kapora getiriyor.","says":{"data":"Ciro dökümü istenen bedeli taşımıyor.","feel":"Kurduğunuz yeri yaşatmak istiyorum.","threat":"Olmazsa köşedeki dükkânı alırım."}},
+{"s":{"title":"Sigorta primi","who":"Levent Bey, sigorta acentesi","what":"prim artışı","dir":1,"demand":42,"limit":15,"red":27,"brief":"İşletme bütçesi en fazla %27 prim artışına uygun.","intro":"Hasar geçmişiniz kabarık. Yenileme %42 zamlı."},"d":{"me":["{v} artışla yenileriz.","Teklifimiz {v} artış."],"near":["Merkezden {t} istisnası isterim.","Muafiyet artarsa {t}."],"far":["Risk yüksek. {t}.","Reasürans pahalı. {t}."],"rude":["Fabrikayı sigortasız mı bırakacaksınız? {t}."],"ok":"Anlaştık, poliçeyi düzenliyorum.","no":"Bu riski üstlenmiyoruz.","data":["Alınan önlemler ve hasar dökümü burada.","Önlemler ciddi."],"extra":["Araç poliçelerini de size getiririz.","Portföy büyür."],"bluff":["Başka şirketten teklif aldık.","Görüşelim.","O teklifte yangın teminatı yok, biliyorum."]},"q":[["Yangın önlemi alacak mısınız?",["Söndürme sistemini yeniliyoruz.","Risk düşer."],["Bakım sıklığını artırırız.","Bir adım."],["Mevcut sistem yeterli.","Eksper öyle demiyor."]],["Muafiyet yükselsin mi?",["Yüksek muafiyeti kabul ederiz.","Primi rahatlatır."],["Yalnız küçük hasarlarda.","Sınırlı."],["Muafiyet değişmesin.","Fiyat da zor değişir."]]],"terms":["Poliçe kapsamı",[["Dar kapsam",-3],["Standart",0],["Tam kapsam",4]]],"events":[["Sektörde hasar oranı düştü.",3,0],["Bölgede sel hasarı yaşandı.",-3,-5]],"batna":"Başka şirketten yazılı teklif","why":"Merkez bu yıl riskli dosyaları eliyor.","claim":"Poliçeniz gece yarısı sona eriyor.","says":{"data":"Önlem ve hasar dökümü bu artışı desteklemiyor.","feel":"Uzun süreli müşteri sizin de güvenceniz.","threat":"Olmazsa tüm poliçeleri taşırız."}},
+{"s":{"title":"Sanatçı ücreti","who":"Tolga Bey, sanatçı menajeri","what":"sahne ücreti artışı","dir":1,"demand":45,"limit":15,"red":28,"brief":"Şenlik bütçesi en fazla %28 artışa yetiyor.","intro":"Sanatçımızın yılı parlak geçti. Geçen yılın %45 üstü."},"d":{"me":["{v} artış verebiliriz.","Bütçemiz {v} artışa uygun."],"near":["Sanatçıya {t} sorarım.","Yol bizden olmazsa {t}."],"far":["Takvim dolu. {t}.","Ekip kalabalık. {t}."],"rude":["Bedava konser mi bekliyorsunuz? {t}."],"ok":"Anlaştık, tarihi kapatıyorum.","no":"O gece başka şehirdeyiz.","data":["Geçen yılın bilet ve bütçe tablosu burada.","Gerçekçi."],"extra":["Çekim ve tanıtım desteği veririz.","İşimize yarar."],"bluff":["Başka bir sanatçıyla görüşüyoruz.","Hemen karar vermeyin.","O sanatçının o gün konseri var, biliyorum."]},"q":[["Teknik istekleri karşılayacak mısınız?",["Listenin tamamını karşılarız.","Güzel."],["Temel kalemleri sağlarız.","Kalanı?"],["Eldeki sistem kullanılacak.","Riskli."]],["Kapora verecek misiniz?",["Yarısını şimdi öderiz.","Tarih sizin."],["İmzada bir kısmını.","Küçükse zor."],["Ödeme konser sonrası.","Olmaz."]]],"terms":["Program süresi",[["45 dakika",-3],["75 dakika",0],["İki saat",4]]],"events":[["Sanatçının bir tarihi boşa çıktı.",3,0],["Sanatçının şarkısı listeleri salladı.",-3,-5]],"batna":"Yerel bir grupla program","why":"Ekibin maaşı sahneden çıkıyor.","claim":"Aynı tarih için yarın opsiyon veriyorum.","says":{"data":"Bütçe tablosu bu artışın üstünü göstermiyor.","feel":"Öğrenci kitlesi sanatçıya da kazandırır.","threat":"Olmazsa başka isimle anlaşacağız."}},
+{"s":{"title":"Kantin kirası","who":"Sevgi Hanım, fakülte idaresi","what":"kira artışı","dir":1,"demand":50,"limit":20,"red":33,"brief":"Kantin bütçeniz en fazla %33 kira artışını kaldırır.","intro":"Emsaller yükseldi. Yeni dönemde kira %50 artmalı."},"d":{"me":["{v} artış ödeyebilirim.","Satışlara göre {v} mümkün."],"near":["Kurula {t} sunarım.","Fiyat sabitlerseniz {t}."],"far":["İhaleye çok talip var. {t}.","Elektrik bizden. {t}."],"rude":["Kantini kira almadan mı verelim? {t}."],"ok":"Anlaştık, sözleşmeyi yeniliyoruz.","no":"Kantin yeniden ihaleye çıkacak.","data":["Satış ve gider dökümüm burada.","Yazın satış düşüyormuş."],"extra":["Öğrenciye indirimli menü çıkarırım.","Yönetim bunu sever."],"bluff":["Başka fakülteden teklif aldım.","Durun.","O fakültede ihale açılmadığını biliyoruz."]},"q":[["Fiyatları sabit tutacak mısınız?",["Temel ürünler dönem boyu sabit.","Güzel."],["Yılda bir güncellerim.","Makul."],["Maliyete göre değişir.","Şikâyet gelir."]],["Hijyen denetimini kabul ediyor musunuz?",["Habersiz denetime açığım.","Güven verdi."],["Aylık planlı denetim olsun.","Planlı kolaydır."],["Yasal denetim yeter.","Yetmeyebilir."]]],"terms":["Sözleşme süresi",[["Bir yıl",-3],["İki yıl",0],["Beş yıl",4]]],"events":[["Yaz okulu açılacağı duyuruldu.",3,0],["Yemekhane ücretsiz menüye başladı.",-3,-5]],"batna":"Kampüs dışında küçük büfe","why":"Bütçe açığımız var.","claim":"İhale ilanı pazartesi çıkıyor.","says":{"data":"Gider dökümü bu artışın altında kalmamı gerektiriyor.","feel":"Yaşayan bir kantin fakülteye de iyi.","threat":"Olmazsa kampüs dışında açarım."}},
+{"s":{"title":"Teknopark yatırımı","who":"Selim Bey, şirket ortağı","what":"ortaklık payı artışı","dir":-1,"demand":4,"limit":27,"red":17,"brief":"Emeğinizin karşılığı için payınızda en az %17 artış gerekiyor.","intro":"Parayı ben koydum. Payınızı en fazla %4 artırırım."},"d":{"me":["Payımda {v} artış istiyorum.","Ürünü ben geliştirdim, {v} artış hakkım."],"near":["Avukatıma {t} sorarım.","Hedef şartıyla {t}."],"far":["Sermaye benim. {t}.","Ürün henüz satmadı. {t}."],"rude":["Şirketi üstünüze mi yapayım? {t}."],"ok":"Anlaştık, ortaklık sözleşmesini güncelleyelim.","no":"Yollarımız ayrılıyor.","data":["Geliştirme kayıtları ve satış tahmini burada.","Emeğiniz görünüyor."],"extra":["Bir yıl maaşsız tam zamanlı çalışırım.","Bağlılık güzel."],"bluff":["Başka bir yatırımcı benimle görüşmek istiyor.","Konuşmadan gitmeyin.","O yatırımcının fonunun kapandığını biliyorum."]},"q":[["Tam zamanlı çalışacak mısın?",["Dört yıl tam zamanlı söz veriyorum.","Güven verdi."],["İlk satıştan sonra tam zamanlıyım.","Geç olabilir."],["Zamanımı kendim yönetirim.","Riskli ortak."]],["Fikri haklar kimin olacak?",["Tamamını şirkete devrederim.","Doğrusu bu."],["Şirkete kullanım hakkı veririm.","Eksik."],["Haklar bende kalır.","O zaman ben neye yatırdım?"]]],"terms":["Hak ediş süresi",[["İki yıl",-3],["Dört yıl",0],["Altı yıl",4]]],"events":[["İlk kurumsal müşteri imzaya geldi.",3,0],["Ürün testte hata verdi.",-3,-5]],"batna":"Kendi şirketinizi kurma planı","why":"Yatırımımı henüz çıkaramadım.","claim":"Yarın başka bir geliştiriciyle görüşüyorum.","says":{"data":"Geliştirme emeği ve tahminler bu artışı gösteriyor.","feel":"Motive bir ortak şirketi büyütür.","threat":"Olmazsa kendi şirketimi kurarım."}}];
+EK.forEach(v=>{S.push(v.s);D.push(v.d);Q.push(v.q);TERMS.push(v.terms);EVENTS.push(v.events);BATNA.push(v.batna);WHY.push(v.why);CLAIM.push(v.claim);SAYS.push(v.says)});
+D.forEach(x=>{x.ok='Teklifinizi ayrıntılarıyla değerlendirdim ve karşılıklı çıkarlarımızı gözeten bir noktaya ulaştığımız kanaatindeyim. '+x.ok;x.no='Gösterilen tüm çabaya rağmen beklentilerimiz arasındaki mesafeyi kapatamadık; bu şartlarda görüşmeyi sürdürmemizin bir anlamı kalmamıştır. '+x.no});
+const OPEN={
+ near:['Yaklaşımınızdaki yapıcı tutumu not ediyorum; aradaki fark artık yönetilebilir bir düzeye inmiş görünüyor.','Bu öneri üzerinde ciddiyetle durulabilir, yine de son bir adım atılmadan onay vermem güç.'],
+ far:['Gerekçelerinizi anlamaya çalışıyorum; ancak önerdiğiniz rakam, üstlendiğim yükümlülükler ve mevcut koşullarla bağdaşmıyor.','Açık olmak gerekirse, bu teklifi temsil ettiğim tarafa savunmam mümkün değil ve çerçeveyi yeniden düşünmenizi rica ediyorum.'],
+ rude:['Bu noktada hayal kırıklığımı gizleyemeyeceğim; böyle bir öneri, görüşmenin ciddiyeti konusunda soru işaretleri doğuruyor.','Masaya karşılıklı saygı çerçevesinde oturduğumuzu hatırlatmak isterim; bu rakam müzakere zeminini zedeliyor.']};
+const CLOSE=['Bu rakamı belirlerken yalnızca kendi önceliklerimi değil, anlaşmanın uzun vadede sürdürülebilir olmasını da gözettim.','İki tarafın da arkasında durabileceği bir sonuç için bunun makul bir zemin olduğuna inanıyorum.','Gerekçelerimi ayrıntılı biçimde tartışmaya ve karşılığında sizin önceliklerinizi dinlemeye hazırım.','Takdir edersiniz ki hareket alanım sınırlı; yine de çözüm için üzerime düşeni yapmak istiyorum.'];
+const ASK=['Devam etmeden önce, kararımı doğrudan etkileyecek bir hususu açıklığa kavuşturmanızı rica ediyorum.','Rakamların ötesinde, bu anlaşmanın uygulamada nasıl işleyeceğini de anlamam gerekiyor.'];
+const GESTURE=[['(Notlarına bakıp başını sallıyor.)','(Çayından bir yudum alıp arkasına yaslanıyor.)'],['(Gözlüğünü çıkarıp bir süre düşünüyor.)','(Kalemini parmaklarının arasında çeviriyor.)'],['(Dosyasını sertçe kapatıyor.)','(Saatine bakıp derin bir nefes alıyor.)']];
+// Serbest yazışma: anahtar kelimeye göre tepki. [desen, sabır etkisi, yanıtlar]
+const TALK=[
+ [/aptal|salak|ahmak|saçma|rezil|defol|dalga/,-20,['Bu üslubu kabul edemem. Devam edeceksek saygı çerçevesinde edelim.']],
+ [/yoksa|tehdit|mahkeme|dava|grev|pişman/,-10,['Tehdit diliyle bir yere varamayız; somut bir öneri duymayı tercih ederim.']],
+ [/teşekkür|sağ ?ol|memnun/,5,['Rica ederim. Nezaketiniz görüşmeyi kolaylaştırıyor.']],
+ [/anlıyorum|haklı|zor olmalı|sizin için/,8,['Bunu duymak iyi geldi. Herkes kendi penceresinden bakınca iş tıkanıyor.']],
+ [/merhaba|selam|günaydın|iyi günler|iyi akşamlar/,4,['Merhaba, hoş geldiniz. Umarım ikimizi de memnun edecek bir yere varırız.']],
+ [/bütçe|para|maliyet|fiyat|enflasyon|piyasa/,0,['Rakam baskısı iki tarafta da var. Önemli olan yükü nasıl paylaşacağımız.']],
+ [/kabul|anlaşalım|el sıkış/,0,['Anlaşmaya ben de açığım; bunu resmi teklif alanından bir rakamla gösterin.']],
+ [/süre|acele|bekle|düşün/,0,['Aceleye getirmek istemem, ama sonsuz vaktimiz de yok.']],
+ [/\d/,0,['Rakamı duydum; bağlayıcı olması için resmi teklif olarak iletmenizi rica ederim.']]];
+const OTHER=['“{m}” dediniz; bunun teklifinize nasıl yansıyacağını merak ediyorum.','Bunu not aldım. Peki sizin için bu anlaşmanın olmazsa olmazı ne?','Anlatmak istediğinizi tam kavrayamadım, biraz açar mısınız?','Olabilir. Yine de masadaki asıl meseleyi çözmemiz gerekiyor.'];
+$('chat').onsubmit=e=>{
+  e.preventDefault();
+  const m=$('msg').value.trim();if(!m)return;$('msg').value='';
+  const low=m.toLocaleLowerCase('tr-TR');
+  const q=/neden|niye|dayanağ|gerekçe/.test(low)?'why':/önemli|öncelik|ne istiyor/.test(low)?'care':null;
+  if(q&&!g.asked){$(  'controls').querySelector(`[data-q="${q}"]`).click();return}
+  say(m,'me');
+  const k=TALK.findIndex(t=>t[0].test(low));
+  if(q) them('Bu konuda söyleyeceğimi söyledim; şimdi sıra sizin önerinizde.');
+  else if(k<0) them(pick(OTHER).replace('{m}',()=>m.slice(0,40)));
+  else if(g.chat.has(k)&&k>0) them('Buna az önce değinmiştik. İsterseniz rakama dönelim.');
+  else{g.chat.add(k);g.patience=Math.max(0,Math.min(100,g.patience+TALK[k][1]));them(pick(TALK[k][2]));draw();if(!g.patience&&gone()){them(g.no);end(null)}}
+};
+// uzun sessizlikte karşı taraf söze girer
+let idle;
+function poke(){
+  clearTimeout(idle);
+  idle=setTimeout(()=>{
+    if(!g||$('game').classList.contains('hidden')||$('controls').classList.contains('hidden')||g.nudge>1)return;
+    them(['Düşünmeniz doğal; aklınıza takılan bir nokta varsa açıkça sorabilirsiniz.','Sessizliğiniz uzadı. Bir sonraki adımınızı bekliyorum.'][g.nudge++]);poke();
+  },45000);
+}
+['click','input'].forEach(x=>$('game').addEventListener(x,poke));
+const PROF=[
+ {good:'data',bad:'feel',hint:'Masasında raporlar dizili; söylediğiniz her rakamı not ediyor.',tell:'Kararlarını kanıta göre verir, duygusal sözlerden rahatsız olur.',yes:'Dayanağınız sağlam, bunu ciddiye alıyorum.',no:'Duygular tabloya yazılmıyor; bu beni ikna etmiyor.'},
+ {good:'feel',bad:'threat',hint:'Söze hâl hatır sorarak başlıyor, uzun vadeli çalışmaktan söz ediyor.',tell:'İlişkiye önem verir; baskı görürse kapanır.',yes:'Bu ilişkiyi sizin de önemsediğinizi görmek tutumumu yumuşatıyor.',no:'Benimle uyarı diliyle konuşmanız güvenimi sarstı.'},
+ {good:'threat',bad:'feel',hint:'Sözünüzü sık sık kesiyor, kimin elinin güçlü olduğunu tartıyor.',tell:'Güce saygı duyar; elinizde gerçek bir alternatif yoksa uyarınızı ciddiye almaz.',yes:'Elinizde seçenek olduğu anlaşılıyor. Peki, yeniden bakalım.',no:'Bunu zayıflık olarak okuyorum.'},
+ {good:'none',bad:'data',hint:'Telefonu titreyip duruyor; lafı uzatanlara tahammülü yok.',tell:'Gerekçe dinlemek istemez; net rakam ve belirgin adım bekler.',yes:'Net konuşmanız işime geliyor.',no:'Tablolarla vaktimi almayın.'}];
+load();label();menu();
 </script>
 </body>
 </html>
