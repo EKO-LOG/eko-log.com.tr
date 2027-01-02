@@ -762,6 +762,6 @@
   var s = document.createElement('style');
   s.textContent = '@media (max-width:999px){header .bar .uye-box{order:2!important}}' +
     '@media (max-width:379px){html body header .bar{gap:5px!important;padding-left:8px!important;padding-right:6px!important}html body header .bar .brand-txt{font-size:17px!important;margin:0!important;padding-left:0!important;padding-right:0!important}' +
-    'html body header .bar .uye-box{gap:4px!important}html body header .bar .uye-box .uye-b{padding:8px 7px!important;font-size:12px!important}html body header .bar #v3-search{width:36px!important;min-width:36px!important;padding:0!important}}';
+    'html body header .bar .uye-box{gap:4px!important}html body header .bar .uye-box .uye-b{padding:8px 7px!important;font-size:12px!important}}';
   document.head.appendChild(s);
 })();
