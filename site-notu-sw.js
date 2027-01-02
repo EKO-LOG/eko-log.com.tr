@@ -67,51 +67,47 @@ function sayfaNotu(METIN) {
   else basla();
 }
 
-/* ---- Sayfa açılırken görünen ekran: her sayfaya özel çizim, ad ve kısa cümle ---- */
+/* ---- Sayfa açılırken görünen ekran: her sayfaya özel çizim, ad ve kısa cümle ----
+   Hareketler yalnızca transform/opacity ile yapılır: tarayıcı sayfayı işlerken de akmaya devam eder. */
 function sayfaYukleniyor() {
-  var p = location.pathname, h = location.hash, A = '#d6bc84', M = '#4d9bff', Y = '#3ecf8e';
-  function an(ad, deger, sure, bas) {
-    return '<animate attributeName="' + ad + '" values="' + deger + '" dur="' + sure + 's" begin="' + (bas || 0) + 's" repeatCount="indefinite"/>';
-  }
-  function cizgi(d, renk, kalin) {
-    return '<path d="' + d + '" fill="none" stroke="' + (renk || A) + '" stroke-width="' + (kalin || 4) + '" stroke-linecap="round" stroke-linejoin="round"/>';
-  }
-  function grafik() {
-    return cizgi('M90 30V120H212', '#2c4266', 3) +
-      '<path d="M96 108L122 86L142 98L168 62L186 72L208 38" fill="none" stroke="' + Y + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="180">' +
-      an('stroke-dashoffset', '180;0;0', 1.6) + '</path><circle cx="208" cy="38" r="5" fill="' + Y + '">' + an('r', '0;0;7;4', 1.6) + '</circle>';
+  var p = location.pathname, h = location.hash, A = '#d6bc84', M = '#4d9bff', Y = '#3ecf8e', Z = '#08121f';
+  function svg(ic) { return '<svg viewBox="0 0 160 120" width="160" height="120" fill="none" stroke="' + A + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">' + ic + '</svg>'; }
+  function kutu(stil, ic) { return '<i style="position:absolute;display:block;' + stil + '">' + (ic || '') + '</i>'; }
+  function tam(ic, stil) { return kutu('left:0;top:0;width:160px;height:120px;' + (stil || ''), svg(ic)); }
+  function cubuklar() {
+    return [34, 52, 44, 70, 92].map(function (b, i) {
+      return kutu('left:' + (27 + i * 23) + 'px;bottom:8px;width:15px;height:' + b + 'px;border-radius:4px;background:' + (i === 4 ? Y : A) +
+        ';transform-origin:bottom;animation:ekoBoy 1.1s ease-in-out ' + (i * 0.12) + 's infinite');
+    }).join('');
   }
   var CIZIM = {
-    parite: ['Pariteler', 'Güncel kurlar alınıyor', grafik()],
+    ana: ['Eko-Log', 'Ekonomi ve Diyalog Topluluğu', cubuklar()],
+    parite: ['Pariteler', 'Güncel kurlar alınıyor',
+      kutu('left:0;top:0;width:160px;height:120px;overflow:hidden',
+        tam('<path d="M22 104L48 78L68 90L96 48L114 60L138 22" stroke="' + Y + '" stroke-width="5"/><circle cx="138" cy="22" r="6" fill="' + Y + '" stroke="none"/>') +
+        kutu('left:12px;top:0;width:150px;height:112px;background:' + Z + ';animation:ekoAc 1.5s ease-in-out infinite')) +
+      tam('<path d="M14 12V110H150" stroke="#2c4266" stroke-width="3"/>')],
     sozluk: ['Ekonomi Sözlüğü', 'Sayfalar çevriliyor',
-      cizgi('M150 48C128 34 104 34 88 42V114C104 106 128 106 150 118C172 106 196 106 212 114V42C196 34 172 34 150 48V118') +
-      '<path fill="' + A + '" fill-opacity=".35" stroke="' + A + '" stroke-width="3">' +
-      an('d', 'M150 48C166 38 188 36 204 42V106C188 102 166 104 150 116Z;M150 48C152 30 154 24 156 26V96C154 98 152 104 150 116Z;M150 48C134 38 112 36 96 42V106C112 102 134 104 150 116Z', 1.1) + '</path>'],
+      tam('<path d="M80 30C60 16 36 16 20 24V96C36 88 60 88 80 100C100 88 124 88 140 96V24C124 16 100 16 80 30V100"/>') +
+      kutu('left:80px;top:24px;width:52px;height:70px;border:3px solid ' + A + ';border-left:0;border-radius:0 10px 10px 0;box-sizing:border-box;background:rgba(214,188,132,.3);transform-origin:left center;animation:ekoCevir 1.1s ease-in-out infinite')],
     sim: ['Simülasyon Merkezi', 'Karar masası hazırlanıyor',
-      [[46, '108;196;108'], [76, '190;112;190'], [106, '140;172;140']].map(function (s, i) {
-        return cizgi('M92 ' + s[0] + 'H212', '#2c4266', 5) + '<circle cy="' + s[0] + '" r="10" fill="' + [A, M, Y][i] + '">' + an('cx', s[1], 1.5 + i * 0.25) + '</circle>';
+      [[28, A], [60, M], [92, Y]].map(function (s, i) {
+        return kutu('left:18px;top:' + (s[0] - 2) + 'px;width:124px;height:5px;border-radius:3px;background:#2c4266') +
+          kutu('left:22px;top:' + (s[0] - 10) + 'px;width:20px;height:20px;border-radius:50%;background:' + s[1] +
+            ';animation:ekoKay ' + (0.9 + i * 0.2) + 's ease-in-out infinite alternate');
       }).join('')],
     uye: ['Üye Alanı', 'Hesabın açılıyor',
-      '<circle cx="150" cy="62" r="19" fill="' + A + '"/><path d="M116 116C116 82 184 82 184 116Z" fill="' + A + '"/>' +
-      '<circle cx="150" cy="76" r="56" fill="none" stroke="' + M + '" stroke-width="4" stroke-linecap="round" stroke-dasharray="90 262">' + an('stroke-dashoffset', '352;0', 1.2) + '</circle>'],
+      tam('<circle cx="80" cy="46" r="17" fill="' + A + '" stroke="none"/><path d="M50 96C50 66 110 66 110 96Z" fill="' + A + '" stroke="none"/>') +
+      kutu('left:22px;top:2px;width:116px;height:116px;border-radius:50%;box-sizing:border-box;border:4px solid transparent;border-top-color:' + M + ';border-right-color:' + M + ';animation:ekoDon 1s linear infinite')],
     meslek: ['Meslekler', 'Kariyer dosyaları açılıyor',
-      '<g>' + '<animateTransform attributeName="transform" type="translate" values="0 0;0 -9;0 0" dur="1s" repeatCount="indefinite"/>' +
-      cizgi('M128 52V40H172V52') + '<rect x="96" y="52" width="108" height="66" rx="10" fill="none" stroke="' + A + '" stroke-width="4"/>' + cizgi('M96 80H204') +
-      '<rect x="140" y="72" width="20" height="17" rx="3" fill="' + A + '"/></g>'],
+      tam('<path d="M58 40V28H102V40"/><rect x="26" y="40" width="108" height="66" rx="10"/><path d="M26 68H134"/><rect x="70" y="60" width="20" height="17" rx="3" fill="' + A + '"/>', 'animation:ekoZipla 1s ease-in-out infinite')],
     il: ['Kalkınma', 'İl verileri yükleniyor',
-      '<ellipse cx="150" cy="122" ry="5" fill="#000" opacity=".5">' + an('rx', '30;16;30', 1) + '</ellipse><g>' +
-      '<animateTransform attributeName="transform" type="translate" values="0 0;0 -16;0 0" dur="1s" repeatCount="indefinite"/>' +
-      '<path d="M150 118C128 90 118 76 118 60a32 32 0 0 1 64 0C182 76 172 90 150 118Z" fill="' + A + '"/><circle cx="150" cy="60" r="12" fill="#08121f"/></g>'],
+      kutu('left:52px;top:106px;width:56px;height:10px;border-radius:50%;background:#000;animation:ekoGolge 1s ease-in-out infinite') +
+      tam('<path d="M80 108C58 80 48 66 48 50a32 32 0 0 1 64 0C112 66 102 80 80 108Z" fill="' + A + '" stroke="none"/><circle cx="80" cy="50" r="12" fill="' + Z + '" stroke="none"/>', 'animation:ekoZipla 1s ease-in-out infinite')],
     yayin: ['Gazete ve Dergi', 'Baskı hazırlanıyor',
-      '<rect x="100" y="32" width="100" height="94" rx="6" fill="none" stroke="' + A + '" stroke-width="4"/>' + cizgi('M114 50H186', A, 8) +
-      [68, 82, 96, 110].map(function (y, i) {
-        return '<path d="M114 ' + y + 'H186" stroke="#8fa6cc" stroke-width="4" stroke-linecap="round" stroke-dasharray="72">' + an('stroke-dashoffset', '72;0;0', 1.5, i * 0.18) + '</path>';
-      }).join('')],
-    ana: ['Eko-Log', 'Ekonomi ve Diyalog Topluluğu',
-      [0, 1, 2, 3, 4].map(function (i) {
-        var b = [34, 52, 44, 70, 90][i], x = 96 + i * 23;
-        return '<rect x="' + x + '" width="15" rx="4" fill="' + (i === 4 ? Y : A) + '" y="' + (120 - b) + '" height="' + b + '">' +
-          an('height', (b * 0.35) + ';' + b + ';' + (b * 0.35), 1.2, i * 0.12) + an('y', (120 - b * 0.35) + ';' + (120 - b) + ';' + (120 - b * 0.35), 1.2, i * 0.12) + '</rect>';
+      tam('<rect x="30" y="10" width="100" height="100" rx="6"/><path d="M44 30H116" stroke-width="8"/>') +
+      [50, 66, 82, 96].map(function (y, i) {
+        return kutu('left:44px;top:' + (y - 2) + 'px;width:72px;height:4px;border-radius:2px;background:#8fa6cc;transform-origin:left;animation:ekoYaz 1.4s ease-out ' + (i * 0.16) + 's infinite backwards');
       }).join('')]
   };
   var k = 'ana';
@@ -123,12 +119,26 @@ function sayfaYukleniyor() {
   else if (/^#\/(yayin|gazete|dergi|makale|ceviri|arsiv)/.test(h)) k = 'yayin';
   else if (/^#\/(piyasa|parite|makro|ulke|korelasyon|hesap|finans)/.test(h) || /ticaret-yollari/.test(p)) k = 'parite';
   var c = CIZIM[k];
-  var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="240" viewBox="0 0 300 240">' + c[2] +
-    '<text x="150" y="178" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="27" fill="' + A + '">' + c[0] + '</text>' +
-    '<text x="150" y="206" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" fill="#8fa6cc">' + c[1] + '</text></svg>';
   var s = document.createElement('style');
-  s.textContent = 'html.boot::after{content:""!important;z-index:2147483646!important;background:#08121f url("data:image/svg+xml,' + encodeURIComponent(svg) + '") center/300px 240px no-repeat!important}';
+  s.textContent = 'html.boot::after{display:none!important}#eko-yukle{display:none}' +
+    'html.boot #eko-yukle{display:flex;visibility:visible;position:fixed;inset:0;z-index:2147483646;flex-direction:column;align-items:center;justify-content:center;background:' + Z + ';text-align:center}' +
+    '#eko-yukle i{will-change:transform}' +
+    '@keyframes ekoBoy{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}' +
+    '@keyframes ekoAc{0%{transform:translateX(0)}65%,100%{transform:translateX(150px)}}' +
+    '@keyframes ekoCevir{0%{transform:perspective(300px) rotateY(0)}100%{transform:perspective(300px) rotateY(-180deg)}}' +
+    '@keyframes ekoKay{from{transform:translateX(0)}to{transform:translateX(96px)}}' +
+    '@keyframes ekoDon{to{transform:rotate(360deg)}}' +
+    '@keyframes ekoZipla{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}' +
+    '@keyframes ekoGolge{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(.55);opacity:.3}}' +
+    '@keyframes ekoYaz{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}';
   document.head.appendChild(s);
+  var d = document.createElement('div');
+  d.id = 'eko-yukle';
+  d.setAttribute('aria-hidden', 'true');
+  d.innerHTML = '<div style="position:relative;width:160px;height:120px">' + c[2] + '</div>' +
+    '<div style="margin-top:22px;font:700 27px Georgia,serif;color:' + A + '">' + c[0] + '</div>' +
+    '<div style="margin-top:8px;font:14px system-ui,sans-serif;color:#8fa6cc">' + c[1] + '</div>';
+  document.documentElement.appendChild(d);
 }
 
 /* ---- Service worker kismi: her HTML sayfaya notu ekler ---- */
