@@ -70,6 +70,7 @@ function sayfaNotu(METIN) {
 /* ---- Sayfa açılırken görünen ekran: her sayfaya özel çizim, ad ve kısa cümle ----
    Hareketler yalnızca transform/opacity ile yapılır: tarayıcı sayfayı işlerken de akmaya devam eder. */
 function sayfaYukleniyor() {
+  if (window !== window.top) return;
   var p = location.pathname, h = location.hash, A = '#d6bc84', M = '#4d9bff', Y = '#3ecf8e', Z = '#08121f';
   function svg(ic) { return '<svg viewBox="0 0 160 120" width="160" height="120" fill="none" stroke="' + A + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">' + ic + '</svg>'; }
   function kutu(stil, ic) { return '<i style="position:absolute;display:block;' + stil + '">' + (ic || '') + '</i>'; }
@@ -120,8 +121,8 @@ function sayfaYukleniyor() {
   else if (/^#\/(piyasa|parite|makro|ulke|korelasyon|hesap|finans)/.test(h) || /ticaret-yollari/.test(p)) k = 'parite';
   var c = CIZIM[k];
   var s = document.createElement('style');
-  s.textContent = 'html.boot::after{display:none!important}#eko-yukle{display:none}' +
-    'html.boot #eko-yukle{display:flex;visibility:visible;position:fixed;inset:0;z-index:2147483646;flex-direction:column;align-items:center;justify-content:center;background:' + Z + ';text-align:center}' +
+  s.textContent = 'html.boot::after{display:none!important}' +
+    '#eko-yukle{transition:opacity .3s;display:flex;visibility:visible!important;position:fixed;inset:0;z-index:2147483646;flex-direction:column;align-items:center;justify-content:center;background:' + Z + ';text-align:center}' +
     '#eko-yukle i{will-change:transform}' +
     '@keyframes ekoBoy{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}' +
     '@keyframes ekoAc{0%{transform:translateX(0)}65%,100%{transform:translateX(150px)}}' +
@@ -139,6 +140,23 @@ function sayfaYukleniyor() {
     '<div style="margin-top:22px;font:700 27px Georgia,serif;color:' + A + '">' + c[0] + '</div>' +
     '<div style="margin-top:8px;font:14px system-ui,sans-serif;color:#8fa6cc">' + c[1] + '</div>';
   document.documentElement.appendChild(d);
+
+  // En az bir tur animasyon gösterilir; sayfa tam yüklenip sakinleşmeden de kapanmaz (en çok 7 sn).
+  var EN_AZ = 1600, basla = Date.now(), kapaniyor = false;
+  requestAnimationFrame(function () { basla = Date.now(); });   // süre ilk görünmeden sayılır
+  function kapat() {
+    if (kapaniyor) return;
+    kapaniyor = true;
+    setTimeout(function () {
+      d.style.opacity = '0';
+      d.style.pointerEvents = 'none';
+      setTimeout(function () { d.remove(); }, 350);
+    }, Math.max(0, EN_AZ - (Date.now() - basla)));
+  }
+  function sakinlesince() { requestAnimationFrame(function () { setTimeout(kapat, 250); }); }
+  if (document.readyState === 'complete') sakinlesince(); else window.addEventListener('load', sakinlesince);
+  document.addEventListener('DOMContentLoaded', function () { setTimeout(kapat, 3000); });
+  setTimeout(kapat, 7000);
 }
 
 /* ---- Service worker kismi: her HTML sayfaya notu ekler ---- */
@@ -167,9 +185,12 @@ function sayfaYukleniyor() {
       var tur = res.headers.get('content-type') || '';
       if (res.status !== 200 || tur.toLowerCase().indexOf('text/html') === -1) return res;
       var metin = await res.clone().text();   // hata olursa asıl cevap bozulmasın
-      var bas = metin.indexOf('<style id="boot-css">');   // açılış ekranı olan sayfalar
-      if (bas !== -1 && metin.indexOf('id="eko-yuk"') === -1)
-        metin = metin.slice(0, bas) + '<script id="eko-yuk">(' + sayfaYukleniyor.toString().replace(/<\/script/gi, '<\\/script') + ')();</script>' + metin.slice(bas);
+      // Açılış ekranı her sayfaya, <head> başına (yönetim paneli hariç).
+      var bas = /<meta[^>]+charset[^>]*>/i.exec(metin) || /<head[^>]*>/i.exec(metin);
+      if (bas && r.url.indexOf('yonetim-') === -1 && metin.indexOf('id="eko-yuk"') === -1) {
+        var n = bas.index + bas[0].length;
+        metin = metin.slice(0, n) + '<script id="eko-yuk">(' + sayfaYukleniyor.toString().replace(/<\/script/gi, '<\\/script') + ')();</script>' + metin.slice(n);
+      }
       if (metin.indexOf('site-notu-js') === -1) {
         var i = sonBody(metin);
         metin = i === -1 ? metin + '\n' + ETIKET : metin.slice(0, i) + ETIKET + metin.slice(i);
