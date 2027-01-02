@@ -2703,7 +2703,7 @@ plan();
 <div id="ekx2-root"></div></main>
 
 <footer id="siteFooter"><div class="wrap"><p>© 2026 Eko-Log | Bu web sitesi Ekonomi ve Diyalog Topluluğu öğrencilerinin bağımsız girişimidir; İnönü Üniversitesi’nin resmi yayın organı değildir.</p><p><span data-k="k117">İletişim:</span> <a href="mailto:ekologtopluluk0@gmail.com">ekologtopluluk0@gmail.com</a></p><p class="fn">Anonim ziyaret sayısı tutulur; çerez ve kişisel veri kullanılmaz.</p></div></footer>
-<a class="v3-fab" href="eko-bot.html" aria-label="Eko Can ile sohbet"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="3" r="1.6" fill="currentColor"/><rect x="5" y="8" width="22" height="16" rx="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="15" r="1.8" fill="currentColor"/><circle cx="20" cy="15" r="1.8" fill="currentColor"/><path d="M12.5 19.5c2 1.6 5 1.6 7 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M3 14v4M29 14v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Eko Can</span></a><script id="footer-dedupe">(function(){var P="resmi yayın organı değildir";function dd(){var k=document.getElementById("siteFooter");if(!k)return;document.querySelectorAll("footer").forEach(function(f){if(f!==k)f.remove()});document.querySelectorAll("div,p,section,aside").forEach(function(e){if(k.contains(e)||e.contains(k))return;var t=e.textContent||"";if(t.length<500&&t.indexOf(P)>-1)e.remove()})}if(document.readyState!=="loading")dd();else document.addEventListener("DOMContentLoaded",dd);addEventListener("load",dd);try{var n=0,mo=new MutationObserver(function(){if(++n>40){mo.disconnect();return}dd()});mo.observe(document.body,{childList:true,subtree:true});setTimeout(function(){mo.disconnect()},8000)}catch(e){}})()</script>
+<a class="v3-fab" href="eko-bot.html" aria-label="Eko Can ile sohbet"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="3" r="1.6" fill="currentColor"/><rect x="5" y="8" width="22" height="16" rx="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="15" r="1.8" fill="currentColor"/><circle cx="20" cy="15" r="1.8" fill="currentColor"/><path d="M12.5 19.5c2 1.6 5 1.6 7 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M3 14v4M29 14v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Eko Can</span></a><script id="footer-dedupe">(function(){var P="resmi yayın organı değildir";function dd(){var k=document.getElementById("siteFooter");if(!k)return;document.querySelectorAll("footer").forEach(function(f){if(f!==k)f.remove()});document.querySelectorAll("div,p,section,aside").forEach(function(e){if(k.contains(e)||e.contains(k))return;var t=e.textContent||"";if(t.length<500&&t.indexOf(P)>-1)e.remove()})}if(document.readyState!=="loading")dd();else document.addEventListener("DOMContentLoaded",dd);addEventListener("load",dd);try{var zz=0,mo=new MutationObserver(function(){clearTimeout(zz);zz=setTimeout(dd,400)});mo.observe(document.body,{childList:true,subtree:true});setTimeout(function(){mo.disconnect()},8000)}catch(e){}})()</script>
 <div id="toast" role="status"></div>
 
 <script>
@@ -2908,7 +2908,7 @@ body.adm .ekayit,body.adm .ekdone{display:none}
 @media(max-width:760px){.bento .tile,.bento .tile.szt{min-height:170px}}
 </style>
 <script id="eko-yeni-js">(()=>{
-const $=(q,r=document)=>r.querySelector(q),tl=s=>String(s||'').toLocaleLowerCase('tr');
+const $=(q,r=document)=>r.querySelector(q),tl=(m=>s=>{s=String(s||'');let v=m.get(s);if(v===undefined){v=s.replace(/İ/g,'i').replace(/I/g,'ı').toLowerCase();if(m.size<20000)m.set(s,v)}return v})(new Map());
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 const rows=t=>t.trim().split('\n').map(l=>l.split('|'));
 /* ---------- SÖZLÜK ---------- */
@@ -4808,7 +4808,7 @@ addEventListener('hashchange',()=>{if(pend&&location.hash==='#/mulakat')setTimeo
 
 
 <script id="ek2-js">(()=>{
-const $=s=>document.querySelector(s),tl=s=>String(s||'').toLocaleLowerCase('tr');
+const $=s=>document.querySelector(s),tl=(m=>s=>{s=String(s||'');let v=m.get(s);if(v===undefined){v=s.replace(/İ/g,'i').replace(/I/g,'ı').toLowerCase();if(m.size<20000)m.set(s,v)}return v})(new Map());
 const rd=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -5003,7 +5003,7 @@ window.EKO_DUSUNUR=[
 <script id="ki-js">
 (()=>{
 const $=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const tr=s=>String(s==null?'':s).toLocaleLowerCase('tr');
+const tr=s=>String(s==null?'':s).replace(/İ/g,'i').replace(/I/g,'ı').toLowerCase();
 const ini=n=>String(n).split(/\s+/).filter(w=>/^[A-ZÇĞİÖŞÜ]/.test(w)).map(w=>w[0]).slice(0,2).join('');
 const slug=s=>tr(s).replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ü/g,'u').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 const lines=v=>(Array.isArray(v)?v.map(String):String(v||'').split(/\n+/)).map(s=>s.trim()).filter(Boolean);
@@ -5451,7 +5451,7 @@ window.EKO_EFSANE=[
 <script id="se-js">(()=>{
 const root=document.getElementById('se-list');if(!root)return;
 const $=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const tr=s=>String(s==null?'':s).toLocaleLowerCase('tr');
+const tr=s=>String(s==null?'':s).replace(/İ/g,'i').replace(/I/g,'ı').toLowerCase();
 const slug=s=>tr(s).replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ü/g,'u').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 const lines=v=>(Array.isArray(v)?v.map(String):String(v||'').split(/\n+/)).map(s=>s.trim()).filter(Boolean);
 const https=u=>/^https:\/\/\S+$/.test(String(u||'').trim());
@@ -5769,7 +5769,7 @@ function rvBox(b,k){
  const w=el('button','kt-wr','✍️ Değerlendirme yaz');w.type='button';w.title='Bu '+done+' yapım için yorum bırak';
  w.onclick=()=>{ed=b.id;edRate=0;edTxt=null;draw()};box.append(w);return box}
 let filt='Tümü',q='';
-const tl=v=>String(v||'').toLocaleLowerCase('tr');
+const tl=v=>String(v||'').replace(/İ/g,'i').replace(/I/g,'ı').toLowerCase();
 function draw(){
  const g=$('#kt-g'),sm=$('#kt-s');if(!g)return;
  const B=window.EKO_BOOKS().b,st=ST();g.textContent='';
@@ -5942,7 +5942,7 @@ img[data-lb]{cursor:zoom-in}
 <script id="plus-js">
 (()=>{'use strict';
 const $=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const tl=s=>String(s==null?'':s).toLocaleLowerCase('tr');
+const tl=s=>String(s==null?'':s).replace(/İ/g,'i').replace(/I/g,'ı').toLowerCase();
 const slug=s=>tl(s).replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ü/g,'u').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 const own=u=>/^(https:\/\/\S+|images\/[\w.\-]+)$/.test(String(u||'').trim());
 const rd=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -6100,7 +6100,7 @@ document.addEventListener('eko:ready',()=>{flags();const a=$('#pl-ay');if(a)a.re
 (()=>{'use strict';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const tl=s=>String(s==null?'':s).toLocaleLowerCase('tr');
+const tl=s=>String(s==null?'':s).replace(/İ/g,'i').replace(/I/g,'ı').toLowerCase();
 const C=()=>window.EKO_C||{},adm=()=>document.body.classList.contains('adm');
 const rd=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const say=m=>{try{toast(m)}catch(e){alert(m)}};
@@ -6442,7 +6442,7 @@ var IC={s:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 
 b:'<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>',
 a:'<svg viewBox="0 0 24 24"><path d="M3 19l5-13 5 13M5 14h6M15 19l3.5-9 3.5 9M16.2 16h4.6"/></svg>'};
 function toast(m){var t=$('#eu-toast');if(!t){t=el('div');t.id='eu-toast';t.setAttribute('role','status');D.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},2400)}
-function norm(s){return String(s||'').toLocaleLowerCase('tr').replace(/ı/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c').replace(/â/g,'a').replace(/î/g,'i').replace(/û/g,'u').replace(/\s+/g,' ')}
+function norm(s){return String(s||'').replace(/İ/g,'i').replace(/I/g,'ı').toLowerCase().replace(/ı/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c').replace(/â/g,'a').replace(/î/g,'i').replace(/û/g,'u').replace(/\s+/g,' ')}
 function txt(n){var o=[],w=D.createTreeWalker(n,NodeFilter.SHOW_TEXT,{acceptNode:function(x){var p=x.parentNode&&x.parentNode.nodeName;return p==='SCRIPT'||p==='STYLE'||p==='NOSCRIPT'?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}}),x;while(x=w.nextNode())o.push(x.nodeValue);return o.join(' ').replace(/\s+/g,' ').trim()}
 function titleOf(p){var k=p.id.replace(/^p-/,'');var t=null;try{t=(typeof T!=='undefined'&&T&&T[k])||null}catch(e){}if(t)return t;var h=$('h2',p);return h?h.textContent.trim():k}
 /* ---------- tercihler ---------- */
@@ -6518,7 +6518,7 @@ var SIG={};
 function sig(p){var k=p.id;if(SIG[k])return SIG[k];var f={},w=norm(txt(p)).split(/[^a-z0-9]+/);w.forEach(function(x){if(x.length>=5&&STOP.indexOf(x)<0)f[x]=(f[x]||0)+1});var top=Object.keys(f).sort(function(a,b){return f[b]-f[a]}).slice(0,60),o={};top.forEach(function(x){o[x]=1});norm(titleOf(p)).split(' ').forEach(function(x){if(x.length>=4)o[x]=3});return SIG[k]={s:o,n:w.length}}
 var SKIP=/^p-(home|katil|admin|yonetim|kesfet|uyeler)$/;
 function related(p){var host=$$('.wrap.content',p).pop();if(!host||$('.eu-rel',host))return;var me=sig(p),sc=[];$$('.page').forEach(function(q){if(q===p||SKIP.test(q.id))return;var s=sig(q);if(s.n<80)return;var v=0;for(var k in me.s){if(s.s[k])v+=me.s[k]*s.s[k]}if(v>0)sc.push([v,q])});sc.sort(function(a,b){return b[0]-a[0]});sc=sc.slice(0,3);if(!sc.length)return;
- var box=el('section','eu-rel');box.appendChild(el('h3','','Bunlar da ilgini çekebilir'));var g=el('div','g');sc.forEach(function(x){var q=x[1],a=el('a','eu-rl');a.href='#/'+q.id.slice(2);a.appendChild(el('small','','Sayfa'));a.appendChild(el('b','',titleOf(q)));var d=$('.banner p',q);if(d)a.appendChild(el('span','',d.textContent.trim().slice(0,100)));g.appendChild(a)});box.appendChild(g);var nx=$('.next',host);nx?host.insertBefore(box,nx):host.appendChild(box)}
+ var box=el('section','eu-rel');box.appendChild(el('h3','','Bunlar da ilgini çekebilir'));var g=el('div','g');sc.forEach(function(x){var q=x[1],a=el('a','eu-rl');a.href='#/'+q.id.slice(2);a.appendChild(el('small','','Sayfa'));a.appendChild(el('b','',titleOf(q)));var d=$('.banner p',q);if(d)a.appendChild(el('span','',d.textContent.trim().slice(0,100)));g.appendChild(a)});box.appendChild(g);var nx=$('.next',host);nx?nx.parentNode.insertBefore(box,nx):host.appendChild(box)}
 var SV='<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
 function decorate(){var p=$('.page.on');if(!p)return;var k=p.id.slice(2),u=FILE+'#/'+k;
  var ban=$('.banner .wrap',p);if(ban){var row=$('.eu-bar',ban);if(!row){row=el('div','eu-bar');var sv=el('button','eu-save');sv.type='button';sv._u=u;sv._t=titleOf(p);sv.innerHTML=SV+'<span>Kaydet</span>';sv.onclick=function(){toggleS(sv._u,sv._t,'sayfa')};sync(sv);row.append(el('span','eu-rt'));ban.appendChild(row)}
