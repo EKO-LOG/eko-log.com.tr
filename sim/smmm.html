@@ -2,53 +2,1685 @@
 <html lang="tr" class="h-full bg-slate-950 text-slate-100">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Mali Müşavir & YMM Simulator 4.0 - Hukuk & Mahkeme Eklentisi</title>
     <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            500: '#0284c7',
-                            600: '#0369a1',
-                            700: '#075985'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
     <!-- Lucide Icons CDN -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>window.lucide={createIcons(){const I={"calendar-days":"📅","chevron-right":"›","building":"🏢","building-2":"🏢","users":"👥","user":"👤","user-plus":"➕","wallet":"👛","banknote":"💵","landmark":"🏛️","scale":"⚖️","gavel":"🔨","file-text":"📄","files":"🗂️","book-open":"📖","calculator":"🧮","alert-triangle":"⚠️","triangle-alert":"⚠️","check":"✓","check-circle":"✅","check-circle-2":"✅","x":"✕","plus":"+","bell":"🔔","clock":"🕒","pause":"⏸","play":"▶","coffee":"☕","briefcase":"💼","shield":"🛡️","shield-alert":"🛡️","trending-up":"📈","activity":"📈","search":"🔍","send":"📤","inbox":"📥","settings":"⚙️","home":"🏠","layout-dashboard":"🏠","receipt":"🧾","clipboard-list":"📋","percent":"％","piggy-bank":"🐷","credit-card":"💳","volume-2":"🔊","volume-x":"🔇","refresh-cw":"🔄","rotate-ccw":"🔄","star":"⭐","calendar":"📅","fast-forward":"⏩","file-search":"🔎","coins":"🪙","check-square":"☑️","ban":"🚫","history":"🕘","plus-circle":"⊕","user-check":"✔️","award":"🏅","zap":"⚡","heart-pulse":"❤️"};document.querySelectorAll('i[data-lucide]').forEach(e=>{e.textContent=I[e.dataset.lucide]||'•';e.style.cssText+=';font-style:normal;display:inline-block;line-height:1;text-align:center'})}};</script>
     <style>
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #090d16; }
-        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: #334155; }
-        .progress-bar-fill { transition: width 0.3s ease-in-out, background-color 0.3s ease-in-out; }
-        @keyframes pop { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
-        @keyframes flashUp { 0% { color: #6ee7b7; text-shadow: 0 0 10px #10b981; } 100% { text-shadow: none; } }
-        @keyframes flashDown { 0% { color: #fda4af; text-shadow: 0 0 10px #f43f5e; } 100% { text-shadow: none; } }
-        .flash-up { animation: flashUp .9s ease-out; }
-        .flash-down { animation: flashDown .9s ease-out; }
-        #audit-modal > div, #petition-modal > div, #toast { animation: pop .18s ease-out; }
-        @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
-        @media (max-width: 639px) {
-            header { padding: 6px 10px !important; gap: 6px !important; }
-            header h1 { font-size: 14px !important; }
-            #office-name-display { display: none; }
-            #kpi-row { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 4px !important; width: 100%; order: 3; }
-            #kpi-row > div { padding: 3px 6px !important; gap: 0 !important; min-width: 0; }
-            #kpi-row svg, #kpi-row i { display: none !important; }
-            #kpi-row .w-16 { width: 100% !important; }
-            #kpi-row > div:nth-child(3) { display: none; }
-            #kpi-row.kpi-collapsed > div:nth-child(n+4) { display: none; }
-        }
-    </style>
+:root{--ink:#14233f;--navy:#1b2f57;--gold:#c9a24a;--seal:#a8322a;--desk:#cfd9d6;--paper:#fff;--line:#bcc6d1}
+body{height:100dvh;color:var(--ink);background:var(--desk)!important;font-size:15px}
+h1,h2,h3,#scene b,#deadline-title{font-family:Bitter,Georgia,serif}
+.progress-bar-fill{transition:width .3s}
+header{display:flex;flex-wrap:wrap!important;gap:8px!important;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 10px 10px!important;background:var(--navy)!important;border:0!important;border-bottom:4px solid var(--gold)!important;position:relative;z-index:30;color:#fff}
+header>div:first-child,header>button,header [onclick="toggleKpi()"]{display:none!important}
+#kpi-row{order:2;width:100%;display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px!important}
+#kpi-row>div{display:block;background:#102043;border:1px solid #3a5286;border-radius:6px;padding:4px 8px;box-shadow:none}
+#kpi-row svg,#kpi-row i,#kpi-row>div:nth-child(3){display:none!important}
+#kpi-row>div:nth-child(-n+2){position:absolute;top:calc(8px + env(safe-area-inset-top));background:none;border:0;padding:0}
+#kpi-row>div:nth-child(1){left:12px}
+#kpi-row>div:nth-child(2){left:132px}
+#kpi-row [class*="uppercase"]{text-transform:none;letter-spacing:0;font-size:12px;color:#aebbd6;margin:0}
+#kpi-date,#kpi-budget{font:700 16px Bitter,serif;color:#fff;white-space:nowrap}
+#kpi-budget{color:#f1d27c}
+#kpi-row .w-16{width:100%}
+#kpi-row .justify-between span:last-child{color:#fff}
+#kpi-row .h-1\.5{height:9px;border-radius:2px;background:#2b3f6b;position:relative}
+#kpi-row .h-1\.5::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 8px,#102043 8px 10px)}
+header>div:last-child{margin-left:auto;display:flex;min-height:40px}
+header button{background:#102043!important;color:#fff!important;border-color:#3a5286!important}
+#btn-pause span{display:none}
+#more-menu:not([hidden]){display:flex;flex-direction:column;gap:8px;position:absolute;right:8px;top:56px;padding:10px;background:var(--navy);border:2px solid var(--gold);border-radius:8px;z-index:40}
+main{min-height:0;padding:12px!important;background:transparent!important}
+.tab-content{max-width:640px;margin:0 auto;width:100%;gap:12px!important}
+.tab-content>*{flex-shrink:0}
+.tab-content .grid[class*="lg:grid-cols-"]{grid-template-columns:1fr!important}
+.tab-content .rounded-2xl,.tab-content .rounded-xl{border-radius:8px;border-color:var(--line)}
+.tab-content>.bg-slate-900,.tab-content>.grid>.bg-slate-900,#tab-books>div,#tab-office .bg-slate-900{box-shadow:0 3px 0 #9fb0ac}
+.tab-content h2,.tab-content h3{color:var(--ink)}
+.tab-content h2{font-size:17px;font-weight:700}
+.tab-content [class*="text-[9px]"],.tab-content [class*="text-[10px]"]{font-size:12px}
+.tab-content [class*="text-[11px]"]{font-size:13px}
+button{border-radius:6px!important;font-weight:700}
+main button,[id$="-modal"] button,header button{min-height:42px}
+main button:not(#deadline-strip),[id$="-modal"] button{box-shadow:inset 0 -3px 0 rgba(10,20,45,.22)}
+button:active{transform:translateY(2px);box-shadow:none!important}
+button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+#scene{order:-3;position:relative;min-height:104px;padding:18px 108px 18px 18px;background:var(--navy);color:#fff;border-radius:8px;border:2px solid var(--gold);outline:4px solid var(--navy);margin:4px}
+#scene b{display:block;font-size:21px;line-height:1.25;margin-bottom:4px}
+#scene small{font-size:14px;color:#c3cee6}
+#scene::after{content:"SMMM\A ★";white-space:pre;position:absolute;right:16px;top:50%;width:76px;height:76px;transform:translateY(-50%) rotate(-10deg);border:4px double var(--gold);border-radius:50%;display:grid;place-content:center;text-align:center;color:#f1d27c;font:800 15px/1.3 Bitter,serif}
+#deadline-strip{order:-2!important;background:var(--paper)!important;border:1px solid var(--line)!important;border-top:5px solid var(--seal)!important;border-radius:8px!important;box-shadow:0 3px 0 #9fb0ac}
+#deadline-title{font-size:17px}
+#deadline-days{display:grid;grid-template-columns:repeat(15,1fr);gap:3px}
+#deadline-days i{height:12px;border-radius:2px;background:#dfe5ea}
+#deadline-days i.past{background:#aab7c4}#deadline-days i.due{background:var(--gold)}#deadline-days i.done{background:#2c8a62}#deadline-days i.late{background:var(--seal)}#deadline-days i.today{outline:2px solid var(--ink)}
+#tab-overview .grid>div{background:none;border:0;padding:0;box-shadow:none}
+#tab-overview:not(.all)>:first-child,#tab-overview:not(.all)>.grid:has(#activity-log),#tab-overview:not(.all) .grid>div:not(:has(#task-list)){display:none}
+#task-list{max-height:none!important;counter-reset:is}
+#task-list button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:10px 10px 10px 14px;margin-bottom:8px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-left:6px solid var(--gold);font-size:16px}
+#task-list button span{flex:1}
+#task-list button em{font-style:normal;background:var(--navy);color:#fff;padding:5px 16px;border-radius:4px}
+#more-info{order:5;flex-shrink:0;background:transparent;border:2px dashed #6f8580;color:var(--ink)}
+#invoice-card-container{background:var(--paper);border:1px solid var(--line);border-top:8px solid var(--navy);border-radius:4px;box-shadow:6px 6px 0 #aebdb9;padding:18px}
+#inv-vendor{font-size:20px}
+.kdv-btn.border-blue-500{background:var(--navy)!important;color:#fff!important}
+nav{order:3;display:grid!important;grid-template-columns:repeat(5,1fr);gap:4px;padding:0 6px calc(8px + env(safe-area-inset-bottom))!important;background:var(--navy)!important;border:0!important;border-top:4px solid var(--gold)!important;overflow:visible!important}
+nav>*+*{margin:0!important}
+nav .tab-btn{position:relative;flex-direction:column;justify-content:center;gap:2px;font-size:0!important;min-height:58px;padding:4px 2px!important;border:0!important;border-radius:0 0 8px 8px!important;color:#c3cee6}
+nav .tab-btn.text-blue-400,nav .tab-btn.text-purple-300{background:var(--desk)!important;color:var(--ink)!important}
+nav .tab-btn svg{width:22px;height:22px;color:inherit}
+nav .tab-btn::after{content:attr(data-short);font-size:12px}
+nav .tab-btn span{position:absolute;top:3px;right:8px;font-size:11px;background:var(--seal);color:#fff}
+#nav-more::before{content:"☰";font-size:20px;line-height:22px}
+nav:not(.open) :is(#nav-tab-clients,#nav-tab-court,#nav-tab-finance,#nav-tab-office){display:none}
+[id$="-modal"],.bg-slate-950\/95{background:rgba(16,28,54,.88)!important}
+#audit-modal>div,#petition-modal>div,#new-case-modal>div{max-height:92vh;overflow-y:auto!important;border:2px solid var(--gold);border-top:10px solid var(--navy);border-radius:8px;animation:pop .2s}
+@keyframes pop{from{opacity:0;transform:scale(.9)}}
+#toast{position:fixed;bottom:calc(92px + env(safe-area-inset-bottom))!important}
+.stamp{position:fixed;left:50%;top:45%;z-index:45;pointer-events:none;padding:8px 22px;border:6px double;border-radius:8px;background:#fff;font:800 30px Bitter,serif;animation:stamp .9s forwards}
+@keyframes stamp{0%{opacity:0;transform:translate(-50%,-50%) scale(2)}20%,70%{opacity:1;transform:translate(-50%,-50%) rotate(-12deg)}100%{opacity:0;transform:translate(-50%,-50%) rotate(-12deg)}}
+.float{position:fixed;left:50%;top:90px;z-index:50;pointer-events:none;font:800 24px Bitter,serif;color:var(--ink);background:#fff;padding:2px 12px;border-radius:6px;animation:float 1.2s forwards}
+@keyframes float{to{transform:translateY(40px);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
+</style>
+<style>
+/* ikinci rötuş */
+body{background:radial-gradient(#a9bbb6 1px,transparent 1.5px) 0 0/16px 16px,var(--desk)!important}
+header{box-shadow:0 4px 12px rgba(16,28,54,.3)}
+#scene{background:repeating-linear-gradient(135deg,transparent 0 9px,rgba(255,255,255,.035) 9px 10px),linear-gradient(120deg,#25427a,#14233f)}
+#scene::after{background:#14233f;box-shadow:0 0 0 3px #14233f,0 0 0 4px var(--gold)}
+#deadline-days i{height:16px}
+.tab-content h2{border-bottom:3px double var(--line);padding-bottom:8px;margin-bottom:10px}
+#task-list button{min-height:58px}
+#task-list button::before{content:"📌";width:38px;height:38px;flex-shrink:0;display:grid;place-content:center;border-radius:50%;background:#eef2f3;border:1px solid var(--line);font-size:19px}
+#task-list button[onclick*="tab-desk"]::before{content:"🧾"}
+#task-list button[onclick*="tab-gib"]::before{content:"🏛️"}
+#task-list button[onclick*="tab-court"]::before{content:"⚖️"}
+#task-list button[onclick*="tab-clients"]::before{content:"👥"}
+#task-list button[onclick*="tab-books"]::before{content:"📒"}
+#task-list button em{background:var(--seal)}
+#clients-grid>div,#cases-grid-container>div,#lawyers-list>div,#staff-container>div{background:#fff;border:1px solid var(--line);border-left:6px solid var(--navy);box-shadow:0 2px 0 #b5c4c0}
+#tab-gib [id^="btn-submit-"]{background:var(--navy)}
+#invoice-card-container{background:repeating-linear-gradient(transparent 0 27px,#e8eef4 27px 28px),#fff}
+#inv-amount{font:800 24px Bitter,serif;border:2px solid currentColor;border-radius:4px;padding:2px 10px;display:inline-block}
+nav{box-shadow:0 -4px 12px rgba(16,28,54,.25)}
+nav .tab-btn.text-blue-400,nav .tab-btn.text-purple-300{box-shadow:inset 0 -4px 0 var(--seal)!important}
+.tab-content:not(.hidden){animation:page .18s ease-out}
+@keyframes page{from{opacity:0;transform:translateY(6px)}}
+</style>
+<style>
+/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+
+
+
+  :root, :host {
+    --font-sans: "Source Sans 3",system-ui,sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+      "Courier New", monospace;
+    --color-orange-300: oklch(83.7% 0.128 66.29);
+    --color-amber-300: #835d0c;
+    --color-amber-400: #835d0c;
+    --color-amber-500: #a97a14;
+    --color-amber-600: #835d0c;
+    --color-amber-800: #dcc17e;
+    --color-amber-900: #fbf2da;
+    --color-amber-950: #fbf2da;
+    --color-emerald-300: #1d6b4a;
+    --color-emerald-400: #1d6b4a;
+    --color-emerald-500: #2c8a62;
+    --color-emerald-600: #1d6b4a;
+    --color-emerald-700: #9fcfb5;
+    --color-emerald-800: #9fcfb5;
+    --color-emerald-950: #e5f3eb;
+    --color-teal-500: #24808a;
+    --color-teal-600: #17626b;
+    --color-cyan-200: #104a51;
+    --color-cyan-300: #17626b;
+    --color-cyan-400: #17626b;
+    --color-sky-950: #e4f3f4;
+    --color-blue-300: #27447c;
+    --color-blue-400: #27447c;
+    --color-blue-500: #3a5a9c;
+    --color-blue-600: #27447c;
+    --color-blue-700: #aebfe0;
+    --color-blue-900: #e9eefa;
+    --color-blue-950: #e9eefa;
+    --color-indigo-300: #27447c;
+    --color-indigo-400: #27447c;
+    --color-indigo-500: #3a5a9c;
+    --color-indigo-600: #27447c;
+    --color-purple-200: #452c60;
+    --color-purple-300: #5b3b7d;
+    --color-purple-400: #5b3b7d;
+    --color-purple-500: #75519a;
+    --color-purple-600: #5b3b7d;
+    --color-purple-700: #c9b4dc;
+    --color-purple-800: #c9b4dc;
+    --color-purple-900: #f2ecf8;
+    --color-purple-950: #f2ecf8;
+    --color-rose-200: #761f19;
+    --color-rose-300: #9d2b23;
+    --color-rose-400: #9d2b23;
+    --color-rose-500: #c0392f;
+    --color-rose-600: #9d2b23;
+    --color-rose-800: #e7aaa4;
+    --color-rose-950: #fbe9e7;
+    --color-slate-100: #14233f;
+    --color-slate-200: #22304c;
+    --color-slate-300: #34425e;
+    --color-slate-400: #52607a;
+    --color-slate-500: #66748a;
+    --color-slate-600: #8b97a8;
+    --color-slate-700: #bcc6d1;
+    --color-slate-800: #dfe5ea;
+    --color-slate-900: #ffffff;
+    --color-slate-950: #f1f4f5;
+    --color-white: #fff;
+    --spacing: 0.25rem;
+    --container-sm: 24rem;
+    --container-md: 28rem;
+    --container-lg: 32rem;
+    --container-xl: 36rem;
+    --container-2xl: 42rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-base: 1rem;
+    --text-base--line-height: calc(1.5 / 1);
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --text-xl: 1.25rem;
+    --text-xl--line-height: calc(1.75 / 1.25);
+    --text-2xl: 1.5rem;
+    --text-2xl--line-height: calc(2 / 1.5);
+    --text-4xl: 2.25rem;
+    --text-4xl--line-height: calc(2.5 / 2.25);
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+    --font-weight-black: 900;
+    --tracking-wide: 0.025em;
+    --tracking-wider: 0.05em;
+    --leading-tight: 1.25;
+    --leading-relaxed: 1.625;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --animate-pulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    --blur-md: 12px;
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+  }
+
+
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type="button"], [type="reset"], [type="submit"]), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden="until-found"])) {
+    display: none !important;
+  }
+
+
+  .fixed {
+    position: fixed;
+  }
+  .relative {
+    position: relative;
+  }
+  .inset-0 {
+    inset: 0px;
+  }
+  .bottom-4 {
+    bottom: calc(var(--spacing) * 4);
+  }
+  .left-1\/2 {
+    left: calc(1 / 2 * 100%);
+  }
+  .z-10 {
+    z-index: 10;
+  }
+  .z-20 {
+    z-index: 20;
+  }
+  .z-40 {
+    z-index: 40;
+  }
+  .z-50 {
+    z-index: 50;
+  }
+  .z-\[55\] {
+    z-index: 55;
+  }
+  .z-\[60\] {
+    z-index: 60;
+  }
+  .container {
+    width: 100%;
+    @media (width >= 40rem) {
+      max-width: 40rem;
+    }
+    @media (width >= 48rem) {
+      max-width: 48rem;
+    }
+    @media (width >= 64rem) {
+      max-width: 64rem;
+    }
+    @media (width >= 80rem) {
+      max-width: 80rem;
+    }
+    @media (width >= 96rem) {
+      max-width: 96rem;
+    }
+  }
+  .mx-auto {
+    margin-inline: auto;
+  }
+  .my-3 {
+    margin-block: calc(var(--spacing) * 3);
+  }
+  .mt-1 {
+    margin-top: var(--spacing);
+  }
+  .mt-2 {
+    margin-top: calc(var(--spacing) * 2);
+  }
+  .mt-4 {
+    margin-top: calc(var(--spacing) * 4);
+  }
+  .mr-1 {
+    margin-right: var(--spacing);
+  }
+  .mr-2 {
+    margin-right: calc(var(--spacing) * 2);
+  }
+  .mb-0\.5 {
+    margin-bottom: calc(var(--spacing) * 0.5);
+  }
+  .mb-1 {
+    margin-bottom: var(--spacing);
+  }
+  .mb-2 {
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+  .mb-3 {
+    margin-bottom: calc(var(--spacing) * 3);
+  }
+  .mb-4 {
+    margin-bottom: calc(var(--spacing) * 4);
+  }
+  .mb-5 {
+    margin-bottom: calc(var(--spacing) * 5);
+  }
+  .mb-6 {
+    margin-bottom: calc(var(--spacing) * 6);
+  }
+  .block {
+    display: block;
+  }
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .hidden {
+    display: none;
+  }
+  .h-1\.5 {
+    height: calc(var(--spacing) * 1.5);
+  }
+  .h-3 {
+    height: calc(var(--spacing) * 3);
+  }
+  .h-3\.5 {
+    height: calc(var(--spacing) * 3.5);
+  }
+  .h-4 {
+    height: calc(var(--spacing) * 4);
+  }
+  .h-5 {
+    height: calc(var(--spacing) * 5);
+  }
+  .h-6 {
+    height: calc(var(--spacing) * 6);
+  }
+  .h-8 {
+    height: calc(var(--spacing) * 8);
+  }
+  .h-10 {
+    height: calc(var(--spacing) * 10);
+  }
+  .h-12 {
+    height: calc(var(--spacing) * 12);
+  }
+  .h-full {
+    height: 100%;
+  }
+  .max-h-\[160px\] {
+    max-height: 160px;
+  }
+  .max-h-\[200px\] {
+    max-height: 200px;
+  }
+  .max-h-\[480px\] {
+    max-height: 480px;
+  }
+  .w-3 {
+    width: calc(var(--spacing) * 3);
+  }
+  .w-3\.5 {
+    width: calc(var(--spacing) * 3.5);
+  }
+  .w-4 {
+    width: calc(var(--spacing) * 4);
+  }
+  .w-5 {
+    width: calc(var(--spacing) * 5);
+  }
+  .w-6 {
+    width: calc(var(--spacing) * 6);
+  }
+  .w-8 {
+    width: calc(var(--spacing) * 8);
+  }
+  .w-10 {
+    width: calc(var(--spacing) * 10);
+  }
+  .w-12 {
+    width: calc(var(--spacing) * 12);
+  }
+  .w-16 {
+    width: calc(var(--spacing) * 16);
+  }
+  .w-full {
+    width: 100%;
+  }
+  .max-w-2xl {
+    max-width: var(--container-2xl);
+  }
+  .max-w-\[90vw\] {
+    max-width: 90vw;
+  }
+  .max-w-lg {
+    max-width: var(--container-lg);
+  }
+  .max-w-md {
+    max-width: var(--container-md);
+  }
+  .max-w-sm {
+    max-width: var(--container-sm);
+  }
+  .max-w-xl {
+    max-width: var(--container-xl);
+  }
+  .flex-1 {
+    flex: 1;
+  }
+  .shrink-0 {
+    flex-shrink: 0;
+  }
+  .-translate-x-1\/2 {
+    --tw-translate-x: calc(calc(1 / 2 * 100%) * -1);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .animate-pulse {
+    animation: var(--animate-pulse);
+  }
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  .grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .flex-col {
+    flex-direction: column;
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .items-start {
+    align-items: flex-start;
+  }
+  .justify-between {
+    justify-content: space-between;
+  }
+  .justify-center {
+    justify-content: center;
+  }
+  .gap-1 {
+    gap: var(--spacing);
+  }
+  .gap-1\.5 {
+    gap: calc(var(--spacing) * 1.5);
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
+  }
+  :where(.space-y-0\.5 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 0.5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 0.5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-1 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(var(--spacing) * var(--tw-space-y-reverse));
+    margin-block-end: calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-1\.5 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 1.5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 1.5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-2 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-3 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-4 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-x-2 > :not(:last-child)) {
+    --tw-space-x-reverse: 0;
+    margin-inline-start: calc(calc(var(--spacing) * 2) * var(--tw-space-x-reverse));
+    margin-inline-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-x-reverse)));
+  }
+  :where(.space-x-3 > :not(:last-child)) {
+    --tw-space-x-reverse: 0;
+    margin-inline-start: calc(calc(var(--spacing) * 3) * var(--tw-space-x-reverse));
+    margin-inline-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-x-reverse)));
+  }
+  .overflow-hidden {
+    overflow: hidden;
+  }
+  .overflow-x-auto {
+    overflow-x: auto;
+  }
+  .overflow-y-auto {
+    overflow-y: auto;
+  }
+  .rounded {
+    border-radius: 0.25rem;
+  }
+  .rounded-2xl {
+    border-radius: var(--radius-2xl);
+  }
+  .rounded-full {
+    border-radius: calc(infinity * 1px);
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+  .rounded-xl {
+    border-radius: var(--radius-xl);
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-t {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 1px;
+  }
+  .border-b {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 1px;
+  }
+  .border-b-2 {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 2px;
+  }
+  .border-amber-500\/40 {
+    border-color: color-mix(in srgb, #a97a14 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-amber-500) 40%, transparent);
+    }
+  }
+  .border-amber-800\/60 {
+    border-color: color-mix(in srgb, #dcc17e 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-amber-800) 60%, transparent);
+    }
+  }
+  .border-blue-500 {
+    border-color: var(--color-blue-500);
+  }
+  .border-blue-700\/50 {
+    border-color: color-mix(in srgb, #aebfe0 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-blue-700) 50%, transparent);
+    }
+  }
+  .border-emerald-700\/50 {
+    border-color: color-mix(in srgb, #9fcfb5 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-emerald-700) 50%, transparent);
+    }
+  }
+  .border-emerald-800\/60 {
+    border-color: color-mix(in srgb, #9fcfb5 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-emerald-800) 60%, transparent);
+    }
+  }
+  .border-purple-500 {
+    border-color: var(--color-purple-500);
+  }
+  .border-purple-500\/30 {
+    border-color: color-mix(in srgb, #75519a 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-purple-500) 30%, transparent);
+    }
+  }
+  .border-purple-500\/50 {
+    border-color: color-mix(in srgb, #75519a 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-purple-500) 50%, transparent);
+    }
+  }
+  .border-purple-700\/50 {
+    border-color: color-mix(in srgb, #c9b4dc 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-purple-700) 50%, transparent);
+    }
+  }
+  .border-purple-800\/40 {
+    border-color: color-mix(in srgb, #c9b4dc 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-purple-800) 40%, transparent);
+    }
+  }
+  .border-rose-500\/30 {
+    border-color: color-mix(in srgb, #c0392f 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-rose-500) 30%, transparent);
+    }
+  }
+  .border-rose-500\/40 {
+    border-color: color-mix(in srgb, #c0392f 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-rose-500) 40%, transparent);
+    }
+  }
+  .border-rose-500\/50 {
+    border-color: color-mix(in srgb, #c0392f 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-rose-500) 50%, transparent);
+    }
+  }
+  .border-rose-800 {
+    border-color: var(--color-rose-800);
+  }
+  .border-slate-600 {
+    border-color: var(--color-slate-600);
+  }
+  .border-slate-700 {
+    border-color: var(--color-slate-700);
+  }
+  .border-slate-800 {
+    border-color: var(--color-slate-800);
+  }
+  .border-slate-800\/40 {
+    border-color: color-mix(in srgb, #dfe5ea 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-slate-800) 40%, transparent);
+    }
+  }
+  .border-slate-800\/60 {
+    border-color: color-mix(in srgb, #dfe5ea 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-slate-800) 60%, transparent);
+    }
+  }
+  .border-slate-800\/80 {
+    border-color: color-mix(in srgb, #dfe5ea 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-slate-800) 80%, transparent);
+    }
+  }
+  .border-transparent {
+    border-color: transparent;
+  }
+  .bg-amber-400 {
+    background-color: var(--color-amber-400);
+  }
+  .bg-amber-500 {
+    background-color: var(--color-amber-500);
+  }
+  .bg-amber-500\/15 {
+    background-color: color-mix(in srgb, #a97a14 15%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-amber-500) 15%, transparent);
+    }
+  }
+  .bg-amber-500\/20 {
+    background-color: color-mix(in srgb, #a97a14 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-amber-500) 20%, transparent);
+    }
+  }
+  .bg-amber-600 {
+    background-color: var(--color-amber-600);
+  }
+  .bg-amber-900\/60 {
+    background-color: color-mix(in srgb, #fbf2da 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-amber-900) 60%, transparent);
+    }
+  }
+  .bg-amber-950\/80 {
+    background-color: color-mix(in srgb, #fbf2da 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-amber-950) 80%, transparent);
+    }
+  }
+  .bg-blue-600 {
+    background-color: var(--color-blue-600);
+  }
+  .bg-blue-900\/50 {
+    background-color: color-mix(in srgb, #e9eefa 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-blue-900) 50%, transparent);
+    }
+  }
+  .bg-blue-900\/60 {
+    background-color: color-mix(in srgb, #e9eefa 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-blue-900) 60%, transparent);
+    }
+  }
+  .bg-blue-950\/30 {
+    background-color: color-mix(in srgb, #e9eefa 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-blue-950) 30%, transparent);
+    }
+  }
+  .bg-emerald-500 {
+    background-color: var(--color-emerald-500);
+  }
+  .bg-emerald-600 {
+    background-color: var(--color-emerald-600);
+  }
+  .bg-emerald-950\/80 {
+    background-color: color-mix(in srgb, #e5f3eb 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-emerald-950) 80%, transparent);
+    }
+  }
+  .bg-indigo-600 {
+    background-color: var(--color-indigo-600);
+  }
+  .bg-purple-500 {
+    background-color: var(--color-purple-500);
+  }
+  .bg-purple-500\/20 {
+    background-color: color-mix(in srgb, #75519a 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-purple-500) 20%, transparent);
+    }
+  }
+  .bg-purple-600 {
+    background-color: var(--color-purple-600);
+  }
+  .bg-purple-900\/60 {
+    background-color: color-mix(in srgb, #f2ecf8 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-purple-900) 60%, transparent);
+    }
+  }
+  .bg-purple-950\/20 {
+    background-color: color-mix(in srgb, #f2ecf8 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-purple-950) 20%, transparent);
+    }
+  }
+  .bg-purple-950\/30 {
+    background-color: color-mix(in srgb, #f2ecf8 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-purple-950) 30%, transparent);
+    }
+  }
+  .bg-rose-500 {
+    background-color: var(--color-rose-500);
+  }
+  .bg-rose-500\/20 {
+    background-color: color-mix(in srgb, #c0392f 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-rose-500) 20%, transparent);
+    }
+  }
+  .bg-rose-600\/20 {
+    background-color: color-mix(in srgb, #9d2b23 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-rose-600) 20%, transparent);
+    }
+  }
+  .bg-rose-600\/30 {
+    background-color: color-mix(in srgb, #9d2b23 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-rose-600) 30%, transparent);
+    }
+  }
+  .bg-rose-950\/80 {
+    background-color: color-mix(in srgb, #fbe9e7 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-rose-950) 80%, transparent);
+    }
+  }
+  .bg-slate-800 {
+    background-color: var(--color-slate-800);
+  }
+  .bg-slate-900 {
+    background-color: var(--color-slate-900);
+  }
+  .bg-slate-900\/90 {
+    background-color: color-mix(in srgb, #ffffff 90%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-900) 90%, transparent);
+    }
+  }
+  .bg-slate-950 {
+    background-color: var(--color-slate-950);
+  }
+  .bg-slate-950\/60 {
+    background-color: color-mix(in srgb, #f1f4f5 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-950) 60%, transparent);
+    }
+  }
+  .bg-slate-950\/70 {
+    background-color: color-mix(in srgb, #f1f4f5 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-950) 70%, transparent);
+    }
+  }
+  .bg-slate-950\/80 {
+    background-color: color-mix(in srgb, #f1f4f5 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-950) 80%, transparent);
+    }
+  }
+  .bg-slate-950\/90 {
+    background-color: color-mix(in srgb, #f1f4f5 90%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-950) 90%, transparent);
+    }
+  }
+  .bg-slate-950\/95 {
+    background-color: color-mix(in srgb, #f1f4f5 95%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-950) 95%, transparent);
+    }
+  }
+  .bg-teal-600 {
+    background-color: var(--color-teal-600);
+  }
+  .bg-gradient-to-b {
+    --tw-gradient-position: to bottom in oklab;
+    background-image: linear-gradient(var(--tw-gradient-stops));
+  }
+  .from-amber-950\/30 {
+    --tw-gradient-from: color-mix(in srgb, #fbf2da 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-gradient-from: color-mix(in oklab, var(--color-amber-950) 30%, transparent);
+    }
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .from-sky-950\/60 {
+    --tw-gradient-from: color-mix(in srgb, #e4f3f4 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-gradient-from: color-mix(in oklab, var(--color-sky-950) 60%, transparent);
+    }
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .to-slate-950 {
+    --tw-gradient-to: var(--color-slate-950);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .p-2 {
+    padding: calc(var(--spacing) * 2);
+  }
+  .p-2\.5 {
+    padding: calc(var(--spacing) * 2.5);
+  }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+  .p-4 {
+    padding: calc(var(--spacing) * 4);
+  }
+  .p-6 {
+    padding: calc(var(--spacing) * 6);
+  }
+  .px-1\.5 {
+    padding-inline: calc(var(--spacing) * 1.5);
+  }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+  .px-2\.5 {
+    padding-inline: calc(var(--spacing) * 2.5);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .px-4 {
+    padding-inline: calc(var(--spacing) * 4);
+  }
+  .py-0\.5 {
+    padding-block: calc(var(--spacing) * 0.5);
+  }
+  .py-1 {
+    padding-block: var(--spacing);
+  }
+  .py-1\.5 {
+    padding-block: calc(var(--spacing) * 1.5);
+  }
+  .py-2 {
+    padding-block: calc(var(--spacing) * 2);
+  }
+  .py-2\.5 {
+    padding-block: calc(var(--spacing) * 2.5);
+  }
+  .py-3 {
+    padding-block: calc(var(--spacing) * 3);
+  }
+  .py-10 {
+    padding-block: calc(var(--spacing) * 10);
+  }
+  .pt-2 {
+    padding-top: calc(var(--spacing) * 2);
+  }
+  .pt-3 {
+    padding-top: calc(var(--spacing) * 3);
+  }
+  .pr-1 {
+    padding-right: var(--spacing);
+  }
+  .pb-1 {
+    padding-bottom: var(--spacing);
+  }
+  .pb-2 {
+    padding-bottom: calc(var(--spacing) * 2);
+  }
+  .pb-3 {
+    padding-bottom: calc(var(--spacing) * 3);
+  }
+  .pb-4 {
+    padding-bottom: calc(var(--spacing) * 4);
+  }
+  .text-center {
+    text-align: center;
+  }
+  .text-left {
+    text-align: left;
+  }
+  .text-right {
+    text-align: right;
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+  .text-2xl {
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-2xl--line-height));
+  }
+  .text-4xl {
+    font-size: var(--text-4xl);
+    line-height: var(--tw-leading, var(--text-4xl--line-height));
+  }
+  .text-base {
+    font-size: var(--text-base);
+    line-height: var(--tw-leading, var(--text-base--line-height));
+  }
+  .text-lg {
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+  }
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .text-xl {
+    font-size: var(--text-xl);
+    line-height: var(--tw-leading, var(--text-xl--line-height));
+  }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .text-\[9px\] {
+    font-size: 9px;
+  }
+  .text-\[10px\] {
+    font-size: 10px;
+  }
+  .text-\[11px\] {
+    font-size: 11px;
+  }
+  .leading-relaxed {
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+  }
+  .leading-tight {
+    --tw-leading: var(--leading-tight);
+    line-height: var(--leading-tight);
+  }
+  .font-black {
+    --tw-font-weight: var(--font-weight-black);
+    font-weight: var(--font-weight-black);
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .font-extrabold {
+    --tw-font-weight: var(--font-weight-extrabold);
+    font-weight: var(--font-weight-extrabold);
+  }
+  .font-medium {
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+  }
+  .font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .tracking-wide {
+    --tw-tracking: var(--tracking-wide);
+    letter-spacing: var(--tracking-wide);
+  }
+  .tracking-wider {
+    --tw-tracking: var(--tracking-wider);
+    letter-spacing: var(--tracking-wider);
+  }
+  .whitespace-nowrap {
+    white-space: nowrap;
+  }
+  .whitespace-pre-line {
+    white-space: pre-line;
+  }
+  .text-amber-300 {
+    color: var(--color-amber-300);
+  }
+  .text-amber-400 {
+    color: var(--color-amber-400);
+  }
+  .text-blue-300 {
+    color: var(--color-blue-300);
+  }
+  .text-blue-400 {
+    color: var(--color-blue-400);
+  }
+  .text-cyan-200 {
+    color: var(--color-cyan-200);
+  }
+  .text-cyan-300 {
+    color: var(--color-cyan-300);
+  }
+  .text-cyan-400 {
+    color: var(--color-cyan-400);
+  }
+  .text-emerald-300 {
+    color: var(--color-emerald-300);
+  }
+  .text-emerald-400 {
+    color: var(--color-emerald-400);
+  }
+  .text-indigo-300 {
+    color: var(--color-indigo-300);
+  }
+  .text-indigo-400 {
+    color: var(--color-indigo-400);
+  }
+  .text-orange-300 {
+    color: var(--color-orange-300);
+  }
+  .text-purple-200 {
+    color: var(--color-purple-200);
+  }
+  .text-purple-300 {
+    color: var(--color-purple-300);
+  }
+  .text-purple-400 {
+    color: var(--color-purple-400);
+  }
+  .text-purple-600 {
+    color: var(--color-purple-600);
+  }
+  .text-rose-200 {
+    color: var(--color-rose-200);
+  }
+  .text-rose-300 {
+    color: var(--color-rose-300);
+  }
+  .text-rose-400 {
+    color: var(--color-rose-400);
+  }
+  .text-slate-100 {
+    color: var(--color-slate-100);
+  }
+  .text-slate-200 {
+    color: var(--color-slate-200);
+  }
+  .text-slate-300 {
+    color: var(--color-slate-300);
+  }
+  .text-slate-400 {
+    color: var(--color-slate-400);
+  }
+  .text-slate-500 {
+    color: var(--color-slate-500);
+  }
+  .text-slate-600 {
+    color: var(--color-slate-600);
+  }
+  .text-slate-950 {
+    color: var(--color-slate-950);
+  }
+  .text-white {
+    color: var(--color-white);
+  }
+  .uppercase {
+    text-transform: uppercase;
+  }
+  .antialiased {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .shadow {
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-2xl {
+    --tw-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgb(0 0 0 / 0.25));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-inner {
+    --tw-shadow: inset 0 2px 4px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.05));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-lg {
+    --tw-shadow: 0 10px 15px -3px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 4px 6px -4px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-md {
+    --tw-shadow: 0 4px 6px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 2px 4px -2px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-xl {
+    --tw-shadow: 0 20px 25px -5px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 8px 10px -6px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-blue-600\/30 {
+    --tw-shadow-color: color-mix(in srgb, #27447c 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--color-blue-600) 30%, transparent) var(--tw-shadow-alpha), transparent);
+    }
+  }
+  .shadow-emerald-600\/20 {
+    --tw-shadow-color: color-mix(in srgb, #1d6b4a 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--color-emerald-600) 20%, transparent) var(--tw-shadow-alpha), transparent);
+    }
+  }
+  .shadow-purple-600\/30 {
+    --tw-shadow-color: color-mix(in srgb, #5b3b7d 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--color-purple-600) 30%, transparent) var(--tw-shadow-alpha), transparent);
+    }
+  }
+  .backdrop-blur-md {
+    --tw-backdrop-blur: blur(var(--blur-md));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+    backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  }
+  .transition {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .ease-out {
+    --tw-ease: var(--ease-out);
+    transition-timing-function: var(--ease-out);
+  }
+  .outline-none {
+    --tw-outline-style: none;
+    outline-style: none;
+  }
+  .select-none {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .select-text {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  @media (hover: hover) {
+    .hover\:border-slate-600:hover {
+      border-color: var(--color-slate-600);
+    }
+    .hover\:border-slate-700:hover {
+      border-color: var(--color-slate-700);
+    }
+    .hover\:bg-amber-400:hover {
+      background-color: var(--color-amber-400);
+    }
+    .hover\:bg-blue-500:hover {
+      background-color: var(--color-blue-500);
+    }
+    .hover\:bg-emerald-500:hover {
+      background-color: var(--color-emerald-500);
+    }
+    .hover\:bg-indigo-500:hover {
+      background-color: var(--color-indigo-500);
+    }
+    .hover\:bg-purple-500:hover {
+      background-color: var(--color-purple-500);
+    }
+    .hover\:bg-rose-600\/30:hover {
+      background-color: color-mix(in srgb, #9d2b23 30%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-rose-600\/30:hover {
+        background-color: color-mix(in oklab, var(--color-rose-600) 30%, transparent);
+      }
+    }
+    .hover\:bg-slate-700:hover {
+      background-color: var(--color-slate-700);
+    }
+    .hover\:bg-slate-700\/80:hover {
+      background-color: color-mix(in srgb, #bcc6d1 80%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-slate-700\/80:hover {
+        background-color: color-mix(in oklab, var(--color-slate-700) 80%, transparent);
+      }
+    }
+    .hover\:bg-slate-800:hover {
+      background-color: var(--color-slate-800);
+    }
+    .hover\:bg-teal-500:hover {
+      background-color: var(--color-teal-500);
+    }
+    .hover\:text-purple-300:hover {
+      color: var(--color-purple-300);
+    }
+    .hover\:text-rose-300:hover {
+      color: var(--color-rose-300);
+    }
+    .hover\:text-slate-200:hover {
+      color: var(--color-slate-200);
+    }
+  }
+  .focus\:border-purple-500:focus {
+    border-color: var(--color-purple-500);
+  }
+  @media (width >= 40rem) {
+    .sm\:hidden {
+      display: none;
+    }
+    .sm\:w-20 {
+      width: calc(var(--spacing) * 20);
+    }
+    .sm\:gap-3 {
+      gap: calc(var(--spacing) * 3);
+    }
+    .sm\:text-sm {
+      font-size: var(--text-sm);
+      line-height: var(--tw-leading, var(--text-sm--line-height));
+    }
+  }
+  @media (width >= 48rem) {
+    .md\:inline {
+      display: inline;
+    }
+    .md\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .md\:grid-cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (width >= 64rem) {
+    .lg\:col-span-2 {
+      grid-column: span 2 / span 2;
+    }
+    .lg\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .lg\:grid-cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+
+  *,::before,::after,::backdrop {
+    border-color: #e5e7eb;
+  }
+  button,[role=button] {
+    cursor: pointer;
+  }
+
+@property --tw-translate-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-space-x-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-gradient-position {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-from {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-via {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-to {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-via-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-from-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --tw-gradient-via-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+@property --tw-gradient-to-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-tracking {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-backdrop-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ease {
+  syntax: "*";
+  inherits: false;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-translate-x: 0;
+      --tw-translate-y: 0;
+      --tw-translate-z: 0;
+      --tw-space-y-reverse: 0;
+      --tw-space-x-reverse: 0;
+      --tw-border-style: solid;
+      --tw-gradient-position: initial;
+      --tw-gradient-from: #0000;
+      --tw-gradient-via: #0000;
+      --tw-gradient-to: #0000;
+      --tw-gradient-stops: initial;
+      --tw-gradient-via-stops: initial;
+      --tw-gradient-from-position: 0%;
+      --tw-gradient-via-position: 50%;
+      --tw-gradient-to-position: 100%;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-tracking: initial;
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-color: initial;
+      --tw-shadow-alpha: 100%;
+      --tw-inset-shadow: 0 0 #0000;
+      --tw-inset-shadow-color: initial;
+      --tw-inset-shadow-alpha: 100%;
+      --tw-ring-color: initial;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-inset-ring-color: initial;
+      --tw-inset-ring-shadow: 0 0 #0000;
+      --tw-ring-inset: initial;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-backdrop-blur: initial;
+      --tw-backdrop-brightness: initial;
+      --tw-backdrop-contrast: initial;
+      --tw-backdrop-grayscale: initial;
+      --tw-backdrop-hue-rotate: initial;
+      --tw-backdrop-invert: initial;
+      --tw-backdrop-opacity: initial;
+      --tw-backdrop-saturate: initial;
+      --tw-backdrop-sepia: initial;
+      --tw-ease: initial;
+    }
+  }
+
+
+</style>
 </head>
 <body class="h-full flex flex-col font-sans overflow-hidden antialiased bg-slate-950 text-slate-100 select-none">
 
@@ -56,12 +1688,12 @@
     <header class="bg-slate-900/90 border-b border-slate-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shrink-0 shadow-xl z-20 backdrop-blur-md">
         <!-- Title & Rank -->
         <div class="flex items-center space-x-3">
-            <div class="bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-600 p-2.5 rounded-xl shadow-lg shadow-blue-500/20 flex items-center justify-center">
+            <div class="bg-amber-600 p-2.5 rounded-lg flex items-center justify-center">
                 <i data-lucide="scale" class="w-6 h-6 text-white"></i>
             </div>
             <div>
                 <div class="flex items-center gap-2">
-                    <h1 class="font-black text-lg leading-tight tracking-wide bg-gradient-to-r from-blue-400 via-indigo-300 to-amber-300 bg-clip-text text-transparent">
+                    <h1 class="font-black text-lg leading-tight tracking-wide text-slate-100">
                         Mali Müşavir & YMM Sim 4.0
                     </h1>
                     <span id="kpi-rank-badge" class="bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-bold px-2 py-0.5 rounded-full">SMMM Unvanı</span>
@@ -149,15 +1781,19 @@
                 <i id="icon-pause" data-lucide="pause" class="w-4 h-4"></i>
                 <span id="text-pause" class="hidden md:inline">Durdur</span>
             </button>
+            <button onclick="const m=document.getElementById('more-menu'); m.hidden=!m.hidden" class="p-2 bg-slate-800 rounded-lg border border-slate-700 font-bold" aria-label="Diğer">⋯</button>
+            <div id="more-menu" hidden>
             <button id="btn-speed" onclick="cycleSpeed()" class="p-2 bg-slate-800 hover:bg-slate-700 text-amber-400 rounded-lg border border-slate-700 transition text-xs font-bold flex items-center gap-1">
                 <i data-lucide="fast-forward" class="w-4 h-4"></i>
                 <span id="speed-text">1x</span>
             </button>
             <button onclick="takeBreak()" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-emerald-600/20">
                 <i data-lucide="coffee" class="w-4 h-4"></i>
-                <span class="hidden sm:inline">Mola (₺200)</span>
+                <span>Mola (₺200)</span>
             </button>
+            <button onclick="sfx.muted = !sfx.muted; this.textContent = sfx.muted ? '🔇' : '🔊'" class="p-2 bg-slate-800 rounded-lg border border-slate-700 text-xs" aria-label="Sesi aç/kapat">🔊</button>
             <button id="btn-reset" onclick="resetGame(this)" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg border border-slate-700 text-xs font-bold transition">Yeni Oyun</button>
+            </div>
         </div>
     </header>
 
@@ -190,6 +1826,7 @@
             <i data-lucide="book-open" class="w-4 h-4"></i> Defterler & Denetim
             <span id="badge-books" class="hidden bg-rose-500 text-white text-[10px] font-extrabold px-1.5 py-0.2 rounded-full">0</span>
         </button>
+        <button id="nav-more" data-short="Menü" aria-label="Menü" class="tab-btn border-transparent text-slate-400" onclick="this.parentElement.classList.toggle('open')">☰</button>
     </nav>
 
     <!-- MAIN VIEW CONTAINER -->
@@ -207,6 +1844,12 @@
                 <h2 class="font-bold text-sm mb-2">🏅 Başarımlar <span id="achv-count" class="text-xs text-slate-400 font-mono"></span></h2>
                 <div id="achv-list" class="flex flex-wrap gap-1.5"></div>
             </div>
+            <button id="more-info" onclick="const on = this.parentElement.classList.toggle('all'); this.textContent = on ? 'Ayrıntıları gizle' : 'Takvim, bütçe, kayıtlar ve zorluk'">Takvim, bütçe, kayıtlar ve zorluk</button>
+            <div id="scene"></div>
+            <button id="deadline-strip" onclick="switchTab('tab-gib')" class="w-full text-left bg-slate-900 border border-slate-700 rounded-lg p-4" style="order:-1">
+                <div id="deadline-title" class="font-bold text-lg mb-3"></div>
+                <div id="deadline-days" aria-hidden="true"></div>
+            </button>
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
                 
                 <!-- Mali Takvim Card -->
@@ -218,24 +1861,17 @@
                         <span class="text-[11px] text-slate-400 font-mono" id="tax-period-label">Ocak Dönemi</span>
                     </div>
                     <div class="space-y-2 text-xs flex-1">
-                        <div id="cal-sgk" class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex justify-between items-center">
-                            <div>
-                                <span class="font-semibold text-slate-200">15'i: SGK APHB Bildirgeleri</span>
-                                <p class="text-[10px] text-slate-400">Çalışan Sigorta Prim Onayları</p>
-                            </div>
-                            <span id="status-sgk" class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-950/80 text-amber-400 border border-amber-800/60">Bekliyor</span>
-                        </div>
                         <div id="cal-kdv" class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex justify-between items-center">
                             <div>
-                                <span class="font-semibold text-slate-200">24'ü: KDV1 Beyannameleri</span>
+                                <span class="font-semibold text-slate-200">28'i: KDV1 Beyannameleri</span>
                                 <p class="text-[10px] text-slate-400">Aylık Katma Değer Vergisi</p>
                             </div>
                             <span id="status-kdv" class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-950/80 text-amber-400 border border-amber-800/60">Bekliyor</span>
                         </div>
                         <div id="cal-muhtasar" class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex justify-between items-center">
                             <div>
-                                <span class="font-semibold text-slate-200">26'sı: Muhtasar & Damga V.</span>
-                                <p class="text-[10px] text-slate-400">Kira ve Stopaj Kesintileri</p>
+                                <span class="font-semibold text-slate-200">26'sı: Muhtasar ve Prim Hizmet</span>
+                                <p class="text-[10px] text-slate-400">Stopaj, damga ve SGK prim bildirimi</p>
                             </div>
                             <span id="status-muhtasar" class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-950/80 text-amber-400 border border-amber-800/60">Bekliyor</span>
                         </div>
@@ -387,19 +2023,6 @@
 
                 <!-- Tax Submission Cards -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                    <!-- SGK Card -->
-                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 flex flex-col justify-between">
-                        <div>
-                            <div class="flex justify-between items-center mb-2">
-                                <span class="text-xs font-bold text-slate-200">SGK APHB Bildirgesi</span>
-                                <span class="text-[10px] text-slate-400 font-mono">Son: 15'i</span>
-                            </div>
-                            <p class="text-xs text-slate-400 mb-4">Tüm çalışanların aylık sigorta prim bildirim paketidir.</p>
-                        </div>
-                        <button id="btn-submit-sgk" onclick="submitTaxDeclaration('SGK')" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow">
-                            <i data-lucide="send" class="w-4 h-4"></i> SGK Bildirgelerini Onayla
-                        </button>
-                    </div>
 
                     <!-- KDV Card -->
                     <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 flex flex-col justify-between">
@@ -678,7 +2301,7 @@
                     <select id="petition-ground" class="w-full bg-slate-950 border border-slate-800 text-xs text-slate-200 rounded-xl p-2.5 focus:border-purple-500 outline-none">
                         <option value="vuk359">VUK 359: Kaçakçılık Suçu Unsuru Oluşmamıştır (Niyet Eksikliği)</option>
                         <option value="iyuk27">İYUK 27: Yürütmenin Durdurulması Talebi (Telafisi Imkansız Zarar)</option>
-                        <option value="tbk117">TBK 117: Temerrüt İhtarı & Borçlu Kusursuzluğu</option>
+                        <option value="vuk3">VUK 3/B: Ödeme ve Teslimin Gerçekliği Belgeyle İspat</option>
                     </select>
                 </div>
 
@@ -744,7 +2367,6 @@
                     <label class="block text-xs font-bold text-slate-300 mb-1">Dava Türü:</label>
                     <select id="select-case-type" class="w-full bg-slate-950 border border-slate-800 text-xs text-slate-200 rounded-xl p-2.5 outline-none">
                         <option value="Vergi Mahkemesi Tarhiyat İptali">Vergi Mahkemesi - Usulsüzlük Tarhiyatı İptali</option>
-                        <option value="Danıştay Temyiz Başvurusu">Danıştay - Özelge Uyuşmazlığı Temyizi</option>
                         <option value="SGK İdari Para Cezası İtirazı">SGK İş Mahkemesi - İdari Para Cezası İptali</option>
                     </select>
                 </div>
@@ -757,12 +2379,12 @@
                 </div>
 
                 <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-xs text-slate-400">
-                    <div class="flex justify-between mb-1"><span>Mahkeme Harç & Gideri:</span> <span class="font-bold text-rose-400">₺5.000</span></div>
-                    <div class="flex justify-between"><span>Kazanma Halinde İade:</span> <span class="font-bold text-emerald-400">₺35.000 + İtibar</span></div>
+                    <div class="flex justify-between mb-1"><span>Mahkeme Harç & Gideri:</span> <span class="font-bold text-rose-400">₺1.000</span></div>
+                    <div class="flex justify-between"><span>Kazanma Halinde İade:</span> <span id="case-refund" class="font-bold text-emerald-400"></span></div>
                 </div>
 
                 <button onclick="confirmCreateCase()" class="w-full py-3 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-xl text-xs transition">
-                    Davayı Resmi Olarak Aç (₺5.000 Harç Yatır)
+                    Davayı Aç (₺1.000 Harç)
                 </button>
             </div>
         </div>
@@ -773,7 +2395,7 @@
         // --- SOUND SYNTHESIZER ---
         class SoundFX {
             constructor() { this.ctx = null; }
-            init() { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); }
+            init() { if (this.muted) { this.ctx = this.silent ||= new OfflineAudioContext(1, 1, 44100); return; } if (!this.ctx || this.ctx === this.silent) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); }
             playClick() {
                 this.init();
                 const osc = this.ctx.createOscillator();
@@ -933,6 +2555,12 @@
                 const data = JSON.parse(localStorage.getItem(SAVE_KEY));
                 if (!data || !Array.isArray(data.clients)) return false;
                 Object.assign(gameState, data);
+                const code = k => ({ '08': '25', '09': '46' })[k] || k;
+                (gameState.hrTasks || []).forEach(t => {
+                    if (t.options) t.options = t.options.map(code);
+                    if (t.kind === 'giris' && !t.flaw) t.wage = Math.max(t.wage, minWage());
+                });
+                (gameState.courtCases || []).forEach(c => { if (c.spec === 'tbk117') c.spec = 'vuk3'; });
                 return true;
             } catch (e) { return false; }
         }
@@ -1021,6 +2649,9 @@
             }
             updateUI();
             if (gameState.over) showEnd();
+            else if (gameState.pendingModal === 'audit') triggerInspectorAudit();
+            else if (gameState.pendingModal) triggerRandomCrisis();
+            else if (gameState.pendingStory) storyTick();
             startDayTimer();
         });
 
@@ -1041,9 +2672,9 @@
         // --- DÖNEMSEL İŞLER ---
         function seasonNow() {
             const m = gameState.month;
-            if (m === 2) return { label: 'Yıllık Gelir Vergisi', deadline: 25, penalty: 8000, reward: 6000 };
-            if (m === 3) return { label: 'Kurumlar Vergisi', deadline: 25, penalty: 9000, reward: 8000 };
-            if ([1, 4, 7, 10].includes(m)) return { label: 'Geçici Vergi', deadline: 17, penalty: 5000, reward: 3500 };
+            if (m === 2) return { label: 'Yıllık Gelir Vergisi', deadline: 31, penalty: 8000, reward: 6000 };
+            if (m === 3) return { label: 'Kurumlar Vergisi', deadline: 31, penalty: 9000, reward: 8000 };
+            if ([1, 4, 7, 10].includes(m)) return { label: 'Geçici Vergi', deadline: 18, penalty: 5000, reward: 3500 };
             return null;
         }
         function fileSeasonal() {
@@ -1052,6 +2683,7 @@
             if (!s || gameState.seasonDone) return;
             if (pendingInvoices() > 0) { notify(`Önce ${pendingInvoices()} evrakı işlemelisin.`); return; }
             gameState.seasonDone = true;
+            if (gameState.day >= s.deadline) { logActivity(`${s.label} geç verildi, gelir yok.`, "text-amber-400"); notify("Geç verildi: ödül yok."); updateUI(); return; }
             gameState.stats.seasonFiled++;
             gameState.budget += s.reward;
             gameState.reputation = Math.min(100, gameState.reputation + 3);
@@ -1193,14 +2825,15 @@
             for (const [id, s] of Object.entries(STORIES)) {
                 const st = gameState.stories[id] || (gameState.stories[id] = { stage: 0 });
                 if (st.stage === 0 && gameState.totalDays >= s.start && clientByName(s.client)) {
-                    showEvent(s.title, s.desc, s.opts.map(([t, fn]) => [t, () => { st.choice = fn(); st.stage = 1; st.due = gameState.totalDays + 120; }]));
+                    gameState.pendingStory = true;
+                    showEvent(s.title, s.desc, s.opts.map(([t, fn]) => [t, () => { gameState.pendingStory = false; st.choice = fn(); st.stage = 1; st.due = gameState.totalDays + 120; }]));
                     return true;
                 }
                 if (st.stage === 1 && gameState.totalDays >= st.due) {
                     const a = s.after[st.choice];
-                    st.stage = 2;
-                    if (!a) continue;
-                    showEvent(a[0], a[1], [['Tamam', a[2]]]);
+                    if (!a || (st.choice[0] === 'o' && !clientByName(s.client))) { st.stage = 2; continue; }
+                    gameState.pendingStory = true;
+                    showEvent(a[0], a[1], [['Tamam', () => { gameState.pendingStory = false; st.stage = 2; a[2](); }]]);
                     return true;
                 }
             }
@@ -1284,7 +2917,12 @@
             if (g.tech.edefter) p += 10;
             return Math.min(100, p);
         }
-        function auditFine(base) { return Math.round(base * (1 - auditPrep() / 200)); }
+        function auditFine(base) { return Math.round(base * (1 - auditPrep() / 200) * D().penalty); }
+        function recordFine(a) {
+            gameState.lastPenaltyDay = gameState.totalDays;
+            gameState.yr.penalty += a;
+            noteLoss(a, 'Vergi incelemesi cezası');
+        }
 
         // --- TEKNOLOJİ ---
         const TECH = {
@@ -1361,13 +2999,19 @@
             const g = gameState;
             g.entries = []; g.entryIndex = 0; g.entryErrors = 0;
             if (!g.clients.length) return;
-            const n = Math.min(6, 2 + Math.ceil(g.clients.length / 2));
+            const n = Math.min(14, 6 + Math.ceil(g.clients.length / 2));
             shuffle(ENTRY_POOL).slice(0, n).forEach(([text, b, a], i) => {
                 const c = g.clients[i % g.clients.length];
                 const amount = Math.round((500 + rand(19500)) / 50) * 50;
                 const other = shuffle(Object.keys(ACC).map(Number).filter(k => k !== a && k !== b))[0];
                 const opts = shuffle([[b, a], [a, b], [b, other]]);
                 g.entries.push({ id: i + 1, clientId: c.id, text: `${c.name}: ${text} (${tl(amount)})`, options: opts.map(([x, y]) => entryOpt(x, y)), correct: opts.findIndex(([x, y]) => x === b && y === a) });
+            });
+            // Hata defterindeki en eski 2 yanlış fiş, yeni fişlerin yerine tekrar sorulur
+            (g.mistakes || []).filter(m => m.options[0].startsWith('Borç ')).slice(-2).forEach((m, i) => {
+                if (!g.entries[i]) return;
+                const c = g.clients[i % g.clients.length];
+                Object.assign(g.entries[i], { clientId: c.id, text: `🔁 ${c.name}: ${m.info.slice(m.info.indexOf(': ') + 2)}`, options: m.options, correct: m.correct, tekrar: m.info });
             });
         }
         function postEntry(i) {
@@ -1405,16 +3049,16 @@
         }
 
         // --- Personel giriş / çıkış (SGK) ---
-        const MIN_WAGE = 30000;
+        const minWage = () => gameState.year >= 2027 ? 42966 : 33030;
         const HR_NAMES = ['Ali Demir', 'Ayşe Kaya', 'Mehmet Yıldız', 'Fatma Çelik', 'Hasan Aydın', 'Zeynep Arslan', 'Emre Şahin', 'Elif Koç'];
-        const CODE_NAMES = { '01': 'Deneme süreli sözleşmenin işverence feshi', '03': 'Belirsiz süreli sözleşmenin işçi tarafından feshi (istifa)', '04': 'Belirsiz süreli sözleşmenin işverence haklı sebep bildirilmeden feshi', '05': 'Belirli süreli sözleşmenin sona ermesi', '08': 'İşçinin haklı nedenle feshi (4857/24)', '09': 'İşverenin ahlak ve iyi niyet kurallarına aykırılık nedeniyle feshi (4857/25-II)' };
+        const CODE_NAMES = { '01': 'Deneme süreli sözleşmenin işverence feshi', '03': 'Belirsiz süreli sözleşmenin işçi tarafından feshi (istifa)', '04': 'Belirsiz süreli sözleşmenin işverence haklı sebep bildirilmeden feshi', '05': 'Belirli süreli sözleşmenin sona ermesi', '25': 'İşverenin ahlak ve iyi niyete aykırılığı nedeniyle işçinin feshi (4857/24-II)', '46': 'İşçinin doğruluk ve bağlılığa aykırı davranışı nedeniyle fesih (4857/25-II-e)' };
         const EXITS = [
             ['Çalışan "ayrılıyorum" diyerek istifa dilekçesi verdi.', '03'],
             ['İşveren, belirsiz süreli sözleşmeyi haklı sebep göstermeden feshetti.', '04'],
             ['Belirli süreli sözleşmenin süresi dolarak sona erdi.', '05'],
-            ['Çalışan, maaşı ödenmediği için haklı nedenle işi bıraktı.', '08'],
+            ['Çalışan, maaşı ödenmediği için haklı nedenle işi bıraktı.', '25'],
             ['Deneme süresi içinde işveren sözleşmeyi feshetti.', '01'],
-            ['Çalışan işyerinde hırsızlık yaptı; işveren ahlak ve iyi niyet kurallarına aykırılıkla feshetti.', '09']
+            ['Çalışan işyerinde hırsızlık yaptı; işveren ahlak ve iyi niyet kurallarına aykırılıkla feshetti.', '46']
         ];
         function addHrTask(o) {
             const g = gameState;
@@ -1422,12 +3066,12 @@
             const t = { id: g.hrId, kind: o.kind, client: o.client, clientId: o.clientId || null, name: o.name, due: g.totalDays + (o.kind === 'giris' ? 4 : 12), flaw: null };
             if (o.kind === 'giris') {
                 t.tc = String(10000000000 + rand(89999999999));
-                t.wage = MIN_WAGE + rand(8) * 1000;
+                t.wage = minWage() + rand(8) * 1000;
                 t.late = 0;
                 if (!o.own && Math.random() < 0.55) {
                     const f = rand(3);
                     if (f === 0) { t.tc = t.tc.slice(0, 10); t.flaw = 'TC kimlik numarası 10 haneli'; }
-                    else if (f === 1) { t.wage = 22000 + rand(6) * 1000; t.flaw = 'Ücret asgari ücretin altında'; }
+                    else if (f === 1) { t.wage = minWage() - (2 + rand(6)) * 1000; t.flaw = 'Ücret asgari ücretin altında'; }
                     else { t.late = 5; t.flaw = 'Çalışan 5 gün önce işe başlamış'; }
                 }
             } else {
@@ -1640,13 +3284,13 @@
             gameState.timer = setInterval(() => {
                 const formOpen = ['petition-modal', 'new-case-modal'].some(id => !document.getElementById(id).classList.contains('hidden'));
                 if (!gameState.isPaused && !gameState.isAuditActive && !formOpen && !gameState.over) advanceDay();
-            }, 3000 / gameState.speed);
+            }, 8000 / gameState.speed);
         }
 
         function togglePause() {
             sfx.playClick();
             gameState.isPaused = !gameState.isPaused;
-            document.getElementById('text-pause').textContent = gameState.isPaused ? "Devam Et" : "Durdur";
+            document.getElementById('btn-pause').innerHTML = gameState.isPaused ? "▶ Devam" : "⏸ Durdur";
         }
 
         function cycleSpeed() {
@@ -1657,6 +3301,13 @@
         }
 
         // --- PERSONEL & STRES ---
+        function salary(role) { return Math.round(minWage() * { intern: 1, senior: 1.8, payroll: 1.4 }[role]); }
+        function salaryTotal() { return Object.entries(gameState.staff).reduce((a, [k, n]) => a + n * salary(k), 0); }
+        function staffRevenue() {
+            const { intern, senior, payroll } = gameState.staff;
+            return salaryTotal() - (intern * 6000 + senior * 20000 + payroll * 22000);
+        }
+
         function pendingInvoices() {
             return Math.max(0, gameState.invoices.length - gameState.currentInvoiceIndex);
         }
@@ -1667,11 +3318,18 @@
             });
         }
 
+        // Açık sekmede ekrandaki kalem oyuncuya kalır
+        function autoTake(list, left, tabId) {
+            const open = !document.getElementById(tabId).classList.contains('hidden');
+            return left > (open ? 1 : 0) ? list.pop() : null;
+        }
+
         function staffWork() {
             const { intern, senior, payroll } = gameState.staff;
             // Her stajyer 3 günde bir evrak işler; kıdemli yoksa sahteyi kaçırabilir
             for (let i = 0; i < intern && pendingInvoices() > 0 && gameState.day % 3 === 0; i++) {
-                const inv = gameState.invoices[gameState.currentInvoiceIndex];
+                const inv = autoTake(gameState.invoices, pendingInvoices(), 'tab-desk');
+                if (!inv) break;
                 if (!inv.isFake) {
                     changeSatisfaction(3, inv.clientId);
                     logActivity(`Stajyer evrak işledi: ${inv.vendor}`);
@@ -1681,30 +3339,39 @@
                 } else {
                     logActivity(`🛡️ Sahte fatura ayıklandı: ${inv.vendor}`, "text-emerald-400");
                 }
-                gameState.currentInvoiceIndex++;
                 updateInvoiceDisplay();
             }
             if (payroll > 0 && gameState.hrTasks.length) {
                 const t = gameState.hrTasks.shift();
                 logActivity(t.flaw ? `🧑‍💼 Bordro uzmanı ${t.name} bildirgesindeki hatayı yakalayıp geri gönderdi.` : `🧑‍💼 Bordro uzmanı ${t.name} bildirgesini verdi.`, "text-emerald-400");
             }
-            if (gameState.tech.software && pendingEntries() > 0 && gameState.day % 2 === 1) {
-                gameState.entryIndex++;
+            // Kıdemli 4 günde bir, stajyer 6 günde bir fiş kaydeder; kıdemli yoksa stajyer hata yapabilir
+            const fisci = (gameState.day % 4 === 0 ? senior : 0) + (gameState.day % 6 === 0 ? intern : 0);
+            for (let i = 0; i < fisci && autoTake(gameState.entries, pendingEntries(), 'tab-books'); i++) {
+                if (senior === 0 && Math.random() < 0.2) {
+                    gameState.entryErrors++;
+                    gameState.taxRisk = Math.min(100, gameState.taxRisk + 3);
+                    logActivity('⚠️ Stajyer bir fişi hatalı kaydetti (Risk +%3)', 'text-rose-400');
+                } else {
+                    gameState.stats.entriesOk = (gameState.stats.entriesOk || 0) + 1;
+                    logActivity('📒 Ekip bir muhasebe fişi kaydetti.', 'text-emerald-400');
+                }
+            }
+            if (gameState.tech.software && gameState.day % 2 === 1 && autoTake(gameState.entries, pendingEntries(), 'tab-books')) {
                 gameState.stats.entriesOk = (gameState.stats.entriesOk || 0) + 1;
                 logActivity("🧾 Yazılım bir muhasebe fişini otomatik kaydetti.", "text-cyan-300");
             }
-            if (gameState.tech.ocr && pendingInvoices() > 0 && gameState.day % 2 === 0) {
-                const inv = gameState.invoices[gameState.currentInvoiceIndex];
+            const inv = gameState.tech.ocr && gameState.day % 2 === 0 && autoTake(gameState.invoices, pendingInvoices(), 'tab-desk');
+            if (inv) {
                 if (!inv.isFake) { changeSatisfaction(2, inv.clientId); logActivity(`🖨️ OCR evrakı işledi: ${inv.vendor}`); }
                 else if (Math.random() < 0.7) { gameState.stats.fakeCaught++; logActivity(`🖨️ OCR sahte faturayı ayıkladı: ${inv.vendor}`, "text-emerald-400"); }
                 else { gameState.taxRisk = Math.min(100, gameState.taxRisk + 15); logActivity(`⚠️ OCR sahte faturayı kaçırdı: ${inv.vendor} (Risk +%15)`, "text-rose-400"); }
-                gameState.currentInvoiceIndex++;
                 updateInvoiceDisplay();
             }
-            if (payroll > 0 && !gameState.taxStatus.sgk && gameState.day >= 10) {
-                gameState.taxStatus.sgk = true;
+            if (payroll > 0 && !gameState.taxStatus.muhtasar && gameState.day >= 10) {
+                gameState.taxStatus.muhtasar = true;
                 changeSatisfaction(2);
-                logActivity("✅ Bordro uzmanı SGK bildirgelerini gönderdi.", "text-emerald-400");
+                logActivity("✅ Bordro uzmanı muhtasar ve prim hizmet beyannamesini gönderdi.", "text-emerald-400");
             }
         }
 
@@ -1713,6 +3380,36 @@
             gameState.stress = Math.max(0, Math.min(100, gameState.stress + delta));
             if (gameState.stress >= 80) gameState.reputation = Math.max(0, gameState.reputation - 0.5);
         }
+
+        document.addEventListener('visibilitychange', () => { if (document.hidden && !gameState.isPaused) togglePause(); });
+
+        // --- Kısa sekme adları, kaşe, klavye ---
+        const SHORT = { overview: 'Bugün', desk: 'Evrak', gib: 'Beyan', clients: 'Müşteri', court: 'Dava', finance: 'Finans', office: 'Ekip', books: 'Defter' };
+        Object.entries(SHORT).forEach(([k, v]) => { const b = document.getElementById('nav-tab-' + k); if (b) { b.dataset.short = v; b.setAttribute('aria-label', v); } });
+        function stamp(text, color) {
+            const el = document.createElement('div');
+            el.className = 'stamp'; el.textContent = text; el.style.color = color;
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 900);
+        }
+        document.addEventListener('keydown', e => {
+            if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('[id$="-modal"]:not(.hidden), #end-screen')) return;
+            const k = Object.keys(SHORT)[Number(e.key) - 1];
+            if (k) switchTab('tab-' + k);
+            else if (e.code === 'Space' && !e.target.closest?.('button, input, select')) { e.preventDefault(); togglePause(); }
+        });
+
+        const KPI_HELP = [
+            'Tarih: oyundaki gün. Beyannamelerin son günleri buna göre işler.',
+            'Kasa: paran. -₺20.000 altına düşersen iflas edersin.',
+            'Dava: açık dava dosyalarının sayısı.',
+            'Risk: vergi incelemesi riski. %60 üstünde müfettiş gelebilir.',
+            'İtibar: müşterilerin güveni. %0 olursa oyun biter.',
+            'Stres: %80 üstünde itibar düşer, %100 olursa oyun biter. Mola ver (⋯ menüsü).'
+        ];
+        [...(document.getElementById('kpi-row').children)].forEach((el, i) => el.addEventListener('click', () => notify(KPI_HELP[i])));
+
+        document.addEventListener('click', e => { if (e.target.closest?.('button')) navigator.vibrate?.(15); });
 
         // --- MAIN TIME LOOP ---
         function advanceDay() {
@@ -1744,9 +3441,8 @@
         }
 
         function checkDeadlines() {
-            if (gameState.day === 16 && !gameState.taxStatus.sgk) applyTaxPenalty("SGK Bildirgesi Gecikti!", 4000);
-            if (gameState.day === 25 && !gameState.taxStatus.kdv) applyTaxPenalty("KDV1 Beyannamesi Verilmedi!", 6000);
-            if (gameState.day === 27 && !gameState.taxStatus.muhtasar) applyTaxPenalty("Muhtasar Beyannamesi Kaçırıldı!", 5000);
+            if (gameState.day === 29 && !gameState.taxStatus.kdv) applyTaxPenalty("KDV1 Beyannamesi Verilmedi!", 6000);
+            if (gameState.day === 27 && !gameState.taxStatus.muhtasar) applyTaxPenalty("Muhtasar ve Prim Hizmet Beyannamesi Kaçırıldı!", 7000);
             const s = seasonNow();
             if (s && gameState.day === s.deadline && !gameState.seasonDone) applyTaxPenalty(`${s.label} Beyannamesi Verilmedi!`, s.penalty);
             checkHrDeadlines();
@@ -1759,6 +3455,7 @@
             gameState.lastPenaltyDay = gameState.totalDays;
             gameState.yr.penalty += penalty;
             noteLoss(penalty, msg);
+            gameState.appeals = openAppeals().concat({ msg, amount: penalty, day: gameState.totalDays }).slice(-5);
             gameState.budget -= penalty;
             gameState.reputation = Math.max(0, gameState.reputation - 8);
             gameState.stress = Math.min(100, gameState.stress + 10);
@@ -1806,10 +3503,10 @@
                 }
             });
 
-            totalIncome = Math.round(totalIncome * D().income);
+            totalIncome = Math.round(totalIncome * D().income) + Math.round(staffRevenue() * D().cost);
             // Expense calculations
             let officeRent = gameState.officeLevel === 1 ? 10000 : 35000;
-            let staffSalary = gameState.raise + (gameState.staff.intern * 6000) + (gameState.staff.senior * 20000) + (gameState.staff.payroll * 22000);
+            let staffSalary = gameState.raise + salaryTotal();
             let totalExpenses = Math.round((officeRent + staffSalary + totalLawyerFees + techFees()) * D().cost);
 
             let netProfit = totalIncome - totalExpenses;
@@ -1833,7 +3530,7 @@
             const sea = seasonNow();
             if (sea) logActivity(`📅 ${MONTH_NAMES[gameState.month]} dönemi: ${sea.label} (son gün ${sea.deadline - 1}). Evrak yoğunluğu arttı.`, "text-cyan-300 font-bold");
             sfx.playMonth();
-            logActivity(`📅 AY SONU: Tahsil Edilen: ₺${totalIncome} | Giderler (Ofis+Avukat): ₺${totalExpenses} | Net: ₺${netProfit}`, "text-emerald-400 font-bold");
+            logActivity(`📅 AY SONU: Tahsil Edilen: ₺${totalIncome} | Giderler: ₺${totalExpenses} | Net: ₺${netProfit}`, "text-emerald-400 font-bold");
             gameState.yr.income += totalIncome;
             gameState.yr.expenses += totalExpenses;
             if (gameState.month === 0) showYearCard(gameState.year - 1); else monthlyEvents();
@@ -1861,24 +3558,26 @@
             let lawyerBonus = lawyer ? lawyer.winRateBonus : 0;
             let finalWinRate = courtCase.baseWinRate + lawyerBonus + (courtCase.petitionDone ? (courtCase.petitionBonus ?? 20) : 0);
 
-            let isWon = Math.random() * 100 < finalWinRate;
+            let isWon = Math.random() * 100 < Math.min(85, finalWinRate);
+            const cost = Math.round(courtCase.targetRefund * 0.2);
 
             if (isWon) {
                 sfx.playWin();
-                gameState.budget += courtCase.targetRefund;
+                if (!courtCase.suspended) gameState.budget += courtCase.targetRefund;
                 gameState.stats.casesWon++;
                 gameState.yr.won++;
                 gameState.reputation = Math.min(100, gameState.reputation + 15);
                 gameState.taxRisk = Math.max(0, gameState.taxRisk - 15);
-                logActivity(`⚖️ DAVA KAZANILDI! #${courtCase.id} ${courtCase.title} - ₺${courtCase.targetRefund} Hazine İadesi Alındı!`, "text-emerald-400 font-bold");
+                logActivity(`⚖️ DAVA KAZANILDI! #${courtCase.id} ${courtCase.title} - ${courtCase.suspended ? 'Tarhiyat iptal edildi.' : tl(courtCase.targetRefund) + ' iade alındı.'}`, "text-emerald-400 font-bold");
             } else {
                 sfx.playError();
-                gameState.budget -= 8000; // Litigation penalty
+                gameState.budget -= cost + (courtCase.suspended ? courtCase.targetRefund : 0);
+                if (courtCase.suspended) recordFine(courtCase.targetRefund);
                 gameState.yr.lost++;
                 gameState.stats.casesLost = (gameState.stats.casesLost || 0) + 1;
-                noteLoss(8000, "Kaybedilen dava");
+                noteLoss(cost, "Kaybedilen dava");
                 gameState.reputation = Math.max(0, gameState.reputation - 10);
-                logActivity(`❌ DAVA REDDEDİLDİ: #${courtCase.id} Dosyası Kaybedildi! (₺8.000 Yargılama Gideri)`, "text-rose-400 font-bold");
+                logActivity(`❌ DAVA REDDEDİLDİ: #${courtCase.id} Dosyası Kaybedildi! (${tl(cost)} yargılama gideri${courtCase.suspended ? ' + ' + tl(courtCase.targetRefund) + ' ceza' : ''})`, "text-rose-400 font-bold");
             }
 
             // Remove finished case
@@ -1888,7 +3587,7 @@
         const PETITION = {
             vuk359: { brief: 'Müfettiş, kayıtlardaki hatayı kasten yapılmış sayıyor ve kaçakçılık iddiasında bulunuyor.', ev: 'expert' },
             iyuk27: { brief: 'Vergi dairesi tahsilata başladı; beklenirse firma telafisi imkânsız zarar görecek.', ev: 'bank' },
-            tbk117: { brief: 'Karşı taraf, ödemeyi yaptığın halde seni temerrüde düşmüş sayıyor.', ev: 'bank' }
+            vuk3: { brief: 'İdare, ödemenin ve mal tesliminin gerçekte yapılmadığını ileri sürüyor.', ev: 'bank' }
         };
         function openPetitionModal(caseId) {
             sfx.playClick();
@@ -1928,8 +3627,13 @@
             updateUI();
         }
 
+        function openAppeals() { return (gameState.appeals || []).filter(a => gameState.totalDays - a.day <= 30); }
         function openNewCaseModal() {
             sfx.playClick();
+            const a = openAppeals().slice(-1)[0];
+            if (!a) { notify("Dava açılacak ceza yok (süre: cezadan sonra 30 gün)."); return; }
+            if (!gameState.lawyers.some(l => l.isHired)) { notify("Önce bir avukatla anlaş."); return; }
+            document.getElementById('case-refund').textContent = `${a.msg} → ${tl(a.amount)}`;
             const selectLawyer = document.getElementById('select-case-lawyer');
             selectLawyer.innerHTML = '';
 
@@ -1948,21 +3652,24 @@
 
         function confirmCreateCase() {
             sfx.playClick();
-            if (gameState.budget < 5000) { notify("Yetersiz Bütçe!"); return; }
+            const a = openAppeals().slice(-1)[0];
+            if (!a) return;
+            if (gameState.budget < 1000) { notify("Yetersiz Bütçe!"); return; }
 
             const type = document.getElementById('select-case-type').value;
             const lawyerId = parseInt(document.getElementById('select-case-lawyer').value);
 
-            gameState.budget -= 5000;
+            gameState.budget -= 1000;
+            gameState.appeals = gameState.appeals.filter(x => x !== a);
             const newCase = {
                 id: Math.floor(100 + Math.random() * 900),
                 title: type,
-                type: type.includes("SGK") ? "İş Mahkemesi" : "Vergi Mahkemesi",
+                type: type.includes("SGK") ? "İş Mahkemesi" : type.includes("Danıştay") ? "Danıştay" : "Vergi Mahkemesi",
                 status: "Dava Açıldı",
                 lawyerId: lawyerId,
                 baseWinRate: 45,
                 petitionDone: false,
-                targetRefund: 35000
+                targetRefund: a.amount
             };
 
             gameState.courtCases.push(newCase);
@@ -2001,6 +3708,10 @@
             const lawyer = gameState.lawyers.find(l => l.id === lawyerId);
             if (!lawyer) return;
 
+            if (!lawyer.isHired) {
+                if (gameState.budget < lawyer.retainerFee) { notify("Yetersiz Bütçe!"); return; }
+                gameState.budget -= lawyer.retainerFee;
+            } else gameState.courtCases.forEach(c => { if (c.lawyerId === lawyerId) c.lawyerId = null; });
             lawyer.isHired = !lawyer.isHired;
             logActivity(`⚖️ HUKUK BÜROSU: ${lawyer.name} ${lawyer.isHired ? 'ekibe dahil edildi.' : 'sözleşmesi sonlandırıldı.'}`);
             updateUI();
@@ -2008,44 +3719,71 @@
 
         // --- INVOICE MINI-GAME ---
         function generateDailyInvoices() {
-            // [firma, açıklama, tutar, doğru KDV, sahte mi] — sahteler isminden belli olmaz
-            const pool = [
-                ["Selin Market", "Büro Temizlik Malzemesi", 1200, 20, false],
-                ["Çelik Lojistik A.Ş.", "Nakliye Faturası", 14000, 20, false],
-                ["Yıldız Kırtasiye", "Yazıcı Toneri", 850, 20, false],
-                ["Anadolu Fırın", "Ekmek Alımı", 600, 1, false],
-                ["Güven Medikal", "İlk Yardım Tıbbi Malzemesi", 950, 10, false],
-                ["Mavi Bilişim", "Bilgisayar Bakımı", 4500, 20, false],
-                ["Deniz Tekstil", "İş Kıyafeti", 7200, 10, false],
-                ["Lezzet Catering", "Personel Yemeği", 3200, 10, false],
-                ["Atlas Danışmanlık Ltd.", "Danışmanlık Hizmeti", 85000, 20, true],
-                ["Kuzey Demirbaş A.Ş.", "Ofis Demirbaş Alımı", 120000, 20, true],
-                ["Yıldırım Hafriyat Ltd.", "Hafriyat Hizmeti", 96000, 20, true],
-                ["Pınar Reklam", "Tanıtım ve Reklam Gideri", 64000, 20, true]
-            ];
+            // Firma adı + iş kolu birleşir: 1.250 firma, iş koluna uygun kalemler
+            const NAMES = 'Selin Yıldız Çelik Anadolu Güven Mavi Deniz Lezzet Atlas Kuzey Yıldırım Pınar Ova Zirve Usta Temel Demir Enerji Serin Kale Parlak Rota Han Marmara Akın Ege Toros Fırat Dicle Beydağı Doruk Çınar Defne Lale Poyraz Meltem Bozkır Irmak Yakut Safir Kardelen Başak Hisar Kervan Pusula Mercan Vadi Yayla Güneş Ay'.split(' ');
+            const TYPES = `Market|Temizlik Malzemesi:1200:20,Mutfak Gıda Alımı:2500:1,Deterjan ve Kağıt Ürünü:1800:20
+Fırın|Ekmek Alımı:900:1,Unlu Mamul Alımı:1500:1
+Manav|Sebze Alımı:900:1,Meyve Alımı:1100:1
+Kasap|Yemekhane Et Alımı:6000:1,Tavuk Alımı:3500:1
+Büfe|İkram Gideri:700:10,İçecek Alımı:600:10
+Kırtasiye|Yazıcı Toneri:2500:20,Dosya ve Klasör:1800:20,Fotokopi Kağıdı:3200:20
+Lojistik A.Ş.|Nakliye Faturası:24000:20,Depolama Hizmeti:18000:20
+Kargo|Gönderi Bedeli:2200:20,Kurye Hizmeti:1400:20
+Medikal|İlk Yardım Malzemesi:4000:10,Tıbbi Sarf Malzemesi:12000:10
+Bilişim|Bilgisayar Bakımı:9000:20,Sunucu Kiralama:14000:20,Program Lisansı:22000:20,Ağ Kurulumu:16000:20
+Tekstil|İş Kıyafeti:18000:10,Promosyon Tişört:8000:10
+Catering|Personel Yemeği:12000:10,Toplantı İkramı:5000:10
+Danışmanlık Ltd.|Danışmanlık Hizmeti:45000:20,Proje Raporu:32000:20
+Mobilya|Çalışma Masası:26000:10,Ofis Koltuğu:15000:10
+Yapı Malzemeleri|İnşaat Demiri:95000:20,Çimento Alımı:48000:20,Boya Malzemesi:11000:20
+Hafriyat Ltd.|Hafriyat Hizmeti:70000:20,İş Makinesi Kiralama:52000:20
+Matbaa|Broşür Baskısı:7500:20,Kartvizit Baskısı:1200:20,Tabela Yapımı:13000:20
+Elektrik|Tesisat Onarımı:8500:20,Aydınlatma Malzemesi:9000:20
+Güvenlik|Güvenlik Hizmeti:28000:20,Kamera Sistemi:24000:20
+Temizlik Ltd.|Temizlik Hizmeti:16000:20,İlaçlama Hizmeti:4500:20
+Oto Kiralama|Araç Kiralama:34000:20,Transfer Hizmeti:7000:20
+Akaryakıt|Motorin Alımı:6500:20,Benzin Alımı:4800:20
+Otomotiv|Araç Lastiği:19000:20,Araç Servis Bakımı:14000:20
+Otel|Konaklama Bedeli:9500:10,Toplantı Salonu:12000:20
+Makine|Yedek Parça:42000:20,Makine Bakımı:27000:20`.split('\n').map(r => { const [t, items] = r.split('|'); return [t, items.split(',').map(x => x.split(':'))]; });
+            const pick = a => a[Math.floor(Math.random() * a.length)];
+            const pool = Array.from({ length: 30 }, () => {
+                const [type, items] = pick(TYPES), [desc, base, kdv] = pick(items);
+                return [pick(NAMES) + ' ' + type, desc, Number(base), Number(kdv)];
+            });
             const g = gameState;
             const rnd = n => Math.floor(Math.random() * n);
             const extra = seasonNow() ? 1 : 0;
-            const picked = pool.sort(() => Math.random() - 0.5).slice(0, g.clients.length ? 4 + extra : 0);
+            const picked = pool.sort(() => Math.random() - 0.5).slice(0, g.clients.length ? 20 + extra * 4 : 0);
 
-            g.invoices = picked.map(([name, desc, amount, correctKdv, isFake], i) => {
+            g.invoices = picked.map(([name, desc, base, correctKdv], i) => {
+                const isFake = Math.random() < 0.3, amount = base * (0.5 + Math.random());
                 const c = g.clients[i % g.clients.length];
                 const qty = 2 + rnd(4);
                 const unit = Math.max(10, Math.round(amount / qty / 10) * 10);
                 const inv = {
                     id: i + 1, vendor: name, client: c.name, clientId: c.id, desc, correctKdv, isFake,
                     amount: unit * qty, unit, qty, flaw: null,
-                    no: `GİB2026${1000 + rnd(9000)}`,
+                    no: `GIB${g.year}${100000000 + rnd(900000000)}`,
                     date: `${g.day}.${g.month + 1}.${g.year}`,
                     vkn: String(1000000000 + rnd(8999999999))
                 };
                 if (!isFake && c.sector === 'Tarım') { inv.correctKdv = 1; inv.desc = 'Tarım Girdisi · ' + desc; }
                 else if (!isFake && c.sector === 'Sağlık') { inv.correctKdv = 10; inv.desc = 'Klinik Gideri · ' + desc; }
                 if (isFake) {
-                    const t = rnd(3);
+                    const shop = /Market|Büfe|Manav|Fırın|Kasap|Kırtasiye/.test(name);
+                    const t = rnd(shop ? 11 : 10);
                     if (t === 0) { inv.vkn = inv.vkn.slice(0, 9); inv.flaw = 'Vergi numarası 9 haneli (10 olmalı)'; }
                     else if (t === 1) { inv.date = `${g.day}.${g.month + 1}.${g.year + 1}`; inv.flaw = 'Fatura tarihi gelecek yılda'; }
-                    else { inv.amount += (rnd(2) ? 1 : -1) * unit; inv.flaw = 'Birim × adet toplamı fatura tutarıyla tutmuyor'; }
+                    else if (t === 2) { inv.amount += (rnd(2) ? 1 : -1) * unit; inv.flaw = 'Birim × adet toplamı fatura tutarıyla tutmuyor'; }
+                    else if (t === 3) { inv.vkn = inv.vkn.slice(0, 4) + 'O' + inv.vkn.slice(5); inv.flaw = 'Vergi numarasında harf var'; }
+                    else if (t === 4) { inv.date = `31.2.${g.year}`; inv.flaw = 'Takvimde olmayan tarih (31 Şubat)'; }
+                    else if (t === 5) { inv.no = inv.no.slice(0, -1); inv.flaw = 'Fatura numarası 15 haneli (16 olmalı)'; }
+                    else if (t === 6) { inv.vkn += rnd(10); inv.flaw = 'Vergi numarası 11 haneli (10 olmalı)'; }
+                    else if (t === 7) { inv.no = inv.no.replace(String(g.year), String(g.year - 2)); inv.flaw = 'Fatura numarasındaki yıl, fatura tarihiyle uyuşmuyor'; }
+                    else if (t === 8) { inv.flaw = 'e-Fatura sisteminde kaydı yok'; }
+                    else if (t === 9) { inv.flaw = 'Banka ödemesi müşteriye geri dönmüş'; }
+                    else { inv.desc = ['Hafriyat Hizmeti', 'Yönetim Danışmanlığı', 'Beton Döküm İşçiliği'][rnd(3)]; inv.flaw = 'Satıcının işiyle ilgisiz hizmet faturası'; }
                 }
                 return inv;
             });
@@ -2071,6 +3809,7 @@
             const current = gameState.invoices[gameState.currentInvoiceIndex];
             if (!current) return;
             if (!gameState.selectedKdv) { notify("Önce KDV oranını seç."); return; }
+            stamp("İŞLENDİ", "#34d399");
 
             if (current.isFake) {
                 sfx.playError();
@@ -2100,6 +3839,7 @@
         function rejectFakeInvoice() {
             const current = gameState.invoices[gameState.currentInvoiceIndex];
             if (!current) return;
+            stamp("İPTAL", "#fb7185");
 
             if (current.isFake) {
                 sfx.playSuccess();
@@ -2155,6 +3895,7 @@
 
         // --- CRISIS & AUDIT MODAL SYSTEM ---
         function triggerInspectorAudit() {
+            gameState.pendingModal = 'audit';
             gameState.isAuditActive = true;
             sfx.playError();
 
@@ -2167,24 +3908,29 @@
 
             const options = [
                 {
-                    text: "Defterleri Teslim Et & İşbirliği Yap (₺15.000 Ceza)",
+                    text: `Defterleri Teslim Et & İşbirliği Yap (${tl(auditFine(15000))} ceza)`,
                     action: () => {
+                        const fine = auditFine(15000);
                         gameState.taxRisk = 20;
-                        gameState.budget -= auditFine(15000);
-                        logActivity("VERGİ DENETİMİ: Defterler incelendi. ₺15.000 Usulsüzlük Cezası kesildi.", "text-amber-400");
+                        gameState.budget -= fine;
+                        recordFine(fine);
+                        logActivity(`VERGİ DENETİMİ: Defterler incelendi. ${tl(fine)} Usulsüzlük Cezası kesildi.`, "text-amber-400");
                     }
                 },
                 {
-                    text: "Uzlaşma Komisyonuna Git (Pazarlık Yap)",
+                    text: `Uzlaşma Komisyonuna Git (${tl(auditFine(7500))} ceza)`,
                     action: () => {
                         gameState.taxRisk = 30;
-                        gameState.budget -= auditFine(7500);
-                        logActivity("UZLAŞMA: Vergi Dairesi ile uzlaşıldı. Ceza %50 indirildi (₺7.500).", "text-indigo-300");
+                        const fine = auditFine(7500);
+                        gameState.budget -= fine;
+                        recordFine(fine);
+                        logActivity(`UZLAŞMA: Vergi Dairesi ile uzlaşıldı. Ödenen ceza ${tl(fine)}.`, "text-indigo-300");
                     }
                 },
                 {
-                    text: "Vergi Mahkemesinde Dava Aç (₺5.000 Harç)",
+                    text: "Vergi Mahkemesinde Dava Aç (₺5.000 harç, tahsilat durur; kaybedersen ceza ödenir)",
                     action: () => {
+                        const fine = auditFine(15000);
                         gameState.budget -= 5000;
                         gameState.taxRisk = 35;
                         gameState.courtCases.push({
@@ -2192,10 +3938,11 @@
                             title: "Müfettiş Tarhiyatı İptal Davası",
                             type: "Vergi Mahkemesi",
                             status: "Dava Açıldı",
-                            lawyerId: 1,
+                            lawyerId: gameState.lawyers.find(l => l.isHired)?.id ?? null,
                             baseWinRate: 50,
                             petitionDone: false,
-                            targetRefund: 30000
+                            targetRefund: fine,
+                            suspended: true
                         });
                         logActivity("HUKUK: Vergi Mahkemesinde dava dosyası açıldı!", "text-purple-400");
                     }
@@ -2207,6 +3954,7 @@
                 btn.className = "w-full text-left p-3 rounded-xl bg-slate-800 hover:bg-slate-700/80 border border-slate-700 transition text-xs font-bold text-slate-200 flex justify-between items-center";
                 btn.innerHTML = `<span>${opt.text}</span> <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>`;
                 btn.onclick = () => {
+                    gameState.pendingModal = null;
                     opt.action();
                     modal.classList.add('hidden');
                     gameState.isAuditActive = false;
@@ -2267,7 +4015,9 @@
             if (gameState.crisisDeck.length === 0) {
                 gameState.crisisDeck = CRISES.map((_, i) => i).sort(() => Math.random() - 0.5);
             }
-            const [title, desc, list] = CRISES[gameState.crisisDeck.pop()];
+            const idx = gameState.pendingModal?.crisis ?? gameState.crisisDeck.pop();
+            gameState.pendingModal = { crisis: idx };
+            const [title, desc, list] = CRISES[idx];
 
             document.getElementById('audit-title').textContent = title;
             document.getElementById('audit-desc').textContent = desc;
@@ -2282,6 +4032,7 @@
                 btn.className = "w-full text-left p-3 rounded-xl bg-slate-800 hover:bg-slate-700/80 border border-slate-700 transition text-xs font-bold text-slate-200 flex justify-between items-center";
                 btn.innerHTML = `<span>${opt.text}</span> <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>`;
                 btn.onclick = () => {
+                    gameState.pendingModal = null;
                     opt.action();
                     modal.classList.add('hidden');
                     gameState.isAuditActive = false;
@@ -2332,6 +4083,7 @@
 
         function acceptExpertMission() {
             sfx.playClick();
+            if (rankIdx() < 1) { notify("Bilirkişilik için önce SMMM olmalısın."); return; }
             if (gameState.expertDone) { notify("Bu ayki bilirkişilik dosyan tamamlandı. Gelecek ay yenisi gelir."); return; }
             gameState.expertDone = true;
             gameState.stress = Math.min(100, gameState.stress + 8);
@@ -2361,8 +4113,19 @@
             updateUI();
         }
 
+        let cancelAsk = { id: null, at: 0 };
         function cancelContract(clientId) {
             sfx.playClick();
+            if (cancelAsk.id !== clientId || Date.now() - cancelAsk.at > 4000) {
+                cancelAsk = { id: clientId, at: Date.now() };
+                notify("Feshetmek için 4 saniye içinde tekrar bas.");
+                return;
+            }
+            const g = gameState;
+            g.invoices = g.invoices.filter((x, i) => i < g.currentInvoiceIndex || x.clientId !== clientId);
+            g.entries = g.entries.filter((x, i) => i < g.entryIndex || x.clientId !== clientId);
+            g.hrTasks = g.hrTasks.filter(x => x.clientId !== clientId);
+            updateInvoiceDisplay();
             gameState.clients = gameState.clients.filter(c => c.id !== clientId);
             logActivity("Müşteri sözleşmesi feshedildi.", "text-rose-400");
             updateUI();
@@ -2402,11 +4165,11 @@
             sfx.playClick();
             const key = type.toLowerCase();
             if (gameState.taxStatus[key]) { notify("Bu ay zaten gönderildi."); return; }
-            if (type !== 'SGK' && pendingInvoices() > 0) {
+            if (pendingInvoices() > 0) {
                 notify(`Önce ${pendingInvoices()} evrakı işlemelisin.`);
                 return;
             }
-                        if (type !== 'SGK' && pendingEntries() > 0) { notify(`Önce ${pendingEntries()} muhasebe fişini kaydetmelisin.`); return; }
+                        if (pendingEntries() > 0) { notify(`Önce ${pendingEntries()} muhasebe fişini kaydetmelisin.`); return; }
             gameState.taxStatus[key] = true;
             sfx.playTax();
             gameState.reputation = Math.min(100, gameState.reputation + 2);
@@ -2419,10 +4182,11 @@
         // --- CAREER & UPGRADES ---
         function upgradeOfficeLevel() {
             sfx.playClick();
-            if (gameState.budget < 50000 || gameState.officeLevel >= 2) return;
+            if (gameState.officeLevel >= 2) return;
+            if (gameState.budget < 50000) { notify("Plaza katı için ₺50.000 gerekiyor."); return; }
             gameState.budget -= 50000;
             gameState.officeLevel = 2;
-            gameState.reputation += 20;
+            gameState.reputation = Math.min(100, gameState.reputation + 20);
             logActivity("🏰 BÜRO BÜYÜTÜLDÜ: Plaza Katına Taşınıldı! İtibar +20 Arttı.", "text-cyan-400 font-bold");
             updateUI();
         }
@@ -2446,6 +4210,7 @@
         function hireStaff(role) {
             sfx.playClick();
             const before = gameState.staff[role];
+            if (gameState.budget < { intern: 3000, senior: 15000, payroll: 18000 }[role]) { notify("Yetersiz Bütçe!"); return; }
             if (role === 'intern' && gameState.budget >= 3000) {
                 gameState.budget -= 3000; gameState.staff.intern++;
             } else if (role === 'senior' && gameState.budget >= 15000) {
@@ -2457,9 +4222,18 @@
             updateUI();
         }
 
+        function fireStaff(role) {
+            if (gameState.staff[role] < 1) return;
+            gameState.staff[role]--;
+            if (!gameState.staff.senior) gameState.raise = 0;
+            applyEffect({ reputation: -2 });
+            addHrTask({ kind: 'cikis', client: 'Kendi büron', name: 'Ayrılan personel', scenario: 1 });
+            updateUI();
+        }
+
         function takeBreak() {
             sfx.playClick();
-            if (gameState.budget < 200) return;
+            if (gameState.budget < 200) { notify("Mola için ₺200 gerekiyor."); return; }
             if (gameState.totalDays < gameState.nextBreakDay) { notify(`Yeni mola ${gameState.nextBreakDay - gameState.totalDays} gün sonra.`); return; }
             gameState.nextBreakDay = gameState.totalDays + 5;
             gameState.budget -= 200;
@@ -2470,6 +4244,7 @@
 
         // --- UI NAVIGATION & RENDER ---
         function switchTab(tabId) {
+            document.getElementById('nav-more').parentElement?.classList?.remove('open');
             sfx.playClick();
             document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
             document.getElementById(tabId).classList.remove('hidden');
@@ -2491,7 +4266,7 @@
         }
 
         function updateUI() {
-            document.getElementById('kpi-date').textContent = `${gameState.day < 10 ? '0' + gameState.day : gameState.day} ${MONTH_NAMES[gameState.month]} ${gameState.year}`;
+            document.getElementById('kpi-date').textContent = window.innerWidth < 640 ? `${gameState.day} ${MONTH_NAMES[gameState.month].slice(0, 3)}` : `${gameState.day < 10 ? '0' + gameState.day : gameState.day} ${MONTH_NAMES[gameState.month]} ${gameState.year}`;
             document.getElementById('kpi-budget').textContent = `₺${gameState.budget.toLocaleString('tr-TR')}`;
             document.getElementById('kpi-cases-count').textContent = `${gameState.courtCases.length} Aktif`;
 
@@ -2517,9 +4292,9 @@
             document.getElementById('deposit-val').textContent = `₺${gameState.depositAccount.toLocaleString('tr-TR')}`;
 
             // Summaries
-            let income = Math.round(gameState.clients.reduce((acc, c) => acc + c.fee * feeMult(c), 0) * D().income);
+            let income = Math.round(gameState.clients.reduce((acc, c) => acc + c.fee * feeMult(c), 0) * D().income) + Math.round(staffRevenue() * D().cost);
             let rent = gameState.officeLevel === 1 ? 10000 : 35000;
-            let staff = gameState.raise + (gameState.staff.intern * 6000) + (gameState.staff.senior * 20000) + (gameState.staff.payroll * 22000);
+            let staff = gameState.raise + salaryTotal();
             let lawyerRetainers = gameState.lawyers.filter(l => l.isHired).reduce((acc, l) => acc + l.retainerFee, 0);
 
             document.getElementById('summary-income').textContent = `₺${income.toLocaleString('tr-TR')}`;
@@ -2540,15 +4315,47 @@
             saveGame();
         }
 
+        function renderDeadline() {
+            const g = gameState, sea = seasonNow();
+            const list = [['KDV beyannamesi', 28, g.taxStatus.kdv], ['Muhtasar beyannamesi', 26, g.taxStatus.muhtasar]];
+            if (sea) list.push([sea.label, sea.deadline - 1, g.seasonDone]);
+            const next = list.filter(x => !x[2] && x[1] >= g.day).sort((a, b) => a[1] - b[1])[0];
+            const left = next ? next[1] - g.day : 0;
+            document.getElementById('deadline-title').textContent = !next ? 'Bu ay yaklaşan beyanname kalmadı'
+                : `${next[0]}: ${left ? left + ' gün kaldı' : 'son gün bugün'}`;
+            document.getElementById('deadline-days').innerHTML = Array.from({ length: 30 }, (_, i) => {
+                const d = i + 1, due = list.filter(x => x[1] === d);
+                const mark = !due.length ? '' : due.every(x => x[2]) ? 'done' : d < g.day ? 'late' : 'due';
+                return `<i class="${mark} ${d === g.day ? 'today' : ''} ${d < g.day ? 'past' : ''}"></i>`;
+            }).join('');
+        }
+
+        let sceneBudget = null;
+        function renderScene() {
+            const g = gameState, p = pendingInvoices();
+            document.getElementById('scene').innerHTML = `<b>${RANK_LABEL[g.rank]} Bürosu</b>
+            <small>${g.officeLevel === 1 ? 'Ev-Ofis' : 'Plaza Katı'} · ${g.clients.length} müşteri · ${p ? p + ' bekleyen evrak' : 'bekleyen evrak yok'}</small>`;
+            const diff = sceneBudget === null ? 0 : Math.round(g.budget - sceneBudget);
+            sceneBudget = g.budget;
+            if (!diff) return;
+            const el = document.createElement('div');
+            el.className = 'float'; el.textContent = (diff > 0 ? '+' : '-') + '₺' + Math.abs(diff).toLocaleString('tr-TR');
+            el.style.color = diff > 0 ? '#4ade80' : '#ff5d73';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 1200);
+        }
+
         function renderTasks() {
+            renderScene();
+            renderDeadline();
             const pending = pendingInvoices();
             document.getElementById('tax-period-label').textContent = `${MONTH_NAMES[gameState.month]} Dönemi${seasonNow() ? ' · ' + seasonNow().label : ''}`;
-            ['sgk', 'kdv', 'muhtasar'].forEach(k => {
+            ['kdv', 'muhtasar'].forEach(k => {
                 const done = gameState.taxStatus[k];
                 const el = document.getElementById(`status-${k}`);
                 el.textContent = done ? 'Gönderildi' : 'Bekliyor';
                 el.className = `text-[10px] font-bold px-2 py-0.5 rounded border ${done ? 'bg-emerald-950/80 text-emerald-400 border-emerald-800/60' : 'bg-amber-950/80 text-amber-400 border-amber-800/60'}`;
-                document.getElementById(`btn-submit-${k}`).style.opacity = done || (k !== 'sgk' && pending) ? 0.5 : 1;
+                document.getElementById(`btn-submit-${k}`).style.opacity = done || pending ? 0.5 : 1;
             });
 
             const badge = document.getElementById('badge-invoices');
@@ -2557,9 +4364,8 @@
 
             const tasks = [];
             if (pending) tasks.push([`${pending} evrak işlenmeyi bekliyor`, 'tab-desk']);
-            if (!gameState.taxStatus.sgk) tasks.push(["SGK bildirgesi (son gün 15)", 'tab-gib']);
-            if (!gameState.taxStatus.kdv) tasks.push(["KDV beyannamesi (son gün 24)", 'tab-gib']);
-            if (!gameState.taxStatus.muhtasar) tasks.push(["Muhtasar beyannamesi (son gün 26)", 'tab-gib']);
+            if (!gameState.taxStatus.kdv) tasks.push(["KDV beyannamesi (son gün 28)", 'tab-gib']);
+            if (!gameState.taxStatus.muhtasar) tasks.push(["Muhtasar ve prim hizmet (son gün 26)", 'tab-gib']);
             if (pendingEntries()) tasks.push([`${pendingEntries()} muhasebe fişi kaydedilmeyi bekliyor`, 'tab-books']);
             if (gameState.hrTasks.length) tasks.push([`${gameState.hrTasks.length} SGK bildirgesi bekliyor`, 'tab-books']);
             const sea = seasonNow();
@@ -2569,7 +4375,7 @@
 
             document.getElementById('pending-count-label').textContent = `${tasks.length} İş Var`;
             document.getElementById('task-list').innerHTML = tasks.map(([text, tab]) =>
-                `<button onclick="${tab.startsWith('fn:') ? tab.slice(3) : `switchTab('${tab}')`}" class="w-full text-left p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-600 text-xs">${text}</button>`
+                `<button onclick="${tab.startsWith('fn:') ? tab.slice(3) : `switchTab('${tab}')`}" ><span>${text}</span><em>Aç</em></button>`
             ).join('') || '<p class="text-xs text-emerald-400">Tüm işler tamam. Eline sağlık!</p>';
         }
 
@@ -2604,6 +4410,13 @@
             lucide.createIcons();
         }
 
+        function assignLawyer(caseId, lawyerId) {
+            sfx.playClick();
+            const c = gameState.courtCases.find(x => x.id === caseId);
+            if (c) c.lawyerId = lawyerId;
+            updateUI();
+        }
+
         function renderCourtCases() {
             const container = document.getElementById('cases-grid-container');
             container.innerHTML = '';
@@ -2626,13 +4439,14 @@
                             <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-purple-900/60 text-purple-300 border border-purple-700/50">Dosya No: #${c.id}</span>
                             <h4 class="font-bold text-sm text-slate-100 mt-1">${c.title}</h4>
                             <p class="text-xs text-slate-400">Vekil: ${lawyerName}</p>
+                            ${lawyer ? '' : gameState.lawyers.filter(l => l.isHired).map(l => `<button onclick="assignLawyer(${c.id}, ${l.id})" class="mt-1 mr-1 px-2 py-1 bg-indigo-600 text-white font-bold rounded-lg text-[11px]">Vekil ata: ${l.name.split(' (')[0]}</button>`).join('') || '<p class="text-[11px] text-amber-300">Önce bir avukatla anlaş.</p>'}
                         </div>
                         <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-900 border border-slate-700 text-amber-300">${c.status}</span>
                     </div>
 
                     <div class="flex items-center justify-between border-t border-slate-800/80 pt-3 text-xs">
                         <div class="text-[11px] font-mono text-slate-400">
-                            Hedef İade: <span class="text-emerald-400 font-bold">₺${c.targetRefund.toLocaleString('tr-TR')}</span>
+                            ${c.suspended ? 'Askıdaki Ceza' : 'Hedef İade'}: <span class="text-emerald-400 font-bold">₺${c.targetRefund.toLocaleString('tr-TR')}</span>
                         </div>
                         <div class="flex gap-2">
                             ${!c.petitionDone ? `<button onclick="openPetitionModal(${c.id})" class="px-3 py-1.5 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-lg text-xs transition flex items-center gap-1"><i data-lucide="file-text" class="w-3.5 h-3.5"></i> Dilekçe Yaz</button>` : `<span class="text-[10px] text-emerald-400 font-bold flex items-center gap-1"><i data-lucide="check" class="w-3 h-3"></i> Dilekçe Hazır</span>`}
@@ -2666,11 +4480,11 @@
 
         function renderStaff() {
             const container = document.getElementById('staff-container');
-            container.innerHTML = `
+            container.innerHTML = [['intern','Stajyer'],['senior','Kıdemli'],['payroll','Bordro uzmanı']].filter(([k]) => gameState.staff[k] > 0).map(([k,n]) => `<button onclick="fireStaff('${k}')" class="mr-2 mb-2 px-3 py-1.5 rounded-lg border border-rose-500/40 text-rose-300 text-xs">${n} çıkar</button>`).join('') + `
                 <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 flex items-center justify-between">
                     <div>
                         <h4 class="font-bold text-xs text-slate-200">Stajyer Eleman (Mevcut: ${gameState.staff.intern})</h4>
-                        <p class="text-[11px] text-slate-400">3 günde bir evrak işler, kıdemli yoksa hata yapabilir. Maaş: ₺6.000/ay</p>
+                        <p class="text-[11px] text-slate-400">3 günde bir evrak, 6 günde bir fiş işler, kıdemli yoksa hata yapabilir. Brüt maaş: ${tl(salary('intern'))}/ay, ek iş geliri getirir.</p>
                     </div>
                     <button onclick="hireStaff('intern')" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl text-xs transition">
                         İşe Al (₺3.000)
@@ -2679,7 +4493,7 @@
                 <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 flex items-center justify-between">
                     <div>
                         <h4 class="font-bold text-xs text-slate-200">Kıdemli Muhasebeci (Mevcut: ${gameState.staff.senior})</h4>
-                        <p class="text-[11px] text-slate-400">Stajyer hatalarını önler, stresi her gün azaltır. Maaş: ₺20.000/ay</p>
+                        <p class="text-[11px] text-slate-400">4 günde bir fiş kaydeder, stajyer hatalarını önler, stresi azaltır. Brüt maaş: ${tl(salary('senior'))}/ay, ek iş geliri getirir.</p>
                     </div>
                     <button onclick="hireStaff('senior')" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl text-xs transition">
                         İşe Al (₺15.000)
@@ -2688,7 +4502,7 @@
                 <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 flex items-center justify-between">
                     <div>
                         <h4 class="font-bold text-xs text-slate-200">Bordro Uzmanı (Mevcut: ${gameState.staff.payroll})</h4>
-                        <p class="text-[11px] text-slate-400">SGK bildirgesini her ayın 10'unda kendisi gönderir. Maaş: ₺22.000/ay</p>
+                        <p class="text-[11px] text-slate-400">Muhtasar ve prim hizmet beyannamesini 10'unda gönderir. Brüt maaş: ${tl(salary('payroll'))}/ay, ek iş geliri getirir.</p>
                     </div>
                     <button onclick="hireStaff('payroll')" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl text-xs transition">
                         İşe Al (₺18.000)
@@ -2719,5 +4533,967 @@
             }
         }
     </script>
+<style>
+#bell{position:fixed;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:20;width:50px;height:50px;border-radius:50%!important;background:var(--navy);border:2px solid var(--gold);font-size:22px}
+#bell b{position:absolute;top:-4px;right:-4px;min-width:20px;border-radius:10px;background:var(--seal);color:#fff;font-size:12px}
+#bell b:empty{display:none}
+#banner,#inbox{position:fixed;left:10px;right:10px;max-width:520px;margin:auto;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(16,28,54,.35)}
+#banner{top:calc(112px + env(safe-area-inset-top));z-index:45;border-left:7px solid var(--gold);padding:12px 14px;text-align:left;animation:drop .35s ease-out}
+#banner.bad{border-left-color:var(--seal)}
+#banner small,#inbox small{display:block;font-size:12px;color:#66748a;font-weight:600}
+#inbox{bottom:calc(144px + env(safe-area-inset-bottom));z-index:44;max-height:50vh;overflow-y:auto;padding:6px 14px}
+#inbox p{padding:8px 0;border-bottom:1px solid #dfe5ea}
+#banner[hidden],#inbox[hidden]{display:none}
+@keyframes drop{from{opacity:0;transform:translateY(-24px)}}
+</style>
+<button id="bell" aria-label="Bildirimler">🔔<b></b></button>
+<div id="inbox" hidden></div>
+<button id="banner" hidden aria-live="polite"></button>
+<script>
+(() => {
+    const GAP = 20000, SHOW = 7000;      // iki bildirim arası ve ekranda kalma süresi (ms)
+    const queue = [], history = [];
+    let unread = 0, wait = 6000, left = 0, current = null;
+    const $ = id => document.getElementById(id);
+    const badge = () => $('bell').querySelector('b').textContent = unread || '';
+
+    function push(text, bad, tab) {
+        const item = { text, bad, tab, when: `${gameState.day} ${MONTH_NAMES[gameState.month]}` };
+        bad ? queue.unshift(item) : queue.push(item);
+        if (queue.length > 4) queue.pop();
+        history.unshift(item); history.splice(20);
+        unread++; badge();
+    }
+    function fill(el, item) {
+        const when = document.createElement('small');
+        when.textContent = item.when;
+        el.append(when, item.text);
+    }
+
+    const log = window.logActivity;
+    window.logActivity = function (text, cls) {
+        log.apply(this, arguments);
+        const tab = /MAHKEME|Dava|Dosya/i.test(text) ? 'tab-court' : /TAHSİLAT|portföy|ayrıldı/i.test(text) ? 'tab-clients' : null;
+        push(text, /CEZA|SORUN|ayrıldı/.test(text), tab);
+    };
+
+    // Beyanname son gününden 3 gün önce hatırlat
+    const check = window.checkDeadlines;
+    window.checkDeadlines = function () {
+        check.apply(this, arguments);
+        const g = gameState;
+        [['KDV beyannamesi', 28, 'kdv'], ['Muhtasar beyannamesi', 26, 'muhtasar']].forEach(([name, day, key]) => {
+            if (g.day === day - 3 && !g.taxStatus[key]) push(`⏰ ${name} için son 3 gün.`, false, 'tab-gib');
+        });
+    };
+
+    // Süreler yalnızca oyun akarken ilerler
+    setInterval(() => {
+        const busy = gameState.isPaused || gameState.isAuditActive || gameState.over ||
+            ['petition-modal', 'new-case-modal'].some(id => !$(id).classList.contains('hidden'));
+        if (busy) return;
+        if (current) {
+            if ((left -= 500) <= 0) { $('banner').hidden = true; current = null; }
+            return;
+        }
+        if (wait > 0) { wait -= 500; return; }
+        if (!queue.length) return;
+        current = queue.shift();
+        const el = $('banner');
+        el.textContent = ''; fill(el, current);
+        el.className = current.bad ? 'bad' : '';
+        el.hidden = false;
+        left = SHOW; wait = GAP - SHOW;
+    }, 500);
+
+    $('banner').onclick = () => {
+        if (current.tab) switchTab(current.tab);
+        $('banner').hidden = true; current = null;
+    };
+    $('bell').onclick = () => {
+        const box = $('inbox');
+        box.hidden = !box.hidden;
+        if (box.hidden) return;
+        box.textContent = history.length ? '' : 'Henüz bildirim yok.';
+        history.forEach(item => { const row = document.createElement('p'); fill(row, item); box.append(row); });
+        unread = 0; badge();
+    };
+})();
+</script>
+<script>
+(() => {
+    const $ = id => document.getElementById(id), tl = n => '₺' + Math.round(n).toLocaleString('tr-TR');
+    const cur = () => gameState.invoices[gameState.currentInvoiceIndex];
+    const FIELDS = ['inv-vendor', 'inv-vkn', 'inv-no', 'inv-date', 'inv-amount', 'inv-line', 'inv-desc'];
+    const CLUES = [[/Vergi numarası/, 'inv-vkn'], [/Fatura numarası/, 'inv-no'], [/tarih/i, 'inv-date'], [/Birim/, 'inv-amount inv-line'], [/ilgisiz/, 'inv-desc inv-vendor'], [/e-Fatura/, 'efatura'], [/Banka/, 'bank']];
+    let marked = null, shown = null;
+
+    const box = document.createElement('div');
+    box.style.cssText = 'margin-top:12px;font-size:13px';
+    $('invoice-card-container').after(box);
+    const evidence = (inv, k) => {
+        const f = inv.flaw || '';
+        if (k === 'efatura') return /e-Fatura/.test(f) ? 'e-Fatura sistemi: bu numarayla kayıt bulunamadı.' : `e-Fatura sistemi: ${inv.no} kayıtlı, tutar ${tl(inv.amount)}.`;
+        return /Banka/.test(f) ? `Banka: ${tl(inv.amount)} gönderilmiş, aynı gün satıcıdan müşteriye geri dönmüş.` : `Banka: ${tl(inv.amount)} + KDV satıcının hesabına ödenmiş.`;
+    };
+    function draw(seen = {}) {
+        const inv = cur();
+        FIELDS.forEach(id => { const el = $(id); el.style.cursor = 'pointer'; el.style.outline = marked === id ? '3px solid #a8322a' : ''; });
+        box.innerHTML = '';
+        if (!inv) return;
+        const p = document.createElement('p');
+        p.textContent = '🔎 Şüpheli alana veya kanıta dokunup işaretle, sonra iptal et. Doğru ipucu +₺300.';
+        box.append(p);
+        [['efatura', 'e-Fatura sorgula'], ['bank', 'Dekontu incele']].forEach(([k, label]) => {
+            const b = document.createElement('button');
+            b.style.cssText = `display:block;width:100%;text-align:left;margin-top:6px;padding:8px;background:#fff;color:#14233f;border:${marked === k ? '3px solid #a8322a' : '1px solid #bcc6d1'}`;
+            b.textContent = seen[k] ? evidence(inv, k) : label;
+            b.onclick = () => { if (seen[k]) marked = k; seen[k] = true; draw(seen); };
+            box.append(b);
+        });
+        FIELDS.forEach(id => $(id).onclick = () => { marked = id; draw(seen); });
+    }
+
+    function addMistake(m) { gameState.mistakes = [m, ...(gameState.mistakes || []).filter(x => x.info !== m.info)].slice(0, 30); }
+    function invMistake(inv) {
+        addMistake({ info: `${inv.vendor} · ${inv.desc} · ${tl(inv.amount)} · VKN ${inv.vkn} · ${inv.date} · No ${inv.no}${inv.unit ? ` · ${tl(inv.unit)} × ${inv.qty}` : ''}`
+                + (/e-Fatura/.test(inv.flaw) ? ' · ' + evidence(inv, 'efatura') : /Banka/.test(inv.flaw) ? ' · ' + evidence(inv, 'bank') : ''),
+            options: ['%1 KDV', '%10 KDV', '%20 KDV', 'Sahte: iptal'], correct: inv.isFake ? 3 : [1, 10, 20].indexOf(inv.correctKdv),
+            why: inv.isFake ? inv.flaw || 'Naylon fatura' : `Gerçek fatura, KDV %${inv.correctKdv}` });
+    }
+
+    const show = window.updateInvoiceDisplay;
+    window.updateInvoiceDisplay = function () {
+        show.apply(this, arguments);
+        const key = cur() ? cur().no : null;
+        if (key !== shown) { shown = key; marked = null; draw(); }
+    };
+    const submit = window.submitInvoiceProcess;
+    window.submitInvoiceProcess = function () {
+        const inv = cur(), k = gameState.selectedKdv;
+        if (inv && k && (inv.isFake || k !== inv.correctKdv)) invMistake(inv);
+        submit.apply(this, arguments);
+    };
+    const reject = window.rejectFakeInvoice;
+    window.rejectFakeInvoice = function () {
+        const inv = cur(), m = marked;
+        if (inv && !inv.isFake) invMistake(inv);
+        const hit = inv && inv.isFake && m && CLUES.some(([re, ids]) => re.test(inv.flaw) && ids.split(' ').includes(m));
+        if (hit) gameState.budget += 300;
+        reject.apply(this, arguments);
+        if (hit) notify('İpucunu doğru buldun! +₺300');
+    };
+    const post = window.postEntry;
+    window.postEntry = function (i) {
+        const e = gameState.entries[gameState.entryIndex];
+        if (e && e.tekrar && i === e.correct) gameState.mistakes = (gameState.mistakes || []).filter(x => x.info !== e.tekrar);
+        if (e && i !== e.correct) addMistake({ info: e.tekrar || e.text, options: e.options, correct: e.correct, why: e.options[e.correct] });
+        post.apply(this, arguments);
+    };
+
+    const card = document.createElement('div');
+    card.style.cssText = 'background:#fff;color:#14233f;border:1px solid #bcc6d1;border-radius:8px;padding:12px';
+    $('tab-books').append(card);
+    function renderMistakes() {
+        const list = gameState.mistakes || [];
+        card.innerHTML = '';
+        const h = document.createElement('h2');
+        h.textContent = `📕 Hata Defteri (${list.length})`;
+        card.append(h);
+        if (!list.length) card.append('Henüz hata yok.');
+        else {
+            const m = list[0], p = document.createElement('p');
+            p.textContent = m.info; card.append(p);
+            m.options.forEach((o, i) => {
+                const b = document.createElement('button');
+                b.style.cssText = 'display:block;width:100%;margin-top:6px;padding:8px;border:1px solid #bcc6d1;text-align:left';
+                b.textContent = o;
+                b.onclick = () => {
+                    if (i === m.correct) { list.shift(); notify('Doğru, defterden silindi. ' + m.why); }
+                    else { list.push(list.shift()); notify('Doğrusu: ' + m.why); }
+                    saveGame(); renderMistakes();
+                };
+                card.append(b);
+            });
+        }
+    }
+    const books = window.renderBooks;
+    window.renderBooks = function () { books.apply(this, arguments); renderMistakes(); };
+})();
+</script>
+<script>
+(() => {
+    const tl = n => '₺' + n.toLocaleString('tr-TR'), r100 = n => Math.round(n / 100) * 100;
+    // Ayın işlenen alışları oran bazında birikir
+    const ay = () => gameState.kdvAy || (gameState.kdvAy = { 1: 0, 10: 0, 20: 0, k: 0.6 + Math.random() * 0.9 });
+    const ekle = inv => { ay()[inv.isFake ? 20 : inv.correctKdv] += inv.amount; };
+
+    const gen = window.generateDailyInvoices;
+    window.generateDailyInvoices = function () { gameState.kdvAy = null; gen.apply(this, arguments); };
+    const submit = window.submitInvoiceProcess;
+    window.submitInvoiceProcess = function () {
+        const inv = gameState.invoices[gameState.currentInvoiceIndex];
+        if (inv && gameState.selectedKdv) ekle(inv);
+        submit.apply(this, arguments);
+    };
+    const take = window.autoTake;
+    window.autoTake = function (list) {
+        const x = take.apply(this, arguments);
+        if (x && list === gameState.invoices && !x.isFake) ekle(x);
+        return x;
+    };
+
+    function hesap() {
+        const a = ay(), al = { 1: r100(a[1]), 10: r100(a[10]), 20: r100(a[20]) };
+        const top = al[1] + al[10] + al[20] || 50000;
+        const s20 = r100(top * a.k * 0.7), s10 = r100(top * a.k * 0.3);
+        const h = (s20 * 20 + s10 * 10) / 100, ind = (al[1] + al[10] * 10 + al[20] * 20) / 100, dev = gameState.devredenKdv || 0;
+        return { al, s20, s10, dev, cevap: [h, ind, Math.max(0, h - ind - dev), Math.max(0, ind + dev - h)] };
+    }
+
+    const send = window.submitTaxDeclaration;
+    window.submitTaxDeclaration = function (type) {
+        if (type !== 'KDV' || gameState.taxStatus.kdv || pendingInvoices() || pendingEntries()) return send.apply(this, arguments);
+        const d = hesap(), el = document.createElement('div');
+        let hata = 0;
+        gameState.isAuditActive = true;
+        el.id = 'kdv-modal';
+        el.style.cssText = 'position:fixed;inset:0;z-index:55;overflow-y:auto;padding:16px';
+        const satir = (a, b) => `<div style="display:flex;justify-content:space-between;padding:2px 0"><span>${a}</span><b>${tl(b)}</b></div>`;
+        const alan = ['1) Hesaplanan KDV (391)', '2) Bu ayın indirilecek KDV’si (191)', '3) Ödenecek KDV', '4) Sonraki aya devreden KDV'];
+        el.innerHTML = `<div style="background:#fff;color:#14233f;max-width:420px;margin:auto;border-radius:8px;padding:16px;font-size:14px">
+            <h2 style="font-weight:800;font-size:18px">KDV Beyannamesi</h2>
+            <p style="margin:8px 0 2px"><b>Satış matrahı</b></p>${satir('%20', d.s20)}${satir('%10', d.s10)}
+            <p style="margin:8px 0 2px"><b>Alış matrahı (yuvarlanmış)</b></p>${satir('%20', d.al[20])}${satir('%10', d.al[10])}${satir('%1', d.al[1])}
+            ${satir('Önceki aydan devreden KDV', d.dev)}
+            ${alan.map((t, i) => `<label style="display:block;margin-top:8px">${t}<input id="kdv-${i}" inputmode="decimal" style="display:block;width:100%;border:1px solid #bcc6d1;border-radius:6px;padding:8px;background:#fff;color:#14233f"></label>`).join('')}
+            <p id="kdv-not" style="margin:8px 0;color:#a8322a">Olmayan kalem için 0 yaz.</p>
+            <button id="kdv-ok" style="width:100%;padding:10px;background:#1b2f57;color:#fff">Kontrol et ve gönder</button>
+            <button id="kdv-no" style="width:100%;padding:8px;margin-top:6px">Sonra</button></div>`;
+        document.body.append(el);
+        const q = s => el.querySelector(s), kapat = () => { el.remove(); gameState.isAuditActive = false; };
+        q('#kdv-no').onclick = kapat;
+        q('#kdv-ok').onclick = () => {
+            const yanlis = d.cevap.map((c, i) => {
+                const v = q('#kdv-' + i).value.replace(/[₺\s.]/g, '').replace(',', '.');
+                const ok = v !== '' && Math.abs(Number(v) - c) < 1;
+                q('#kdv-' + i).style.borderColor = ok ? '#2c8a62' : '#a8322a';
+                return ok ? 0 : i + 1;
+            }).filter(Boolean);
+            if (yanlis.length) {
+                hata++;
+                gameState.taxRisk = Math.min(100, gameState.taxRisk + 2);
+                q('#kdv-not').textContent = `${yanlis.join(', ')}. satır yanlış. ${hata > 1 ? 'İpucu: her matrahı oranıyla çarp; sonuç = 391 − 191 − devreden.' : 'Tekrar dene (Risk +%2).'}`;
+                return;
+            }
+            gameState.devredenKdv = d.cevap[3];
+            if (!hata) { gameState.budget += 500; logActivity('🧮 KDV beyannamesi ilk seferde doğru hesaplandı. +₺500', 'text-emerald-400'); }
+            kapat();
+            send('KDV');
+        };
+    };
+})();
+</script>
+<script>
+(() => {
+    const ASAMA = ['İddiaya cevap', 'Delil sunumu', 'Son söz'];
+    // Her satır: karşı tarafın sözü | güçlü hamle | zayıf hamle | hatalı hamle
+    const SENARYO = {
+        vuk359: [
+            'İdare: "Kayıtlar kasten bozulmuş, vergi ziyaı cezası üç kat olmalı."|Hatanın kasıt taşımadığını, düzeltme kayıtlarıyla anlatmak|Mükellefin eski sicilinin temiz olduğunu söylemek|Hatayı inkâr edip kayıtların kusursuz olduğunu savunmak',
+            'İdare: "Belgeler sonradan düzenlenmiş."|E-defter beratları ve zaman damgalarını sunmak|Büro çalışanının yazılı beyanını sunmak|Yemin delili teklif etmek',
+            'İdare: "Fark tesadüf olamaz."|VUK 359 fiillerinden hiçbirinin somut olarak ortaya konmadığını vurgulamak|Cezanın ağır olduğunu söyleyip indirim istemek|İnceleme elemanını suçlamak'],
+        iyuk27: [
+            'İdare: "Ödeme emri kesinleşmiş alacağa dayanıyor, tahsilat sürmeli."|İYUK 27’nin iki şartını birlikte göstermek: açık hukuka aykırılık ve telafisi güç zarar|Yalnızca firmanın zor durumda olduğunu anlatmak|Dava açmanın ödeme emrini kendiliğinden durdurduğunu savunmak',
+            'İdare: "Zarar iddiası soyut."|Nakit akış tablosu, banka hesapları ve maaş yükümlülüklerini sunmak|Müşterilerden destek mektubu sunmak|Yalnızca sözlü beyanla yetinmek',
+            'İdare: "Kamu alacağı gecikmemeli."|Tebligattaki usulsüzlüğü ve aykırılığın açıklığını özetlemek|Taksitlendirme istediklerini söylemek|Borcu kabul edip süre istemek'],
+        vuk3: [
+            'İdare: "Mal teslimi ve ödeme gerçekte yok."|VUK 3/B uyarınca işlemin gerçek mahiyetini belgelerle kanıtlayacağını belirtmek|Faturanın şeklen eksiksiz olduğunu söylemek|Fatura varsa başka delile gerek olmadığını savunmak',
+            'İdare: "Fatura tek başına bir şey ispatlamaz."|Banka dekontu, irsaliye ve stok giriş kaydını birlikte sunmak|Yalnızca cari hesap ekstresi sunmak|Yemin delili teklif etmek',
+            'İdare: "Satıcı hakkında olumsuz rapor var."|Rapordaki tespitlerin bu alışla bağlantısının kurulmadığını göstermek|Satıcıyı tanımadığını söylemek|Raporu okumadan tümden reddetmek'],
+        sgk: [
+            'SGK: "Bildirim süresinde yapılmadı, ceza yerinde."|Süre ve tebligat hesabını tarih tarih ortaya koymak|İyi niyet savunması yapmak|Bildirimin hiç gerekmediğini öne sürmek',
+            'SGK: "Denetim tutanağı aksini gösteriyor."|Puantaj, bordro ve banka maaş ödemelerini sunmak|İşverenin yazılı açıklamasını sunmak|Sonradan düzenlenmiş puantaj sunmak',
+            'SGK: "Aynı işyerinde tekrar eden ihlal var."|Önceki kayıtların bu olaydan farkını açıklamak|Cezanın yüksekliğinden yakınmak|Kurum personelini suçlamak']
+    };
+
+    function durusma(c) {
+        const key = c.type === 'İş Mahkemesi' ? 'sgk' : (c.spec || (c.spec = Object.keys(PETITION)[Math.floor(Math.random() * 3)]));
+        const tur = SENARYO[key] || SENARYO.vuk3;
+        const el = document.createElement('div'), box = document.createElement('div');
+        let i = 0, puan = 0;
+        el.id = 'hearing-modal';
+        el.style.cssText = 'position:fixed;inset:0;z-index:55;overflow-y:auto;padding:16px';
+        box.style.cssText = 'background:#fff;color:#14233f;max-width:420px;margin:auto;border-radius:8px;padding:16px;font-size:14px';
+        el.append(box); document.body.append(el);
+        gameState.isAuditActive = true;
+        const ekle = (tag, text, css) => { const e = document.createElement(tag); e.textContent = text; e.style.cssText = css || 'margin:8px 0'; box.append(e); return e; };
+        const dugme = (text, fn) => { ekle('button', text, 'display:block;width:100%;text-align:left;margin-top:8px;padding:10px;border:1px solid #bcc6d1').onclick = fn; };
+        const gosterge = () => {
+            const bar = ekle('div', '', 'height:10px;background:#dfe5ea;border-radius:4px');
+            const ic = document.createElement('div');
+            ic.style.cssText = `height:10px;border-radius:4px;background:#2c8a62;width:${50 + puan * 2.7}%`;
+            bar.append(ic);
+            ekle('small', 'Heyetin ikna düzeyi');
+        };
+        function tura(not) {
+            box.innerHTML = '';
+            ekle('h2', `⚖️ Duruşma #${c.id} · ${ASAMA[i] || 'Duruşma bitti'}`, 'font-weight:800;font-size:18px');
+            gosterge();
+            if (not) ekle('p', not);
+            if (i === 3) {
+                ekle('p', `Kazanma şansına etkisi: ${puan >= 0 ? '+' : ''}${puan}. Karar ayın 28’inde açıklanacak.`);
+                return dugme('Salondan çık', () => {
+                    el.remove(); gameState.isAuditActive = false;
+                    c.durusmaBonus = puan; logActivity(`⚖️ Duruşma tamamlandı: #${c.id} (etki ${puan})`, 'text-purple-300');
+                    updateUI();
+                });
+            }
+            const [soz, ...hamle] = tur[i].split('|');
+            ekle('p', soz, 'margin:10px 0;font-weight:700');
+            hamle.map((h, k) => [h, [6, 0, -6][k]]).sort(() => Math.random() - 0.5).forEach(([h, p]) => dugme(h, () => {
+                puan += p; i++;
+                tura(p > 0 ? '✅ Heyet not aldı, güçlü bir hamle.' : p ? `❌ Heyet ikna olmadı. Güçlü hamle: ${hamle[0]}.` : `➖ Etkisi sınırlı. Daha güçlüsü: ${hamle[0]}.`);
+            }));
+        }
+        tura('Taraflara ikişer kez söz verilir. Hamleni seç.');
+    }
+
+    const render = window.renderCourtCases;
+    window.renderCourtCases = function () {
+        render.apply(this, arguments);
+        const cards = document.getElementById('cases-grid-container').children;
+        gameState.courtCases.forEach((c, n) => {
+            if (c.status !== 'Duruşma Günü' || c.durusmaBonus !== undefined || !cards[n]) return;
+            const b = document.createElement('button');
+            b.textContent = '⚖️ Duruşmaya Çık';
+            b.style.cssText = 'width:100%;margin-top:8px;padding:10px;background:#1b2f57;color:#fff';
+            b.onclick = () => durusma(c);
+            cards[n].append(b);
+        });
+    };
+    const karar = window.resolveCourtVerdict;
+    window.resolveCourtVerdict = function (c) {
+        if (c.durusmaBonus === undefined) logActivity(`⚖️ #${c.id} duruşmasına katılmadın (kazanma şansı -5).`, 'text-amber-400');
+        c.baseWinRate += c.durusmaBonus ?? -5;
+        karar.call(this, c);
+    };
+})();
+</script>
+<script>
+(() => {
+    Object.assign(ACC, { 101: 'Alınan Çekler', 103: 'Verilen Çekler', 121: 'Alacak Senetleri', 126: 'Verilen Depozito ve Teminatlar', 128: 'Şüpheli Ticari Alacaklar', 129: 'Şüpheli Alacaklar Karşılığı', 159: 'Verilen Sipariş Avansları', 191: 'İndirilecek KDV', 195: 'İş Avansları', 196: 'Personel Avansları', 197: 'Sayım Noksanları', 253: 'Tesis ve Makineler', 254: 'Taşıtlar', 255: 'Demirbaşlar', 257: 'Birikmiş Amortismanlar', 260: 'Haklar', 300: 'Banka Kredileri', 321: 'Borç Senetleri', 331: 'Ortaklara Borçlar', 340: 'Alınan Sipariş Avansları', 360: 'Ödenecek Vergi ve Fonlar', 361: 'Ödenecek SGK Kesintileri', 391: 'Hesaplanan KDV', 397: 'Sayım Fazlaları', 500: 'Sermaye', 501: 'Ödenmemiş Sermaye', 610: 'Satıştan İadeler', 621: 'Satılan Ticari Mal Maliyeti', 642: 'Faiz Gelirleri', 646: 'Kambiyo Kârları', 654: 'Karşılık Giderleri', 656: 'Kambiyo Zararları', 760: 'Pazarlama Satış Dağıtım Giderleri', 780: 'Finansman Giderleri' });
+    const fis = `Müşteriden çek alındı;101;120|Satıcıya kendi çekimiz verildi;320;103|Verilen çek bankadan ödendi;103;102|Alınan çek tahsil edildi;102;101|Müşteriden senet alındı;121;120|Senet tahsil edildi;102;121|Satıcıya senet verildi;320;321|Borç senedi bankadan ödendi;321;102
+Kira depozitosu ödendi;126;102|Satıcıya sipariş avansı verildi;159;102|Müşteriden sipariş avansı alındı;102;340|Personele iş avansı verildi;195;100|Personele maaş avansı verildi;196;100|Alacak şüpheli duruma düştü;128;120|Şüpheli alacağa karşılık ayrıldı;654;129
+Vadeli alışın KDV'si kaydedildi;191;320|Vadeli satışın KDV'si kaydedildi;120;391|Peşin satışın KDV'si tahsil edildi;100;391|Alış KDV'si bankadan ödendi;191;102|Satıştan iade kabul edildi;610;120|Satılan malın maliyeti kaydedildi;621;153
+Kasa sayımında noksan çıktı;197;100|Kasa sayımında fazla çıktı;100;397|Makine bankadan satın alındı;253;102|Taşıt vadeli alındı;254;320|Demirbaş nakit alındı;255;100|Yazılım hakkı satın alındı;260;102|Amortisman ayrıldı;770;257
+Bankadan kredi kullanıldı;102;300|Kredi anaparası ödendi;300;102|Kredi faizi ödendi;780;102|Mevduat faizi hesaba geçti;102;642|Kur farkı geliri oluştu;102;646|Kur farkı gideri oluştu;656;102|Ortak şirkete borç verdi;102;331|Ortağa borç geri ödendi;331;102
+Sermaye taahhüt edildi;501;500|Sermaye taahhüdü bankaya yatırıldı;102;501|Vergi borcu bankadan ödendi;360;102|SGK borcu bankadan ödendi;361;102|Reklam gideri bankadan ödendi;760;102|Nakliye (satış) gideri kasadan ödendi;760;100|Kırtasiye gideri kasadan ödendi;770;100
+Veresiye satış bedeli kasadan tahsil edildi;100;120|Satıcıya kasadan ödeme yapıldı;320;100|Peşin ticari mal alındı;153;100|Banka havalesiyle satış yapıldı;102;600|Stopaj kesintisi tahakkuk ettirildi;335;360|SGK işçi payı maaştan kesildi;335;361`;
+    fis.split(/[|\n]/).forEach(r => { const [t, b, a] = r.split(';'); ENTRY_POOL.push([t, +b, +a]); });
+
+    const ad = 'Ahmet Burak Cem Deniz Ece Furkan Gizem Hakan İrem Kaan Leyla Merve Nazlı Onur Pelin Serkan Tuğba Umut Yasemin Zehra'.split(' ');
+    const soy = 'Acar Bulut Coşkun Doğan Erdem Güneş Işık Kurt Özkan Polat Sezer Taş Uçar Yavuz Aksoy'.split(' ');
+    ad.forEach(a => soy.forEach(s => HR_NAMES.push(a + ' ' + s)));
+
+    const ETIKET = { budget: 'Kasa', stress: 'Stres', reputation: 'İtibar', taxRisk: 'Risk', sat: 'Memnuniyet' };
+    const oku = str => Object.fromEntries(str.split(',').map(x => { const [k, v] = x.split(':'); return [{ k: 'budget', s: 'stress', i: 'reputation', r: 'taxRisk', m: 'sat' }[k], +v]; }));
+    const yaz = (t, e) => `${t} (${Object.entries(e).map(([k, v]) => `${ETIKET[k]} ${v > 0 ? '+' : ''}${k === 'budget' ? '₺' + v.toLocaleString('tr-TR') : v}`).join(', ')})`;
+
+    `Elektrik Kesintisi|Beyanname günü büroda elektrik yok.|Jeneratör kirala~k:-2500|Kafeden çalış~s:12
+Staj Başvurusu|Bir öğrenci staj istiyor.|Vakit ayırıp yetiştir~s:8,i:4|Geri çevir~i:-2
+Eksik Ekstre|Müşteri banka ekstresini göndermiyor.|Israrla iste~s:8,r:-5|Eksik kayıtla kapat~r:12
+KEP Tebligatı|Vergi dairesinden bilgi isteme yazısı geldi.|Hemen yanıtla~s:10,r:-8|Son güne bırak~r:8,s:4
+Meslek Odası Aidatı|Aidat ve ruhsat giderleri günü geldi.|Öde~k:-3000,i:2|Ertele~i:-4
+Veri Yedekleme Teklifi|Bulut yedekleme firması kapıda.|Abone ol~k:-3500,r:-6|Reddet~s:4
+Nakit Tahsilat Isrârı|Müşteri büyük ödemeyi elden yapmak istiyor.|Banka yoluyla yapmasını iste~i:4,s:4|Ses çıkarma~r:14
+Yerel Gazete Röportajı|Vergi takvimi üzerine görüş istiyorlar.|Hazırlanıp katıl~s:8,i:8|Vaktim yok de~i:-1
+Su Baskını|Arşiv odasını su bastı.|Profesyonel kurtarma~k:-6000|Kendin kurut~s:18,r:5
+Üniversite Daveti|Öğrencilere meslek anlatman isteniyor.|Git~s:6,i:7|Gitme~s:-2
+Şifre Paylaşımı|Müşteri vergi dairesi şifresini mesajla attı.|Şifreyi değiştirtip uyar~s:5,i:4|Mesajda bırak~r:10
+Gece Mesaisi İtirazı|Ekip yorgun olduğunu söylüyor.|Prim dağıt~k:-5000,s:-12|Dişinizi sıkın de~s:12,i:-3
+Eski Defter Talebi|Eski müşteri defterlerini istiyor.|Tutanakla teslim et~s:6,i:3|Oyala~i:-7,r:6
+Yazılım Zammı|Program lisansına ek ücret geldi.|Öde~k:-4000|Pazarlık et~s:9,k:-2000
+Hayır Faturası|Tanıdık, bağış yerine gider faturası öneriyor.|Reddet~i:5,s:4|Kabul et~k:5000,r:25
+Acil Sermaye Artırımı|Müşteri işlemi bu hafta istiyor.|Mesai yap~k:7000,s:16|Süre iste~i:-4
+Komşu Büro Ortaklığı|Yan büro iş paylaşmayı teklif ediyor.|Kabul et~k:4000,s:8|Yalnız devam et~i:1
+Mevzuat Değişikliği|Yeni tebliğ gece yayımlandı.|Sabaha kadar oku~s:10,r:-8|Sonra bakarım~r:9
+Vefa Ziyareti|Emekli ustan büroya uğradı.|Çay ısmarla~k:-200,s:-10|Meşgulüm de~i:-2,s:3
+Yanlış Hesaba Havale|Bir ödeme yanlış IBAN'a gitmiş.|Bankayla hemen görüş~s:10|Kendi kasandan karşıla~k:-4500,i:3`.split('\n').forEach(r => {
+        const [t, d, ...o] = r.split('|');
+        CRISES.push(['📌 ' + t, d, o.map(x => { const [m, e] = x.split('~'); return [yaz(m, oku(e)), oku(e), `${t}: ${m}.`]; })]);
+    });
+
+    // --- İKİNCİ İÇERİK ARTIŞI ---
+    Object.assign(ACC, { 108: 'Diğer Hazır Değerler', 136: 'Diğer Çeşitli Alacaklar', 180: 'Gelecek Aylara Ait Giderler', 190: 'Devreden KDV', 258: 'Yapılmakta Olan Yatırımlar', 326: 'Alınan Depozito ve Teminatlar', 336: 'Diğer Çeşitli Borçlar', 380: 'Gelecek Aylara Ait Gelirler', 381: 'Gider Tahakkukları', 611: 'Satış İskontoları', 649: 'Diğer Olağan Gelirler', 689: 'Diğer Olağandışı Giderler' });
+    `POS ile satış yapıldı;108;600|POS tutarı bankaya geçti;102;108|POS komisyonu bankadan kesildi;780;102|Yıllık sigorta peşin ödendi;180;102|Sigortanın bu aya düşen payı gidere yazıldı;770;180|Peşin kira geliri alındı;102;380|Peşin gelirin bu aya düşen payı kaydedildi;380;649|Ay sonu faiz gideri tahakkuk etti;780;381
+Tahakkuk eden faiz ödendi;381;102|Devreden KDV kaydedildi;190;191|Satış iskontosu yapıldı;611;120|Trafik cezası kasadan ödendi;689;100|Hasar tazminatı alacağı doğdu;136;649|Tazminat bankaya yattı;102;136|İnşaat harcaması yatırıma kaydedildi;258;102|Tamamlanan yatırım tesise aktarıldı;253;258
+Kefalet borcu doğdu;689;336|Kefalet borcu ödendi;336;102|Su faturası bankadan ödendi;770;102|İnternet faturası bankadan ödendi;770;102|Temizlik gideri kasadan ödendi;770;100|Fuar katılım bedeli ödendi;760;102|Satış primi tahakkuk ettirildi;760;335|Personel avansı maaştan mahsup edildi;335;196
+İş avansı artanı kasaya iade edildi;100;195|İş avansı harcaması gidere yazıldı;770;195|Depozito geri alındı;102;126|Sipariş avansı mala mahsup edildi;153;159|Alınan avans satışa mahsup edildi;340;600|Alınan çek bankaya tahsile verildi ve ödendi;102;101|Senetli mal alındı;153;321|Senetli satış yapıldı;121;600
+Çekle mal satıldı;101;600|Satıcıya çek ciro edildi;320;101|Satıcıya senet ciro edildi;320;121|Demirbaş vadeli alındı;255;320|Taşıt bankadan alındı;254;102|Ortak sermaye borcunu nakit ödedi;100;501|Sayım noksanı personelden istendi;136;197|Kredi taksiti için bankaya nakit yatırıldı;102;100`.split(/[|\n]/).forEach(r => { const [t, b, a] = r.split(';'); ENTRY_POOL.push([t, +b, +a]); });
+
+    const ad2 = 'Aslı Baran Berk Buse Cansu Derya Eda Emir Eren Esra Gökhan Gül Halil Hande Kerem Melis Mert Murat Okan Seda'.split(' ');
+    const soy2 = 'Aksu Altın Avcı Bozkurt Çetin Demirci Duman Ekinci Keskin Koral Özer Sarı Soylu Tekin Yalçın Aydoğan Çakır Ergin Karaca Toprak Uysal Yaman Bayram Önal Şen Tunç Ünal Yüce Zengin Güler'.split(' ');
+    [...ad, ...ad2].forEach(a => soy2.forEach(x => HR_NAMES.push(a + ' ' + x)));
+
+    `Internet Kesildi|Bağlantı sabahtan beri yok.|Mobil hat aç~k:-800|Bekle~s:10
+Klima Arızası|Büro fırın gibi.|Servis çağır~k:-2500|Vantilatörle idare et~s:10
+Kahve Bitti|Ekip huysuzlanmaya başladı.|Kahve al~k:-600,s:-6|Çayla yetinin~s:5
+Fidye Virüsü|Bir ek açıldı, dosyalar şifrelendi.|Uzman çağır~k:-9000|Eski yedeğe dön~s:22,r:6
+Kira Artışı İsteği|Ev sahibi ek zam istiyor.|Anlaşıp öde~k:-5000|Tartış~s:12
+Personel Hastalandı|Beyanname haftasında rapor aldı.|Geçici destek al~k:-4000|İşini üstlen~s:16
+Yanlış Beyanname|Gönderilen beyannamede hata fark ettin.|Düzeltme ver~k:-1500,r:-6|Fark edilmez de~r:18
+Kayıp Dosya|Bir müşterinin klasörü bulunamıyor.|Arşivi baştan tara~s:14|Müşteriden yeniden iste~i:-6
+Sosyal Medya Şikâyeti|Eski bir müşteri hakkında yazmış.|Kibarca yanıtla~s:6,i:2|Görmezden gel~i:-6
+Vergi Haftası Daveti|Daireden törene çağrıldın.|Katıl~s:4,i:5|İşte kal~k:2000
+Toplu Fiş Girişi|Bir market ek iş veriyor.|Kabul et~k:6000,s:14|Geri çevir~s:-3
+Tanıdık Referansı|Bir dostun seni önermek istiyor.|Görüşme ayarla~k:2000,i:3,s:5|Şimdilik olmaz~s:-3
+Asansör Bozuk|Yaşlı müşteri üst kata çıkamıyor.|Aşağıda karşıla~s:5,i:4|Yarın gelsin~i:-4
+Boş İmzalı Kâğıt|Müşteri boş kâğıda imza bırakmak istiyor.|Kabul etme~i:4,s:3|Çekmeceye koy~r:14
+Tatil Fırsatı|Hafta sonu için uygun bir otel buldun.|Git~k:-7000,s:-25|Çalışmaya devam~s:8
+Bilirkişi Daveti|Mahkeme kısa bir rapor istiyor.|Raporu yaz~k:5000,s:12|Mazeret bildir~i:-2
+Eski Bilgisayar|Açılması on dakika sürüyor.|Yenile~k:-12000,s:-10|Sabret~s:9
+Kargo Kayboldu|İmzalı sözleşmeler yolda kayboldu.|Yeniden imzalat~s:11|Kurye tutup topla~k:-1800
+Yemek Kartı Talebi|Ekip yan hak istiyor.|Ver~k:-4500,s:-10|Reddet~s:10
+Gece Su Sızıntısı|Alt komşu kapıda.|Tesisatçı çağır~k:-2000|Kovayla idare et~s:9,r:3
+Mükellef Taşındı|Adres değişikliği bildirilmemiş.|Bildirimi yap~s:6,r:-5|Sonraya bırak~r:9
+Dernek Muhasebesi|Mahalle derneği yardım istiyor.|Gönüllü yap~s:10,i:7|Ücret iste~k:2500,i:-2
+Rakip Büro Fiyat Kırdı|Müşteriler soruyor.|Hizmetini anlat~s:8,i:4|İndirim yap~k:-4000
+Fatura Tarihi Oyunu|Müşteri eski tarih yazmanı istiyor.|Reddet~i:5,s:6|Yaz gitsin~k:4000,r:22
+Stajyer Hatası|Bir kayıt iki kez girilmiş.|Birlikte düzelt~s:6,i:2|Sertçe uyar~s:10,i:-2
+Doğum Günü|Ekipten birinin doğum günü.|Pasta al~k:-700,s:-8|Unutmuş gibi yap~s:4
+Yetki Belgesi|İmza sirkülerinin süresi dolmuş.|Yenilet~k:-1200,r:-4|Eskisiyle devam~r:11
+Bayram Yoğunluğu|Tatil öncesi herkes evrak yağdırdı.|Mesai öde~k:-3500,s:-4|Tek başına bitir~s:18
+Danışmanlık Talebi|Bir girişimci şirket kurmak istiyor.|Kuruluşu üstlen~k:8000,s:12|Başkasına yönlendir~i:1
+Sel Uyarısı|Arşiv bodrumda duruyor.|Üst kata taşı~s:10|Yağmaz de~r:7,s:2`.split('\n').forEach(r => {
+        const [t, d, ...o] = r.split('|');
+        CRISES.push(['📌 ' + t, d, o.map(x => { const [m, e] = x.split('~'); return [yaz(m, oku(e)), oku(e), `${t}: ${m}.`]; })]);
+    });
+
+    // --- ÜÇÜNCÜ İÇERİK ARTIŞI ---
+    `Telefon faturası bankadan ödendi;770;102|Doğalgaz faturası bankadan ödendi;770;102|Büro aidatı kasadan ödendi;770;100|Noter masrafı kasadan ödendi;770;100|Banka hesap işletim ücreti kesildi;780;102|Kredi dosya masrafı ödendi;780;102|Broşür baskısı nakit ödendi;760;100|İnternet reklamı bankadan ödendi;760;102
+Satış kargosu bankadan ödendi;760;102|Personel yemek gideri tahakkuk etti;770;320|Muhasebe programı aboneliği ödendi;770;102|Satıcıdan gelen bakım faturası kaydedildi;770;320|Personele maaş bankadan ödendi;335;102|Satış elemanı maaşı tahakkuk etti;760;335|Ortaktan borç alındı;102;331|Ortak kasaya borç verdi;100;331
+Krediyle taşıt alındı;254;300|Kredi faizi tahakkuk ettirildi;780;381|Senet karşılığı avans verildi;159;321|Çekle demirbaş alındı;255;103|Çekle mal alındı;153;103|Senetle makine alındı;253;321|Alacak için senet yerine çek alındı;101;121|Vadeli hizmet satışı yapıldı;120;600
+Banka kartıyla kırtasiye alındı;770;102|Gelecek aya ait kira peşin ödendi;180;102|Peşin kiranın bu aya düşeni yazıldı;770;180|Yazılım yatırımı için avans verildi;159;102|Depozito kasadan verildi;126;100|Müşteriden depozito alındı;102;326|Alınan depozito iade edildi;326;102|Müşteri avansı kasaya alındı;100;340
+Komisyon geliri bankaya yattı;102;649|Kira geliri kasaya alındı;100;649|Gecikme cezası bankadan ödendi;689;102|Personele iş avansı bankadan gönderildi;195;102|Alacak senedi tahsile kasaya alındı;100;121|Kasadan borç senedi ödendi;321;100|Satıcıya avans kasadan verildi;159;100|Kredi taksiti kasadan ödendi;300;100`.split(/[|\n]/).forEach(r => { const [t, b, a] = r.split(';'); ENTRY_POOL.push([t, +b, +a]); });
+
+    `Server Odası Isındı|Yedek diski alarm veriyor.|Soğutma taktır~k:-3000|Pencereyi aç~s:6,r:5
+Stajyer Zam İstedi|Yol parası yetmiyormuş.|Zam yap~k:-3000,s:-6|Sabret de~s:7,i:-2
+Haciz İhbarnamesi|Bir müşterinin alacağı için yazı geldi.|Süresinde yanıtla~s:9,r:-6|Çekmeceye at~r:18
+Toplantı Çakışması|İki müşteri aynı saatte geldi.|Fazla mesai yap~s:12,i:3|Birini ertele~i:-5
+Büroya Hırsız|Kilit zorlanmış.|Alarm taktır~k:-6500,r:-4|Kilidi değiştir~k:-900,s:8
+Teşvik Fırsatı|Müşterin için yeni destek açıldı.|Dosya hazırla~k:5500,s:13|Haber verip geç~i:1
+Vergi Affı Söylentisi|Telefonlar susmuyor.|Tek tek açıkla~s:12,i:5|Duymazdan gel~i:-4
+Yanlış E-posta|Bordro başka firmaya gitti.|Hemen bildirip özür dile~s:9,i:-1|Sessizce bekle~r:12,i:-5
+Ofis Boyası|Duvarlar dökülüyor.|Boyat~k:-4000,i:4|Takvim as~i:-1
+Müşteri Hediyesi|Pahalı bir hediye gönderildi.|Nazikçe iade et~i:5|Kabul et~k:3000,r:10
+Sınav Haftası|Ekipten biri izin istiyor.|İzin ver~s:9,i:2|Reddet~i:-3,s:3
+Kırık Monitör|Ekran yere düştü.|Yenisini al~k:-3800|Eskisini bağla~s:7
+Acil İhtarname|Müşteri akşam vakti metin istiyor.|Avukata danıştır~k:-2000,i:3|Kendin yaz~s:10,r:6
+Kalem Kalem Soru|Müşteri her satırı sorguluyor.|Sabırla anlat~s:11,i:4|Kısa kes~i:-4
+Defter Tasdiki|Süre dolmak üzere.|Hemen notere git~k:-1800,r:-5|Gelecek haftaya bırak~r:15
+Kredi Kartı Borcu|Büro kartının son günü.|Tamamını öde~k:-5000|Asgarisini öde~k:-1500,s:9
+Eğitim Videosu|Meslektaşın ortak kanal öneriyor.|Çekime katıl~s:8,i:7|Kibarca reddet~s:-2
+Elektronik İmza|Mali mührün süresi bitiyor.|Yenile~k:-2200,r:-5|Son güne bırak~s:11,r:8
+Yaşlı Mükellef|Emekli amca evraklarını anlamıyor.|Bedelsiz yardım et~s:6,i:6|Ücret söyle~k:1500,i:-3
+Arşiv Dolu|Koyacak yer kalmadı.|Dijitale taratın~k:-4500,r:-7|Koridora yığ~s:6,r:6
+Büyük Tahsilat|Eski bir alacak için fırsat doğdu.|Taksitlendir~k:6000,s:6|Hepsini iste~k:9000,i:-6
+Sendika Anketi|Meslek sorunları soruluyor.|Doldur~s:3,i:3|Sil~s:-1
+Gürültülü Tadilat|Üst katta matkap sesi.|Ortak çalışma alanı tut~k:-2500|Kulaklık tak~s:9
+Hatalı Bordro|Bir çalışana eksik ödeme yazılmış.|Farkı hemen öde~k:-2000,i:3|Gelecek aya ekle~s:5,i:-4
+KDV İadesi Acelesi|Müşteri iadeyi bu ay istiyor.|Dosyayı titizle hazırla~k:7500,s:17|Eksik belgeyle gönder~k:4000,r:20
+Büro Yıl Dönümü|Ekip kutlama bekliyor.|Yemek ver~k:-5500,s:-15,i:3|Sade geç~s:4
+Rakipten Transfer Teklifi|Elemanına teklif gelmiş.|Maaşını iyileştir~k:-6000|Konuşup ikna et~s:11
+Yapay Zekâ Denemesi|Yeni araç fiş okuyabiliyor.|Deneme paketi al~k:-2500,s:-8|Elle devam~s:5
+Muhtarlık Yazısı|Adres teyidi isteniyor.|Gidip hallet~s:5,r:-4|Ertele~r:7
+Uykusuz Hafta|Gözlerin kapanıyor.|Bir gün izin al~k:-3000,s:-22|Kahveyle devam~s:12`.split('\n').forEach(r => {
+        const [t, d, ...o] = r.split('|');
+        CRISES.push(['📌 ' + t, d, o.map(x => { const [m, e] = x.split('~'); return [yaz(m, oku(e)), oku(e), `${t}: ${m}.`]; })]);
+    });
+
+    const hikaye = (id, client, start, title, desc, secenekler) => {
+        const uygula = e => { const { sat, ...rest } = e; applyEffect(rest); const c = clientByName(client); if (c && sat) changeSatisfaction(sat, c.id); };
+        STORIES[id] = { client, start, title, desc, opts: [], after: {} };
+        secenekler.forEach(([m, e, st, sd, se], n) => {
+            STORIES[id].opts.push([yaz(m, oku(e)), () => { uygula(oku(e)); return 'o' + n; }]);
+            STORIES[id].after['o' + n] = [st, `${sd} (${yaz('Sonuç', oku(se))})`, () => uygula(oku(se))];
+        });
+    };
+    hikaye('pide', 'Lezzet Pidesi & Döner', 75, '🍕 Pideciye İkinci Şube', 'Usta yeni şube açmak istiyor, fizibilite soruyor.', [
+        ['Ayrıntılı rapor hazırla', 's:8,k:3000', '🎉 Şube Tuttu', 'Rakamların doğru çıktı.', 'i:6,m:15'],
+        ['"Aç gitsin" de', 'm:5', '📉 Şube Kapandı', 'Usta seni sorumlu tutuyor.', 'i:-8,m:-25']]);
+    hikaye('tekno', 'TeknoSoft E-Ticaret Ltd.', 160, '💻 Pazaryeri Satışları Tutmuyor', 'Pazaryeri raporu ile faturalar arasında fark var.', [
+        ['Tek tek mutabakat yap', 's:14', '✅ Fark Kapandı', 'İnceleme geldiğinde dosya hazırdı.', 'r:-15,i:5'],
+        ['Farkı görmezden gel', 's:-3', '🚨 İzaha Davet', 'Vergi dairesi farkı sordu.', 'r:20,k:-8000']]);
+    hikaye('otel', 'Kıyı Otel', 200, '🏖️ Sigortasız Sezon İşçisi', 'Otel sezonluk işçileri bildirmek istemiyor.', [
+        ['Bildirimde diret', 'm:-10,i:4', '🛡️ Denetim Geçti', 'SGK denetiminde otel temiz çıktı.', 'm:25,i:6'],
+        ['Karışma', 'm:8', '⚠️ Baskın', 'Denetimde adın da anıldı.', 'i:-12,r:15']]);
+    hikaye('ciftlik', 'Verim Çiftliği', 240, '🚜 Dolu Vurdu', 'Hasat zarar gördü, ücretini ödeyemiyor.', [
+        ['Ücreti bir süre erteleyin', 'k:-4000,m:20', '🌾 Bereketli Yıl', 'Borcunu fazlasıyla ödedi.', 'k:9000,i:4'],
+        ['Ödemede diret', 'm:-20', '👋 Kırgınlık', 'Köyde hakkında konuşuluyor.', 'i:-5']]);
+    hikaye('klinik', 'Sağlık Poliklinik', 300, '🏥 Elden Tahsilat', 'Klinikte bazı muayene ücretleri kayda girmiyor.', [
+        ['Yazılı uyarı ver', 's:6,m:-8', '📋 İnceleme Temiz', 'Uyarına uymuşlar.', 'i:7,m:15'],
+        ['Sessiz kal', 'k:2000', '🔍 İnceleme', 'Hasılat farkı ortaya çıktı.', 'r:25,i:-8']]);
+    hikaye('kule', 'Kule İnşaat A.Ş.', 360, '🏗️ Hakediş Krizi', 'Nakit sıkışmış, vergi ödemesi zorda.', [
+        ['Tecil-taksitlendirme dosyası hazırla', 's:10,k:5000', '🤝 Şirket Toparladı', 'Yönetim seni herkese öneriyor.', 'i:8,m:20'],
+        ['Kendileri çözsün', 's:-2', '📉 Haciz Geldi', 'Müşteri seni ilgisiz buldu.', 'i:-6,m:-30']]);
+    hikaye('manav', 'Yeşil Manav', 90, '🥬 Veresiye Defteri', 'Manavın satışlarının yarısı veresiye, kayıt karışık.', [
+        ['Defteri birlikte düzenle', 's:8', '💰 Tahsilat Geldi', 'Alacaklar toplandı.', 'k:4000,m:15'],
+        ['Kendisi halletsin', 's:-2', '🕳️ Kasa Açığı', 'Manav seni suçluyor.', 'i:-4,m:-20']]);
+    hikaye('bulut', 'Bulut Yazılım', 130, '☁️ Teknopark Başvurusu', 'Şirket vergi istisnası için destek istiyor.', [
+        ['Dosyayı hazırla', 's:12,k:6000', '🚀 Başvuru Onaylandı', 'Şirket seni ortaklarına anlattı.', 'i:7,m:15'],
+        ['Uzmanlığım değil de', 'm:-8', '🐢 Gecikme', 'Başvuru kaçtı.', 'm:-15,i:-3']]);
+    hikaye('butik', 'Nehir Butik', 175, '👗 Stok Sayımı', 'Depodaki mallar kayıtla uyuşmuyor.', [
+        ['Tam sayım yap', 's:10', '📦 Kayıtlar Düzeldi', 'Denetimde sorun çıkmadı.', 'r:-10,m:12'],
+        ['Rakamı uydur', 'm:6,r:8', '🚨 Fiili Envanter', 'Yoklamada fark çıktı.', 'r:18,i:-7']]);
+    hikaye('pusula', 'Pusula Turizm', 220, '✈️ İptal Dalgası', 'Turlar iptal oldu, nakit daraldı.', [
+        ['Nakit akış planı çıkar', 's:9,k:3000', '🌤️ Sezon Kurtuldu', 'Plan işe yaradı.', 'i:6,m:20'],
+        ['Beklemesini söyle', 'm:-6', '⛈️ Zor Günler', 'Müşteri sana kırgın.', 'm:-20,i:-3']]);
+    hikaye('dis', 'Şifa Diş Kliniği', 270, '🦷 Yeni Cihaz', 'Doktor cihazı kiralamak mı almak mı soruyor.', [
+        ['Karşılaştırmalı hesap yap', 's:7,k:2500', '😁 Doğru Karar', 'Klinik rahatladı.', 'i:5,m:15'],
+        ['Aklına geleni söyle', 's:-3', '💸 Pahalı Hata', 'Seçim zarar ettirdi.', 'i:-6,m:-18']]);
+    hikaye('lojistik', 'Anadolu Lojistik', 330, '🚚 Akaryakıt Fişleri', 'Şoförlerin fişlerinde tuhaflık var.', [
+        ['Plaka plaka kontrol et', 's:13', '🔎 Açık Bulundu', 'Patron minnettar.', 'k:5000,m:20,r:-8'],
+        ['Olduğu gibi işle', 's:-2', '🚨 İnceleme', 'Sahte fişler ortaya çıktı.', 'r:22,i:-6']]);
+    hikaye('marmara', 'Marmara Yapı', 390, '🧱 Taşeron Sorunu', 'Taşeron işçileri bildirilmemiş.', [
+        ['Bildirimleri yaptır', 's:9,m:-6', '🦺 Kaza Atlatıldı', 'Sigorta olduğu için şirket kurtuldu.', 'i:8,m:25'],
+        ['Görmemiş ol', 'm:6', '⚖️ Dava', 'Adın dosyaya girdi.', 'i:-10,r:16']]);
+    hikaye('ege', 'Ege Restoran', 450, '🍽️ Aile Devri', 'Baba işi çocuklarına bırakmak istiyor.', [
+        ['Devir planı hazırla', 's:10,k:4000', '👨‍👩‍👧 Huzurlu Devir', 'Aile seni herkese öneriyor.', 'i:8,m:20'],
+        ['Noterde halledin de', 's:-2', '💥 Aile Kavgası', 'Kardeşler birbirine girdi.', 'm:-20,i:-4']]);
+    hikaye('palmiye', 'Palmiye Tatil Köyü', 180, '🌴 Dövizli Rezervasyon', 'Kur farkları kayıtlara işlenmemiş.', [
+        ['Geriye dönük düzelt', 's:12,k:5000', '💱 Defter Temiz', 'İnceleme sorunsuz geçti.', 'r:-12,i:5'],
+        ['Yıl sonuna bırak', 's:-2', '📉 Büyük Fark', 'Yönetim hesap soruyor.', 'r:15,m:-18']]);
+    hikaye('sera', 'Güneş Seracılık', 210, '🍅 İhracat Kapısı', 'İlk kez yurt dışına satış yapacaklar.', [
+        ['Süreci birlikte kur', 's:10,k:3500', '🚢 İlk Konteyner', 'Sevkiyat başarılı.', 'i:6,m:20'],
+        ['Gümrükçüye sor de', 'm:-7', '🥀 Mal Bekledi', 'Evrak eksik kaldı.', 'm:-18,i:-4']]);
+    hikaye('anka', 'Anka Holding', 300, '🏢 Grup İçi Fatura', 'Şirketler arası fiyatlar şüpheli.', [
+        ['Emsal raporu hazırla', 's:16,k:12000', '📚 Rapor Kabul Gördü', 'Holding sana güveniyor.', 'i:9,m:20,r:-10'],
+        ['İstendiği gibi kaydet', 'k:5000', '🚨 Transfer Fiyatlaması', 'İnceleme başladı.', 'r:28,i:-10']]);
+    hikaye('enerji', 'Boğaziçi Enerji A.Ş.', 365, '⚡ Bağımsız Denetim', 'Denetim öncesi mutabakatlar eksik.', [
+        ['Ekibi seferber et', 's:18,k:10000', '🏅 Olumlu Görüş', 'Sektörde adın duyuldu.', 'i:10,m:18'],
+        ['Denetçi bulsun', 's:-3', '📄 Şartlı Görüş', 'Yönetim memnun değil.', 'i:-7,m:-22']]);
+    hikaye('gida', 'Ulusal Gıda Grubu', 420, '🥫 Fire Oranları', 'Depo firesi olağandışı yüksek.', [
+        ['Sayım ve tutanak iste', 's:11,m:-5', '🔐 Kaçak Bulundu', 'Yönetim teşekkür ediyor.', 'k:8000,i:7,m:22'],
+        ['Fireyi yaz geç', 'm:6', '🧐 İnceleme', 'Oranlar sorgulandı.', 'r:22,i:-6']]);
+    hikaye('pide2', 'Lezzet Pidesi & Döner', 500, '🧾 Yeni Nesil Kasa', 'Usta her satışa fiş kesmek istemiyor.', [
+        ['Kurallara uymasını sağla', 's:8,m:-8', '✅ Yoklama Temiz', 'Usta hak verdi.', 'm:18,i:5'],
+        ['Üstüne gitme', 'm:6', '👮 Yoklama', 'Fişsiz satış yakalandı.', 'r:18,i:-6']]);
+    hikaye('tekno2', 'TeknoSoft E-Ticaret Ltd.', 540, '🌍 Yurt Dışı Satış', 'İstisna belgeleri dağınık.', [
+        ['Belgeleri tek tek topla', 's:13,k:4500', '💵 İade Alındı', 'Şirket çok memnun.', 'i:6,m:20'],
+        ['Beyanı öylece ver', 's:-2', '↩️ İade Reddi', 'Eksik belge yüzünden döndü.', 'm:-20,r:10']]);
+    hikaye('kule2', 'Kule İnşaat A.Ş.', 600, '🏚️ Kat Karşılığı', 'Arsa sahibiyle hesap karışık.', [
+        ['Sözleşmeyi inceleyip hesapla', 's:12,k:6000', '🔑 Teslim Töreni', 'İki taraf da memnun.', 'i:8,m:18'],
+        ['Tahmini kayıt gir', 's:-2', '⚖️ Uyuşmazlık', 'Hesap mahkemelik oldu.', 'r:16,i:-7']]);
+})();
+</script>
+<script>
+(() => {
+    const $ = id => document.getElementById(id), tl = n => (n < 0 ? '-₺' : '₺') + Math.abs(Math.round(n)).toLocaleString('tr-TR');
+    const BTN = 'display:block;width:100%;margin-top:8px;padding:10px;border:1px solid #bcc6d1';
+
+    // Oyunu durduran ortak pencere; kapanınca önceki duruma döner
+    function pencere(id, baslik) {
+        const el = document.createElement('div'), box = document.createElement('div'), onceki = gameState.isAuditActive;
+        el.id = id;
+        el.style.cssText = 'position:fixed;inset:0;z-index:58;overflow-y:auto;padding:16px';
+        box.style.cssText = 'background:#fff;color:#14233f;max-width:400px;margin:auto;border-radius:8px;padding:16px;font-size:14px';
+        el.append(box); document.body.append(el);
+        gameState.isAuditActive = true;
+        const ekle = (tag, text, css) => { const e = document.createElement(tag); e.textContent = text; e.style.cssText = css || 'margin:8px 0'; box.append(e); return e; };
+        const temizle = () => { box.innerHTML = ''; ekle('h2', baslik, 'font-weight:800;font-size:18px'); };
+        temizle();
+        return { ekle, temizle, dugme: (t, fn) => { ekle('button', t, BTN).onclick = fn; }, kapat: () => { el.remove(); gameState.isAuditActive = onceki; } };
+    }
+
+    const ADIM = [
+        ['tab-overview', 'Bugün: süreler ve bekleyen işler burada. Beyanname günlerini kaçırma.'],
+        ['tab-desk', 'Evrak: faturayı incele, kanıtlara bak, KDV oranını seç ya da iptal et.'],
+        ['tab-books', 'Defter: muhasebe fişleri, SGK bildirgeleri ve hata defteri.'],
+        ['tab-gib', 'Beyan: evrak ve fişler bitince KDV’yi hesaplayıp gönder.'],
+        ['tab-court', 'Dava: dilekçe yaz, duruşma günü salona çık.'],
+        ['tab-clients', 'Müşteri: tahsilat ve memnuniyet. Mutsuz müşteri ayrılır.'],
+        ['tab-clients', 'Zam: her müşteriyle yılda bir ücret görüşebilirsin. Yüksek istek müşteriyi kaçırabilir.'],
+        ['tab-overview', 'Hedefler: her ay 3 hedef gelir. Vergi dönemlerinde (nisan, mayıs, ağustos, kasım) beyanname kartı burada çıkar.']
+    ];
+    function rehber() {
+        const p = pencere('rehber-modal', '🧭 Kısa Rehber');
+        let i = 0;
+        const bitir = () => { try { localStorage.setItem('smmm-rehber', '1'); } catch (e) {} p.kapat(); };
+        (function ciz() {
+            p.temizle();
+            switchTab(ADIM[i][0]);
+            p.ekle('p', `${i + 1}/${ADIM.length} · ${ADIM[i][1]}`);
+            p.dugme(i < ADIM.length - 1 ? 'İleri' : 'Oyuna başla', () => { if (++i < ADIM.length) ciz(); else { bitir(); switchTab('tab-overview'); } });
+            p.dugme('Rehberi geç', bitir);
+        })();
+    }
+
+    const bitis = window.endOfMonth;
+    window.endOfMonth = function () {
+        const g = gameState, ay = MONTH_NAMES[g.month], kasa = g.budget, ceza = g.yr.penalty - (g.sonCeza || 0);
+        const gelir = g.yr.income, gider = g.yr.expenses;
+        bitis.apply(this, arguments);
+        if (g.month === 0) { g.sonCeza = 0; return; } // yıl karnesi zaten açılır
+        g.sonCeza = g.yr.penalty;
+        const p = pencere('ozet-modal', `📊 ${ay} Ayı Özeti`);
+        [['Tahsilat ve gelir', g.yr.income - gelir], ['Giderler', g.yr.expenses - gider], ['Ay içindeki cezalar', ceza], ['Ay sonu kasa hareketi', g.budget - kasa], ['Kasa', g.budget]]
+            .forEach(([a, b]) => p.ekle('p', `${a}: ${tl(b)}`, 'display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid #dfe5ea'));
+        p.dugme('Devam', p.kapat);
+    };
+
+    function indir() {
+        saveGame();
+        const veri = localStorage.getItem(SAVE_KEY);
+        if (!veri) return notify('Kayıt bulunamadı.');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([veri], { type: 'application/json' }));
+        a.download = 'smmm-kayit.json';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+    function yukle() {
+        const f = document.createElement('input');
+        f.type = 'file'; f.accept = '.json,application/json';
+        f.onchange = () => f.files[0] && f.files[0].text().then(t => {
+            const d = JSON.parse(t);
+            if (!Array.isArray(d.clients) || !Array.isArray(d.courtCases) || typeof d.budget !== 'number') throw new Error('biçim');
+            localStorage.setItem(SAVE_KEY, t);
+            resetting = true; // yeniden yüklemeden önce üstüne yazılmasın
+            location.reload();
+        }).catch(() => notify('Bu dosya bir oyun kaydı değil ya da yüklenemedi.'));
+        f.click();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        const yer = $('more-menu') || $('tab-office');
+        [['🧭 Rehber', rehber], ['💾 Kaydı indir', indir], ['📂 Kayıt yükle', yukle]].forEach(([t, fn]) => {
+            const b = document.createElement('button');
+            b.textContent = t; b.onclick = fn;
+            b.style.cssText = 'padding:8px 12px;border:1px solid #3a5286;background:#102043;color:#fff';
+            yer.append(b);
+        });
+        try { if (!localStorage.getItem('smmm-rehber')) rehber(); } catch (e) {}
+    });
+})();
+</script>
+<script>
+// --- AYLIK HEDEFLER ---
+(() => {
+    const enYeni = () => Math.max(0, ...gameState.clients.map(c => c.id));
+    const HEDEF = {
+        mizan: ['Tüm fişleri hatasız kaydet', () => gameState.entries.length > 0 && !pendingEntries() && !gameState.entryErrors],
+        evrak: ['Ay bitmeden bütün evrakları işle', () => !pendingInvoices()],
+        musteri: ['Yeni bir müşteri kazan', h => enYeni() > h.maxId],
+        beyan: ['KDV ve muhtasar beyannamesini gönder', () => gameState.taxStatus.kdv && gameState.taxStatus.muhtasar],
+        stres: ['Ayı 50’nin altında stresle bitir', () => gameState.stress < 50],
+        ceza: ['Ayı cezasız kapat', h => gameState.yr.penalty <= h.ceza]
+    };
+    function hedef() {
+        const g = gameState, ay = g.year * 12 + g.month;
+        if (!g.hedef || g.hedef.ay !== ay) {
+            const k = Object.keys(HEDEF);
+            g.hedef = { ay, list: [0, 1, 2].map(i => k[(ay + i * 2) % k.length]), maxId: enYeni(), ceza: g.yr.penalty, son: g.hedef ? g.hedef.son : null };
+        }
+        return g.hedef;
+    }
+    const kart = document.createElement('div');
+    kart.id = 'hedef-kart';
+    kart.className = 'bg-slate-900 border border-slate-700 rounded-lg p-4 text-xs';
+    kart.style.order = '-1';
+    document.getElementById('deadline-strip').after(kart);
+    function ciz() {
+        const h = hedef();
+        kart.innerHTML = '<h2 class="font-bold text-sm mb-1">🎯 Bu Ayın Hedefleri</h2><p class="text-slate-400 mb-2">Ay sonunda her biri +₺1.000 ve itibar +2</p>'
+            + h.list.map(k => `<p class="py-1">▫️ ${HEDEF[k][0]}</p>`).join('')
+            + (h.son === null ? '' : `<p class="text-slate-400 mt-2">Geçen ay ${h.son}/3 hedef tuttu.</p>`);
+    }
+    const ciziciler = window.renderTasks;
+    window.renderTasks = function () { ciziciler.apply(this, arguments); ciz(); };
+    const ayBitir = window.endOfMonth;
+    window.endOfMonth = function () {
+        const h = hedef(), tutan = h.list.filter(k => HEDEF[k][1](h));
+        h.son = tutan.length;
+        ayBitir.apply(this, arguments);
+        const dugme = document.querySelector('#ozet-modal button');
+        if (dugme) {
+            const p = document.createElement('p');
+            p.style.cssText = 'margin:8px 0;font-weight:700';
+            p.textContent = `🎯 Hedefler: ${tutan.length}/3 tuttu, ödül ₺${(tutan.length * 1000).toLocaleString('tr-TR')}`;
+            dugme.before(p);
+        }
+        tutan.forEach(k => { applyEffect({ budget: 1000, reputation: 2 }); logActivity(`🎯 Hedef tamam: ${HEDEF[k][0]} (+₺1.000)`, 'text-emerald-400 font-bold'); });
+        document.querySelectorAll('#ozet-modal p').forEach(e => { if (e.textContent.startsWith('Kasa: ')) e.textContent = 'Kasa: ₺' + Math.round(gameState.budget).toLocaleString('tr-TR'); });
+        updateUI();
+    };
+    ciz();
+})();
+</script>
+<script>
+// --- MÜŞTERİ PAZARLIĞI (müşteri başına yılda bir) ---
+(() => {
+    const sans = (c, o) => Math.max(5, Math.min(95, Math.round(c.satisfaction + 10 - o)));
+    const ayrilir = (c, o) => o >= 30 && c.satisfaction - o < 30;
+    const zam = (c, o) => { c.fee = Math.round(c.fee * (1 + o / 100) / 50) * 50; };
+    function sonuc(c, o) {
+        c.zamYili = gameState.year;
+        if (Math.random() * 100 < sans(c, o)) {
+            zam(c, o); changeSatisfaction(-5, c.id);
+            notify(`${c.name} kabul etti: ₺${c.fee}/ay`); logActivity(`🤝 ${c.name} %${o} zammı kabul etti.`, 'text-emerald-400');
+        } else if (ayrilir(c, o)) {
+            const g = gameState;
+            g.invoices = g.invoices.filter((x, i) => i < g.currentInvoiceIndex || x.clientId !== c.id);
+            g.entries = g.entries.filter((x, i) => i < g.entryIndex || x.clientId !== c.id);
+            g.hrTasks = g.hrTasks.filter(x => x.clientId !== c.id);
+            g.clients = g.clients.filter(x => x.id !== c.id);
+            updateInvoiceDisplay();
+            notify(`${c.name} ayrıldı.`); logActivity(`👋 ${c.name} zam isteği yüzünden ayrıldı.`, 'text-rose-400 font-bold');
+        } else {
+            zam(c, o / 2); changeSatisfaction(-10, c.id);
+            notify(`${c.name} pazarlık etti, %${o / 2} zamda anlaştınız.`); logActivity(`💬 ${c.name} ile %${o / 2} zamda anlaşıldı.`, 'text-amber-300');
+        }
+    }
+    function iste(id) {
+        const c = gameState.clients.find(x => x.id === id);
+        if (!c || gameState.isAuditActive || c.zamYili === gameState.year) return;
+        showEvent(`💬 ${c.name}: Ücret Görüşmesi`, `Şu anki ücret ₺${c.fee}/ay, memnuniyet %${Math.round(c.satisfaction)}. Ne kadar zam isteyeceksin?`,
+            [...[15, 30, 50].map(o => [`%${o} iste (kabul ihtimali %${sans(c, o)}, olmazsa ${ayrilir(c, o) ? 'ayrılır' : 'pazarlık eder'})`, () => sonuc(c, o)]), ['Vazgeç', () => {}]]);
+    }
+    const ciz = window.renderClients;
+    window.renderClients = function () {
+        ciz.apply(this, arguments);
+        const kartlar = document.getElementById('clients-grid').children;
+        gameState.clients.forEach((c, i) => {
+            const b = document.createElement('button'), yapildi = c.zamYili === gameState.year;
+            b.className = 'mt-2 w-full py-2 rounded-lg border border-slate-700 text-xs font-bold';
+            b.textContent = yapildi ? 'Bu yıl ücret görüşüldü' : '💬 Zam iste';
+            b.disabled = yapildi;
+            if (yapildi) b.style.opacity = '.5';
+            b.onclick = () => iste(c.id);
+            kartlar[i].append(b);
+        });
+    };
+})();
+</script>
+<script>
+// --- KURUMLAR VERGİSİ DÖNEMİ (nisan) ---
+(() => {
+    const NISAN = 3, ORAN = 0.25;
+    const para = n => '₺' + n.toLocaleString('tr-TR');
+    const yuvarla = (a, b) => (a + Math.floor(Math.random() * (b - a))) * 1000;
+    const acik = () => gameState.month === NISAN && gameState.kvYil !== gameState.year && gameState.clients.some(c => c.sector !== 'Esnaf');
+    function veri() {
+        const g = gameState;
+        if (!g.kv || g.kv.yil !== g.year) {
+            const gv = g.gv && g.gv[g.year - 1];
+            g.kv = { yil: g.year, kar: gv ? gv.kar + yuvarla(100, 300) : yuvarla(400, 900), kkeg: yuvarla(20, 80), zarar: yuvarla(40, 150), gecici: gv ? gv.odenen : yuvarla(20, 60), firma: g.clients.filter(c => c.sector !== 'Esnaf').pop().name };
+        }
+        return g.kv;
+    }
+    function ac() {
+        const g = gameState;
+        if (g.isAuditActive || !acik()) return;
+        const v = veri(), matrah = v.kar + v.kkeg - v.zarar, vergi = matrah * ORAN, cevap = [matrah, vergi, vergi - v.gecici];
+        g.isAuditActive = true;
+        const el = document.createElement('div');
+        el.id = 'kv-modal';
+        el.style.cssText = 'position:fixed;inset:0;z-index:55;background:rgba(15,30,60,.85);display:flex;align-items:center;justify-content:center;padding:16px';
+        el.innerHTML = '<div style="background:#fff;color:#14233f;border-radius:10px;padding:18px;width:100%;max-width:380px;max-height:90dvh;overflow:auto">'
+            + '<h2 style="font-weight:800;font-size:18px">🏛️ Kurumlar Vergisi</h2><p id="kv-firma" style="margin:6px 0"></p>'
+            + [['Ticari kâr', v.kar], ['Kanunen kabul edilmeyen gider', v.kkeg], ['Geçmiş yıl zararı', v.zarar], ['Ödenen geçici vergi', v.gecici]].map(([a, b]) => `<p style="display:flex;justify-content:space-between;border-bottom:1px solid #dfe5ea;padding:3px 0"><span>${a}</span><b>${para(b)}</b></p>`).join('')
+            + '<p style="margin:6px 0">Vergi oranı: %25. Tek gönderim hakkın var.</p>'
+            + ['Matrah', 'Hesaplanan vergi', 'Ödenecek vergi'].map((a, i) => `<label style="display:block;margin-top:8px">${a}<input id="kv-${i}" inputmode="numeric" style="display:block;width:100%;padding:8px;border:1px solid #8b97a8;border-radius:6px"></label>`).join('')
+            + '<button id="kv-gonder" style="display:block;width:100%;margin-top:12px;padding:10px;background:#1b2f57;color:#fff;border-radius:6px;font-weight:700">Beyannameyi gönder</button>'
+            + '<button id="kv-kapat" style="display:block;width:100%;margin-top:8px;padding:8px">Sonra</button></div>';
+        document.body.append(el);
+        el.querySelector('#kv-firma').textContent = `${v.firma} için yıllık beyanname.`;
+        const kapat = () => { el.remove(); g.isAuditActive = false; updateUI(); };
+        el.querySelector('#kv-kapat').onclick = kapat;
+        el.querySelector('#kv-gonder').onclick = () => {
+            const girilen = cevap.map((_, i) => el.querySelector('#kv-' + i).value.replace(/[₺\s.]/g, '').replace(',', '.'));
+            if (girilen.some(x => x === '')) { notify('Üç alanı da doldur.'); return; }
+            const dogru = cevap.filter((c, i) => Math.abs(Number(girilen[i]) - c) < 1).length;
+            g.kvYil = g.year;
+            if (dogru === 3) {
+                applyEffect({ budget: 12000, reputation: 5 });
+                notify('Beyanname kusursuz! +₺12.000');
+                logActivity('🏛️ Kurumlar vergisi beyannamesi doğru verildi. +₺12.000, itibar +5', 'text-emerald-400 font-bold');
+            } else {
+                applyEffect({ taxRisk: 6 * (3 - dogru), reputation: -2 * (3 - dogru) });
+                notify(`${3 - dogru} alan hatalı. Doğrusu: ${cevap.map(para).join(' / ')}`);
+                logActivity(`🏛️ Kurumlar vergisi hatalı. Matrah ${para(matrah)}, vergi ${para(vergi)}, ödenecek ${para(cevap[2])}`, 'text-rose-400');
+            }
+            kapat();
+        };
+    }
+    const kart = document.createElement('button');
+    kart.id = 'kv-kart';
+    kart.className = 'w-full text-left bg-slate-900 border border-slate-700 rounded-lg p-4 text-sm font-bold';
+    kart.style.order = '-1';
+    kart.textContent = '🏛️ Kurumlar vergisi beyannamesi: nisan bitmeden gönder';
+    kart.onclick = ac;
+    document.getElementById('deadline-strip').after(kart);
+    const ciz = window.renderTasks;
+    window.renderTasks = function () { ciz.apply(this, arguments); kart.style.display = acik() ? '' : 'none'; };
+    const ayBitir = window.endOfMonth;
+    window.endOfMonth = function () {
+        if (acik()) {
+            gameState.budget -= 10000; recordFine(10000); applyEffect({ taxRisk: 10 });
+            logActivity('🏛️ Kurumlar vergisi beyannamesi verilmedi! Ceza ₺10.000', 'text-rose-400 font-bold');
+        }
+        ayBitir.apply(this, arguments);
+    };
+})();
+</script>
+<script>
+// --- OLAY PENCERESİ ETİKETİ ---
+(() => {
+    const baslik = document.getElementById('audit-title'), etiket = baslik.previousElementSibling;
+    const yaz = () => {
+        const t = baslik.textContent;
+        const hikaye = Object.values(STORIES).some(s => s.title === t || Object.values(s.after).some(a => a[0] === t));
+        etiket.textContent = t.startsWith('💬') ? 'ÜCRET GÖRÜŞMESİ' : hikaye ? 'MÜŞTERİ HİKÂYESİ' : t.startsWith('Vergi Müfettişi') ? 'RESMİ DENETİM' : 'BÜRO OLAYI';
+    };
+    new MutationObserver(yaz).observe(baslik, { childList: true });
+    yaz();
+})();
+</script>
+<script>
+// --- GEÇİCİ VERGİ (mayıs, ağustos, kasım) ---
+(() => {
+    const DONEM = { 4: 1, 7: 2, 10: 3 }, para = n => '₺' + n.toLocaleString('tr-TR');
+    const yilKaydi = () => { const g = gameState; g.gv = g.gv || {}; return g.gv[g.year] || (g.gv[g.year] = { kar: 0, odenen: 0, son: 0 }); };
+    const acik = () => { const d = DONEM[gameState.month]; return !!d && yilKaydi().son !== d && gameState.clients.some(c => c.sector !== 'Esnaf'); };
+    function ac() {
+        const g = gameState;
+        if (g.isAuditActive || !acik()) return;
+        const d = DONEM[g.month], y = yilKaydi();
+        if (!y.bekleyen || y.bekleyen.d !== d) y.bekleyen = { d, kar: y.kar + (100 + Math.floor(Math.random() * 150)) * 1000 };
+        const kar = y.bekleyen.kar, cevap = Math.max(0, kar * 0.25 - y.odenen);
+        g.isAuditActive = true;
+        const el = document.createElement('div');
+        el.style.cssText = 'position:fixed;inset:0;z-index:55;background:rgba(15,30,60,.85);display:flex;align-items:center;justify-content:center;padding:16px';
+        el.innerHTML = '<div style="background:#fff;color:#14233f;border-radius:10px;padding:18px;width:100%;max-width:380px">'
+            + `<h2 style="font-weight:800;font-size:18px">🧮 ${d}. Dönem Geçici Vergi</h2>`
+            + `<p style="margin:8px 0">Yılbaşından bugüne kâr: <b>${para(kar)}</b></p><p style="margin:8px 0">Önceki dönemlerde ödenen: <b>${para(y.odenen)}</b></p><p style="margin:8px 0">Oran %25. Tek gönderim hakkın var.</p>`
+            + '<label>Bu dönem ödenecek<input id="gv-tutar" inputmode="numeric" style="display:block;width:100%;padding:8px;border:1px solid #8b97a8;border-radius:6px"></label>'
+            + '<button id="gv-gonder" style="display:block;width:100%;margin-top:12px;padding:10px;background:#1b2f57;color:#fff;border-radius:6px;font-weight:700">Beyannameyi gönder</button>'
+            + '<button id="gv-kapat" style="display:block;width:100%;margin-top:8px;padding:8px">Sonra</button></div>';
+        document.body.append(el);
+        const kapat = () => { el.remove(); g.isAuditActive = false; updateUI(); };
+        el.querySelector('#gv-kapat').onclick = kapat;
+        el.querySelector('#gv-gonder').onclick = () => {
+            const ham = el.querySelector('#gv-tutar').value.replace(/[₺\s.]/g, '').replace(',', '.'), n = Number(ham);
+            if (ham === '' || !Number.isFinite(n) || n < 0) { notify('Geçerli bir tutar yaz.'); return; }
+            Object.assign(y, { kar, odenen: y.odenen + Math.round(n), son: d });
+            if (Math.abs(n - cevap) < 1) {
+                applyEffect({ budget: 3000, reputation: 2 });
+                notify('Doğru beyan! +₺3.000');
+                logActivity(`🧮 ${d}. dönem geçici vergi doğru verildi. +₺3.000`, 'text-emerald-400 font-bold');
+            } else {
+                applyEffect({ taxRisk: 6 });
+                notify(`Yanlış. Doğrusu: ${para(cevap)}`);
+                logActivity(`🧮 ${d}. dönem geçici vergi hatalı, doğrusu ${para(cevap)}. Risk +%6`, 'text-rose-400');
+            }
+            kapat();
+        };
+    }
+    const kart = document.createElement('button');
+    kart.id = 'gv-kart';
+    kart.className = 'w-full text-left bg-slate-900 border border-slate-700 rounded-lg p-4 text-sm font-bold';
+    kart.style.order = '-1';
+    kart.style.display = 'none';
+    kart.textContent = '🧮 Geçici vergi beyannamesi: ay bitmeden gönder';
+    kart.onclick = ac;
+    document.getElementById('deadline-strip').after(kart);
+    const ciz = window.renderTasks;
+    window.renderTasks = function () { ciz.apply(this, arguments); kart.style.display = acik() ? '' : 'none'; };
+    const ayBitir = window.endOfMonth;
+    window.endOfMonth = function () {
+        if (acik()) {
+            gameState.budget -= 5000; recordFine(5000); applyEffect({ taxRisk: 6 });
+            logActivity('🧮 Geçici vergi beyannamesi verilmedi! Ceza ₺5.000', 'text-rose-400 font-bold');
+        }
+        ayBitir.apply(this, arguments);
+    };
+})();
+</script>
+<script>
+// --- TAKVİMDE DÖNEM VERGİLERİ ---
+(() => {
+    const satir = document.createElement('p');
+    satir.id = 'donem-vergi';
+    satir.className = 'text-[11px] text-slate-400 mt-2';
+    document.getElementById('cal-kdv').parentElement.after(satir);
+    const ciz = window.renderTasks;
+    window.renderTasks = function () {
+        ciz.apply(this, arguments);
+        const m = gameState.month, sira = [[3, 'Nisan: kurumlar vergisi'], [4, 'Mayıs: 1. geçici vergi'], [7, 'Ağustos: 2. geçici vergi'], [10, 'Kasım: 3. geçici vergi']];
+        satir.textContent = '🏛️ Sıradaki dönem vergisi · ' + (sira.find(x => x[0] >= m) || sira[0])[1];
+    };
+})();
+</script>
+<script>
+// --- MESLEK ŞİRKETİ: kuruluş ve ortak ---
+(() => {
+    const UCRET = 75000, KASA = 150000, ITIBAR = 65, GELIR = 8000;
+    const para = n => '₺' + n.toLocaleString('tr-TR');
+    const ORTAK = {
+        usta: { ad: 'Nermin Hanım (kıdemli meslektaş)', pay: 30, not: '₺150.000 sermaye, itibar +10', ver: () => applyEffect({ budget: 150000, reputation: 10 }) },
+        cevre: { ad: 'Tolga Bey (geniş çevre)', pay: 20, not: '₺40.000 sermaye, 2 yeni müşteri', ver: () => { applyEffect({ budget: 40000 }); addClient(); addClient(); } },
+        tekno: { ad: 'Ece Hanım (teknoloji meraklısı)', pay: 15, not: '₺60.000 sermaye, stres -25', ver: () => applyEffect({ budget: 60000, stress: -25 }) }
+    };
+    const uygun = () => rankIdx() >= 1 && gameState.budget >= KASA && gameState.reputation >= ITIBAR;
+    function kur() {
+        if (gameState.isAuditActive || gameState.sirket || !uygun()) return;
+        showEvent('🏢 Meslek Şirketi Kur', `Kuruluş masrafı ${para(UCRET)}. Şirket her ay ${para(GELIR)} danışmanlık geliri getirir ve ortak alabilirsin.`,
+            [['Şirketi kur', () => { applyEffect({ budget: -UCRET, reputation: 5 }); gameState.sirket = { ortak: null }; logActivity('🏢 Meslek şirketi kuruldu!', 'text-emerald-400 font-bold'); }], ['Vazgeç', () => {}]]);
+    }
+    function ortakAl() {
+        if (gameState.isAuditActive || !gameState.sirket || gameState.sirket.ortak) return;
+        showEvent('🤝 Ortak Seç', 'Karar kalıcı. Ortağın, kârlı aylarda payını alır.',
+            [...Object.entries(ORTAK).map(([k, o]) => [`${o.ad}: ${o.not}, kâr payı %${o.pay}`, () => { gameState.sirket.ortak = k; o.ver(); logActivity(`🤝 ${o.ad} şirkete ortak oldu.`, 'text-emerald-400 font-bold'); }]), ['Şimdilik tek devam', () => {}]]);
+    }
+    const kart = document.createElement('div');
+    kart.id = 'sirket-kart';
+    kart.className = 'bg-slate-900 border border-slate-700 rounded-2xl p-4 mb-4 text-xs';
+    document.getElementById('tab-office').prepend(kart);
+    function ciz() {
+        const s = gameState.sirket, o = s && ORTAK[s.ortak];
+        kart.innerHTML = '<h2 class="font-bold text-sm mb-2">🏢 Meslek Şirketi</h2>'
+            + (!s ? `<p class="mb-2">Gerekenler: en az SMMM unvanı, kasada ${para(KASA)}, itibar %${ITIBAR}. Masraf ${para(UCRET)}.</p>`
+                : `<p class="mb-2">Aylık danışmanlık geliri ${para(GELIR)}.${o ? ` Ortağın: ${o.ad}, kâr payı %${o.pay}.` : ''}</p>`);
+        if (o) return;
+        const b = document.createElement('button'), acik = s || uygun();
+        b.className = 'w-full py-2 rounded-lg border border-slate-700 font-bold';
+        b.textContent = s ? '🤝 Ortak al' : 'Şirket kur';
+        b.disabled = !acik;
+        if (!acik) b.style.opacity = '.5';
+        b.onclick = s ? ortakAl : kur;
+        kart.append(b);
+    }
+    const onceki = window.renderTasks;
+    window.renderTasks = function () { onceki.apply(this, arguments); ciz(); };
+    const ayBitir = window.endOfMonth;
+    window.endOfMonth = function () {
+        const g = gameState, sirketli = !!g.sirket;
+        const fark = g.yr.income - g.yr.expenses;
+        ayBitir.apply(this, arguments);
+        if (!sirketli) return;
+        const o = ORTAK[g.sirket.ortak];
+        const kar = g.yr.income - g.yr.expenses - fark + GELIR;
+        const pay = o && kar > 0 ? Math.round(kar * o.pay / 100) : 0;
+        g.budget += GELIR - pay;
+        g.yr.income += GELIR;
+        g.yr.expenses += pay;
+        document.querySelectorAll('#ozet-modal p').forEach(e => { if (e.textContent.startsWith('Kasa: ')) e.textContent = 'Kasa: ₺' + Math.round(gameState.budget).toLocaleString('tr-TR'); });
+        const satir = `🏢 Şirket: danışmanlık +${para(GELIR)}${pay ? `, ortak payı -${para(pay)}` : ''}`;
+        logActivity(satir, 'text-cyan-300 font-bold');
+        const dugme = document.querySelector('#ozet-modal button');
+        if (dugme) { const p = document.createElement('p'); p.style.margin = '8px 0'; p.textContent = satir; dugme.before(p); }
+        updateUI();
+    };
+})();
+</script>
 </body>
 </html>
